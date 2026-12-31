@@ -16,14 +16,11 @@ public indirect enum DatabaseConfigConfig {
 }
 
 extension DatabaseConfigConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -75,13 +72,27 @@ extension DatabaseConfigConfig {
 
 extension DatabaseConfigConfig {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(MysqlAdvancedConfig.self) { return .mysqlAdvancedConfig(value) }
-        if let value = try? container.decode(PostgresAdvancedConfig.self) { return .postgresAdvancedConfig(value) }
-        if let value = try? container.decode(RedisAdvancedConfig.self) { return .redisAdvancedConfig(value) }
-        if let value = try? container.decode(ValkeyAdvancedConfig.self) { return .valkeyAdvancedConfig(value) }
-        if let value = try? container.decode(MongoAdvancedConfig.self) { return .mongoAdvancedConfig(value) }
-        if let value = try? container.decode(KafkaAdvancedConfig.self) { return .kafkaAdvancedConfig(value) }
-        if let value = try? container.decode(OpensearchAdvancedConfig.self) { return .opensearchAdvancedConfig(value) }
+        if let value = try? container.decode(MysqlAdvancedConfig.self) {
+            return .mysqlAdvancedConfig(value)
+        }
+        if let value = try? container.decode(PostgresAdvancedConfig.self) {
+            return .postgresAdvancedConfig(value)
+        }
+        if let value = try? container.decode(RedisAdvancedConfig.self) {
+            return .redisAdvancedConfig(value)
+        }
+        if let value = try? container.decode(ValkeyAdvancedConfig.self) {
+            return .valkeyAdvancedConfig(value)
+        }
+        if let value = try? container.decode(MongoAdvancedConfig.self) {
+            return .mongoAdvancedConfig(value)
+        }
+        if let value = try? container.decode(KafkaAdvancedConfig.self) {
+            return .kafkaAdvancedConfig(value)
+        }
+        if let value = try? container.decode(OpensearchAdvancedConfig.self) {
+            return .opensearchAdvancedConfig(value)
+        }
         return nil
     }
 }
@@ -100,9 +111,9 @@ public struct DatabaseConfig: Codable {
     }
 }
 
-extension DatabaseConfig {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }

@@ -40,13 +40,13 @@ public struct KafkaTopic: Codable {
     }
 }
 
-extension KafkaTopic {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
-        self.partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
-        self.state = try container.sdkDecodeIfPresent(.state)
+        name = try container.sdkDecodeIfPresent(.name)
+        replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
+        partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
+        state = try container.sdkDecodeIfPresent(.state)
     }
 }
 
@@ -75,12 +75,12 @@ public struct KafkaTopicBase: Codable {
     }
 }
 
-extension KafkaTopicBase {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
-        self.partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
+        name = try container.sdkDecodeIfPresent(.name)
+        replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
+        partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
     }
 }
 
@@ -99,10 +99,10 @@ public struct KafkaTopics: Codable, SdkResource {
     }
 }
 
-extension KafkaTopics {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topics = try container.sdkDecodeIfPresent(.topics)
+        topics = try container.sdkDecodeIfPresent(.topics)
     }
 }
 

@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_list_options", "401")
         await example.expectError(401) {
-        try await client.kubernetes.listOptions()
+            try await client.kubernetes.listOptions()
         }
     }
 }

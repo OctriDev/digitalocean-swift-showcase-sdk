@@ -20,10 +20,10 @@ public struct DedicatedInferenceUpdateRequestRequestAccessTokens: Codable {
     }
 }
 
-extension DedicatedInferenceUpdateRequestRequestAccessTokens {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceUpdateRequestRequestAccessTokens {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.huggingFaceToken = try container.sdkDecodeIfPresent(.huggingFaceToken)
+        huggingFaceToken = try container.sdkDecodeIfPresent(.huggingFaceToken)
     }
 }
 
@@ -48,11 +48,11 @@ public struct DedicatedInferenceUpdateRequestRequest: Codable {
     }
 }
 
-extension DedicatedInferenceUpdateRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceUpdateRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-        self.accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
     }
 }
 
@@ -71,9 +71,9 @@ public struct DedicatedInferenceUpdateAccepted: Codable, SdkResource {
     }
 }
 
-extension DedicatedInferenceUpdateAccepted {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceUpdateAccepted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dedicatedInference = try container.sdkDecodeIfPresent(.dedicatedInference)
+        dedicatedInference = try container.sdkDecodeIfPresent(.dedicatedInference)
     }
 }

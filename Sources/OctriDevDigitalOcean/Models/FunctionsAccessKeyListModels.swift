@@ -24,10 +24,10 @@ public struct AccessKeyList: Codable, SdkResource {
     }
 }
 
-extension AccessKeyList {
-    public init(from decoder: Decoder) throws {
+public extension AccessKeyList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessKeys = try container.sdkDecodeIfPresent(.accessKeys)
-        self.count = try container.sdkDecodeIfPresent(.count)
+        accessKeys = try container.sdkDecodeIfPresent(.accessKeys)
+        count = try container.sdkDecodeIfPresent(.count)
     }
 }

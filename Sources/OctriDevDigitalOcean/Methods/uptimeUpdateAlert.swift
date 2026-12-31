@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UptimeMethods {
-    public struct UptimeUpdateAlertOptions: Codable {
+public extension UptimeMethods {
+    struct UptimeUpdateAlertOptions: Codable {
         public var checkId: String
         public var alertId: String
         public var name: String
@@ -52,7 +52,7 @@ extension UptimeMethods {
     ///   - threshold: The threshold at which the alert will enter a trigger state.
     ///     The specific threshold is dependent on the alert type.
     ///   - comparison: The comparison operator used against the alert's threshold.
-    public static func uptimeUpdateAlert(
+    static func uptimeUpdateAlert(
         config: ClientConfig,
         options: UptimeUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
@@ -69,7 +69,7 @@ extension UptimeMethods {
                 "/v2/uptime/checks/",
                 sdkPathParameter("check_id", options.checkId),
                 "/alerts/",
-                sdkPathParameter("alert_id", options.alertId)
+                sdkPathParameter("alert_id", options.alertId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -81,7 +81,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -135,20 +135,20 @@ struct UptimeUpdateAlertRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.notifications, forKey: SdkCodingKey("notifications"))
-        try keyedContainer.encode(self.period, forKey: SdkCodingKey("period"))
-        try keyedContainer.encodeIfPresent(self.threshold, forKey: SdkCodingKey("threshold"))
-        try keyedContainer.encodeIfPresent(self.comparison, forKey: SdkCodingKey("comparison"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(notifications, forKey: SdkCodingKey("notifications"))
+        try keyedContainer.encode(period, forKey: SdkCodingKey("period"))
+        try keyedContainer.encodeIfPresent(threshold, forKey: SdkCodingKey("threshold"))
+        try keyedContainer.encodeIfPresent(comparison, forKey: SdkCodingKey("comparison"))
     }
 
     init(options: UptimeMethods.UptimeUpdateAlertOptions) {
-        self.name = options.name
-        self.type = options.type
-        self.notifications = options.notifications
-        self.period = options.period
-        self.threshold = options.threshold
-        self.comparison = options.comparison
+        name = options.name
+        type = options.type
+        notifications = options.notifications
+        period = options.period
+        threshold = options.threshold
+        comparison = options.comparison
     }
 }

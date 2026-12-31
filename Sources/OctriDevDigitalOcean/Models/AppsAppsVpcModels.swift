@@ -20,10 +20,10 @@ public struct AppsVpcEgressIp: Codable {
     }
 }
 
-extension AppsVpcEgressIp {
-    public init(from decoder: Decoder) throws {
+public extension AppsVpcEgressIp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
+        ip = try container.sdkDecodeIfPresent(.ip)
     }
 }
 
@@ -46,10 +46,10 @@ public struct AppsVpc: Codable {
     }
 }
 
-extension AppsVpc {
-    public init(from decoder: Decoder) throws {
+public extension AppsVpc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.egressIps = try container.sdkDecodeIfPresent(.egressIps)
+        id = try container.sdkDecodeIfPresent(.id)
+        egressIps = try container.sdkDecodeIfPresent(.egressIps)
     }
 }

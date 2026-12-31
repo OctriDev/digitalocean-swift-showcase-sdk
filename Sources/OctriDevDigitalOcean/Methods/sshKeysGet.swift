@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SshKeysMethods {
+public extension SshKeysMethods {
     /// To get information about a key, send a GET request to `/v2/account/keys/$KEY_ID` or
     /// `/v2/account/keys/$KEY_FINGERPRINT`. The response will be a JSON object with the key `ssh_key` and value an
     /// ssh_key object which contains the standard ssh_key attributes.
     ///
     /// - Parameters:
     ///   - sshKeyIdentifier: Either the ID or the fingerprint of an existing SSH key.
-    public static func sshKeysGet(
+    static func sshKeysGet(
         config: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension SshKeysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension SshKeysMethods {
     ///   - sshKeyIdentifier: Either the ID or the fingerprint of an existing SSH key.
     ///   - name: A human-readable display name for this key, used to easily identify
     ///     the SSH keys when they are displayed.
-    public static func sshKeysUpdate(
+    static func sshKeysUpdate(
         config: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
         name: SshKeyName? = nil,
@@ -65,7 +65,7 @@ extension SshKeysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -77,7 +77,7 @@ extension SshKeysMethods {
     ///
     /// - Parameters:
     ///   - sshKeyIdentifier: Either the ID or the fingerprint of an existing SSH key.
-    public static func sshKeysDelete(
+    static func sshKeysDelete(
         config: ClientConfig,
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
         requestOptions: RequestOptions? = nil
@@ -94,7 +94,7 @@ extension SshKeysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -106,6 +106,6 @@ struct SshKeysUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

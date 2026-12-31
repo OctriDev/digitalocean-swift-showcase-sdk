@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - aggregate: Aggregation over the time range (avg, max, or min).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlDiskUsage(
+    static func monitoringGetDatabaseMysqlDiskUsage(
         config: ClientConfig,
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
@@ -43,8 +43,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -54,7 +55,7 @@ extension MonitoringMethods {
     ///   - dbId: The DBaaS cluster UUID (database ID).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlThreadsConnected(
+    static func monitoringGetDatabaseMysqlThreadsConnected(
         config: ClientConfig,
         dbId: String,
         start: String,
@@ -80,8 +81,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

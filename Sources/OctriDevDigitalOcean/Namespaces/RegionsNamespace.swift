@@ -13,15 +13,15 @@ public class RegionsNamespace {
         self.config = config
     }
 
-/// To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
-/// object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
-/// contain the standard region attributes.
+    /// To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
+    /// object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
+    /// contain the standard region attributes.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllRegions {
-        return try await RegionsMethods.regionsList(
+        try await RegionsMethods.regionsList(
             config: config,
             perPage: perPage,
             page: page,

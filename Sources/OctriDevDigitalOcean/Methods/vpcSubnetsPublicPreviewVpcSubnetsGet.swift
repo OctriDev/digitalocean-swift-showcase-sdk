@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcSubnetsPublicPreviewMethods {
+public extension VpcSubnetsPublicPreviewMethods {
     /// To retrieve a specific subnet within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
     ///
     /// - Parameters:
     ///   - vpcUuid: The unique identifier of the VPC to which the subnet belongs.
     ///   - subnetUuid: The unique identifier of a VPC subnet.
-    public static func vpcSubnetsGet(
+    static func vpcSubnetsGet(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -29,7 +29,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 "/v2/vpcs/",
                 sdkPathParameter("vpc_uuid", vpcUuid),
                 "/subnets/",
-                sdkPathParameter("subnet_uuid", subnetUuid)
+                sdkPathParameter("subnet_uuid", subnetUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,7 +53,7 @@ extension VpcSubnetsPublicPreviewMethods {
     ///   - vpcUuid: The unique identifier of the VPC to which the subnet belongs.
     ///   - subnetUuid: The unique identifier of a VPC subnet.
     ///   - name: The new human-readable name of the VPC subnet.
-    public static func vpcSubnetsUpdate(
+    static func vpcSubnetsUpdate(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -75,7 +75,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 "/v2/vpcs/",
                 sdkPathParameter("vpc_uuid", vpcUuid),
                 "/subnets/",
-                sdkPathParameter("subnet_uuid", subnetUuid)
+                sdkPathParameter("subnet_uuid", subnetUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -87,7 +87,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -99,6 +99,6 @@ struct VpcSubnetsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

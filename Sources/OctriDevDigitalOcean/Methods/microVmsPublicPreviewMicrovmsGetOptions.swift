@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicroVmsPublicPreviewMethods {
+public extension MicroVmsPublicPreviewMethods {
     /// To list the default region, sizes, prices, account limits, and features available to your team, send a GET
     /// request to `/v2/microvms/options`.
-    public static func microvmsGetOptions(
+    static func microvmsGetOptions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> MicrovmOptions {
@@ -33,22 +33,22 @@ extension MicroVmsPublicPreviewMethods {
     ///   - page: Which 'page' of paginated results to return.
     ///   - perPage: Number of items returned per page.
     ///   - microvmId: Only return checkpoints taken from this MicroVM.
-    public static func microvmCheckpointsList(
+    static func microvmCheckpointsList(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         microvmId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllCheckpoints {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let microvmId = microvmId {
+        if let microvmId {
             try sdkValidateUuid("microvm_id", microvmId)
         }
 
@@ -64,7 +64,8 @@ extension MicroVmsPublicPreviewMethods {
             decoder: .json,
             operationId: "microvmCheckpoints_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -72,7 +73,7 @@ extension MicroVmsPublicPreviewMethods {
     ///
     /// - Parameters:
     ///   - checkpointId: The unique ID of the checkpoint.
-    public static func microvmCheckpointsGet(
+    static func microvmCheckpointsGet(
         config: ClientConfig,
         checkpointId: String,
         requestOptions: RequestOptions? = nil
@@ -91,7 +92,7 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

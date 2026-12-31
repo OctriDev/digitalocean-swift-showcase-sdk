@@ -13,15 +13,16 @@ public class OrganizationsNamespace {
         self.config = config
     }
 
-/// To create a new team within an organization, send a POST request to `/v2/organizations/team`. This endpoint must be
-/// called in an organization context. Optionally include `invitations` to invite users to the new team. The `owner`
-/// role cannot be assigned via invitation.
+    /// To create a new team within an organization, send a POST request to `/v2/organizations/team`. This endpoint must
+    /// be
+    /// called in an organization context. Optionally include `invitations` to invite users to the new team. The `owner`
+    /// role cannot be assigned via invitation.
     public func createTeam(
         name: String,
         invitations: [TeamInvitation]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTeamResponse {
-        return try await OrganizationsMethods.organizationsCreateTeam(
+        try await OrganizationsMethods.organizationsCreateTeam(
             config: config,
             name: name,
             invitations: invitations,
@@ -29,9 +30,10 @@ public class OrganizationsNamespace {
         )
     }
 
-/// To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be called
-/// in an organization context.
+    /// To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be
+    /// called
+    /// in an organization context.
     public func listTeams(requestOptions: RequestOptions? = nil) async throws -> ListTeams {
-        return try await OrganizationsMethods.organizationsListTeams(config: config, requestOptions: requestOptions)
+        try await OrganizationsMethods.organizationsListTeams(config: config, requestOptions: requestOptions)
     }
 }

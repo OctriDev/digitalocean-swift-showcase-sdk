@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_attached_agent")
         let actual = try await client.agentPlatformApi.genaiUpdateAttachedAgent(
-                    parentAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    childAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    childAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    ifCase: "\"use this to get weather information\"",
-                    parentAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    routeName: "\"weather_route\"",
-                    uuid: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            parentAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            childAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            childAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+            ifCase: "\"use this to get weather information\"",
+            parentAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+            routeName: "\"weather_route\"",
+            uuid: "\"12345678-1234-1234-1234-123456789012\""
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_attached_agent", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateAttachedAgent(
-                    parentAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    childAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    childAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    ifCase: "\"use this to get weather information\"",
-                    parentAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    routeName: "\"weather_route\"",
-                    uuid: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            try await client.agentPlatformApi.genaiUpdateAttachedAgent(
+                parentAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                childAgentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                childAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                ifCase: "\"use this to get weather information\"",
+                parentAgentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                routeName: "\"weather_route\"",
+                uuid: "\"12345678-1234-1234-1234-123456789012\""
+            )
         }
     }
 }

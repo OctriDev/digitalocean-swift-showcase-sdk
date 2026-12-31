@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("certificates_create")
         let actual = try await client.certificates.create(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,26 +19,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("certificates_create", "401")
         await example.expectError(401) {
-        try await client.certificates.create(
-                    body: example.argument("body")
-                )
+            try await client.certificates.create(
+                body: example.argument("body")
+            )
         }
     }
 
     func testCertificatesDelete() async throws {
         let client = try mockClient()
         _ = try await client.certificates.delete(
-                    certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testCertificatesDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("certificates_delete", "401")
         await example.expectError(401) {
-        try await client.certificates.delete(
-                    certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.certificates.delete(
+                certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -46,8 +46,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("certificates_get")
         let actual = try await client.certificates.get(
-                    certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -55,9 +55,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("certificates_get", "401")
         await example.expectError(401) {
-        try await client.certificates.get(
-                    certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.certificates.get(
+                certificateId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -65,10 +65,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("certificates_list")
         let actual = try await client.certificates.list(
-                    perPage: 2,
-                    page: 1,
-                    name: "certificate-name"
-                )
+            perPage: 2,
+            page: 1,
+            name: "certificate-name"
+        )
         try example.expect(actual)
     }
 
@@ -76,11 +76,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("certificates_list", "401")
         await example.expectError(401) {
-        try await client.certificates.list(
-                    perPage: 2,
-                    page: 1,
-                    name: "certificate-name"
-                )
+            try await client.certificates.list(
+                perPage: 2,
+                page: 1,
+                name: "certificate-name"
+            )
         }
     }
 }

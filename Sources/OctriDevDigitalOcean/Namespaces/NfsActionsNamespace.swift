@@ -13,9 +13,9 @@ public class NfsActionsNamespace {
         self.config = config
     }
 
-/// Triggers an action on an NFS share, such as resizing it, taking a snapshot, or changing its VPC attachment. Set
-/// `type` to a supported action and supply the corresponding values in `params`, such as `size_gib` for resize or
-/// `vpc_id` for attach and detach. A 201 response returns the submitted action object for tracking its status.
+    /// Triggers an action on an NFS share, such as resizing it, taking a snapshot, or changing its VPC attachment. Set
+    /// `type` to a supported action and supply the corresponding values in `params`, such as `size_gib` for resize or
+    /// `vpc_id` for attach and detach. A 201 response returns the submitted action object for tracking its status.
     ///
     /// To execute an action (such as resize) on a specified NFS share, send a POST request to
     /// `/v2/nfs/{nfs_id}/actions`. In the JSON body to the request, set the `type` attribute to on of the supported
@@ -25,13 +25,14 @@ public class NfsActionsNamespace {
     /// the desired VPC ID | | <nobr>`detach`</nobr> | Detaches an NFS share from a VPC. Set the vpc_id attribute to the
     /// desired VPC ID | | <nobr>`reassign`</nobr> | Reassigns an NFS share from one VPC to another. Set the old_vpc_id
     /// and new_vpc_id attributes to the desired VPC IDs | | <nobr>`switch_performance_tier`</nobr> | Switches the
-    /// performance tier of an NFS share. Set the performance_tier attribute to the desired tier (e.g., standard, high) |
+    /// performance tier of an NFS share. Set the performance_tier attribute to the desired tier (e.g., standard, high)
+    /// |
     public func nfsCreateAction(
         nfsId: String,
         body: NfsCreateActionRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> NfsActionsResponse {
-        return try await NfsActionsMethods.nfsCreateAction(
+        try await NfsActionsMethods.nfsCreateAction(
             config: config,
             nfsId: nfsId,
             body: body,

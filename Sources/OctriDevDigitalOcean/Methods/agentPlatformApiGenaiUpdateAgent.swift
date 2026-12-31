@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiUpdateAgentOptions: Codable {
+public extension AgentPlatformApiMethods {
+    struct GenaiUpdateAgentOptions: Codable {
         public var uuid: String
         public var agentLogInsightsEnabled: Bool?
         public var allowedDomains: [String]?
@@ -161,7 +161,7 @@ extension AgentPlatformApiMethods {
     ///   - webSearchEnabled: Optional. Set to true to let the agent use the built-in
     ///     web_search tool to search the public web for current information, or false
     ///     to disable it.
-    public static func genaiUpdateAgent(
+    static func genaiUpdateAgent(
         config: ClientConfig,
         options: GenaiUpdateAgentOptions,
         requestOptions: RequestOptions? = nil
@@ -181,7 +181,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -220,67 +220,67 @@ struct GenaiUpdateAgentRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.agentLogInsightsEnabled,
+            agentLogInsightsEnabled,
             forKey: SdkCodingKey("agent_log_insights_enabled")
         )
-        try keyedContainer.encodeIfPresent(self.allowedDomains, forKey: SdkCodingKey("allowed_domains"))
-        try keyedContainer.encodeIfPresent(self.anthropicKeyUuid, forKey: SdkCodingKey("anthropic_key_uuid"))
-        try keyedContainer.encodeIfPresent(self.clearMcpServers, forKey: SdkCodingKey("clear_mcp_servers"))
+        try keyedContainer.encodeIfPresent(allowedDomains, forKey: SdkCodingKey("allowed_domains"))
+        try keyedContainer.encodeIfPresent(anthropicKeyUuid, forKey: SdkCodingKey("anthropic_key_uuid"))
+        try keyedContainer.encodeIfPresent(clearMcpServers, forKey: SdkCodingKey("clear_mcp_servers"))
         try keyedContainer.encodeIfPresent(
-            self.conversationLogsEnabled,
+            conversationLogsEnabled,
             forKey: SdkCodingKey("conversation_logs_enabled")
         )
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.instruction, forKey: SdkCodingKey("instruction"))
-        try keyedContainer.encodeIfPresent(self.k, forKey: SdkCodingKey("k"))
-        try keyedContainer.encodeIfPresent(self.maxTokens, forKey: SdkCodingKey("max_tokens"))
-        try keyedContainer.encodeIfPresent(self.mcpServers, forKey: SdkCodingKey("mcp_servers"))
-        try keyedContainer.encodeIfPresent(self.modelProviderKeyUuid, forKey: SdkCodingKey("model_provider_key_uuid"))
-        try keyedContainer.encodeIfPresent(self.modelRouterUuid, forKey: SdkCodingKey("model_router_uuid"))
-        try keyedContainer.encodeIfPresent(self.modelUuid, forKey: SdkCodingKey("model_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.openAiKeyUuid, forKey: SdkCodingKey("open_ai_key_uuid"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encodeIfPresent(self.provideCitations, forKey: SdkCodingKey("provide_citations"))
-        try keyedContainer.encodeIfPresent(self.reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
-        try keyedContainer.encodeIfPresent(self.retrievalMethod, forKey: SdkCodingKey("retrieval_method"))
-        try keyedContainer.encodeIfPresent(self.routerPresetSlug, forKey: SdkCodingKey("router_preset_slug"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-        try keyedContainer.encodeIfPresent(self.thinkingTokenBudget, forKey: SdkCodingKey("thinking_token_budget"))
-        try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
-        try keyedContainer.encodeIfPresent(self.webFetchEnabled, forKey: SdkCodingKey("web_fetch_enabled"))
-        try keyedContainer.encodeIfPresent(self.webSearchEnabled, forKey: SdkCodingKey("web_search_enabled"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(instruction, forKey: SdkCodingKey("instruction"))
+        try keyedContainer.encodeIfPresent(k, forKey: SdkCodingKey("k"))
+        try keyedContainer.encodeIfPresent(maxTokens, forKey: SdkCodingKey("max_tokens"))
+        try keyedContainer.encodeIfPresent(mcpServers, forKey: SdkCodingKey("mcp_servers"))
+        try keyedContainer.encodeIfPresent(modelProviderKeyUuid, forKey: SdkCodingKey("model_provider_key_uuid"))
+        try keyedContainer.encodeIfPresent(modelRouterUuid, forKey: SdkCodingKey("model_router_uuid"))
+        try keyedContainer.encodeIfPresent(modelUuid, forKey: SdkCodingKey("model_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(openAiKeyUuid, forKey: SdkCodingKey("open_ai_key_uuid"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encodeIfPresent(provideCitations, forKey: SdkCodingKey("provide_citations"))
+        try keyedContainer.encodeIfPresent(reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
+        try keyedContainer.encodeIfPresent(retrievalMethod, forKey: SdkCodingKey("retrieval_method"))
+        try keyedContainer.encodeIfPresent(routerPresetSlug, forKey: SdkCodingKey("router_preset_slug"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+        try keyedContainer.encodeIfPresent(thinkingTokenBudget, forKey: SdkCodingKey("thinking_token_budget"))
+        try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(webFetchEnabled, forKey: SdkCodingKey("web_fetch_enabled"))
+        try keyedContainer.encodeIfPresent(webSearchEnabled, forKey: SdkCodingKey("web_search_enabled"))
     }
 
     init(options: AgentPlatformApiMethods.GenaiUpdateAgentOptions) {
-        self.agentLogInsightsEnabled = options.agentLogInsightsEnabled
-        self.allowedDomains = options.allowedDomains
-        self.anthropicKeyUuid = options.anthropicKeyUuid
-        self.clearMcpServers = options.clearMcpServers
-        self.conversationLogsEnabled = options.conversationLogsEnabled
-        self.description = options.description
-        self.instruction = options.instruction
-        self.k = options.k
-        self.maxTokens = options.maxTokens
-        self.mcpServers = options.mcpServers
-        self.modelProviderKeyUuid = options.modelProviderKeyUuid
-        self.modelRouterUuid = options.modelRouterUuid
-        self.modelUuid = options.modelUuid
-        self.name = options.name
-        self.openAiKeyUuid = options.openAiKeyUuid
-        self.projectId = options.projectId
-        self.provideCitations = options.provideCitations
-        self.reasoningEffort = options.reasoningEffort
-        self.retrievalMethod = options.retrievalMethod
-        self.routerPresetSlug = options.routerPresetSlug
-        self.tags = options.tags
-        self.temperature = options.temperature
-        self.thinkingTokenBudget = options.thinkingTokenBudget
-        self.topP = options.topP
-        self.uuid2 = options.uuid2
-        self.webFetchEnabled = options.webFetchEnabled
-        self.webSearchEnabled = options.webSearchEnabled
+        agentLogInsightsEnabled = options.agentLogInsightsEnabled
+        allowedDomains = options.allowedDomains
+        anthropicKeyUuid = options.anthropicKeyUuid
+        clearMcpServers = options.clearMcpServers
+        conversationLogsEnabled = options.conversationLogsEnabled
+        description = options.description
+        instruction = options.instruction
+        k = options.k
+        maxTokens = options.maxTokens
+        mcpServers = options.mcpServers
+        modelProviderKeyUuid = options.modelProviderKeyUuid
+        modelRouterUuid = options.modelRouterUuid
+        modelUuid = options.modelUuid
+        name = options.name
+        openAiKeyUuid = options.openAiKeyUuid
+        projectId = options.projectId
+        provideCitations = options.provideCitations
+        reasoningEffort = options.reasoningEffort
+        retrievalMethod = options.retrievalMethod
+        routerPresetSlug = options.routerPresetSlug
+        tags = options.tags
+        temperature = options.temperature
+        thinkingTokenBudget = options.thinkingTokenBudget
+        topP = options.topP
+        uuid2 = options.uuid2
+        webFetchEnabled = options.webFetchEnabled
+        webSearchEnabled = options.webSearchEnabled
     }
 }

@@ -15,7 +15,6 @@ public indirect enum ReservedIPv6ActionsPostRequestBody {
 }
 
 extension ReservedIPv6ActionsPostRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,9 +42,9 @@ extension ReservedIPv6ActionsPostRequestBody: Codable {
 extension ReservedIPv6ActionsPostRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "unassign": return .reservedIpv6ActionUnassign(try ReservedIpv6ActionUnassign(from: decoder))
-        case "assign": return .reservedIpv6ActionAssign(try ReservedIpv6ActionAssign(from: decoder))
-        default: return nil
+        case "unassign": try .reservedIpv6ActionUnassign(ReservedIpv6ActionUnassign(from: decoder))
+        case "assign": try .reservedIpv6ActionAssign(ReservedIpv6ActionAssign(from: decoder))
+        default: nil
         }
     }
 }

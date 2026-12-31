@@ -28,12 +28,12 @@ public struct ConnectionOauth: Codable {
     }
 }
 
-extension ConnectionOauth {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionOauth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.grantedAt = try container.sdkDecodeIfPresent(.grantedAt)
-        if let value = self.grantedAt {
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        grantedAt = try container.sdkDecodeIfPresent(.grantedAt)
+        if let value = grantedAt {
             try sdkValidateDateTime("granted_at", sdkWireString(value))
         }
     }
@@ -70,13 +70,13 @@ public struct ConnectionNetworkVpc: Codable {
     }
 }
 
-extension ConnectionNetworkVpc {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionNetworkVpc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.destinations = try container.sdkDecodeIfPresent(.destinations)
-        if let value = self.vpcUuid {
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        region = try container.sdkDecodeIfPresent(.region)
+        destinations = try container.sdkDecodeIfPresent(.destinations)
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
     }
@@ -107,12 +107,12 @@ public struct ConnectionNetworkVpcDestinationsItem: Codable {
     }
 }
 
-extension ConnectionNetworkVpcDestinationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionNetworkVpcDestinationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.allowedIpCidrs = try container.sdkDecodeIfPresent(.allowedIpCidrs)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        allowedIpCidrs = try container.sdkDecodeIfPresent(.allowedIpCidrs)
     }
 }
 
@@ -156,14 +156,14 @@ public struct ConnectionAuthorization: Codable {
     }
 }
 
-extension ConnectionAuthorization {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionAuthorization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.connectUrl = try container.sdkDecodeIfPresent(.connectUrl)
-        self.verificationCode = try container.sdkDecodeIfPresent(.verificationCode)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        status = try container.sdkDecodeIfPresent(.status)
+        connectUrl = try container.sdkDecodeIfPresent(.connectUrl)
+        verificationCode = try container.sdkDecodeIfPresent(.verificationCode)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -241,19 +241,19 @@ public struct ConnectionParameterSpec: Codable {
     }
 }
 
-extension ConnectionParameterSpec {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionParameterSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.inputKind = try container.sdkDecodeIfPresent(.inputKind)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.normalization = try container.sdkDecodeIfPresent(.normalization)
-        self.allowedValues = try container.sdkDecodeIfPresent(.allowedValues)
-        self.allowedHostSuffixes = try container.sdkDecodeIfPresent(.allowedHostSuffixes)
-        self.maxLength = try container.sdkDecodeIfPresent(.maxLength)
-        self.pattern = try container.sdkDecodeIfPresent(.pattern)
+        key = try container.sdkDecodeIfPresent(.key)
+        label = try container.sdkDecodeIfPresent(.label)
+        description = try container.sdkDecodeIfPresent(.description)
+        inputKind = try container.sdkDecodeIfPresent(.inputKind)
+        required = try container.sdkDecodeIfPresent(.required)
+        normalization = try container.sdkDecodeIfPresent(.normalization)
+        allowedValues = try container.sdkDecodeIfPresent(.allowedValues)
+        allowedHostSuffixes = try container.sdkDecodeIfPresent(.allowedHostSuffixes)
+        maxLength = try container.sdkDecodeIfPresent(.maxLength)
+        pattern = try container.sdkDecodeIfPresent(.pattern)
     }
 }
 
@@ -382,39 +382,39 @@ public struct Connection: Codable {
     }
 }
 
-extension Connection {
-    public init(from decoder: Decoder) throws {
+public extension Connection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.providerDisplayName = try container.sdkDecodeIfPresent(.providerDisplayName)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-        self.connectionParameters = try container.sdkDecodeIfPresent(.connectionParameters)
-        self.credentialKind = try container.sdkDecodeIfPresent(.credentialKind)
-        self.credentialId = try container.sdkDecodeIfPresent(.credentialId)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.oauth = try container.sdkDecodeIfPresent(.oauth)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.grantedAt = try container.sdkDecodeIfPresent(.grantedAt)
-        self.owningUserId = try container.sdkDecodeIfPresent(.owningUserId)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        providerDisplayName = try container.sdkDecodeIfPresent(.providerDisplayName)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        connectionParameters = try container.sdkDecodeIfPresent(.connectionParameters)
+        credentialKind = try container.sdkDecodeIfPresent(.credentialKind)
+        credentialId = try container.sdkDecodeIfPresent(.credentialId)
+        network = try container.sdkDecodeIfPresent(.network)
+        oauth = try container.sdkDecodeIfPresent(.oauth)
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        grantedAt = try container.sdkDecodeIfPresent(.grantedAt)
+        owningUserId = try container.sdkDecodeIfPresent(.owningUserId)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
-        if let value = self.revokedAt {
+        if let value = revokedAt {
             try sdkValidateDateTime("revoked_at", sdkWireString(value))
         }
-        if let value = self.grantedAt {
+        if let value = grantedAt {
             try sdkValidateDateTime("granted_at", sdkWireString(value))
         }
     }
@@ -434,10 +434,10 @@ public struct ConnectionNetwork: Codable {
     }
 }
 
-extension ConnectionNetwork {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionNetwork {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpc = try container.sdkDecodeIfPresent(.vpc)
+        vpc = try container.sdkDecodeIfPresent(.vpc)
     }
 }
 

@@ -27,11 +27,11 @@ public struct MaintenancePolicyRequest: Codable {
     }
 }
 
-extension MaintenancePolicyRequest {
-    public init(from decoder: Decoder) throws {
+public extension MaintenancePolicyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.day = try container.sdkDecodeIfPresent(.day)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        day = try container.sdkDecodeIfPresent(.day)
     }
 }
 
@@ -62,12 +62,12 @@ public struct MaintenancePolicy: Codable {
     }
 }
 
-extension MaintenancePolicy {
-    public init(from decoder: Decoder) throws {
+public extension MaintenancePolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.day = try container.sdkDecodeIfPresent(.day)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        day = try container.sdkDecodeIfPresent(.day)
     }
 }
 

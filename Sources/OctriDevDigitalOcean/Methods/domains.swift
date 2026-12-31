@@ -9,23 +9,23 @@ import Foundation
 
 public enum DomainsMethods {}
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// To retrieve a list of all of the domains in your account, send a GET request to `/v2/domains`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func domainsList(
+    static func domainsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDomainsResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -40,7 +40,8 @@ extension DomainsMethods {
             decoder: .json,
             operationId: "domains_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -55,7 +56,7 @@ extension DomainsMethods {
     ///   - ipAddress: This optional attribute may contain an IP address. When
     ///     provided, an A record will be automatically created pointing to the apex
     ///     domain.
-    public static func domainsCreate(
+    static func domainsCreate(
         config: ClientConfig,
         name: String? = nil,
         ipAddress: String? = nil,
@@ -83,7 +84,7 @@ struct DomainsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.ipAddress, forKey: SdkCodingKey("ip_address"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(ipAddress, forKey: SdkCodingKey("ip_address"))
     }
 }

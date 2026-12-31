@@ -25,11 +25,11 @@ public struct AppPropose: Codable {
     }
 }
 
-extension AppPropose {
-    public init(from decoder: Decoder) throws {
+public extension AppPropose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
+        spec = try container.sdkDecodeRequired(.spec)
+        appId = try container.sdkDecodeIfPresent(.appId)
     }
 }
 
@@ -117,20 +117,20 @@ public struct VolumesExt4: Codable {
     }
 }
 
-extension VolumesExt4 {
-    public init(from decoder: Decoder) throws {
+public extension VolumesExt4 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
-        self.filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
-        self.filesystemLabel = try container.sdkDecodeIfPresent(.filesystemLabel)
+        name = try container.sdkDecodeRequired(.name)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        region = try container.sdkDecodeRequired(.region)
+        id = try container.sdkDecodeIfPresent(.id)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
+        filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
+        filesystemLabel = try container.sdkDecodeIfPresent(.filesystemLabel)
     }
 }
 
@@ -203,19 +203,19 @@ public struct DomainRecordA: Codable {
     }
 }
 
-extension DomainRecordA {
-    public init(from decoder: Decoder) throws {
+public extension DomainRecordA {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        data = try container.sdkDecodeRequired(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        port = try container.sdkDecodeIfPresent(.port)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        weight = try container.sdkDecodeIfPresent(.weight)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
@@ -266,15 +266,15 @@ public struct AddonsResourceNew: Codable {
     }
 }
 
-extension AddonsResourceNew {
-    public init(from decoder: Decoder) throws {
+public extension AddonsResourceNew {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appSlug = try container.sdkDecodeRequired(.appSlug)
-        self.planSlug = try container.sdkDecodeRequired(.planSlug)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.metadata = try container.sdkDecodeRequired(.metadata)
-        self.linkedDropletId = try container.sdkDecodeIfPresent(.linkedDropletId)
-        self.fleetUuid = try container.sdkDecodeIfPresent(.fleetUuid)
+        appSlug = try container.sdkDecodeRequired(.appSlug)
+        planSlug = try container.sdkDecodeRequired(.planSlug)
+        name = try container.sdkDecodeRequired(.name)
+        metadata = try container.sdkDecodeRequired(.metadata)
+        linkedDropletId = try container.sdkDecodeIfPresent(.linkedDropletId)
+        fleetUuid = try container.sdkDecodeIfPresent(.fleetUuid)
     }
 }
 
@@ -294,10 +294,10 @@ public struct SlackNotificationConfig: Codable {
     }
 }
 
-extension SlackNotificationConfig {
-    public init(from decoder: Decoder) throws {
+public extension SlackNotificationConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.channel = try container.sdkDecodeRequired(.channel)
+        channel = try container.sdkDecodeRequired(.channel)
     }
 }
 
@@ -329,13 +329,13 @@ public struct PartnerAttachmentServiceKey: Codable {
     }
 }
 
-extension PartnerAttachmentServiceKey {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentServiceKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        if let value = self.createdAt {
+        value = try container.sdkDecodeIfPresent(.value)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        state = try container.sdkDecodeIfPresent(.state)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -380,13 +380,13 @@ public struct NotificationChannelRequest: Codable {
     }
 }
 
-extension NotificationChannelRequest {
-    public init(from decoder: Decoder) throws {
+public extension NotificationChannelRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.slack = try container.sdkDecodeIfPresent(.slack)
-        self.webhook = try container.sdkDecodeIfPresent(.webhook)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        slack = try container.sdkDecodeIfPresent(.slack)
+        webhook = try container.sdkDecodeIfPresent(.webhook)
     }
 }
 
@@ -411,11 +411,11 @@ public struct SubscriptionTierExtended: Codable {
     }
 }
 
-extension SubscriptionTierExtended {
-    public init(from decoder: Decoder) throws {
+public extension SubscriptionTierExtended {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eligible = try container.sdkDecodeIfPresent(.eligible)
-        self.eligibilityReasons = try container.sdkDecodeIfPresent(.eligibilityReasons)
+        eligible = try container.sdkDecodeIfPresent(.eligible)
+        eligibilityReasons = try container.sdkDecodeIfPresent(.eligibilityReasons)
     }
 }
 
@@ -440,19 +440,19 @@ public struct FirewallRuleBase: Codable {
         case action
     }
 
-    public init(`protocol`: FirewallRuleBaseProtocol, ports: String, action: FirewallRuleBaseAction? = nil) {
-        self.`protocol` = `protocol`
+    public init(protocol: FirewallRuleBaseProtocol, ports: String, action: FirewallRuleBaseAction? = nil) {
+        self.protocol = `protocol`
         self.ports = ports
         self.action = action
     }
 }
 
-extension FirewallRuleBase {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRuleBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`protocol` = try container.sdkDecodeRequired(.`protocol`)
-        self.ports = try container.sdkDecodeRequired(.ports)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        self.protocol = try container.sdkDecodeRequired(.protocol)
+        ports = try container.sdkDecodeRequired(.ports)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -588,28 +588,28 @@ public struct ClusterUpdate: Codable {
     }
 }
 
-extension ClusterUpdate {
-    public init(from decoder: Decoder) throws {
+public extension ClusterUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.maintenancePolicy = try container.sdkDecodeIfPresent(.maintenancePolicy)
-        self.autoUpgrade = try container.sdkDecodeIfPresent(.autoUpgrade)
-        self.surgeUpgrade = try container.sdkDecodeIfPresent(.surgeUpgrade)
-        self.ha = try container.sdkDecodeIfPresent(.ha)
-        self.gpuOperatorReady = try container.sdkDecodeIfPresent(.gpuOperatorReady)
-        self.controlPlaneFirewall = try container.sdkDecodeIfPresent(.controlPlaneFirewall)
-        self.clusterAutoscalerConfiguration = try container.sdkDecodeIfPresent(.clusterAutoscalerConfiguration)
-        self.sso = try container.sdkDecodeIfPresent(.sso)
-        self.routingAgent = try container.sdkDecodeIfPresent(.routingAgent)
-        self.p2pOciRegistryPlugin = try container.sdkDecodeIfPresent(.p2pOciRegistryPlugin)
-        self.nfsCsiPlugin = try container.sdkDecodeIfPresent(.nfsCsiPlugin)
-        self.amdGpuDevicePlugin = try container.sdkDecodeIfPresent(.amdGpuDevicePlugin)
-        self.amdGpuDeviceMetricsExporterPlugin = try container.sdkDecodeIfPresent(.amdGpuDeviceMetricsExporterPlugin)
-        self.nvidiaGpuDevicePlugin = try container.sdkDecodeIfPresent(.nvidiaGpuDevicePlugin)
-        self.nvidiaGpuDraDriver = try container.sdkDecodeIfPresent(.nvidiaGpuDraDriver)
-        self.amdGpuDraDriver = try container.sdkDecodeIfPresent(.amdGpuDraDriver)
-        self.rdmaSharedDevPlugin = try container.sdkDecodeIfPresent(.rdmaSharedDevPlugin)
-        self.corednsAutoscaler = try container.sdkDecodeIfPresent(.corednsAutoscaler)
+        name = try container.sdkDecodeRequired(.name)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        maintenancePolicy = try container.sdkDecodeIfPresent(.maintenancePolicy)
+        autoUpgrade = try container.sdkDecodeIfPresent(.autoUpgrade)
+        surgeUpgrade = try container.sdkDecodeIfPresent(.surgeUpgrade)
+        ha = try container.sdkDecodeIfPresent(.ha)
+        gpuOperatorReady = try container.sdkDecodeIfPresent(.gpuOperatorReady)
+        controlPlaneFirewall = try container.sdkDecodeIfPresent(.controlPlaneFirewall)
+        clusterAutoscalerConfiguration = try container.sdkDecodeIfPresent(.clusterAutoscalerConfiguration)
+        sso = try container.sdkDecodeIfPresent(.sso)
+        routingAgent = try container.sdkDecodeIfPresent(.routingAgent)
+        p2pOciRegistryPlugin = try container.sdkDecodeIfPresent(.p2pOciRegistryPlugin)
+        nfsCsiPlugin = try container.sdkDecodeIfPresent(.nfsCsiPlugin)
+        amdGpuDevicePlugin = try container.sdkDecodeIfPresent(.amdGpuDevicePlugin)
+        amdGpuDeviceMetricsExporterPlugin = try container.sdkDecodeIfPresent(.amdGpuDeviceMetricsExporterPlugin)
+        nvidiaGpuDevicePlugin = try container.sdkDecodeIfPresent(.nvidiaGpuDevicePlugin)
+        nvidiaGpuDraDriver = try container.sdkDecodeIfPresent(.nvidiaGpuDraDriver)
+        amdGpuDraDriver = try container.sdkDecodeIfPresent(.amdGpuDraDriver)
+        rdmaSharedDevPlugin = try container.sdkDecodeIfPresent(.rdmaSharedDevPlugin)
+        corednsAutoscaler = try container.sdkDecodeIfPresent(.corednsAutoscaler)
     }
 }

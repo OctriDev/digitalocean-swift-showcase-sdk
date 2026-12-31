@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To retrieve a notification channel, send a GET request to `/v2/insights/notification-channels/{id}`. Secret
     /// credentials are never returned. When a secret is configured, the response includes an optional `*_status` object
     /// (for example `webhook_url_status`) with `configured: true`.
     ///
     /// - Parameters:
     ///   - id: A unique identifier for a notification channel.
-    public static func insightsGetNotificationChannel(
+    static func insightsGetNotificationChannel(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension InsightsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

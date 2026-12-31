@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Retrieves detailed information about a specific model in the catalog, including its capabilities, pricing, and
     /// code examples. Use the `id` path parameter to look up a catalog entry, or use `model_id` to look it up by the
     /// identifier used for API calls.
@@ -18,7 +18,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - modelId: Model identifier used for API calls (e.g.,
     ///     "llama3.1-70b-instruct"). Alternative to UUID lookup.
-    public static func genaiGetModelCatalogCard(
+    static func genaiGetModelCatalogCard(
         config: ClientConfig,
         id: String,
         modelId: String? = nil,
@@ -39,8 +39,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -49,7 +50,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListModelRouters(
+    static func genaiListModelRouters(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -71,8 +72,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -40,13 +40,13 @@ public struct ToolQuotas: Codable {
     }
 }
 
-extension ToolQuotas {
-    public init(from decoder: Decoder) throws {
+public extension ToolQuotas {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.webSearchRequestsPerMinute = try container.sdkDecodeIfPresent(.webSearchRequestsPerMinute)
-        self.webFetchRequestsPerMinute = try container.sdkDecodeIfPresent(.webFetchRequestsPerMinute)
-        self.nativeToolCallsRequestsPerMinute = try container.sdkDecodeIfPresent(.nativeToolCallsRequestsPerMinute)
-        self.nonNativeToolCallsRequestsPerMinute =
+        webSearchRequestsPerMinute = try container.sdkDecodeIfPresent(.webSearchRequestsPerMinute)
+        webFetchRequestsPerMinute = try container.sdkDecodeIfPresent(.webFetchRequestsPerMinute)
+        nativeToolCallsRequestsPerMinute = try container.sdkDecodeIfPresent(.nativeToolCallsRequestsPerMinute)
+        nonNativeToolCallsRequestsPerMinute =
             try container.sdkDecodeIfPresent(.nonNativeToolCallsRequestsPerMinute)
     }
 }
@@ -77,12 +77,12 @@ public struct ToolDefinitionAuth: Codable {
     }
 }
 
-extension ToolDefinitionAuth {
-    public init(from decoder: Decoder) throws {
+public extension ToolDefinitionAuth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.modes = try container.sdkDecodeIfPresent(.modes)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
+        modes = try container.sdkDecodeIfPresent(.modes)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
     }
 }
 
@@ -170,20 +170,20 @@ public struct Tool: Codable {
     }
 }
 
-extension Tool {
-    public init(from decoder: Decoder) throws {
+public extension Tool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.toolkitId = try container.sdkDecodeIfPresent(.toolkitId)
-        self.toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        self.parallelizable = try container.sdkDecodeIfPresent(.parallelizable)
-        self.streamingSafe = try container.sdkDecodeIfPresent(.streamingSafe)
+        name = try container.sdkDecodeIfPresent(.name)
+        toolkitId = try container.sdkDecodeIfPresent(.toolkitId)
+        toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        version = try container.sdkDecodeIfPresent(.version)
+        inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        parallelizable = try container.sdkDecodeIfPresent(.parallelizable)
+        streamingSafe = try container.sdkDecodeIfPresent(.streamingSafe)
     }
 }
 
@@ -243,16 +243,16 @@ public struct ToolSearchResult: Codable {
     }
 }
 
-extension ToolSearchResult {
-    public init(from decoder: Decoder) throws {
+public extension ToolSearchResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
+        name = try container.sdkDecodeIfPresent(.name)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        category = try container.sdkDecodeIfPresent(.category)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -280,12 +280,12 @@ public struct ToolHealth: Codable {
     }
 }
 
-extension ToolHealth {
-    public init(from decoder: Decoder) throws {
+public extension ToolHealth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.health = try container.sdkDecodeIfPresent(.health)
+        toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        health = try container.sdkDecodeIfPresent(.health)
     }
 }
 
@@ -372,20 +372,20 @@ public struct ToolDefinition: Codable {
     }
 }
 
-extension ToolDefinition {
-    public init(from decoder: Decoder) throws {
+public extension ToolDefinition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolId = try container.sdkDecodeIfPresent(.toolId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.toolkitId = try container.sdkDecodeIfPresent(.toolkitId)
-        self.toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.auth = try container.sdkDecodeIfPresent(.auth)
-        self.providerKind = try container.sdkDecodeIfPresent(.providerKind)
+        toolId = try container.sdkDecodeIfPresent(.toolId)
+        name = try container.sdkDecodeIfPresent(.name)
+        toolkitId = try container.sdkDecodeIfPresent(.toolkitId)
+        toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        version = try container.sdkDecodeIfPresent(.version)
+        auth = try container.sdkDecodeIfPresent(.auth)
+        providerKind = try container.sdkDecodeIfPresent(.providerKind)
     }
 }

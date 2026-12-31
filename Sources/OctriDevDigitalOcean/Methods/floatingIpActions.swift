@@ -9,13 +9,13 @@ import Foundation
 
 public enum FloatingIpActionsMethods {}
 
-extension FloatingIpActionsMethods {
+public extension FloatingIpActionsMethods {
     /// To retrieve all actions that have been executed on a floating IP, send a GET request to
     /// `/v2/floating_ips/$FLOATING_IP/actions`.
     ///
     /// - Parameters:
     ///   - floatingIp: A floating IP address.
-    public static func floatingIpsActionList(
+    static func floatingIpsActionList(
         config: ClientConfig,
         floatingIp: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension FloatingIpActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,12 +43,13 @@ extension FloatingIpActionsMethods {
     /// the operation.
     ///
     /// To initiate an action on a floating IP send a POST request to `/v2/floating_ips/$FLOATING_IP/actions`. In the
-    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
+    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details
+    /// |------------|-------- |
     /// `assign` | Assigns a floating IP to a Droplet | `unassign` | Unassign a floating IP from a Droplet
     ///
     /// - Parameters:
     ///   - floatingIp: A floating IP address.
-    public static func floatingIpsActionPost(
+    static func floatingIpsActionPost(
         config: ClientConfig,
         floatingIp: String,
         body: FloatingIPsActionPostRequestBody? = nil,
@@ -58,7 +59,7 @@ extension FloatingIpActionsMethods {
             "POST",
             ["/v2/floating_ips/", sdkPathParameter("floating_ip", floatingIp), "/actions"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "floatingIPsAction_post",
             options: requestOptions,
@@ -67,7 +68,7 @@ extension FloatingIpActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
     /// region when configuring an app.
     ///
     /// List all regions supported by App Platform.
-    public static func appsListRegions(
+    static func appsListRegions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsListRegionsResponse {

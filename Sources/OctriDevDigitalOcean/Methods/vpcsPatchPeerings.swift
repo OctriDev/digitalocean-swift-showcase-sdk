@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcsMethods {
+public extension VpcsMethods {
     /// To update the name of a VPC peering in a particular VPC, send a PATCH request to
     /// `/v2/vpcs/$VPC_ID/peerings/$VPC_PEERING_ID` with the new `name` in the request body.
     ///
@@ -16,7 +16,7 @@ extension VpcsMethods {
     ///   - vpcPeeringId: A unique identifier for a VPC peering.
     ///   - name: The name of the VPC peering. Must be unique within the team and may
     ///     only contain alphanumeric characters and dashes.
-    public static func vpcsPatchPeerings(
+    static func vpcsPatchPeerings(
         config: ClientConfig,
         vpcId: String,
         vpcPeeringId: String,
@@ -37,7 +37,7 @@ extension VpcsMethods {
                 "/v2/vpcs/",
                 sdkPathParameter("vpc_id", vpcId),
                 "/peerings/",
-                sdkPathParameter("vpc_peering_id", vpcPeeringId)
+                sdkPathParameter("vpc_peering_id", vpcPeeringId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -49,7 +49,7 @@ extension VpcsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,6 +61,6 @@ struct VpcsPatchPeeringsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

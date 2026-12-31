@@ -7,11 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Streams the workspace payload back as `application/octet-stream` using chunked transfer encoding, followed by a
     /// fixed integrity footer. Response body layout: `<payload>` + `<footer>`, where the footer is exactly 73 bytes:
     /// `DOWSSHA1` (8 bytes) + 64-char lowercase SHA-256 hex + `\n`. The client MUST strip the trailing 73 bytes before
-    /// saving, verify SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape (magic +
+    /// saving, verify SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape (magic
+    /// +
     /// 64 hex + newline) as a failed (truncated/corrupt) transfer. Other metadata: - `X-Workspace-Is-Archive: true`
     /// when the payload is a tar archive. - `X-Workspace-Size-Bytes` is a progress hint (not Content-Length) and
     /// excludes the footer. - The `X-Content-Sha256` trailer also carries the digest but is best-effort: edge proxies
@@ -25,7 +26,7 @@ extension HarnessRuntimeMethods {
     ///     Required.
     ///   - asArchive: If true, the guest returns a tar stream of `path` (e.g. for a
     ///     directory). Defaults to false (single file).
-    public static func harnessGetSessionWorkspaceDownload(
+    static func harnessGetSessionWorkspaceDownload(
         config: ClientConfig,
         sessionId: String,
         path: String,
@@ -55,8 +56,9 @@ extension HarnessRuntimeMethods {
                 "501": ApiError.self,
                 "502": ApiError.self,
                 "503": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

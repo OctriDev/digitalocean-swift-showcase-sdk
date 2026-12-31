@@ -19,9 +19,9 @@ public struct ListTriggers: Codable, SdkResource {
     }
 }
 
-extension ListTriggers {
-    public init(from decoder: Decoder) throws {
+public extension ListTriggers {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
     }
 }

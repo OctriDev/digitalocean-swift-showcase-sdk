@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testMonitoringDeleteDestination() async throws {
         let client = try mockClient()
         _ = try await client.monitoring.deleteDestination(
-                    destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1"
-                )
+            destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1"
+        )
     }
 
     func testMonitoringDeleteDestination401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_delete_destination", "401")
         await example.expectError(401) {
-        try await client.monitoring.deleteDestination(
-                    destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1"
-                )
+            try await client.monitoring.deleteDestination(
+                destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1"
+            )
         }
     }
 }

@@ -46,14 +46,14 @@ public struct ApiCreateModelRouterInputPublic: Codable {
     }
 }
 
-extension ApiCreateModelRouterInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateModelRouterInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.fallbackModels = try container.sdkDecodeIfPresent(.fallbackModels)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.policies = try container.sdkDecodeIfPresent(.policies)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
+        description = try container.sdkDecodeIfPresent(.description)
+        fallbackModels = try container.sdkDecodeIfPresent(.fallbackModels)
+        name = try container.sdkDecodeIfPresent(.name)
+        policies = try container.sdkDecodeIfPresent(.policies)
+        regions = try container.sdkDecodeIfPresent(.regions)
     }
 }
 
@@ -72,9 +72,9 @@ public struct ApiCreateModelRouterOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCreateModelRouterOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateModelRouterOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
+        modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
     }
 }

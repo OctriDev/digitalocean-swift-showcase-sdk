@@ -32,11 +32,11 @@ public struct AppWorkerSpecTermination: Codable {
     }
 }
 
-extension AppWorkerSpecTermination {
-    public init(from decoder: Decoder) throws {
+public extension AppWorkerSpecTermination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gracePeriodSeconds = try container.sdkDecodeIfPresent(.gracePeriodSeconds)
-        if let value = self.gracePeriodSeconds {
+        gracePeriodSeconds = try container.sdkDecodeIfPresent(.gracePeriodSeconds)
+        if let value = gracePeriodSeconds {
             try validateRange(
                 "grace_period_seconds",
                 Double(value),
@@ -160,8 +160,8 @@ public struct AppWorkerSpec: Codable {
         self.autoscaling = autoscaling
         self.termination = termination
         self.livenessHealthCheck = livenessHealthCheck
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        try validateLength("name", self.name, min: 2, max: 32)
+        try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
         if let value = self.instanceCount {
             try validateRange(
                 "instance_count",
@@ -176,30 +176,30 @@ public struct AppWorkerSpec: Codable {
     }
 }
 
-extension AppWorkerSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppWorkerSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.github = try container.sdkDecodeIfPresent(.github)
-        self.gitlab = try container.sdkDecodeIfPresent(.gitlab)
-        self.bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
-        self.image = try container.sdkDecodeIfPresent(.image)
-        self.dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.runCommand = try container.sdkDecodeIfPresent(.runCommand)
-        self.sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
-        self.envs = try container.sdkDecodeIfPresent(.envs)
-        self.environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
-        self.logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
-        self.instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
-        self.instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
-        self.autoscaling = try container.sdkDecodeIfPresent(.autoscaling)
-        self.termination = try container.sdkDecodeIfPresent(.termination)
-        self.livenessHealthCheck = try container.sdkDecodeIfPresent(.livenessHealthCheck)
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
-        if let value = self.instanceCount {
+        name = try container.sdkDecodeRequired(.name)
+        git = try container.sdkDecodeIfPresent(.git)
+        github = try container.sdkDecodeIfPresent(.github)
+        gitlab = try container.sdkDecodeIfPresent(.gitlab)
+        bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
+        image = try container.sdkDecodeIfPresent(.image)
+        dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        runCommand = try container.sdkDecodeIfPresent(.runCommand)
+        sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
+        envs = try container.sdkDecodeIfPresent(.envs)
+        environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
+        logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
+        instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
+        instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
+        autoscaling = try container.sdkDecodeIfPresent(.autoscaling)
+        termination = try container.sdkDecodeIfPresent(.termination)
+        livenessHealthCheck = try container.sdkDecodeIfPresent(.livenessHealthCheck)
+        try validateLength("name", name, min: 2, max: 32)
+        try sdkValidatePattern("name", name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        if let value = instanceCount {
             try validateRange(
                 "instance_count",
                 Double(value),

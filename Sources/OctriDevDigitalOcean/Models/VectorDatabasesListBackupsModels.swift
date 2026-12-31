@@ -46,17 +46,17 @@ public struct VectordbBackup: Codable {
     }
 }
 
-extension VectordbBackup {
-    public init(from decoder: Decoder) throws {
+public extension VectordbBackup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backupId = try container.sdkDecodeIfPresent(.backupId)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.completedAt {
+        backupId = try container.sdkDecodeIfPresent(.backupId)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }
@@ -77,9 +77,9 @@ public struct VectordbListBackupsResponse: Codable, SdkResource {
     }
 }
 
-extension VectordbListBackupsResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbListBackupsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backups = try container.sdkDecodeIfPresent(.backups)
+        backups = try container.sdkDecodeIfPresent(.backups)
     }
 }

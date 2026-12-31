@@ -13,28 +13,34 @@ public class DatabasesNamespace {
         self.config = config
     }
 
-/// To list all of the database clusters available on your account, send a GET request to `/v2/databases`. To limit the
-/// results to database clusters with a specific tag, include the `tag_name` query parameter set to the name of the tag.
-/// For example, `/v2/databases?tag_name=$TAG_NAME`. The result will be a JSON object with a `databases` key. This will
-/// be set to an array of database objects, each of which will contain the standard database attributes. The embedded
-/// `connection` and `private_connection` objects will contain the information needed to access the database cluster.
-/// For multi-node clusters, the `standby_connection` and `standby_private_connection` objects will contain the
-/// information needed to connect to the cluster's standby node(s). The embedded `maintenance_window` object will
-/// contain information about any scheduled maintenance for the database cluster.
+    /// To list all of the database clusters available on your account, send a GET request to `/v2/databases`. To limit
+    /// the
+    /// results to database clusters with a specific tag, include the `tag_name` query parameter set to the name of the
+    /// tag.
+    /// For example, `/v2/databases?tag_name=$TAG_NAME`. The result will be a JSON object with a `databases` key. This
+    /// will
+    /// be set to an array of database objects, each of which will contain the standard database attributes. The
+    /// embedded
+    /// `connection` and `private_connection` objects will contain the information needed to access the database
+    /// cluster.
+    /// For multi-node clusters, the `standby_connection` and `standby_private_connection` objects will contain the
+    /// information needed to connect to the cluster's standby node(s). The embedded `maintenance_window` object will
+    /// contain information about any scheduled maintenance for the database cluster.
     public func listClusters(
         tagName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseClusters {
-        return try await DatabasesMethods.databasesListClusters(
+        try await DatabasesMethods.databasesListClusters(
             config: config,
             tagName: tagName,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a database cluster with the selected engine, size, region, and node count. Supply `name`, `engine`,
-/// `num_nodes`, `size`, and `region`; use `backup_restore` to create a cluster from an existing backup. The new cluster
-/// starts with a `creating` status and changes to `online` when ready to receive traffic.
+    /// Creates a database cluster with the selected engine, size, region, and node count. Supply `name`, `engine`,
+    /// `num_nodes`, `size`, and `region`; use `backup_restore` to create a cluster from an existing backup. The new
+    /// cluster
+    /// starts with a `creating` status and changes to `online` when ready to receive traffic.
     ///
     /// To create a database cluster, send a POST request to `/v2/databases`. To see a list of options for each engine,
     /// such as available regions, size slugs, and versions, send a GET request to the `/v2/databases/options` endpoint.
@@ -58,38 +64,42 @@ public class DatabasesNamespace {
         options: DatabasesMethods.DatabasesCreateClusterOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseClusterResponse {
-        return try await DatabasesMethods.databasesCreateCluster(
+        try await DatabasesMethods.databasesCreateCluster(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// To show information about an existing database cluster, send a GET request to `/v2/databases/$DATABASE_ID`. The
-/// response will be a JSON object with a database key. This will be set to an object containing the standard database
-/// cluster attributes. The embedded `connection` and `private_connection` objects will contain the information needed
-/// to access the database cluster. For multi-node clusters, the `standby_connection` and `standby_private_connection`
-/// objects contain the information needed to connect to the cluster's standby node(s). The embedded maintenance_window
-/// object will contain information about any scheduled maintenance for the database cluster.
+    /// To show information about an existing database cluster, send a GET request to `/v2/databases/$DATABASE_ID`. The
+    /// response will be a JSON object with a database key. This will be set to an object containing the standard
+    /// database
+    /// cluster attributes. The embedded `connection` and `private_connection` objects will contain the information
+    /// needed
+    /// to access the database cluster. For multi-node clusters, the `standby_connection` and
+    /// `standby_private_connection`
+    /// objects contain the information needed to connect to the cluster's standby node(s). The embedded
+    /// maintenance_window
+    /// object will contain information about any scheduled maintenance for the database cluster.
     public func getCluster(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseClusterResponse {
-        return try await DatabasesMethods.databasesGetCluster(
+        try await DatabasesMethods.databasesGetCluster(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To destroy a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID`. A status of 204 will be
-/// given. This indicates that the request was processed successfully, but that no response body is needed.
+    /// To destroy a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID`. A status of 204 will be
+    /// given. This indicates that the request was processed successfully, but that no response body is needed.
     @discardableResult
     public func destroyCluster(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDestroyCluster(
+        try await DatabasesMethods.databasesDestroyCluster(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list all of the available backups of a PostgreSQL or MySQL database cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/backups`. **Note**: Backups are not supported for Caching or Valkey clusters. The
     /// result will be a JSON object with a `backups key`. This will be set to an array of backup objects, each of which
@@ -15,7 +15,7 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesListBackups(
+    static func databasesListBackups(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

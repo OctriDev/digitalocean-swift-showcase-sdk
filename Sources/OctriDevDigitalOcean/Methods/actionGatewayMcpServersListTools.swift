@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns every tool discovered on the server, sorted by name, with whether each is enabled. Tools that have since
     /// disappeared from the server stay listed.
     ///
     /// - Parameters:
     ///   - serverRef: Server identifier (`serverRef`) of one of your team's MCP
     ///     servers.
-    public static func mcpServersListTools(
+    static func mcpServersListTools(
         config: ClientConfig,
         serverRef: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension ActionGatewayMethods {
     ///   - userId: Required for a server registered with `credentialRefSource`
     ///     connection when a tool needs verification against the live server, which can
     ///     only be reached as a user who has authorized it. Ignored otherwise.
-    public static func mcpServersUpdateTools(
+    static func mcpServersUpdateTools(
         config: ClientConfig,
         serverRef: String,
         enabledToolSlugs: [String],
@@ -77,7 +77,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -90,7 +90,7 @@ struct McpServersUpdateToolsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabledToolSlugs, forKey: SdkCodingKey("enabledToolSlugs"))
-        try keyedContainer.encodeIfPresent(self.userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encode(enabledToolSlugs, forKey: SdkCodingKey("enabledToolSlugs"))
+        try keyedContainer.encodeIfPresent(userId, forKey: SdkCodingKey("user_id"))
     }
 }

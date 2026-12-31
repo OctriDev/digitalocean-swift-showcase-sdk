@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PartnerNetworkConnectMethods {
-    public struct PartnerAttachmentsCreateOptions: Codable {
+public extension PartnerNetworkConnectMethods {
+    struct PartnerAttachmentsCreateOptions: Codable {
         public var name: String
         public var connectionBandwidthInMbps: Int
         public var region: PartnerAttachmentWritableRegion
@@ -58,7 +58,7 @@ extension PartnerNetworkConnectMethods {
     ///   - parentUuid: Optional associated partner attachment UUID
     ///   - bgp: Optional BGP configurations
     ///   - redundancyZone: Optional redundancy zone for the partner attachment.
-    public static func partnerAttachmentsCreate(
+    static func partnerAttachmentsCreate(
         config: ClientConfig,
         options: PartnerAttachmentsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,7 @@ extension PartnerNetworkConnectMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -102,24 +102,24 @@ struct PartnerAttachmentsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.connectionBandwidthInMbps, forKey: SdkCodingKey("connection_bandwidth_in_mbps"))
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encode(self.naasProvider, forKey: SdkCodingKey("naas_provider"))
-        try keyedContainer.encode(self.vpcIds, forKey: SdkCodingKey("vpc_ids"))
-        try keyedContainer.encodeIfPresent(self.parentUuid, forKey: SdkCodingKey("parent_uuid"))
-        try keyedContainer.encodeIfPresent(self.bgp, forKey: SdkCodingKey("bgp"))
-        try keyedContainer.encodeIfPresent(self.redundancyZone, forKey: SdkCodingKey("redundancy_zone"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(connectionBandwidthInMbps, forKey: SdkCodingKey("connection_bandwidth_in_mbps"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(naasProvider, forKey: SdkCodingKey("naas_provider"))
+        try keyedContainer.encode(vpcIds, forKey: SdkCodingKey("vpc_ids"))
+        try keyedContainer.encodeIfPresent(parentUuid, forKey: SdkCodingKey("parent_uuid"))
+        try keyedContainer.encodeIfPresent(bgp, forKey: SdkCodingKey("bgp"))
+        try keyedContainer.encodeIfPresent(redundancyZone, forKey: SdkCodingKey("redundancy_zone"))
     }
 
     init(options: PartnerNetworkConnectMethods.PartnerAttachmentsCreateOptions) {
-        self.name = options.name
-        self.connectionBandwidthInMbps = options.connectionBandwidthInMbps
-        self.region = options.region
-        self.naasProvider = options.naasProvider
-        self.vpcIds = options.vpcIds
-        self.parentUuid = options.parentUuid
-        self.bgp = options.bgp
-        self.redundancyZone = options.redundancyZone
+        name = options.name
+        connectionBandwidthInMbps = options.connectionBandwidthInMbps
+        region = options.region
+        naasProvider = options.naasProvider
+        vpcIds = options.vpcIds
+        parentUuid = options.parentUuid
+        bgp = options.bgp
+        redundancyZone = options.redundancyZone
     }
 }

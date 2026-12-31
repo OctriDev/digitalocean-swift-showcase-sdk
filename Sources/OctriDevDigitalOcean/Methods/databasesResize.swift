@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To resize a database cluster, send a PUT request to `/v2/databases/$DATABASE_ID/resize`. The body of the request
     /// must specify both the size and num_nodes attributes. A successful request will receive a 202 Accepted status
     /// code with no body in response. Querying the database cluster will show that its status attribute will now be set
@@ -23,7 +23,7 @@ extension DatabasesMethods {
     ///   - storageSizeMib: Additional storage added to the cluster, in MiB. If null,
     ///     no additional storage is added to the cluster, beyond what is provided as a
     ///     base amount from the 'size' and any previously added additional storage.
-    public static func databasesUpdateClusterSize(
+    static func databasesUpdateClusterSize(
         config: ClientConfig,
         databaseClusterUuid: String,
         size: String,
@@ -52,7 +52,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -66,8 +66,8 @@ struct DatabasesUpdateClusterSizeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encode(self.numNodes, forKey: SdkCodingKey("num_nodes"))
-        try keyedContainer.encodeIfPresent(self.storageSizeMib, forKey: SdkCodingKey("storage_size_mib"))
+        try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encode(numNodes, forKey: SdkCodingKey("num_nodes"))
+        try keyedContainer.encodeIfPresent(storageSizeMib, forKey: SdkCodingKey("storage_size_mib"))
     }
 }

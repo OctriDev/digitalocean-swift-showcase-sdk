@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_evaluation_test_cases", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListEvaluationTestCases()
+            try await client.agentPlatformApi.genaiListEvaluationTestCases()
         }
     }
 }

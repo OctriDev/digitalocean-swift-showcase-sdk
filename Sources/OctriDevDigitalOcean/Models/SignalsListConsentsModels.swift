@@ -26,11 +26,11 @@ public struct ListConsents: Codable, SdkResource {
     }
 }
 
-extension ListConsents {
-    public init(from decoder: Decoder) throws {
+public extension ListConsents {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consents = try container.sdkDecodeRequired(.consents)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        consents = try container.sdkDecodeRequired(.consents)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 

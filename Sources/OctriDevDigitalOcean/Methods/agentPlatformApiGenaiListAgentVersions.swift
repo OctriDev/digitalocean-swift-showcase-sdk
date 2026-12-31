@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
     ///
     /// - Parameters:
     ///   - uuid: Agent uuid
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAgentVersions(
+    static func genaiListAgentVersions(
         config: ClientConfig,
         uuid: String,
         page: Int? = nil,
@@ -37,8 +37,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -48,7 +49,7 @@ extension AgentPlatformApiMethods {
     ///   - uuid: Agent unique identifier
     ///   - uuid2: Agent unique identifier
     ///   - versionHash: Unique identifier
-    public static func genaiRollbackToAgentVersion(
+    static func genaiRollbackToAgentVersion(
         config: ClientConfig,
         uuid: String,
         uuid2: String? = nil,
@@ -70,7 +71,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -83,7 +84,7 @@ struct GenaiRollbackToAgentVersionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
-        try keyedContainer.encodeIfPresent(self.versionHash, forKey: SdkCodingKey("version_hash"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(versionHash, forKey: SdkCodingKey("version_hash"))
     }
 }

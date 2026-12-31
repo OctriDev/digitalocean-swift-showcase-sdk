@@ -7,30 +7,30 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To show the credentials for all database clusters' metrics endpoints, send a GET request to
-/// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
-    public func getClusterMetricsCredentials(requestOptions: RequestOptions? = nil) async
+public extension DatabasesNamespace {
+    /// To show the credentials for all database clusters' metrics endpoints, send a GET request to
+    /// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
+    func getClusterMetricsCredentials(requestOptions: RequestOptions? = nil) async
         throws -> DatabaseMetricsAuth {
-        return try await DatabasesMethods.databasesGetClusterMetricsCredentials(
+        try await DatabasesMethods.databasesGetClusterMetricsCredentials(
             config: config,
             requestOptions: requestOptions
         )
     }
 
-/// Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to set the basic-auth
-/// username and password using `basic_auth_username` and `basic_auth_password`; the request body is optional. A
-/// successful request returns 204 with no response body.
+    /// Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to set the basic-auth
+    /// username and password using `basic_auth_username` and `basic_auth_password`; the request body is optional. A
+    /// successful request returns 204 with no response body.
     ///
     /// To update the credentials for all database clusters' metrics endpoints, send a PUT request to
     /// `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content status code with no body
     /// in response.
     @discardableResult
-    public func updateClusterMetricsCredentials(
+    func updateClusterMetricsCredentials(
         credentials: DatabasesBasicAuthCredentials? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateClusterMetricsCredentials(
+        try await DatabasesMethods.databasesUpdateClusterMetricsCredentials(
             config: config,
             credentials: credentials,
             requestOptions: requestOptions

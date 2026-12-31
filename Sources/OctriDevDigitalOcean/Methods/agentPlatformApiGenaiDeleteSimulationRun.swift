@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`. The run must be in
     /// a terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`, `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`,
     /// `SIMULATION_RUN_STATUS_FAILED`, or `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the
@@ -17,7 +17,7 @@ extension AgentPlatformApiMethods {
     ///   - runUuid: UUID of the simulation run to delete. The run must be in a
     ///     terminal status. For runs still in progress, cancel the run first, then
     ///     retry the delete.
-    public static func genaiDeleteSimulationRun(
+    static func genaiDeleteSimulationRun(
         config: ClientConfig,
         runUuid: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension AgentPlatformApiMethods {
     ///     `CreateSimulationRun` and listed via `ListSimulationRuns`. The run must be
     ///     in a non-terminal status; already-terminal runs return an error.
     ///   - runUuid2: UUID of the run to cancel.
-    public static func genaiPatchCancelSimulationRun(
+    static func genaiPatchCancelSimulationRun(
         config: ClientConfig,
         runUuid: String,
         runUuid2: String? = nil,
@@ -68,7 +68,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,6 +80,6 @@ struct GenaiPatchCancelSimulationRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.runUuid2, forKey: SdkCodingKey("run_uuid"))
+        try keyedContainer.encodeIfPresent(runUuid2, forKey: SdkCodingKey("run_uuid"))
     }
 }

@@ -40,13 +40,13 @@ public struct LogsinkVerbose: Codable {
     }
 }
 
-extension LogsinkVerbose {
-    public init(from decoder: Decoder) throws {
+public extension LogsinkVerbose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinkId = try container.sdkDecodeIfPresent(.sinkId)
-        self.sinkName = try container.sdkDecodeIfPresent(.sinkName)
-        self.sinkType = try container.sdkDecodeIfPresent(.sinkType)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        sinkId = try container.sdkDecodeIfPresent(.sinkId)
+        sinkName = try container.sdkDecodeIfPresent(.sinkName)
+        sinkType = try container.sdkDecodeIfPresent(.sinkType)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -76,12 +76,12 @@ public struct LogsinkCreate: Codable {
     }
 }
 
-extension LogsinkCreate {
-    public init(from decoder: Decoder) throws {
+public extension LogsinkCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinkName = try container.sdkDecodeIfPresent(.sinkName)
-        self.sinkType = try container.sdkDecodeIfPresent(.sinkType)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        sinkName = try container.sdkDecodeIfPresent(.sinkName)
+        sinkType = try container.sdkDecodeIfPresent(.sinkType)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -93,14 +93,11 @@ public indirect enum LogsinkCreateConfig {
 }
 
 extension LogsinkCreateConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -140,10 +137,18 @@ extension LogsinkCreateConfig {
 
 extension LogsinkCreateConfig {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self) { return .rsyslogLogsink(value) }
-        if let value = try? container.decode(ElasticsearchLogsink.self) { return .elasticsearchLogsink(value) }
-        if let value = try? container.decode(OpensearchLogsink.self) { return .opensearchLogsink(value) }
-        if let value = try? container.decode(DatadogLogsink.self) { return .datadogLogsink(value) }
+        if let value = try? container.decode(RsyslogLogsink.self) {
+            return .rsyslogLogsink(value)
+        }
+        if let value = try? container.decode(ElasticsearchLogsink.self) {
+            return .elasticsearchLogsink(value)
+        }
+        if let value = try? container.decode(OpensearchLogsink.self) {
+            return .opensearchLogsink(value)
+        }
+        if let value = try? container.decode(DatadogLogsink.self) {
+            return .datadogLogsink(value)
+        }
         return nil
     }
 }
@@ -156,14 +161,11 @@ public indirect enum LogsinkVerboseConfig {
 }
 
 extension LogsinkVerboseConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -203,10 +205,18 @@ extension LogsinkVerboseConfig {
 
 extension LogsinkVerboseConfig {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self) { return .rsyslogLogsink(value) }
-        if let value = try? container.decode(ElasticsearchLogsink.self) { return .elasticsearchLogsink(value) }
-        if let value = try? container.decode(OpensearchLogsink.self) { return .opensearchLogsink(value) }
-        if let value = try? container.decode(DatadogLogsink.self) { return .datadogLogsink(value) }
+        if let value = try? container.decode(RsyslogLogsink.self) {
+            return .rsyslogLogsink(value)
+        }
+        if let value = try? container.decode(ElasticsearchLogsink.self) {
+            return .elasticsearchLogsink(value)
+        }
+        if let value = try? container.decode(OpensearchLogsink.self) {
+            return .opensearchLogsink(value)
+        }
+        if let value = try? container.decode(DatadogLogsink.self) {
+            return .datadogLogsink(value)
+        }
         return nil
     }
 }

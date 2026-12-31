@@ -11,14 +11,11 @@ public indirect enum LoadBalancerCreate {
 }
 
 extension LoadBalancerCreate: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -39,11 +36,11 @@ extension LoadBalancerCreate: Codable {
 extension LoadBalancerCreate {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(LoadBalancerCreateAssignDropletsByID.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .loadBalancerCreateAssignDropletsById(value)
         }
         if let value = try? container.decode(LoadBalancerCreateAssignDropletsByTag.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .loadBalancerCreateAssignDropletsByTag(value)
         }
         return nil
@@ -55,12 +52,12 @@ extension LoadBalancerCreate {
         if let value = try? container.decode(
             LoadBalancerCreateAssignDropletsByID.self
         ) {
-            return             .loadBalancerCreateAssignDropletsById(value)
+            return .loadBalancerCreateAssignDropletsById(value)
         }
         if let value = try? container.decode(
             LoadBalancerCreateAssignDropletsByTag.self
         ) {
-            return             .loadBalancerCreateAssignDropletsByTag(value)
+            return .loadBalancerCreateAssignDropletsByTag(value)
         }
         return nil
     }
@@ -72,14 +69,11 @@ public indirect enum LoadBalancerUpdate {
 }
 
 extension LoadBalancerUpdate: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -100,11 +94,11 @@ extension LoadBalancerUpdate: Codable {
 extension LoadBalancerUpdate {
     static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
         if let value = try? container.decode(LoadBalancerUpdateAssignDropletsByID.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .loadBalancerUpdateAssignDropletsById(value)
         }
         if let value = try? container.decode(LoadBalancerUpdateAssignDropletsByTag.self),
-            sdkKeepsEveryKey(value, of: raw) {
+           sdkKeepsEveryKey(value, of: raw) {
             return .loadBalancerUpdateAssignDropletsByTag(value)
         }
         return nil
@@ -116,12 +110,12 @@ extension LoadBalancerUpdate {
         if let value = try? container.decode(
             LoadBalancerUpdateAssignDropletsByID.self
         ) {
-            return             .loadBalancerUpdateAssignDropletsById(value)
+            return .loadBalancerUpdateAssignDropletsById(value)
         }
         if let value = try? container.decode(
             LoadBalancerUpdateAssignDropletsByTag.self
         ) {
-            return             .loadBalancerUpdateAssignDropletsByTag(value)
+            return .loadBalancerUpdateAssignDropletsByTag(value)
         }
         return nil
     }
@@ -324,49 +318,49 @@ public struct LoadBalancerUpdateAssignDropletsByTag: Codable {
     }
 }
 
-extension LoadBalancerUpdateAssignDropletsByTag {
-    public init(from decoder: Decoder) throws {
+public extension LoadBalancerUpdateAssignDropletsByTag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tag = try container.sdkDecodeRequired(.tag)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.forwardingRules = try container.sdkDecodeRequired(.forwardingRules)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.ipv6 = try container.sdkDecodeIfPresent(.ipv6)
-        self.sizeUnit = try container.sdkDecodeIfPresent(.sizeUnit)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.algorithm = try container.sdkDecodeIfPresent(.algorithm)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.healthCheck = try container.sdkDecodeIfPresent(.healthCheck)
-        self.stickySessions = try container.sdkDecodeIfPresent(.stickySessions)
-        self.redirectHttpToHttps = try container.sdkDecodeIfPresent(.redirectHttpToHttps)
-        self.enableProxyProtocol = try container.sdkDecodeIfPresent(.enableProxyProtocol)
-        self.enableBackendKeepalive = try container.sdkDecodeIfPresent(.enableBackendKeepalive)
-        self.httpIdleTimeoutSeconds = try container.sdkDecodeIfPresent(.httpIdleTimeoutSeconds)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.disableLetsEncryptDnsRecords = try container.sdkDecodeIfPresent(.disableLetsEncryptDnsRecords)
-        self.firewall = try container.sdkDecodeIfPresent(.firewall)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.networkStack = try container.sdkDecodeIfPresent(.networkStack)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
-        self.glbSettings = try container.sdkDecodeIfPresent(.glbSettings)
-        self.targetLoadBalancerIds = try container.sdkDecodeIfPresent(.targetLoadBalancerIds)
-        self.tlsCipherPolicy = try container.sdkDecodeIfPresent(.tlsCipherPolicy)
+        tag = try container.sdkDecodeRequired(.tag)
+        region = try container.sdkDecodeRequired(.region)
+        forwardingRules = try container.sdkDecodeRequired(.forwardingRules)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        ipv6 = try container.sdkDecodeIfPresent(.ipv6)
+        sizeUnit = try container.sdkDecodeIfPresent(.sizeUnit)
+        size = try container.sdkDecodeIfPresent(.size)
+        algorithm = try container.sdkDecodeIfPresent(.algorithm)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        healthCheck = try container.sdkDecodeIfPresent(.healthCheck)
+        stickySessions = try container.sdkDecodeIfPresent(.stickySessions)
+        redirectHttpToHttps = try container.sdkDecodeIfPresent(.redirectHttpToHttps)
+        enableProxyProtocol = try container.sdkDecodeIfPresent(.enableProxyProtocol)
+        enableBackendKeepalive = try container.sdkDecodeIfPresent(.enableBackendKeepalive)
+        httpIdleTimeoutSeconds = try container.sdkDecodeIfPresent(.httpIdleTimeoutSeconds)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        disableLetsEncryptDnsRecords = try container.sdkDecodeIfPresent(.disableLetsEncryptDnsRecords)
+        firewall = try container.sdkDecodeIfPresent(.firewall)
+        network = try container.sdkDecodeIfPresent(.network)
+        networkStack = try container.sdkDecodeIfPresent(.networkStack)
+        type = try container.sdkDecodeIfPresent(.type)
+        domains = try container.sdkDecodeIfPresent(.domains)
+        glbSettings = try container.sdkDecodeIfPresent(.glbSettings)
+        targetLoadBalancerIds = try container.sdkDecodeIfPresent(.targetLoadBalancerIds)
+        tlsCipherPolicy = try container.sdkDecodeIfPresent(.tlsCipherPolicy)
         try sdkValidateConstraints()
     }
 }
 
 extension LoadBalancerUpdateAssignDropletsByTag {
     func sdkValidateConstraints() throws {
-            try validateItems("forwarding_rules", self.forwardingRules, min: 1, max: nil)
-        if let value = self.id {
+        try validateItems("forwarding_rules", forwardingRules, min: 1, max: nil)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.sizeUnit {
+        if let value = sizeUnit {
             try validateRange(
                 "size_unit",
                 Double(value),
@@ -377,10 +371,10 @@ extension LoadBalancerUpdateAssignDropletsByTag {
                 multipleOf: nil
             )
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.httpIdleTimeoutSeconds {
+        if let value = httpIdleTimeoutSeconds {
             try validateRange(
                 "http_idle_timeout_seconds",
                 Double(value),
@@ -391,10 +385,10 @@ extension LoadBalancerUpdateAssignDropletsByTag {
                 multipleOf: nil
             )
         }
-        if let value = self.vpcUuid {
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.subnetUuid {
+        if let value = subnetUuid {
             try sdkValidateUuid("subnet_uuid", value)
         }
     }

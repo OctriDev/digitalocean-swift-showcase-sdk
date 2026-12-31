@@ -64,17 +64,17 @@ public struct ApiEvaluationMetricResult: Codable {
     }
 }
 
-extension ApiEvaluationMetricResult {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationMetricResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
-        self.metricName = try container.sdkDecodeIfPresent(.metricName)
-        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
-        self.metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
-        self.numberValue = try container.sdkDecodeIfPresent(.numberValue)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.stringValue = try container.sdkDecodeIfPresent(.stringValue)
+        errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
+        metricName = try container.sdkDecodeIfPresent(.metricName)
+        metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
+        metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
+        numberValue = try container.sdkDecodeIfPresent(.numberValue)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        status = try container.sdkDecodeIfPresent(.status)
+        stringValue = try container.sdkDecodeIfPresent(.stringValue)
     }
 }
 
@@ -141,18 +141,18 @@ public struct ApiEvaluationDataset: Codable {
     }
 }
 
-extension ApiEvaluationDataset {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationDataset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.datasetName = try container.sdkDecodeIfPresent(.datasetName)
-        self.datasetParadigm = try container.sdkDecodeIfPresent(.datasetParadigm)
-        self.datasetType = try container.sdkDecodeIfPresent(.datasetType)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.fileSize = try container.sdkDecodeIfPresent(.fileSize)
-        self.hasGroundTruth = try container.sdkDecodeIfPresent(.hasGroundTruth)
-        self.rowCount = try container.sdkDecodeIfPresent(.rowCount)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        datasetName = try container.sdkDecodeIfPresent(.datasetName)
+        datasetParadigm = try container.sdkDecodeIfPresent(.datasetParadigm)
+        datasetType = try container.sdkDecodeIfPresent(.datasetType)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        fileSize = try container.sdkDecodeIfPresent(.fileSize)
+        hasGroundTruth = try container.sdkDecodeIfPresent(.hasGroundTruth)
+        rowCount = try container.sdkDecodeIfPresent(.rowCount)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

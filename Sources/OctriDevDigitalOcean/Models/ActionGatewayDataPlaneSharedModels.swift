@@ -11,14 +11,11 @@ public indirect enum Forbidden {
 }
 
 extension Forbidden: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -50,8 +47,12 @@ extension Forbidden {
 
 extension Forbidden {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ToolResultError.self) { return .toolResultError(value) }
-        if let value = try? container.decode(ApiError.self) { return .apiError(value) }
+        if let value = try? container.decode(ToolResultError.self) {
+            return .toolResultError(value)
+        }
+        if let value = try? container.decode(ApiError.self) {
+            return .apiError(value)
+        }
         return nil
     }
 }
@@ -80,12 +81,12 @@ public struct ToolResultError: Codable {
     }
 }
 
-extension ToolResultError {
-    public init(from decoder: Decoder) throws {
+public extension ToolResultError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
+        status = try container.sdkDecodeRequired(.status)
         self.error = try container.sdkDecodeRequired(.error)
-        self.callId = try container.sdkDecodeRequired(.callId)
+        callId = try container.sdkDecodeRequired(.callId)
     }
 }
 
@@ -104,10 +105,10 @@ public struct ApprovalDecision: Codable {
     }
 }
 
-extension ApprovalDecision {
-    public init(from decoder: Decoder) throws {
+public extension ApprovalDecision {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.decision = try container.sdkDecodeRequired(.decision)
+        decision = try container.sdkDecodeRequired(.decision)
     }
 }
 
@@ -160,14 +161,14 @@ public struct ToolResult: Codable {
     }
 }
 
-extension ToolResult {
-    public init(from decoder: Decoder) throws {
+public extension ToolResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        status = try container.sdkDecodeRequired(.status)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }
 
@@ -193,25 +194,25 @@ public struct ErrorEnvelope: Codable {
     }
 
     public init(
-        `class`: ErrorEnvelopeClass? = nil,
+        class: ErrorEnvelopeClass? = nil,
         message: String? = nil,
         retriable: Bool? = nil,
         recoveryHint: ErrorEnvelopeRecoveryHint? = nil
     ) {
-        self.`class` = `class`
+        self.class = `class`
         self.message = message
         self.retriable = retriable
         self.recoveryHint = recoveryHint
     }
 }
 
-extension ErrorEnvelope {
-    public init(from decoder: Decoder) throws {
+public extension ErrorEnvelope {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`class` = try container.sdkDecodeIfPresent(.`class`)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.retriable = try container.sdkDecodeIfPresent(.retriable)
-        self.recoveryHint = try container.sdkDecodeIfPresent(.recoveryHint)
+        self.class = try container.sdkDecodeIfPresent(.class)
+        message = try container.sdkDecodeIfPresent(.message)
+        retriable = try container.sdkDecodeIfPresent(.retriable)
+        recoveryHint = try container.sdkDecodeIfPresent(.recoveryHint)
     }
 }
 
@@ -244,13 +245,13 @@ public struct ApprovalDecisionResponse: Codable, SdkResource {
     }
 }
 
-extension ApprovalDecisionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ApprovalDecisionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }

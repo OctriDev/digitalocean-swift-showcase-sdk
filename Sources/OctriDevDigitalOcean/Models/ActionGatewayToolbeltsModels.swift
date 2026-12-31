@@ -24,11 +24,11 @@ public struct ToolbeltsResponse: Codable, SdkResource {
     }
 }
 
-extension ToolbeltsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolbelts = try container.sdkDecodeIfPresent(.toolbelts)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        toolbelts = try container.sdkDecodeIfPresent(.toolbelts)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 

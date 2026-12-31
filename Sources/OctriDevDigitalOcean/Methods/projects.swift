@@ -9,23 +9,23 @@ import Foundation
 
 public enum ProjectsMethods {}
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// To list all your projects, send a GET request to `/v2/projects`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func projectsList(
+    static func projectsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ProjectsList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -40,7 +40,8 @@ extension ProjectsMethods {
             decoder: .json,
             operationId: "projects_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

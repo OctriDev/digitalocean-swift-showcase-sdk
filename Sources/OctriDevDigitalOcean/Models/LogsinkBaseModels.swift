@@ -30,12 +30,12 @@ public struct LogsinkBaseVerbose: Codable {
     }
 }
 
-extension LogsinkBaseVerbose {
-    public init(from decoder: Decoder) throws {
+public extension LogsinkBaseVerbose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinkId = try container.sdkDecodeIfPresent(.sinkId)
-        self.sinkName = try container.sdkDecodeIfPresent(.sinkName)
-        self.sinkType = try container.sdkDecodeIfPresent(.sinkType)
+        sinkId = try container.sdkDecodeIfPresent(.sinkId)
+        sinkName = try container.sdkDecodeIfPresent(.sinkName)
+        sinkType = try container.sdkDecodeIfPresent(.sinkType)
     }
 }
 
@@ -62,11 +62,11 @@ public struct LogsinkBase: Codable {
     }
 }
 
-extension LogsinkBase {
-    public init(from decoder: Decoder) throws {
+public extension LogsinkBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinkName = try container.sdkDecodeIfPresent(.sinkName)
-        self.sinkType = try container.sdkDecodeIfPresent(.sinkType)
+        sinkName = try container.sdkDecodeIfPresent(.sinkName)
+        sinkType = try container.sdkDecodeIfPresent(.sinkType)
     }
 }
 

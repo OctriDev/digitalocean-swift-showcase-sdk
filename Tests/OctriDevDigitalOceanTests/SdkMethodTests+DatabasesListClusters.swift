@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_list_clusters")
         let actual = try await client.databases.listClusters(
-                    tagName: "production"
-                )
+            tagName: "production"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_list_clusters", "401")
         await example.expectError(401) {
-        try await client.databases.listClusters(
-                    tagName: "production"
-                )
+            try await client.databases.listClusters(
+                tagName: "production"
+            )
         }
     }
 }

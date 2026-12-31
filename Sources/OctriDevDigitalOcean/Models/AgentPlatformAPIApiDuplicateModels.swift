@@ -20,10 +20,10 @@ public struct ApiDuplicateScenarioSetInputPublic: Codable {
     }
 }
 
-extension ApiDuplicateScenarioSetInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiDuplicateScenarioSetInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
+        scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
     }
 }
 
@@ -42,9 +42,9 @@ public struct ApiDuplicateScenarioSetOutput: Codable, SdkResource {
     }
 }
 
-extension ApiDuplicateScenarioSetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDuplicateScenarioSetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
+        scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
     }
 }

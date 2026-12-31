@@ -27,10 +27,10 @@ public struct ApiSimulationEvaluationConfig: Codable {
     }
 }
 
-extension ApiSimulationEvaluationConfig {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationEvaluationConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricUuids = try container.sdkDecodeIfPresent(.metricUuids)
-        self.starMetric = try container.sdkDecodeIfPresent(.starMetric)
+        metricUuids = try container.sdkDecodeIfPresent(.metricUuids)
+        starMetric = try container.sdkDecodeIfPresent(.starMetric)
     }
 }

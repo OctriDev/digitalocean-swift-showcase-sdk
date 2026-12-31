@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LoadBalancersMethods {
+public extension LoadBalancersMethods {
     /// Replaces the settings for a load balancer. Send a full representation, including existing attributes you want to
     /// retain; any omitted attribute is reset to its default value. Choose either `droplet_ids` or `tag` to assign
     /// Droplets, and include `region` and `forwarding_rules`.
@@ -19,7 +19,7 @@ extension LoadBalancersMethods {
     ///
     /// - Parameters:
     ///   - lbId: A unique identifier for a load balancer.
-    public static func loadBalancersUpdate(
+    static func loadBalancersUpdate(
         config: ClientConfig,
         lbId: String,
         body: LoadBalancerUpdateRequest,
@@ -29,7 +29,7 @@ extension LoadBalancersMethods {
             "PUT",
             ["/v2/load_balancers/", sdkPathParameter("lb_id", lbId)].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "loadBalancers_update",
             options: requestOptions,
@@ -38,7 +38,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension LoadBalancersMethods {
     ///
     /// - Parameters:
     ///   - lbId: A unique identifier for a load balancer.
-    public static func loadBalancersDelete(
+    static func loadBalancersDelete(
         config: ClientConfig,
         lbId: String,
         requestOptions: RequestOptions? = nil
@@ -67,7 +67,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

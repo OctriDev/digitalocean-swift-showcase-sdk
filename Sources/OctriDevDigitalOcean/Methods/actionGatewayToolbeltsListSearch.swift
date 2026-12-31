@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively,
     /// sorted by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
     ///
@@ -19,7 +19,7 @@ extension ActionGatewayMethods {
     ///     values are rejected with 400.
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same query and status; otherwise the request is rejected with 400.
-    public static func toolbeltsListSearch(
+    static func toolbeltsListSearch(
         config: ClientConfig,
         query: String? = nil,
         status: ToolbeltsListStatus? = nil,
@@ -27,7 +27,7 @@ extension ActionGatewayMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchToolbeltsResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 100)
         }
 
@@ -49,8 +49,9 @@ extension ActionGatewayMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension ActionGatewayMethods {
     ///     values are rejected with 400.
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same query and status; otherwise the request is rejected with 400.
-    public static func toolbeltsListSearchPaginated(
+    static func toolbeltsListSearchPaginated(
         config: ClientConfig,
         query: String? = nil,
         status: ToolbeltsListStatus? = nil,
@@ -85,13 +86,13 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ToolbeltsListSearchPage {
+    struct ToolbeltsListSearchPage {
         public let data: SearchToolbeltsResponse
         public let items: [ToolbeltSummary]
         public let hasMore: Bool
     }
 
-    public static func toolbeltsListSearchPages(
+    static func toolbeltsListSearchPages(
         config: ClientConfig,
         query: String? = nil,
         status: ToolbeltsListStatus? = nil,
@@ -99,7 +100,7 @@ extension ActionGatewayMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ToolbeltsListSearchPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await toolbeltsListSearch(
@@ -111,11 +112,17 @@ extension ActionGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.toolbelts ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(ToolbeltsListSearchPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetDoSettings(
+    static func databasesGetDoSettings(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - doSettings: DigitalOcean-specific settings for the database cluster.
-    public static func databasesUpdateDoSettings(
+    static func databasesUpdateDoSettings(
         config: ClientConfig,
         databaseClusterUuid: String,
         doSettings: DoSettings,
@@ -74,7 +74,7 @@ extension DatabasesMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -86,6 +86,6 @@ struct DatabasesUpdateDoSettingsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.doSettings, forKey: SdkCodingKey("do_settings"))
+        try keyedContainer.encode(doSettings, forKey: SdkCodingKey("do_settings"))
     }
 }

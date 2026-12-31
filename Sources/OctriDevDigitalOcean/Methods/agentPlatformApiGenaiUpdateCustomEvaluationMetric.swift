@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid` to identify the
     /// metric and provide the metric fields you want to update. The update issues a new metric UUID.
     ///
@@ -25,7 +25,7 @@ extension AgentPlatformApiMethods {
     ///     field.
     ///   - metricUuid2: Optional `string` value serialized in the `metric_uuid` wire
     ///     field.
-    public static func genaiUpdateCustomEvaluationMetric(
+    static func genaiUpdateCustomEvaluationMetric(
         config: ClientConfig,
         metricUuid: String,
         config2: ApiCustomEvaluationMetricConfig? = nil,
@@ -54,7 +54,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -65,7 +65,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - metricUuid: UUID of the custom metric to delete.
-    public static func genaiDeleteCustomEvaluationMetric(
+    static func genaiDeleteCustomEvaluationMetric(
         config: ClientConfig,
         metricUuid: String,
         requestOptions: RequestOptions? = nil
@@ -82,7 +82,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -97,9 +97,9 @@ struct GenaiUpdateCustomEvaluationMetricRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.metricName, forKey: SdkCodingKey("metric_name"))
-        try keyedContainer.encodeIfPresent(self.metricUuid2, forKey: SdkCodingKey("metric_uuid"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(metricName, forKey: SdkCodingKey("metric_name"))
+        try keyedContainer.encodeIfPresent(metricUuid2, forKey: SdkCodingKey("metric_uuid"))
     }
 }

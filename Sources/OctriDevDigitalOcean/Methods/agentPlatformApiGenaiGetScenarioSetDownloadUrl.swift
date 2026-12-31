@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To retrieve a presigned download URL for a scenario set file, send a GET request to
     /// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/download_url`.
     ///
     /// - Parameters:
     ///   - scenarioSetUuid: UUID of the scenario set.
-    public static func genaiGetScenarioSetDownloadUrl(
+    static func genaiGetScenarioSetDownloadUrl(
         config: ClientConfig,
         scenarioSetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -23,7 +23,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/scenario_sets/",
                 sdkPathParameter("scenario_set_uuid", scenarioSetUuid),
-                "/download_url"
+                "/download_url",
             ].joined(),
             config: config,
             decoder: .json,
@@ -34,7 +34,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - scenarioSetUuid: UUID of the scenario set to duplicate.
     ///   - scenarioSetUuid2: UUID of the scenario set to duplicate.
-    public static func genaiCreateDuplicateScenarioSet(
+    static func genaiCreateDuplicateScenarioSet(
         config: ClientConfig,
         scenarioSetUuid: String,
         scenarioSetUuid2: String? = nil,
@@ -60,7 +60,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/scenario_sets/",
                 sdkPathParameter("scenario_set_uuid", scenarioSetUuid),
-                "/duplicate"
+                "/duplicate",
             ].joined(),
             config: config,
             body: requestBody,
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -84,6 +84,6 @@ struct GenaiCreateDuplicateScenarioSetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.scenarioSetUuid2, forKey: SdkCodingKey("scenario_set_uuid"))
+        try keyedContainer.encodeIfPresent(scenarioSetUuid2, forKey: SdkCodingKey("scenario_set_uuid"))
     }
 }

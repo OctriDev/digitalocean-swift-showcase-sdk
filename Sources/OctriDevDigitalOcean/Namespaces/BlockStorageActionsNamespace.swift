@@ -13,9 +13,10 @@ public class BlockStorageActionsNamespace {
         self.config = config
     }
 
-/// Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or `detach`
-/// and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to paginate the
-/// results.
+    /// Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or
+    /// `detach`
+    /// and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to paginate the
+    /// results.
     ///
     /// To initiate an action on a block storage volume by Name, send a POST request to `~/v2/volumes/actions`. The body
     /// should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume to a
@@ -37,7 +38,7 @@ public class BlockStorageActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActionResponse {
-        return try await BlockStorageActionsMethods.volumeActionsPost(
+        try await BlockStorageActionsMethods.volumeActionsPost(
             config: config,
             body: body,
             perPage: perPage,
@@ -46,14 +47,15 @@ public class BlockStorageActionsNamespace {
         )
     }
 
-/// To retrieve all actions that have been executed on a volume, send a GET request to `/v2/volumes/$VOLUME_ID/actions`.
+    /// To retrieve all actions that have been executed on a volume, send a GET request to
+    /// `/v2/volumes/$VOLUME_ID/actions`.
     public func volumeActionsList(
         volumeId: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActions {
-        return try await BlockStorageActionsMethods.volumeActionsList(
+        try await BlockStorageActionsMethods.volumeActionsList(
             config: config,
             volumeId: volumeId,
             perPage: perPage,
@@ -62,9 +64,10 @@ public class BlockStorageActionsNamespace {
         )
     }
 
-/// Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the action to
-/// perform and provide the corresponding Droplet or size details, along with the volume's region. Use `page` and
-/// `per_page` to paginate the results.
+    /// Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the
+    /// action to
+    /// perform and provide the corresponding Droplet or size details, along with the volume's region. Use `page` and
+    /// `per_page` to paginate the results.
     ///
     /// To initiate an action on a block storage volume by Id, send a POST request to `~/v2/volumes/$VOLUME_ID/actions`.
     /// The body should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume
@@ -90,7 +93,7 @@ public class BlockStorageActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActionResponse {
-        return try await BlockStorageActionsMethods.volumeActionsPostById(
+        try await BlockStorageActionsMethods.volumeActionsPostById(
             config: config,
             volumeId: volumeId,
             body: body,
@@ -100,7 +103,7 @@ public class BlockStorageActionsNamespace {
         )
     }
 
-/// To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
+    /// To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
     public func volumeActionsGet(
         volumeId: String,
         actionId: Int,
@@ -108,7 +111,7 @@ public class BlockStorageActionsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActionResponse {
-        return try await BlockStorageActionsMethods.volumeActionsGet(
+        try await BlockStorageActionsMethods.volumeActionsGet(
             config: config,
             volumeId: volumeId,
             actionId: actionId,

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted by tool slug. An
     /// unknown provider returns an empty page.
     ///
@@ -20,7 +20,7 @@ extension ActionGatewayMethods {
     ///   - perPage: Page size. Defaults to 20; values above 100 are capped at 100.
     ///   - search: Restricts tools whose slug, name, title, description, provider, or
     ///     category contains this value, case-insensitively, within the provider only.
-    public static func toolbeltsListProviderTools(
+    static func toolbeltsListProviderTools(
         config: ClientConfig,
         name: String,
         provider: String,
@@ -32,15 +32,15 @@ extension ActionGatewayMethods {
     ) async throws -> ListToolbeltProviderToolsResponse {
         try sdkValidatePattern("name", name, #"^[a-z][a-z0-9_-]{0,63}$"#)
 
-        if let version = version {
+        if let version {
             try sdkValidatePattern("version", version, #"^[0-9]+$"#)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -51,7 +51,7 @@ extension ActionGatewayMethods {
                 sdkPathParameter("name", name),
                 "/providers/",
                 sdkPathParameter("provider", provider),
-                "/tools"
+                "/tools",
             ].joined(),
             config: config,
             query: [
@@ -69,8 +69,9 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

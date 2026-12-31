@@ -7,34 +7,35 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// Shows configuration parameters for an existing database cluster by sending a GET request to
-/// `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which is set to an object
-/// containing any database configuration parameters.
-    public func getConfig(
+public extension DatabasesNamespace {
+    /// Shows configuration parameters for an existing database cluster by sending a GET request to
+    /// `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which is set to an
+    /// object
+    /// containing any database configuration parameters.
+    func getConfig(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseConfigResponse {
-        return try await DatabasesMethods.databasesGetConfig(
+        try await DatabasesMethods.databasesGetConfig(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// Updates configuration settings for an existing database cluster. Supply `config` with the settings you want to
-/// change; the available settings depend on the cluster's database engine. Use the cluster's UUID to target the
-/// configuration.
+    /// Updates configuration settings for an existing database cluster. Supply `config` with the settings you want to
+    /// change; the available settings depend on the cluster's database engine. Use the cluster's UUID to target the
+    /// configuration.
     ///
     /// To update the configuration for an existing database cluster, send a PATCH request to
     /// `/v2/databases/$DATABASE_ID/config`.
     @discardableResult
-    public func patchConfig(
+    func patchConfig(
         databaseClusterUuid: String,
         config: DatabaseConfigConfig? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesPatchConfig(
+        try await DatabasesMethods.databasesPatchConfig(
             config: self.config,
             databaseClusterUuid: databaseClusterUuid,
             config2: config,

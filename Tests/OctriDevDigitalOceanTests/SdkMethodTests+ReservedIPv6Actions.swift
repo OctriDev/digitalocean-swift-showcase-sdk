@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reservedIPv6Actions_post")
         let actual = try await client.reservedIPv6Actions.post(
-                    reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e",
-                    body: example.argument("body")
-                )
+            reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPv6Actions_post", "401")
         await example.expectError(401) {
-        try await client.reservedIPv6Actions.post(
-                    reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e",
-                    body: example.argument("body")
-                )
+            try await client.reservedIPv6Actions.post(
+                reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e",
+                body: example.argument("body")
+            )
         }
     }
 }

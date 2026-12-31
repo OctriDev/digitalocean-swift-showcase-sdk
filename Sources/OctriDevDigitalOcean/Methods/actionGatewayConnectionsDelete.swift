@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Marks the connection revoked and returns it; for an OAuth connection, its stored tokens are deleted first.
     /// Creating a connection for the same provider and `user_id` later reuses the same ID. Only the user who created
     /// the connection can delete it; for anyone else it is 404.
     ///
     /// - Parameters:
     ///   - id: Connection ID.
-    public static func connectionsDelete(
+    static func connectionsDelete(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

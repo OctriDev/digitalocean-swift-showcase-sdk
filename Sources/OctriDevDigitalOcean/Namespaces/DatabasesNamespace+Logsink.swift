@@ -7,32 +7,34 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To list logsinks for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink`.
-    public func listLogsink(
+public extension DatabasesNamespace {
+    /// To list logsinks for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink`.
+    func listLogsink(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Logsinks {
-        return try await DatabasesMethods.databasesListLogsink(
+        try await DatabasesMethods.databasesListLogsink(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// Creates a logsink for a database cluster to configure log delivery to an external destination. Provide `sink_name`,
-/// `sink_type`, and `config` to specify the logsink and its destination settings. A 201 response returns the created
-/// logsink.
+    /// Creates a logsink for a database cluster to configure log delivery to an external destination. Provide
+    /// `sink_name`,
+    /// `sink_type`, and `config` to specify the logsink and its destination settings. A 201 response returns the
+    /// created
+    /// logsink.
     ///
     /// To create logsink for a database cluster, send a POST request to `/v2/databases/$DATABASE_ID/logsink`.
-    public func createLogsink(
+    func createLogsink(
         databaseClusterUuid: String,
         sinkName: String,
         sinkType: DatabasesCreateLogsinkRequestBodySinkType,
         config: DatabasesCreateLogsinkRequestBodyConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> Logsink {
-        return try await DatabasesMethods.databasesCreateLogsink(
+        try await DatabasesMethods.databasesCreateLogsink(
             config: self.config,
             databaseClusterUuid: databaseClusterUuid,
             sinkName: sinkName,
@@ -42,13 +44,13 @@ extension DatabasesNamespace {
         )
     }
 
-/// To get a logsink for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
-    public func getLogsink(
+    /// To get a logsink for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
+    func getLogsink(
         databaseClusterUuid: String,
         logsinkId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> LogsinkSchema {
-        return try await DatabasesMethods.databasesGetLogsink(
+        try await DatabasesMethods.databasesGetLogsink(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             logsinkId: logsinkId,
@@ -56,20 +58,22 @@ extension DatabasesNamespace {
         )
     }
 
-/// Replaces the configuration for a logsink attached to a database cluster. Provide the cluster UUID and logsink ID in
-/// the path, and submit a `config` object matching the selected sink type. A 200 response confirms the update and has
-/// an empty body.
+    /// Replaces the configuration for a logsink attached to a database cluster. Provide the cluster UUID and logsink ID
+    /// in
+    /// the path, and submit a `config` object matching the selected sink type. A 200 response confirms the update and
+    /// has
+    /// an empty body.
     ///
     /// To update a logsink for a database cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
     @discardableResult
-    public func updateLogsink(
+    func updateLogsink(
         databaseClusterUuid: String,
         logsinkId: String,
         config: LogsinkUpdateConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateLogsink(
+        try await DatabasesMethods.databasesUpdateLogsink(
             config: self.config,
             databaseClusterUuid: databaseClusterUuid,
             logsinkId: logsinkId,
@@ -78,15 +82,15 @@ extension DatabasesNamespace {
         )
     }
 
-/// To delete a logsink for a database cluster, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
+    /// To delete a logsink for a database cluster, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
     @discardableResult
-    public func deleteLogsink(
+    func deleteLogsink(
         databaseClusterUuid: String,
         logsinkId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDeleteLogsink(
+        try await DatabasesMethods.databasesDeleteLogsink(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             logsinkId: logsinkId,

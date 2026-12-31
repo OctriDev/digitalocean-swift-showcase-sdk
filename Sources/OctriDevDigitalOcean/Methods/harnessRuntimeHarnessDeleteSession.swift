@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Persistent workspace contents are retained per tenant policy. Returns 204 No Content on success.
     ///
     /// - Parameters:
     ///   - sessionId: The session UUID.
     ///   - xDeviceUuid: Optional hardware device id forwarded by doctl. Recorded on
     ///     the session row as the device that performed the destroy.
-    public static func harnessDeleteSession(
+    static func harnessDeleteSession(
         config: ClientConfig,
         sessionId: String,
         xDeviceUuid: String? = nil,
@@ -37,8 +37,9 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -46,7 +47,7 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - sessionId: The session UUID.
-    public static func harnessGetSession(
+    static func harnessGetSession(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -65,7 +66,7 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

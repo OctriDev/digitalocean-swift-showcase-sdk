@@ -9,23 +9,23 @@ import Foundation
 
 public enum KubernetesMethods {}
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func kubernetesListClusters(
+    static func kubernetesListClusters(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllClusters {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -40,7 +40,8 @@ extension KubernetesMethods {
             decoder: .json,
             operationId: "kubernetes_list_clusters",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

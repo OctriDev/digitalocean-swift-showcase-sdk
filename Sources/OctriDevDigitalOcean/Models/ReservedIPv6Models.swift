@@ -11,7 +11,6 @@ public indirect enum ReservedIpv6Droplet {
 }
 
 extension ReservedIpv6Droplet: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -40,7 +39,6 @@ public indirect enum ReservedIpv6ListReservedIpv6sItemDroplet {
 }
 
 extension ReservedIpv6ListReservedIpv6sItemDroplet: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -92,13 +90,13 @@ public struct ReservedIpv6CreateResponseReservedIpv6: Codable {
     }
 }
 
-extension ReservedIpv6CreateResponseReservedIpv6 {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6CreateResponseReservedIpv6 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        self.reservedAt = try container.sdkDecodeIfPresent(.reservedAt)
-        if let value = self.reservedAt {
+        ip = try container.sdkDecodeIfPresent(.ip)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        reservedAt = try container.sdkDecodeIfPresent(.reservedAt)
+        if let value = reservedAt {
             try sdkValidateDateTime("reserved_at", sdkWireString(value))
         }
     }
@@ -119,10 +117,10 @@ public struct ReservedIpv6Response: Codable, SdkResource {
     }
 }
 
-extension ReservedIpv6Response {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6Response {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reservedIpv6 = try container.sdkDecodeIfPresent(.reservedIpv6)
+        reservedIpv6 = try container.sdkDecodeIfPresent(.reservedIpv6)
     }
 }
 
@@ -140,10 +138,10 @@ public struct ReservedIpv6List: Codable {
     }
 }
 
-extension ReservedIpv6List {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6List {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reservedIpv6s = try container.sdkDecodeIfPresent(.reservedIpv6s)
+        reservedIpv6s = try container.sdkDecodeIfPresent(.reservedIpv6s)
     }
 }
 
@@ -162,10 +160,10 @@ public struct ReservedIpv6CreateResponse: Codable, SdkResource {
     }
 }
 
-extension ReservedIpv6CreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6CreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reservedIpv6 = try container.sdkDecodeIfPresent(.reservedIpv6)
+        reservedIpv6 = try container.sdkDecodeIfPresent(.reservedIpv6)
     }
 }
 
@@ -207,14 +205,14 @@ public struct ReservedIpv6ListReservedIpv6sItem: Codable {
     }
 }
 
-extension ReservedIpv6ListReservedIpv6sItem {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6ListReservedIpv6sItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        self.reservedAt = try container.sdkDecodeIfPresent(.reservedAt)
-        self.droplet = try container.sdkDecodeIfPresent(.droplet)
-        if let value = self.reservedAt {
+        ip = try container.sdkDecodeIfPresent(.ip)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        reservedAt = try container.sdkDecodeIfPresent(.reservedAt)
+        droplet = try container.sdkDecodeIfPresent(.droplet)
+        if let value = reservedAt {
             try sdkValidateDateTime("reserved_at", sdkWireString(value))
         }
     }
@@ -243,12 +241,12 @@ public struct ReservedIPv6ListResponse: Codable, SdkResource {
     }
 }
 
-extension ReservedIPv6ListResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIPv6ListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.reservedIpv6s = try container.sdkDecodeIfPresent(.reservedIpv6s)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        reservedIpv6s = try container.sdkDecodeIfPresent(.reservedIpv6s)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -267,10 +265,10 @@ public struct ReservedIpv6Create: Codable {
     }
 }
 
-extension ReservedIpv6Create {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6Create {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regionSlug = try container.sdkDecodeRequired(.regionSlug)
+        regionSlug = try container.sdkDecodeRequired(.regionSlug)
     }
 }
 
@@ -312,14 +310,14 @@ public struct ReservedIpv6: Codable {
     }
 }
 
-extension ReservedIpv6 {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
-        self.reservedAt = try container.sdkDecodeIfPresent(.reservedAt)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        self.droplet = try container.sdkDecodeIfPresent(.droplet)
-        if let value = self.reservedAt {
+        ip = try container.sdkDecodeIfPresent(.ip)
+        reservedAt = try container.sdkDecodeIfPresent(.reservedAt)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        droplet = try container.sdkDecodeIfPresent(.droplet)
+        if let value = reservedAt {
             try sdkValidateDateTime("reserved_at", sdkWireString(value))
         }
     }

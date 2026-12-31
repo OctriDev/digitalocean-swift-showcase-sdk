@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To create a notification channel, send a POST request to `/v2/insights/notification-channels` with a `name` and
     /// exactly one of `email`, `slack`, or `webhook`. Email recipients must be verified team member addresses. Webhook
     /// URLs must use HTTPS. Secret fields (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads
@@ -28,7 +28,7 @@ extension InsightsMethods {
     ///     `bearer_token.token`, `signature.secret`) are write-only: send the full
     ///     value to set or rotate. Omit a secret field on update to keep the existing
     ///     value. Responses return nested `*_status` objects instead of secret values.
-    public static func insightsCreateNotificationChannel(
+    static func insightsCreateNotificationChannel(
         config: ClientConfig,
         name: String,
         email: EmailNotificationConfig? = nil,
@@ -56,7 +56,7 @@ extension InsightsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,9 +71,9 @@ struct InsightsCreateNotificationChannelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.email, forKey: SdkCodingKey("email"))
-        try keyedContainer.encodeIfPresent(self.slack, forKey: SdkCodingKey("slack"))
-        try keyedContainer.encodeIfPresent(self.webhook, forKey: SdkCodingKey("webhook"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(email, forKey: SdkCodingKey("email"))
+        try keyedContainer.encodeIfPresent(slack, forKey: SdkCodingKey("slack"))
+        try keyedContainer.encodeIfPresent(webhook, forKey: SdkCodingKey("webhook"))
     }
 }

@@ -20,10 +20,10 @@ public struct ApiCreateAgentAPIKeyOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCreateAgentAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateAgentAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }
 
@@ -47,10 +47,10 @@ public struct ApiCreateAgentAPIKeyInputPublic: Codable {
     }
 }
 
-extension ApiCreateAgentAPIKeyInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateAgentAPIKeyInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }

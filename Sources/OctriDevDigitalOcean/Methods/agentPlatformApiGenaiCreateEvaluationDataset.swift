@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the dataset row format
     /// and `dataset_type` to identify its type; both fields have defaults when omitted. Include `file_upload_dataset`
     /// to associate an uploaded file with the dataset.
@@ -22,7 +22,7 @@ extension AgentPlatformApiMethods {
     ///     wire field.
     ///   - fileUploadDataset: File to upload as data source for knowledge base.
     ///   - name: The name of the agent evaluation dataset.
-    public static func genaiCreateEvaluationDataset(
+    static func genaiCreateEvaluationDataset(
         config: ClientConfig,
         datasetParadigm: ApiEvaluationDatasetParadigm? = nil,
         datasetType: ApiEvaluationDatasetType? = nil,
@@ -50,7 +50,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - files: A list of files to generate presigned URLs for.
-    public static func genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+    static func genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         config: ClientConfig,
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -96,10 +96,10 @@ struct GenaiCreateEvaluationDatasetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.datasetParadigm, forKey: SdkCodingKey("dataset_paradigm"))
-        try keyedContainer.encodeIfPresent(self.datasetType, forKey: SdkCodingKey("dataset_type"))
-        try keyedContainer.encodeIfPresent(self.fileUploadDataset, forKey: SdkCodingKey("file_upload_dataset"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(datasetParadigm, forKey: SdkCodingKey("dataset_paradigm"))
+        try keyedContainer.encodeIfPresent(datasetType, forKey: SdkCodingKey("dataset_type"))
+        try keyedContainer.encodeIfPresent(fileUploadDataset, forKey: SdkCodingKey("file_upload_dataset"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }
 
@@ -108,6 +108,6 @@ struct GenaiCreateEvaluationDatasetFileUploadPresignedUrlsRequestBody: Encodable
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
     }
 }

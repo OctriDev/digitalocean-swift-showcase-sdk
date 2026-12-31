@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// To delete a container repository including all of its tags, send a DELETE request to
     /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME`. A successful request will receive a 204 status
     /// code with no body in response. This indicates that the request was processed successfully.
@@ -16,7 +16,7 @@ extension ContainerRegistriesMethods {
     ///   - registryName: The name of a container registry.
     ///   - repositoryName: The name of a container registry repository. If the name
     ///     contains `/` characters, they must be URL-encoded, e.g. `%2F`.
-    public static func registriesDeleteRepository(
+    static func registriesDeleteRepository(
         config: ClientConfig,
         registryName: String,
         repositoryName: String,
@@ -28,7 +28,7 @@ extension ContainerRegistriesMethods {
                 "/v2/registries/",
                 sdkPathParameter("registry_name", registryName),
                 "/repositories/",
-                sdkPathParameter("repository_name", repositoryName)
+                sdkPathParameter("repository_name", repositoryName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -39,7 +39,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -58,7 +58,7 @@ extension ContainerRegistriesMethods {
     ///     contains `/` characters, they must be URL-encoded, e.g. `%2F`.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func registriesListRepositoryTags(
+    static func registriesListRepositoryTags(
         config: ClientConfig,
         registryName: String,
         repositoryName: String,
@@ -66,11 +66,11 @@ extension ContainerRegistriesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryTags {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -81,7 +81,7 @@ extension ContainerRegistriesMethods {
                 sdkPathParameter("registry_name", registryName),
                 "/repositories/",
                 sdkPathParameter("repository_name", repositoryName),
-                "/tags"
+                "/tags",
             ].joined(),
             config: config,
             query: [
@@ -96,8 +96,9 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

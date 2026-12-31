@@ -41,13 +41,13 @@ public struct KafkaSchemaVerbose: Codable {
     }
 }
 
-extension KafkaSchemaVerbose {
-    public init(from decoder: Decoder) throws {
+public extension KafkaSchemaVerbose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schemaId = try container.sdkDecodeIfPresent(.schemaId)
-        self.subjectName = try container.sdkDecodeIfPresent(.subjectName)
-        self.schemaType = try container.sdkDecodeIfPresent(.schemaType)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
+        schemaId = try container.sdkDecodeIfPresent(.schemaId)
+        subjectName = try container.sdkDecodeIfPresent(.subjectName)
+        schemaType = try container.sdkDecodeIfPresent(.schemaType)
+        schema = try container.sdkDecodeIfPresent(.schema)
     }
 }
 
@@ -66,10 +66,10 @@ public struct KafkaSchemas: Codable, SdkResource {
     }
 }
 
-extension KafkaSchemas {
-    public init(from decoder: Decoder) throws {
+public extension KafkaSchemas {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subjects = try container.sdkDecodeIfPresent(.subjects)
+        subjects = try container.sdkDecodeIfPresent(.subjects)
     }
 }
 

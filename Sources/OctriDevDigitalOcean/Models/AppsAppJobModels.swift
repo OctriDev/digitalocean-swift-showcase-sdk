@@ -35,12 +35,12 @@ public struct AppJobInvocationTrigger: Codable {
     }
 }
 
-extension AppJobInvocationTrigger {
-    public init(from decoder: Decoder) throws {
+public extension AppJobInvocationTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.scheduled = try container.sdkDecodeIfPresent(.scheduled)
-        self.manual = try container.sdkDecodeIfPresent(.manual)
+        type = try container.sdkDecodeIfPresent(.type)
+        scheduled = try container.sdkDecodeIfPresent(.scheduled)
+        manual = try container.sdkDecodeIfPresent(.manual)
     }
 }
 
@@ -58,10 +58,10 @@ public struct AppJobInvocationTriggerManual: Codable {
     }
 }
 
-extension AppJobInvocationTriggerManual {
-    public init(from decoder: Decoder) throws {
+public extension AppJobInvocationTriggerManual {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -93,13 +93,13 @@ public struct AppJobInvocationTriggerManualUser: Codable {
     }
 }
 
-extension AppJobInvocationTriggerManualUser {
-    public init(from decoder: Decoder) throws {
+public extension AppJobInvocationTriggerManualUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.fullName = try container.sdkDecodeIfPresent(.fullName)
-        if let value = self.email {
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        email = try container.sdkDecodeIfPresent(.email)
+        fullName = try container.sdkDecodeIfPresent(.fullName)
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
     }
@@ -213,8 +213,8 @@ public struct AppJobSpec: Codable {
         self.instanceSizeSlug = instanceSizeSlug
         self.kind = kind
         self.termination = termination
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        try validateLength("name", self.name, min: 2, max: 32)
+        try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
         if let value = self.instanceCount {
             try validateRange(
                 "instance_count",
@@ -229,29 +229,29 @@ public struct AppJobSpec: Codable {
     }
 }
 
-extension AppJobSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppJobSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.github = try container.sdkDecodeIfPresent(.github)
-        self.gitlab = try container.sdkDecodeIfPresent(.gitlab)
-        self.bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
-        self.image = try container.sdkDecodeIfPresent(.image)
-        self.dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.runCommand = try container.sdkDecodeIfPresent(.runCommand)
-        self.sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
-        self.envs = try container.sdkDecodeIfPresent(.envs)
-        self.environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
-        self.logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
-        self.instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
-        self.instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.termination = try container.sdkDecodeIfPresent(.termination)
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
-        if let value = self.instanceCount {
+        name = try container.sdkDecodeRequired(.name)
+        git = try container.sdkDecodeIfPresent(.git)
+        github = try container.sdkDecodeIfPresent(.github)
+        gitlab = try container.sdkDecodeIfPresent(.gitlab)
+        bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
+        image = try container.sdkDecodeIfPresent(.image)
+        dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        runCommand = try container.sdkDecodeIfPresent(.runCommand)
+        sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
+        envs = try container.sdkDecodeIfPresent(.envs)
+        environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
+        logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
+        instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
+        instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        termination = try container.sdkDecodeIfPresent(.termination)
+        try validateLength("name", name, min: 2, max: 32)
+        try sdkValidatePattern("name", name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        if let value = instanceCount {
             try validateRange(
                 "instance_count",
                 Double(value),
@@ -279,10 +279,10 @@ public struct AppJobInvocationTriggerScheduled: Codable {
     }
 }
 
-extension AppJobInvocationTriggerScheduled {
-    public init(from decoder: Decoder) throws {
+public extension AppJobInvocationTriggerScheduled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schedule = try container.sdkDecodeIfPresent(.schedule)
+        schedule = try container.sdkDecodeIfPresent(.schedule)
     }
 }
 
@@ -354,24 +354,24 @@ public struct AppJobInvocation: Codable, SdkResource {
     }
 }
 
-extension AppJobInvocation {
-    public init(from decoder: Decoder) throws {
+public extension AppJobInvocation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.jobName = try container.sdkDecodeIfPresent(.jobName)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-        self.trigger = try container.sdkDecodeIfPresent(.trigger)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        jobName = try container.sdkDecodeIfPresent(.jobName)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        trigger = try container.sdkDecodeIfPresent(.trigger)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -404,11 +404,11 @@ public struct AppJobSpecTermination: Codable {
     }
 }
 
-extension AppJobSpecTermination {
-    public init(from decoder: Decoder) throws {
+public extension AppJobSpecTermination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gracePeriodSeconds = try container.sdkDecodeIfPresent(.gracePeriodSeconds)
-        if let value = self.gracePeriodSeconds {
+        gracePeriodSeconds = try container.sdkDecodeIfPresent(.gracePeriodSeconds)
+        if let value = gracePeriodSeconds {
             try validateRange(
                 "grace_period_seconds",
                 Double(value),
@@ -442,11 +442,11 @@ public struct AppJobInvocationTriggerScheduledSchedule: Codable {
     }
 }
 
-extension AppJobInvocationTriggerScheduledSchedule {
-    public init(from decoder: Decoder) throws {
+public extension AppJobInvocationTriggerScheduledSchedule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cron = try container.sdkDecodeIfPresent(.cron)
-        self.timeZone = try container.sdkDecodeIfPresent(.timeZone)
+        cron = try container.sdkDecodeIfPresent(.cron)
+        timeZone = try container.sdkDecodeIfPresent(.timeZone)
     }
 }
 
@@ -469,11 +469,11 @@ public struct AppJobInvocations: Codable, SdkResource {
     }
 }
 
-extension AppJobInvocations {
-    public init(from decoder: Decoder) throws {
+public extension AppJobInvocations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobInvocations = try container.sdkDecodeIfPresent(.jobInvocations)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        jobInvocations = try container.sdkDecodeIfPresent(.jobInvocations)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiImportCustomModelOptions: Codable {
+public extension AgentPlatformApiMethods {
+    struct GenaiImportCustomModelOptions: Codable {
         public var acceptHfTokenStorage: Bool?
         public var acceptTermsAndConditions: Bool?
         public var description: String?
@@ -52,7 +52,7 @@ extension AgentPlatformApiMethods {
     ///   - sourceRef: Reference to the original source of the model
     ///   - sourceType: Source from which the model was imported
     ///   - tags: User-defined tags for organizing models
-    public static func genaiImportCustomModel(
+    static func genaiImportCustomModel(
         config: ClientConfig,
         options: GenaiImportCustomModelOptions,
         requestOptions: RequestOptions? = nil
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -82,7 +82,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: UUID of the custom model to retrieve
-    public static func genaiGetCustomModel(
+    static func genaiGetCustomModel(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -99,7 +99,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -118,27 +118,27 @@ struct GenaiImportCustomModelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.acceptHfTokenStorage, forKey: SdkCodingKey("accept_hf_token_storage"))
+        try keyedContainer.encodeIfPresent(acceptHfTokenStorage, forKey: SdkCodingKey("accept_hf_token_storage"))
         try keyedContainer.encodeIfPresent(
-            self.acceptTermsAndConditions,
+            acceptTermsAndConditions,
             forKey: SdkCodingKey("accept_terms_and_conditions")
         )
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.preferredGpuRegion, forKey: SdkCodingKey("preferred_gpu_region"))
-        try keyedContainer.encodeIfPresent(self.sourceRef, forKey: SdkCodingKey("source_ref"))
-        try keyedContainer.encodeIfPresent(self.sourceType, forKey: SdkCodingKey("source_type"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(preferredGpuRegion, forKey: SdkCodingKey("preferred_gpu_region"))
+        try keyedContainer.encodeIfPresent(sourceRef, forKey: SdkCodingKey("source_ref"))
+        try keyedContainer.encodeIfPresent(sourceType, forKey: SdkCodingKey("source_type"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
     }
 
     init(options: AgentPlatformApiMethods.GenaiImportCustomModelOptions) {
-        self.acceptHfTokenStorage = options.acceptHfTokenStorage
-        self.acceptTermsAndConditions = options.acceptTermsAndConditions
-        self.description = options.description
-        self.name = options.name
-        self.preferredGpuRegion = options.preferredGpuRegion
-        self.sourceRef = options.sourceRef
-        self.sourceType = options.sourceType
-        self.tags = options.tags
+        acceptHfTokenStorage = options.acceptHfTokenStorage
+        acceptTermsAndConditions = options.acceptTermsAndConditions
+        description = options.description
+        name = options.name
+        preferredGpuRegion = options.preferredGpuRegion
+        sourceRef = options.sourceRef
+        sourceType = options.sourceType
+        tags = options.tags
     }
 }

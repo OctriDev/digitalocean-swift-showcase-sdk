@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A subscription is
     /// automatically created when you configure your container registry. To get information about your subscription,
     /// send a GET request to `/v2/registry/subscription`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func registryGetSubscription(
+    static func registryGetSubscription(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionResponse {
@@ -37,7 +37,7 @@ extension ContainerRegistryMethods {
     ///   - tierSlug: The slug of the subscription tier to sign up for.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func registryUpdateSubscription(
+    static func registryUpdateSubscription(
         config: ClientConfig,
         tierSlug: RegistryUpdateSubscriptionRequestBodyTierSlug? = nil,
         requestOptions: RequestOptions? = nil
@@ -57,7 +57,7 @@ extension ContainerRegistryMethods {
                 "412": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,6 +80,6 @@ struct RegistryUpdateSubscriptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.tierSlug, forKey: SdkCodingKey("tier_slug"))
+        try keyedContainer.encodeIfPresent(tierSlug, forKey: SdkCodingKey("tier_slug"))
     }
 }

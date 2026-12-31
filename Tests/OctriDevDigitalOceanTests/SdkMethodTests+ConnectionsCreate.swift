@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("connections_create")
         let actual = try await client.actionGateway.connectionsCreate(
-                    provider: "jira",
-                    userId: "alice",
-                    scopes: ["write:jira-work"],
-                    connectionParameters: example.argument("connectionParameters"),
-                    credential: example.argument("credential"),
-                    network: example.argument("network")
-                )
+            provider: "jira",
+            userId: "alice",
+            scopes: ["write:jira-work"],
+            connectionParameters: example.argument("connectionParameters"),
+            credential: example.argument("credential"),
+            network: example.argument("network")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("connections_create", "400")
         await example.expectError(400) {
-        try await client.actionGateway.connectionsCreate(
-                    provider: "jira",
-                    userId: "alice",
-                    scopes: ["write:jira-work"],
-                    connectionParameters: example.argument("connectionParameters"),
-                    credential: example.argument("credential"),
-                    network: example.argument("network")
-                )
+            try await client.actionGateway.connectionsCreate(
+                provider: "jira",
+                userId: "alice",
+                scopes: ["write:jira-work"],
+                connectionParameters: example.argument("connectionParameters"),
+                credential: example.argument("credential"),
+                network: example.argument("network")
+            )
         }
     }
 }

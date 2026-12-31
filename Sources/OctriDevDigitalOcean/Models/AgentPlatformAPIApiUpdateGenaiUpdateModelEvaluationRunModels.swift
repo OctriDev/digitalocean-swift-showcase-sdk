@@ -26,11 +26,11 @@ public struct ApiUpdateModelEvaluationRunInputPublic: Codable {
     }
 }
 
-extension ApiUpdateModelEvaluationRunInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateModelEvaluationRunInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -49,9 +49,9 @@ public struct ApiUpdateModelEvaluationRunOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateModelEvaluationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateModelEvaluationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.run = try container.sdkDecodeIfPresent(.run)
+        run = try container.sdkDecodeIfPresent(.run)
     }
 }

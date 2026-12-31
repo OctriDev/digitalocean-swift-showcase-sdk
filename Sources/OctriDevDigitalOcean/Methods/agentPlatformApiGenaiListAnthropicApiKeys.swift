@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
     ///
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAnthropicApiKeys(
+    static func genaiListAnthropicApiKeys(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -35,8 +35,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - apiKey: Anthropic API key
     ///   - name: Name of the key
-    public static func genaiCreateAnthropicApiKey(
+    static func genaiCreateAnthropicApiKey(
         config: ClientConfig,
         apiKey: String? = nil,
         name: String? = nil,
@@ -66,7 +67,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,7 +77,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - apiKeyUuid: API key ID
-    public static func genaiGetAnthropicApiKey(
+    static func genaiGetAnthropicApiKey(
         config: ClientConfig,
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -93,7 +94,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -106,7 +107,7 @@ struct GenaiCreateAnthropicApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.apiKey, forKey: SdkCodingKey("api_key"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(apiKey, forKey: SdkCodingKey("api_key"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

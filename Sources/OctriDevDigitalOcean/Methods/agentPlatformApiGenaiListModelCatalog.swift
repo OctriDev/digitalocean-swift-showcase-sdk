@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiListModelCatalogOptions: Codable {
+public extension AgentPlatformApiMethods {
+    struct GenaiListModelCatalogOptions: Codable {
         public var page: Int?
         public var limit: Int?
         public var search: String?
@@ -93,7 +93,7 @@ extension AgentPlatformApiMethods {
     ///     modalities include video. - MODEL_CATALOG_USE_CASE_EMBEDDING: Embedding and
     ///     reranking models: model_type is embedding or reranking, or usecases include
     ///     vectorization or reranking.
-    public static func genaiListModelCatalog(
+    static func genaiListModelCatalog(
         config: ClientConfig,
         options: GenaiListModelCatalogOptions,
         requestOptions: RequestOptions? = nil
@@ -123,8 +123,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

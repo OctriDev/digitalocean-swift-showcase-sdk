@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actions_get")
         let actual = try await client.actions.get(
-                    actionId: 36804636
-                )
+            actionId: 36_804_636
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("actions_get", "401")
         await example.expectError(401) {
-        try await client.actions.get(
-                    actionId: 36804636
-                )
+            try await client.actions.get(
+                actionId: 36_804_636
+            )
         }
     }
 
@@ -29,9 +29,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actions_list")
         let actual = try await client.actions.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -39,10 +39,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("actions_list", "401")
         await example.expectError(401) {
-        try await client.actions.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.actions.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 }

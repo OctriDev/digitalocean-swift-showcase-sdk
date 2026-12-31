@@ -26,10 +26,10 @@ public struct VectordbGetVectorDBAdminCredentialsResponse: Codable, SdkResource 
     }
 }
 
-extension VectordbGetVectorDBAdminCredentialsResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbGetVectorDBAdminCredentialsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiToken = try container.sdkDecodeIfPresent(.apiToken)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        apiToken = try container.sdkDecodeIfPresent(.apiToken)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }

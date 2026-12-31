@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To retrieve results of an evaluation run, send a GET request to
     /// `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results`.
     ///
@@ -15,7 +15,7 @@ extension AgentPlatformApiMethods {
     ///   - evaluationRunUuid: Evaluation run UUID.
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiGetEvaluationRunResults(
+    static func genaiGetEvaluationRunResults(
         config: ClientConfig,
         evaluationRunUuid: String,
         page: Int? = nil,
@@ -27,7 +27,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/evaluation_runs/",
                 sdkPathParameter("evaluation_run_uuid", evaluationRunUuid),
-                "/results"
+                "/results",
             ].joined(),
             config: config,
             query: [
@@ -42,8 +42,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - evaluationRunUuid: Evaluation run UUID.
     ///   - promptId: Prompt ID to get results for.
-    public static func genaiGetEvaluationRunPromptResults(
+    static func genaiGetEvaluationRunPromptResults(
         config: ClientConfig,
         evaluationRunUuid: String,
         promptId: Int,
@@ -65,7 +66,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/evaluation_runs/",
                 sdkPathParameter("evaluation_run_uuid", evaluationRunUuid),
                 "/results/",
-                sdkPathParameter("prompt_id", promptId)
+                sdkPathParameter("prompt_id", promptId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -76,14 +77,14 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
     /// To list all evaluation test cases, send a GET request to `/v2/gen-ai/evaluation_test_cases`.
-    public static func genaiListEvaluationTestCases(
+    static func genaiListEvaluationTestCases(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListEvaluationTestCasesOutput {
@@ -99,7 +100,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

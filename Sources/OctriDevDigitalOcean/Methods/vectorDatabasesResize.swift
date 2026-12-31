@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorDatabasesMethods {
+public extension VectorDatabasesMethods {
     /// To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This changes the
     /// database's resource tier. The response body contains a JSON object with the updated vector database.
     ///
@@ -15,7 +15,7 @@ extension VectorDatabasesMethods {
     ///   - id: Required. ID of the vector database to resize.
     ///   - id2: Required. ID of the vector database to resize.
     ///   - size: Required. Target resource tier: small, medium, or large.
-    public static func vectorDatabasesPostResize(
+    static func vectorDatabasesPostResize(
         config: ClientConfig,
         id: String,
         id2: String? = nil,
@@ -37,7 +37,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ struct VectorDatabasesPostResizeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.id2, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(id2, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
     }
 }

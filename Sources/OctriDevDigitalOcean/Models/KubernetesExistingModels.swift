@@ -20,10 +20,10 @@ public struct ExistingCluster: Codable, SdkResource {
     }
 }
 
-extension ExistingCluster {
-    public init(from decoder: Decoder) throws {
+public extension ExistingCluster {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kubernetesCluster = try container.sdkDecodeIfPresent(.kubernetesCluster)
+        kubernetesCluster = try container.sdkDecodeIfPresent(.kubernetesCluster)
     }
 }
 
@@ -42,9 +42,9 @@ public struct ExistingNodePool: Codable, SdkResource {
     }
 }
 
-extension ExistingNodePool {
-    public init(from decoder: Decoder) throws {
+public extension ExistingNodePool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nodePool = try container.sdkDecodeIfPresent(.nodePool)
+        nodePool = try container.sdkDecodeIfPresent(.nodePool)
     }
 }

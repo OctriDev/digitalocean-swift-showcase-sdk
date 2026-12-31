@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testDatabasesDeleteOpensearchIndex() async throws {
         let client = try mockClient()
         _ = try await client.databases.deleteOpensearchIndex(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    indexName: "logs-*"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            indexName: "logs-*"
+        )
     }
 
     func testDatabasesDeleteOpensearchIndex401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_delete_opensearch_index", "401")
         await example.expectError(401) {
-        try await client.databases.deleteOpensearchIndex(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    indexName: "logs-*"
-                )
+            try await client.databases.deleteOpensearchIndex(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                indexName: "logs-*"
+            )
         }
     }
 }

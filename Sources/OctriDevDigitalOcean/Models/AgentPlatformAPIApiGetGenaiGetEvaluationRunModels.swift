@@ -20,9 +20,9 @@ public struct ApiGetEvaluationRunOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetEvaluationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetEvaluationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evaluationRun = try container.sdkDecodeIfPresent(.evaluationRun)
+        evaluationRun = try container.sdkDecodeIfPresent(.evaluationRun)
     }
 }

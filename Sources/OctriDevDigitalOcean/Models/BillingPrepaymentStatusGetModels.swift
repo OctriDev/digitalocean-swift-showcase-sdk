@@ -20,9 +20,9 @@ public struct PrepaymentStatusResponse: Codable, SdkResource {
     }
 }
 
-extension PrepaymentStatusResponse {
-    public init(from decoder: Decoder) throws {
+public extension PrepaymentStatusResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }

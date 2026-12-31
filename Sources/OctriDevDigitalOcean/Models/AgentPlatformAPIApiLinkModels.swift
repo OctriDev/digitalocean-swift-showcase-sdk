@@ -20,10 +20,10 @@ public struct ApiLinkKnowledgeBaseOutput: Codable, SdkResource {
     }
 }
 
-extension ApiLinkKnowledgeBaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinkKnowledgeBaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }
 
@@ -42,10 +42,10 @@ public struct ApiLinkAgentFunctionOutput: Codable, SdkResource {
     }
 }
 
-extension ApiLinkAgentFunctionOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinkAgentFunctionOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }
 
@@ -84,13 +84,13 @@ public struct ApiLinkAgentInputPublic: Codable {
     }
 }
 
-extension ApiLinkAgentInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinkAgentInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
-        self.ifCase = try container.sdkDecodeIfPresent(.ifCase)
-        self.parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
-        self.routeName = try container.sdkDecodeIfPresent(.routeName)
+        childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
+        ifCase = try container.sdkDecodeIfPresent(.ifCase)
+        parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
+        routeName = try container.sdkDecodeIfPresent(.routeName)
     }
 }
 
@@ -113,11 +113,11 @@ public struct ApiLinkAgentGuardrailsInputPublic: Codable {
     }
 }
 
-extension ApiLinkAgentGuardrailsInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinkAgentGuardrailsInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.guardrails = try container.sdkDecodeIfPresent(.guardrails)
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        guardrails = try container.sdkDecodeIfPresent(.guardrails)
     }
 }
 
@@ -142,11 +142,11 @@ public struct ApiLinkAgentOutput: Codable, SdkResource {
     }
 }
 
-extension ApiLinkAgentOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinkAgentOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
-        self.parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
+        childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
+        parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
     }
 }
 
@@ -201,16 +201,16 @@ public struct ApiLinkAgentFunctionInputPublic: Codable {
     }
 }
 
-extension ApiLinkAgentFunctionInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinkAgentFunctionInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.faasName = try container.sdkDecodeIfPresent(.faasName)
-        self.faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
-        self.functionName = try container.sdkDecodeIfPresent(.functionName)
-        self.inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        faasName = try container.sdkDecodeIfPresent(.faasName)
+        faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
+        functionName = try container.sdkDecodeIfPresent(.functionName)
+        inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
     }
 }
 
@@ -229,9 +229,9 @@ public struct ApiLinkAgentGuardrailOutput: Codable, SdkResource {
     }
 }
 
-extension ApiLinkAgentGuardrailOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinkAgentGuardrailOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }

@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
-/// List all events for an app, including deployments and autoscaling events.
-    public func listEvents(
+public extension AppsNamespace {
+    /// List all events for an app, including deployments and autoscaling events.
+    func listEvents(
         appId: String,
         page: Int? = nil,
         perPage: Int? = nil,
         eventTypes: [AppsListEventsEventType]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppEvents {
-        return try await AppsMethods.appsListEvents(
+        try await AppsMethods.appsListEvents(
             config: config,
             appId: appId,
             page: page,
@@ -26,16 +26,17 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details you
-/// need.
+    /// Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details
+    /// you
+    /// need.
     ///
     /// Get a single event for an app.
-    public func getEvent(
+    func getEvent(
         appId: String,
         eventId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetEvent {
-        return try await AppsMethods.appsGetEvent(
+        try await AppsMethods.appsGetEvent(
             config: config,
             appId: appId,
             eventId: eventId,
@@ -43,16 +44,17 @@ extension AppsNamespace {
         )
     }
 
-/// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event to
-/// cancel. The response includes the event details after the cancellation request.
+    /// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event
+    /// to
+    /// cancel. The response includes the event details after the cancellation request.
     ///
     /// Cancel an in-progress autoscaling event.
-    public func cancelEvent(
+    func cancelEvent(
         appId: String,
         eventId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CancelEvent {
-        return try await AppsMethods.appsCancelEvent(
+        try await AppsMethods.appsCancelEvent(
             config: config,
             appId: appId,
             eventId: eventId,
@@ -60,8 +62,8 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieve the logs of an autoscaling event for an app.
-    public func getEventLogs(
+    /// Retrieve the logs of an autoscaling event for an app.
+    func getEventLogs(
         appId: String,
         eventId: String,
         type: AppsGetLogsActiveDeploymentType,
@@ -69,7 +71,7 @@ extension AppsNamespace {
         podConnectionTimeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetLogsResponse {
-        return try await AppsMethods.appsGetEventLogs(
+        try await AppsMethods.appsGetEventLogs(
             config: config,
             appId: appId,
             eventId: eventId,

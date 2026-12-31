@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_scenario_library")
         let actual = try await client.agentPlatformApi.genaiListScenarioLibrary(
-                    page: 1,
-                    perPage: 1,
-                    category: "example string",
-                    search: "example string",
-                    sortBy: example.argument("sortBy"),
-                    sortDirection: example.argument("sortDirection")
-                )
+            page: 1,
+            perPage: 1,
+            category: "example string",
+            search: "example string",
+            sortBy: example.argument("sortBy"),
+            sortDirection: example.argument("sortDirection")
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_scenario_library", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListScenarioLibrary(
-                    page: 1,
-                    perPage: 1,
-                    category: "example string",
-                    search: "example string",
-                    sortBy: example.argument("sortBy"),
-                    sortDirection: example.argument("sortDirection")
-                )
+            try await client.agentPlatformApi.genaiListScenarioLibrary(
+                page: 1,
+                perPage: 1,
+                category: "example string",
+                search: "example string",
+                sortBy: example.argument("sortBy"),
+                sortDirection: example.argument("sortDirection")
+            )
         }
     }
 }

@@ -19,10 +19,10 @@ public struct ListNotificationChannels: Codable {
     }
 }
 
-extension ListNotificationChannels {
-    public init(from decoder: Decoder) throws {
+public extension ListNotificationChannels {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.notificationChannels = try container.sdkDecodeRequired(.notificationChannels)
+        notificationChannels = try container.sdkDecodeRequired(.notificationChannels)
     }
 }
 
@@ -48,12 +48,12 @@ public struct ListAlertInstancesResponse: Codable, SdkResource {
     }
 }
 
-extension ListAlertInstancesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListAlertInstancesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.alertInstances = try container.sdkDecodeIfPresent(.alertInstances)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        alertInstances = try container.sdkDecodeIfPresent(.alertInstances)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -71,9 +71,9 @@ public struct ListAlertRules: Codable {
     }
 }
 
-extension ListAlertRules {
-    public init(from decoder: Decoder) throws {
+public extension ListAlertRules {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alertRules = try container.sdkDecodeRequired(.alertRules)
+        alertRules = try container.sdkDecodeRequired(.alertRules)
     }
 }

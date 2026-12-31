@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_kafka_topic")
         let actual = try await client.databases.updateKafkaTopic(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    topicName: "customer-events",
-                    replicationFactor: example.argument("replicationFactor"),
-                    partitionCount: example.argument("replicationFactor"),
-                    config: example.argument("config")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            topicName: "customer-events",
+            replicationFactor: example.argument("replicationFactor"),
+            partitionCount: example.argument("replicationFactor"),
+            config: example.argument("config")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_kafka_topic", "401")
         await example.expectError(401) {
-        try await client.databases.updateKafkaTopic(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    topicName: "customer-events",
-                    replicationFactor: example.argument("replicationFactor"),
-                    partitionCount: example.argument("replicationFactor"),
-                    config: example.argument("config")
-                )
+            try await client.databases.updateKafkaTopic(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                topicName: "customer-events",
+                replicationFactor: example.argument("replicationFactor"),
+                partitionCount: example.argument("replicationFactor"),
+                config: example.argument("config")
+            )
         }
     }
 }

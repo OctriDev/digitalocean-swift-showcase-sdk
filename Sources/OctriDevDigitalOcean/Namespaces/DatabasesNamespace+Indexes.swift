@@ -7,30 +7,31 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To list all of a OpenSearch cluster's indexes, send a GET request to `/v2/databases/$DATABASE_ID/indexes`. The
-/// result will be a JSON object with a `indexes` key.
-    public func listOpeasearchIndexes(
+public extension DatabasesNamespace {
+    /// To list all of a OpenSearch cluster's indexes, send a GET request to `/v2/databases/$DATABASE_ID/indexes`. The
+    /// result will be a JSON object with a `indexes` key.
+    func listOpeasearchIndexes(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OpensearchIndexes {
-        return try await DatabasesMethods.databasesListOpeasearchIndexes(
+        try await DatabasesMethods.databasesListOpeasearchIndexes(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To delete a single index within OpenSearch cluster, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`. A status of 204 will be given. This indicates that the request was
-/// processed successfully, but that no response body is needed.
+    /// To delete a single index within OpenSearch cluster, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`. A status of 204 will be given. This indicates that the request
+    /// was
+    /// processed successfully, but that no response body is needed.
     @discardableResult
-    public func deleteOpensearchIndex(
+    func deleteOpensearchIndex(
         databaseClusterUuid: String,
         indexName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDeleteOpensearchIndex(
+        try await DatabasesMethods.databasesDeleteOpensearchIndex(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             indexName: indexName,

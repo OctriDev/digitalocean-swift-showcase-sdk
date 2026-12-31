@@ -13,13 +13,13 @@ public class VpcsNamespace {
         self.config = config
     }
 
-/// To list all of the VPCs on your account, send a GET request to `/v2/vpcs`.
+    /// To list all of the VPCs on your account, send a GET request to `/v2/vpcs`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcs {
-        return try await VpcsMethods.vpcsList(
+        try await VpcsMethods.vpcsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -27,9 +27,11 @@ public class VpcsNamespace {
         )
     }
 
-/// To create a VPC, send a POST request to `/v2/vpcs` specifying the attributes in the table below in the JSON body.
-/// **Note:** If you do not currently have a VPC network in a specific datacenter region, the first one that you create
-/// will be set as the default for that region. The default VPC for a region cannot be changed or deleted.
+    /// To create a VPC, send a POST request to `/v2/vpcs` specifying the attributes in the table below in the JSON
+    /// body.
+    /// **Note:** If you do not currently have a VPC network in a specific datacenter region, the first one that you
+    /// create
+    /// will be set as the default for that region. The default VPC for a region cannot be changed or deleted.
     public func create(
         name: String,
         region: String,
@@ -37,7 +39,7 @@ public class VpcsNamespace {
         ipRange: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsCreate(
+        try await VpcsMethods.vpcsCreate(
             config: config,
             name: name,
             region: region,
@@ -47,12 +49,12 @@ public class VpcsNamespace {
         )
     }
 
-/// To show information about an existing VPC, send a GET request to `/v2/vpcs/$VPC_ID`.
+    /// To show information about an existing VPC, send a GET request to `/v2/vpcs/$VPC_ID`.
     public func get(vpcId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsGet(config: config, vpcId: vpcId, requestOptions: requestOptions)
+        try await VpcsMethods.vpcsGet(config: config, vpcId: vpcId, requestOptions: requestOptions)
     }
 
-/// To update information about a VPC, send a PUT request to `/v2/vpcs/$VPC_ID`.
+    /// To update information about a VPC, send a PUT request to `/v2/vpcs/$VPC_ID`.
     public func update(
         vpcId: String,
         name: String,
@@ -60,7 +62,7 @@ public class VpcsNamespace {
         default: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsUpdate(
+        try await VpcsMethods.vpcsUpdate(
             config: config,
             vpcId: vpcId,
             name: name,
@@ -70,7 +72,7 @@ public class VpcsNamespace {
         )
     }
 
-/// To update a subset of information about a VPC, send a PATCH request to `/v2/vpcs/$VPC_ID`.
+    /// To update a subset of information about a VPC, send a PATCH request to `/v2/vpcs/$VPC_ID`.
     public func patch(
         vpcId: String,
         name: String? = nil,
@@ -78,7 +80,7 @@ public class VpcsNamespace {
         default: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsPatch(
+        try await VpcsMethods.vpcsPatch(
             config: config,
             vpcId: vpcId,
             name: name,
@@ -88,19 +90,24 @@ public class VpcsNamespace {
         )
     }
 
-/// To delete a VPC, send a DELETE request to `/v2/vpcs/$VPC_ID`. A 204 status code with no body will be returned in
-/// response to a successful request. The default VPC for a region can not be deleted. Additionally, a VPC can only be
-/// deleted if it does not contain any member resources. Attempting to delete a region's default VPC or a VPC that still
-/// has members will result in a 403 Forbidden error response.
+    /// To delete a VPC, send a DELETE request to `/v2/vpcs/$VPC_ID`. A 204 status code with no body will be returned in
+    /// response to a successful request. The default VPC for a region can not be deleted. Additionally, a VPC can only
+    /// be
+    /// deleted if it does not contain any member resources. Attempting to delete a region's default VPC or a VPC that
+    /// still
+    /// has members will result in a 403 Forbidden error response.
     @discardableResult
     public func delete(vpcId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await VpcsMethods.vpcsDelete(config: config, vpcId: vpcId, requestOptions: requestOptions)
+        try await VpcsMethods.vpcsDelete(config: config, vpcId: vpcId, requestOptions: requestOptions)
     }
 
-/// To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To only
-/// list resources of a specific type that are members of the VPC, included a `resource_type` query parameter. For
-/// example, to only list Droplets in the VPC, send a GET request to `/v2/vpcs/$VPC_ID/members?resource_type=droplet`.
-/// Only resources that you are authorized to see will be returned (e.g. to see Droplets, you must have `droplet:read`).
+    /// To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To
+    /// only
+    /// list resources of a specific type that are members of the VPC, included a `resource_type` query parameter. For
+    /// example, to only list Droplets in the VPC, send a GET request to
+    /// `/v2/vpcs/$VPC_ID/members?resource_type=droplet`.
+    /// Only resources that you are authorized to see will be returned (e.g. to see Droplets, you must have
+    /// `droplet:read`).
     public func listMembers(
         vpcId: String,
         resourceType: VpcsListMembersResourceType? = nil,
@@ -108,7 +115,7 @@ public class VpcsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcMembers {
-        return try await VpcsMethods.vpcsListMembers(
+        try await VpcsMethods.vpcsListMembers(
             config: config,
             vpcId: vpcId,
             resourceType: resourceType,
@@ -118,14 +125,14 @@ public class VpcsNamespace {
         )
     }
 
-/// To list all of a VPC's peerings, send a GET request to `/v2/vpcs/$VPC_ID/peerings`.
+    /// To list all of a VPC's peerings, send a GET request to `/v2/vpcs/$VPC_ID/peerings`.
     public func listPeerings(
         vpcId: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcPeerings {
-        return try await VpcsMethods.vpcsListPeerings(
+        try await VpcsMethods.vpcsListPeerings(
             config: config,
             vpcId: vpcId,
             perPage: perPage,
@@ -135,15 +142,15 @@ public class VpcsNamespace {
     }
 }
 
-extension VpcsNamespace {
-/// To create a new VPC peering for a given VPC, send a POST request to `/v2/vpcs/$VPC_ID/peerings`.
-    public func createPeerings(
+public extension VpcsNamespace {
+    /// To create a new VPC peering for a given VPC, send a POST request to `/v2/vpcs/$VPC_ID/peerings`.
+    func createPeerings(
         vpcId: String,
         name: String,
         vpcId2: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcPeeringResponse {
-        return try await VpcsMethods.vpcsCreatePeerings(
+        try await VpcsMethods.vpcsCreatePeerings(
             config: config,
             vpcId: vpcId,
             name: name,
@@ -152,15 +159,15 @@ extension VpcsNamespace {
         )
     }
 
-/// To update the name of a VPC peering in a particular VPC, send a PATCH request to
-/// `/v2/vpcs/$VPC_ID/peerings/$VPC_PEERING_ID` with the new `name` in the request body.
-    public func patchPeerings(
+    /// To update the name of a VPC peering in a particular VPC, send a PATCH request to
+    /// `/v2/vpcs/$VPC_ID/peerings/$VPC_PEERING_ID` with the new `name` in the request body.
+    func patchPeerings(
         vpcId: String,
         vpcPeeringId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcPeeringResponse {
-        return try await VpcsMethods.vpcsPatchPeerings(
+        try await VpcsMethods.vpcsPatchPeerings(
             config: config,
             vpcId: vpcId,
             vpcPeeringId: vpcPeeringId,

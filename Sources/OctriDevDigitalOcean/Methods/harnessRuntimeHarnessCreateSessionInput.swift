@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// The agent observes it on its next turn and emits subsequent events via StreamSession. The input is forwarded to
     /// the owning microVM's OHR inbound surface, which attributes it to a run and returns the run id.
     ///
@@ -15,7 +15,7 @@ extension HarnessRuntimeMethods {
     ///   - sessionId: The session UUID.
     ///   - text: The user message to deliver into the session. Required and
     ///     non-empty.
-    public static func harnessCreateSessionInput(
+    static func harnessCreateSessionInput(
         config: ClientConfig,
         sessionId: String,
         text: String,
@@ -41,7 +41,7 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension HarnessRuntimeMethods {
     ///   - sessionId: The session UUID.
     ///   - xDeviceUuid: Optional hardware device id forwarded by doctl. Recorded for
     ///     audit.
-    public static func harnessPostSessionPause(
+    static func harnessPostSessionPause(
         config: ClientConfig,
         sessionId: String,
         xDeviceUuid: String? = nil,
@@ -81,8 +81,9 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -92,6 +93,6 @@ struct HarnessCreateSessionInputRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.text, forKey: SdkCodingKey("text"))
+        try keyedContainer.encode(text, forKey: SdkCodingKey("text"))
     }
 }

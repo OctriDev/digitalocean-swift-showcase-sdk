@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_update_template")
         let actual = try await client.harnessRuntime.harnessUpdateTemplate(
-                    templateId: "11111111-2222-3333-4444-555555555555",
-                    sourceOciRef: "source_oci_ref",
-                    baseTemplate: "base_template"
-                )
+            templateId: "11111111-2222-3333-4444-555555555555",
+            sourceOciRef: "source_oci_ref",
+            baseTemplate: "base_template"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_update_template", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessUpdateTemplate(
-                    templateId: "11111111-2222-3333-4444-555555555555",
-                    sourceOciRef: "source_oci_ref",
-                    baseTemplate: "base_template"
-                )
+            try await client.harnessRuntime.harnessUpdateTemplate(
+                templateId: "11111111-2222-3333-4444-555555555555",
+                sourceOciRef: "source_oci_ref",
+                baseTemplate: "base_template"
+            )
         }
     }
 }

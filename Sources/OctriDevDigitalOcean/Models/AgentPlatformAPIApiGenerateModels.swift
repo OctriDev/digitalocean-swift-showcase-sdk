@@ -21,10 +21,10 @@ public struct ApiGenerateOauth2URLOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGenerateOauth2URLOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGenerateOauth2URLOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -63,13 +63,13 @@ public struct ApiGenerateScenarioSetInputPublic: Codable {
     }
 }
 
-extension ApiGenerateScenarioSetInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiGenerateScenarioSetInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.generatorModelUuid = try container.sdkDecodeIfPresent(.generatorModelUuid)
-        self.goalDescription = try container.sdkDecodeIfPresent(.goalDescription)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.numScenarios = try container.sdkDecodeIfPresent(.numScenarios)
+        generatorModelUuid = try container.sdkDecodeIfPresent(.generatorModelUuid)
+        goalDescription = try container.sdkDecodeIfPresent(.goalDescription)
+        name = try container.sdkDecodeIfPresent(.name)
+        numScenarios = try container.sdkDecodeIfPresent(.numScenarios)
     }
 }
 
@@ -88,9 +88,9 @@ public struct ApiGenerateScenarioSetOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGenerateScenarioSetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGenerateScenarioSetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
+        scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
     }
 }

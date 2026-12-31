@@ -44,14 +44,14 @@ public struct Region: Codable {
     }
 }
 
-extension Region {
-    public init(from decoder: Decoder) throws {
+public extension Region {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.features = try container.sdkDecodeRequired(.features)
-        self.available = try container.sdkDecodeRequired(.available)
-        self.sizes = try container.sdkDecodeRequired(.sizes)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        features = try container.sdkDecodeRequired(.features)
+        available = try container.sdkDecodeRequired(.available)
+        sizes = try container.sdkDecodeRequired(.sizes)
     }
 }
 

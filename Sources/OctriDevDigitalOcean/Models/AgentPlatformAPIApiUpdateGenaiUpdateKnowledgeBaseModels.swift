@@ -20,10 +20,10 @@ public struct ApiUpdateKnowledgeBaseOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateKnowledgeBaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateKnowledgeBaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.knowledgeBase = try container.sdkDecodeIfPresent(.knowledgeBase)
+        knowledgeBase = try container.sdkDecodeIfPresent(.knowledgeBase)
     }
 }
 
@@ -73,14 +73,14 @@ public struct ApiUpdateKnowledgeBaseInputPublic: Codable {
     }
 }
 
-extension ApiUpdateKnowledgeBaseInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateKnowledgeBaseInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.databaseId = try container.sdkDecodeIfPresent(.databaseId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.rerankingConfig = try container.sdkDecodeIfPresent(.rerankingConfig)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        databaseId = try container.sdkDecodeIfPresent(.databaseId)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        rerankingConfig = try container.sdkDecodeIfPresent(.rerankingConfig)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }

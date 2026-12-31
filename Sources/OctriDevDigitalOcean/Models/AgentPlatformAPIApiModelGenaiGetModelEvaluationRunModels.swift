@@ -81,19 +81,19 @@ public struct ApiModelEvaluationResult: Codable {
     }
 }
 
-extension ApiModelEvaluationResult {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEvaluationResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
-        self.candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
-        self.candidateRoutedTask = try container.sdkDecodeIfPresent(.candidateRoutedTask)
-        self.epoch = try container.sdkDecodeIfPresent(.epoch)
-        self.epochResults = try container.sdkDecodeIfPresent(.epochResults)
-        self.groundTruth = try container.sdkDecodeIfPresent(.groundTruth)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.metricResults = try container.sdkDecodeIfPresent(.metricResults)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.rowNumber = try container.sdkDecodeIfPresent(.rowNumber)
+        candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
+        candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
+        candidateRoutedTask = try container.sdkDecodeIfPresent(.candidateRoutedTask)
+        epoch = try container.sdkDecodeIfPresent(.epoch)
+        epochResults = try container.sdkDecodeIfPresent(.epochResults)
+        groundTruth = try container.sdkDecodeIfPresent(.groundTruth)
+        input = try container.sdkDecodeIfPresent(.input)
+        metricResults = try container.sdkDecodeIfPresent(.metricResults)
+        output = try container.sdkDecodeIfPresent(.output)
+        rowNumber = try container.sdkDecodeIfPresent(.rowNumber)
     }
 }
 
@@ -183,25 +183,25 @@ public struct ApiModelEvaluationRunResultSummary: Codable {
     }
 }
 
-extension ApiModelEvaluationRunResultSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEvaluationRunResultSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.epochSummary = try container.sdkDecodeIfPresent(.epochSummary)
-        self.epochs = try container.sdkDecodeIfPresent(.epochs)
-        self.metricSummaries = try container.sdkDecodeIfPresent(.metricSummaries)
-        self.overallScorePercent = try container.sdkDecodeIfPresent(.overallScorePercent)
-        self.perModelSummaries = try container.sdkDecodeIfPresent(.perModelSummaries)
-        self.perTaskSummaries = try container.sdkDecodeIfPresent(.perTaskSummaries)
-        self.performanceMetrics = try container.sdkDecodeIfPresent(.performanceMetrics)
-        self.pricing = try container.sdkDecodeIfPresent(.pricing)
-        self.starMetricSummary = try container.sdkDecodeIfPresent(.starMetricSummary)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.totalDurationSeconds = try container.sdkDecodeIfPresent(.totalDurationSeconds)
-        if let value = self.endTime {
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        epochSummary = try container.sdkDecodeIfPresent(.epochSummary)
+        epochs = try container.sdkDecodeIfPresent(.epochs)
+        metricSummaries = try container.sdkDecodeIfPresent(.metricSummaries)
+        overallScorePercent = try container.sdkDecodeIfPresent(.overallScorePercent)
+        perModelSummaries = try container.sdkDecodeIfPresent(.perModelSummaries)
+        perTaskSummaries = try container.sdkDecodeIfPresent(.perTaskSummaries)
+        performanceMetrics = try container.sdkDecodeIfPresent(.performanceMetrics)
+        pricing = try container.sdkDecodeIfPresent(.pricing)
+        starMetricSummary = try container.sdkDecodeIfPresent(.starMetricSummary)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        totalDurationSeconds = try container.sdkDecodeIfPresent(.totalDurationSeconds)
+        if let value = endTime {
             try sdkValidateDateTime("end_time", sdkWireString(value))
         }
-        if let value = self.startTime {
+        if let value = startTime {
             try sdkValidateDateTime("start_time", sdkWireString(value))
         }
     }
@@ -238,12 +238,12 @@ public struct ApiModelEvaluationEpochAttempt: Codable {
     }
 }
 
-extension ApiModelEvaluationEpochAttempt {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEvaluationEpochAttempt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateRoutedTask = try container.sdkDecodeIfPresent(.candidateRoutedTask)
-        self.metricResults = try container.sdkDecodeIfPresent(.metricResults)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        candidateRoutedTask = try container.sdkDecodeIfPresent(.candidateRoutedTask)
+        metricResults = try container.sdkDecodeIfPresent(.metricResults)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -398,38 +398,38 @@ public struct ApiModelEvaluationRunDetail: Codable {
     }
 }
 
-extension ApiModelEvaluationRunDetail {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEvaluationRunDetail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateInferenceConfig = try container.sdkDecodeIfPresent(.candidateInferenceConfig)
-        self.candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
-        self.candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
-        self.candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.datasetName = try container.sdkDecodeIfPresent(.datasetName)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.epochs = try container.sdkDecodeIfPresent(.epochs)
-        self.errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
-        self.evalPresetName = try container.sdkDecodeIfPresent(.evalPresetName)
-        self.evalPresetUuid = try container.sdkDecodeIfPresent(.evalPresetUuid)
-        self.evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
-        self.judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
-        self.judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.progress = try container.sdkDecodeIfPresent(.progress)
-        self.resultSummary = try container.sdkDecodeIfPresent(.resultSummary)
-        self.starMetric = try container.sdkDecodeIfPresent(.starMetric)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.completedAt {
+        candidateInferenceConfig = try container.sdkDecodeIfPresent(.candidateInferenceConfig)
+        candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
+        candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
+        candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        datasetName = try container.sdkDecodeIfPresent(.datasetName)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        epochs = try container.sdkDecodeIfPresent(.epochs)
+        errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
+        evalPresetName = try container.sdkDecodeIfPresent(.evalPresetName)
+        evalPresetUuid = try container.sdkDecodeIfPresent(.evalPresetUuid)
+        evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
+        judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
+        judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        name = try container.sdkDecodeIfPresent(.name)
+        progress = try container.sdkDecodeIfPresent(.progress)
+        resultSummary = try container.sdkDecodeIfPresent(.resultSummary)
+        starMetric = try container.sdkDecodeIfPresent(.starMetric)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }
@@ -469,12 +469,12 @@ public struct ApiModelPricingEntry: Codable {
     }
 }
 
-extension ApiModelPricingEntry {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelPricingEntry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.modelName = try container.sdkDecodeIfPresent(.modelName)
-        self.modelUuid = try container.sdkDecodeIfPresent(.modelUuid)
-        self.pricing = try container.sdkDecodeIfPresent(.pricing)
-        self.promptCount = try container.sdkDecodeIfPresent(.promptCount)
+        modelName = try container.sdkDecodeIfPresent(.modelName)
+        modelUuid = try container.sdkDecodeIfPresent(.modelUuid)
+        pricing = try container.sdkDecodeIfPresent(.pricing)
+        promptCount = try container.sdkDecodeIfPresent(.promptCount)
     }
 }

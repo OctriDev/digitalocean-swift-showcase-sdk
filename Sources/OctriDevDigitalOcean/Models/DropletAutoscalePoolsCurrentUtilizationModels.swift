@@ -47,12 +47,12 @@ public struct CurrentUtilization: Codable {
     }
 }
 
-extension CurrentUtilization {
-    public init(from decoder: Decoder) throws {
+public extension CurrentUtilization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.cpu = try container.sdkDecodeIfPresent(.cpu)
-        if let value = self.memory {
+        memory = try container.sdkDecodeIfPresent(.memory)
+        cpu = try container.sdkDecodeIfPresent(.cpu)
+        if let value = memory {
             try validateRange(
                 "memory",
                 Double(value),
@@ -63,7 +63,7 @@ extension CurrentUtilization {
                 multipleOf: nil
             )
         }
-        if let value = self.cpu {
+        if let value = cpu {
             try validateRange(
                 "cpu",
                 Double(value),

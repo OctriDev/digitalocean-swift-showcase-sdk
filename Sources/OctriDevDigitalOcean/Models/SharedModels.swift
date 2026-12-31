@@ -30,10 +30,10 @@ public struct UpdateRegistry: Codable {
     }
 }
 
-extension UpdateRegistry {
-    public init(from decoder: Decoder) throws {
+public extension UpdateRegistry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cancel = try container.sdkDecodeIfPresent(.cancel)
+        cancel = try container.sdkDecodeIfPresent(.cancel)
     }
 }
 
@@ -62,12 +62,12 @@ public struct FunctionObject: Codable {
     }
 }
 
-extension FunctionObject {
-    public init(from decoder: Decoder) throws {
+public extension FunctionObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
     }
 }
 
@@ -89,11 +89,11 @@ public struct CompletionUsageCacheCreation: Codable {
     }
 }
 
-extension CompletionUsageCacheCreation {
-    public init(from decoder: Decoder) throws {
+public extension CompletionUsageCacheCreation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ephemeral5mInputTokens = try container.sdkDecodeRequired(.ephemeral5mInputTokens)
-        self.ephemeral1hInputTokens = try container.sdkDecodeRequired(.ephemeral1hInputTokens)
+        ephemeral5mInputTokens = try container.sdkDecodeRequired(.ephemeral5mInputTokens)
+        ephemeral1hInputTokens = try container.sdkDecodeRequired(.ephemeral1hInputTokens)
     }
 }
 
@@ -112,10 +112,10 @@ public struct DockerCredentialsAuthsRegistryDigitaloceanCom: Codable {
     }
 }
 
-extension DockerCredentialsAuthsRegistryDigitaloceanCom {
-    public init(from decoder: Decoder) throws {
+public extension DockerCredentialsAuthsRegistryDigitaloceanCom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.auth = try container.sdkDecodeIfPresent(.auth)
+        auth = try container.sdkDecodeIfPresent(.auth)
     }
 }
 
@@ -133,10 +133,10 @@ public struct DockerCredentialsAuths: Codable {
     }
 }
 
-extension DockerCredentialsAuths {
-    public init(from decoder: Decoder) throws {
+public extension DockerCredentialsAuths {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registryDigitaloceanCom = try container.sdkDecodeIfPresent(.registryDigitaloceanCom)
+        registryDigitaloceanCom = try container.sdkDecodeIfPresent(.registryDigitaloceanCom)
     }
 }
 
@@ -154,10 +154,10 @@ public struct PagesPagination: Codable {
     }
 }
 
-extension PagesPagination {
-    public init(from decoder: Decoder) throws {
+public extension PagesPagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -181,11 +181,11 @@ public struct DiskInfo: Codable {
     }
 }
 
-extension DiskInfo {
-    public init(from decoder: Decoder) throws {
+public extension DiskInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.size = try container.sdkDecodeIfPresent(.size)
+        type = try container.sdkDecodeIfPresent(.type)
+        size = try container.sdkDecodeIfPresent(.size)
     }
 }
 
@@ -270,42 +270,42 @@ public struct Size: Codable {
         self.description = description
         self.diskInfo = diskInfo
         self.gpuInfo = gpuInfo
-            try validateRange(
-                "memory",
-                Double(self.memory),
-                min: 8,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: 8
-            )
+        try validateRange(
+            "memory",
+            Double(self.memory),
+            min: 8,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: 8
+        )
     }
 }
 
-extension Size {
-    public init(from decoder: Decoder) throws {
+public extension Size {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.memory = try container.sdkDecodeRequired(.memory)
-        self.vcpus = try container.sdkDecodeRequired(.vcpus)
-        self.disk = try container.sdkDecodeRequired(.disk)
-        self.transfer = try container.sdkDecodeRequired(.transfer)
-        self.priceMonthly = try container.sdkDecodeRequired(.priceMonthly)
-        self.priceHourly = try container.sdkDecodeRequired(.priceHourly)
-        self.regions = try container.sdkDecodeRequired(.regions)
-        self.available = try container.sdkDecodeRequired(.available)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.diskInfo = try container.sdkDecodeIfPresent(.diskInfo)
-        self.gpuInfo = try container.sdkDecodeIfPresent(.gpuInfo)
-            try validateRange(
-                "memory",
-                Double(self.memory),
-                min: 8,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: 8
-            )
+        slug = try container.sdkDecodeRequired(.slug)
+        memory = try container.sdkDecodeRequired(.memory)
+        vcpus = try container.sdkDecodeRequired(.vcpus)
+        disk = try container.sdkDecodeRequired(.disk)
+        transfer = try container.sdkDecodeRequired(.transfer)
+        priceMonthly = try container.sdkDecodeRequired(.priceMonthly)
+        priceHourly = try container.sdkDecodeRequired(.priceHourly)
+        regions = try container.sdkDecodeRequired(.regions)
+        available = try container.sdkDecodeRequired(.available)
+        description = try container.sdkDecodeRequired(.description)
+        diskInfo = try container.sdkDecodeIfPresent(.diskInfo)
+        gpuInfo = try container.sdkDecodeIfPresent(.gpuInfo)
+        try validateRange(
+            "memory",
+            Double(memory),
+            min: 8,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: 8
+        )
     }
 }
 
@@ -329,11 +329,11 @@ public struct BackwardLinks: Codable {
     }
 }
 
-extension BackwardLinks {
-    public init(from decoder: Decoder) throws {
+public extension BackwardLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.first = try container.sdkDecodeIfPresent(.first)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
+        first = try container.sdkDecodeIfPresent(.first)
+        prev = try container.sdkDecodeIfPresent(.prev)
     }
 }
 
@@ -357,11 +357,11 @@ public struct DiskInfoSize: Codable {
     }
 }
 
-extension DiskInfoSize {
-    public init(from decoder: Decoder) throws {
+public extension DiskInfoSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.unit = try container.sdkDecodeIfPresent(.unit)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        unit = try container.sdkDecodeIfPresent(.unit)
     }
 }
 
@@ -372,14 +372,11 @@ public indirect enum PageLinksPages {
 }
 
 extension PageLinksPages: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -412,9 +409,15 @@ extension PageLinksPages {
 
 extension PageLinksPages {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(ForwardLinks.self) { return .forwardLinks(value) }
-        if let value = try? container.decode(BackwardLinks.self) { return .backwardLinks(value) }
-        if let value = try? container.decode(JSONValue.self) { return .jsonValue(value) }
+        if let value = try? container.decode(ForwardLinks.self) {
+            return .forwardLinks(value)
+        }
+        if let value = try? container.decode(BackwardLinks.self) {
+            return .backwardLinks(value)
+        }
+        if let value = try? container.decode(JSONValue.self) {
+            return .jsonValue(value)
+        }
         return nil
     }
 }
@@ -434,10 +437,10 @@ public struct DockerCredentials: Codable, SdkResource {
     }
 }
 
-extension DockerCredentials {
-    public init(from decoder: Decoder) throws {
+public extension DockerCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.auths = try container.sdkDecodeIfPresent(.auths)
+        auths = try container.sdkDecodeIfPresent(.auths)
     }
 }
 
@@ -461,11 +464,11 @@ public struct GpuInfoVram: Codable {
     }
 }
 
-extension GpuInfoVram {
-    public init(from decoder: Decoder) throws {
+public extension GpuInfoVram {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.unit = try container.sdkDecodeIfPresent(.unit)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        unit = try container.sdkDecodeIfPresent(.unit)
     }
 }
 
@@ -510,14 +513,14 @@ public struct ToolAnnotations: Codable {
     }
 }
 
-extension ToolAnnotations {
-    public init(from decoder: Decoder) throws {
+public extension ToolAnnotations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.readOnlyHint = try container.sdkDecodeIfPresent(.readOnlyHint)
-        self.idempotentHint = try container.sdkDecodeIfPresent(.idempotentHint)
-        self.openWorldHint = try container.sdkDecodeIfPresent(.openWorldHint)
-        self.destructiveHint = try container.sdkDecodeIfPresent(.destructiveHint)
+        title = try container.sdkDecodeIfPresent(.title)
+        readOnlyHint = try container.sdkDecodeIfPresent(.readOnlyHint)
+        idempotentHint = try container.sdkDecodeIfPresent(.idempotentHint)
+        openWorldHint = try container.sdkDecodeIfPresent(.openWorldHint)
+        destructiveHint = try container.sdkDecodeIfPresent(.destructiveHint)
     }
 }
 
@@ -545,12 +548,12 @@ public struct GpuInfo: Codable {
     }
 }
 
-extension GpuInfo {
-    public init(from decoder: Decoder) throws {
+public extension GpuInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.vram = try container.sdkDecodeIfPresent(.vram)
+        count = try container.sdkDecodeIfPresent(.count)
+        model = try container.sdkDecodeIfPresent(.model)
+        vram = try container.sdkDecodeIfPresent(.vram)
     }
 }
 
@@ -571,9 +574,9 @@ public struct PageLinks: Codable {
     }
 }
 
-extension PageLinks {
-    public init(from decoder: Decoder) throws {
+public extension PageLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }

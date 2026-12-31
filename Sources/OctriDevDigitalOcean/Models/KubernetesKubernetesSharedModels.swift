@@ -83,20 +83,20 @@ public struct KubernetesNodePoolUpdate: Codable {
     }
 }
 
-extension KubernetesNodePoolUpdate {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.taints = try container.sdkDecodeIfPresent(.taints)
-        self.autoScale = try container.sdkDecodeIfPresent(.autoScale)
-        self.minNodes = try container.sdkDecodeIfPresent(.minNodes)
-        self.maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
-        self.nodes = try container.sdkDecodeIfPresent(.nodes)
-        if let value = self.id {
+        name = try container.sdkDecodeRequired(.name)
+        count = try container.sdkDecodeRequired(.count)
+        id = try container.sdkDecodeIfPresent(.id)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        taints = try container.sdkDecodeIfPresent(.taints)
+        autoScale = try container.sdkDecodeIfPresent(.autoScale)
+        minNodes = try container.sdkDecodeIfPresent(.minNodes)
+        maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
+        nodes = try container.sdkDecodeIfPresent(.nodes)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -188,24 +188,24 @@ public struct KubernetesNodePoolRequest: Codable {
     }
 }
 
-extension KubernetesNodePoolRequest {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.taints = try container.sdkDecodeIfPresent(.taints)
-        self.autoScale = try container.sdkDecodeIfPresent(.autoScale)
-        self.minNodes = try container.sdkDecodeIfPresent(.minNodes)
-        self.maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
-        self.gpuPartitionMode = try container.sdkDecodeIfPresent(.gpuPartitionMode)
+        size = try container.sdkDecodeRequired(.size)
+        name = try container.sdkDecodeRequired(.name)
+        count = try container.sdkDecodeRequired(.count)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        taints = try container.sdkDecodeIfPresent(.taints)
+        autoScale = try container.sdkDecodeIfPresent(.autoScale)
+        minNodes = try container.sdkDecodeIfPresent(.minNodes)
+        maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
+        gpuPartitionMode = try container.sdkDecodeIfPresent(.gpuPartitionMode)
     }
 }
 
-extension KubernetesNodePoolRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension KubernetesNodePoolRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(size, forKey: .size)
         try container.encode(name, forKey: .name)
@@ -294,22 +294,22 @@ public struct KubernetesNodePoolBaseRequest: Codable {
     }
 }
 
-extension KubernetesNodePoolBaseRequest {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolBaseRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.taints = try container.sdkDecodeIfPresent(.taints)
-        self.autoScale = try container.sdkDecodeIfPresent(.autoScale)
-        self.minNodes = try container.sdkDecodeIfPresent(.minNodes)
-        self.maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
+        name = try container.sdkDecodeIfPresent(.name)
+        count = try container.sdkDecodeIfPresent(.count)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        taints = try container.sdkDecodeIfPresent(.taints)
+        autoScale = try container.sdkDecodeIfPresent(.autoScale)
+        minNodes = try container.sdkDecodeIfPresent(.minNodes)
+        maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
     }
 }
 
-extension KubernetesNodePoolBaseRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension KubernetesNodePoolBaseRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(count, forKey: .count)
@@ -339,10 +339,10 @@ public struct KubernetesNodePoolGpuPartition: Codable {
     }
 }
 
-extension KubernetesNodePoolGpuPartition {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolGpuPartition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gpuPartitionMode = try container.sdkDecodeIfPresent(.gpuPartitionMode)
+        gpuPartitionMode = try container.sdkDecodeIfPresent(.gpuPartitionMode)
     }
 }
 
@@ -424,20 +424,20 @@ public struct KubernetesNodePoolBase: Codable {
     }
 }
 
-extension KubernetesNodePoolBase {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.taints = try container.sdkDecodeIfPresent(.taints)
-        self.autoScale = try container.sdkDecodeIfPresent(.autoScale)
-        self.minNodes = try container.sdkDecodeIfPresent(.minNodes)
-        self.maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
-        self.nodes = try container.sdkDecodeIfPresent(.nodes)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        count = try container.sdkDecodeIfPresent(.count)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        taints = try container.sdkDecodeIfPresent(.taints)
+        autoScale = try container.sdkDecodeIfPresent(.autoScale)
+        minNodes = try container.sdkDecodeIfPresent(.minNodes)
+        maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
+        nodes = try container.sdkDecodeIfPresent(.nodes)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -473,12 +473,12 @@ public struct KubernetesNodePoolTaint: Codable {
     }
 }
 
-extension KubernetesNodePoolTaint {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolTaint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.effect = try container.sdkDecodeIfPresent(.effect)
+        key = try container.sdkDecodeIfPresent(.key)
+        value = try container.sdkDecodeIfPresent(.value)
+        effect = try container.sdkDecodeIfPresent(.effect)
     }
 }
 
@@ -497,10 +497,10 @@ public struct KubernetesNodePoolSize: Codable {
     }
 }
 
-extension KubernetesNodePoolSize {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.size = try container.sdkDecodeIfPresent(.size)
+        size = try container.sdkDecodeIfPresent(.size)
     }
 }
 
@@ -595,22 +595,22 @@ public struct KubernetesNodePool: Codable {
     }
 }
 
-extension KubernetesNodePool {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.taints = try container.sdkDecodeIfPresent(.taints)
-        self.autoScale = try container.sdkDecodeIfPresent(.autoScale)
-        self.minNodes = try container.sdkDecodeIfPresent(.minNodes)
-        self.maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
-        self.nodes = try container.sdkDecodeIfPresent(.nodes)
-        self.gpuPartitionMode = try container.sdkDecodeIfPresent(.gpuPartitionMode)
-        if let value = self.id {
+        size = try container.sdkDecodeRequired(.size)
+        name = try container.sdkDecodeRequired(.name)
+        count = try container.sdkDecodeRequired(.count)
+        id = try container.sdkDecodeIfPresent(.id)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        taints = try container.sdkDecodeIfPresent(.taints)
+        autoScale = try container.sdkDecodeIfPresent(.autoScale)
+        minNodes = try container.sdkDecodeIfPresent(.minNodes)
+        maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
+        nodes = try container.sdkDecodeIfPresent(.nodes)
+        gpuPartitionMode = try container.sdkDecodeIfPresent(.gpuPartitionMode)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }

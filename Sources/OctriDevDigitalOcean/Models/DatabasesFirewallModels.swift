@@ -71,30 +71,30 @@ public struct FirewallRule: Codable {
     }
 }
 
-extension FirewallRule {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.clusterUuid = try container.sdkDecodeIfPresent(.clusterUuid)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        if let value = self.uuid {
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        clusterUuid = try container.sdkDecodeIfPresent(.clusterUuid)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        if let value = uuid {
             try sdkValidatePattern(
                 "uuid",
                 value,
                 #"^$|[0-9a-f]{8}\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\b[0-9a-f]{12}"#
             )
         }
-        if let value = self.clusterUuid {
+        if let value = clusterUuid {
             try sdkValidatePattern(
                 "cluster_uuid",
                 value,
                 #"^$|[0-9a-f]{8}\b-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-\b[0-9a-f]{12}"#
             )
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -115,10 +115,10 @@ public struct FirewallRulesResponse: Codable, SdkResource {
     }
 }
 
-extension FirewallRulesResponse {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRulesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rules = try container.sdkDecodeIfPresent(.rules)
+        rules = try container.sdkDecodeIfPresent(.rules)
     }
 }
 
@@ -160,14 +160,14 @@ public struct FirewallRuleRequest: Codable {
     }
 }
 
-extension FirewallRuleRequest {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRuleRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        if let value = self.uuid {
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        if let value = uuid {
             try sdkValidatePattern(
                 "uuid",
                 value,

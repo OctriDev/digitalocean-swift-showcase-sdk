@@ -14,7 +14,6 @@ public indirect enum SpansFilterValue {
 }
 
 extension SpansFilterValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -103,29 +102,29 @@ public struct SpansFilterExpression: Codable {
     public init(
         type: SpansFilterExpressionType,
         field: SpansFilterField? = nil,
-        `operator`: SpansFilterExpressionOperator? = nil,
+        operator: SpansFilterExpressionOperator? = nil,
         value: SpansFilterValue? = nil,
         expressions: [SpansFilterExpression]? = nil,
         query: String? = nil
     ) {
         self.type = type
         self.field = field
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.value = value
         self.expressions = expressions
         self.query = query
     }
 }
 
-extension SpansFilterExpression {
-    public init(from decoder: Decoder) throws {
+public extension SpansFilterExpression {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.`operator` = try container.sdkDecodeIfPresent(.`operator`)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.expressions = try container.sdkDecodeIfPresent(.expressions)
-        self.query = try container.sdkDecodeIfPresent(.query)
+        type = try container.sdkDecodeRequired(.type)
+        field = try container.sdkDecodeIfPresent(.field)
+        self.operator = try container.sdkDecodeIfPresent(.operator)
+        value = try container.sdkDecodeIfPresent(.value)
+        expressions = try container.sdkDecodeIfPresent(.expressions)
+        query = try container.sdkDecodeIfPresent(.query)
     }
 }
 
@@ -144,10 +143,10 @@ public struct SpansPaginationResponse: Codable {
     }
 }
 
-extension SpansPaginationResponse {
-    public init(from decoder: Decoder) throws {
+public extension SpansPaginationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
     }
 }
 
@@ -159,7 +158,6 @@ public indirect enum SpansFilterValueObjectValue {
 }
 
 extension SpansFilterValueObjectValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -232,11 +230,11 @@ public struct SpansFilterField: Codable {
     }
 }
 
-extension SpansFilterField {
-    public init(from decoder: Decoder) throws {
+public extension SpansFilterField {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
+        name = try container.sdkDecodeRequired(.name)
+        scope = try container.sdkDecodeIfPresent(.scope)
     }
 }
 
@@ -262,11 +260,11 @@ public struct SpansTimeBound: Codable {
     }
 }
 
-extension SpansTimeBound {
-    public init(from decoder: Decoder) throws {
+public extension SpansTimeBound {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.relative = try container.sdkDecodeIfPresent(.relative)
-        self.absolute = try container.sdkDecodeIfPresent(.absolute)
+        relative = try container.sdkDecodeIfPresent(.relative)
+        absolute = try container.sdkDecodeIfPresent(.absolute)
     }
 }
 
@@ -290,11 +288,11 @@ public struct SpansFilterValueObject: Codable {
     }
 }
 
-extension SpansFilterValueObject {
-    public init(from decoder: Decoder) throws {
+public extension SpansFilterValueObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -316,11 +314,11 @@ public struct SpansTimeRange: Codable {
     }
 }
 
-extension SpansTimeRange {
-    public init(from decoder: Decoder) throws {
+public extension SpansTimeRange {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 
@@ -343,11 +341,11 @@ public struct SpansSearchResponse: Codable, SdkResource {
     }
 }
 
-extension SpansSearchResponse {
-    public init(from decoder: Decoder) throws {
+public extension SpansSearchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        data = try container.sdkDecodeIfPresent(.data)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -384,13 +382,13 @@ public struct SpansSearchRequest: Codable {
     }
 }
 
-extension SpansSearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension SpansSearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeRange = try container.sdkDecodeRequired(.timeRange)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
-        self.orderBy = try container.sdkDecodeIfPresent(.orderBy)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        timeRange = try container.sdkDecodeRequired(.timeRange)
+        filter = try container.sdkDecodeIfPresent(.filter)
+        orderBy = try container.sdkDecodeIfPresent(.orderBy)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -413,11 +411,11 @@ public struct SpansOrderBy: Codable {
     }
 }
 
-extension SpansOrderBy {
-    public init(from decoder: Decoder) throws {
+public extension SpansOrderBy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeRequired(.field)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
+        field = try container.sdkDecodeRequired(.field)
+        direction = try container.sdkDecodeIfPresent(.direction)
     }
 }
 
@@ -447,11 +445,11 @@ public struct SpansPaginationRequest: Codable {
     }
 }
 
-extension SpansPaginationRequest {
-    public init(from decoder: Decoder) throws {
+public extension SpansPaginationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        if let value = self.limit {
+        limit = try container.sdkDecodeIfPresent(.limit)
+        if let value = limit {
             try validateRange(
                 "limit",
                 Double(value),

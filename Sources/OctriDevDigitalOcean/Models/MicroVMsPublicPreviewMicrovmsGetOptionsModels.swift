@@ -43,14 +43,14 @@ public struct MicrovmOptions: Codable, SdkResource {
     }
 }
 
-extension MicrovmOptions {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultRegion = try container.sdkDecodeIfPresent(.defaultRegion)
-        self.sizes = try container.sdkDecodeIfPresent(.sizes)
-        self.resourcePricing = try container.sdkDecodeIfPresent(.resourcePricing)
-        self.accountLimits = try container.sdkDecodeIfPresent(.accountLimits)
-        self.features = try container.sdkDecodeIfPresent(.features)
+        defaultRegion = try container.sdkDecodeIfPresent(.defaultRegion)
+        sizes = try container.sdkDecodeIfPresent(.sizes)
+        resourcePricing = try container.sdkDecodeIfPresent(.resourcePricing)
+        accountLimits = try container.sdkDecodeIfPresent(.accountLimits)
+        features = try container.sdkDecodeIfPresent(.features)
     }
 }
 
@@ -74,11 +74,11 @@ public struct MicrovmOptionsSizesItemPricing: Codable {
     }
 }
 
-extension MicrovmOptionsSizesItemPricing {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmOptionsSizesItemPricing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pricePerHour = try container.sdkDecodeIfPresent(.pricePerHour)
-        self.pricePerMonth = try container.sdkDecodeIfPresent(.pricePerMonth)
+        pricePerHour = try container.sdkDecodeIfPresent(.pricePerHour)
+        pricePerMonth = try container.sdkDecodeIfPresent(.pricePerMonth)
     }
 }
 
@@ -128,15 +128,15 @@ public struct MicrovmOptionsSizesItem: Codable {
     }
 }
 
-extension MicrovmOptionsSizesItem {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmOptionsSizesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cpu = try container.sdkDecodeIfPresent(.cpu)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.disk = try container.sdkDecodeIfPresent(.disk)
-        self.available = try container.sdkDecodeIfPresent(.available)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.pricing = try container.sdkDecodeIfPresent(.pricing)
+        cpu = try container.sdkDecodeIfPresent(.cpu)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        disk = try container.sdkDecodeIfPresent(.disk)
+        available = try container.sdkDecodeIfPresent(.available)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        pricing = try container.sdkDecodeIfPresent(.pricing)
     }
 }
 
@@ -160,11 +160,11 @@ public struct MicrovmOptionsFeaturesItem: Codable {
     }
 }
 
-extension MicrovmOptionsFeaturesItem {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmOptionsFeaturesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        name = try container.sdkDecodeIfPresent(.name)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -203,13 +203,13 @@ public struct MicrovmOptionsResourcePricing: Codable {
     }
 }
 
-extension MicrovmOptionsResourcePricing {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmOptionsResourcePricing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pricePerVcpuHour = try container.sdkDecodeIfPresent(.pricePerVcpuHour)
-        self.pricePerGibMemoryHour = try container.sdkDecodeIfPresent(.pricePerGibMemoryHour)
-        self.pricePerGibStorageMonth = try container.sdkDecodeIfPresent(.pricePerGibStorageMonth)
-        self.pricePerGibBandwidth = try container.sdkDecodeIfPresent(.pricePerGibBandwidth)
+        pricePerVcpuHour = try container.sdkDecodeIfPresent(.pricePerVcpuHour)
+        pricePerGibMemoryHour = try container.sdkDecodeIfPresent(.pricePerGibMemoryHour)
+        pricePerGibStorageMonth = try container.sdkDecodeIfPresent(.pricePerGibStorageMonth)
+        pricePerGibBandwidth = try container.sdkDecodeIfPresent(.pricePerGibBandwidth)
     }
 }
 
@@ -248,12 +248,12 @@ public struct MicrovmOptionsAccountLimits: Codable {
     }
 }
 
-extension MicrovmOptionsAccountLimits {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmOptionsAccountLimits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxTotalCount = try container.sdkDecodeIfPresent(.maxTotalCount)
-        self.maxMemoryBytes = try container.sdkDecodeIfPresent(.maxMemoryBytes)
-        self.maxDiskBytes = try container.sdkDecodeIfPresent(.maxDiskBytes)
-        self.maxIdleTimeoutSeconds = try container.sdkDecodeIfPresent(.maxIdleTimeoutSeconds)
+        maxTotalCount = try container.sdkDecodeIfPresent(.maxTotalCount)
+        maxMemoryBytes = try container.sdkDecodeIfPresent(.maxMemoryBytes)
+        maxDiskBytes = try container.sdkDecodeIfPresent(.maxDiskBytes)
+        maxIdleTimeoutSeconds = try container.sdkDecodeIfPresent(.maxIdleTimeoutSeconds)
     }
 }

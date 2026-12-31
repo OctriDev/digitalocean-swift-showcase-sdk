@@ -31,12 +31,12 @@ public struct ResolveHitlRequest: Codable {
     }
 }
 
-extension ResolveHitlRequest {
-    public init(from decoder: Decoder) throws {
+public extension ResolveHitlRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.outcome = try container.sdkDecodeRequired(.outcome)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        outcome = try container.sdkDecodeRequired(.outcome)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 

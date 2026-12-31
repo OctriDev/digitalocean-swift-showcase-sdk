@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
-/// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-/// results.
+public extension AppsNamespace {
+    /// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
+    /// results.
     ///
     /// List all deployments of an app.
-    public func listDeployments(
+    func listDeployments(
         appId: String,
         page: Int? = nil,
         perPage: Int? = nil,
         deploymentTypes: [AppsListDeploymentsDeploymentType]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsDeploymentsResponse {
-        return try await AppsMethods.appsListDeployments(
+        try await AppsMethods.appsListDeployments(
             config: config,
             appId: appId,
             page: page,
@@ -29,18 +29,18 @@ extension AppsNamespace {
         )
     }
 
-/// Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
-/// deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
-/// response includes the deployment record and its current phase.
+    /// Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
+    /// deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
+    /// response includes the deployment record and its current phase.
     ///
     /// Creating an app deployment will pull the latest changes from your repository and schedule a new deployment for
     /// your app.
-    public func createDeployment(
+    func createDeployment(
         appId: String,
         forceBuild: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsDeploymentResponse {
-        return try await AppsMethods.appsCreateDeployment(
+        try await AppsMethods.appsCreateDeployment(
             config: config,
             appId: appId,
             forceBuild: forceBuild,
@@ -48,16 +48,17 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and inspect
-/// its phase and progress to check its current state.
+    /// Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and
+    /// inspect
+    /// its phase and progress to check its current state.
     ///
     /// Retrieve information about an app deployment.
-    public func getDeployment(
+    func getDeployment(
         appId: String,
         deploymentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsDeploymentResponse {
-        return try await AppsMethods.appsGetDeployment(
+        try await AppsMethods.appsGetDeployment(
             config: config,
             appId: appId,
             deploymentId: deploymentId,
@@ -65,16 +66,16 @@ extension AppsNamespace {
         )
     }
 
-/// Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
-/// deployment to stop. The response contains the deployment after it has been cancelled.
+    /// Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
+    /// deployment to stop. The response contains the deployment after it has been cancelled.
     ///
     /// Immediately cancel an in-progress deployment.
-    public func cancelDeployment(
+    func cancelDeployment(
         appId: String,
         deploymentId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsDeploymentResponse {
-        return try await AppsMethods.appsCancelDeployment(
+        try await AppsMethods.appsCancelDeployment(
             config: config,
             appId: appId,
             deploymentId: deploymentId,
@@ -82,9 +83,10 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either real-time
-/// logs of an in-progress or active deployment or archived logs of a past deployment.
-    public func getLogs(
+    /// Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either
+    /// real-time
+    /// logs of an in-progress or active deployment or archived logs of a past deployment.
+    func getLogs(
         appId: String,
         deploymentId: String,
         componentName: String,
@@ -93,7 +95,7 @@ extension AppsNamespace {
         podConnectionTimeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetLogsResponse {
-        return try await AppsMethods.appsGetLogs(
+        try await AppsMethods.appsGetLogs(
             config: config,
             appId: appId,
             deploymentId: deploymentId,
@@ -105,10 +107,12 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be
-/// limited to only that component. The response will include links to either real-time logs of an in-progress or active
-/// deployment or archived logs of a past deployment.
-    public func getLogsAggregate(
+    /// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will
+    /// be
+    /// limited to only that component. The response will include links to either real-time logs of an in-progress or
+    /// active
+    /// deployment or archived logs of a past deployment.
+    func getLogsAggregate(
         appId: String,
         deploymentId: String,
         type: AppsGetLogsActiveDeploymentType,
@@ -116,7 +120,7 @@ extension AppsNamespace {
         podConnectionTimeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetLogsResponse {
-        return try await AppsMethods.appsGetLogsAggregate(
+        try await AppsMethods.appsGetLogsAggregate(
             config: config,
             appId: appId,
             deploymentId: deploymentId,
@@ -127,18 +131,19 @@ extension AppsNamespace {
         )
     }
 
-/// Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
-/// deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
-/// specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent changes
-/// or such scripting around them.
-    public func getExec(
+    /// Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
+    /// deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
+    /// specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent
+    /// changes
+    /// or such scripting around them.
+    func getExec(
         appId: String,
         deploymentId: String,
         componentName: String,
         instanceName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetExecResponse {
-        return try await AppsMethods.appsGetExec(
+        try await AppsMethods.appsGetExec(
             config: config,
             appId: appId,
             deploymentId: deploymentId,

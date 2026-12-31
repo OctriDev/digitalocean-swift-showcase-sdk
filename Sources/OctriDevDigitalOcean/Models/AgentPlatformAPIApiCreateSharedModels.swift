@@ -19,10 +19,10 @@ public struct ApiCreateDataSourceFileUploadPresignedUrlsInputPublic: Codable {
     }
 }
 
-extension ApiCreateDataSourceFileUploadPresignedUrlsInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateDataSourceFileUploadPresignedUrlsInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeIfPresent(.files)
+        files = try container.sdkDecodeIfPresent(.files)
     }
 }
 
@@ -46,10 +46,10 @@ public struct ApiCreateDataSourceFileUploadPresignedUrlsOutput: Codable, SdkReso
     }
 }
 
-extension ApiCreateDataSourceFileUploadPresignedUrlsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateDataSourceFileUploadPresignedUrlsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
-        self.uploads = try container.sdkDecodeIfPresent(.uploads)
+        requestId = try container.sdkDecodeIfPresent(.requestId)
+        uploads = try container.sdkDecodeIfPresent(.uploads)
     }
 }

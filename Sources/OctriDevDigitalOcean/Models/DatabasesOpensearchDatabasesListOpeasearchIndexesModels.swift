@@ -49,15 +49,15 @@ public struct OpensearchIndexBase: Codable {
     }
 }
 
-extension OpensearchIndexBase {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchIndexBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.indexName = try container.sdkDecodeIfPresent(.indexName)
-        self.numberOfShards = try container.sdkDecodeIfPresent(.numberOfShards)
-        self.numberOfReplicas = try container.sdkDecodeIfPresent(.numberOfReplicas)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.createdTime = try container.sdkDecodeIfPresent(.createdTime)
-        if let value = self.createdTime {
+        indexName = try container.sdkDecodeIfPresent(.indexName)
+        numberOfShards = try container.sdkDecodeIfPresent(.numberOfShards)
+        numberOfReplicas = try container.sdkDecodeIfPresent(.numberOfReplicas)
+        size = try container.sdkDecodeIfPresent(.size)
+        createdTime = try container.sdkDecodeIfPresent(.createdTime)
+        if let value = createdTime {
             try sdkValidateDateTime("created_time", sdkWireString(value))
         }
     }
@@ -119,17 +119,17 @@ public struct OpensearchIndex: Codable {
     }
 }
 
-extension OpensearchIndex {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchIndex {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.indexName = try container.sdkDecodeIfPresent(.indexName)
-        self.numberOfShards = try container.sdkDecodeIfPresent(.numberOfShards)
-        self.numberOfReplicas = try container.sdkDecodeIfPresent(.numberOfReplicas)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.createdTime = try container.sdkDecodeIfPresent(.createdTime)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.health = try container.sdkDecodeIfPresent(.health)
-        if let value = self.createdTime {
+        indexName = try container.sdkDecodeIfPresent(.indexName)
+        numberOfShards = try container.sdkDecodeIfPresent(.numberOfShards)
+        numberOfReplicas = try container.sdkDecodeIfPresent(.numberOfReplicas)
+        size = try container.sdkDecodeIfPresent(.size)
+        createdTime = try container.sdkDecodeIfPresent(.createdTime)
+        status = try container.sdkDecodeIfPresent(.status)
+        health = try container.sdkDecodeIfPresent(.health)
+        if let value = createdTime {
             try sdkValidateDateTime("created_time", sdkWireString(value))
         }
     }
@@ -150,10 +150,10 @@ public struct OpensearchIndexes: Codable, SdkResource {
     }
 }
 
-extension OpensearchIndexes {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchIndexes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.indexes = try container.sdkDecodeIfPresent(.indexes)
+        indexes = try container.sdkDecodeIfPresent(.indexes)
     }
 }
 

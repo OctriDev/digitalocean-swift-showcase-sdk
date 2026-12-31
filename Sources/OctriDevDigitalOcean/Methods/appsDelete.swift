@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted.
     /// If needed, be sure to back up your app specification so that you may re-create it at a later time.
     ///
     /// - Parameters:
     ///   - id: The ID of the app
-    public static func appsDelete(
+    static func appsDelete(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,7 +43,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - id: The ID of the app
     ///   - name: The name of the app to retrieve.
-    public static func appsGet(
+    static func appsGet(
         config: ClientConfig,
         id: String,
         name: String? = nil,
@@ -64,8 +64,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

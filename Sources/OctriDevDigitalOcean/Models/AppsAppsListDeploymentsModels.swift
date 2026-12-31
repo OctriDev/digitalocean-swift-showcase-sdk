@@ -28,11 +28,11 @@ public struct AppsDeploymentsResponse: Codable, SdkResource {
     }
 }
 
-extension AppsDeploymentsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.deployments = try container.sdkDecodeIfPresent(.deployments)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        deployments = try container.sdkDecodeIfPresent(.deployments)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

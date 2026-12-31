@@ -38,13 +38,13 @@ public struct ApiImportCustomModelOutputPublic: Codable, SdkResource {
     }
 }
 
-extension ApiImportCustomModelOutputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiImportCustomModelOutputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.importJob = try container.sdkDecodeIfPresent(.importJob)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.validationSteps = try container.sdkDecodeIfPresent(.validationSteps)
+        importJob = try container.sdkDecodeIfPresent(.importJob)
+        model = try container.sdkDecodeIfPresent(.model)
+        validationSteps = try container.sdkDecodeIfPresent(.validationSteps)
     }
 }
 
@@ -73,12 +73,12 @@ public struct ApiImportValidationStep: Codable {
     }
 }
 
-extension ApiImportValidationStep {
-    public init(from decoder: Decoder) throws {
+public extension ApiImportValidationStep {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.passed = try container.sdkDecodeIfPresent(.passed)
+        name = try container.sdkDecodeIfPresent(.name)
+        passed = try container.sdkDecodeIfPresent(.passed)
     }
 }
 
@@ -139,16 +139,16 @@ public struct ApiImportCustomModelInputPublic: Codable {
     }
 }
 
-extension ApiImportCustomModelInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiImportCustomModelInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.acceptHfTokenStorage = try container.sdkDecodeIfPresent(.acceptHfTokenStorage)
-        self.acceptTermsAndConditions = try container.sdkDecodeIfPresent(.acceptTermsAndConditions)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.preferredGpuRegion = try container.sdkDecodeIfPresent(.preferredGpuRegion)
-        self.sourceRef = try container.sdkDecodeIfPresent(.sourceRef)
-        self.sourceType = try container.sdkDecodeIfPresent(.sourceType)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        acceptHfTokenStorage = try container.sdkDecodeIfPresent(.acceptHfTokenStorage)
+        acceptTermsAndConditions = try container.sdkDecodeIfPresent(.acceptTermsAndConditions)
+        description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
+        preferredGpuRegion = try container.sdkDecodeIfPresent(.preferredGpuRegion)
+        sourceRef = try container.sdkDecodeIfPresent(.sourceRef)
+        sourceType = try container.sdkDecodeIfPresent(.sourceType)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }

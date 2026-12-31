@@ -66,17 +66,17 @@ public struct SubscriptionTierBase: Codable {
     }
 }
 
-extension SubscriptionTierBase {
-    public init(from decoder: Decoder) throws {
+public extension SubscriptionTierBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.includedRepositories = try container.sdkDecodeIfPresent(.includedRepositories)
-        self.includedStorageBytes = try container.sdkDecodeIfPresent(.includedStorageBytes)
-        self.allowStorageOverage = try container.sdkDecodeIfPresent(.allowStorageOverage)
-        self.includedBandwidthBytes = try container.sdkDecodeIfPresent(.includedBandwidthBytes)
-        self.monthlyPriceInCents = try container.sdkDecodeIfPresent(.monthlyPriceInCents)
-        self.storageOveragePriceInCents = try container.sdkDecodeIfPresent(.storageOveragePriceInCents)
+        name = try container.sdkDecodeIfPresent(.name)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        includedRepositories = try container.sdkDecodeIfPresent(.includedRepositories)
+        includedStorageBytes = try container.sdkDecodeIfPresent(.includedStorageBytes)
+        allowStorageOverage = try container.sdkDecodeIfPresent(.allowStorageOverage)
+        includedBandwidthBytes = try container.sdkDecodeIfPresent(.includedBandwidthBytes)
+        monthlyPriceInCents = try container.sdkDecodeIfPresent(.monthlyPriceInCents)
+        storageOveragePriceInCents = try container.sdkDecodeIfPresent(.storageOveragePriceInCents)
     }
 }
 
@@ -110,16 +110,16 @@ public struct Subscription: Codable {
     }
 }
 
-extension Subscription {
-    public init(from decoder: Decoder) throws {
+public extension Subscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tier = try container.sdkDecodeIfPresent(.tier)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        tier = try container.sdkDecodeIfPresent(.tier)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -140,9 +140,9 @@ public struct SubscriptionResponse: Codable, SdkResource {
     }
 }
 
-extension SubscriptionResponse {
-    public init(from decoder: Decoder) throws {
+public extension SubscriptionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subscription = try container.sdkDecodeIfPresent(.subscription)
+        subscription = try container.sdkDecodeIfPresent(.subscription)
     }
 }

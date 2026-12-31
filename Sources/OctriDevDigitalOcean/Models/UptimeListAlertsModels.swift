@@ -27,11 +27,11 @@ public struct AllAlerts: Codable, SdkResource {
     }
 }
 
-extension AllAlerts {
-    public init(from decoder: Decoder) throws {
+public extension AllAlerts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.alerts = try container.sdkDecodeIfPresent(.alerts)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        alerts = try container.sdkDecodeIfPresent(.alerts)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

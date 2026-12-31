@@ -27,11 +27,11 @@ public struct AllKernels: Codable, SdkResource {
     }
 }
 
-extension AllKernels {
-    public init(from decoder: Decoder) throws {
+public extension AllKernels {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.kernels = try container.sdkDecodeIfPresent(.kernels)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        kernels = try container.sdkDecodeIfPresent(.kernels)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

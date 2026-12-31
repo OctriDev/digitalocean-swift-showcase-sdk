@@ -27,11 +27,11 @@ public struct AcceleratorsList: Codable, SdkResource {
     }
 }
 
-extension AcceleratorsList {
-    public init(from decoder: Decoder) throws {
+public extension AcceleratorsList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.accelerators = try container.sdkDecodeIfPresent(.accelerators)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        accelerators = try container.sdkDecodeIfPresent(.accelerators)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

@@ -40,13 +40,13 @@ public struct AppInstance: Codable {
     }
 }
 
-extension AppInstance {
-    public init(from decoder: Decoder) throws {
+public extension AppInstance {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.componentName = try container.sdkDecodeIfPresent(.componentName)
-        self.componentType = try container.sdkDecodeIfPresent(.componentType)
-        self.instanceName = try container.sdkDecodeIfPresent(.instanceName)
-        self.instanceAlias = try container.sdkDecodeIfPresent(.instanceAlias)
+        componentName = try container.sdkDecodeIfPresent(.componentName)
+        componentType = try container.sdkDecodeIfPresent(.componentType)
+        instanceName = try container.sdkDecodeIfPresent(.instanceName)
+        instanceAlias = try container.sdkDecodeIfPresent(.instanceAlias)
     }
 }
 
@@ -65,10 +65,10 @@ public struct AppInstances: Codable, SdkResource {
     }
 }
 
-extension AppInstances {
-    public init(from decoder: Decoder) throws {
+public extension AppInstances {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.instances = try container.sdkDecodeIfPresent(.instances)
+        instances = try container.sdkDecodeIfPresent(.instances)
     }
 }
 

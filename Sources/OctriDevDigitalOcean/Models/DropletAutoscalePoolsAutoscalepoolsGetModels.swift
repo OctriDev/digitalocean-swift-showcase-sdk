@@ -20,9 +20,9 @@ public struct ExistingAutoscalePool: Codable, SdkResource {
     }
 }
 
-extension ExistingAutoscalePool {
-    public init(from decoder: Decoder) throws {
+public extension ExistingAutoscalePool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoscalePool = try container.sdkDecodeIfPresent(.autoscalePool)
+        autoscalePool = try container.sdkDecodeIfPresent(.autoscalePool)
     }
 }

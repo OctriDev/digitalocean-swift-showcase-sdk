@@ -83,24 +83,24 @@ public struct DomainRecordSrv: Codable {
     }
 }
 
-extension DomainRecordSrv {
-    public init(from decoder: Decoder) throws {
+public extension DomainRecordSrv {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        data = try container.sdkDecodeRequired(.data)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        port = try container.sdkDecodeIfPresent(.port)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        tag = try container.sdkDecodeIfPresent(.tag)
+        id = try container.sdkDecodeIfPresent(.id)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        weight = try container.sdkDecodeIfPresent(.weight)
     }
 }
 
-extension DomainRecordSrv {
-    public func encode(to encoder: Encoder) throws {
+public extension DomainRecordSrv {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)
@@ -198,24 +198,24 @@ public struct DomainRecordCname: Codable {
     }
 }
 
-extension DomainRecordCname {
-    public init(from decoder: Decoder) throws {
+public extension DomainRecordCname {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        data = try container.sdkDecodeRequired(.data)
+        id = try container.sdkDecodeIfPresent(.id)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        port = try container.sdkDecodeIfPresent(.port)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        weight = try container.sdkDecodeIfPresent(.weight)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
-extension DomainRecordCname {
-    public func encode(to encoder: Encoder) throws {
+public extension DomainRecordCname {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)
@@ -246,10 +246,10 @@ public struct CreatedDomainRecord: Codable, SdkResource {
     }
 }
 
-extension CreatedDomainRecord {
-    public init(from decoder: Decoder) throws {
+public extension CreatedDomainRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domainRecord = try container.sdkDecodeIfPresent(.domainRecord)
+        domainRecord = try container.sdkDecodeIfPresent(.domainRecord)
     }
 }
 
@@ -334,24 +334,24 @@ public struct DomainRecordMx: Codable {
     }
 }
 
-extension DomainRecordMx {
-    public init(from decoder: Decoder) throws {
+public extension DomainRecordMx {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        type = try container.sdkDecodeRequired(.type)
+        data = try container.sdkDecodeRequired(.data)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        port = try container.sdkDecodeIfPresent(.port)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        weight = try container.sdkDecodeIfPresent(.weight)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
-extension DomainRecordMx {
-    public func encode(to encoder: Encoder) throws {
+public extension DomainRecordMx {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(data, forKey: .data)
@@ -447,24 +447,24 @@ public struct DomainRecordCaa: Codable {
     }
 }
 
-extension DomainRecordCaa {
-    public init(from decoder: Decoder) throws {
+public extension DomainRecordCaa {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        data = try container.sdkDecodeRequired(.data)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        tag = try container.sdkDecodeIfPresent(.tag)
+        id = try container.sdkDecodeIfPresent(.id)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        port = try container.sdkDecodeIfPresent(.port)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        weight = try container.sdkDecodeIfPresent(.weight)
     }
 }
 
-extension DomainRecordCaa {
-    public func encode(to encoder: Encoder) throws {
+public extension DomainRecordCaa {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)
@@ -560,24 +560,24 @@ public struct DomainRecordNs: Codable {
     }
 }
 
-extension DomainRecordNs {
-    public init(from decoder: Decoder) throws {
+public extension DomainRecordNs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.flags = try container.sdkDecodeIfPresent(.flags)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.weight = try container.sdkDecodeIfPresent(.weight)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeRequired(.name)
+        data = try container.sdkDecodeRequired(.data)
+        flags = try container.sdkDecodeIfPresent(.flags)
+        tag = try container.sdkDecodeIfPresent(.tag)
+        id = try container.sdkDecodeIfPresent(.id)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        port = try container.sdkDecodeIfPresent(.port)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        weight = try container.sdkDecodeIfPresent(.weight)
     }
 }
 
-extension DomainRecordNs {
-    public func encode(to encoder: Encoder) throws {
+public extension DomainRecordNs {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(name, forKey: .name)

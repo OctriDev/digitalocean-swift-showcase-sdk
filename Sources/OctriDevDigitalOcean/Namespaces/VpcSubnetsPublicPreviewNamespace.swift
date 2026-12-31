@@ -13,14 +13,14 @@ public class VpcSubnetsPublicPreviewNamespace {
         self.config = config
     }
 
-/// To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
+    /// To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
     public func vpcSubnetsList(
         vpcUuid: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcSubnets {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsList(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsList(
             config: config,
             vpcUuid: vpcUuid,
             perPage: perPage,
@@ -29,15 +29,16 @@ public class VpcSubnetsPublicPreviewNamespace {
         )
     }
 
-/// To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a name and, optionally, an
-/// IP range.
+    /// To create a subnet within a VPC, send a POST request to `/v2/vpcs/$VPC_UUID/subnets` with a name and,
+    /// optionally, an
+    /// IP range.
     public func vpcSubnetsCreate(
         vpcUuid: String,
         name: String,
         ipRange: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleVpcSubnet {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsCreate(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsCreate(
             config: config,
             vpcUuid: vpcUuid,
             name: name,
@@ -46,13 +47,13 @@ public class VpcSubnetsPublicPreviewNamespace {
         )
     }
 
-/// To retrieve a specific subnet within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
+    /// To retrieve a specific subnet within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
     public func vpcSubnetsGet(
         vpcUuid: String,
         subnetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleVpcSubnet {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsGet(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsGet(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -60,15 +61,15 @@ public class VpcSubnetsPublicPreviewNamespace {
         )
     }
 
-/// To update the name of a specific subnet within a VPC, send a PATCH request to
-/// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
+    /// To update the name of a specific subnet within a VPC, send a PATCH request to
+    /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`.
     public func vpcSubnetsUpdate(
         vpcUuid: String,
         subnetUuid: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleVpcSubnet {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsUpdate(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsUpdate(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -77,15 +78,15 @@ public class VpcSubnetsPublicPreviewNamespace {
         )
     }
 
-/// To delete a specific subnet from a VPC, send a DELETE request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A
-/// successful request returns a 204 status code with no response body.
+    /// To delete a specific subnet from a VPC, send a DELETE request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A
+    /// successful request returns a 204 status code with no response body.
     @discardableResult
     public func vpcSubnetsDelete(
         vpcUuid: String,
         subnetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsDelete(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsDelete(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -93,10 +94,11 @@ public class VpcSubnetsPublicPreviewNamespace {
         )
     }
 
-/// To list all resources that are members of a VPC subnet, send a GET request to
-/// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
-/// `resource_type` query parameter. Only resources that you are authorized to view are returned. For example, viewing
-/// Droplets requires the `droplet:read` scope.
+    /// To list all resources that are members of a VPC subnet, send a GET request to
+    /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
+    /// `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
+    /// viewing
+    /// Droplets requires the `droplet:read` scope.
     public func vpcSubnetsListMembers(
         vpcUuid: String,
         subnetUuid: String,
@@ -105,7 +107,7 @@ public class VpcSubnetsPublicPreviewNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcSubnetMembers {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsListMembers(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsListMembers(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,

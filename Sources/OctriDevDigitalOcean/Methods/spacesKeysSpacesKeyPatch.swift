@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SpacesKeysMethods {
+public extension SpacesKeysMethods {
     /// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
     /// cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
     ///
@@ -15,7 +15,7 @@ extension SpacesKeysMethods {
     ///   - accessKey: The access key's ID.
     ///   - name: The access key's name.
     ///   - grants: The list of permissions for the access key.
-    public static func spacesKeyPatch(
+    static func spacesKeyPatch(
         config: ClientConfig,
         accessKey: String,
         name: String? = nil,
@@ -38,7 +38,7 @@ extension SpacesKeysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ struct SpacesKeyPatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.grants, forKey: SdkCodingKey("grants"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(grants, forKey: SdkCodingKey("grants"))
     }
 }

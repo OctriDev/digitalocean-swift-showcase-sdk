@@ -57,15 +57,15 @@ public struct ApiModelRouterTaskPreset: Codable {
     }
 }
 
-extension ApiModelRouterTaskPreset {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelRouterTaskPreset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.models = try container.sdkDecodeIfPresent(.models)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.selectionPolicy = try container.sdkDecodeIfPresent(.selectionPolicy)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.taskSlug = try container.sdkDecodeIfPresent(.taskSlug)
+        category = try container.sdkDecodeIfPresent(.category)
+        description = try container.sdkDecodeIfPresent(.description)
+        models = try container.sdkDecodeIfPresent(.models)
+        name = try container.sdkDecodeIfPresent(.name)
+        selectionPolicy = try container.sdkDecodeIfPresent(.selectionPolicy)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        taskSlug = try container.sdkDecodeIfPresent(.taskSlug)
     }
 }

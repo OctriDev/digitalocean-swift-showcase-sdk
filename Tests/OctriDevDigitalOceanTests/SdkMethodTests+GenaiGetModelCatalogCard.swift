@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_get_model_catalog_card")
         let actual = try await client.agentPlatformApi.genaiGetModelCatalogCard(
-                    id: "\"example string\"",
-                    modelId: "\"example string\""
-                )
+            id: "\"example string\"",
+            modelId: "\"example string\""
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_get_model_catalog_card", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiGetModelCatalogCard(
-                    id: "\"example string\"",
-                    modelId: "\"example string\""
-                )
+            try await client.agentPlatformApi.genaiGetModelCatalogCard(
+                id: "\"example string\"",
+                modelId: "\"example string\""
+            )
         }
     }
 }

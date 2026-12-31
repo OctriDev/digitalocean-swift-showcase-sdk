@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
     /// update, delete).
     ///
@@ -17,7 +17,7 @@ extension MonitoringMethods {
     ///   - metric: Table I/O operation (insert, fetch, update, or delete).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlSchemaThroughput(
+    static func monitoringGetDatabaseMysqlSchemaThroughput(
         config: ClientConfig,
         dbId: String,
         schema: String,
@@ -47,8 +47,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension MonitoringMethods {
     ///   - metric: Table I/O operation (insert, fetch, update, or delete).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlSchemaLatency(
+    static func monitoringGetDatabaseMysqlSchemaLatency(
         config: ClientConfig,
         dbId: String,
         schema: String,
@@ -91,8 +92,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

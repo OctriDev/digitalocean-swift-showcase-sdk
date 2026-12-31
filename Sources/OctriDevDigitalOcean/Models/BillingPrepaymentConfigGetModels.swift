@@ -58,19 +58,19 @@ public struct PrepaymentConfig: Codable {
     }
 }
 
-extension PrepaymentConfig {
-    public init(from decoder: Decoder) throws {
+public extension PrepaymentConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spendLimit = try container.sdkDecodeIfPresent(.spendLimit)
-        self.isAutoPrepayEnabled = try container.sdkDecodeIfPresent(.isAutoPrepayEnabled)
-        self.prepayAmount = try container.sdkDecodeIfPresent(.prepayAmount)
-        self.prepayThreshold = try container.sdkDecodeIfPresent(.prepayThreshold)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        spendLimit = try container.sdkDecodeIfPresent(.spendLimit)
+        isAutoPrepayEnabled = try container.sdkDecodeIfPresent(.isAutoPrepayEnabled)
+        prepayAmount = try container.sdkDecodeIfPresent(.prepayAmount)
+        prepayThreshold = try container.sdkDecodeIfPresent(.prepayThreshold)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -95,10 +95,10 @@ public struct PrepaymentConfigResponse: Codable, SdkResource {
     }
 }
 
-extension PrepaymentConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension PrepaymentConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        config = try container.sdkDecodeIfPresent(.config)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }

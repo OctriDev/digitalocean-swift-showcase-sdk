@@ -21,10 +21,10 @@ public struct ToolbeltUpdateResponse: Codable, SdkResource {
     }
 }
 
-extension ToolbeltUpdateResponse {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltUpdateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
+        toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
     }
 }
 
@@ -88,17 +88,17 @@ public struct ToolbeltProviderSummary: Codable {
     }
 }
 
-extension ToolbeltProviderSummary {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltProviderSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.toolCount = try container.sdkDecodeIfPresent(.toolCount)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.categories = try container.sdkDecodeIfPresent(.categories)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.createdAt {
+        provider = try container.sdkDecodeIfPresent(.provider)
+        toolCount = try container.sdkDecodeIfPresent(.toolCount)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        categories = try container.sdkDecodeIfPresent(.categories)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -160,16 +160,16 @@ public struct ToolbeltToolDetail: Codable {
     }
 }
 
-extension ToolbeltToolDetail {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltToolDetail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
+        name = try container.sdkDecodeIfPresent(.name)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        category = try container.sdkDecodeIfPresent(.category)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -242,19 +242,19 @@ public struct ToolbeltSummary: Codable {
     }
 }
 
-extension ToolbeltSummary {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.latestVersion = try container.sdkDecodeIfPresent(.latestVersion)
-        self.versionCount = try container.sdkDecodeIfPresent(.versionCount)
-        self.toolCount = try container.sdkDecodeIfPresent(.toolCount)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.referenceLatest = try container.sdkDecodeIfPresent(.referenceLatest)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.updatedAt {
+        name = try container.sdkDecodeIfPresent(.name)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        description = try container.sdkDecodeIfPresent(.description)
+        latestVersion = try container.sdkDecodeIfPresent(.latestVersion)
+        versionCount = try container.sdkDecodeIfPresent(.versionCount)
+        toolCount = try container.sdkDecodeIfPresent(.toolCount)
+        status = try container.sdkDecodeIfPresent(.status)
+        referenceLatest = try container.sdkDecodeIfPresent(.referenceLatest)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -355,36 +355,36 @@ public struct Toolbelt: Codable {
     }
 }
 
-extension Toolbelt {
-    public init(from decoder: Decoder) throws {
+public extension Toolbelt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.reference = try container.sdkDecodeIfPresent(.reference)
-        self.referenceLatest = try container.sdkDecodeIfPresent(.referenceLatest)
-        self.toolCount = try container.sdkDecodeIfPresent(.toolCount)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.version {
+        name = try container.sdkDecodeIfPresent(.name)
+        version = try container.sdkDecodeIfPresent(.version)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        description = try container.sdkDecodeIfPresent(.description)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        status = try container.sdkDecodeIfPresent(.status)
+        reference = try container.sdkDecodeIfPresent(.reference)
+        referenceLatest = try container.sdkDecodeIfPresent(.referenceLatest)
+        toolCount = try container.sdkDecodeIfPresent(.toolCount)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = version {
             try sdkValidatePattern("version", value, #"^[0-9]+$"#)
         }
-        if let value = self.displayName {
+        if let value = displayName {
             try validateLength("display_name", value, min: nil, max: 128)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
-        if let value = self.tools {
+        if let value = tools {
             try validateItems("tools", value, min: nil, max: 500)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -405,10 +405,10 @@ public struct ToolbeltResponse: Codable, SdkResource {
     }
 }
 
-extension ToolbeltResponse {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
+        toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
     }
 }
 
@@ -425,15 +425,15 @@ public struct ToolbeltTools: Codable {
 
     public init(tools: [String]) throws {
         self.tools = tools
-            try validateItems("tools", self.tools, min: 1, max: 500)
+        try validateItems("tools", self.tools, min: 1, max: 500)
     }
 }
 
-extension ToolbeltTools {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tools = try container.sdkDecodeRequired(.tools)
-            try validateItems("tools", self.tools, min: 1, max: 500)
+        tools = try container.sdkDecodeRequired(.tools)
+        try validateItems("tools", tools, min: 1, max: 500)
     }
 }
 
@@ -479,7 +479,7 @@ public struct ToolbeltCreate: Codable {
         self.displayName = displayName
         self.description = description
         self.tools = tools
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9_-]{0,63}$"#)
+        try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9_-]{0,63}$"#)
         if let value = self.version {
             try sdkValidatePattern("version", value, #"^[0-9]+$"#)
         }
@@ -495,25 +495,25 @@ public struct ToolbeltCreate: Codable {
     }
 }
 
-extension ToolbeltCreate {
-    public init(from decoder: Decoder) throws {
+public extension ToolbeltCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9_-]{0,63}$"#)
-        if let value = self.version {
+        name = try container.sdkDecodeRequired(.name)
+        version = try container.sdkDecodeIfPresent(.version)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        description = try container.sdkDecodeIfPresent(.description)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        try sdkValidatePattern("name", name, #"^[a-z][a-z0-9_-]{0,63}$"#)
+        if let value = version {
             try sdkValidatePattern("version", value, #"^[0-9]+$"#)
         }
-        if let value = self.displayName {
+        if let value = displayName {
             try validateLength("display_name", value, min: nil, max: 128)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
-        if let value = self.tools {
+        if let value = tools {
             try validateItems("tools", value, min: nil, max: 500)
         }
     }

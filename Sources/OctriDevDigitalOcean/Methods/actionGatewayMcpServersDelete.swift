@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Disables all of the server's tools, removes them from your team's catalog, and deletes the server. An `api_key`
     /// supplied at registration is deleted; a `credentialRef` you supplied is left untouched. For a server registered
     /// with `credentialRefSource` connection, every user connection made through its OAuth client is revoked. Returns
@@ -16,7 +16,7 @@ extension ActionGatewayMethods {
     /// - Parameters:
     ///   - serverRef: Server identifier (`serverRef`) of one of your team's MCP
     ///     servers.
-    public static func mcpServersDelete(
+    static func mcpServersDelete(
         config: ClientConfig,
         serverRef: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension ActionGatewayMethods {
     ///     connection: discovery reaches the server as this user, through their
     ///     connection, because such a server has no team-wide credential. Ignored
     ///     otherwise.
-    public static func mcpServersRunResync(
+    static func mcpServersRunResync(
         config: ClientConfig,
         serverRef: String,
         userId: String? = nil,
@@ -77,7 +77,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -89,6 +89,6 @@ struct McpServersRunResyncRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encodeIfPresent(userId, forKey: SdkCodingKey("user_id"))
     }
 }

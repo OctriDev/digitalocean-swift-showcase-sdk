@@ -9,23 +9,23 @@ extension SdkMethodTests {
     func testKubernetesDestroyAssociatedResourcesSelective() async throws {
         let client = try mockClient()
         _ = try await client.kubernetes.destroyAssociatedResourcesSelective(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    loadBalancers: ["4de7ac8b-495b-4884-9a69-1050c6793cd6"],
-                    volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
-                    volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+            loadBalancers: ["4de7ac8b-495b-4884-9a69-1050c6793cd6"],
+            volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
+            volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
+        )
     }
 
     func testKubernetesDestroyAssociatedResourcesSelective401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_destroy_associatedResourcesSelective", "401")
         await example.expectError(401) {
-        try await client.kubernetes.destroyAssociatedResourcesSelective(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    loadBalancers: ["4de7ac8b-495b-4884-9a69-1050c6793cd6"],
-                    volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
-                    volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
-                )
+            try await client.kubernetes.destroyAssociatedResourcesSelective(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                loadBalancers: ["4de7ac8b-495b-4884-9a69-1050c6793cd6"],
+                volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
+                volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
+            )
         }
     }
 }

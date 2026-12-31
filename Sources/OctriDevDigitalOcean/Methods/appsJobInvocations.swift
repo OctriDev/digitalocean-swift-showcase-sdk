@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
     /// `per_page` to paginate the results.
     ///
@@ -19,7 +19,7 @@ extension AppsMethods {
     ///   - deploymentId: The deployment ID
     ///   - page: Which 'page' of paginated results to return.
     ///   - perPage: Number of items returned per page
-    public static func appsListJobInvocations(
+    static func appsListJobInvocations(
         config: ClientConfig,
         appId: String,
         jobNames: [Schema]? = nil,
@@ -28,11 +28,11 @@ extension AppsMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppJobInvocations {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
@@ -54,8 +54,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

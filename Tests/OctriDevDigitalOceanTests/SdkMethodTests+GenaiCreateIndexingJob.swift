@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_indexing_job")
         let actual = try await client.agentPlatformApi.genaiCreateIndexingJob(
-                    dataSourceUuids: ["example string"],
-                    knowledgeBaseUuid: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            dataSourceUuids: ["example string"],
+            knowledgeBaseUuid: "\"12345678-1234-1234-1234-123456789012\""
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_indexing_job", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateIndexingJob(
-                    dataSourceUuids: ["example string"],
-                    knowledgeBaseUuid: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            try await client.agentPlatformApi.genaiCreateIndexingJob(
+                dataSourceUuids: ["example string"],
+                knowledgeBaseUuid: "\"12345678-1234-1234-1234-123456789012\""
+            )
         }
     }
 }

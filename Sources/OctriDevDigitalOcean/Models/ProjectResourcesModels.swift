@@ -21,10 +21,10 @@ public struct ProjectAssignment: Codable {
     }
 }
 
-extension ProjectAssignment {
-    public init(from decoder: Decoder) throws {
+public extension ProjectAssignment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
+        resources = try container.sdkDecodeIfPresent(.resources)
     }
 }
 
@@ -38,7 +38,7 @@ public struct ResourceLinks: Codable {
         case `self`
     }
 
-    public init(`self` selfValue: String? = nil) throws {
+    public init(self selfValue: String? = nil) throws {
         self.`self` = selfValue
         if let value = self.`self` {
             try sdkValidateUri("self", value)
@@ -46,8 +46,8 @@ public struct ResourceLinks: Codable {
     }
 }
 
-extension ResourceLinks {
-    public init(from decoder: Decoder) throws {
+public extension ResourceLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.`self` = try container.sdkDecodeIfPresent(.`self`)
         if let value = self.`self` {
@@ -92,7 +92,8 @@ public struct Resource: Codable {
                 "urn",
                 sdkWireString(value),
                 #"^do:(dbaas|domain|droplet|floatingip|loadbalancer|space|volume|kubernetes|vpc):."#
-                + #"*"#)
+                    + #"*"#
+            )
         }
         if let value = self.assignedAt {
             try sdkValidateDateTime("assigned_at", sdkWireString(value))
@@ -100,21 +101,22 @@ public struct Resource: Codable {
     }
 }
 
-extension Resource {
-    public init(from decoder: Decoder) throws {
+public extension Resource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.urn = try container.sdkDecodeIfPresent(.urn)
-        self.assignedAt = try container.sdkDecodeIfPresent(.assignedAt)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.urn {
+        urn = try container.sdkDecodeIfPresent(.urn)
+        assignedAt = try container.sdkDecodeIfPresent(.assignedAt)
+        links = try container.sdkDecodeIfPresent(.links)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = urn {
             try sdkValidatePattern(
                 "urn",
                 sdkWireString(value),
                 #"^do:(dbaas|domain|droplet|floatingip|loadbalancer|space|volume|kubernetes|vpc):."#
-                + #"*"#)
+                    + #"*"#
+            )
         }
-        if let value = self.assignedAt {
+        if let value = assignedAt {
             try sdkValidateDateTime("assigned_at", sdkWireString(value))
         }
     }
@@ -144,12 +146,12 @@ public struct ResourcesList: Codable, SdkResource {
     }
 }
 
-extension ResourcesList {
-    public init(from decoder: Decoder) throws {
+public extension ResourcesList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -169,10 +171,10 @@ public struct AssignedResourcesList: Codable, SdkResource {
     }
 }
 
-extension AssignedResourcesList {
-    public init(from decoder: Decoder) throws {
+public extension AssignedResourcesList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
+        resources = try container.sdkDecodeIfPresent(.resources)
     }
 }
 

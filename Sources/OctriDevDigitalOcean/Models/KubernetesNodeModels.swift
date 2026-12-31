@@ -20,10 +20,10 @@ public struct NodePoolCreate: Codable, SdkResource {
     }
 }
 
-extension NodePoolCreate {
-    public init(from decoder: Decoder) throws {
+public extension NodePoolCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nodePool = try container.sdkDecodeIfPresent(.nodePool)
+        nodePool = try container.sdkDecodeIfPresent(.nodePool)
     }
 }
 
@@ -42,10 +42,10 @@ public struct NodePoolUpdate: Codable, SdkResource {
     }
 }
 
-extension NodePoolUpdate {
-    public init(from decoder: Decoder) throws {
+public extension NodePoolUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nodePool = try container.sdkDecodeIfPresent(.nodePool)
+        nodePool = try container.sdkDecodeIfPresent(.nodePool)
     }
 }
 
@@ -65,10 +65,10 @@ public struct NodeStatus: Codable {
     }
 }
 
-extension NodeStatus {
-    public init(from decoder: Decoder) throws {
+public extension NodeStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
+        state = try container.sdkDecodeIfPresent(.state)
     }
 }
 
@@ -128,22 +128,22 @@ public struct Node: Codable {
     }
 }
 
-extension Node {
-    public init(from decoder: Decoder) throws {
+public extension Node {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.dropletId = try container.sdkDecodeIfPresent(.dropletId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        dropletId = try container.sdkDecodeIfPresent(.dropletId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

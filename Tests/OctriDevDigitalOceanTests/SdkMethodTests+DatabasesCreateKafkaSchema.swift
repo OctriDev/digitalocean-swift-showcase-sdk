@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_create_kafka_schema")
         let actual = try await client.databases.createKafkaSchema(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    subjectName: "customer-schema",
-                    schemaType: example.argument("schemaType"),
-                    schema: example.argument("schema")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            subjectName: "customer-schema",
+            schemaType: example.argument("schemaType"),
+            schema: example.argument("schema")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_create_kafka_schema", "401")
         await example.expectError(401) {
-        try await client.databases.createKafkaSchema(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    subjectName: "customer-schema",
-                    schemaType: example.argument("schemaType"),
-                    schema: example.argument("schema")
-                )
+            try await client.databases.createKafkaSchema(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                subjectName: "customer-schema",
+                schemaType: example.argument("schemaType"),
+                schema: example.argument("schema")
+            )
         }
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest app
     /// spec prior to the rollback and unpins the app to resume new deployments.
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    public static func appsRevertRollback(
+    static func appsRevertRollback(
         config: ClientConfig,
         appId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

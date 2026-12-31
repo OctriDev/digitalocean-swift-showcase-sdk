@@ -20,10 +20,10 @@ public struct TokenCreated: Codable, SdkResource {
     }
 }
 
-extension TokenCreated {
-    public init(from decoder: Decoder) throws {
+public extension TokenCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }
 
@@ -39,16 +39,16 @@ public struct DedicatedInferenceTokenCreateRequest: Codable {
 
     public init(name: String) throws {
         self.name = name
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
-extension DedicatedInferenceTokenCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceTokenCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: nil, max: 255)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
     }
 }

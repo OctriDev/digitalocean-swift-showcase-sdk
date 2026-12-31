@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
     /// results.
     ///
@@ -24,7 +24,7 @@ extension AppsMethods {
     ///     automatic revert to a previous deployment - UPDATE_DATABASE_TRUSTED_SOURCES:
     ///     update database trusted sources - AUTOSCALED: deployment that has been
     ///     autoscaled
-    public static func appsListDeployments(
+    static func appsListDeployments(
         config: ClientConfig,
         appId: String,
         page: Int? = nil,
@@ -32,11 +32,11 @@ extension AppsMethods {
         deploymentTypes: [AppsListDeploymentsDeploymentType]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsDeploymentsResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
@@ -57,8 +57,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

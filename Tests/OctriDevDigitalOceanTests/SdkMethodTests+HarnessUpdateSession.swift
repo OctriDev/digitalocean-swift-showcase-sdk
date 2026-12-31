@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_update_session")
         let actual = try await client.harnessRuntime.harnessUpdateSession(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    resumeOnTopoff: false
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            resumeOnTopoff: false
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_update_session", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessUpdateSession(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    resumeOnTopoff: false
-                )
+            try await client.harnessRuntime.harnessUpdateSession(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                resumeOnTopoff: false
+            )
         }
     }
 }

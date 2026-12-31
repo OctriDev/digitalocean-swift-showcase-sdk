@@ -13,29 +13,31 @@ public class FloatingIpActionsNamespace {
         self.config = config
     }
 
-/// To retrieve all actions that have been executed on a floating IP, send a GET request to
-/// `/v2/floating_ips/$FLOATING_IP/actions`.
+    /// To retrieve all actions that have been executed on a floating IP, send a GET request to
+    /// `/v2/floating_ips/$FLOATING_IP/actions`.
     public func list(floatingIp: String, requestOptions: RequestOptions? = nil) async throws -> FloatingIpActions {
-        return try await FloatingIpActionsMethods.floatingIpsActionList(
+        try await FloatingIpActionsMethods.floatingIpsActionList(
             config: config,
             floatingIp: floatingIp,
             requestOptions: requestOptions
         )
     }
 
-/// Triggers an assignment or unassignment action on a floating IP. Set `type` to `assign` or `unassign`; include
-/// `droplet_id` when assigning the floating IP to a Droplet. The response contains the action object for tracking the
-/// operation.
+    /// Triggers an assignment or unassignment action on a floating IP. Set `type` to `assign` or `unassign`; include
+    /// `droplet_id` when assigning the floating IP to a Droplet. The response contains the action object for tracking
+    /// the
+    /// operation.
     ///
     /// To initiate an action on a floating IP send a POST request to `/v2/floating_ips/$FLOATING_IP/actions`. In the
-    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
+    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details
+    /// |------------|-------- |
     /// `assign` | Assigns a floating IP to a Droplet | `unassign` | Unassign a floating IP from a Droplet
     public func post(
         floatingIp: String,
         body: FloatingIPsActionPostRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpAction {
-        return try await FloatingIpActionsMethods.floatingIpsActionPost(
+        try await FloatingIpActionsMethods.floatingIpsActionPost(
             config: config,
             floatingIp: floatingIp,
             body: body,
@@ -43,14 +45,14 @@ public class FloatingIpActionsNamespace {
         )
     }
 
-/// To retrieve the status of a floating IP action, send a GET request to
-/// `/v2/floating_ips/$FLOATING_IP/actions/$ACTION_ID`.
+    /// To retrieve the status of a floating IP action, send a GET request to
+    /// `/v2/floating_ips/$FLOATING_IP/actions/$ACTION_ID`.
     public func get(
         floatingIp: String,
         actionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpAction {
-        return try await FloatingIpActionsMethods.floatingIpsActionGet(
+        try await FloatingIpActionsMethods.floatingIpsActionGet(
             config: config,
             floatingIp: floatingIp,
             actionId: actionId,

@@ -189,42 +189,42 @@ public struct ApiModel: Codable {
     }
 }
 
-extension ApiModel {
-    public init(from decoder: Decoder) throws {
+public extension ApiModel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agreement = try container.sdkDecodeIfPresent(.agreement)
-        self.benchmarkScore = try container.sdkDecodeIfPresent(.benchmarkScore)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
-        self.inferenceName = try container.sdkDecodeIfPresent(.inferenceName)
-        self.inferenceVersion = try container.sdkDecodeIfPresent(.inferenceVersion)
-        self.isFoundational = try container.sdkDecodeIfPresent(.isFoundational)
-        self.kbDefaultChunkSize = try container.sdkDecodeIfPresent(.kbDefaultChunkSize)
-        self.kbMaxChunkSize = try container.sdkDecodeIfPresent(.kbMaxChunkSize)
-        self.kbMinChunkSize = try container.sdkDecodeIfPresent(.kbMinChunkSize)
-        self.lifecycleStatus = try container.sdkDecodeIfPresent(.lifecycleStatus)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.modalities = try container.sdkDecodeIfPresent(.modalities)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.parameterCount = try container.sdkDecodeIfPresent(.parameterCount)
-        self.parentUuid = try container.sdkDecodeIfPresent(.parentUuid)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.reasoningEfforts = try container.sdkDecodeIfPresent(.reasoningEfforts)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.thinking = try container.sdkDecodeIfPresent(.thinking)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uploadComplete = try container.sdkDecodeIfPresent(.uploadComplete)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.usecases = try container.sdkDecodeIfPresent(.usecases)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        if let value = self.createdAt {
+        agreement = try container.sdkDecodeIfPresent(.agreement)
+        benchmarkScore = try container.sdkDecodeIfPresent(.benchmarkScore)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        inferenceName = try container.sdkDecodeIfPresent(.inferenceName)
+        inferenceVersion = try container.sdkDecodeIfPresent(.inferenceVersion)
+        isFoundational = try container.sdkDecodeIfPresent(.isFoundational)
+        kbDefaultChunkSize = try container.sdkDecodeIfPresent(.kbDefaultChunkSize)
+        kbMaxChunkSize = try container.sdkDecodeIfPresent(.kbMaxChunkSize)
+        kbMinChunkSize = try container.sdkDecodeIfPresent(.kbMinChunkSize)
+        lifecycleStatus = try container.sdkDecodeIfPresent(.lifecycleStatus)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        modalities = try container.sdkDecodeIfPresent(.modalities)
+        name = try container.sdkDecodeIfPresent(.name)
+        parameterCount = try container.sdkDecodeIfPresent(.parameterCount)
+        parentUuid = try container.sdkDecodeIfPresent(.parentUuid)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        reasoningEfforts = try container.sdkDecodeIfPresent(.reasoningEfforts)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        thinking = try container.sdkDecodeIfPresent(.thinking)
+        type = try container.sdkDecodeIfPresent(.type)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uploadComplete = try container.sdkDecodeIfPresent(.uploadComplete)
+        url = try container.sdkDecodeIfPresent(.url)
+        usecases = try container.sdkDecodeIfPresent(.usecases)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        version = try container.sdkDecodeIfPresent(.version)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -245,10 +245,10 @@ public struct ApiModelRouterSelectionPolicy: Codable {
     }
 }
 
-extension ApiModelRouterSelectionPolicy {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelRouterSelectionPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prefer = try container.sdkDecodeIfPresent(.prefer)
+        prefer = try container.sdkDecodeIfPresent(.prefer)
     }
 }
 
@@ -271,11 +271,11 @@ public struct ApiModelRouterConfig: Codable {
     }
 }
 
-extension ApiModelRouterConfig {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelRouterConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fallbackModels = try container.sdkDecodeIfPresent(.fallbackModels)
-        self.policies = try container.sdkDecodeIfPresent(.policies)
+        fallbackModels = try container.sdkDecodeIfPresent(.fallbackModels)
+        policies = try container.sdkDecodeIfPresent(.policies)
     }
 }
 

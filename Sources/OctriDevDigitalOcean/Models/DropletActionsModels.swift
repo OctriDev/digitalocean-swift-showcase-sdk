@@ -21,16 +21,16 @@ public struct DropletActionChangeBackupPolicy: Codable {
     public init(type: DropletActionType, backupPolicy: DropletBackupPolicy) throws {
         self.type = type
         self.backupPolicy = backupPolicy
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionChangeBackupPolicy {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionChangeBackupPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.backupPolicy = try container.sdkDecodeRequired(.backupPolicy)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        backupPolicy = try container.sdkDecodeRequired(.backupPolicy)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -51,16 +51,16 @@ public struct DropletActionRename: Codable {
     public init(type: DropletActionType, name: String? = nil) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionRename {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionRename {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -81,16 +81,16 @@ public struct DropletActionChangeKernel: Codable {
     public init(type: DropletActionType, kernel: Int? = nil) throws {
         self.type = type
         self.kernel = kernel
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionChangeKernel {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionChangeKernel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.kernel = try container.sdkDecodeIfPresent(.kernel)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        kernel = try container.sdkDecodeIfPresent(.kernel)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -112,16 +112,16 @@ public struct DropletActionRebuild: Codable {
     public init(type: DropletActionType, image: DropletActionRebuildImage? = nil) throws {
         self.type = type
         self.image = image
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionRebuild {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionRebuild {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.image = try container.sdkDecodeIfPresent(.image)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        image = try container.sdkDecodeIfPresent(.image)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -140,10 +140,10 @@ public struct DropletActionsResponse: Codable, SdkResource {
     }
 }
 
-extension DropletActionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
+        actions = try container.sdkDecodeIfPresent(.actions)
     }
 }
 
@@ -164,16 +164,16 @@ public struct DropletActionRestore: Codable {
     public init(type: DropletActionType, image: Int? = nil) throws {
         self.type = type
         self.image = image
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionRestore {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionRestore {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.image = try container.sdkDecodeIfPresent(.image)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        image = try container.sdkDecodeIfPresent(.image)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -192,10 +192,10 @@ public struct DropletActionResponse: Codable, SdkResource {
     }
 }
 
-extension DropletActionResponse {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -205,7 +205,6 @@ public indirect enum DropletActionRebuildImage {
 }
 
 extension DropletActionRebuildImage: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -257,15 +256,15 @@ public struct DropletAction: Codable {
 
     public init(type: DropletActionType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletAction {
-    public init(from decoder: Decoder) throws {
+public extension DropletAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -292,17 +291,17 @@ public struct DropletActionResize: Codable {
         self.type = type
         self.disk = disk
         self.size = size
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionResize {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionResize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.disk = try container.sdkDecodeIfPresent(.disk)
-        self.size = try container.sdkDecodeIfPresent(.size)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        disk = try container.sdkDecodeIfPresent(.disk)
+        size = try container.sdkDecodeIfPresent(.size)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -328,12 +327,12 @@ public struct AllDropletActions: Codable, SdkResource {
     }
 }
 
-extension AllDropletActions {
-    public init(from decoder: Decoder) throws {
+public extension AllDropletActions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -353,16 +352,16 @@ public struct DropletActionEnableBackupsRequest: Codable {
     public init(type: DropletActionType, backupPolicy: DropletBackupPolicyRequest? = nil) throws {
         self.type = type
         self.backupPolicy = backupPolicy
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionEnableBackupsRequest {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionEnableBackupsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -383,16 +382,16 @@ public struct DropletActionSnapshot: Codable {
     public init(type: DropletActionType, name: String? = nil) throws {
         self.type = type
         self.name = name
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionSnapshot {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionSnapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 

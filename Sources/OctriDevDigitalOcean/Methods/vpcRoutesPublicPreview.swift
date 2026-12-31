@@ -9,7 +9,7 @@ import Foundation
 
 public enum VpcRoutesPublicPreviewMethods {}
 
-extension VpcRoutesPublicPreviewMethods {
+public extension VpcRoutesPublicPreviewMethods {
     /// To list the read-only VPC-scoped routes for a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped
     /// routes cannot be created, updated, or deleted through the public API.
     ///
@@ -17,7 +17,7 @@ extension VpcRoutesPublicPreviewMethods {
     ///   - vpcUuid: The unique identifier of the VPC.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func vpcRoutesList(
+    static func vpcRoutesList(
         config: ClientConfig,
         vpcUuid: String,
         perPage: Int? = nil,
@@ -26,11 +26,11 @@ extension VpcRoutesPublicPreviewMethods {
     ) async throws -> AllVpcRoutes {
         try sdkValidateUuid("vpc_uuid", vpcUuid)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -50,8 +50,9 @@ extension VpcRoutesPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension VpcRoutesPublicPreviewMethods {
     ///   - subnetUuid: The unique identifier of the VPC subnet.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func vpcSubnetRoutesList(
+    static func vpcSubnetRoutesList(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -75,11 +76,11 @@ extension VpcRoutesPublicPreviewMethods {
 
         try sdkValidateUuid("subnet_uuid", subnetUuid)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -90,7 +91,7 @@ extension VpcRoutesPublicPreviewMethods {
                 sdkPathParameter("vpc_uuid", vpcUuid),
                 "/subnets/",
                 sdkPathParameter("subnet_uuid", subnetUuid),
-                "/routes"
+                "/routes",
             ].joined(),
             config: config,
             query: [
@@ -105,8 +106,9 @@ extension VpcRoutesPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// To remove a suppression, send a DELETE request to `/v2/security/settings/suppressions/{suppression_uuid}`.
     ///
     /// - Parameters:
     ///   - suppressionUuid: The suppression UUID to remove.
-    public static func securityDeleteSuppression(
+    static func securityDeleteSuppression(
         config: ClientConfig,
         suppressionUuid: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

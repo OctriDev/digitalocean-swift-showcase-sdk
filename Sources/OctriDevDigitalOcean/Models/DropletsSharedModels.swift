@@ -38,13 +38,13 @@ public struct DropletBackupPolicyRecord: Codable {
     }
 }
 
-extension DropletBackupPolicyRecord {
-    public init(from decoder: Decoder) throws {
+public extension DropletBackupPolicyRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dropletId = try container.sdkDecodeIfPresent(.dropletId)
-        self.backupEnabled = try container.sdkDecodeIfPresent(.backupEnabled)
-        self.backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
-        self.nextBackupWindow = try container.sdkDecodeIfPresent(.nextBackupWindow)
+        dropletId = try container.sdkDecodeIfPresent(.dropletId)
+        backupEnabled = try container.sdkDecodeIfPresent(.backupEnabled)
+        backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
+        nextBackupWindow = try container.sdkDecodeIfPresent(.nextBackupWindow)
     }
 }
 
@@ -100,21 +100,21 @@ public struct DropletSnapshot: Codable {
         self.minDiskSize = minDiskSize
         self.sizeGigabytes = sizeGigabytes
         self.type = type
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension DropletSnapshot {
-    public init(from decoder: Decoder) throws {
+public extension DropletSnapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.regions = try container.sdkDecodeRequired(.regions)
-        self.minDiskSize = try container.sdkDecodeRequired(.minDiskSize)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        regions = try container.sdkDecodeRequired(.regions)
+        minDiskSize = try container.sdkDecodeRequired(.minDiskSize)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

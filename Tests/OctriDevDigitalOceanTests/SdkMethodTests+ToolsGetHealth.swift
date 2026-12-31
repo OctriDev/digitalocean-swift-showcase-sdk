@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tools_get_health")
         let actual = try await client.actionGateway.toolsGetHealth(
-                    toolSlug: "exa_web_search",
-                    window: example.argument("window"),
-                    includeHistory: true
-                )
+            toolSlug: "exa_web_search",
+            window: example.argument("window"),
+            includeHistory: true
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("tools_get_health", "400")
         await example.expectError(400) {
-        try await client.actionGateway.toolsGetHealth(
-                    toolSlug: "exa_web_search",
-                    window: example.argument("window"),
-                    includeHistory: true
-                )
+            try await client.actionGateway.toolsGetHealth(
+                toolSlug: "exa_web_search",
+                window: example.argument("window"),
+                includeHistory: true
+            )
         }
     }
 }

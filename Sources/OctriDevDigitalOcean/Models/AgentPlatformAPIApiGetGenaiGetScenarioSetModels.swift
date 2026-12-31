@@ -20,9 +20,9 @@ public struct ApiGetScenarioSetOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetScenarioSetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetScenarioSetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
+        scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
     }
 }

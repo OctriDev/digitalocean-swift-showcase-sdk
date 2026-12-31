@@ -20,9 +20,9 @@ public struct ApiEvaluationTestCaseMetricList: Codable {
     }
 }
 
-extension ApiEvaluationTestCaseMetricList {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationTestCaseMetricList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricUuids = try container.sdkDecodeIfPresent(.metricUuids)
+        metricUuids = try container.sdkDecodeIfPresent(.metricUuids)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// To get affected resources for a scan finding, send a GET request to
     /// `/v2/security/scans/{scan_id}/findings/{finding_uuid}/affected_resources`.
     ///
@@ -16,7 +16,7 @@ extension SecurityMethods {
     ///   - findingUuid: The finding UUID.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func securityListScanFindingAffectedResources(
+    static func securityListScanFindingAffectedResources(
         config: ClientConfig,
         scanId: String,
         findingUuid: String,
@@ -28,11 +28,11 @@ extension SecurityMethods {
 
         try sdkValidateUuid("finding_uuid", findingUuid)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -43,7 +43,7 @@ extension SecurityMethods {
                 sdkPathParameter("scan_id", scanId),
                 "/findings/",
                 sdkPathParameter("finding_uuid", findingUuid),
-                "/affected_resources"
+                "/affected_resources",
             ].joined(),
             config: config,
             query: [
@@ -58,8 +58,9 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

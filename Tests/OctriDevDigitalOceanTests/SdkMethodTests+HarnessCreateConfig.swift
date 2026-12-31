@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_create_config")
         let actual = try await client.harnessRuntime.harnessCreateConfig(
-                    name: "support-agent",
-                    manifestYaml: example.argument("manifestYaml"),
-                    insights: example.argument("insights")
-                )
+            name: "support-agent",
+            manifestYaml: example.argument("manifestYaml"),
+            insights: example.argument("insights")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_create_config", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessCreateConfig(
-                    name: "support-agent",
-                    manifestYaml: example.argument("manifestYaml"),
-                    insights: example.argument("insights")
-                )
+            try await client.harnessRuntime.harnessCreateConfig(
+                name: "support-agent",
+                manifestYaml: example.argument("manifestYaml"),
+                insights: example.argument("insights")
+            )
         }
     }
 }

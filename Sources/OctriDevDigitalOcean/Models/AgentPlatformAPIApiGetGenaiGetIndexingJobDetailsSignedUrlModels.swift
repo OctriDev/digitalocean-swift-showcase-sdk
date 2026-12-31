@@ -21,9 +21,9 @@ public struct ApiGetIndexingJobDetailsSignedURLOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetIndexingJobDetailsSignedURLOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetIndexingJobDetailsSignedURLOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signedUrl = try container.sdkDecodeIfPresent(.signedUrl)
+        signedUrl = try container.sdkDecodeIfPresent(.signedUrl)
     }
 }

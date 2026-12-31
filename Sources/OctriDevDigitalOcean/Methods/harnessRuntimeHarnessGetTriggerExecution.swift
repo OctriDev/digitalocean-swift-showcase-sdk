@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Returns the full execution row, including the `payload`, `output_text`, and `output_truncated` fields omitted
     /// from list items.
     ///
     /// - Parameters:
     ///   - triggerId: The trigger UUID.
     ///   - executionId: The execution UUID.
-    public static func harnessGetTriggerExecution(
+    static func harnessGetTriggerExecution(
         config: ClientConfig,
         triggerId: String,
         executionId: String,
@@ -26,7 +26,7 @@ extension HarnessRuntimeMethods {
                 "/v2/agents/triggers/",
                 sdkPathParameter("trigger_id", triggerId),
                 "/executions/",
-                sdkPathParameter("execution_id", executionId)
+                sdkPathParameter("execution_id", executionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -37,7 +37,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension HarnessRuntimeMethods {
     ///   - force: Cancel even if the execution has not started a run yet (the
     ///     worker's own dispatch may still be in flight). Without this, that case
     ///     returns 409; reclaim clears it automatically within 15m regardless.
-    public static func harnessCancelTriggerExecution(
+    static func harnessCancelTriggerExecution(
         config: ClientConfig,
         triggerId: String,
         executionId: String,
@@ -68,7 +68,7 @@ extension HarnessRuntimeMethods {
                 sdkPathParameter("trigger_id", triggerId),
                 "/executions/",
                 sdkPathParameter("execution_id", executionId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             query: [
@@ -83,8 +83,9 @@ extension HarnessRuntimeMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

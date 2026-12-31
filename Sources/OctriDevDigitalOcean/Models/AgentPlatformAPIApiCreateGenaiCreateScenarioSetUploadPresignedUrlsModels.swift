@@ -19,9 +19,9 @@ public struct ApiCreateScenarioSetUploadPresignedUrlsInputPublic: Codable {
     }
 }
 
-extension ApiCreateScenarioSetUploadPresignedUrlsInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateScenarioSetUploadPresignedUrlsInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeIfPresent(.files)
+        files = try container.sdkDecodeIfPresent(.files)
     }
 }

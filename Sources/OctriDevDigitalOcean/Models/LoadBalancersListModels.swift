@@ -27,11 +27,11 @@ public struct AllLoadBalancers: Codable, SdkResource {
     }
 }
 
-extension AllLoadBalancers {
-    public init(from decoder: Decoder) throws {
+public extension AllLoadBalancers {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.loadBalancers = try container.sdkDecodeIfPresent(.loadBalancers)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        loadBalancers = try container.sdkDecodeIfPresent(.loadBalancers)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

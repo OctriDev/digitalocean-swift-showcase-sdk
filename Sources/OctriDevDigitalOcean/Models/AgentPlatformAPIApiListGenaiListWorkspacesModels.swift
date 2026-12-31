@@ -20,9 +20,9 @@ public struct ApiListWorkspacesOutput: Codable, SdkResource {
     }
 }
 
-extension ApiListWorkspacesOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListWorkspacesOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspaces = try container.sdkDecodeIfPresent(.workspaces)
+        workspaces = try container.sdkDecodeIfPresent(.workspaces)
     }
 }

@@ -13,11 +13,15 @@ public class DomainRecordsNamespace {
         self.config = config
     }
 
-/// To get a listing of all records configured for a domain, send a GET request to `/v2/domains/$DOMAIN_NAME/records`.
-/// The list of records returned can be filtered by using the `name` and `type` query parameters. For example, to only
-/// include A records for a domain, send a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be a
-/// fully qualified record name. For example, to only include records matching `sub.example.com`, send a GET request to
-/// `/v2/domains/$DOMAIN_NAME/records?name=sub.example.com`. Both name and type may be used together.
+    /// To get a listing of all records configured for a domain, send a GET request to
+    /// `/v2/domains/$DOMAIN_NAME/records`.
+    /// The list of records returned can be filtered by using the `name` and `type` query parameters. For example, to
+    /// only
+    /// include A records for a domain, send a GET request to `/v2/domains/$DOMAIN_NAME/records?type=A`. `name` must be
+    /// a
+    /// fully qualified record name. For example, to only include records matching `sub.example.com`, send a GET request
+    /// to
+    /// `/v2/domains/$DOMAIN_NAME/records?name=sub.example.com`. Both name and type may be used together.
     public func domainsListRecords(
         domainName: String,
         name: String? = nil,
@@ -26,7 +30,7 @@ public class DomainRecordsNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDomainRecordsResponse {
-        return try await DomainRecordsMethods.domainsListRecords(
+        try await DomainRecordsMethods.domainsListRecords(
             config: config,
             domainName: domainName,
             name: name,
@@ -37,8 +41,9 @@ public class DomainRecordsNamespace {
         )
     }
 
-/// Creates a DNS record for the specified domain. Supply `type` and the attributes required for that record type, such
-/// as `name` and `data` where applicable. The response includes the created record with its generated `id`.
+    /// Creates a DNS record for the specified domain. Supply `type` and the attributes required for that record type,
+    /// such
+    /// as `name` and `data` where applicable. The response includes the created record with its generated `id`.
     ///
     /// To create a new record to a domain, send a POST request to `/v2/domains/$DOMAIN_NAME/records`. The request must
     /// include all of the required fields for the domain record type being added. See the attribute table for details
@@ -48,7 +53,7 @@ public class DomainRecordsNamespace {
         body: DomainsCreateRecordRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreatedDomainRecord {
-        return try await DomainRecordsMethods.domainsCreateRecord(
+        try await DomainRecordsMethods.domainsCreateRecord(
             config: config,
             domainName: domainName,
             body: body,
@@ -56,13 +61,13 @@ public class DomainRecordsNamespace {
         )
     }
 
-/// To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
+    /// To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
     public func domainsGetRecord(
         domainName: String,
         domainRecordId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainRecordResponse {
-        return try await DomainRecordsMethods.domainsGetRecord(
+        try await DomainRecordsMethods.domainsGetRecord(
             config: config,
             domainName: domainName,
             domainRecordId: domainRecordId,
@@ -70,44 +75,47 @@ public class DomainRecordsNamespace {
         )
     }
 
-/// To update an existing record, send a PATCH request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
-/// attribute valid for the record type can be set to a new value for the record. See the attribute table for details
-/// regarding record types and their respective attributes.
+    /// To update an existing record, send a PATCH request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
+    /// attribute valid for the record type can be set to a new value for the record. See the attribute table for
+    /// details
+    /// regarding record types and their respective attributes.
     public func domainsPatchRecord(
         options: DomainRecordsMethods.DomainsPatchRecordOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainRecordResponse {
-        return try await DomainRecordsMethods.domainsPatchRecord(
+        try await DomainRecordsMethods.domainsPatchRecord(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// To update an existing record, send a PUT request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
-/// attribute valid for the record type can be set to a new value for the record. See the attribute table for details
-/// regarding record types and their respective attributes.
+    /// To update an existing record, send a PUT request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. Any
+    /// attribute valid for the record type can be set to a new value for the record. See the attribute table for
+    /// details
+    /// regarding record types and their respective attributes.
     public func domainsUpdateRecord(
         options: DomainRecordsMethods.DomainsUpdateRecordOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainRecordResponse {
-        return try await DomainRecordsMethods.domainsUpdateRecord(
+        try await DomainRecordsMethods.domainsUpdateRecord(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// To delete a record for a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`. The
-/// record will be deleted and the response status will be a 204. This indicates a successful request with no body
-/// returned.
+    /// To delete a record for a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`.
+    /// The
+    /// record will be deleted and the response status will be a 204. This indicates a successful request with no body
+    /// returned.
     @discardableResult
     public func domainsDeleteRecord(
         domainName: String,
         domainRecordId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DomainRecordsMethods.domainsDeleteRecord(
+        try await DomainRecordsMethods.domainsDeleteRecord(
             config: config,
             domainName: domainName,
             domainRecordId: domainRecordId,

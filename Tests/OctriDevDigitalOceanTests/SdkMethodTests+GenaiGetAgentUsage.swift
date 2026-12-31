@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_get_agent_usage")
         let actual = try await client.agentPlatformApi.genaiGetAgentUsage(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    start: "\"example string\"",
-                    stop: "\"example string\""
-                )
+            uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            start: "\"example string\"",
+            stop: "\"example string\""
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_get_agent_usage", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiGetAgentUsage(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    start: "\"example string\"",
-                    stop: "\"example string\""
-                )
+            try await client.agentPlatformApi.genaiGetAgentUsage(
+                uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                start: "\"example string\"",
+                stop: "\"example string\""
+            )
         }
     }
 }

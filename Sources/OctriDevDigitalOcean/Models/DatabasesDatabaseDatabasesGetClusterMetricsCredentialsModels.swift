@@ -20,10 +20,10 @@ public struct DatabaseMetricsAuth: Codable, SdkResource {
     }
 }
 
-extension DatabaseMetricsAuth {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseMetricsAuth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.credentials = try container.sdkDecodeIfPresent(.credentials)
+        credentials = try container.sdkDecodeIfPresent(.credentials)
     }
 }
 
@@ -41,9 +41,9 @@ public struct DatabaseMetricsCredentials: Codable {
     }
 }
 
-extension DatabaseMetricsCredentials {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseMetricsCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.credentials = try container.sdkDecodeIfPresent(.credentials)
+        credentials = try container.sdkDecodeIfPresent(.credentials)
     }
 }

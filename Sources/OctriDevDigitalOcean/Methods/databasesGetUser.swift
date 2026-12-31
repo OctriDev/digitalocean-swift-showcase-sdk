@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To show information about an existing database user, send a GET request to
     /// `/v2/databases/$DATABASE_ID/users/$USERNAME`. Note: User management is not supported for Caching or Valkey
     /// clusters. The response will be a JSON object with a `user` key. This will be set to an object containing the
@@ -20,7 +20,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - username: The name of the database user.
-    public static func databasesGetUser(
+    static func databasesGetUser(
         config: ClientConfig,
         databaseClusterUuid: String,
         username: String,
@@ -34,7 +34,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/users/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .json,
@@ -45,7 +45,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -58,7 +58,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - username: The name of the database user.
-    public static func databasesDeleteUser(
+    static func databasesDeleteUser(
         config: ClientConfig,
         databaseClusterUuid: String,
         username: String,
@@ -72,7 +72,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/users/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -83,7 +83,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

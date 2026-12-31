@@ -26,11 +26,11 @@ public struct ApiUnlinkAgentOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUnlinkAgentOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUnlinkAgentOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
-        self.parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
+        childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
+        parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
     }
 }
 
@@ -49,10 +49,10 @@ public struct ApiUnlinkKnowledgeBaseOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUnlinkKnowledgeBaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUnlinkKnowledgeBaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }
 
@@ -71,10 +71,10 @@ public struct ApiUnlinkAgentFunctionOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUnlinkAgentFunctionOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUnlinkAgentFunctionOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }
 
@@ -93,9 +93,9 @@ public struct ApiUnlinkAgentGuardrailOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUnlinkAgentGuardrailOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUnlinkAgentGuardrailOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }

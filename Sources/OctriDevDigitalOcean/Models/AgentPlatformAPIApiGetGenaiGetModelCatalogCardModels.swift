@@ -20,9 +20,9 @@ public struct ApiGetModelCatalogCardOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetModelCatalogCardOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetModelCatalogCardOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
+        data = try container.sdkDecodeIfPresent(.data)
     }
 }

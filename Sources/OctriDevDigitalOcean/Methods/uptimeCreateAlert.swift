@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UptimeMethods {
+public extension UptimeMethods {
     /// To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts` specifying the attributes
     /// in the table below in the JSON body.
     ///
@@ -21,7 +21,7 @@ extension UptimeMethods {
     ///   - threshold: The threshold at which the alert will enter a trigger state.
     ///     The specific threshold is dependent on the alert type.
     ///   - comparison: The comparison operator used against the alert's threshold.
-    public static func uptimeCreateAlert(
+    static func uptimeCreateAlert(
         config: ClientConfig,
         checkId: String,
         name: String,
@@ -56,7 +56,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -68,7 +68,7 @@ extension UptimeMethods {
     /// - Parameters:
     ///   - checkId: A unique identifier for a check.
     ///   - alertId: A unique identifier for an alert.
-    public static func uptimeGetAlert(
+    static func uptimeGetAlert(
         config: ClientConfig,
         checkId: String,
         alertId: String,
@@ -84,7 +84,7 @@ extension UptimeMethods {
                 "/v2/uptime/checks/",
                 sdkPathParameter("check_id", checkId),
                 "/alerts/",
-                sdkPathParameter("alert_id", alertId)
+                sdkPathParameter("alert_id", alertId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -95,7 +95,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -149,11 +149,11 @@ struct UptimeCreateAlertRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.notifications, forKey: SdkCodingKey("notifications"))
-        try keyedContainer.encode(self.period, forKey: SdkCodingKey("period"))
-        try keyedContainer.encodeIfPresent(self.threshold, forKey: SdkCodingKey("threshold"))
-        try keyedContainer.encodeIfPresent(self.comparison, forKey: SdkCodingKey("comparison"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(notifications, forKey: SdkCodingKey("notifications"))
+        try keyedContainer.encode(period, forKey: SdkCodingKey("period"))
+        try keyedContainer.encodeIfPresent(threshold, forKey: SdkCodingKey("threshold"))
+        try keyedContainer.encodeIfPresent(comparison, forKey: SdkCodingKey("comparison"))
     }
 }

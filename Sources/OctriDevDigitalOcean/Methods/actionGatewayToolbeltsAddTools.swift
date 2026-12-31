@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Adds the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps
     /// the display name and description. Tools already in the toolbelt are left as they are, so a request that adds
     /// nothing new returns the current version unchanged. Returns 400 when a tool is not an active catalog tool, when a
@@ -19,7 +19,7 @@ extension ActionGatewayMethods {
     ///   - tools: Tool slugs (`<provider>_<name>`) to add or remove, each optionally
     ///     pinned as `<tool_slug>@<version>`. At least one is required. When adding, a
     ///     pin must equal the tool's current released version.
-    public static func toolbeltsAddTools(
+    static func toolbeltsAddTools(
         config: ClientConfig,
         name: String,
         tools: [String],
@@ -45,7 +45,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,7 +61,7 @@ extension ActionGatewayMethods {
     ///   - tools: Tool slugs (`<provider>_<name>`) to add or remove, each optionally
     ///     pinned as `<tool_slug>@<version>`. At least one is required. When adding, a
     ///     pin must equal the tool's current released version.
-    public static func toolbeltsDeleteTools(
+    static func toolbeltsDeleteTools(
         config: ClientConfig,
         name: String,
         tools: [String],
@@ -87,7 +87,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -99,7 +99,7 @@ struct ToolbeltsAddToolsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tools, forKey: SdkCodingKey("tools"))
+        try keyedContainer.encode(tools, forKey: SdkCodingKey("tools"))
     }
 }
 
@@ -108,6 +108,6 @@ struct ToolbeltsDeleteToolsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tools, forKey: SdkCodingKey("tools"))
+        try keyedContainer.encode(tools, forKey: SdkCodingKey("tools"))
     }
 }

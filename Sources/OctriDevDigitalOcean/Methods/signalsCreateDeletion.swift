@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To permanently delete Signals conversation data, send a POST request to `/v1/signals/deletions`. Deletion cannot
     /// be undone. Two deletion types are supported: - `agent` — deletes Signals conversations for one Harness Runtime
     /// environment and turns off collection for that environment. Requires `agent_id`, which is the environment's
@@ -36,14 +36,14 @@ extension SignalsMethods {
     ///   - agentId: The Harness Runtime Environment Config ID of the environment
     ///     whose conversations should be deleted. This is the environment's `agent_id`.
     ///     Required when `type` is `agent`; must be omitted when `type` is `inference`.
-    public static func signalsCreateDeletion(
+    static func signalsCreateDeletion(
         config: ClientConfig,
         type: CreateDeletionRequestType,
         teamId: Int,
         agentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletionJob {
-        if let agentId = agentId {
+        if let agentId {
             try sdkValidateUuid("agent_id", agentId)
         }
 
@@ -64,7 +64,7 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -75,7 +75,7 @@ extension SignalsMethods {
     ///
     /// - Parameters:
     ///   - deletionId: A unique identifier for a data deletion job.
-    public static func signalsGetDeletion(
+    static func signalsGetDeletion(
         config: ClientConfig,
         deletionId: String,
         requestOptions: RequestOptions? = nil
@@ -92,7 +92,7 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -106,8 +106,8 @@ struct SignalsCreateDeletionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.teamId, forKey: SdkCodingKey("team_id"))
-        try keyedContainer.encodeIfPresent(self.agentId, forKey: SdkCodingKey("agent_id"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(teamId, forKey: SdkCodingKey("team_id"))
+        try keyedContainer.encodeIfPresent(agentId, forKey: SdkCodingKey("agent_id"))
     }
 }

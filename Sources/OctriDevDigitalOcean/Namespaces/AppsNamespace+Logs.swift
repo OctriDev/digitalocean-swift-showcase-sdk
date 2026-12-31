@@ -7,19 +7,22 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
-/// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time logs
-/// of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will return
-/// logs associated with the current active deployment (being served). To view build logs associated with in-progress
-/// build, the query must explicitly reference the deployment id.
-    public func getLogsActiveDeploymentAggregate(
+public extension AppsNamespace {
+    /// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
+    /// logs
+    /// of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will
+    /// return
+    /// logs associated with the current active deployment (being served). To view build logs associated with
+    /// in-progress
+    /// build, the query must explicitly reference the deployment id.
+    func getLogsActiveDeploymentAggregate(
         appId: String,
         type: AppsGetLogsActiveDeploymentType,
         follow: Bool? = nil,
         podConnectionTimeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetLogsResponse {
-        return try await AppsMethods.appsGetLogsActiveDeploymentAggregate(
+        try await AppsMethods.appsGetLogsActiveDeploymentAggregate(
             config: config,
             appId: appId,
             type: type,

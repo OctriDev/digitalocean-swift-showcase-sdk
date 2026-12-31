@@ -20,10 +20,10 @@ public struct ReservedIpv6Action: Codable, SdkResource {
     }
 }
 
-extension ReservedIpv6Action {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6Action {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -98,22 +98,22 @@ public struct ReservedIpv6ActionAction: Codable {
     }
 }
 
-extension ReservedIpv6ActionAction {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6ActionAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        if let value = self.startedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        type = try container.sdkDecodeIfPresent(.type)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        region = try container.sdkDecodeIfPresent(.region)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -130,15 +130,15 @@ public struct ReservedIpv6ActionUnassign: Codable {
 
     public init(type: ReservedIpv6ActionTypeType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
     }
 }
 
-extension ReservedIpv6ActionUnassign {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6ActionUnassign {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
     }
 }
 
@@ -153,15 +153,15 @@ public struct ReservedIpv6ActionType: Codable {
 
     public init(type: ReservedIpv6ActionTypeType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
     }
 }
 
-extension ReservedIpv6ActionType {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6ActionType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
     }
 }
 
@@ -181,16 +181,16 @@ public struct ReservedIpv6ActionAssign: Codable {
     public init(type: ReservedIpv6ActionTypeType, dropletId: Int) throws {
         self.type = type
         self.dropletId = dropletId
-            try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
     }
 }
 
-extension ReservedIpv6ActionAssign {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpv6ActionAssign {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
-            try sdkValidateRawEnum("type", self.type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        dropletId = try container.sdkDecodeRequired(.dropletId)
+        try sdkValidateRawEnum("type", type, ReservedIpv6ActionTypeType.allCases.map(\.rawValue))
     }
 }
 

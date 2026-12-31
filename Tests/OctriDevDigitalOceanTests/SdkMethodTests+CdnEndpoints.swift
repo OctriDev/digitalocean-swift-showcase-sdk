@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cdn_create_endpoint")
         let actual = try await client.cdnEndpoints.cdnCreateEndpoint(
-                    origin: "static-images.nyc3.digitaloceanspaces.com",
-                    ttl: 3600,
-                    certificateId: example.argument("certificateId"),
-                    customDomain: example.argument("certificateId")
-                )
+            origin: "static-images.nyc3.digitaloceanspaces.com",
+            ttl: 3600,
+            certificateId: example.argument("certificateId"),
+            customDomain: example.argument("certificateId")
+        )
         try example.expect(actual)
     }
 
@@ -22,29 +22,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("cdn_create_endpoint", "401")
         await example.expectError(401) {
-        try await client.cdnEndpoints.cdnCreateEndpoint(
-                    origin: "static-images.nyc3.digitaloceanspaces.com",
-                    ttl: 3600,
-                    certificateId: example.argument("certificateId"),
-                    customDomain: example.argument("certificateId")
-                )
+            try await client.cdnEndpoints.cdnCreateEndpoint(
+                origin: "static-images.nyc3.digitaloceanspaces.com",
+                ttl: 3600,
+                certificateId: example.argument("certificateId"),
+                customDomain: example.argument("certificateId")
+            )
         }
     }
 
     func testCdnDeleteEndpoint() async throws {
         let client = try mockClient()
         _ = try await client.cdnEndpoints.cdnDeleteEndpoint(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
-                )
+            cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
+        )
     }
 
     func testCdnDeleteEndpoint401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("cdn_delete_endpoint", "401")
         await example.expectError(401) {
-        try await client.cdnEndpoints.cdnDeleteEndpoint(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
-                )
+            try await client.cdnEndpoints.cdnDeleteEndpoint(
+                cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
+            )
         }
     }
 
@@ -52,8 +52,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cdn_get_endpoint")
         let actual = try await client.cdnEndpoints.cdnGetEndpoint(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
-                )
+            cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
+        )
         try example.expect(actual)
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("cdn_get_endpoint", "401")
         await example.expectError(401) {
-        try await client.cdnEndpoints.cdnGetEndpoint(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
-                )
+            try await client.cdnEndpoints.cdnGetEndpoint(
+                cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76"
+            )
         }
     }
 
@@ -71,9 +71,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cdn_list_endpoints")
         let actual = try await client.cdnEndpoints.cdnListEndpoints(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -81,29 +81,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("cdn_list_endpoints", "401")
         await example.expectError(401) {
-        try await client.cdnEndpoints.cdnListEndpoints(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.cdnEndpoints.cdnListEndpoints(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
     func testCdnPurgeCache() async throws {
         let client = try mockClient()
         _ = try await client.cdnEndpoints.cdnPurgeCache(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
-                    files: ["path/to/image.png", "path/to/css/*"]
-                )
+            cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
+            files: ["path/to/image.png", "path/to/css/*"]
+        )
     }
 
     func testCdnPurgeCache401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("cdn_purge_cache", "401")
         await example.expectError(401) {
-        try await client.cdnEndpoints.cdnPurgeCache(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
-                    files: ["path/to/image.png", "path/to/css/*"]
-                )
+            try await client.cdnEndpoints.cdnPurgeCache(
+                cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
+                files: ["path/to/image.png", "path/to/css/*"]
+            )
         }
     }
 
@@ -111,11 +111,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("cdn_update_endpoints")
         let actual = try await client.cdnEndpoints.cdnUpdateEndpoints(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
-                    ttl: 3600,
-                    certificateId: "892071a0-bb95-49bc-8021-3afd67a210bf",
-                    customDomain: "static.example.com"
-                )
+            cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
+            ttl: 3600,
+            certificateId: "892071a0-bb95-49bc-8021-3afd67a210bf",
+            customDomain: "static.example.com"
+        )
         try example.expect(actual)
     }
 
@@ -123,12 +123,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("cdn_update_endpoints", "401")
         await example.expectError(401) {
-        try await client.cdnEndpoints.cdnUpdateEndpoints(
-                    cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
-                    ttl: 3600,
-                    certificateId: "892071a0-bb95-49bc-8021-3afd67a210bf",
-                    customDomain: "static.example.com"
-                )
+            try await client.cdnEndpoints.cdnUpdateEndpoints(
+                cdnId: "19f06b6a-3ace-4315-b086-499a0e521b76",
+                ttl: 3600,
+                certificateId: "892071a0-bb95-49bc-8021-3afd67a210bf",
+                customDomain: "static.example.com"
+            )
         }
     }
 }

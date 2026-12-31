@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorDatabasesMethods {
+public extension VectorDatabasesMethods {
     /// To restore a vector database from a backup, send a POST request to
     /// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The restore runs asynchronously; use the restore-status
     /// endpoint to monitor its progress.
@@ -17,7 +17,7 @@ extension VectorDatabasesMethods {
     ///   - backupId: Required. ID of the backup to restore from.
     ///   - backupId2: Required. ID of the backup to restore from.
     ///   - id2: Required. ID of the vector database.
-    public static func vectorDatabasesPostRestoreBackup(
+    static func vectorDatabasesPostRestoreBackup(
         config: ClientConfig,
         id: String,
         backupId: String,
@@ -34,7 +34,7 @@ extension VectorDatabasesMethods {
                 sdkPathParameter("id", id),
                 "/backups/",
                 sdkPathParameter("backup_id", backupId),
-                "/restore"
+                "/restore",
             ].joined(),
             config: config,
             body: requestBody,
@@ -46,7 +46,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,7 +59,7 @@ struct VectorDatabasesPostRestoreBackupRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.backupId2, forKey: SdkCodingKey("backup_id"))
-        try keyedContainer.encodeIfPresent(self.id2, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(backupId2, forKey: SdkCodingKey("backup_id"))
+        try keyedContainer.encodeIfPresent(id2, forKey: SdkCodingKey("id"))
     }
 }

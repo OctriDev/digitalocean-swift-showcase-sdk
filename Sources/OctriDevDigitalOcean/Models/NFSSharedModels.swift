@@ -76,28 +76,28 @@ public struct AccessPointResponse: Codable {
         self.updatedAt = updatedAt
         self.isDefault = isDefault
         self.vpcId = vpcId
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("share_id", self.shareId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("share_id", self.shareId)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension AccessPointResponse {
-    public init(from decoder: Decoder) throws {
+public extension AccessPointResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.shareId = try container.sdkDecodeRequired(.shareId)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.accessPolicy = try container.sdkDecodeRequired(.accessPolicy)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.isDefault = try container.sdkDecodeRequired(.isDefault)
-        self.vpcId = try container.sdkDecodeIfPresent(.vpcId)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("share_id", self.shareId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        shareId = try container.sdkDecodeRequired(.shareId)
+        path = try container.sdkDecodeRequired(.path)
+        status = try container.sdkDecodeRequired(.status)
+        accessPolicy = try container.sdkDecodeRequired(.accessPolicy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        isDefault = try container.sdkDecodeRequired(.isDefault)
+        vpcId = try container.sdkDecodeIfPresent(.vpcId)
+        try sdkValidateUuid("id", id)
+        try sdkValidateUuid("share_id", shareId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -121,11 +121,11 @@ public struct NfsApiError: Codable {
     }
 }
 
-extension NfsApiError {
-    public init(from decoder: Decoder) throws {
+public extension NfsApiError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -170,14 +170,14 @@ public struct AccessPolicy: Codable {
     }
 }
 
-extension AccessPolicy {
-    public init(from decoder: Decoder) throws {
+public extension AccessPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.anonuid = try container.sdkDecodeRequired(.anonuid)
-        self.anongid = try container.sdkDecodeRequired(.anongid)
-        self.protocols = try container.sdkDecodeRequired(.protocols)
-        self.squashConfig = try container.sdkDecodeRequired(.squashConfig)
-        self.identityEnforcementEnabled = try container.sdkDecodeRequired(.identityEnforcementEnabled)
+        anonuid = try container.sdkDecodeRequired(.anonuid)
+        anongid = try container.sdkDecodeRequired(.anongid)
+        protocols = try container.sdkDecodeRequired(.protocols)
+        squashConfig = try container.sdkDecodeRequired(.squashConfig)
+        identityEnforcementEnabled = try container.sdkDecodeRequired(.identityEnforcementEnabled)
     }
 }
 
@@ -254,25 +254,25 @@ public struct NfsResponse: Codable {
         self.mountPath = mountPath
         self.host = host
         self.accessPoints = accessPoints
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension NfsResponse {
-    public init(from decoder: Decoder) throws {
+public extension NfsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sizeGib = try container.sdkDecodeRequired(.sizeGib)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
-        self.performanceTier = try container.sdkDecodeIfPresent(.performanceTier)
-        self.mountPath = try container.sdkDecodeIfPresent(.mountPath)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.accessPoints = try container.sdkDecodeIfPresent(.accessPoints)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        sizeGib = try container.sdkDecodeRequired(.sizeGib)
+        region = try container.sdkDecodeRequired(.region)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
+        performanceTier = try container.sdkDecodeIfPresent(.performanceTier)
+        mountPath = try container.sdkDecodeIfPresent(.mountPath)
+        host = try container.sdkDecodeIfPresent(.host)
+        accessPoints = try container.sdkDecodeIfPresent(.accessPoints)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -326,23 +326,23 @@ public struct NfsSnapshotResponse: Codable {
         self.status = status
         self.createdAt = createdAt
         self.shareId = shareId
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("share_id", self.shareId)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUuid("share_id", self.shareId)
     }
 }
 
-extension NfsSnapshotResponse {
-    public init(from decoder: Decoder) throws {
+public extension NfsSnapshotResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sizeGib = try container.sdkDecodeRequired(.sizeGib)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.shareId = try container.sdkDecodeRequired(.shareId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateUuid("share_id", self.shareId)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        sizeGib = try container.sdkDecodeRequired(.sizeGib)
+        region = try container.sdkDecodeRequired(.region)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        shareId = try container.sdkDecodeRequired(.shareId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateUuid("share_id", shareId)
     }
 }
 
@@ -365,11 +365,11 @@ public struct AccessPointActionResponse: Codable, SdkResource {
     }
 }
 
-extension AccessPointActionResponse {
-    public init(from decoder: Decoder) throws {
+public extension AccessPointActionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessPoint = try container.sdkDecodeRequired(.accessPoint)
-        self.action = try container.sdkDecodeRequired(.action)
+        accessPoint = try container.sdkDecodeRequired(.accessPoint)
+        action = try container.sdkDecodeRequired(.action)
     }
 }
 

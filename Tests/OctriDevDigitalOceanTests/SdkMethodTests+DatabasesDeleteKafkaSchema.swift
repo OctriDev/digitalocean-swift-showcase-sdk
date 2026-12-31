@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testDatabasesDeleteKafkaSchema() async throws {
         let client = try mockClient()
         _ = try await client.databases.deleteKafkaSchema(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    subjectName: "customer-schema"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            subjectName: "customer-schema"
+        )
     }
 
     func testDatabasesDeleteKafkaSchema401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_delete_kafka_schema", "401")
         await example.expectError(401) {
-        try await client.databases.deleteKafkaSchema(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    subjectName: "customer-schema"
-                )
+            try await client.databases.deleteKafkaSchema(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                subjectName: "customer-schema"
+            )
         }
     }
 }

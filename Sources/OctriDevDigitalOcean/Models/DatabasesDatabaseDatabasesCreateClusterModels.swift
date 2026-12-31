@@ -29,12 +29,12 @@ public struct DatabaseBackup: Codable {
     }
 }
 
-extension DatabaseBackup {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseBackup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.databaseName = try container.sdkDecodeRequired(.databaseName)
-        self.backupCreatedAt = try container.sdkDecodeIfPresent(.backupCreatedAt)
-        if let value = self.backupCreatedAt {
+        databaseName = try container.sdkDecodeRequired(.databaseName)
+        backupCreatedAt = try container.sdkDecodeIfPresent(.backupCreatedAt)
+        if let value = backupCreatedAt {
             try sdkValidateDateTime("backup_created_at", sdkWireString(value))
         }
     }

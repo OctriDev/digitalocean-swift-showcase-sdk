@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To validate that a
     /// container registry name is available for use, send a POST request to `/v2/registry/validate-name`. If the name
     /// is both formatted correctly and available, the response code will be 204 and contain no body. If the name is
@@ -19,7 +19,7 @@ extension ContainerRegistryMethods {
     ///     characters.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func registryValidateName(
+    static func registryValidateName(
         config: ClientConfig,
         name: String,
         requestOptions: RequestOptions? = nil
@@ -42,7 +42,7 @@ extension ContainerRegistryMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -54,6 +54,6 @@ struct RegistryValidateNameRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
     ///
     /// - Parameters:
     ///   - alertUuid: A unique identifier for an alert policy.
-    public static func monitoringGetAlertPolicy(
+    static func monitoringGetAlertPolicy(
         config: ClientConfig,
         alertUuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

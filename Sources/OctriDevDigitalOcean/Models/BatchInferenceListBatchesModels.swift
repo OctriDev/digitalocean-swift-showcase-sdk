@@ -51,18 +51,18 @@ public struct BatchListResponse: Codable, SdkResource {
     }
 }
 
-extension BatchListResponse {
-    public init(from decoder: Decoder) throws {
+public extension BatchListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
-        self.firstId = try container.sdkDecodeIfPresent(.firstId)
-        self.lastId = try container.sdkDecodeIfPresent(.lastId)
-        if let value = self.firstId {
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
+        firstId = try container.sdkDecodeIfPresent(.firstId)
+        lastId = try container.sdkDecodeIfPresent(.lastId)
+        if let value = firstId {
             try sdkValidateUuid("first_id", value)
         }
-        if let value = self.lastId {
+        if let value = lastId {
             try sdkValidateUuid("last_id", value)
         }
     }

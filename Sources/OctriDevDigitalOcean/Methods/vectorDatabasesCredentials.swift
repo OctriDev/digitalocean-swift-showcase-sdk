@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorDatabasesMethods {
+public extension VectorDatabasesMethods {
     /// To retrieve the admin credentials for a vector database, send a GET request to
     /// `/v2/vector-databases/{id}/credentials`. The response body contains the `user_id` and `api_token` for the admin
     /// user provisioned on the cluster.
     ///
     /// - Parameters:
     ///   - id: ID of the vector database.
-    public static func vectorDatabasesGetCredentials(
+    static func vectorDatabasesGetCredentials(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

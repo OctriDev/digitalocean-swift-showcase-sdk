@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_firewall_rules")
         _ = try await client.databases.updateFirewallRules(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    rules: example.argument("rules")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            rules: example.argument("rules")
+        )
     }
 
     func testDatabasesUpdateFirewallRules401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_firewall_rules", "401")
         await example.expectError(401) {
-        try await client.databases.updateFirewallRules(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    rules: example.argument("rules")
-                )
+            try await client.databases.updateFirewallRules(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                rules: example.argument("rules")
+            )
         }
     }
 }

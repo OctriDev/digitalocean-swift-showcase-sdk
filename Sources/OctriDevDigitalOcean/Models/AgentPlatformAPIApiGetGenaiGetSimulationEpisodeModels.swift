@@ -20,9 +20,9 @@ public struct ApiGetSimulationEpisodeOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetSimulationEpisodeOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetSimulationEpisodeOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.episode = try container.sdkDecodeIfPresent(.episode)
+        episode = try container.sdkDecodeIfPresent(.episode)
     }
 }

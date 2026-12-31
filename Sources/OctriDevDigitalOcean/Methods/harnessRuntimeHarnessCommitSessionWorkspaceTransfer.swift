@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Upload only. Call once, after all parts have been uploaded. Completes the multipart upload and starts the
     /// asynchronous import into the workspace. Responds 202; poll the transfer until `completed` or `failed`.
     ///
@@ -16,7 +16,7 @@ extension HarnessRuntimeMethods {
     ///   - transferId: The workspace transfer identifier.
     ///   - sha256: Optional lowercase hex SHA-256. Must match the value supplied at
     ///     create when both are set.
-    public static func harnessCommitSessionWorkspaceTransfer(
+    static func harnessCommitSessionWorkspaceTransfer(
         config: ClientConfig,
         sessionId: String,
         transferId: String,
@@ -32,7 +32,7 @@ extension HarnessRuntimeMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/workspace/transfers/",
                 sdkPathParameter("transfer_id", transferId),
-                "/commit"
+                "/commit",
             ].joined(),
             config: config,
             body: requestBody,
@@ -49,7 +49,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,7 +64,7 @@ extension HarnessRuntimeMethods {
     ///   - sessionId: The session UUID.
     ///   - transferId: The workspace transfer identifier.
     ///   - partNumbers: 1-based part indices to presign (single or batched).
-    public static func harnessCreateSessionWorkspacePartUploadUrls(
+    static func harnessCreateSessionWorkspacePartUploadUrls(
         config: ClientConfig,
         sessionId: String,
         transferId: String,
@@ -80,7 +80,7 @@ extension HarnessRuntimeMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/workspace/transfers/",
                 sdkPathParameter("transfer_id", transferId),
-                "/part-upload-urls"
+                "/part-upload-urls",
             ].joined(),
             config: config,
             body: requestBody,
@@ -97,7 +97,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -109,7 +109,7 @@ struct HarnessCommitSessionWorkspaceTransferRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.sha256, forKey: SdkCodingKey("sha256"))
+        try keyedContainer.encodeIfPresent(sha256, forKey: SdkCodingKey("sha256"))
     }
 }
 
@@ -118,6 +118,6 @@ struct HarnessCreateSessionWorkspacePartUploadUrlsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.partNumbers, forKey: SdkCodingKey("part_numbers"))
+        try keyedContainer.encode(partNumbers, forKey: SdkCodingKey("part_numbers"))
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicroVmsPublicPreviewMethods {
-    public struct MicrovmsCreateOptions: Codable {
+public extension MicroVmsPublicPreviewMethods {
+    struct MicrovmsCreateOptions: Codable {
         public var name: String
         public var source: MicrovmSource
         public var region: String?
@@ -89,7 +89,7 @@ extension MicroVmsPublicPreviewMethods {
     ///   - environment: Environment variables passed into the MicroVM at boot, as key
     ///     and value pairs. Not returned in responses.
     ///   - tags: Tags to apply to the MicroVM.
-    public static func microvmsCreate(
+    static func microvmsCreate(
         config: ClientConfig,
         options: MicrovmsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -120,7 +120,7 @@ extension MicroVmsPublicPreviewMethods {
                 "403": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -144,34 +144,34 @@ struct MicrovmsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.source, forKey: SdkCodingKey("source"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encodeIfPresent(self.networking, forKey: SdkCodingKey("networking"))
-        try keyedContainer.encodeIfPresent(self.vpcUuid, forKey: SdkCodingKey("vpc_uuid"))
-        try keyedContainer.encodeIfPresent(self.autoPause, forKey: SdkCodingKey("auto_pause"))
-        try keyedContainer.encodeIfPresent(self.autoResume, forKey: SdkCodingKey("auto_resume"))
-        try keyedContainer.encodeIfPresent(self.httpPort, forKey: SdkCodingKey("http_port"))
-        try keyedContainer.encodeIfPresent(self.httpProtocol, forKey: SdkCodingKey("http_protocol"))
-        try keyedContainer.encodeIfPresent(self.ports, forKey: SdkCodingKey("ports"))
-        try keyedContainer.encodeIfPresent(self.environment, forKey: SdkCodingKey("environment"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(networking, forKey: SdkCodingKey("networking"))
+        try keyedContainer.encodeIfPresent(vpcUuid, forKey: SdkCodingKey("vpc_uuid"))
+        try keyedContainer.encodeIfPresent(autoPause, forKey: SdkCodingKey("auto_pause"))
+        try keyedContainer.encodeIfPresent(autoResume, forKey: SdkCodingKey("auto_resume"))
+        try keyedContainer.encodeIfPresent(httpPort, forKey: SdkCodingKey("http_port"))
+        try keyedContainer.encodeIfPresent(httpProtocol, forKey: SdkCodingKey("http_protocol"))
+        try keyedContainer.encodeIfPresent(ports, forKey: SdkCodingKey("ports"))
+        try keyedContainer.encodeIfPresent(environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
     }
 
     init(options: MicroVmsPublicPreviewMethods.MicrovmsCreateOptions) {
-        self.name = options.name
-        self.source = options.source
-        self.region = options.region
-        self.size = options.size
-        self.networking = options.networking
-        self.vpcUuid = options.vpcUuid
-        self.autoPause = options.autoPause
-        self.autoResume = options.autoResume
-        self.httpPort = options.httpPort
-        self.httpProtocol = options.httpProtocol
-        self.ports = options.ports
-        self.environment = options.environment
-        self.tags = options.tags
+        name = options.name
+        source = options.source
+        region = options.region
+        size = options.size
+        networking = options.networking
+        vpcUuid = options.vpcUuid
+        autoPause = options.autoPause
+        autoResume = options.autoResume
+        httpPort = options.httpPort
+        httpProtocol = options.httpProtocol
+        ports = options.ports
+        environment = options.environment
+        tags = options.tags
     }
 }

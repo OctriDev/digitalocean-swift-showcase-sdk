@@ -29,12 +29,12 @@ public struct DestinationRequest: Codable {
     }
 }
 
-extension DestinationRequest {
-    public init(from decoder: Decoder) throws {
+public extension DestinationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeRequired(.type)
+        config = try container.sdkDecodeRequired(.config)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -53,10 +53,10 @@ public struct AlertPolicyResponse: Codable, SdkResource {
     }
 }
 
-extension AlertPolicyResponse {
-    public init(from decoder: Decoder) throws {
+public extension AlertPolicyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.policy = try container.sdkDecodeIfPresent(.policy)
+        policy = try container.sdkDecodeIfPresent(.policy)
     }
 }
 
@@ -124,18 +124,18 @@ public struct AlertPolicyRequest: Codable {
     }
 }
 
-extension AlertPolicyRequest {
-    public init(from decoder: Decoder) throws {
+public extension AlertPolicyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alerts = try container.sdkDecodeRequired(.alerts)
-        self.compare = try container.sdkDecodeRequired(.compare)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.entities = try container.sdkDecodeRequired(.entities)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.window = try container.sdkDecodeRequired(.window)
+        alerts = try container.sdkDecodeRequired(.alerts)
+        compare = try container.sdkDecodeRequired(.compare)
+        description = try container.sdkDecodeRequired(.description)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        entities = try container.sdkDecodeRequired(.entities)
+        tags = try container.sdkDecodeRequired(.tags)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        window = try container.sdkDecodeRequired(.window)
     }
 }
 
@@ -161,11 +161,11 @@ public struct MetricsResult: Codable {
     }
 }
 
-extension MetricsResult {
-    public init(from decoder: Decoder) throws {
+public extension MetricsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metric = try container.sdkDecodeRequired(.metric)
-        self.values = try container.sdkDecodeRequired(.values)
+        metric = try container.sdkDecodeRequired(.metric)
+        values = try container.sdkDecodeRequired(.values)
     }
 }
 
@@ -189,11 +189,11 @@ public struct Metrics: Codable, SdkResource {
     }
 }
 
-extension Metrics {
-    public init(from decoder: Decoder) throws {
+public extension Metrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.status = try container.sdkDecodeRequired(.status)
+        data = try container.sdkDecodeRequired(.data)
+        status = try container.sdkDecodeRequired(.status)
     }
 }
 
@@ -217,11 +217,11 @@ public struct OpensearchConfigRequestCredentials: Codable {
     }
 }
 
-extension OpensearchConfigRequestCredentials {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchConfigRequestCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.password = try container.sdkDecodeIfPresent(.password)
+        username = try container.sdkDecodeIfPresent(.username)
+        password = try container.sdkDecodeIfPresent(.password)
     }
 }
 
@@ -240,10 +240,10 @@ public struct DestinationResponse: Codable, SdkResource {
     }
 }
 
-extension DestinationResponse {
-    public init(from decoder: Decoder) throws {
+public extension DestinationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.destination = try container.sdkDecodeIfPresent(.destination)
+        destination = try container.sdkDecodeIfPresent(.destination)
     }
 }
 
@@ -277,13 +277,13 @@ public struct Destination: Codable {
     }
 }
 
-extension Destination {
-    public init(from decoder: Decoder) throws {
+public extension Destination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        config = try container.sdkDecodeRequired(.config)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -357,19 +357,19 @@ public struct AlertPolicy: Codable {
     }
 }
 
-extension AlertPolicy {
-    public init(from decoder: Decoder) throws {
+public extension AlertPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alerts = try container.sdkDecodeRequired(.alerts)
-        self.compare = try container.sdkDecodeRequired(.compare)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.entities = try container.sdkDecodeRequired(.entities)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.window = try container.sdkDecodeRequired(.window)
+        alerts = try container.sdkDecodeRequired(.alerts)
+        compare = try container.sdkDecodeRequired(.compare)
+        description = try container.sdkDecodeRequired(.description)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        entities = try container.sdkDecodeRequired(.entities)
+        tags = try container.sdkDecodeRequired(.tags)
+        type = try container.sdkDecodeRequired(.type)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        value = try container.sdkDecodeRequired(.value)
+        window = try container.sdkDecodeRequired(.window)
     }
 }
 
@@ -425,16 +425,16 @@ public struct OpensearchConfig: Codable {
     }
 }
 
-extension OpensearchConfig {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.credentials = try container.sdkDecodeIfPresent(.credentials)
-        self.clusterUuid = try container.sdkDecodeIfPresent(.clusterUuid)
-        self.clusterName = try container.sdkDecodeIfPresent(.clusterName)
-        self.indexName = try container.sdkDecodeIfPresent(.indexName)
-        self.retentionDays = try container.sdkDecodeIfPresent(.retentionDays)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        id = try container.sdkDecodeIfPresent(.id)
+        credentials = try container.sdkDecodeIfPresent(.credentials)
+        clusterUuid = try container.sdkDecodeIfPresent(.clusterUuid)
+        clusterName = try container.sdkDecodeIfPresent(.clusterName)
+        indexName = try container.sdkDecodeIfPresent(.indexName)
+        retentionDays = try container.sdkDecodeIfPresent(.retentionDays)
     }
 }
 
@@ -444,7 +444,6 @@ public indirect enum MetricsResultValuesItemItem {
 }
 
 extension MetricsResultValuesItemItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -531,15 +530,15 @@ public struct OpensearchConfigOmitCredentials: Codable {
     }
 }
 
-extension OpensearchConfigOmitCredentials {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchConfigOmitCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.clusterUuid = try container.sdkDecodeIfPresent(.clusterUuid)
-        self.clusterName = try container.sdkDecodeIfPresent(.clusterName)
-        self.indexName = try container.sdkDecodeIfPresent(.indexName)
-        self.retentionDays = try container.sdkDecodeIfPresent(.retentionDays)
+        id = try container.sdkDecodeIfPresent(.id)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        clusterUuid = try container.sdkDecodeIfPresent(.clusterUuid)
+        clusterName = try container.sdkDecodeIfPresent(.clusterName)
+        indexName = try container.sdkDecodeIfPresent(.indexName)
+        retentionDays = try container.sdkDecodeIfPresent(.retentionDays)
     }
 }
 
@@ -563,10 +562,10 @@ public struct SlackDetails: Codable {
     }
 }
 
-extension SlackDetails {
-    public init(from decoder: Decoder) throws {
+public extension SlackDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.channel = try container.sdkDecodeRequired(.channel)
-        self.url = try container.sdkDecodeRequired(.url)
+        channel = try container.sdkDecodeRequired(.channel)
+        url = try container.sdkDecodeRequired(.url)
     }
 }

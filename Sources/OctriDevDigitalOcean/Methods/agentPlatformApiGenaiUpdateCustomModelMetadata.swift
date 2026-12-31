@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiUpdateCustomModelMetadataOptions: Codable {
+public extension AgentPlatformApiMethods {
+    struct GenaiUpdateCustomModelMetadataOptions: Codable {
         public var uuid: String
         public var description: String?
         public var inputModalities: [String]?
@@ -62,7 +62,7 @@ extension AgentPlatformApiMethods {
     ///     `parameters` wire field.
     ///   - tags: User-defined tags for organizing models
     ///   - uuid2: UUID of the custom model to update
-    public static func genaiUpdateCustomModelMetadata(
+    static func genaiUpdateCustomModelMetadata(
         config: ClientConfig,
         options: GenaiUpdateCustomModelMetadataOptions,
         requestOptions: RequestOptions? = nil
@@ -82,7 +82,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -101,24 +101,24 @@ struct GenaiUpdateCustomModelMetadataRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.inputModalities, forKey: SdkCodingKey("input_modalities"))
-        try keyedContainer.encodeIfPresent(self.license, forKey: SdkCodingKey("license"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.outputModalities, forKey: SdkCodingKey("output_modalities"))
-        try keyedContainer.encodeIfPresent(self.parameters, forKey: SdkCodingKey("parameters"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(inputModalities, forKey: SdkCodingKey("input_modalities"))
+        try keyedContainer.encodeIfPresent(license, forKey: SdkCodingKey("license"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(outputModalities, forKey: SdkCodingKey("output_modalities"))
+        try keyedContainer.encodeIfPresent(parameters, forKey: SdkCodingKey("parameters"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
     }
 
     init(options: AgentPlatformApiMethods.GenaiUpdateCustomModelMetadataOptions) {
-        self.description = options.description
-        self.inputModalities = options.inputModalities
-        self.license = options.license
-        self.name = options.name
-        self.outputModalities = options.outputModalities
-        self.parameters = options.parameters
-        self.tags = options.tags
-        self.uuid2 = options.uuid2
+        description = options.description
+        inputModalities = options.inputModalities
+        license = options.license
+        name = options.name
+        outputModalities = options.outputModalities
+        parameters = options.parameters
+        tags = options.tags
+        uuid2 = options.uuid2
     }
 }

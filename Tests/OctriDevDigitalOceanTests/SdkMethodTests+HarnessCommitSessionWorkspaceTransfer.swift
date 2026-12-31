@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_commit_session_workspace_transfer")
         let actual = try await client.harnessRuntime.harnessCommitSessionWorkspaceTransfer(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    transferId: "tr_example",
-                    sha256: "example"
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            transferId: "tr_example",
+            sha256: "example"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_commit_session_workspace_transfer", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessCommitSessionWorkspaceTransfer(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    transferId: "tr_example",
-                    sha256: "example"
-                )
+            try await client.harnessRuntime.harnessCommitSessionWorkspaceTransfer(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                transferId: "tr_example",
+                sha256: "example"
+            )
         }
     }
 }

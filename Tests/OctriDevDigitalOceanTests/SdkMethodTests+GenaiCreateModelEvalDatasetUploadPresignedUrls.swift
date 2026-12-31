@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_model_eval_dataset_upload_presigned_urls")
         let actual = try await client.agentPlatformApi.genaiCreateModelEvalDatasetUploadPresignedUrls(
-                    files: example.argument("files")
-                )
+            files: example.argument("files")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_model_eval_dataset_upload_presigned_urls", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateModelEvalDatasetUploadPresignedUrls(
-                    files: example.argument("files")
-                )
+            try await client.agentPlatformApi.genaiCreateModelEvalDatasetUploadPresignedUrls(
+                files: example.argument("files")
+            )
         }
     }
 }

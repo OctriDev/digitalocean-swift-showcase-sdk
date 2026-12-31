@@ -9,24 +9,24 @@ import Foundation
 
 public enum PartnerNetworkConnectMethods {}
 
-extension PartnerNetworkConnectMethods {
+public extension PartnerNetworkConnectMethods {
     /// To list all of the Partner Attachments on your account, send a `GET` request to
     /// `/v2/partner_network_connect/attachments`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func partnerAttachmentsList(
+    static func partnerAttachmentsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllPartnerAttachments {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -46,8 +46,9 @@ extension PartnerNetworkConnectMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

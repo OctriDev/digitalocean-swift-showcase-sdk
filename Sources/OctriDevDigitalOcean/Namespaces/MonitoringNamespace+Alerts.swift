@@ -7,15 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringNamespace {
-/// Returns all alert policies that are configured for the given account. To List all alert policies, send a GET request
-/// to `/v2/monitoring/alerts`.
-    public func listAlertPolicy(
+public extension MonitoringNamespace {
+    /// Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
+    /// request
+    /// to `/v2/monitoring/alerts`.
+    func listAlertPolicy(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MonitoringListAlertPolicyResponse {
-        return try await MonitoringMethods.monitoringListAlertPolicy(
+        try await MonitoringMethods.monitoringListAlertPolicy(
             config: config,
             perPage: perPage,
             page: page,
@@ -23,58 +24,62 @@ extension MonitoringNamespace {
         )
     }
 
-/// Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale pools.
-/// Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags` are empty, it
-/// applies to all entities of the selected type in the account. A 200 response returns the alert policy, including its
-/// generated UUID.
+    /// Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale
+    /// pools.
+    /// Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags` are
+    /// empty, it
+    /// applies to all entities of the selected type in the account. A 200 response returns the alert policy, including
+    /// its
+    /// generated UUID.
     ///
     /// To create a new alert, send a POST request to `/v2/monitoring/alerts`.
-    public func createAlertPolicy(
+    func createAlertPolicy(
         options: MonitoringMethods.MonitoringCreateAlertPolicyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertPolicyResponse {
-        return try await MonitoringMethods.monitoringCreateAlertPolicy(
+        try await MonitoringMethods.monitoringCreateAlertPolicy(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
-    public func getAlertPolicy(
+    /// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
+    func getAlertPolicy(
         alertUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertPolicyResponse {
-        return try await MonitoringMethods.monitoringGetAlertPolicy(
+        try await MonitoringMethods.monitoringGetAlertPolicy(
             config: config,
             alertUuid: alertUuid,
             requestOptions: requestOptions
         )
     }
 
-/// Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
-/// configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications, and
-/// enabled state. A 200 response returns the updated alert policy.
+    /// Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
+    /// configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications,
+    /// and
+    /// enabled state. A 200 response returns the updated alert policy.
     ///
     /// To update en existing policy, send a PUT request to `v2/monitoring/alerts/{alert_uuid}`.
-    public func updateAlertPolicy(
+    func updateAlertPolicy(
         options: MonitoringMethods.MonitoringUpdateAlertPolicyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertPolicyResponse {
-        return try await MonitoringMethods.monitoringUpdateAlertPolicy(
+        try await MonitoringMethods.monitoringUpdateAlertPolicy(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
+    /// To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
     @discardableResult
-    public func deleteAlertPolicy(
+    func deleteAlertPolicy(
         alertUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MonitoringMethods.monitoringDeleteAlertPolicy(
+        try await MonitoringMethods.monitoringDeleteAlertPolicy(
             config: config,
             alertUuid: alertUuid,
             requestOptions: requestOptions

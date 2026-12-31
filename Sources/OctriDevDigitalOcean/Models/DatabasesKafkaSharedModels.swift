@@ -48,14 +48,14 @@ public struct KafkaSchemaVersion: Codable, SdkResource {
     }
 }
 
-extension KafkaSchemaVersion {
-    public init(from decoder: Decoder) throws {
+public extension KafkaSchemaVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schemaId = try container.sdkDecodeRequired(.schemaId)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.subjectName = try container.sdkDecodeRequired(.subjectName)
-        self.schemaType = try container.sdkDecodeRequired(.schemaType)
-        self.schema = try container.sdkDecodeRequired(.schema)
+        schemaId = try container.sdkDecodeRequired(.schemaId)
+        version = try container.sdkDecodeRequired(.version)
+        subjectName = try container.sdkDecodeRequired(.subjectName)
+        schemaType = try container.sdkDecodeRequired(.schemaType)
+        schema = try container.sdkDecodeRequired(.schema)
     }
 }
 
@@ -74,10 +74,10 @@ public struct KafkaTopicResponse: Codable, SdkResource {
     }
 }
 
-extension KafkaTopicResponse {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topic = try container.sdkDecodeIfPresent(.topic)
+        topic = try container.sdkDecodeIfPresent(.topic)
     }
 }
 
@@ -361,53 +361,53 @@ public struct KafkaAdvancedConfig: Codable {
     }
 }
 
-extension KafkaAdvancedConfig {
-    public init(from decoder: Decoder) throws {
+public extension KafkaAdvancedConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.compressionType = try container.sdkDecodeIfPresent(.compressionType)
-        self.groupInitialRebalanceDelayMs = try container.sdkDecodeIfPresent(.groupInitialRebalanceDelayMs)
-        self.groupMinSessionTimeoutMs = try container.sdkDecodeIfPresent(.groupMinSessionTimeoutMs)
-        self.groupMaxSessionTimeoutMs = try container.sdkDecodeIfPresent(.groupMaxSessionTimeoutMs)
-        self.connectionsMaxIdleMs = try container.sdkDecodeIfPresent(.connectionsMaxIdleMs)
-        self.maxIncrementalFetchSessionCacheSlots =
+        compressionType = try container.sdkDecodeIfPresent(.compressionType)
+        groupInitialRebalanceDelayMs = try container.sdkDecodeIfPresent(.groupInitialRebalanceDelayMs)
+        groupMinSessionTimeoutMs = try container.sdkDecodeIfPresent(.groupMinSessionTimeoutMs)
+        groupMaxSessionTimeoutMs = try container.sdkDecodeIfPresent(.groupMaxSessionTimeoutMs)
+        connectionsMaxIdleMs = try container.sdkDecodeIfPresent(.connectionsMaxIdleMs)
+        maxIncrementalFetchSessionCacheSlots =
             try container.sdkDecodeIfPresent(.maxIncrementalFetchSessionCacheSlots)
-        self.messageMaxBytes = try container.sdkDecodeIfPresent(.messageMaxBytes)
-        self.offsetsRetentionMinutes = try container.sdkDecodeIfPresent(.offsetsRetentionMinutes)
-        self.logCleanerDeleteRetentionMs = try container.sdkDecodeIfPresent(.logCleanerDeleteRetentionMs)
-        self.logCleanerMinCleanableRatio = try container.sdkDecodeIfPresent(.logCleanerMinCleanableRatio)
-        self.logCleanerMaxCompactionLagMs = try container.sdkDecodeIfPresent(.logCleanerMaxCompactionLagMs)
-        self.logCleanerMinCompactionLagMs = try container.sdkDecodeIfPresent(.logCleanerMinCompactionLagMs)
-        self.logCleanupPolicy = try container.sdkDecodeIfPresent(.logCleanupPolicy)
-        self.logFlushIntervalMessages = try container.sdkDecodeIfPresent(.logFlushIntervalMessages)
-        self.logFlushIntervalMs = try container.sdkDecodeIfPresent(.logFlushIntervalMs)
-        self.logIndexIntervalBytes = try container.sdkDecodeIfPresent(.logIndexIntervalBytes)
-        self.logIndexSizeMaxBytes = try container.sdkDecodeIfPresent(.logIndexSizeMaxBytes)
-        self.logMessageDownconversionEnable = try container.sdkDecodeIfPresent(.logMessageDownconversionEnable)
-        self.logMessageTimestampType = try container.sdkDecodeIfPresent(.logMessageTimestampType)
-        self.logMessageTimestampDifferenceMaxMs = try container.sdkDecodeIfPresent(.logMessageTimestampDifferenceMaxMs)
-        self.logPreallocate = try container.sdkDecodeIfPresent(.logPreallocate)
-        self.logRetentionBytes = try container.sdkDecodeIfPresent(.logRetentionBytes)
-        self.logRetentionHours = try container.sdkDecodeIfPresent(.logRetentionHours)
-        self.logRetentionMs = try container.sdkDecodeIfPresent(.logRetentionMs)
-        self.logRollJitterMs = try container.sdkDecodeIfPresent(.logRollJitterMs)
-        self.logRollMs = try container.sdkDecodeIfPresent(.logRollMs)
-        self.logSegmentBytes = try container.sdkDecodeIfPresent(.logSegmentBytes)
-        self.logSegmentDeleteDelayMs = try container.sdkDecodeIfPresent(.logSegmentDeleteDelayMs)
-        self.autoCreateTopicsEnable = try container.sdkDecodeIfPresent(.autoCreateTopicsEnable)
-        self.minInsyncReplicas = try container.sdkDecodeIfPresent(.minInsyncReplicas)
-        self.numPartitions = try container.sdkDecodeIfPresent(.numPartitions)
-        self.defaultReplicationFactor = try container.sdkDecodeIfPresent(.defaultReplicationFactor)
-        self.replicaFetchMaxBytes = try container.sdkDecodeIfPresent(.replicaFetchMaxBytes)
-        self.replicaFetchResponseMaxBytes = try container.sdkDecodeIfPresent(.replicaFetchResponseMaxBytes)
-        self.maxConnectionsPerIp = try container.sdkDecodeIfPresent(.maxConnectionsPerIp)
-        self.producerPurgatoryPurgeIntervalRequests =
+        messageMaxBytes = try container.sdkDecodeIfPresent(.messageMaxBytes)
+        offsetsRetentionMinutes = try container.sdkDecodeIfPresent(.offsetsRetentionMinutes)
+        logCleanerDeleteRetentionMs = try container.sdkDecodeIfPresent(.logCleanerDeleteRetentionMs)
+        logCleanerMinCleanableRatio = try container.sdkDecodeIfPresent(.logCleanerMinCleanableRatio)
+        logCleanerMaxCompactionLagMs = try container.sdkDecodeIfPresent(.logCleanerMaxCompactionLagMs)
+        logCleanerMinCompactionLagMs = try container.sdkDecodeIfPresent(.logCleanerMinCompactionLagMs)
+        logCleanupPolicy = try container.sdkDecodeIfPresent(.logCleanupPolicy)
+        logFlushIntervalMessages = try container.sdkDecodeIfPresent(.logFlushIntervalMessages)
+        logFlushIntervalMs = try container.sdkDecodeIfPresent(.logFlushIntervalMs)
+        logIndexIntervalBytes = try container.sdkDecodeIfPresent(.logIndexIntervalBytes)
+        logIndexSizeMaxBytes = try container.sdkDecodeIfPresent(.logIndexSizeMaxBytes)
+        logMessageDownconversionEnable = try container.sdkDecodeIfPresent(.logMessageDownconversionEnable)
+        logMessageTimestampType = try container.sdkDecodeIfPresent(.logMessageTimestampType)
+        logMessageTimestampDifferenceMaxMs = try container.sdkDecodeIfPresent(.logMessageTimestampDifferenceMaxMs)
+        logPreallocate = try container.sdkDecodeIfPresent(.logPreallocate)
+        logRetentionBytes = try container.sdkDecodeIfPresent(.logRetentionBytes)
+        logRetentionHours = try container.sdkDecodeIfPresent(.logRetentionHours)
+        logRetentionMs = try container.sdkDecodeIfPresent(.logRetentionMs)
+        logRollJitterMs = try container.sdkDecodeIfPresent(.logRollJitterMs)
+        logRollMs = try container.sdkDecodeIfPresent(.logRollMs)
+        logSegmentBytes = try container.sdkDecodeIfPresent(.logSegmentBytes)
+        logSegmentDeleteDelayMs = try container.sdkDecodeIfPresent(.logSegmentDeleteDelayMs)
+        autoCreateTopicsEnable = try container.sdkDecodeIfPresent(.autoCreateTopicsEnable)
+        minInsyncReplicas = try container.sdkDecodeIfPresent(.minInsyncReplicas)
+        numPartitions = try container.sdkDecodeIfPresent(.numPartitions)
+        defaultReplicationFactor = try container.sdkDecodeIfPresent(.defaultReplicationFactor)
+        replicaFetchMaxBytes = try container.sdkDecodeIfPresent(.replicaFetchMaxBytes)
+        replicaFetchResponseMaxBytes = try container.sdkDecodeIfPresent(.replicaFetchResponseMaxBytes)
+        maxConnectionsPerIp = try container.sdkDecodeIfPresent(.maxConnectionsPerIp)
+        producerPurgatoryPurgeIntervalRequests =
             try container.sdkDecodeIfPresent(.producerPurgatoryPurgeIntervalRequests)
-        self.socketRequestMaxBytes = try container.sdkDecodeIfPresent(.socketRequestMaxBytes)
-        self.transactionStateLogSegmentBytes = try container.sdkDecodeIfPresent(.transactionStateLogSegmentBytes)
-        self.transactionRemoveExpiredTransactionCleanupIntervalMs = try container.sdkDecodeIfPresent(
+        socketRequestMaxBytes = try container.sdkDecodeIfPresent(.socketRequestMaxBytes)
+        transactionStateLogSegmentBytes = try container.sdkDecodeIfPresent(.transactionStateLogSegmentBytes)
+        transactionRemoveExpiredTransactionCleanupIntervalMs = try container.sdkDecodeIfPresent(
             .transactionRemoveExpiredTransactionCleanupIntervalMs
         )
-        self.schemaRegistry = try container.sdkDecodeIfPresent(.schemaRegistry)
+        schemaRegistry = try container.sdkDecodeIfPresent(.schemaRegistry)
         try sdkValidateConstraintsFromGroupInitialRebalanceDelayMs()
         try sdkValidateConstraintsFromLogFlushIntervalMs()
         try sdkValidateConstraintsFromNumPartitions()
@@ -416,18 +416,18 @@ extension KafkaAdvancedConfig {
 
 extension KafkaAdvancedConfig {
     func sdkValidateConstraintsFromGroupInitialRebalanceDelayMs() throws {
-        if let value = self.groupInitialRebalanceDelayMs {
+        if let value = groupInitialRebalanceDelayMs {
             try validateRange(
                 "group_initial_rebalance_delay_ms",
                 Double(value),
                 min: 0,
-                max: 300000,
+                max: 300_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.groupMinSessionTimeoutMs {
+        if let value = groupMinSessionTimeoutMs {
             try validateRange(
                 "group_min_session_timeout_ms",
                 Double(value),
@@ -438,29 +438,29 @@ extension KafkaAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.groupMaxSessionTimeoutMs {
+        if let value = groupMaxSessionTimeoutMs {
             try validateRange(
                 "group_max_session_timeout_ms",
                 Double(value),
                 min: 0,
-                max: 1800000,
+                max: 1_800_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.connectionsMaxIdleMs {
+        if let value = connectionsMaxIdleMs {
             try validateRange(
                 "connections_max_idle_ms",
                 Double(value),
                 min: 1000,
-                max: 3600000,
+                max: 3_600_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxIncrementalFetchSessionCacheSlots {
+        if let value = maxIncrementalFetchSessionCacheSlots {
             try validateRange(
                 "max_incremental_fetch_session_cache_slots",
                 Double(value),
@@ -471,40 +471,40 @@ extension KafkaAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.messageMaxBytes {
+        if let value = messageMaxBytes {
             try validateRange(
                 "message_max_bytes",
                 Double(value),
                 min: 0,
-                max: 100001200,
+                max: 100_001_200,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.offsetsRetentionMinutes {
+        if let value = offsetsRetentionMinutes {
             try validateRange(
                 "offsets_retention_minutes",
                 Double(value),
                 min: 1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logCleanerDeleteRetentionMs {
+        if let value = logCleanerDeleteRetentionMs {
             try validateRange(
                 "log_cleaner_delete_retention_ms",
                 Double(value),
                 min: 0,
-                max: 315569260000,
+                max: 315_569_260_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logCleanerMinCleanableRatio {
+        if let value = logCleanerMinCleanableRatio {
             try validateRange(
                 "log_cleaner_min_cleanable_ratio",
                 Double(value),
@@ -515,34 +515,34 @@ extension KafkaAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.logCleanerMaxCompactionLagMs {
+        if let value = logCleanerMaxCompactionLagMs {
             try validateRange(
                 "log_cleaner_max_compaction_lag_ms",
                 Double(value),
                 min: 30000,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logCleanerMinCompactionLagMs {
+        if let value = logCleanerMinCompactionLagMs {
             try validateRange(
                 "log_cleaner_min_compaction_lag_ms",
                 Double(value),
                 min: 0,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logFlushIntervalMessages {
+        if let value = logFlushIntervalMessages {
             try validateRange(
                 "log_flush_interval_messages",
                 Double(value),
                 min: 1,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil

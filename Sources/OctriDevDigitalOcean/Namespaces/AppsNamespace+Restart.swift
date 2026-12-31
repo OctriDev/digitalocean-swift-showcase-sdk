@@ -7,18 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
-/// Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
-/// `components` to limit the restart; omit it to restart all components. A successful response includes the resulting
-/// deployment object.
+public extension AppsNamespace {
+    /// Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
+    /// `components` to limit the restart; omit it to restart all components. A successful response includes the
+    /// resulting
+    /// deployment object.
     ///
     /// Perform a rolling restart of all or specific components in an app.
-    public func restart(
+    func restart(
         appId: String,
         components: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsDeploymentResponse {
-        return try await AppsMethods.appsRestart(
+        try await AppsMethods.appsRestart(
             config: config,
             appId: appId,
             components: components,

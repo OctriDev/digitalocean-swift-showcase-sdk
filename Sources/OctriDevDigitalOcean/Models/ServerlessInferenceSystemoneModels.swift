@@ -59,16 +59,16 @@ public struct SystemoneAnswer: Codable {
     }
 }
 
-extension SystemoneAnswer {
-    public init(from decoder: Decoder) throws {
+public extension SystemoneAnswer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.noul = try container.sdkDecodeIfPresent(.noul)
-        self.choice = try container.sdkDecodeIfPresent(.choice)
-        self.score = try container.sdkDecodeIfPresent(.score)
-        self.legend = try container.sdkDecodeIfPresent(.legend)
-        self.probabilities = try container.sdkDecodeIfPresent(.probabilities)
-        self.confidence = try container.sdkDecodeIfPresent(.confidence)
+        type = try container.sdkDecodeRequired(.type)
+        noul = try container.sdkDecodeIfPresent(.noul)
+        choice = try container.sdkDecodeIfPresent(.choice)
+        score = try container.sdkDecodeIfPresent(.score)
+        legend = try container.sdkDecodeIfPresent(.legend)
+        probabilities = try container.sdkDecodeIfPresent(.probabilities)
+        confidence = try container.sdkDecodeIfPresent(.confidence)
     }
 }
 
@@ -102,12 +102,12 @@ public struct SystemoneRequest: Codable {
     }
 }
 
-extension SystemoneRequest {
-    public init(from decoder: Decoder) throws {
+public extension SystemoneRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.questions = try container.sdkDecodeRequired(.questions)
+        state = try container.sdkDecodeRequired(.state)
+        model = try container.sdkDecodeRequired(.model)
+        questions = try container.sdkDecodeRequired(.questions)
     }
 }
 
@@ -135,12 +135,12 @@ public struct SystemoneResponse: Codable, SdkResource {
     }
 }
 
-extension SystemoneResponse {
-    public init(from decoder: Decoder) throws {
+public extension SystemoneResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.answers = try container.sdkDecodeRequired(.answers)
-        self.usage = try container.sdkDecodeRequired(.usage)
+        model = try container.sdkDecodeRequired(.model)
+        answers = try container.sdkDecodeRequired(.answers)
+        usage = try container.sdkDecodeRequired(.usage)
     }
 }
 
@@ -160,50 +160,50 @@ public struct SystemoneUsage: Codable {
     public init(inputTokens: Int, outputTokens: Int) throws {
         self.inputTokens = inputTokens
         self.outputTokens = outputTokens
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "input_tokens",
+            Double(self.inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(self.outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension SystemoneUsage {
-    public init(from decoder: Decoder) throws {
+public extension SystemoneUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-            try validateRange(
-                "input_tokens",
-                Double(self.inputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "output_tokens",
-                Double(self.outputTokens),
-                min: 0,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        try validateRange(
+            "input_tokens",
+            Double(inputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "output_tokens",
+            Double(outputTokens),
+            min: 0,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -213,7 +213,6 @@ public indirect enum SystemoneQuestionCriteria {
 }
 
 extension SystemoneQuestionCriteria: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: String].self) {
@@ -272,12 +271,12 @@ public struct SystemoneQuestion: Codable {
     }
 }
 
-extension SystemoneQuestion {
-    public init(from decoder: Decoder) throws {
+public extension SystemoneQuestion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.instructions = try container.sdkDecodeRequired(.instructions)
-        self.criteria = try container.sdkDecodeIfPresent(.criteria)
+        type = try container.sdkDecodeRequired(.type)
+        instructions = try container.sdkDecodeRequired(.instructions)
+        criteria = try container.sdkDecodeIfPresent(.criteria)
     }
 }
 

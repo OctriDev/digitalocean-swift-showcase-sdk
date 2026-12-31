@@ -27,11 +27,11 @@ public struct AllRegions: Codable, SdkResource {
     }
 }
 
-extension AllRegions {
-    public init(from decoder: Decoder) throws {
+public extension AllRegions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeRequired(.regions)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        regions = try container.sdkDecodeRequired(.regions)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

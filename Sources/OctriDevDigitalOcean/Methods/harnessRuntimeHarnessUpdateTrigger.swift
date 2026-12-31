@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
-    public struct HarnessUpdateTriggerOptions: Codable {
+public extension HarnessRuntimeMethods {
+    struct HarnessUpdateTriggerOptions: Codable {
         public var triggerId: String
         public var name: String?
         public var status: TriggerStatus?
@@ -66,7 +66,7 @@ extension HarnessRuntimeMethods {
     ///   - boundSessionId: reuse triggers only. UUID of an existing session owned by
     ///     the team.
     ///   - cron: cron block on create.
-    public static func harnessUpdateTrigger(
+    static func harnessUpdateTrigger(
         config: ClientConfig,
         options: HarnessUpdateTriggerOptions,
         requestOptions: RequestOptions? = nil
@@ -101,7 +101,7 @@ extension HarnessRuntimeMethods {
                 "500": ApiError.self,
                 "502": ApiError.self,
                 "503": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -119,22 +119,22 @@ struct HarnessUpdateTriggerRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
-        try keyedContainer.encodeIfPresent(self.promptTemplate, forKey: SdkCodingKey("prompt_template"))
-        try keyedContainer.encodeIfPresent(self.output, forKey: SdkCodingKey("output"))
-        try keyedContainer.encodeIfPresent(self.sessionTemplate, forKey: SdkCodingKey("session_template"))
-        try keyedContainer.encodeIfPresent(self.boundSessionId, forKey: SdkCodingKey("bound_session_id"))
-        try keyedContainer.encodeIfPresent(self.cron, forKey: SdkCodingKey("cron"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encodeIfPresent(promptTemplate, forKey: SdkCodingKey("prompt_template"))
+        try keyedContainer.encodeIfPresent(output, forKey: SdkCodingKey("output"))
+        try keyedContainer.encodeIfPresent(sessionTemplate, forKey: SdkCodingKey("session_template"))
+        try keyedContainer.encodeIfPresent(boundSessionId, forKey: SdkCodingKey("bound_session_id"))
+        try keyedContainer.encodeIfPresent(cron, forKey: SdkCodingKey("cron"))
     }
 
     init(options: HarnessRuntimeMethods.HarnessUpdateTriggerOptions) {
-        self.name = options.name
-        self.status = options.status
-        self.promptTemplate = options.promptTemplate
-        self.output = options.output
-        self.sessionTemplate = options.sessionTemplate
-        self.boundSessionId = options.boundSessionId
-        self.cron = options.cron
+        name = options.name
+        status = options.status
+        promptTemplate = options.promptTemplate
+        output = options.output
+        sessionTemplate = options.sessionTemplate
+        boundSessionId = options.boundSessionId
+        cron = options.cron
     }
 }

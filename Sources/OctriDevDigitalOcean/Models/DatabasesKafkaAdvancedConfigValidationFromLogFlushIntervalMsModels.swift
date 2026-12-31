@@ -7,128 +7,128 @@ import Foundation
 
 extension KafkaAdvancedConfig {
     func sdkValidateConstraintsFromLogFlushIntervalMs() throws {
-        if let value = self.logFlushIntervalMs {
+        if let value = logFlushIntervalMs {
             try validateRange(
                 "log_flush_interval_ms",
                 Double(value),
                 min: 0,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logIndexIntervalBytes {
+        if let value = logIndexIntervalBytes {
             try validateRange(
                 "log_index_interval_bytes",
                 Double(value),
                 min: 0,
-                max: 104857600,
+                max: 104_857_600,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logIndexSizeMaxBytes {
+        if let value = logIndexSizeMaxBytes {
             try validateRange(
                 "log_index_size_max_bytes",
                 Double(value),
-                min: 1048576,
-                max: 104857600,
+                min: 1_048_576,
+                max: 104_857_600,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logMessageTimestampDifferenceMaxMs {
+        if let value = logMessageTimestampDifferenceMaxMs {
             try validateRange(
                 "log_message_timestamp_difference_max_ms",
                 Double(value),
                 min: 0,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logRetentionBytes {
+        if let value = logRetentionBytes {
             try validateRange(
                 "log_retention_bytes",
                 Double(value),
                 min: -1,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logRetentionHours {
+        if let value = logRetentionHours {
             try validateRange(
                 "log_retention_hours",
                 Double(value),
                 min: -1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logRetentionMs {
+        if let value = logRetentionMs {
             try validateRange(
                 "log_retention_ms",
                 Double(value),
                 min: -1,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logRollJitterMs {
+        if let value = logRollJitterMs {
             try validateRange(
                 "log_roll_jitter_ms",
                 Double(value),
                 min: 0,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logRollMs {
+        if let value = logRollMs {
             try validateRange(
                 "log_roll_ms",
                 Double(value),
                 min: 1,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logSegmentBytes {
+        if let value = logSegmentBytes {
             try validateRange(
                 "log_segment_bytes",
                 Double(value),
-                min: 10485760,
-                max: 1073741824,
+                min: 10_485_760,
+                max: 1_073_741_824,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logSegmentDeleteDelayMs {
+        if let value = logSegmentDeleteDelayMs {
             try validateRange(
                 "log_segment_delete_delay_ms",
                 Double(value),
                 min: 0,
-                max: 3600000,
+                max: 3_600_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.minInsyncReplicas {
+        if let value = minInsyncReplicas {
             try validateRange(
                 "min_insync_replicas",
                 Double(value),
@@ -144,7 +144,7 @@ extension KafkaAdvancedConfig {
 
 extension KafkaAdvancedConfig {
     func sdkValidateConstraintsFromNumPartitions() throws {
-        if let value = self.numPartitions {
+        if let value = numPartitions {
             try validateRange(
                 "num_partitions",
                 Double(value),
@@ -155,7 +155,7 @@ extension KafkaAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.defaultReplicationFactor {
+        if let value = defaultReplicationFactor {
             try validateRange(
                 "default_replication_factor",
                 Double(value),
@@ -166,40 +166,40 @@ extension KafkaAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.replicaFetchMaxBytes {
+        if let value = replicaFetchMaxBytes {
             try validateRange(
                 "replica_fetch_max_bytes",
                 Double(value),
-                min: 1048576,
-                max: 104857600,
+                min: 1_048_576,
+                max: 104_857_600,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.replicaFetchResponseMaxBytes {
+        if let value = replicaFetchResponseMaxBytes {
             try validateRange(
                 "replica_fetch_response_max_bytes",
                 Double(value),
-                min: 10485760,
-                max: 1048576000,
+                min: 10_485_760,
+                max: 1_048_576_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxConnectionsPerIp {
+        if let value = maxConnectionsPerIp {
             try validateRange(
                 "max_connections_per_ip",
                 Double(value),
                 min: 256,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.producerPurgatoryPurgeIntervalRequests {
+        if let value = producerPurgatoryPurgeIntervalRequests {
             try validateRange(
                 "producer_purgatory_purge_interval_requests",
                 Double(value),
@@ -210,34 +210,34 @@ extension KafkaAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.socketRequestMaxBytes {
+        if let value = socketRequestMaxBytes {
             try validateRange(
                 "socket_request_max_bytes",
                 Double(value),
-                min: 10485760,
-                max: 209715200,
+                min: 10_485_760,
+                max: 209_715_200,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.transactionStateLogSegmentBytes {
+        if let value = transactionStateLogSegmentBytes {
             try validateRange(
                 "transaction_state_log_segment_bytes",
                 Double(value),
-                min: 1048576,
-                max: 2147483647,
+                min: 1_048_576,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.transactionRemoveExpiredTransactionCleanupIntervalMs {
+        if let value = transactionRemoveExpiredTransactionCleanupIntervalMs {
             try validateRange(
                 "transaction_remove_expired_transaction_cleanup_interval_ms",
                 Double(value),
-                min: 600000,
-                max: 3600000,
+                min: 600_000,
+                max: 3_600_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -265,11 +265,11 @@ public struct KafkaTopicPartitionConsumerGroupsItem: Codable {
     }
 }
 
-extension KafkaTopicPartitionConsumerGroupsItem {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicPartitionConsumerGroupsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.groupName = try container.sdkDecodeIfPresent(.groupName)
-        self.offset = try container.sdkDecodeIfPresent(.offset)
+        groupName = try container.sdkDecodeIfPresent(.groupName)
+        offset = try container.sdkDecodeIfPresent(.offset)
     }
 }
 
@@ -312,14 +312,14 @@ public struct KafkaTopicPartition: Codable {
     }
 }
 
-extension KafkaTopicPartition {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicPartition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.inSyncReplicas = try container.sdkDecodeIfPresent(.inSyncReplicas)
-        self.earliestOffset = try container.sdkDecodeIfPresent(.earliestOffset)
-        self.consumerGroups = try container.sdkDecodeIfPresent(.consumerGroups)
+        size = try container.sdkDecodeIfPresent(.size)
+        id = try container.sdkDecodeIfPresent(.id)
+        inSyncReplicas = try container.sdkDecodeIfPresent(.inSyncReplicas)
+        earliestOffset = try container.sdkDecodeIfPresent(.earliestOffset)
+        consumerGroups = try container.sdkDecodeIfPresent(.consumerGroups)
     }
 }
 
@@ -521,31 +521,31 @@ public struct KafkaTopicConfig: Codable {
     }
 }
 
-extension KafkaTopicConfig {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cleanupPolicy = try container.sdkDecodeIfPresent(.cleanupPolicy)
-        self.compressionType = try container.sdkDecodeIfPresent(.compressionType)
-        self.deleteRetentionMs = try container.sdkDecodeIfPresent(.deleteRetentionMs)
-        self.fileDeleteDelayMs = try container.sdkDecodeIfPresent(.fileDeleteDelayMs)
-        self.flushMessages = try container.sdkDecodeIfPresent(.flushMessages)
-        self.flushMs = try container.sdkDecodeIfPresent(.flushMs)
-        self.indexIntervalBytes = try container.sdkDecodeIfPresent(.indexIntervalBytes)
-        self.maxCompactionLagMs = try container.sdkDecodeIfPresent(.maxCompactionLagMs)
-        self.maxMessageBytes = try container.sdkDecodeIfPresent(.maxMessageBytes)
-        self.messageDownConversionEnable = try container.sdkDecodeIfPresent(.messageDownConversionEnable)
-        self.messageFormatVersion = try container.sdkDecodeIfPresent(.messageFormatVersion)
-        self.messageTimestampType = try container.sdkDecodeIfPresent(.messageTimestampType)
-        self.minCleanableDirtyRatio = try container.sdkDecodeIfPresent(.minCleanableDirtyRatio)
-        self.minCompactionLagMs = try container.sdkDecodeIfPresent(.minCompactionLagMs)
-        self.minInsyncReplicas = try container.sdkDecodeIfPresent(.minInsyncReplicas)
-        self.preallocate = try container.sdkDecodeIfPresent(.preallocate)
-        self.retentionBytes = try container.sdkDecodeIfPresent(.retentionBytes)
-        self.retentionMs = try container.sdkDecodeIfPresent(.retentionMs)
-        self.segmentBytes = try container.sdkDecodeIfPresent(.segmentBytes)
-        self.segmentJitterMs = try container.sdkDecodeIfPresent(.segmentJitterMs)
-        self.segmentMs = try container.sdkDecodeIfPresent(.segmentMs)
-        if let value = self.minCleanableDirtyRatio {
+        cleanupPolicy = try container.sdkDecodeIfPresent(.cleanupPolicy)
+        compressionType = try container.sdkDecodeIfPresent(.compressionType)
+        deleteRetentionMs = try container.sdkDecodeIfPresent(.deleteRetentionMs)
+        fileDeleteDelayMs = try container.sdkDecodeIfPresent(.fileDeleteDelayMs)
+        flushMessages = try container.sdkDecodeIfPresent(.flushMessages)
+        flushMs = try container.sdkDecodeIfPresent(.flushMs)
+        indexIntervalBytes = try container.sdkDecodeIfPresent(.indexIntervalBytes)
+        maxCompactionLagMs = try container.sdkDecodeIfPresent(.maxCompactionLagMs)
+        maxMessageBytes = try container.sdkDecodeIfPresent(.maxMessageBytes)
+        messageDownConversionEnable = try container.sdkDecodeIfPresent(.messageDownConversionEnable)
+        messageFormatVersion = try container.sdkDecodeIfPresent(.messageFormatVersion)
+        messageTimestampType = try container.sdkDecodeIfPresent(.messageTimestampType)
+        minCleanableDirtyRatio = try container.sdkDecodeIfPresent(.minCleanableDirtyRatio)
+        minCompactionLagMs = try container.sdkDecodeIfPresent(.minCompactionLagMs)
+        minInsyncReplicas = try container.sdkDecodeIfPresent(.minInsyncReplicas)
+        preallocate = try container.sdkDecodeIfPresent(.preallocate)
+        retentionBytes = try container.sdkDecodeIfPresent(.retentionBytes)
+        retentionMs = try container.sdkDecodeIfPresent(.retentionMs)
+        segmentBytes = try container.sdkDecodeIfPresent(.segmentBytes)
+        segmentJitterMs = try container.sdkDecodeIfPresent(.segmentJitterMs)
+        segmentMs = try container.sdkDecodeIfPresent(.segmentMs)
+        if let value = minCleanableDirtyRatio {
             try validateRange(
                 "min_cleanable_dirty_ratio",
                 Double(value),
@@ -556,7 +556,7 @@ extension KafkaTopicConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.minInsyncReplicas {
+        if let value = minInsyncReplicas {
             try validateRange(
                 "min_insync_replicas",
                 Double(value),
@@ -567,7 +567,7 @@ extension KafkaTopicConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.segmentBytes {
+        if let value = segmentBytes {
             try validateRange(
                 "segment_bytes",
                 Double(value),
@@ -578,7 +578,7 @@ extension KafkaTopicConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.segmentMs {
+        if let value = segmentMs {
             try validateRange(
                 "segment_ms",
                 Double(value),

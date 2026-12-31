@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete an API key for a model, send a DELETE request to `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
     ///
     /// - Parameters:
     ///   - apiKeyUuid: API key for an agent.
-    public static func genaiDeleteModelApiKey(
+    static func genaiDeleteModelApiKey(
         config: ClientConfig,
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -39,7 +39,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - apiKeyUuid: API key ID
-    public static func genaiRegenerateModelApiKey(
+    static func genaiRegenerateModelApiKey(
         config: ClientConfig,
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

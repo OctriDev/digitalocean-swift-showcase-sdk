@@ -25,11 +25,11 @@ public struct DatabasesBasicAuthCredentials: Codable {
     }
 }
 
-extension DatabasesBasicAuthCredentials {
-    public init(from decoder: Decoder) throws {
+public extension DatabasesBasicAuthCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.basicAuthUsername = try container.sdkDecodeIfPresent(.basicAuthUsername)
-        self.basicAuthPassword = try container.sdkDecodeIfPresent(.basicAuthPassword)
+        basicAuthUsername = try container.sdkDecodeIfPresent(.basicAuthUsername)
+        basicAuthPassword = try container.sdkDecodeIfPresent(.basicAuthPassword)
     }
 }
 
@@ -48,9 +48,9 @@ public struct Databases: Codable, SdkResource {
     }
 }
 
-extension Databases {
-    public init(from decoder: Decoder) throws {
+public extension Databases {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dbs = try container.sdkDecodeIfPresent(.dbs)
+        dbs = try container.sdkDecodeIfPresent(.dbs)
     }
 }

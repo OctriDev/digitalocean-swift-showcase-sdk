@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_create_deployment")
         let actual = try await client.apps.createDeployment(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    forceBuild: true
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            forceBuild: true
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_create_deployment", "401")
         await example.expectError(401) {
-        try await client.apps.createDeployment(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    forceBuild: true
-                )
+            try await client.apps.createDeployment(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                forceBuild: true
+            )
         }
     }
 }

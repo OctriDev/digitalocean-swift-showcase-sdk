@@ -12,14 +12,11 @@ public indirect enum PartnerAttachmentUpdatable {
 }
 
 extension PartnerAttachmentUpdatable: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -79,15 +76,15 @@ public struct PartnerAttachmentUpdatableVPCIDs: Codable {
 
     public init(vpcIds: [String]) throws {
         self.vpcIds = vpcIds
-            try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
+        try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
     }
 }
 
-extension PartnerAttachmentUpdatableVPCIDs {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableVPCIDs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcIds = try container.sdkDecodeRequired(.vpcIds)
-            try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
+        vpcIds = try container.sdkDecodeRequired(.vpcIds)
+        try validateItems("vpc_ids", vpcIds, min: 1, max: nil)
     }
 }
 
@@ -121,13 +118,13 @@ public struct PartnerAttachmentUpdatableBgpBgp: Codable {
     }
 }
 
-extension PartnerAttachmentUpdatableBgpBgp {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableBgpBgp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.localRouterIp = try container.sdkDecodeRequired(.localRouterIp)
-        self.peerRouterIp = try container.sdkDecodeRequired(.peerRouterIp)
-        self.peerRouterAsn = try container.sdkDecodeRequired(.peerRouterAsn)
-        self.authKey = try container.sdkDecodeRequired(.authKey)
+        localRouterIp = try container.sdkDecodeRequired(.localRouterIp)
+        peerRouterIp = try container.sdkDecodeRequired(.peerRouterIp)
+        peerRouterAsn = try container.sdkDecodeRequired(.peerRouterAsn)
+        authKey = try container.sdkDecodeRequired(.authKey)
     }
 }
 
@@ -143,15 +140,15 @@ public struct PartnerAttachmentUpdatableName: Codable {
 
     public init(name: String) throws {
         self.name = name
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
     }
 }
 
-extension PartnerAttachmentUpdatableName {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9\-\.]+$"#)
     }
 }
 
@@ -168,9 +165,9 @@ public struct PartnerAttachmentUpdatableBgp: Codable {
     }
 }
 
-extension PartnerAttachmentUpdatableBgp {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableBgp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bgp = try container.sdkDecodeIfPresent(.bgp)
+        bgp = try container.sdkDecodeIfPresent(.bgp)
     }
 }

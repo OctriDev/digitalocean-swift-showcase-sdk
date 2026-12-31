@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_get_trigger")
         let actual = try await client.harnessRuntime.harnessGetTrigger(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
-                )
+            triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_get_trigger", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessGetTrigger(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
-                )
+            try await client.harnessRuntime.harnessGetTrigger(
+                triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
+            )
         }
     }
 }

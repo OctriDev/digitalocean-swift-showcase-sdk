@@ -27,11 +27,11 @@ public struct AllMicrovms: Codable, SdkResource {
     }
 }
 
-extension AllMicrovms {
-    public init(from decoder: Decoder) throws {
+public extension AllMicrovms {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.microvms = try container.sdkDecodeIfPresent(.microvms)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        microvms = try container.sdkDecodeIfPresent(.microvms)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

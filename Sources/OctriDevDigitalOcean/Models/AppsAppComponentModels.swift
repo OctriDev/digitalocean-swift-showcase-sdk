@@ -52,15 +52,15 @@ public struct AppComponentHealth: Codable {
     }
 }
 
-extension AppComponentHealth {
-    public init(from decoder: Decoder) throws {
+public extension AppComponentHealth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.cpuUsagePercent = try container.sdkDecodeIfPresent(.cpuUsagePercent)
-        self.memoryUsagePercent = try container.sdkDecodeIfPresent(.memoryUsagePercent)
-        self.replicasDesired = try container.sdkDecodeIfPresent(.replicasDesired)
-        self.replicasReady = try container.sdkDecodeIfPresent(.replicasReady)
-        self.state = try container.sdkDecodeIfPresent(.state)
+        name = try container.sdkDecodeIfPresent(.name)
+        cpuUsagePercent = try container.sdkDecodeIfPresent(.cpuUsagePercent)
+        memoryUsagePercent = try container.sdkDecodeIfPresent(.memoryUsagePercent)
+        replicasDesired = try container.sdkDecodeIfPresent(.replicasDesired)
+        replicasReady = try container.sdkDecodeIfPresent(.replicasReady)
+        state = try container.sdkDecodeIfPresent(.state)
     }
 }
 
@@ -96,12 +96,12 @@ public struct AppComponentInstanceBase: Codable {
     }
 }
 
-extension AppComponentInstanceBase {
-    public init(from decoder: Decoder) throws {
+public extension AppComponentInstanceBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
-        self.instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
-        if let value = self.instanceCount {
+        instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
+        instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
+        if let value = instanceCount {
             try validateRange(
                 "instance_count",
                 Double(value),
@@ -204,23 +204,23 @@ public struct AppComponentBase: Codable {
     }
 }
 
-extension AppComponentBase {
-    public init(from decoder: Decoder) throws {
+public extension AppComponentBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.github = try container.sdkDecodeIfPresent(.github)
-        self.gitlab = try container.sdkDecodeIfPresent(.gitlab)
-        self.bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
-        self.image = try container.sdkDecodeIfPresent(.image)
-        self.dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.runCommand = try container.sdkDecodeIfPresent(.runCommand)
-        self.sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
-        self.envs = try container.sdkDecodeIfPresent(.envs)
-        self.environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
-        self.logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        git = try container.sdkDecodeIfPresent(.git)
+        github = try container.sdkDecodeIfPresent(.github)
+        gitlab = try container.sdkDecodeIfPresent(.gitlab)
+        bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
+        image = try container.sdkDecodeIfPresent(.image)
+        dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        runCommand = try container.sdkDecodeIfPresent(.runCommand)
+        sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
+        envs = try container.sdkDecodeIfPresent(.envs)
+        environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
+        logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
+        if let value = name {
             try validateLength("name", value, min: 2, max: 32)
             try sdkValidatePattern("name", value, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
         }

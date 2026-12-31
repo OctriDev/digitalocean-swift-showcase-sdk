@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_create_session_checkpoint")
         let actual = try await client.harnessRuntime.harnessCreateSessionCheckpoint(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    label: "label"
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            label: "label"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_create_session_checkpoint", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessCreateSessionCheckpoint(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    label: "label"
-                )
+            try await client.harnessRuntime.harnessCreateSessionCheckpoint(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                label: "label"
+            )
         }
     }
 }

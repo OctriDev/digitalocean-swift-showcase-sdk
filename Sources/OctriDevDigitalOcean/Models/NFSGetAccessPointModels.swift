@@ -20,9 +20,9 @@ public struct AccessPointGetResponse: Codable, SdkResource {
     }
 }
 
-extension AccessPointGetResponse {
-    public init(from decoder: Decoder) throws {
+public extension AccessPointGetResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessPoint = try container.sdkDecodeRequired(.accessPoint)
+        accessPoint = try container.sdkDecodeRequired(.accessPoint)
     }
 }

@@ -21,10 +21,10 @@ public struct ForkSessionResponse: Codable, SdkResource {
     }
 }
 
-extension ForkSessionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ForkSessionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessions = try container.sdkDecodeIfPresent(.sessions)
+        sessions = try container.sdkDecodeIfPresent(.sessions)
     }
 }
 
@@ -59,12 +59,12 @@ public struct ForkSessionRequest: Codable {
     }
 }
 
-extension ForkSessionRequest {
-    public init(from decoder: Decoder) throws {
+public extension ForkSessionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fromCheckpointId = try container.sdkDecodeIfPresent(.fromCheckpointId)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        if let value = self.count {
+        fromCheckpointId = try container.sdkDecodeIfPresent(.fromCheckpointId)
+        count = try container.sdkDecodeIfPresent(.count)
+        if let value = count {
             try validateRange(
                 "count",
                 Double(value),

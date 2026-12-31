@@ -84,29 +84,29 @@ public struct McpServerCreate: Codable {
         self.oauthTokenUrl = oauthTokenUrl
         self.oauthScopes = oauthScopes
         self.oauthAuthorizationTtlSeconds = oauthAuthorizationTtlSeconds
-            try sdkValidatePattern("serverRef", self.serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
+        try sdkValidatePattern("serverRef", self.serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
 }
 
-extension McpServerCreate {
-    public init(from decoder: Decoder) throws {
+public extension McpServerCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serverRef = try container.sdkDecodeRequired(.serverRef)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.transport = try container.sdkDecodeIfPresent(.transport)
-        self.credentialRefSource = try container.sdkDecodeIfPresent(.credentialRefSource)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.credentialRef = try container.sdkDecodeIfPresent(.credentialRef)
-        self.oauthClientId = try container.sdkDecodeIfPresent(.oauthClientId)
-        self.oauthAuthorizeUrl = try container.sdkDecodeIfPresent(.oauthAuthorizeUrl)
-        self.oauthTokenUrl = try container.sdkDecodeIfPresent(.oauthTokenUrl)
-        self.oauthScopes = try container.sdkDecodeIfPresent(.oauthScopes)
-        self.oauthAuthorizationTtlSeconds = try container.sdkDecodeIfPresent(.oauthAuthorizationTtlSeconds)
-            try sdkValidatePattern("serverRef", self.serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
-        if let value = self.description {
+        serverRef = try container.sdkDecodeRequired(.serverRef)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        transport = try container.sdkDecodeIfPresent(.transport)
+        credentialRefSource = try container.sdkDecodeIfPresent(.credentialRefSource)
+        description = try container.sdkDecodeIfPresent(.description)
+        credentialRef = try container.sdkDecodeIfPresent(.credentialRef)
+        oauthClientId = try container.sdkDecodeIfPresent(.oauthClientId)
+        oauthAuthorizeUrl = try container.sdkDecodeIfPresent(.oauthAuthorizeUrl)
+        oauthTokenUrl = try container.sdkDecodeIfPresent(.oauthTokenUrl)
+        oauthScopes = try container.sdkDecodeIfPresent(.oauthScopes)
+        oauthAuthorizationTtlSeconds = try container.sdkDecodeIfPresent(.oauthAuthorizationTtlSeconds)
+        try sdkValidatePattern("serverRef", serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
@@ -204,7 +204,7 @@ public struct MicrovmCreate: Codable {
         self.ports = ports
         self.environment = environment
         self.tags = tags
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
         if let value = self.vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
@@ -214,27 +214,27 @@ public struct MicrovmCreate: Codable {
     }
 }
 
-extension MicrovmCreate {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.networking = try container.sdkDecodeIfPresent(.networking)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.autoPause = try container.sdkDecodeIfPresent(.autoPause)
-        self.autoResume = try container.sdkDecodeIfPresent(.autoResume)
-        self.httpPort = try container.sdkDecodeIfPresent(.httpPort)
-        self.httpProtocol = try container.sdkDecodeIfPresent(.httpProtocol)
-        self.ports = try container.sdkDecodeIfPresent(.ports)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
-        if let value = self.vpcUuid {
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        networking = try container.sdkDecodeIfPresent(.networking)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        autoPause = try container.sdkDecodeIfPresent(.autoPause)
+        autoResume = try container.sdkDecodeIfPresent(.autoResume)
+        httpPort = try container.sdkDecodeIfPresent(.httpPort)
+        httpProtocol = try container.sdkDecodeIfPresent(.httpProtocol)
+        ports = try container.sdkDecodeIfPresent(.ports)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        try sdkValidatePattern("name", name, #"^[a-z0-9-]{1,63}$"#)
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.ports {
+        if let value = ports {
             try validateItems("ports", value, min: nil, max: 5)
         }
     }

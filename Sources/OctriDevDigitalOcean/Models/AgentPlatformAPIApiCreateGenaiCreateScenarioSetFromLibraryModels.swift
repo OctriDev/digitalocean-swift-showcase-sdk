@@ -20,10 +20,10 @@ public struct ApiCreateScenarioSetFromLibraryOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCreateScenarioSetFromLibraryOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateScenarioSetFromLibraryOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
+        scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
     }
 }
 
@@ -47,10 +47,10 @@ public struct ApiCreateScenarioSetFromLibraryInputPublic: Codable {
     }
 }
 
-extension ApiCreateScenarioSetFromLibraryInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateScenarioSetFromLibraryInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.libraryScenarioUuid = try container.sdkDecodeIfPresent(.libraryScenarioUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        libraryScenarioUuid = try container.sdkDecodeIfPresent(.libraryScenarioUuid)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }

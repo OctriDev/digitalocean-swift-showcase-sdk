@@ -20,10 +20,10 @@ public struct AccessPointListResponse: Codable, SdkResource {
     }
 }
 
-extension AccessPointListResponse {
-    public init(from decoder: Decoder) throws {
+public extension AccessPointListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessPoints = try container.sdkDecodeRequired(.accessPoints)
+        accessPoints = try container.sdkDecodeRequired(.accessPoints)
     }
 }
 

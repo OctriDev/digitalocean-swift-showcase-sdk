@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicroVmsPublicPreviewMethods {
+public extension MicroVmsPublicPreviewMethods {
     /// To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing suspends the MicroVM's
     /// processes and preserves its memory, files, and processes. A paused MicroVM incurs storage charges only. The
     /// request returns when the change completes. Pausing a MicroVM that is already paused succeeds. The request
@@ -15,7 +15,7 @@ extension MicroVmsPublicPreviewMethods {
     ///
     /// - Parameters:
     ///   - microvmId: The unique ID of the MicroVM.
-    public static func microvmsPostPause(
+    static func microvmsPostPause(
         config: ClientConfig,
         microvmId: String,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension MicroVmsPublicPreviewMethods {
     ///
     /// - Parameters:
     ///   - microvmId: The unique ID of the MicroVM.
-    public static func microvmsPostResume(
+    static func microvmsPostResume(
         config: ClientConfig,
         microvmId: String,
         requestOptions: RequestOptions? = nil
@@ -67,7 +67,7 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

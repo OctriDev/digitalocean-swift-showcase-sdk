@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addons_create")
         let actual = try await client.addOns.create(
-                    appSlug: "example-app",
-                    planSlug: "basic_plan",
-                    name: "my-resource-01",
-                    metadata: example.argument("metadata"),
-                    linkedDropletId: 12345678,
-                    fleetUuid: "f1234567-89ab-cdef-0123-456789abcdef01"
-                )
+            appSlug: "example-app",
+            planSlug: "basic_plan",
+            name: "my-resource-01",
+            metadata: example.argument("metadata"),
+            linkedDropletId: 12_345_678,
+            fleetUuid: "f1234567-89ab-cdef-0123-456789abcdef01"
+        )
         try example.expect(actual)
     }
 
@@ -24,31 +24,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_create", "401")
         await example.expectError(401) {
-        try await client.addOns.create(
-                    appSlug: "example-app",
-                    planSlug: "basic_plan",
-                    name: "my-resource-01",
-                    metadata: example.argument("metadata"),
-                    linkedDropletId: 12345678,
-                    fleetUuid: "f1234567-89ab-cdef-0123-456789abcdef01"
-                )
+            try await client.addOns.create(
+                appSlug: "example-app",
+                planSlug: "basic_plan",
+                name: "my-resource-01",
+                metadata: example.argument("metadata"),
+                linkedDropletId: 12_345_678,
+                fleetUuid: "f1234567-89ab-cdef-0123-456789abcdef01"
+            )
         }
     }
 
     func testAddonsDelete() async throws {
         let client = try mockClient()
         _ = try await client.addOns.delete(
-                    resourceUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            resourceUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testAddonsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_delete", "401")
         await example.expectError(401) {
-        try await client.addOns.delete(
-                    resourceUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.addOns.delete(
+                resourceUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -56,8 +56,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addons_get")
         let actual = try await client.addOns.get(
-                    resourceUuid: "123e4567-e89b-12d3-a456-426614174000"
-                )
+            resourceUuid: "123e4567-e89b-12d3-a456-426614174000"
+        )
         try example.expect(actual)
     }
 
@@ -65,9 +65,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_get", "401")
         await example.expectError(401) {
-        try await client.addOns.get(
-                    resourceUuid: "123e4567-e89b-12d3-a456-426614174000"
-                )
+            try await client.addOns.get(
+                resourceUuid: "123e4567-e89b-12d3-a456-426614174000"
+            )
         }
     }
 
@@ -82,7 +82,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_get_app", "401")
         await example.expectError(401) {
-        try await client.addOns.getApp()
+            try await client.addOns.getApp()
         }
     }
 
@@ -90,8 +90,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addons_get_app_metadata")
         let actual = try await client.addOns.getAppMetadata(
-                    appSlug: "example_app"
-                )
+            appSlug: "example_app"
+        )
         try example.expect(actual)
     }
 
@@ -99,9 +99,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_get_app_metadata", "401")
         await example.expectError(401) {
-        try await client.addOns.getAppMetadata(
-                    appSlug: "example_app"
-                )
+            try await client.addOns.getAppMetadata(
+                appSlug: "example_app"
+            )
         }
     }
 
@@ -116,7 +116,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_list", "401")
         await example.expectError(401) {
-        try await client.addOns.list()
+            try await client.addOns.list()
         }
     }
 
@@ -124,9 +124,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addons_patch")
         let actual = try await client.addOns.patch(
-                    resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    name: "new-name"
-                )
+            resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
+            name: "new-name"
+        )
         try example.expect(actual)
     }
 
@@ -134,10 +134,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_patch", "401")
         await example.expectError(401) {
-        try await client.addOns.patch(
-                    resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    name: "new-name"
-                )
+            try await client.addOns.patch(
+                resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
+                name: "new-name"
+            )
         }
     }
 
@@ -145,9 +145,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("addons_patch_plan")
         let actual = try await client.addOns.patchPlan(
-                    resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    planSlug: "basic_plan"
-                )
+            resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
+            planSlug: "basic_plan"
+        )
         try example.expect(actual)
     }
 
@@ -155,10 +155,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("addons_patch_plan", "401")
         await example.expectError(401) {
-        try await client.addOns.patchPlan(
-                    resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    planSlug: "basic_plan"
-                )
+            try await client.addOns.patchPlan(
+                resourceUuid: "123e4567-e89b-12d3-a456-426614174000",
+                planSlug: "basic_plan"
+            )
         }
     }
 }

@@ -20,10 +20,10 @@ public struct ApiUpdateWorkspaceOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateWorkspaceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateWorkspaceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspace = try container.sdkDecodeIfPresent(.workspace)
+        workspace = try container.sdkDecodeIfPresent(.workspace)
     }
 }
 
@@ -52,11 +52,11 @@ public struct ApiUpdateWorkspaceInputPublic: Codable {
     }
 }
 
-extension ApiUpdateWorkspaceInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateWorkspaceInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
+        workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
     }
 }

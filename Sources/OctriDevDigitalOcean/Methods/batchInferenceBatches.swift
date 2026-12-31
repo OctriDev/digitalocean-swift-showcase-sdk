@@ -9,7 +9,7 @@ import Foundation
 
 public enum BatchInferenceMethods {}
 
-extension BatchInferenceMethods {
+public extension BatchInferenceMethods {
     /// Creates a file record and returns a `file_id` plus a short-lived presigned `PUT` URL (typically valid for ~15
     /// minutes). Upload the raw JSONL bytes to `upload_url` (see `PUT /{upload_path}`) before calling `POST
     /// /v1/batches`.
@@ -18,7 +18,7 @@ extension BatchInferenceMethods {
     ///   - fileName: The file you plan to upload. Must end with `.jsonl`
     ///     (case-insensitive) and contain one request per line in the schema expected
     ///     by the target `provider`.
-    public static func inferenceCreateBatchFile(
+    static func inferenceCreateBatchFile(
         config: ClientConfig,
         fileName: String,
         requestOptions: RequestOptions? = nil
@@ -43,7 +43,7 @@ extension BatchInferenceMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,6 +55,6 @@ struct InferenceCreateBatchFileRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.fileName, forKey: SdkCodingKey("file_name"))
+        try keyedContainer.encode(fileName, forKey: SdkCodingKey("file_name"))
     }
 }

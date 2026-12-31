@@ -10,21 +10,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_logsink")
         _ = try await client.databases.updateLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6",
-                    config: example.argument("config")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6",
+            config: example.argument("config")
+        )
     }
 
     func testDatabasesUpdateLogsink401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_logsink", "401")
         await example.expectError(401) {
-        try await client.databases.updateLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6",
-                    config: example.argument("config")
-                )
+            try await client.databases.updateLogsink(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6",
+                config: example.argument("config")
+            )
         }
     }
 }

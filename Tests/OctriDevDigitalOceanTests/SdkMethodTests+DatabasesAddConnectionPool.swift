@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_add_connectionPool")
         let actual = try await client.databases.addConnectionPool(
-                    options: DatabasesMethods.DatabasesAddConnectionPoolOptions(
-                        databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                        name: "backend-pool",
-                        mode: "transaction",
-                        size: 10,
-                        db: "defaultdb",
-                        user: "doadmin",
-                        connection: example.argument("connection"),
-                        privateConnection: example.argument("connection"),
-                        standbyConnection: example.argument("connection"),
-                        standbyPrivateConnection: example.argument("connection")
-                    )
-                )
+            options: DatabasesMethods.DatabasesAddConnectionPoolOptions(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                name: "backend-pool",
+                mode: "transaction",
+                size: 10,
+                db: "defaultdb",
+                user: "doadmin",
+                connection: example.argument("connection"),
+                privateConnection: example.argument("connection"),
+                standbyConnection: example.argument("connection"),
+                standbyPrivateConnection: example.argument("connection")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_add_connectionPool", "401")
         await example.expectError(401) {
-        try await client.databases.addConnectionPool(
-                    options: DatabasesMethods.DatabasesAddConnectionPoolOptions(
-                        databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                        name: "backend-pool",
-                        mode: "transaction",
-                        size: 10,
-                        db: "defaultdb",
-                        user: "doadmin",
-                        connection: example.argument("connection"),
-                        privateConnection: example.argument("connection"),
-                        standbyConnection: example.argument("connection"),
-                        standbyPrivateConnection: example.argument("connection")
-                    )
+            try await client.databases.addConnectionPool(
+                options: DatabasesMethods.DatabasesAddConnectionPoolOptions(
+                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                    name: "backend-pool",
+                    mode: "transaction",
+                    size: 10,
+                    db: "defaultdb",
+                    user: "doadmin",
+                    connection: example.argument("connection"),
+                    privateConnection: example.argument("connection"),
+                    standbyConnection: example.argument("connection"),
+                    standbyPrivateConnection: example.argument("connection")
                 )
+            )
         }
     }
 }

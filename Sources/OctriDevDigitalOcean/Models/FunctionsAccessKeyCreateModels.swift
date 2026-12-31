@@ -20,10 +20,10 @@ public struct AccessKeyCreate: Codable, SdkResource {
     }
 }
 
-extension AccessKeyCreate {
-    public init(from decoder: Decoder) throws {
+public extension AccessKeyCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessKey = try container.sdkDecodeIfPresent(.accessKey)
+        accessKey = try container.sdkDecodeIfPresent(.accessKey)
     }
 }
 
@@ -48,11 +48,11 @@ public struct AccessKeyCreateRequest: Codable {
     }
 }
 
-extension AccessKeyCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension AccessKeyCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
+        name = try container.sdkDecodeRequired(.name)
+        expiresIn = try container.sdkDecodeIfPresent(.expiresIn)
     }
 }
 
@@ -113,22 +113,22 @@ public struct AccessKeyCreateResponse: Codable {
     }
 }
 
-extension AccessKeyCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension AccessKeyCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.expiresAt {
+        secret = try container.sdkDecodeIfPresent(.secret)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

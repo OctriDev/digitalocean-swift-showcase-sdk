@@ -21,10 +21,10 @@ public struct ApiRunEvaluationTestCaseOutput: Codable, SdkResource {
     }
 }
 
-extension ApiRunEvaluationTestCaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiRunEvaluationTestCaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evaluationRunUuids = try container.sdkDecodeIfPresent(.evaluationRunUuids)
+        evaluationRunUuids = try container.sdkDecodeIfPresent(.evaluationRunUuids)
     }
 }
 
@@ -63,12 +63,12 @@ public struct ApiRunEvaluationTestCaseInputPublic: Codable {
     }
 }
 
-extension ApiRunEvaluationTestCaseInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiRunEvaluationTestCaseInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentDeploymentNames = try container.sdkDecodeIfPresent(.agentDeploymentNames)
-        self.agentUuids = try container.sdkDecodeIfPresent(.agentUuids)
-        self.runName = try container.sdkDecodeIfPresent(.runName)
-        self.testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
+        agentDeploymentNames = try container.sdkDecodeIfPresent(.agentDeploymentNames)
+        agentUuids = try container.sdkDecodeIfPresent(.agentUuids)
+        runName = try container.sdkDecodeIfPresent(.runName)
+        testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
     }
 }

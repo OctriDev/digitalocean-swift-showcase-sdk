@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ImagesMethods {
+public extension ImagesMethods {
     /// To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
     ///
     /// - Parameters:
     ///   - imageId: A unique number (id) or string (slug) used to identify and
     ///     reference a specific image. **Public** images can be identified by image
     ///     `id` or `slug`. **Private** images *must* be identified by image `id`.
-    public static func imagesGet(
+    static func imagesGet(
         config: ClientConfig,
         imageId: ImagesGetImageId,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension ImagesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension ImagesMethods {
     ///     Linux`, `Ubuntu`, and `Unknown`. Any other value will be accepted but
     ///     ignored, and `Unknown` will be used in its place.
     ///   - description: An optional free-form text field to describe an image.
-    public static func imagesUpdate(
+    static func imagesUpdate(
         config: ClientConfig,
         imageId: Int,
         name: ImageName? = nil,
@@ -75,7 +75,7 @@ extension ImagesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -89,8 +89,8 @@ struct ImagesUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.distribution, forKey: SdkCodingKey("distribution"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(distribution, forKey: SdkCodingKey("distribution"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 }

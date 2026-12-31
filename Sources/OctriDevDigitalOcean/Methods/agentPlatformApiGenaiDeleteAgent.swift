@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
     ///
     /// - Parameters:
     ///   - uuid: Unique agent id
-    public static func genaiDeleteAgent(
+    static func genaiDeleteAgent(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -39,7 +39,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: Agent id
-    public static func genaiGetAgentChildren(
+    static func genaiGetAgentChildren(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

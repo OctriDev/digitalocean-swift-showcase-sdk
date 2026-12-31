@@ -73,28 +73,28 @@ public struct PgbouncerAdvancedConfig: Codable {
     }
 }
 
-extension PgbouncerAdvancedConfig {
-    public init(from decoder: Decoder) throws {
+public extension PgbouncerAdvancedConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serverResetQueryAlways = try container.sdkDecodeIfPresent(.serverResetQueryAlways)
-        self.ignoreStartupParameters = try container.sdkDecodeIfPresent(.ignoreStartupParameters)
-        self.minPoolSize = try container.sdkDecodeIfPresent(.minPoolSize)
-        self.serverLifetime = try container.sdkDecodeIfPresent(.serverLifetime)
-        self.serverIdleTimeout = try container.sdkDecodeIfPresent(.serverIdleTimeout)
-        self.autodbPoolSize = try container.sdkDecodeIfPresent(.autodbPoolSize)
-        self.autodbPoolMode = try container.sdkDecodeIfPresent(.autodbPoolMode)
-        self.autodbMaxDbConnections = try container.sdkDecodeIfPresent(.autodbMaxDbConnections)
-        self.autodbIdleTimeout = try container.sdkDecodeIfPresent(.autodbIdleTimeout)
+        serverResetQueryAlways = try container.sdkDecodeIfPresent(.serverResetQueryAlways)
+        ignoreStartupParameters = try container.sdkDecodeIfPresent(.ignoreStartupParameters)
+        minPoolSize = try container.sdkDecodeIfPresent(.minPoolSize)
+        serverLifetime = try container.sdkDecodeIfPresent(.serverLifetime)
+        serverIdleTimeout = try container.sdkDecodeIfPresent(.serverIdleTimeout)
+        autodbPoolSize = try container.sdkDecodeIfPresent(.autodbPoolSize)
+        autodbPoolMode = try container.sdkDecodeIfPresent(.autodbPoolMode)
+        autodbMaxDbConnections = try container.sdkDecodeIfPresent(.autodbMaxDbConnections)
+        autodbIdleTimeout = try container.sdkDecodeIfPresent(.autodbIdleTimeout)
         try sdkValidateConstraints()
     }
 }
 
 extension PgbouncerAdvancedConfig {
     func sdkValidateConstraints() throws {
-        if let value = self.ignoreStartupParameters {
+        if let value = ignoreStartupParameters {
             try validateItems("ignore_startup_parameters", value, min: nil, max: 32)
         }
-        if let value = self.minPoolSize {
+        if let value = minPoolSize {
             try validateRange(
                 "min_pool_size",
                 Double(value),
@@ -105,7 +105,7 @@ extension PgbouncerAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.serverLifetime {
+        if let value = serverLifetime {
             try validateRange(
                 "server_lifetime",
                 Double(value),
@@ -116,7 +116,7 @@ extension PgbouncerAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.serverIdleTimeout {
+        if let value = serverIdleTimeout {
             try validateRange(
                 "server_idle_timeout",
                 Double(value),
@@ -127,7 +127,7 @@ extension PgbouncerAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.autodbPoolSize {
+        if let value = autodbPoolSize {
             try validateRange(
                 "autodb_pool_size",
                 Double(value),
@@ -138,18 +138,18 @@ extension PgbouncerAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.autodbMaxDbConnections {
+        if let value = autodbMaxDbConnections {
             try validateRange(
                 "autodb_max_db_connections",
                 Double(value),
                 min: 0,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.autodbIdleTimeout {
+        if let value = autodbIdleTimeout {
             try validateRange(
                 "autodb_idle_timeout",
                 Double(value),
@@ -183,11 +183,11 @@ public struct DatadogLogsink: Codable {
     }
 }
 
-extension DatadogLogsink {
-    public init(from decoder: Decoder) throws {
+public extension DatadogLogsink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.site = try container.sdkDecodeRequired(.site)
-        self.datadogApiKey = try container.sdkDecodeRequired(.datadogApiKey)
+        site = try container.sdkDecodeRequired(.site)
+        datadogApiKey = try container.sdkDecodeRequired(.datadogApiKey)
     }
 }
 
@@ -299,30 +299,30 @@ public struct ValkeyAdvancedConfig: Codable {
     }
 }
 
-extension ValkeyAdvancedConfig {
-    public init(from decoder: Decoder) throws {
+public extension ValkeyAdvancedConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.valkeyMaxmemoryPolicy = try container.sdkDecodeIfPresent(.valkeyMaxmemoryPolicy)
-        self.valkeyPubsubClientOutputBufferLimit =
+        valkeyMaxmemoryPolicy = try container.sdkDecodeIfPresent(.valkeyMaxmemoryPolicy)
+        valkeyPubsubClientOutputBufferLimit =
             try container.sdkDecodeIfPresent(.valkeyPubsubClientOutputBufferLimit)
-        self.valkeyNumberOfDatabases = try container.sdkDecodeIfPresent(.valkeyNumberOfDatabases)
-        self.valkeyIoThreads = try container.sdkDecodeIfPresent(.valkeyIoThreads)
-        self.valkeyLfuLogFactor = try container.sdkDecodeIfPresent(.valkeyLfuLogFactor)
-        self.valkeyLfuDecayTime = try container.sdkDecodeIfPresent(.valkeyLfuDecayTime)
-        self.valkeySsl = try container.sdkDecodeIfPresent(.valkeySsl)
-        self.valkeyTimeout = try container.sdkDecodeIfPresent(.valkeyTimeout)
-        self.valkeyNotifyKeyspaceEvents = try container.sdkDecodeIfPresent(.valkeyNotifyKeyspaceEvents)
-        self.valkeyPersistence = try container.sdkDecodeIfPresent(.valkeyPersistence)
-        self.valkeyAclChannelsDefault = try container.sdkDecodeIfPresent(.valkeyAclChannelsDefault)
-        self.frequentSnapshots = try container.sdkDecodeIfPresent(.frequentSnapshots)
-        self.valkeyActiveExpireEffort = try container.sdkDecodeIfPresent(.valkeyActiveExpireEffort)
+        valkeyNumberOfDatabases = try container.sdkDecodeIfPresent(.valkeyNumberOfDatabases)
+        valkeyIoThreads = try container.sdkDecodeIfPresent(.valkeyIoThreads)
+        valkeyLfuLogFactor = try container.sdkDecodeIfPresent(.valkeyLfuLogFactor)
+        valkeyLfuDecayTime = try container.sdkDecodeIfPresent(.valkeyLfuDecayTime)
+        valkeySsl = try container.sdkDecodeIfPresent(.valkeySsl)
+        valkeyTimeout = try container.sdkDecodeIfPresent(.valkeyTimeout)
+        valkeyNotifyKeyspaceEvents = try container.sdkDecodeIfPresent(.valkeyNotifyKeyspaceEvents)
+        valkeyPersistence = try container.sdkDecodeIfPresent(.valkeyPersistence)
+        valkeyAclChannelsDefault = try container.sdkDecodeIfPresent(.valkeyAclChannelsDefault)
+        frequentSnapshots = try container.sdkDecodeIfPresent(.frequentSnapshots)
+        valkeyActiveExpireEffort = try container.sdkDecodeIfPresent(.valkeyActiveExpireEffort)
         try sdkValidateConstraints()
     }
 }
 
 extension ValkeyAdvancedConfig {
     func sdkValidateConstraints() throws {
-        if let value = self.valkeyPubsubClientOutputBufferLimit {
+        if let value = valkeyPubsubClientOutputBufferLimit {
             try validateRange(
                 "valkey_pubsub_client_output_buffer_limit",
                 Double(value),
@@ -333,7 +333,7 @@ extension ValkeyAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.valkeyNumberOfDatabases {
+        if let value = valkeyNumberOfDatabases {
             try validateRange(
                 "valkey_number_of_databases",
                 Double(value),
@@ -344,7 +344,7 @@ extension ValkeyAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.valkeyIoThreads {
+        if let value = valkeyIoThreads {
             try validateRange(
                 "valkey_io_threads",
                 Double(value),
@@ -355,7 +355,7 @@ extension ValkeyAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.valkeyLfuLogFactor {
+        if let value = valkeyLfuLogFactor {
             try validateRange(
                 "valkey_lfu_log_factor",
                 Double(value),
@@ -366,7 +366,7 @@ extension ValkeyAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.valkeyLfuDecayTime {
+        if let value = valkeyLfuDecayTime {
             try validateRange(
                 "valkey_lfu_decay_time",
                 Double(value),
@@ -377,22 +377,22 @@ extension ValkeyAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.valkeyTimeout {
+        if let value = valkeyTimeout {
             try validateRange(
                 "valkey_timeout",
                 Double(value),
                 min: 0,
-                max: 31536000,
+                max: 31_536_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.valkeyNotifyKeyspaceEvents {
+        if let value = valkeyNotifyKeyspaceEvents {
             try validateLength("valkey_notify_keyspace_events", value, min: nil, max: 32)
             try sdkValidatePattern("valkey_notify_keyspace_events", value, #"^[KEg\$lshzxeA]*$"#)
         }
-        if let value = self.valkeyActiveExpireEffort {
+        if let value = valkeyActiveExpireEffort {
             try validateRange(
                 "valkey_active_expire_effort",
                 Double(value),
@@ -432,12 +432,12 @@ public struct OnlineMigration: Codable, SdkResource {
     }
 }
 
-extension OnlineMigration {
-    public init(from decoder: Decoder) throws {
+public extension OnlineMigration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
     }
 }
 
@@ -467,10 +467,10 @@ public struct PostgresAdvancedConfigPgaudit: Codable {
     }
 }
 
-extension PostgresAdvancedConfigPgaudit {
-    public init(from decoder: Decoder) throws {
+public extension PostgresAdvancedConfigPgaudit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.featureEnabled = try container.sdkDecodeIfPresent(.featureEnabled)
+        featureEnabled = try container.sdkDecodeIfPresent(.featureEnabled)
         self.log = try container.sdkDecodeIfPresent(.log)
     }
 }
@@ -502,11 +502,11 @@ public struct TimescaledbAdvancedConfig: Codable {
     }
 }
 
-extension TimescaledbAdvancedConfig {
-    public init(from decoder: Decoder) throws {
+public extension TimescaledbAdvancedConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxBackgroundWorkers = try container.sdkDecodeIfPresent(.maxBackgroundWorkers)
-        if let value = self.maxBackgroundWorkers {
+        maxBackgroundWorkers = try container.sdkDecodeIfPresent(.maxBackgroundWorkers)
+        if let value = maxBackgroundWorkers {
             try validateRange(
                 "max_background_workers",
                 Double(value),
@@ -587,38 +587,38 @@ public struct RsyslogLogsink: Codable {
         self.ca = ca
         self.key = key
         self.cert = cert
-            try validateRange(
-                "port",
-                Double(self.port),
-                min: nil,
-                max: 65535,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "port",
+            Double(self.port),
+            min: nil,
+            max: 65535,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension RsyslogLogsink {
-    public init(from decoder: Decoder) throws {
+public extension RsyslogLogsink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.server = try container.sdkDecodeRequired(.server)
-        self.port = try container.sdkDecodeRequired(.port)
-        self.tls = try container.sdkDecodeRequired(.tls)
-        self.format = try container.sdkDecodeRequired(.format)
-        self.logline = try container.sdkDecodeIfPresent(.logline)
-        self.sd = try container.sdkDecodeIfPresent(.sd)
-        self.ca = try container.sdkDecodeIfPresent(.ca)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.cert = try container.sdkDecodeIfPresent(.cert)
-            try validateRange(
-                "port",
-                Double(self.port),
-                min: nil,
-                max: 65535,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        server = try container.sdkDecodeRequired(.server)
+        port = try container.sdkDecodeRequired(.port)
+        tls = try container.sdkDecodeRequired(.tls)
+        format = try container.sdkDecodeRequired(.format)
+        logline = try container.sdkDecodeIfPresent(.logline)
+        sd = try container.sdkDecodeIfPresent(.sd)
+        ca = try container.sdkDecodeIfPresent(.ca)
+        key = try container.sdkDecodeIfPresent(.key)
+        cert = try container.sdkDecodeIfPresent(.cert)
+        try validateRange(
+            "port",
+            Double(port),
+            min: nil,
+            max: 65535,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }

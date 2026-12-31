@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down and will be removed
     /// on an unspecified date; use DELETE
     /// /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to remove an individual node
@@ -22,7 +22,7 @@ extension KubernetesMethods {
     ///     pool.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func kubernetesRecycleNodePool(
+    static func kubernetesRecycleNodePool(
         config: ClientConfig,
         clusterId: String,
         nodePoolId: String,
@@ -42,7 +42,7 @@ extension KubernetesMethods {
                 sdkPathParameter("cluster_id", clusterId),
                 "/node_pools/",
                 sdkPathParameter("node_pool_id", nodePoolId),
-                "/recycle"
+                "/recycle",
             ].joined(),
             config: config,
             body: requestBody,
@@ -54,7 +54,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -65,7 +65,7 @@ extension KubernetesMethods {
     ///
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
-    public static func kubernetesGetClusterUser(
+    static func kubernetesGetClusterUser(
         config: ClientConfig,
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -84,7 +84,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -96,6 +96,6 @@ struct KubernetesRecycleNodePoolRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.nodes, forKey: SdkCodingKey("nodes"))
+        try keyedContainer.encodeIfPresent(nodes, forKey: SdkCodingKey("nodes"))
     }
 }

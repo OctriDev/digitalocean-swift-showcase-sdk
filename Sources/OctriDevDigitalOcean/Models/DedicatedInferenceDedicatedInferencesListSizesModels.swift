@@ -25,11 +25,11 @@ public struct DedicatedInferenceSizesResponse: Codable, SdkResource {
     }
 }
 
-extension DedicatedInferenceSizesResponse {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceSizesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabledRegions = try container.sdkDecodeIfPresent(.enabledRegions)
-        self.sizes = try container.sdkDecodeIfPresent(.sizes)
+        enabledRegions = try container.sdkDecodeIfPresent(.enabledRegions)
+        sizes = try container.sdkDecodeIfPresent(.sizes)
     }
 }
 
@@ -63,12 +63,12 @@ public struct DedicatedInferenceSize: Codable {
     }
 }
 
-extension DedicatedInferenceSize {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gpuSlug = try container.sdkDecodeIfPresent(.gpuSlug)
-        self.pricePerHour = try container.sdkDecodeIfPresent(.pricePerHour)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
+        gpuSlug = try container.sdkDecodeIfPresent(.gpuSlug)
+        pricePerHour = try container.sdkDecodeIfPresent(.pricePerHour)
+        region = try container.sdkDecodeIfPresent(.region)
+        currency = try container.sdkDecodeIfPresent(.currency)
     }
 }

@@ -53,15 +53,15 @@ public struct AgentManifestSpecSecretsItem: Codable {
     }
 }
 
-extension AgentManifestSpecSecretsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecSecretsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.env = try container.sdkDecodeIfPresent(.env)
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        ref = try container.sdkDecodeIfPresent(.ref)
+        value = try container.sdkDecodeIfPresent(.value)
+        env = try container.sdkDecodeIfPresent(.env)
     }
 }
 
@@ -85,11 +85,11 @@ public struct AgentManifestSpecRuntimeCustom: Codable {
     }
 }
 
-extension AgentManifestSpecRuntimeCustom {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecRuntimeCustom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
+        image = try container.sdkDecodeRequired(.image)
+        entrypoint = try container.sdkDecodeIfPresent(.entrypoint)
     }
 }
 
@@ -111,19 +111,19 @@ public struct AgentManifestSpecModel: Codable {
         case profile
     }
 
-    public init(`default`: String? = nil, routing: String? = nil, profile: String? = nil) {
-        self.`default` = `default`
+    public init(default: String? = nil, routing: String? = nil, profile: String? = nil) {
+        self.default = `default`
         self.routing = routing
         self.profile = profile
     }
 }
 
-extension AgentManifestSpecModel {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecModel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.routing = try container.sdkDecodeIfPresent(.routing)
-        self.profile = try container.sdkDecodeIfPresent(.profile)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        routing = try container.sdkDecodeIfPresent(.routing)
+        profile = try container.sdkDecodeIfPresent(.profile)
     }
 }
 
@@ -172,14 +172,14 @@ public struct AgentManifestSpecSandboxEgress: Codable {
     }
 }
 
-extension AgentManifestSpecSandboxEgress {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecSandboxEgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allow = try container.sdkDecodeIfPresent(.allow)
-        self.allowIps = try container.sdkDecodeIfPresent(.allowIps)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.unrestricted = try container.sdkDecodeIfPresent(.unrestricted)
+        allow = try container.sdkDecodeIfPresent(.allow)
+        allowIps = try container.sdkDecodeIfPresent(.allowIps)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        unrestricted = try container.sdkDecodeIfPresent(.unrestricted)
     }
 }
 
@@ -222,13 +222,13 @@ public struct AgentManifest: Codable {
     }
 }
 
-extension AgentManifest {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
+        apiVersion = try container.sdkDecodeIfPresent(.apiVersion)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        spec = try container.sdkDecodeIfPresent(.spec)
     }
 }
 
@@ -331,23 +331,23 @@ public struct AgentManifestSpec: Codable {
     }
 }
 
-extension AgentManifestSpec {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runtime = try container.sdkDecodeRequired(.runtime)
-        self.permissions = try container.sdkDecodeIfPresent(.permissions)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.workspace = try container.sdkDecodeIfPresent(.workspace)
-        self.sandbox = try container.sdkDecodeIfPresent(.sandbox)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.skills = try container.sdkDecodeIfPresent(.skills)
-        self.env = try container.sdkDecodeIfPresent(.env)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.secrets = try container.sdkDecodeIfPresent(.secrets)
-        self.defaults = try container.sdkDecodeIfPresent(.defaults)
-        self.serving = try container.sdkDecodeIfPresent(.serving)
-        if let value = self.skills {
+        runtime = try container.sdkDecodeRequired(.runtime)
+        permissions = try container.sdkDecodeIfPresent(.permissions)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        workspace = try container.sdkDecodeIfPresent(.workspace)
+        sandbox = try container.sdkDecodeIfPresent(.sandbox)
+        model = try container.sdkDecodeIfPresent(.model)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        skills = try container.sdkDecodeIfPresent(.skills)
+        env = try container.sdkDecodeIfPresent(.env)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        secrets = try container.sdkDecodeIfPresent(.secrets)
+        defaults = try container.sdkDecodeIfPresent(.defaults)
+        serving = try container.sdkDecodeIfPresent(.serving)
+        if let value = skills {
             try validateItems("skills", value, min: nil, max: 32)
         }
     }
@@ -387,13 +387,13 @@ public struct AgentManifestSpecServing: Codable {
     }
 }
 
-extension AgentManifestSpecServing {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecServing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.minReplicas = try container.sdkDecodeIfPresent(.minReplicas)
-        self.maxReplicas = try container.sdkDecodeIfPresent(.maxReplicas)
-        self.targetConcurrency = try container.sdkDecodeIfPresent(.targetConcurrency)
-        self.scaleToZero = try container.sdkDecodeIfPresent(.scaleToZero)
+        minReplicas = try container.sdkDecodeIfPresent(.minReplicas)
+        maxReplicas = try container.sdkDecodeIfPresent(.maxReplicas)
+        targetConcurrency = try container.sdkDecodeIfPresent(.targetConcurrency)
+        scaleToZero = try container.sdkDecodeIfPresent(.scaleToZero)
     }
 }
 
@@ -419,11 +419,11 @@ public struct AgentManifestSpecToolsMcpServersItemAuth: Codable {
     }
 }
 
-extension AgentManifestSpecToolsMcpServersItemAuth {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecToolsMcpServersItemAuth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secretRef = try container.sdkDecodeRequired(.secretRef)
-        self.header = try container.sdkDecodeIfPresent(.header)
+        secretRef = try container.sdkDecodeRequired(.secretRef)
+        header = try container.sdkDecodeIfPresent(.header)
     }
 }
 
@@ -446,11 +446,11 @@ public struct AgentManifestSpecTools: Codable {
     }
 }
 
-extension AgentManifestSpecTools {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.bundle = try container.sdkDecodeIfPresent(.bundle)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        bundle = try container.sdkDecodeIfPresent(.bundle)
     }
 }
 
@@ -521,19 +521,19 @@ public struct AgentManifestSpecToolsMcpServersItem: Codable {
     }
 }
 
-extension AgentManifestSpecToolsMcpServersItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecToolsMcpServersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ref = try container.sdkDecodeIfPresent(.ref)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.preloadTools = try container.sdkDecodeIfPresent(.preloadTools)
-        self.auth = try container.sdkDecodeIfPresent(.auth)
-        if let value = self.ref {
+        ref = try container.sdkDecodeIfPresent(.ref)
+        name = try container.sdkDecodeIfPresent(.name)
+        url = try container.sdkDecodeIfPresent(.url)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        preloadTools = try container.sdkDecodeIfPresent(.preloadTools)
+        auth = try container.sdkDecodeIfPresent(.auth)
+        if let value = ref {
             try sdkValidatePattern("ref", value, #"^do\.[a-z0-9]([a-z0-9._-]{0,59}[a-z0-9])?$"#)
         }
-        if let value = self.name {
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-z0-9]([a-z0-9._-]{0,62}[a-z0-9])?$"#)
         }
     }

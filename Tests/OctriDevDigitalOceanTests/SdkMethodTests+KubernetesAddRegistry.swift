@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_add_registry")
         _ = try await client.kubernetes.addRegistry(
-                    clusterUuids: example.argument("clusterUuids")
-                )
+            clusterUuids: example.argument("clusterUuids")
+        )
     }
 
     func testKubernetesAddRegistry401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_add_registry", "401")
         await example.expectError(401) {
-        try await client.kubernetes.addRegistry(
-                    clusterUuids: example.argument("clusterUuids")
-                )
+            try await client.kubernetes.addRegistry(
+                clusterUuids: example.argument("clusterUuids")
+            )
         }
     }
 }

@@ -51,15 +51,15 @@ public struct VpcNatGatewayUpdate: Codable {
     }
 }
 
-extension VpcNatGatewayUpdate {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.vpcs = try container.sdkDecodeIfPresent(.vpcs)
-        self.udpTimeoutSeconds = try container.sdkDecodeIfPresent(.udpTimeoutSeconds)
-        self.icmpTimeoutSeconds = try container.sdkDecodeIfPresent(.icmpTimeoutSeconds)
-        self.tcpTimeoutSeconds = try container.sdkDecodeIfPresent(.tcpTimeoutSeconds)
+        name = try container.sdkDecodeRequired(.name)
+        size = try container.sdkDecodeRequired(.size)
+        vpcs = try container.sdkDecodeIfPresent(.vpcs)
+        udpTimeoutSeconds = try container.sdkDecodeIfPresent(.udpTimeoutSeconds)
+        icmpTimeoutSeconds = try container.sdkDecodeIfPresent(.icmpTimeoutSeconds)
+        tcpTimeoutSeconds = try container.sdkDecodeIfPresent(.tcpTimeoutSeconds)
     }
 }
 
@@ -78,10 +78,10 @@ public struct VpcNatGatewayUpdateResponse: Codable, SdkResource {
     }
 }
 
-extension VpcNatGatewayUpdateResponse {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayUpdateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcNatGateway = try container.sdkDecodeIfPresent(.vpcNatGateway)
+        vpcNatGateway = try container.sdkDecodeIfPresent(.vpcNatGateway)
     }
 }
 
@@ -115,16 +115,16 @@ public struct VpcNatGatewayUpdateVpcsItem: Codable {
     }
 }
 
-extension VpcNatGatewayUpdateVpcsItem {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayUpdateVpcsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.defaultGateway = try container.sdkDecodeIfPresent(.defaultGateway)
-        if let value = self.vpcUuid {
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        defaultGateway = try container.sdkDecodeIfPresent(.defaultGateway)
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.subnetUuid {
+        if let value = subnetUuid {
             try sdkValidateUuid("subnet_uuid", value)
         }
     }

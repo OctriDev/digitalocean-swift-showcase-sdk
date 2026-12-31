@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcsMethods {
+public extension VpcsMethods {
     /// To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To
     /// only list resources of a specific type that are members of the VPC, included a `resource_type` query parameter.
     /// For example, to only list Droplets in the VPC, send a GET request to
@@ -19,7 +19,7 @@ extension VpcsMethods {
     ///   - resourceType: Used to filter VPC members by a resource type.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func vpcsListMembers(
+    static func vpcsListMembers(
         config: ClientConfig,
         vpcId: String,
         resourceType: VpcsListMembersResourceType? = nil,
@@ -29,11 +29,11 @@ extension VpcsMethods {
     ) async throws -> VpcMembers {
         try sdkValidateUuid("vpc_id", vpcId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -54,8 +54,9 @@ extension VpcsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

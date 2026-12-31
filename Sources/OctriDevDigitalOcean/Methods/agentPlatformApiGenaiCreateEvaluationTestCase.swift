@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Creates an evaluation test case for a dataset in a workspace. Supply the test case name and any applicable
     /// `dataset_uuid`, `workspace_uuid`, metrics, or star metric configuration. A 200 response returns the new test
     /// case UUID.
@@ -24,7 +24,7 @@ extension AgentPlatformApiMethods {
     ///   - starMetric: Optional object value serialized in the `star_metric` wire
     ///     field.
     ///   - workspaceUuid: The workspace uuid.
-    public static func genaiCreateEvaluationTestCase(
+    static func genaiCreateEvaluationTestCase(
         config: ClientConfig,
         agentWorkspaceName: String? = nil,
         datasetUuid: String? = nil,
@@ -58,7 +58,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,12 +76,12 @@ struct GenaiCreateEvaluationTestCaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentWorkspaceName, forKey: SdkCodingKey("agent_workspace_name"))
-        try keyedContainer.encodeIfPresent(self.datasetUuid, forKey: SdkCodingKey("dataset_uuid"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.metrics, forKey: SdkCodingKey("metrics"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.starMetric, forKey: SdkCodingKey("star_metric"))
-        try keyedContainer.encodeIfPresent(self.workspaceUuid, forKey: SdkCodingKey("workspace_uuid"))
+        try keyedContainer.encodeIfPresent(agentWorkspaceName, forKey: SdkCodingKey("agent_workspace_name"))
+        try keyedContainer.encodeIfPresent(datasetUuid, forKey: SdkCodingKey("dataset_uuid"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(metrics, forKey: SdkCodingKey("metrics"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(starMetric, forKey: SdkCodingKey("star_metric"))
+        try keyedContainer.encodeIfPresent(workspaceUuid, forKey: SdkCodingKey("workspace_uuid"))
     }
 }

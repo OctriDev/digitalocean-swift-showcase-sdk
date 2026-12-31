@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("spacesKey_create")
         let actual = try await client.spacesKeys.create(
-                    name: "read-only-key",
-                    grants: example.argument("grants")
-                )
+            name: "read-only-key",
+            grants: example.argument("grants")
+        )
         try example.expect(actual)
     }
 
@@ -20,27 +20,27 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("spacesKey_create", "400")
         await example.expectError(400) {
-        try await client.spacesKeys.create(
-                    name: "read-only-key",
-                    grants: example.argument("grants")
-                )
+            try await client.spacesKeys.create(
+                name: "read-only-key",
+                grants: example.argument("grants")
+            )
         }
     }
 
     func testSpacesKeyDelete() async throws {
         let client = try mockClient()
         _ = try await client.spacesKeys.delete(
-                    accessKey: "DOACCESSKEYEXAMPLE"
-                )
+            accessKey: "DOACCESSKEYEXAMPLE"
+        )
     }
 
     func testSpacesKeyDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("spacesKey_delete", "401")
         await example.expectError(401) {
-        try await client.spacesKeys.delete(
-                    accessKey: "DOACCESSKEYEXAMPLE"
-                )
+            try await client.spacesKeys.delete(
+                accessKey: "DOACCESSKEYEXAMPLE"
+            )
         }
     }
 
@@ -48,8 +48,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("spacesKey_get")
         let actual = try await client.spacesKeys.get(
-                    accessKey: "DOACCESSKEYEXAMPLE"
-                )
+            accessKey: "DOACCESSKEYEXAMPLE"
+        )
         try example.expect(actual)
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("spacesKey_get", "401")
         await example.expectError(401) {
-        try await client.spacesKeys.get(
-                    accessKey: "DOACCESSKEYEXAMPLE"
-                )
+            try await client.spacesKeys.get(
+                accessKey: "DOACCESSKEYEXAMPLE"
+            )
         }
     }
 
@@ -67,14 +67,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("spacesKey_list")
         let actual = try await client.spacesKeys.list(
-                    perPage: 2,
-                    page: 1,
-                    sort: "created_at",
-                    sortDirection: "desc",
-                    name: "my-access-key",
-                    bucket: "my-bucket",
-                    permission: "read"
-                )
+            perPage: 2,
+            page: 1,
+            sort: "created_at",
+            sortDirection: "desc",
+            name: "my-access-key",
+            bucket: "my-bucket",
+            permission: "read"
+        )
         try example.expect(actual)
     }
 
@@ -82,15 +82,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("spacesKey_list", "401")
         await example.expectError(401) {
-        try await client.spacesKeys.list(
-                    perPage: 2,
-                    page: 1,
-                    sort: "created_at",
-                    sortDirection: "desc",
-                    name: "my-access-key",
-                    bucket: "my-bucket",
-                    permission: "read"
-                )
+            try await client.spacesKeys.list(
+                perPage: 2,
+                page: 1,
+                sort: "created_at",
+                sortDirection: "desc",
+                name: "my-access-key",
+                bucket: "my-bucket",
+                permission: "read"
+            )
         }
     }
 
@@ -98,10 +98,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("spacesKey_patch")
         let actual = try await client.spacesKeys.patch(
-                    accessKey: "DOACCESSKEYEXAMPLE",
-                    name: "new-key-name",
-                    grants: example.argument("grants")
-                )
+            accessKey: "DOACCESSKEYEXAMPLE",
+            name: "new-key-name",
+            grants: example.argument("grants")
+        )
         try example.expect(actual)
     }
 
@@ -109,11 +109,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("spacesKey_patch", "400")
         await example.expectError(400) {
-        try await client.spacesKeys.patch(
-                    accessKey: "DOACCESSKEYEXAMPLE",
-                    name: "new-key-name",
-                    grants: example.argument("grants")
-                )
+            try await client.spacesKeys.patch(
+                accessKey: "DOACCESSKEYEXAMPLE",
+                name: "new-key-name",
+                grants: example.argument("grants")
+            )
         }
     }
 
@@ -121,10 +121,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("spacesKey_update")
         let actual = try await client.spacesKeys.update(
-                    accessKey: "DOACCESSKEYEXAMPLE",
-                    name: "new-key-name",
-                    grants: example.argument("grants")
-                )
+            accessKey: "DOACCESSKEYEXAMPLE",
+            name: "new-key-name",
+            grants: example.argument("grants")
+        )
         try example.expect(actual)
     }
 
@@ -132,11 +132,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("spacesKey_update", "400")
         await example.expectError(400) {
-        try await client.spacesKeys.update(
-                    accessKey: "DOACCESSKEYEXAMPLE",
-                    name: "new-key-name",
-                    grants: example.argument("grants")
-                )
+            try await client.spacesKeys.update(
+                accessKey: "DOACCESSKEYEXAMPLE",
+                name: "new-key-name",
+                grants: example.argument("grants")
+            )
         }
     }
 }

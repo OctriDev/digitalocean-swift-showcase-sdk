@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_evaluation_datasets")
         let actual = try await client.agentPlatformApi.genaiListEvaluationDatasets(
-                    datasetType: example.argument("datasetType"),
-                    datasetParadigm: example.argument("datasetParadigm"),
-                    hasGroundTruth: true
-                )
+            datasetType: example.argument("datasetType"),
+            datasetParadigm: example.argument("datasetParadigm"),
+            hasGroundTruth: true
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_evaluation_datasets", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListEvaluationDatasets(
-                    datasetType: example.argument("datasetType"),
-                    datasetParadigm: example.argument("datasetParadigm"),
-                    hasGroundTruth: true
-                )
+            try await client.agentPlatformApi.genaiListEvaluationDatasets(
+                datasetType: example.argument("datasetType"),
+                datasetParadigm: example.argument("datasetParadigm"),
+                hasGroundTruth: true
+            )
         }
     }
 }

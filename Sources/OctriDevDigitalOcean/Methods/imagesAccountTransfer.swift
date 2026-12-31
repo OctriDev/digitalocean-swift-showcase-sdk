@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ImagesMethods {
+public extension ImagesMethods {
     /// Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either
     /// `recipient_email` or `recipient_uuid` to identify the recipient; the transfer must have exactly one recipient. A
     /// `transfer_id` of 0 indicates that the transfer was accepted, while any other value indicates that it is pending
@@ -26,7 +26,7 @@ extension ImagesMethods {
     /// - Parameters:
     ///   - imageId: A unique number that can be used to identify and reference a
     ///     specific image.
-    public static func imagesPostAccountTransferCreate(
+    static func imagesPostAccountTransferCreate(
         config: ClientConfig,
         imageId: Int,
         body: ImagesPostAccountTransferCreate,
@@ -36,7 +36,7 @@ extension ImagesMethods {
             "POST",
             ["/v2/images/", sdkPathParameter("image_id", imageId), "/account_transfer"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "images_post_account_transfer_create",
             options: requestOptions,
@@ -46,7 +46,7 @@ extension ImagesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -58,7 +58,7 @@ extension ImagesMethods {
     /// - Parameters:
     ///   - imageId: A unique number that can be used to identify and reference a
     ///     specific image.
-    public static func imagesPostAccountTransferAccept(
+    static func imagesPostAccountTransferAccept(
         config: ClientConfig,
         imageId: Int,
         body: ImagesPostAccountTransferAccept,
@@ -68,7 +68,7 @@ extension ImagesMethods {
             "POST",
             ["/v2/images/", sdkPathParameter("image_id", imageId), "/account_transfer/accept"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .empty,
             operationId: "images_post_account_transfer_accept",
             options: requestOptions,
@@ -78,7 +78,7 @@ extension ImagesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

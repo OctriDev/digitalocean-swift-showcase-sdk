@@ -27,11 +27,11 @@ public struct AllFirewalls: Codable, SdkResource {
     }
 }
 
-extension AllFirewalls {
-    public init(from decoder: Decoder) throws {
+public extension AllFirewalls {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.firewalls = try container.sdkDecodeIfPresent(.firewalls)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        firewalls = try container.sdkDecodeIfPresent(.firewalls)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

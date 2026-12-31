@@ -38,12 +38,12 @@ public struct ApiListCustomModelsOutputPublic: Codable, SdkResource {
     }
 }
 
-extension ApiListCustomModelsOutputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiListCustomModelsOutputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.maxThreshold = try container.sdkDecodeIfPresent(.maxThreshold)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.models = try container.sdkDecodeIfPresent(.models)
+        links = try container.sdkDecodeIfPresent(.links)
+        maxThreshold = try container.sdkDecodeIfPresent(.maxThreshold)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        models = try container.sdkDecodeIfPresent(.models)
     }
 }

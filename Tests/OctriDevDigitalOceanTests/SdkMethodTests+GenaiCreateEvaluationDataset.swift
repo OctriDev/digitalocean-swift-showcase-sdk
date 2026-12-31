@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_evaluation_dataset")
         let actual = try await client.agentPlatformApi.genaiCreateEvaluationDataset(
-                    datasetParadigm: example.argument("datasetParadigm"),
-                    datasetType: example.argument("datasetType"),
-                    fileUploadDataset: example.argument("fileUploadDataset"),
-                    name: "example name"
-                )
+            datasetParadigm: example.argument("datasetParadigm"),
+            datasetType: example.argument("datasetType"),
+            fileUploadDataset: example.argument("fileUploadDataset"),
+            name: "example name"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_evaluation_dataset", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateEvaluationDataset(
-                    datasetParadigm: example.argument("datasetParadigm"),
-                    datasetType: example.argument("datasetType"),
-                    fileUploadDataset: example.argument("fileUploadDataset"),
-                    name: "example name"
-                )
+            try await client.agentPlatformApi.genaiCreateEvaluationDataset(
+                datasetParadigm: example.argument("datasetParadigm"),
+                datasetType: example.argument("datasetType"),
+                fileUploadDataset: example.argument("fileUploadDataset"),
+                name: "example name"
+            )
         }
     }
 }

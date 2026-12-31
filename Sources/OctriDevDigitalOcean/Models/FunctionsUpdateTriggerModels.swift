@@ -24,10 +24,10 @@ public struct UpdateTrigger: Codable {
     }
 }
 
-extension UpdateTrigger {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
-        self.scheduledDetails = try container.sdkDecodeIfPresent(.scheduledDetails)
+        isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
+        scheduledDetails = try container.sdkDecodeIfPresent(.scheduledDetails)
     }
 }

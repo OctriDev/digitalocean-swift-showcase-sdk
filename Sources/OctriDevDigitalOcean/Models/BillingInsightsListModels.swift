@@ -62,17 +62,17 @@ public struct BillingDataPoint: Codable {
     }
 }
 
-extension BillingDataPoint {
-    public init(from decoder: Decoder) throws {
+public extension BillingDataPoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.usageTeamUrn = try container.sdkDecodeIfPresent(.usageTeamUrn)
-        self.startDate = try container.sdkDecodeIfPresent(.startDate)
-        self.totalAmount = try container.sdkDecodeIfPresent(.totalAmount)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.sku = try container.sdkDecodeIfPresent(.sku)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.groupDescription = try container.sdkDecodeIfPresent(.groupDescription)
-        if let value = self.startDate {
+        usageTeamUrn = try container.sdkDecodeIfPresent(.usageTeamUrn)
+        startDate = try container.sdkDecodeIfPresent(.startDate)
+        totalAmount = try container.sdkDecodeIfPresent(.totalAmount)
+        region = try container.sdkDecodeIfPresent(.region)
+        sku = try container.sdkDecodeIfPresent(.sku)
+        description = try container.sdkDecodeIfPresent(.description)
+        groupDescription = try container.sdkDecodeIfPresent(.groupDescription)
+        if let value = startDate {
             try sdkValidateDate("start_date", value)
         }
     }
@@ -109,12 +109,12 @@ public struct BillingInsights: Codable, SdkResource {
     }
 }
 
-extension BillingInsights {
-    public init(from decoder: Decoder) throws {
+public extension BillingInsights {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataPoints = try container.sdkDecodeRequired(.dataPoints)
-        self.totalItems = try container.sdkDecodeRequired(.totalItems)
-        self.totalPages = try container.sdkDecodeRequired(.totalPages)
-        self.currentPage = try container.sdkDecodeRequired(.currentPage)
+        dataPoints = try container.sdkDecodeRequired(.dataPoints)
+        totalItems = try container.sdkDecodeRequired(.totalItems)
+        totalPages = try container.sdkDecodeRequired(.totalPages)
+        currentPage = try container.sdkDecodeRequired(.currentPage)
     }
 }

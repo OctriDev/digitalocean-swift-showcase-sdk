@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dropletActions_get")
         let actual = try await client.dropletActions.get(
-                    dropletId: 3164444,
-                    actionId: 36804636
-                )
+            dropletId: 3_164_444,
+            actionId: 36_804_636
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dropletActions_get", "401")
         await example.expectError(401) {
-        try await client.dropletActions.get(
-                    dropletId: 3164444,
-                    actionId: 36804636
-                )
+            try await client.dropletActions.get(
+                dropletId: 3_164_444,
+                actionId: 36_804_636
+            )
         }
     }
 
@@ -31,10 +31,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dropletActions_list")
         let actual = try await client.dropletActions.list(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            dropletId: 3_164_444,
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -42,11 +42,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dropletActions_list", "401")
         await example.expectError(401) {
-        try await client.dropletActions.list(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.dropletActions.list(
+                dropletId: 3_164_444,
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -54,9 +54,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dropletActions_post")
         let actual = try await client.dropletActions.post(
-                    dropletId: 3164444,
-                    body: example.argument("body")
-                )
+            dropletId: 3_164_444,
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -64,10 +64,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dropletActions_post", "401")
         await example.expectError(401) {
-        try await client.dropletActions.post(
-                    dropletId: 3164444,
-                    body: example.argument("body")
-                )
+            try await client.dropletActions.post(
+                dropletId: 3_164_444,
+                body: example.argument("body")
+            )
         }
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dropletActions_post_byTag")
         let actual = try await client.dropletActions.postByTag(
-                    tagName: "env:prod",
-                    body: example.argument("body")
-                )
+            tagName: "env:prod",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -85,10 +85,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dropletActions_post_byTag", "401")
         await example.expectError(401) {
-        try await client.dropletActions.postByTag(
-                    tagName: "env:prod",
-                    body: example.argument("body")
-                )
+            try await client.dropletActions.postByTag(
+                tagName: "env:prod",
+                body: example.argument("body")
+            )
         }
     }
 }

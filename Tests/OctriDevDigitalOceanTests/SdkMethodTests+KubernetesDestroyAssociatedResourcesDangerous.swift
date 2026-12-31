@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testKubernetesDestroyAssociatedResourcesDangerous() async throws {
         let client = try mockClient()
         _ = try await client.kubernetes.destroyAssociatedResourcesDangerous(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af"
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af"
+        )
     }
 
     func testKubernetesDestroyAssociatedResourcesDangerous401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_destroy_associatedResourcesDangerous", "401")
         await example.expectError(401) {
-        try await client.kubernetes.destroyAssociatedResourcesDangerous(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af"
-                )
+            try await client.kubernetes.destroyAssociatedResourcesDangerous(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af"
+            )
         }
     }
 }

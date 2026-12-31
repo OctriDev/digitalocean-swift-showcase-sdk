@@ -25,11 +25,11 @@ public struct ApiCreateAnthropicAPIKeyInputPublic: Codable {
     }
 }
 
-extension ApiCreateAnthropicAPIKeyInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateAnthropicAPIKeyInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -48,9 +48,9 @@ public struct ApiCreateAnthropicAPIKeyOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCreateAnthropicAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateAnthropicAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }

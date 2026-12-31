@@ -46,14 +46,14 @@ public struct ApiPromptChunk: Codable {
     }
 }
 
-extension ApiPromptChunk {
-    public init(from decoder: Decoder) throws {
+public extension ApiPromptChunk {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.chunkUsagePct = try container.sdkDecodeIfPresent(.chunkUsagePct)
-        self.chunkUsed = try container.sdkDecodeIfPresent(.chunkUsed)
-        self.indexUuid = try container.sdkDecodeIfPresent(.indexUuid)
-        self.sourceName = try container.sdkDecodeIfPresent(.sourceName)
-        self.text = try container.sdkDecodeIfPresent(.text)
+        chunkUsagePct = try container.sdkDecodeIfPresent(.chunkUsagePct)
+        chunkUsed = try container.sdkDecodeIfPresent(.chunkUsed)
+        indexUuid = try container.sdkDecodeIfPresent(.indexUuid)
+        sourceName = try container.sdkDecodeIfPresent(.sourceName)
+        text = try container.sdkDecodeIfPresent(.text)
     }
 }
 
@@ -125,18 +125,18 @@ public struct ApiPrompt: Codable {
     }
 }
 
-extension ApiPrompt {
-    public init(from decoder: Decoder) throws {
+public extension ApiPrompt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evaluationTraceSpans = try container.sdkDecodeIfPresent(.evaluationTraceSpans)
-        self.groundTruth = try container.sdkDecodeIfPresent(.groundTruth)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.outputTokens = try container.sdkDecodeIfPresent(.outputTokens)
-        self.promptChunks = try container.sdkDecodeIfPresent(.promptChunks)
-        self.promptId = try container.sdkDecodeIfPresent(.promptId)
-        self.promptLevelMetricResults = try container.sdkDecodeIfPresent(.promptLevelMetricResults)
-        self.traceId = try container.sdkDecodeIfPresent(.traceId)
+        evaluationTraceSpans = try container.sdkDecodeIfPresent(.evaluationTraceSpans)
+        groundTruth = try container.sdkDecodeIfPresent(.groundTruth)
+        input = try container.sdkDecodeIfPresent(.input)
+        inputTokens = try container.sdkDecodeIfPresent(.inputTokens)
+        output = try container.sdkDecodeIfPresent(.output)
+        outputTokens = try container.sdkDecodeIfPresent(.outputTokens)
+        promptChunks = try container.sdkDecodeIfPresent(.promptChunks)
+        promptId = try container.sdkDecodeIfPresent(.promptId)
+        promptLevelMetricResults = try container.sdkDecodeIfPresent(.promptLevelMetricResults)
+        traceId = try container.sdkDecodeIfPresent(.traceId)
     }
 }

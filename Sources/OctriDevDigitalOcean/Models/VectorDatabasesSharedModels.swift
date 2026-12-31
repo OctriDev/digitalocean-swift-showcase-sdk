@@ -25,11 +25,11 @@ public struct VectordbVectorDBEndpoints: Codable {
     }
 }
 
-extension VectordbVectorDBEndpoints {
-    public init(from decoder: Decoder) throws {
+public extension VectordbVectorDBEndpoints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.grpc = try container.sdkDecodeIfPresent(.grpc)
-        self.http = try container.sdkDecodeIfPresent(.http)
+        grpc = try container.sdkDecodeIfPresent(.grpc)
+        http = try container.sdkDecodeIfPresent(.http)
     }
 }
 
@@ -135,27 +135,27 @@ public struct VectordbVectorDB: Codable {
     }
 }
 
-extension VectordbVectorDB {
-    public init(from decoder: Decoder) throws {
+public extension VectordbVectorDB {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
-        self.forkedFromId = try container.sdkDecodeIfPresent(.forkedFromId)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.lastRestoreId = try container.sdkDecodeIfPresent(.lastRestoreId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.ownerUuid = try container.sdkDecodeIfPresent(.ownerUuid)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        config = try container.sdkDecodeIfPresent(.config)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        forkedFromId = try container.sdkDecodeIfPresent(.forkedFromId)
+        id = try container.sdkDecodeIfPresent(.id)
+        lastRestoreId = try container.sdkDecodeIfPresent(.lastRestoreId)
+        name = try container.sdkDecodeIfPresent(.name)
+        ownerUuid = try container.sdkDecodeIfPresent(.ownerUuid)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        status = try container.sdkDecodeIfPresent(.status)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -186,11 +186,11 @@ public struct VectordbVectorDBConfig: Codable {
     }
 }
 
-extension VectordbVectorDBConfig {
-    public init(from decoder: Decoder) throws {
+public extension VectordbVectorDBConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultQuantization = try container.sdkDecodeIfPresent(.defaultQuantization)
-        self.enableAutoSchema = try container.sdkDecodeIfPresent(.enableAutoSchema)
-        self.weaviateVersion = try container.sdkDecodeIfPresent(.weaviateVersion)
+        defaultQuantization = try container.sdkDecodeIfPresent(.defaultQuantization)
+        enableAutoSchema = try container.sdkDecodeIfPresent(.enableAutoSchema)
+        weaviateVersion = try container.sdkDecodeIfPresent(.weaviateVersion)
     }
 }

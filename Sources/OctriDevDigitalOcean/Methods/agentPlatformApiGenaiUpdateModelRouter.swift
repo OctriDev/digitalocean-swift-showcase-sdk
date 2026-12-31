@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update,
     /// such as `name`, `description`, or `policies`. The deprecated `regions` field does not affect deployment; omit it
     /// or set it to `["all"]`.
@@ -26,7 +26,7 @@ extension AgentPlatformApiMethods {
     ///     routers are always deployed to all regions. Must be omitted or set to
     ///     ["all"].
     ///   - uuid2: Model router id
-    public static func genaiUpdateModelRouter(
+    static func genaiUpdateModelRouter(
         config: ClientConfig,
         uuid: String,
         description: String? = nil,
@@ -59,7 +59,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,11 +76,11 @@ struct GenaiUpdateModelRouterRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.fallbackModels, forKey: SdkCodingKey("fallback_models"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.policies, forKey: SdkCodingKey("policies"))
-        try keyedContainer.encodeIfPresent(self.regions, forKey: SdkCodingKey("regions"))
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(fallbackModels, forKey: SdkCodingKey("fallback_models"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(policies, forKey: SdkCodingKey("policies"))
+        try keyedContainer.encodeIfPresent(regions, forKey: SdkCodingKey("regions"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
     }
 }

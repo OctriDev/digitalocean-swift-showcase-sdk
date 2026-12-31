@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
+public extension ServerlessInferenceMethods {
     /// Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat
     /// completion endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set, or
     /// a numeric score, each paired with a calibrated probability, instead of free-form text.
@@ -17,7 +17,7 @@ extension ServerlessInferenceMethods {
     ///   - model: Model ID used to evaluate the request.
     ///   - questions: A map of question name to question definition. Each key becomes
     ///     the corresponding key in the response's `answers` object.
-    public static func inferenceCreateSystemone(
+    static func inferenceCreateSystemone(
         config: ClientConfig,
         state: String,
         model: String,
@@ -43,7 +43,7 @@ extension ServerlessInferenceMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "502": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -57,8 +57,8 @@ struct InferenceCreateSystemoneRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.state, forKey: SdkCodingKey("state"))
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encode(self.questions, forKey: SdkCodingKey("questions"))
+        try keyedContainer.encode(state, forKey: SdkCodingKey("state"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encode(questions, forKey: SdkCodingKey("questions"))
     }
 }

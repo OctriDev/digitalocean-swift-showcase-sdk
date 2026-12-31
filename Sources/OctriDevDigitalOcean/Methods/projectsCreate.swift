@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// To create a project, send a POST request to `/v2/projects`.
     ///
     /// - Parameters:
@@ -23,7 +23,7 @@ extension ProjectsMethods {
     ///   - description: The description of the project. The maximum length is 255
     ///     characters.
     ///   - environment: The environment of the project's resources.
-    public static func projectsCreate(
+    static func projectsCreate(
         config: ClientConfig,
         name: String,
         purpose: String,
@@ -35,7 +35,7 @@ extension ProjectsMethods {
 
         try validateLength("purpose", purpose, max: 255)
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 255)
         }
 
@@ -63,7 +63,7 @@ extension ProjectsMethods {
     ///
     /// - Parameters:
     ///   - projectId: A unique identifier for a project.
-    public static func projectsGet(
+    static func projectsGet(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -82,7 +82,7 @@ extension ProjectsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -108,9 +108,9 @@ struct ProjectsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.purpose, forKey: SdkCodingKey("purpose"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(purpose, forKey: SdkCodingKey("purpose"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(environment, forKey: SdkCodingKey("environment"))
     }
 }

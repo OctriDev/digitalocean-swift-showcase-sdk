@@ -9,7 +9,7 @@ import Foundation
 
 public enum SnapshotsMethods {}
 
-extension SnapshotsMethods {
+public extension SnapshotsMethods {
     /// To list all of the snapshots available on your account, send a GET request to `/v2/snapshots`. The response will
     /// be a JSON object with a key called `snapshots`. This will be set to an array of `snapshot` objects, each of
     /// which will contain the standard snapshot attributes. ### Filtering Results by Resource Type It's possible to
@@ -22,18 +22,18 @@ extension SnapshotsMethods {
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
     ///   - resourceType: Used to filter snapshots by a resource type.
-    public static func snapshotsList(
+    static func snapshotsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         resourceType: SnapshotsListResourceType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SnapshotsResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -49,7 +49,8 @@ extension SnapshotsMethods {
             decoder: .json,
             operationId: "snapshots_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -60,7 +61,7 @@ extension SnapshotsMethods {
     /// - Parameters:
     ///   - snapshotId: Either the ID of an existing snapshot. This will be an integer
     ///     for a Droplet snapshot or a string for a volume snapshot.
-    public static func snapshotsGet(
+    static func snapshotsGet(
         config: ClientConfig,
         snapshotId: SnapshotsGetSnapshotId,
         requestOptions: RequestOptions? = nil
@@ -78,7 +79,7 @@ extension SnapshotsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

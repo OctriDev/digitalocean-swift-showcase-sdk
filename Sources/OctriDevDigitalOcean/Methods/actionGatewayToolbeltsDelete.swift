@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Marks the toolbelt deleted and returns its latest version with status deprecated. Its versions stay readable by
     /// explicit version until the name is reused. The name is free to reuse immediately; a new toolbelt with it starts
     /// a fresh version history. Returns 404 when the toolbelt does not exist or is already deleted.
     ///
     /// - Parameters:
     ///   - name: Toolbelt name.
-    public static func toolbeltsDelete(
+    static func toolbeltsDelete(
         config: ClientConfig,
         name: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension ActionGatewayMethods {
     ///   - perPage: Page size. Defaults to 20; values above 100 are capped at 100.
     ///   - search: Restricts providers whose ID, name, or description contains this
     ///     value, case-insensitively.
-    public static func toolbeltsListProviders(
+    static func toolbeltsListProviders(
         config: ClientConfig,
         name: String,
         version: String? = nil,
@@ -60,15 +60,15 @@ extension ActionGatewayMethods {
     ) async throws -> ListToolbeltProvidersResponse {
         try sdkValidatePattern("name", name, #"^[a-z][a-z0-9_-]{0,63}$"#)
 
-        if let version = version {
+        if let version {
             try sdkValidatePattern("version", version, #"^[0-9]+$"#)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -91,8 +91,9 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

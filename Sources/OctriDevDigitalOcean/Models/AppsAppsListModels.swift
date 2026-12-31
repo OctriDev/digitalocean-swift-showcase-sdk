@@ -20,10 +20,10 @@ public struct AppsListAlertsResponse: Codable, SdkResource {
     }
 }
 
-extension AppsListAlertsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsListAlertsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alerts = try container.sdkDecodeIfPresent(.alerts)
+        alerts = try container.sdkDecodeIfPresent(.alerts)
     }
 }
 
@@ -42,10 +42,10 @@ public struct AppsListRegionsResponse: Codable, SdkResource {
     }
 }
 
-extension AppsListRegionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsListRegionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
+        regions = try container.sdkDecodeIfPresent(.regions)
     }
 }
 
@@ -69,11 +69,11 @@ public struct AppsListInstanceSizesResponse: Codable, SdkResource {
     }
 }
 
-extension AppsListInstanceSizesResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsListInstanceSizesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.discountPercent = try container.sdkDecodeIfPresent(.discountPercent)
-        self.instanceSizes = try container.sdkDecodeIfPresent(.instanceSizes)
+        discountPercent = try container.sdkDecodeIfPresent(.discountPercent)
+        instanceSizes = try container.sdkDecodeIfPresent(.instanceSizes)
     }
 }
 

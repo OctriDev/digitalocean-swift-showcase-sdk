@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Idempotent: deleting an already-gone checkpoint still returns 200. Removes the DB row and the substrate
     /// checkpoint.
     ///
     /// - Parameters:
     ///   - sessionId: The session UUID.
     ///   - checkpointId: The checkpoint id.
-    public static func harnessDeleteSessionCheckpoint(
+    static func harnessDeleteSessionCheckpoint(
         config: ClientConfig,
         sessionId: String,
         checkpointId: String,
@@ -26,7 +26,7 @@ extension HarnessRuntimeMethods {
                 "/v2/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/checkpoints/",
-                sdkPathParameter("checkpoint_id", checkpointId)
+                sdkPathParameter("checkpoint_id", checkpointId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -39,7 +39,7 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ extension HarnessRuntimeMethods {
     /// - Parameters:
     ///   - sessionId: The session UUID.
     ///   - checkpointId: The checkpoint id.
-    public static func harnessRevertSessionCheckpoint(
+    static func harnessRevertSessionCheckpoint(
         config: ClientConfig,
         sessionId: String,
         checkpointId: String,
@@ -64,7 +64,7 @@ extension HarnessRuntimeMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/checkpoints/",
                 sdkPathParameter("checkpoint_id", checkpointId),
-                "/rollback"
+                "/rollback",
             ].joined(),
             config: config,
             decoder: .json,
@@ -80,7 +80,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

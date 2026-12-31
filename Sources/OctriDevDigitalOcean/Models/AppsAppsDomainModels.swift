@@ -57,17 +57,17 @@ public struct AppsDomain: Codable {
     }
 }
 
-extension AppsDomain {
-    public init(from decoder: Decoder) throws {
+public extension AppsDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-        self.progress = try container.sdkDecodeIfPresent(.progress)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-        self.validations = try container.sdkDecodeIfPresent(.validations)
-        self.rotateValidationRecords = try container.sdkDecodeIfPresent(.rotateValidationRecords)
-        self.certificateExpiresAt = try container.sdkDecodeIfPresent(.certificateExpiresAt)
-        if let value = self.certificateExpiresAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        progress = try container.sdkDecodeIfPresent(.progress)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        validations = try container.sdkDecodeIfPresent(.validations)
+        rotateValidationRecords = try container.sdkDecodeIfPresent(.rotateValidationRecords)
+        certificateExpiresAt = try container.sdkDecodeIfPresent(.certificateExpiresAt)
+        if let value = certificateExpiresAt {
             try sdkValidateDateTime("certificate_expires_at", sdkWireString(value))
         }
     }
@@ -87,10 +87,10 @@ public struct AppsDomainProgress: Codable {
     }
 }
 
-extension AppsDomainProgress {
-    public init(from decoder: Decoder) throws {
+public extension AppsDomainProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
+        steps = try container.sdkDecodeIfPresent(.steps)
     }
 }
 

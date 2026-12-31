@@ -38,13 +38,13 @@ public struct ApiPerTaskResultSummary: Codable {
     }
 }
 
-extension ApiPerTaskResultSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiPerTaskResultSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricSummaries = try container.sdkDecodeIfPresent(.metricSummaries)
-        self.performanceMetrics = try container.sdkDecodeIfPresent(.performanceMetrics)
-        self.promptCount = try container.sdkDecodeIfPresent(.promptCount)
-        self.taskName = try container.sdkDecodeIfPresent(.taskName)
+        metricSummaries = try container.sdkDecodeIfPresent(.metricSummaries)
+        performanceMetrics = try container.sdkDecodeIfPresent(.performanceMetrics)
+        promptCount = try container.sdkDecodeIfPresent(.promptCount)
+        taskName = try container.sdkDecodeIfPresent(.taskName)
     }
 }
 
@@ -81,13 +81,13 @@ public struct ApiPerModelResultSummary: Codable {
     }
 }
 
-extension ApiPerModelResultSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiPerModelResultSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricSummaries = try container.sdkDecodeIfPresent(.metricSummaries)
-        self.modelName = try container.sdkDecodeIfPresent(.modelName)
-        self.performanceMetrics = try container.sdkDecodeIfPresent(.performanceMetrics)
-        self.promptCount = try container.sdkDecodeIfPresent(.promptCount)
+        metricSummaries = try container.sdkDecodeIfPresent(.metricSummaries)
+        modelName = try container.sdkDecodeIfPresent(.modelName)
+        performanceMetrics = try container.sdkDecodeIfPresent(.performanceMetrics)
+        promptCount = try container.sdkDecodeIfPresent(.promptCount)
     }
 }
 
@@ -106,10 +106,10 @@ public struct ApiPerTaskResultSummaries: Codable {
     }
 }
 
-extension ApiPerTaskResultSummaries {
-    public init(from decoder: Decoder) throws {
+public extension ApiPerTaskResultSummaries {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.summaries = try container.sdkDecodeIfPresent(.summaries)
+        summaries = try container.sdkDecodeIfPresent(.summaries)
     }
 }
 
@@ -128,10 +128,10 @@ public struct ApiPerModelResultSummaries: Codable {
     }
 }
 
-extension ApiPerModelResultSummaries {
-    public init(from decoder: Decoder) throws {
+public extension ApiPerModelResultSummaries {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.summaries = try container.sdkDecodeIfPresent(.summaries)
+        summaries = try container.sdkDecodeIfPresent(.summaries)
     }
 }
 
@@ -161,11 +161,11 @@ public struct ApiPerEpochResultSummary: Codable {
     }
 }
 
-extension ApiPerEpochResultSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiPerEpochResultSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.epoch = try container.sdkDecodeIfPresent(.epoch)
-        self.overallScorePercent = try container.sdkDecodeIfPresent(.overallScorePercent)
-        self.rowsScored = try container.sdkDecodeIfPresent(.rowsScored)
+        epoch = try container.sdkDecodeIfPresent(.epoch)
+        overallScorePercent = try container.sdkDecodeIfPresent(.overallScorePercent)
+        rowsScored = try container.sdkDecodeIfPresent(.rowsScored)
     }
 }

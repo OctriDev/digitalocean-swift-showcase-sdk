@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To delete a single topic within a Kafka cluster, send a DELETE request to
     /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. A status of 204 will be given. This indicates that the request
     /// was processed successfully, but that no response body is needed.
@@ -15,7 +15,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - topicName: The name used to identify the Kafka topic.
-    public static func databasesDeleteKafkaTopic(
+    static func databasesDeleteKafkaTopic(
         config: ClientConfig,
         databaseClusterUuid: String,
         topicName: String,
@@ -29,7 +29,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/topics/",
-                sdkPathParameter("topic_name", topicName)
+                sdkPathParameter("topic_name", topicName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -40,7 +40,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sessions_create")
         let actual = try await client.actionGateway.sessionsCreate(
-                    name: "support-bot-alice",
-                    actorId: "alice",
-                    policy: example.argument("policy"),
-                    tools: ["toolbelt:search-toolbelt@1", "jira_create_issue"],
-                    config: example.argument("config"),
-                    network: example.argument("network"),
-                    insights: example.argument("network")
-                )
+            name: "support-bot-alice",
+            actorId: "alice",
+            policy: example.argument("policy"),
+            tools: ["toolbelt:search-toolbelt@1", "jira_create_issue"],
+            config: example.argument("config"),
+            network: example.argument("network"),
+            insights: example.argument("network")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("sessions_create", "400")
         await example.expectError(400) {
-        try await client.actionGateway.sessionsCreate(
-                    name: "support-bot-alice",
-                    actorId: "alice",
-                    policy: example.argument("policy"),
-                    tools: ["toolbelt:search-toolbelt@1", "jira_create_issue"],
-                    config: example.argument("config"),
-                    network: example.argument("network"),
-                    insights: example.argument("network")
-                )
+            try await client.actionGateway.sessionsCreate(
+                name: "support-bot-alice",
+                actorId: "alice",
+                policy: example.argument("policy"),
+                tools: ["toolbelt:search-toolbelt@1", "jira_create_issue"],
+                config: example.argument("config"),
+                network: example.argument("network"),
+                insights: example.argument("network")
+            )
         }
     }
 }

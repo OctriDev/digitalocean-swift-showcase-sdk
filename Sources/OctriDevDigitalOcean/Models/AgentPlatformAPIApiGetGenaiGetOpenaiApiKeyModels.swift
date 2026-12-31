@@ -20,9 +20,9 @@ public struct ApiGetOpenAIAPIKeyOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetOpenAIAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetOpenAIAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }

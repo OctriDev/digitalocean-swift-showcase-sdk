@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To update the Schema Registry configuration for a Kafka cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level`
     /// key, which is set to an object containing any database configuration parameters.
@@ -15,7 +15,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - compatibilityLevel: The compatibility level of the schema registry.
-    public static func databasesUpdateKafkaSchemaConfig(
+    static func databasesUpdateKafkaSchemaConfig(
         config: ClientConfig,
         databaseClusterUuid: String,
         compatibilityLevel: DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel,
@@ -30,7 +30,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/schema-registry/config"
+                "/schema-registry/config",
             ].joined(),
             config: config,
             body: requestBody,
@@ -42,7 +42,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - subjectName: The name of the Kafka schema subject.
-    public static func databasesGetKafkaSchemaSubjectConfig(
+    static func databasesGetKafkaSchemaSubjectConfig(
         config: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
@@ -69,7 +69,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/schema-registry/config/",
-                sdkPathParameter("subject_name", subjectName)
+                sdkPathParameter("subject_name", subjectName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -80,7 +80,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -107,6 +107,6 @@ struct DatabasesUpdateKafkaSchemaConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.compatibilityLevel, forKey: SdkCodingKey("compatibility_level"))
+        try keyedContainer.encode(compatibilityLevel, forKey: SdkCodingKey("compatibility_level"))
     }
 }

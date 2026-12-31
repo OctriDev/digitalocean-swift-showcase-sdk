@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** In order to access your
     /// container registry with the Docker client or from a Kubernetes cluster, you will need to configure
     /// authentication. The necessary JSON configuration can be retrieved by sending a GET request to
@@ -28,13 +28,13 @@ extension ContainerRegistryMethods {
     ///     access. Set this query parameter to `true` to obtain read-write credentials.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func registryGetDockerCredentials(
+    static func registryGetDockerCredentials(
         config: ClientConfig,
         expirySeconds: Int? = nil,
         readWrite: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DockerCredentials {
-        if let expirySeconds = expirySeconds {
+        if let expirySeconds {
             try validateRange("expiry_seconds", Double(expirySeconds), min: 0)
         }
 
@@ -49,7 +49,8 @@ extension ContainerRegistryMethods {
             decoder: .json,
             operationId: "registry_get_dockerCredentials",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

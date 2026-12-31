@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Runs `argv` directly in the guest (no shell). Stdout/stderr are buffered and capped at 1 MiB each; truncation is
     /// indicated via response headers when present. A non-zero exit code is still HTTP 200.
     ///
@@ -22,7 +22,7 @@ extension HarnessRuntimeMethods {
     ///     endpoint.
     ///   - timeoutSeconds: Optional timeout. Clamped server-side (default 60, maximum
     ///     240) regardless of the value sent.
-    public static func harnessPostSessionSandboxExec(
+    static func harnessPostSessionSandboxExec(
         config: ClientConfig,
         sessionId: String,
         argv: [String],
@@ -56,7 +56,7 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,9 +71,9 @@ struct HarnessPostSessionSandboxExecRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.argv, forKey: SdkCodingKey("argv"))
-        try keyedContainer.encodeIfPresent(self.workdir, forKey: SdkCodingKey("workdir"))
-        try keyedContainer.encodeIfPresent(self.stdin, forKey: SdkCodingKey("stdin"))
-        try keyedContainer.encodeIfPresent(self.timeoutSeconds, forKey: SdkCodingKey("timeout_seconds"))
+        try keyedContainer.encode(argv, forKey: SdkCodingKey("argv"))
+        try keyedContainer.encodeIfPresent(workdir, forKey: SdkCodingKey("workdir"))
+        try keyedContainer.encodeIfPresent(stdin, forKey: SdkCodingKey("stdin"))
+        try keyedContainer.encodeIfPresent(timeoutSeconds, forKey: SdkCodingKey("timeout_seconds"))
     }
 }

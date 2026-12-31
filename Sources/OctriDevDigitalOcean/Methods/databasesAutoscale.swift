@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To retrieve the autoscale configuration for an existing database cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/autoscale`. The response will be a JSON object with autoscaling configuration
     /// details.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetAutoscale(
+    static func databasesGetAutoscale(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - storage: Storage autoscaling configuration
-    public static func databasesUpdateAutoscale(
+    static func databasesUpdateAutoscale(
         config: ClientConfig,
         databaseClusterUuid: String,
         storage: DatabaseStorageAutoscaleParams? = nil,
@@ -73,7 +73,7 @@ extension DatabasesMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -85,6 +85,6 @@ struct DatabasesUpdateAutoscaleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.storage, forKey: SdkCodingKey("storage"))
+        try keyedContainer.encodeIfPresent(storage, forKey: SdkCodingKey("storage"))
     }
 }

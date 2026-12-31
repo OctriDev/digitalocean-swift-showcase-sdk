@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least
     /// one of the following attributes needs to be sent.
     ///
     /// - Parameters:
     ///   - projectId: A unique identifier for a project.
-    public static func projectsPatch(
+    static func projectsPatch(
         config: ClientConfig,
         projectId: String,
         body: ProjectRequest,
@@ -25,7 +25,7 @@ extension ProjectsMethods {
             "PATCH",
             ["/v2/projects/", sdkPathParameter("project_id", projectId)].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "projects_patch",
             options: requestOptions,
@@ -34,7 +34,7 @@ extension ProjectsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension ProjectsMethods {
     ///
     /// - Parameters:
     ///   - projectId: A unique identifier for a project.
-    public static func projectsDelete(
+    static func projectsDelete(
         config: ClientConfig,
         projectId: String,
         requestOptions: RequestOptions? = nil
@@ -67,7 +67,7 @@ extension ProjectsMethods {
                 "412": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

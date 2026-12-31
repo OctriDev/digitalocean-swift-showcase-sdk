@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_get_kubeconfig")
         let actual = try await client.kubernetes.getKubeconfig(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    expirySeconds: 300,
-                    type: example.argument("type")
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+            expirySeconds: 300,
+            type: example.argument("type")
+        )
         XCTAssertEqual(actual.count, 2000)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_get_kubeconfig", "401")
         await example.expectError(401) {
-        try await client.kubernetes.getKubeconfig(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    expirySeconds: 300,
-                    type: example.argument("type")
-                )
+            try await client.kubernetes.getKubeconfig(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                expirySeconds: 300,
+                type: example.argument("type")
+            )
         }
     }
 }

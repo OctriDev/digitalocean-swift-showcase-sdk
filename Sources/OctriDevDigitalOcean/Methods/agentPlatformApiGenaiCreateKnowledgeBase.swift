@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiCreateKnowledgeBaseOptions: Codable {
+public extension AgentPlatformApiMethods {
+    struct GenaiCreateKnowledgeBaseOptions: Codable {
         public var databaseId: String?
         public var datasources: [ApiKBDataSource]?
         public var embeddingModelUuid: String?
@@ -69,7 +69,7 @@ extension AgentPlatformApiMethods {
     ///   - size: Optional enumerated value serialized in the `size` wire field.
     ///   - tags: Tags to organize your knowledge base.
     ///   - vpcUuid: The VPC to deploy the knowledge base database in
-    public static func genaiCreateKnowledgeBase(
+    static func genaiCreateKnowledgeBase(
         config: ClientConfig,
         options: GenaiCreateKnowledgeBaseOptions,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -110,28 +110,28 @@ struct GenaiCreateKnowledgeBaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.databaseId, forKey: SdkCodingKey("database_id"))
-        try keyedContainer.encodeIfPresent(self.datasources, forKey: SdkCodingKey("datasources"))
-        try keyedContainer.encodeIfPresent(self.embeddingModelUuid, forKey: SdkCodingKey("embedding_model_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.rerankingConfig, forKey: SdkCodingKey("reranking_config"))
-        try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.vpcUuid, forKey: SdkCodingKey("vpc_uuid"))
+        try keyedContainer.encodeIfPresent(databaseId, forKey: SdkCodingKey("database_id"))
+        try keyedContainer.encodeIfPresent(datasources, forKey: SdkCodingKey("datasources"))
+        try keyedContainer.encodeIfPresent(embeddingModelUuid, forKey: SdkCodingKey("embedding_model_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(rerankingConfig, forKey: SdkCodingKey("reranking_config"))
+        try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(vpcUuid, forKey: SdkCodingKey("vpc_uuid"))
     }
 
     init(options: AgentPlatformApiMethods.GenaiCreateKnowledgeBaseOptions) {
-        self.databaseId = options.databaseId
-        self.datasources = options.datasources
-        self.embeddingModelUuid = options.embeddingModelUuid
-        self.name = options.name
-        self.projectId = options.projectId
-        self.region = options.region
-        self.rerankingConfig = options.rerankingConfig
-        self.size = options.size
-        self.tags = options.tags
-        self.vpcUuid = options.vpcUuid
+        databaseId = options.databaseId
+        datasources = options.datasources
+        embeddingModelUuid = options.embeddingModelUuid
+        name = options.name
+        projectId = options.projectId
+        region = options.region
+        rerankingConfig = options.rerankingConfig
+        size = options.size
+        tags = options.tags
+        vpcUuid = options.vpcUuid
     }
 }

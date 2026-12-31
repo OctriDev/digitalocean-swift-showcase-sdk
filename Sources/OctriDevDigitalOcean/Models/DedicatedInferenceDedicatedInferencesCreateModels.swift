@@ -24,11 +24,11 @@ public struct DedicatedInferenceProvisioning: Codable, SdkResource {
     }
 }
 
-extension DedicatedInferenceProvisioning {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceProvisioning {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dedicatedInference = try container.sdkDecodeIfPresent(.dedicatedInference)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        dedicatedInference = try container.sdkDecodeIfPresent(.dedicatedInference)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }
 
@@ -51,10 +51,10 @@ public struct DedicatedInferenceCreateRequestRequest: Codable {
     }
 }
 
-extension DedicatedInferenceCreateRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceCreateRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
+        spec = try container.sdkDecodeRequired(.spec)
+        accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
     }
 }

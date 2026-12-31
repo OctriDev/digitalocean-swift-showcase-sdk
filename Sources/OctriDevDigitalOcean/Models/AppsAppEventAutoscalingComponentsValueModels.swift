@@ -30,12 +30,12 @@ public struct AppEventAutoscalingComponentsValue: Codable {
     }
 }
 
-extension AppEventAutoscalingComponentsValue {
-    public init(from decoder: Decoder) throws {
+public extension AppEventAutoscalingComponentsValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeIfPresent(.from)
-        self.to = try container.sdkDecodeIfPresent(.to)
-        self.triggeringMetric = try container.sdkDecodeIfPresent(.triggeringMetric)
+        from = try container.sdkDecodeIfPresent(.from)
+        to = try container.sdkDecodeIfPresent(.to)
+        triggeringMetric = try container.sdkDecodeIfPresent(.triggeringMetric)
     }
 }
 
@@ -61,11 +61,11 @@ public struct AppEventAutoscaling: Codable {
     }
 }
 
-extension AppEventAutoscaling {
-    public init(from decoder: Decoder) throws {
+public extension AppEventAutoscaling {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-        self.components = try container.sdkDecodeIfPresent(.components)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        components = try container.sdkDecodeIfPresent(.components)
     }
 }
 
@@ -93,11 +93,11 @@ public struct AppRouteSpec: Codable {
     }
 }
 
-extension AppRouteSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppRouteSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.preservePathPrefix = try container.sdkDecodeIfPresent(.preservePathPrefix)
+        path = try container.sdkDecodeIfPresent(.path)
+        preservePathPrefix = try container.sdkDecodeIfPresent(.preservePathPrefix)
     }
 }
 

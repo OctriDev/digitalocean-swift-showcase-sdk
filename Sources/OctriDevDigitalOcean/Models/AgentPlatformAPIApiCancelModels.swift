@@ -20,10 +20,10 @@ public struct ApiCancelModelEvaluationRunOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCancelModelEvaluationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCancelModelEvaluationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.run = try container.sdkDecodeIfPresent(.run)
+        run = try container.sdkDecodeIfPresent(.run)
     }
 }
 
@@ -44,10 +44,10 @@ public struct ApiCancelModelEvaluationRunInputPublic: Codable {
     }
 }
 
-extension ApiCancelModelEvaluationRunInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCancelModelEvaluationRunInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
+        evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
     }
 }
 
@@ -66,10 +66,10 @@ public struct ApiCancelSimulationRunInputPublic: Codable {
     }
 }
 
-extension ApiCancelSimulationRunInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCancelSimulationRunInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runUuid = try container.sdkDecodeIfPresent(.runUuid)
+        runUuid = try container.sdkDecodeIfPresent(.runUuid)
     }
 }
 
@@ -88,10 +88,10 @@ public struct ApiCancelSimulationRunOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCancelSimulationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCancelSimulationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
+        simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
     }
 }
 
@@ -110,10 +110,10 @@ public struct ApiCancelKnowledgeBaseIndexingJobOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCancelKnowledgeBaseIndexingJobOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCancelKnowledgeBaseIndexingJobOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.job = try container.sdkDecodeIfPresent(.job)
+        job = try container.sdkDecodeIfPresent(.job)
     }
 }
 
@@ -132,9 +132,9 @@ public struct ApiCancelKnowledgeBaseIndexingJobInputPublic: Codable {
     }
 }
 
-extension ApiCancelKnowledgeBaseIndexingJobInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCancelKnowledgeBaseIndexingJobInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }

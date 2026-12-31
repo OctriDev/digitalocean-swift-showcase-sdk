@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectsMethods {
+public extension ProjectsMethods {
     /// To get your default project, send a GET request to `/v2/projects/default`.
-    public static func projectsGetDefault(
+    static func projectsGetDefault(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> DefaultProject {
@@ -25,7 +25,7 @@ extension ProjectsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension ProjectsMethods {
     ///   - environment: The environment of the project's resources.
     ///   - isDefault: If true, all resources will be added to this project if no
     ///     project is specified.
-    public static func projectsUpdateDefault(
+    static func projectsUpdateDefault(
         config: ClientConfig,
         name: String,
         description: String,
@@ -85,7 +85,7 @@ extension ProjectsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -112,10 +112,10 @@ struct ProjectsUpdateDefaultRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encode(self.purpose, forKey: SdkCodingKey("purpose"))
-        try keyedContainer.encode(self.environment, forKey: SdkCodingKey("environment"))
-        try keyedContainer.encode(self.isDefault, forKey: SdkCodingKey("is_default"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(purpose, forKey: SdkCodingKey("purpose"))
+        try keyedContainer.encode(environment, forKey: SdkCodingKey("environment"))
+        try keyedContainer.encode(isDefault, forKey: SdkCodingKey("is_default"))
     }
 }

@@ -21,10 +21,10 @@ public struct P2pOciRegistryPlugin: Codable {
     }
 }
 
-extension P2pOciRegistryPlugin {
-    public init(from decoder: Decoder) throws {
+public extension P2pOciRegistryPlugin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -43,10 +43,10 @@ public struct RdmaSharedDevPlugin: Codable {
     }
 }
 
-extension RdmaSharedDevPlugin {
-    public init(from decoder: Decoder) throws {
+public extension RdmaSharedDevPlugin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -75,12 +75,12 @@ public struct DestroyAssociatedKubernetesResources: Codable {
     }
 }
 
-extension DestroyAssociatedKubernetesResources {
-    public init(from decoder: Decoder) throws {
+public extension DestroyAssociatedKubernetesResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.loadBalancers = try container.sdkDecodeIfPresent(.loadBalancers)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
+        loadBalancers = try container.sdkDecodeIfPresent(.loadBalancers)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
     }
 }
 
@@ -100,10 +100,10 @@ public struct CorednsAutoscaler: Codable {
     }
 }
 
-extension CorednsAutoscaler {
-    public init(from decoder: Decoder) throws {
+public extension CorednsAutoscaler {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -122,10 +122,10 @@ public struct UpdatedCluster: Codable, SdkResource {
     }
 }
 
-extension UpdatedCluster {
-    public init(from decoder: Decoder) throws {
+public extension UpdatedCluster {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kubernetesCluster = try container.sdkDecodeIfPresent(.kubernetesCluster)
+        kubernetesCluster = try container.sdkDecodeIfPresent(.kubernetesCluster)
     }
 }
 
@@ -152,12 +152,12 @@ public struct User2KubernetesClusterUser: Codable {
     }
 }
 
-extension User2KubernetesClusterUser {
-    public init(from decoder: Decoder) throws {
+public extension User2KubernetesClusterUser {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.groups = try container.sdkDecodeIfPresent(.groups)
-        if let value = self.username {
+        username = try container.sdkDecodeIfPresent(.username)
+        groups = try container.sdkDecodeIfPresent(.groups)
+        if let value = username {
             try sdkValidateEmail("username", value)
         }
     }
@@ -178,10 +178,10 @@ public struct User2: Codable, SdkResource {
     }
 }
 
-extension User2 {
-    public init(from decoder: Decoder) throws {
+public extension User2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kubernetesClusterUser = try container.sdkDecodeIfPresent(.kubernetesClusterUser)
+        kubernetesClusterUser = try container.sdkDecodeIfPresent(.kubernetesClusterUser)
     }
 }
 
@@ -200,10 +200,10 @@ public struct AvailableUpgrades: Codable, SdkResource {
     }
 }
 
-extension AvailableUpgrades {
-    public init(from decoder: Decoder) throws {
+public extension AvailableUpgrades {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableUpgradeVersions = try container.sdkDecodeIfPresent(.availableUpgradeVersions)
+        availableUpgradeVersions = try container.sdkDecodeIfPresent(.availableUpgradeVersions)
     }
 }
 
@@ -222,10 +222,10 @@ public struct RoutingAgent: Codable {
     }
 }
 
-extension RoutingAgent {
-    public init(from decoder: Decoder) throws {
+public extension RoutingAgent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -250,11 +250,11 @@ public struct ControlPlaneFirewall: Codable {
     }
 }
 
-extension ControlPlaneFirewall {
-    public init(from decoder: Decoder) throws {
+public extension ControlPlaneFirewall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.allowedAddresses = try container.sdkDecodeIfPresent(.allowedAddresses)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        allowedAddresses = try container.sdkDecodeIfPresent(.allowedAddresses)
     }
 }
 
@@ -273,10 +273,10 @@ public struct NfsCsiPlugin: Codable {
     }
 }
 
-extension NfsCsiPlugin {
-    public init(from decoder: Decoder) throws {
+public extension NfsCsiPlugin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -313,14 +313,14 @@ public struct Sso: Codable {
     }
 }
 
-extension Sso {
-    public init(from decoder: Decoder) throws {
+public extension Sso {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.required = try container.sdkDecodeIfPresent(.required)
-        self.issuerUrl = try container.sdkDecodeIfPresent(.issuerUrl)
-        self.clientId = try container.sdkDecodeIfPresent(.clientId)
-        if let value = self.issuerUrl {
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        required = try container.sdkDecodeIfPresent(.required)
+        issuerUrl = try container.sdkDecodeIfPresent(.issuerUrl)
+        clientId = try container.sdkDecodeIfPresent(.clientId)
+        if let value = issuerUrl {
             try sdkValidateUri("issuer_url", value)
         }
     }
@@ -394,19 +394,19 @@ public struct Credentials: Codable, SdkResource {
     }
 }
 
-extension Credentials {
-    public init(from decoder: Decoder) throws {
+public extension Credentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.server = try container.sdkDecodeIfPresent(.server)
-        self.certificateAuthorityData = try container.sdkDecodeIfPresent(.certificateAuthorityData)
-        self.clientCertificateData = try container.sdkDecodeIfPresent(.clientCertificateData)
-        self.clientKeyData = try container.sdkDecodeIfPresent(.clientKeyData)
-        self.token = try container.sdkDecodeIfPresent(.token)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.server {
+        server = try container.sdkDecodeIfPresent(.server)
+        certificateAuthorityData = try container.sdkDecodeIfPresent(.certificateAuthorityData)
+        clientCertificateData = try container.sdkDecodeIfPresent(.clientCertificateData)
+        clientKeyData = try container.sdkDecodeIfPresent(.clientKeyData)
+        token = try container.sdkDecodeIfPresent(.token)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = server {
             try sdkValidateUri("server", value)
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }

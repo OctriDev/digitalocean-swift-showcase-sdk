@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_scenario_sets")
         let actual = try await client.agentPlatformApi.genaiListScenarioSets(
-                    page: 1,
-                    perPage: 1,
-                    statuses: example.argument("statuses"),
-                    sourceKinds: example.argument("sourceKinds"),
-                    search: "example string",
-                    sortBy: example.argument("sortBy"),
-                    sortDirection: example.argument("sortDirection")
-                )
+            page: 1,
+            perPage: 1,
+            statuses: example.argument("statuses"),
+            sourceKinds: example.argument("sourceKinds"),
+            search: "example string",
+            sortBy: example.argument("sortBy"),
+            sortDirection: example.argument("sortDirection")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_scenario_sets", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListScenarioSets(
-                    page: 1,
-                    perPage: 1,
-                    statuses: example.argument("statuses"),
-                    sourceKinds: example.argument("sourceKinds"),
-                    search: "example string",
-                    sortBy: example.argument("sortBy"),
-                    sortDirection: example.argument("sortDirection")
-                )
+            try await client.agentPlatformApi.genaiListScenarioSets(
+                page: 1,
+                perPage: 1,
+                statuses: example.argument("statuses"),
+                sourceKinds: example.argument("sourceKinds"),
+                search: "example string",
+                sortBy: example.argument("sortBy"),
+                sortDirection: example.argument("sortDirection")
+            )
         }
     }
 }

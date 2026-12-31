@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To delete a notification channel, send a DELETE request to `/v2/insights/notification-channels/{id}`. Deleting a
     /// channel that is still referenced by one or more alert rules returns `409 Conflict`.
     ///
     /// - Parameters:
     ///   - id: A unique identifier for a notification channel.
-    public static func insightsDeleteNotificationChannel(
+    static func insightsDeleteNotificationChannel(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension InsightsMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

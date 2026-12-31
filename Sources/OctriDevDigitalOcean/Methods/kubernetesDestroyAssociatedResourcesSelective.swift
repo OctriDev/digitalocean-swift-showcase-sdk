@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE request to
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The JSON body of the
     /// request should include `load_balancers`, `volumes`, or `volume_snapshots` keys each set to an array of IDs for
@@ -23,7 +23,7 @@ extension KubernetesMethods {
     ///     cluster.
     ///   - volumeSnapshots: A list of IDs for associated volume snapshots to destroy
     ///     along with the cluster.
-    public static func kubernetesDestroyAssociatedResourcesSelective(
+    static func kubernetesDestroyAssociatedResourcesSelective(
         config: ClientConfig,
         clusterId: String,
         loadBalancers: [String]? = nil,
@@ -44,7 +44,7 @@ extension KubernetesMethods {
             [
                 "/v2/kubernetes/clusters/",
                 sdkPathParameter("cluster_id", clusterId),
-                "/destroy_with_associated_resources/selective"
+                "/destroy_with_associated_resources/selective",
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,7 +56,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -68,7 +68,7 @@ extension KubernetesMethods {
     ///
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
-    public static func kubernetesDestroyAssociatedResourcesDangerous(
+    static func kubernetesDestroyAssociatedResourcesDangerous(
         config: ClientConfig,
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -80,7 +80,7 @@ extension KubernetesMethods {
             [
                 "/v2/kubernetes/clusters/",
                 sdkPathParameter("cluster_id", clusterId),
-                "/destroy_with_associated_resources/dangerous"
+                "/destroy_with_associated_resources/dangerous",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -91,7 +91,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -105,8 +105,8 @@ struct KubernetesDestroyAssociatedResourcesSelectiveRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.loadBalancers, forKey: SdkCodingKey("load_balancers"))
-        try keyedContainer.encodeIfPresent(self.volumes, forKey: SdkCodingKey("volumes"))
-        try keyedContainer.encodeIfPresent(self.volumeSnapshots, forKey: SdkCodingKey("volume_snapshots"))
+        try keyedContainer.encodeIfPresent(loadBalancers, forKey: SdkCodingKey("load_balancers"))
+        try keyedContainer.encodeIfPresent(volumes, forKey: SdkCodingKey("volumes"))
+        try keyedContainer.encodeIfPresent(volumeSnapshots, forKey: SdkCodingKey("volume_snapshots"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
     ///
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - autoscalePoolId: A unique identifier for an autoscale pool.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDropletAutoscaleTargetCpuUtilization(
+    static func monitoringGetDropletAutoscaleTargetCpuUtilization(
         config: ClientConfig,
         autoscalePoolId: String,
         start: String,
@@ -34,7 +34,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_droplet_autoscale_target_cpu_utilization",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension MonitoringMethods {
     ///   - autoscalePoolId: A unique identifier for an autoscale pool.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDropletAutoscaleCurrentMemoryUtilization(
+    static func monitoringGetDropletAutoscaleCurrentMemoryUtilization(
         config: ClientConfig,
         autoscalePoolId: String,
         start: String,
@@ -64,7 +65,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_droplet_autoscale_current_memory_utilization",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

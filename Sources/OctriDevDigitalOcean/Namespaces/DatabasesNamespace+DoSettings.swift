@@ -7,33 +7,37 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
-    public func getDoSettings(
+public extension DatabasesNamespace {
+    /// To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
+    func getDoSettings(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DoSettingsResponse {
-        return try await DatabasesMethods.databasesGetDoSettings(
+        try await DatabasesMethods.databasesGetDoSettings(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To update the DigitalOcean-specific settings for a database cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/do_settings`. Currently, the only supported setting is `service_cnames`, which allows
-/// you to specify custom DNS names (CNAMEs) to be included in the TLS certificate Subject Alternative Names (SANs) for
-/// the database cluster nodes. This enables TLS verification when connecting via a custom hostname. After updating, the
-/// database nodes will be replaced to apply the new certificate. This process is performed as a rolling replacement and
-/// does not cause downtime. To clear all custom CNAMEs, send an empty array or omit the field.
+    /// To update the DigitalOcean-specific settings for a database cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/do_settings`. Currently, the only supported setting is `service_cnames`, which
+    /// allows
+    /// you to specify custom DNS names (CNAMEs) to be included in the TLS certificate Subject Alternative Names (SANs)
+    /// for
+    /// the database cluster nodes. This enables TLS verification when connecting via a custom hostname. After updating,
+    /// the
+    /// database nodes will be replaced to apply the new certificate. This process is performed as a rolling replacement
+    /// and
+    /// does not cause downtime. To clear all custom CNAMEs, send an empty array or omit the field.
     @discardableResult
-    public func updateDoSettings(
+    func updateDoSettings(
         databaseClusterUuid: String,
         doSettings: DoSettings,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateDoSettings(
+        try await DatabasesMethods.databasesUpdateDoSettings(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             doSettings: doSettings,

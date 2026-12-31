@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BlockStorageMethods {
+public extension BlockStorageMethods {
     /// Block storage volumes may also be deleted by name by sending a DELETE request with the volume's **name** and the
     /// **region slug** for the region it is located in as query parameters to
     /// `/v2/volumes?name=$VOLUME_NAME&region=nyc1`. No response body will be sent back, but the response code will
@@ -18,7 +18,7 @@ extension BlockStorageMethods {
     ///   - name: The block storage volume's name.
     ///   - region: The slug identifier for the region where the resource is
     ///     available.
-    public static func volumesDeleteByName(
+    static func volumesDeleteByName(
         config: ClientConfig,
         name: String? = nil,
         region: RegionSlug? = nil,
@@ -40,8 +40,9 @@ extension BlockStorageMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -50,7 +51,7 @@ extension BlockStorageMethods {
     ///
     /// - Parameters:
     ///   - snapshotId: The unique identifier for the snapshot.
-    public static func volumeSnapshotsGetById(
+    static func volumeSnapshotsGetById(
         config: ClientConfig,
         snapshotId: String,
         requestOptions: RequestOptions? = nil
@@ -67,7 +68,7 @@ extension BlockStorageMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,7 +80,7 @@ extension BlockStorageMethods {
     ///
     /// - Parameters:
     ///   - snapshotId: The unique identifier for the snapshot.
-    public static func volumeSnapshotsDeleteById(
+    static func volumeSnapshotsDeleteById(
         config: ClientConfig,
         snapshotId: String,
         requestOptions: RequestOptions? = nil
@@ -96,7 +97,7 @@ extension BlockStorageMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

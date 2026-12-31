@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To integrate the container registry with Kubernetes clusters, send a POST request to `/v2/kubernetes/registry`.
     ///
     /// - Parameters:
     ///   - clusterUuids: An array containing the UUIDs of Kubernetes clusters.
-    public static func kubernetesAddRegistry(
+    static func kubernetesAddRegistry(
         config: ClientConfig,
         clusterUuids: [String]? = nil,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension KubernetesMethods {
     ///
     /// - Parameters:
     ///   - clusterUuids: An array containing the UUIDs of Kubernetes clusters.
-    public static func kubernetesRemoveRegistry(
+    static func kubernetesRemoveRegistry(
         config: ClientConfig,
         clusterUuids: [String]? = nil,
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ struct KubernetesAddRegistryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
+        try keyedContainer.encodeIfPresent(clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
     }
 }
 
@@ -71,6 +71,6 @@ struct KubernetesRemoveRegistryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
+        try keyedContainer.encodeIfPresent(clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
     }
 }

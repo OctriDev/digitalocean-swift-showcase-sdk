@@ -44,23 +44,23 @@ public struct Session2: Codable {
         self.startedAt = startedAt
         self.durationSeconds = durationSeconds
         self.signalCount = signalCount
-            try sdkValidateUuid("session_id", self.sessionId)
+        try sdkValidateUuid("session_id", self.sessionId)
         if let value = self.startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }
 }
 
-extension Session2 {
-    public init(from decoder: Decoder) throws {
+public extension Session2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionId = try container.sdkDecodeRequired(.sessionId)
-        self.totalTurns = try container.sdkDecodeIfPresent(.totalTurns)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.durationSeconds = try container.sdkDecodeIfPresent(.durationSeconds)
-        self.signalCount = try container.sdkDecodeIfPresent(.signalCount)
-            try sdkValidateUuid("session_id", self.sessionId)
-        if let value = self.startedAt {
+        sessionId = try container.sdkDecodeRequired(.sessionId)
+        totalTurns = try container.sdkDecodeIfPresent(.totalTurns)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        durationSeconds = try container.sdkDecodeIfPresent(.durationSeconds)
+        signalCount = try container.sdkDecodeIfPresent(.signalCount)
+        try sdkValidateUuid("session_id", sessionId)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }
@@ -86,11 +86,11 @@ public struct ListSessionsResponseResponseEdgesItem: Codable {
     }
 }
 
-extension ListSessionsResponseResponseEdgesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListSessionsResponseResponseEdgesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cursor = try container.sdkDecodeIfPresent(.cursor)
-        self.node = try container.sdkDecodeIfPresent(.node)
+        cursor = try container.sdkDecodeIfPresent(.cursor)
+        node = try container.sdkDecodeIfPresent(.node)
     }
 }
 
@@ -116,11 +116,11 @@ public struct ListSessionsResponseResponse: Codable, SdkResource {
     }
 }
 
-extension ListSessionsResponseResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListSessionsResponseResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.edges = try container.sdkDecodeIfPresent(.edges)
-        self.pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
+        edges = try container.sdkDecodeIfPresent(.edges)
+        pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
     }
 }
 
@@ -138,9 +138,9 @@ public struct ListSessionsResponseResponsePageInfo: Codable {
     }
 }
 
-extension ListSessionsResponseResponsePageInfo {
-    public init(from decoder: Decoder) throws {
+public extension ListSessionsResponseResponsePageInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
+        hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
     }
 }

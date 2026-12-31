@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_create_session_workspace_part_upload_urls")
         let actual = try await client.harnessRuntime.harnessCreateSessionWorkspacePartUploadUrls(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    transferId: "tr_example",
-                    partNumbers: [1]
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            transferId: "tr_example",
+            partNumbers: [1]
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_create_session_workspace_part_upload_urls", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessCreateSessionWorkspacePartUploadUrls(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    transferId: "tr_example",
-                    partNumbers: [1]
-                )
+            try await client.harnessRuntime.harnessCreateSessionWorkspacePartUploadUrls(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                transferId: "tr_example",
+                partNumbers: [1]
+            )
         }
     }
 }

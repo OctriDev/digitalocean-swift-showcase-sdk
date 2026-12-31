@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainsMethods {
+public extension DomainsMethods {
     /// To get details about a specific domain, send a GET request to `/v2/domains/$DOMAIN_NAME`.
     ///
     /// - Parameters:
     ///   - domainName: The name of the domain itself.
-    public static func domainsGet(
+    static func domainsGet(
         config: ClientConfig,
         domainName: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension DomainsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -39,7 +39,7 @@ extension DomainsMethods {
     ///
     /// - Parameters:
     ///   - domainName: The name of the domain itself.
-    public static func domainsDelete(
+    static func domainsDelete(
         config: ClientConfig,
         domainName: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension DomainsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

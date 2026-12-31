@@ -9,23 +9,23 @@ import Foundation
 
 public enum SecurityMethods {}
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// To list all CSPM scans, send a GET request to `/v2/security/scans`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func securityListScans(
+    static func securityListScans(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Scans {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -45,13 +45,14 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
     /// To create a CSPM scan, send a POST request to `/v2/security/scans`.
-    public static func securityCreateScan(
+    static func securityCreateScan(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ScanResponse {
@@ -68,7 +69,7 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -82,7 +83,7 @@ extension SecurityMethods {
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
     ///   - type: The finding type to include.
-    public static func securityGetScan(
+    static func securityGetScan(
         config: ClientConfig,
         scanId: String,
         severity: SecurityGetScanSeverity? = nil,
@@ -93,11 +94,11 @@ extension SecurityMethods {
     ) async throws -> ScanResponse {
         try sdkValidateUuid("scan_id", scanId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -119,8 +120,9 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

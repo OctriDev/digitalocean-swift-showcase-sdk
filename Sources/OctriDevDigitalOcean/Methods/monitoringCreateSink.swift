@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the resources identified
     /// in `resources` to the specified pre-existing destination.
     ///
     /// - Parameters:
     ///   - destinationUuid: A unique identifier for an already-existing destination.
     ///   - resources: List of resources identified by their URNs.
-    public static func monitoringCreateSink(
+    static func monitoringCreateSink(
         config: ClientConfig,
         destinationUuid: String? = nil,
         resources: [SinkResource]? = nil,
@@ -35,7 +35,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -45,17 +45,18 @@ extension MonitoringMethods {
     ///
     /// - Parameters:
     ///   - resourceId: A unique URN for a resource.
-    public static func monitoringListSinks(
+    static func monitoringListSinks(
         config: ClientConfig,
         resourceId: Urn? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSinks {
-        if let resourceId = resourceId {
+        if let resourceId {
             try sdkValidatePattern(
                 "resource_id",
                 resourceId,
                 #"^do:(dbaas|domain|droplet|floatingip|loadbalancer|space|volume|kubernetes|vpc):."#
-            + #"*"#)
+                    + #"*"#
+            )
         }
 
         let responseEnvelope: SdkResponse<ListSinks> = try await sdkRequest(
@@ -73,8 +74,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -83,7 +85,7 @@ extension MonitoringMethods {
     ///
     /// - Parameters:
     ///   - sinkUuid: A unique identifier for a sink.
-    public static func monitoringGetSink(
+    static func monitoringGetSink(
         config: ClientConfig,
         sinkUuid: String,
         requestOptions: RequestOptions? = nil
@@ -100,7 +102,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -113,7 +115,7 @@ struct MonitoringCreateSinkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.destinationUuid, forKey: SdkCodingKey("destination_uuid"))
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(destinationUuid, forKey: SdkCodingKey("destination_uuid"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
     }
 }

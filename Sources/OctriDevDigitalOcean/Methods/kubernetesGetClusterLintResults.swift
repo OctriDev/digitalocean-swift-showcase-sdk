@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To request clusterlint diagnostics for your cluster, send a GET request to
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is provided, then the
     /// diagnostics for the specific run is fetched. By default, the latest results are shown. To find out how to
@@ -17,7 +17,7 @@ extension KubernetesMethods {
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
     ///   - runId: Specifies the clusterlint run whose results will be retrieved.
-    public static func kubernetesGetClusterLintResults(
+    static func kubernetesGetClusterLintResults(
         config: ClientConfig,
         clusterId: String,
         runId: String? = nil,
@@ -25,7 +25,7 @@ extension KubernetesMethods {
     ) async throws -> ClusterlintResults {
         try sdkValidateUuid("cluster_id", clusterId)
 
-        if let runId = runId {
+        if let runId {
             try sdkValidateUuid("run_id", runId)
         }
 
@@ -44,8 +44,9 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension KubernetesMethods {
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
     ///   - since: A timestamp used to return status messages emitted since the
     ///     specified time. The timestamp should be in ISO8601 format.
-    public static func kubernetesGetStatusMessages(
+    static func kubernetesGetStatusMessages(
         config: ClientConfig,
         clusterId: String,
         since: Date? = nil,
@@ -65,7 +66,7 @@ extension KubernetesMethods {
     ) async throws -> StatusMessagesResponse {
         try sdkValidateUuid("cluster_id", clusterId)
 
-        if let since = since {
+        if let since {
             try sdkValidateDateTime("since", since)
         }
 
@@ -84,8 +85,9 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

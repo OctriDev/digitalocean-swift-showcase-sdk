@@ -7,28 +7,29 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayNamespace {
-/// Returns the per-minute limits set for the actor and the limits in effect, each the lower of your team's limit and
-/// the actor's override. Returns 404 when the actor has no sessions, connections, or limit overrides.
-    public func actorLimitsGet(
+public extension ActionGatewayNamespace {
+    /// Returns the per-minute limits set for the actor and the limits in effect, each the lower of your team's limit
+    /// and
+    /// the actor's override. Returns 404 when the actor has no sessions, connections, or limit overrides.
+    func actorLimitsGet(
         actorId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetActorLimitsResponse {
-        return try await ActionGatewayMethods.actorLimitsGet(
+        try await ActionGatewayMethods.actorLimitsGet(
             config: config,
             actorId: actorId,
             requestOptions: requestOptions
         )
     }
 
-/// Removes the actor's overrides for the listed categories, which then follow your team's limits again. Clearing a
-/// category without an override succeeds.
-    public func actorLimitsDelete(
+    /// Removes the actor's overrides for the listed categories, which then follow your team's limits again. Clearing a
+    /// category without an override succeeds.
+    func actorLimitsDelete(
         actorId: String,
         categories: [LimitCategory],
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await ActionGatewayMethods.actorLimitsDelete(
+        try await ActionGatewayMethods.actorLimitsDelete(
             config: config,
             actorId: actorId,
             categories: categories,
@@ -36,15 +37,17 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may not exceed your team's
-/// current limit for the category (400 otherwise), and 0 blocks every call in the category. The actor does not need to
-/// exist yet.
-    public func actorLimitsUpdate(
+    /// Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may not exceed your
+    /// team's
+    /// current limit for the category (400 otherwise), and 0 blocks every call in the category. The actor does not need
+    /// to
+    /// exist yet.
+    func actorLimitsUpdate(
         actorId: String,
         overrides: [LimitOverride],
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await ActionGatewayMethods.actorLimitsUpdate(
+        try await ActionGatewayMethods.actorLimitsUpdate(
             config: config,
             actorId: actorId,
             overrides: overrides,

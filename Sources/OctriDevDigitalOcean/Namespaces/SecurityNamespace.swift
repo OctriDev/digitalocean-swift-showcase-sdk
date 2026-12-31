@@ -13,13 +13,13 @@ public class SecurityNamespace {
         self.config = config
     }
 
-/// To list all CSPM scans, send a GET request to `/v2/security/scans`.
+    /// To list all CSPM scans, send a GET request to `/v2/security/scans`.
     public func listScans(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Scans {
-        return try await SecurityMethods.securityListScans(
+        try await SecurityMethods.securityListScans(
             config: config,
             perPage: perPage,
             page: page,
@@ -27,12 +27,12 @@ public class SecurityNamespace {
         )
     }
 
-/// To create a CSPM scan, send a POST request to `/v2/security/scans`.
+    /// To create a CSPM scan, send a POST request to `/v2/security/scans`.
     public func createScan(requestOptions: RequestOptions? = nil) async throws -> ScanResponse {
-        return try await SecurityMethods.securityCreateScan(config: config, requestOptions: requestOptions)
+        try await SecurityMethods.securityCreateScan(config: config, requestOptions: requestOptions)
     }
 
-/// To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`.
+    /// To get a CSPM scan by ID, send a GET request to `/v2/security/scans/{scan_id}`.
     public func getScan(
         scanId: String,
         severity: SecurityGetScanSeverity? = nil,
@@ -41,7 +41,7 @@ public class SecurityNamespace {
         type: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ScanResponse {
-        return try await SecurityMethods.securityGetScan(
+        try await SecurityMethods.securityGetScan(
             config: config,
             scanId: scanId,
             severity: severity,
@@ -52,7 +52,7 @@ public class SecurityNamespace {
         )
     }
 
-/// To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`.
+    /// To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`.
     public func getLatestScan(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -60,7 +60,7 @@ public class SecurityNamespace {
         type: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ScanResponse {
-        return try await SecurityMethods.securityGetLatestScan(
+        try await SecurityMethods.securityGetLatestScan(
             config: config,
             perPage: perPage,
             page: page,
@@ -70,22 +70,23 @@ public class SecurityNamespace {
         )
     }
 
-/// To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules` to create a new scan
-/// rule.
+    /// To mark a scan finding as a false positive, send a POST request to `/v2/security/scans/rules` to create a new
+    /// scan
+    /// rule.
     @discardableResult
     public func createScanRule(
         resource: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SecurityMethods.securityCreateScanRule(
+        try await SecurityMethods.securityCreateScanRule(
             config: config,
             resource: resource,
             requestOptions: requestOptions
         )
     }
 
-/// To get affected resources for a scan finding, send a GET request to
-/// `/v2/security/scans/{scan_id}/findings/{finding_uuid}/affected_resources`.
+    /// To get affected resources for a scan finding, send a GET request to
+    /// `/v2/security/scans/{scan_id}/findings/{finding_uuid}/affected_resources`.
     public func listScanFindingAffectedResources(
         scanId: String,
         findingUuid: String,
@@ -93,7 +94,7 @@ public class SecurityNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AffectedResources {
-        return try await SecurityMethods.securityListScanFindingAffectedResources(
+        try await SecurityMethods.securityListScanFindingAffectedResources(
             config: config,
             scanId: scanId,
             findingUuid: findingUuid,
@@ -103,13 +104,13 @@ public class SecurityNamespace {
         )
     }
 
-/// To list CSPM scan settings, send a GET request to `/v2/security/settings`.
+    /// To list CSPM scan settings, send a GET request to `/v2/security/settings`.
     public func listSettings(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Settings {
-        return try await SecurityMethods.securityListSettings(
+        try await SecurityMethods.securityListSettings(
             config: config,
             perPage: perPage,
             page: page,
@@ -117,12 +118,12 @@ public class SecurityNamespace {
         )
     }
 
-/// To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`.
+    /// To update CSPM plan coverage, send a PUT request to `/v2/security/settings/plan`.
     public func updateSettingsPlan(
         tierCoverage: [String: SecurityUpdateSettingsPlanRequestBodyTierCoverageValue]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TierCoverage {
-        return try await SecurityMethods.securityUpdateSettingsPlan(
+        try await SecurityMethods.securityUpdateSettingsPlan(
             config: config,
             tierCoverage: tierCoverage,
             requestOptions: requestOptions
@@ -130,14 +131,14 @@ public class SecurityNamespace {
     }
 }
 
-extension SecurityNamespace {
-/// To suppress scan findings, send a POST request to `/v2/security/settings/suppressions`.
-    public func createSuppression(
+public extension SecurityNamespace {
+    /// To suppress scan findings, send a POST request to `/v2/security/settings/suppressions`.
+    func createSuppression(
         ruleUuid: String? = nil,
         resources: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SuppressedResourceRoot {
-        return try await SecurityMethods.securityCreateSuppression(
+        try await SecurityMethods.securityCreateSuppression(
             config: config,
             ruleUuid: ruleUuid,
             resources: resources,
@@ -145,13 +146,13 @@ extension SecurityNamespace {
         )
     }
 
-/// To remove a suppression, send a DELETE request to `/v2/security/settings/suppressions/{suppression_uuid}`.
+    /// To remove a suppression, send a DELETE request to `/v2/security/settings/suppressions/{suppression_uuid}`.
     @discardableResult
-    public func deleteSuppression(
+    func deleteSuppression(
         suppressionUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SecurityMethods.securityDeleteSuppression(
+        try await SecurityMethods.securityDeleteSuppression(
             config: config,
             suppressionUuid: suppressionUuid,
             requestOptions: requestOptions

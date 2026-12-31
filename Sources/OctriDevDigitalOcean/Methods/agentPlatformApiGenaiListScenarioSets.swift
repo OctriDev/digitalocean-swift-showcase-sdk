@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
     ///
     /// - Parameters:
@@ -36,7 +36,7 @@ extension AgentPlatformApiMethods {
     ///     SCENARIO_SET_SORT_FIELD_SCENARIO_COUNT: Sort by scenario_count. -
     ///     SCENARIO_SET_SORT_FIELD_UPDATED_AT: Sort by last update date.
     ///   - sortDirection: Sort direction. Defaults to descending when unspecified.
-    public static func genaiListScenarioSets(
+    static func genaiListScenarioSets(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -68,8 +68,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

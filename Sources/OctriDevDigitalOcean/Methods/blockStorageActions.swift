@@ -9,7 +9,7 @@ import Foundation
 
 public enum BlockStorageActionsMethods {}
 
-extension BlockStorageActionsMethods {
+public extension BlockStorageActionsMethods {
     /// Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or
     /// `detach` and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to
     /// paginate the results.
@@ -32,18 +32,18 @@ extension BlockStorageActionsMethods {
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func volumeActionsPost(
+    static func volumeActionsPost(
         config: ClientConfig,
         body: VolumeActionsPostRequestBody,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActionResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -55,7 +55,7 @@ extension BlockStorageActionsMethods {
                 SdkQueryParameter("per_page", value: perPage),
                 SdkQueryParameter("page", value: page),
             ],
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "volumeActions_post",
             options: requestOptions,
@@ -64,8 +64,9 @@ extension BlockStorageActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -76,7 +77,7 @@ extension BlockStorageActionsMethods {
     ///   - volumeId: The ID of the block storage volume.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func volumeActionsList(
+    static func volumeActionsList(
         config: ClientConfig,
         volumeId: String,
         perPage: Int? = nil,
@@ -85,11 +86,11 @@ extension BlockStorageActionsMethods {
     ) async throws -> VolumeActions {
         try sdkValidateUuid("volume_id", volumeId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -109,8 +110,9 @@ extension BlockStorageActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To retrieve a single episode, send a GET request to
     /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}`.
     ///
     /// - Parameters:
     ///   - runUuid: UUID of the run the episode belongs to.
     ///   - episodeUuid: UUID of the episode.
-    public static func genaiGetSimulationEpisode(
+    static func genaiGetSimulationEpisode(
         config: ClientConfig,
         runUuid: String,
         episodeUuid: String,
@@ -26,7 +26,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/simulation_runs/",
                 sdkPathParameter("run_uuid", runUuid),
                 "/episodes/",
-                sdkPathParameter("episode_uuid", episodeUuid)
+                sdkPathParameter("episode_uuid", episodeUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -37,7 +37,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - runUuid: UUID of the run the episode belongs to.
     ///   - episodeUuid: UUID of the episode.
-    public static func genaiGetSimulationEpisodeTrajectory(
+    static func genaiGetSimulationEpisodeTrajectory(
         config: ClientConfig,
         runUuid: String,
         episodeUuid: String,
@@ -63,7 +63,7 @@ extension AgentPlatformApiMethods {
                 sdkPathParameter("run_uuid", runUuid),
                 "/episodes/",
                 sdkPathParameter("episode_uuid", episodeUuid),
-                "/trajectory"
+                "/trajectory",
             ].joined(),
             config: config,
             decoder: .json,
@@ -74,7 +74,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -86,7 +86,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - runUuid: UUID of the run the episode belongs to.
     ///   - episodeUuid: UUID of the episode.
-    public static func genaiGetSimulationEpisodeTrajectoryUrl(
+    static func genaiGetSimulationEpisodeTrajectoryUrl(
         config: ClientConfig,
         runUuid: String,
         episodeUuid: String,
@@ -99,7 +99,7 @@ extension AgentPlatformApiMethods {
                 sdkPathParameter("run_uuid", runUuid),
                 "/episodes/",
                 sdkPathParameter("episode_uuid", episodeUuid),
-                "/trajectory_url"
+                "/trajectory_url",
             ].joined(),
             config: config,
             decoder: .json,
@@ -110,7 +110,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

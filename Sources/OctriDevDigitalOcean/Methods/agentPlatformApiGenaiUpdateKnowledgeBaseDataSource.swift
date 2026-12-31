@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Replaces the chunking configuration for a data source in a knowledge base. Supply `chunking_algorithm` and
     /// `chunking_options` to configure how the source is divided for indexing. Use the path identifiers to select the
     /// knowledge base and data source to update.
@@ -24,7 +24,7 @@ extension AgentPlatformApiMethods {
     ///     `chunking_options` wire field.
     ///   - dataSourceUuid2: Data Source ID (Path Parameter)
     ///   - knowledgeBaseUuid2: Knowledge Base ID (Path Parameter)
-    public static func genaiUpdateKnowledgeBaseDataSource(
+    static func genaiUpdateKnowledgeBaseDataSource(
         config: ClientConfig,
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
@@ -47,7 +47,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/knowledge_bases/",
                 sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
                 "/data_sources/",
-                sdkPathParameter("data_source_uuid", dataSourceUuid)
+                sdkPathParameter("data_source_uuid", dataSourceUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -59,7 +59,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -74,9 +74,9 @@ struct GenaiUpdateKnowledgeBaseDataSourceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.chunkingAlgorithm, forKey: SdkCodingKey("chunking_algorithm"))
-        try keyedContainer.encodeIfPresent(self.chunkingOptions, forKey: SdkCodingKey("chunking_options"))
-        try keyedContainer.encodeIfPresent(self.dataSourceUuid2, forKey: SdkCodingKey("data_source_uuid"))
-        try keyedContainer.encodeIfPresent(self.knowledgeBaseUuid2, forKey: SdkCodingKey("knowledge_base_uuid"))
+        try keyedContainer.encodeIfPresent(chunkingAlgorithm, forKey: SdkCodingKey("chunking_algorithm"))
+        try keyedContainer.encodeIfPresent(chunkingOptions, forKey: SdkCodingKey("chunking_options"))
+        try keyedContainer.encodeIfPresent(dataSourceUuid2, forKey: SdkCodingKey("data_source_uuid"))
+        try keyedContainer.encodeIfPresent(knowledgeBaseUuid2, forKey: SdkCodingKey("knowledge_base_uuid"))
     }
 }

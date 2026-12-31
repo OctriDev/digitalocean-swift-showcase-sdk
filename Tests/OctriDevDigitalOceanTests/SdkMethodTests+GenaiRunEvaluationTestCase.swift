@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_run_evaluation_test_case")
         let actual = try await client.agentPlatformApi.genaiRunEvaluationTestCase(
-                    agentDeploymentNames: ["example string"],
-                    agentUuids: ["example string"],
-                    runName: "Evaluation Run Name",
-                    testCaseUuid: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            agentDeploymentNames: ["example string"],
+            agentUuids: ["example string"],
+            runName: "Evaluation Run Name",
+            testCaseUuid: "\"12345678-1234-1234-1234-123456789012\""
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_run_evaluation_test_case", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiRunEvaluationTestCase(
-                    agentDeploymentNames: ["example string"],
-                    agentUuids: ["example string"],
-                    runName: "Evaluation Run Name",
-                    testCaseUuid: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            try await client.agentPlatformApi.genaiRunEvaluationTestCase(
+                agentDeploymentNames: ["example string"],
+                agentUuids: ["example string"],
+                runName: "Evaluation Run Name",
+                testCaseUuid: "\"12345678-1234-1234-1234-123456789012\""
+            )
         }
     }
 }

@@ -31,11 +31,11 @@ public struct VectordbGetRestoreStatusResponse: Codable, SdkResource {
     }
 }
 
-extension VectordbGetRestoreStatusResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbGetRestoreStatusResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backupId = try container.sdkDecodeIfPresent(.backupId)
+        backupId = try container.sdkDecodeIfPresent(.backupId)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }

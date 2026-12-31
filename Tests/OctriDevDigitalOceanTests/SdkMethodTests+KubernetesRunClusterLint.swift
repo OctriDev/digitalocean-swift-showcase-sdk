@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_run_clusterLint")
         let actual = try await client.kubernetes.runClusterLint(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    includeGroups: ["basic", "doks", "security"],
-                    includeChecks: ["bare-pods", "resource-requirements"],
-                    excludeGroups: ["workload-health"],
-                    excludeChecks: ["default-namespace"]
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+            includeGroups: ["basic", "doks", "security"],
+            includeChecks: ["bare-pods", "resource-requirements"],
+            excludeGroups: ["workload-health"],
+            excludeChecks: ["default-namespace"]
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_run_clusterLint", "401")
         await example.expectError(401) {
-        try await client.kubernetes.runClusterLint(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    includeGroups: ["basic", "doks", "security"],
-                    includeChecks: ["bare-pods", "resource-requirements"],
-                    excludeGroups: ["workload-health"],
-                    excludeChecks: ["default-namespace"]
-                )
+            try await client.kubernetes.runClusterLint(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                includeGroups: ["basic", "doks", "security"],
+                includeChecks: ["bare-pods", "resource-requirements"],
+                excludeGroups: ["workload-health"],
+                excludeChecks: ["default-namespace"]
+            )
         }
     }
 }

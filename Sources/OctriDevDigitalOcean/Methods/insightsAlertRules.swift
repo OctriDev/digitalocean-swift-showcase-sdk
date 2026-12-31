@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`. Results are paginated
     /// with `page` and `per_page` (default `20`, maximum `200`). Optionally filter by `resource_urn`.
     ///
@@ -16,18 +16,18 @@ extension InsightsMethods {
     ///   - perPage: Number of items returned per page
     ///   - resourceUrn: Optional filter. When set, only resources associated with
     ///     this resource URN are returned.
-    public static func insightsListAlertRules(
+    static func insightsListAlertRules(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         resourceUrn: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InsightsListAlertRulesResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
@@ -43,7 +43,8 @@ extension InsightsMethods {
             decoder: .json,
             operationId: "insights_list_alertRules",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension InsightsMethods {
     /// `ALERT_RULE_STATUS_ACTIVE` when omitted. `re_alert_duration` defaults to `RE_ALERT_DURATION_4H` when omitted.
     /// `query.metric` must be a dotted OpenTelemetry name such as `do.droplets.cpu_utilization`. Underscored
     /// Prometheus-style names are rejected with `422 Unprocessable Entity`.
-    public static func insightsCreateAlertRule(
+    static func insightsCreateAlertRule(
         config: ClientConfig,
         body: AlertRuleCreateRequest,
         requestOptions: RequestOptions? = nil
@@ -66,7 +67,7 @@ extension InsightsMethods {
             "POST",
             "/v2/insights/alert-rules",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "insights_create_alertRule",
             options: requestOptions,
@@ -76,7 +77,7 @@ extension InsightsMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -86,7 +87,7 @@ extension InsightsMethods {
     ///
     /// - Parameters:
     ///   - id: A unique identifier for an alert rule.
-    public static func insightsGetAlertRule(
+    static func insightsGetAlertRule(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -105,7 +106,7 @@ extension InsightsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

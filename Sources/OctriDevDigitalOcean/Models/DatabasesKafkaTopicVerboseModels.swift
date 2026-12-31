@@ -44,14 +44,14 @@ public struct KafkaTopicVerbose: Codable {
     }
 }
 
-extension KafkaTopicVerbose {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicVerbose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
-        self.partitions = try container.sdkDecodeIfPresent(.partitions)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        name = try container.sdkDecodeIfPresent(.name)
+        state = try container.sdkDecodeIfPresent(.state)
+        replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
+        partitions = try container.sdkDecodeIfPresent(.partitions)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 

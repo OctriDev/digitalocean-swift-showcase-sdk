@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AgentPlatformApiMethods {
     ///   - agentUuids: Agent UUIDs to run the test case against (legacy agents).
     ///   - runName: The name of the run.
     ///   - testCaseUuid: Test-case UUID to run
-    public static func genaiRunEvaluationTestCase(
+    static func genaiRunEvaluationTestCase(
         config: ClientConfig,
         agentDeploymentNames: [String]? = nil,
         agentUuids: [String]? = nil,
@@ -43,7 +43,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - evaluationRunUuid: Evaluation run UUID.
-    public static func genaiGetEvaluationRun(
+    static func genaiGetEvaluationRun(
         config: ClientConfig,
         evaluationRunUuid: String,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -86,9 +86,9 @@ struct GenaiRunEvaluationTestCaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentDeploymentNames, forKey: SdkCodingKey("agent_deployment_names"))
-        try keyedContainer.encodeIfPresent(self.agentUuids, forKey: SdkCodingKey("agent_uuids"))
-        try keyedContainer.encodeIfPresent(self.runName, forKey: SdkCodingKey("run_name"))
-        try keyedContainer.encodeIfPresent(self.testCaseUuid, forKey: SdkCodingKey("test_case_uuid"))
+        try keyedContainer.encodeIfPresent(agentDeploymentNames, forKey: SdkCodingKey("agent_deployment_names"))
+        try keyedContainer.encodeIfPresent(agentUuids, forKey: SdkCodingKey("agent_uuids"))
+        try keyedContainer.encodeIfPresent(runName, forKey: SdkCodingKey("run_name"))
+        try keyedContainer.encodeIfPresent(testCaseUuid, forKey: SdkCodingKey("test_case_uuid"))
     }
 }

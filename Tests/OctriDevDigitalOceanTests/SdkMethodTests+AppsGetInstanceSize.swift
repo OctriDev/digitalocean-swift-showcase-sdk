@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_get_instanceSize")
         let actual = try await client.apps.getInstanceSize(
-                    slug: "apps-s-1vcpu-0.5gb"
-                )
+            slug: "apps-s-1vcpu-0.5gb"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_get_instanceSize", "401")
         await example.expectError(401) {
-        try await client.apps.getInstanceSize(
-                    slug: "apps-s-1vcpu-0.5gb"
-                )
+            try await client.apps.getInstanceSize(
+                slug: "apps-s-1vcpu-0.5gb"
+            )
         }
     }
 }

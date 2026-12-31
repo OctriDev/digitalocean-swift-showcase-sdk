@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functionsAccessKey_create")
         let actual = try await client.functions.accessKeyCreate(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    name: "my-function-access-key",
-                    expiresIn: example.argument("expiresIn")
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            name: "my-function-access-key",
+            expiresIn: example.argument("expiresIn")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("functionsAccessKey_create", "400")
         await example.expectError(400) {
-        try await client.functions.accessKeyCreate(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    name: "my-function-access-key",
-                    expiresIn: example.argument("expiresIn")
-                )
+            try await client.functions.accessKeyCreate(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                name: "my-function-access-key",
+                expiresIn: example.argument("expiresIn")
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functionsAccessKey_delete")
         let actual = try await client.functions.accessKeyDelete(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functionsAccessKey_delete", "401")
         await example.expectError(401) {
-        try await client.functions.accessKeyDelete(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            try await client.functions.accessKeyDelete(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            )
         }
     }
 
@@ -54,8 +54,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functionsAccessKey_list")
         let actual = try await client.functions.accessKeyList(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        )
         try example.expect(actual)
     }
 
@@ -63,9 +63,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functionsAccessKey_list", "401")
         await example.expectError(401) {
-        try await client.functions.accessKeyList(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            try await client.functions.accessKeyList(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            )
         }
     }
 
@@ -73,10 +73,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functionsAccessKey_update")
         let actual = try await client.functions.accessKeyUpdate(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    name: "updated-key-name"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            name: "updated-key-name"
+        )
         try example.expect(actual)
     }
 
@@ -84,11 +84,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("functionsAccessKey_update", "400")
         await example.expectError(400) {
-        try await client.functions.accessKeyUpdate(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    name: "updated-key-name"
-                )
+            try await client.functions.accessKeyUpdate(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                keyId: "dof-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                name: "updated-key-name"
+            )
         }
     }
 
@@ -96,9 +96,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functions_create_namespace")
         let actual = try await client.functions.createNamespace(
-                    region: "nyc1",
-                    label: "my namespace"
-                )
+            region: "nyc1",
+            label: "my namespace"
+        )
         try example.expect(actual)
     }
 
@@ -106,10 +106,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functions_create_namespace", "401")
         await example.expectError(401) {
-        try await client.functions.createNamespace(
-                    region: "nyc1",
-                    label: "my namespace"
-                )
+            try await client.functions.createNamespace(
+                region: "nyc1",
+                label: "my namespace"
+            )
         }
     }
 
@@ -117,13 +117,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functions_create_trigger")
         let actual = try await client.functions.createTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    name: "my trigger",
-                    function: "hello",
-                    type: "SCHEDULED",
-                    isEnabled: true,
-                    scheduledDetails: example.argument("scheduledDetails")
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            name: "my trigger",
+            function: "hello",
+            type: "SCHEDULED",
+            isEnabled: true,
+            scheduledDetails: example.argument("scheduledDetails")
+        )
         try example.expect(actual)
     }
 
@@ -131,50 +131,50 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("functions_create_trigger", "400")
         await example.expectError(400) {
-        try await client.functions.createTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    name: "my trigger",
-                    function: "hello",
-                    type: "SCHEDULED",
-                    isEnabled: true,
-                    scheduledDetails: example.argument("scheduledDetails")
-                )
+            try await client.functions.createTrigger(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                name: "my trigger",
+                function: "hello",
+                type: "SCHEDULED",
+                isEnabled: true,
+                scheduledDetails: example.argument("scheduledDetails")
+            )
         }
     }
 
     func testFunctionsDeleteNamespace() async throws {
         let client = try mockClient()
         _ = try await client.functions.deleteNamespace(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        )
     }
 
     func testFunctionsDeleteNamespace401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functions_delete_namespace", "401")
         await example.expectError(401) {
-        try await client.functions.deleteNamespace(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            try await client.functions.deleteNamespace(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            )
         }
     }
 
     func testFunctionsDeleteTrigger() async throws {
         let client = try mockClient()
         _ = try await client.functions.deleteTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    triggerName: "my trigger"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            triggerName: "my trigger"
+        )
     }
 
     func testFunctionsDeleteTrigger401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functions_delete_trigger", "401")
         await example.expectError(401) {
-        try await client.functions.deleteTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    triggerName: "my trigger"
-                )
+            try await client.functions.deleteTrigger(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                triggerName: "my trigger"
+            )
         }
     }
 
@@ -182,8 +182,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functions_get_namespace")
         let actual = try await client.functions.getNamespace(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        )
         try example.expect(actual)
     }
 
@@ -191,9 +191,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functions_get_namespace", "401")
         await example.expectError(401) {
-        try await client.functions.getNamespace(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            try await client.functions.getNamespace(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            )
         }
     }
 
@@ -201,9 +201,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functions_get_trigger")
         let actual = try await client.functions.getTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    triggerName: "my trigger"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            triggerName: "my trigger"
+        )
         try example.expect(actual)
     }
 
@@ -211,10 +211,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functions_get_trigger", "401")
         await example.expectError(401) {
-        try await client.functions.getTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    triggerName: "my trigger"
-                )
+            try await client.functions.getTrigger(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                triggerName: "my trigger"
+            )
         }
     }
 
@@ -229,7 +229,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functions_list_namespaces", "401")
         await example.expectError(401) {
-        try await client.functions.listNamespaces()
+            try await client.functions.listNamespaces()
         }
     }
 
@@ -237,8 +237,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functions_list_triggers")
         let actual = try await client.functions.listTriggers(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+        )
         try example.expect(actual)
     }
 
@@ -246,9 +246,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("functions_list_triggers", "401")
         await example.expectError(401) {
-        try await client.functions.listTriggers(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                )
+            try await client.functions.listTriggers(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+            )
         }
     }
 
@@ -256,11 +256,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("functions_update_trigger")
         let actual = try await client.functions.updateTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    triggerName: "my trigger",
-                    isEnabled: true,
-                    scheduledDetails: example.argument("scheduledDetails")
-                )
+            namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+            triggerName: "my trigger",
+            isEnabled: true,
+            scheduledDetails: example.argument("scheduledDetails")
+        )
         try example.expect(actual)
     }
 
@@ -268,12 +268,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("functions_update_trigger", "400")
         await example.expectError(400) {
-        try await client.functions.updateTrigger(
-                    namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-                    triggerName: "my trigger",
-                    isEnabled: true,
-                    scheduledDetails: example.argument("scheduledDetails")
-                )
+            try await client.functions.updateTrigger(
+                namespaceId: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                triggerName: "my trigger",
+                isEnabled: true,
+                scheduledDetails: example.argument("scheduledDetails")
+            )
         }
     }
 }

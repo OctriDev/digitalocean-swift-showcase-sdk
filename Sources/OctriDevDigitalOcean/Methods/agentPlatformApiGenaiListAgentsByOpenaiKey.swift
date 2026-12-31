@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
     /// includes pagination metadata and links to other pages.
     ///
@@ -17,7 +17,7 @@ extension AgentPlatformApiMethods {
     ///   - uuid: Unique ID of OpenAI key
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAgentsByOpenaiKey(
+    static func genaiListAgentsByOpenaiKey(
         config: ClientConfig,
         uuid: String,
         page: Int? = nil,
@@ -40,8 +40,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - servesInference: Include datacenters that serve inference.
     ///   - servesBatch: Include datacenters that are capable of running batch jobs.
-    public static func genaiListDatacenterRegions(
+    static func genaiListDatacenterRegions(
         config: ClientConfig,
         servesInference: Bool? = nil,
         servesBatch: Bool? = nil,
@@ -72,8 +73,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -255,57 +255,57 @@ public struct Cluster: Codable {
     }
 }
 
-extension Cluster {
-    public init(from decoder: Decoder) throws {
+public extension Cluster {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.nodePools = try container.sdkDecodeRequired(.nodePools)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.clusterSubnet = try container.sdkDecodeIfPresent(.clusterSubnet)
-        self.serviceSubnet = try container.sdkDecodeIfPresent(.serviceSubnet)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.workerSubnetUuid = try container.sdkDecodeIfPresent(.workerSubnetUuid)
-        self.ipv4 = try container.sdkDecodeIfPresent(.ipv4)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.maintenancePolicy = try container.sdkDecodeIfPresent(.maintenancePolicy)
-        self.autoUpgrade = try container.sdkDecodeIfPresent(.autoUpgrade)
-        self.isolatedWorkers = try container.sdkDecodeIfPresent(.isolatedWorkers)
-        self.gpuOperatorReady = try container.sdkDecodeIfPresent(.gpuOperatorReady)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.surgeUpgrade = try container.sdkDecodeIfPresent(.surgeUpgrade)
-        self.ha = try container.sdkDecodeIfPresent(.ha)
-        self.registryEnabled = try container.sdkDecodeIfPresent(.registryEnabled)
-        self.controlPlaneFirewall = try container.sdkDecodeIfPresent(.controlPlaneFirewall)
-        self.clusterAutoscalerConfiguration = try container.sdkDecodeIfPresent(.clusterAutoscalerConfiguration)
-        self.sso = try container.sdkDecodeIfPresent(.sso)
-        self.routingAgent = try container.sdkDecodeIfPresent(.routingAgent)
-        self.p2pOciRegistryPlugin = try container.sdkDecodeIfPresent(.p2pOciRegistryPlugin)
-        self.nfsCsiPlugin = try container.sdkDecodeIfPresent(.nfsCsiPlugin)
-        self.amdGpuDevicePlugin = try container.sdkDecodeIfPresent(.amdGpuDevicePlugin)
-        self.amdGpuDeviceMetricsExporterPlugin = try container.sdkDecodeIfPresent(.amdGpuDeviceMetricsExporterPlugin)
-        self.nvidiaGpuDevicePlugin = try container.sdkDecodeIfPresent(.nvidiaGpuDevicePlugin)
-        self.nvidiaGpuDraDriver = try container.sdkDecodeIfPresent(.nvidiaGpuDraDriver)
-        self.amdGpuDraDriver = try container.sdkDecodeIfPresent(.amdGpuDraDriver)
-        self.rdmaSharedDevPlugin = try container.sdkDecodeIfPresent(.rdmaSharedDevPlugin)
-        self.corednsAutoscaler = try container.sdkDecodeIfPresent(.corednsAutoscaler)
-        if let value = self.id {
+        name = try container.sdkDecodeRequired(.name)
+        region = try container.sdkDecodeRequired(.region)
+        version = try container.sdkDecodeRequired(.version)
+        nodePools = try container.sdkDecodeRequired(.nodePools)
+        id = try container.sdkDecodeIfPresent(.id)
+        clusterSubnet = try container.sdkDecodeIfPresent(.clusterSubnet)
+        serviceSubnet = try container.sdkDecodeIfPresent(.serviceSubnet)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        workerSubnetUuid = try container.sdkDecodeIfPresent(.workerSubnetUuid)
+        ipv4 = try container.sdkDecodeIfPresent(.ipv4)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        maintenancePolicy = try container.sdkDecodeIfPresent(.maintenancePolicy)
+        autoUpgrade = try container.sdkDecodeIfPresent(.autoUpgrade)
+        isolatedWorkers = try container.sdkDecodeIfPresent(.isolatedWorkers)
+        gpuOperatorReady = try container.sdkDecodeIfPresent(.gpuOperatorReady)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        surgeUpgrade = try container.sdkDecodeIfPresent(.surgeUpgrade)
+        ha = try container.sdkDecodeIfPresent(.ha)
+        registryEnabled = try container.sdkDecodeIfPresent(.registryEnabled)
+        controlPlaneFirewall = try container.sdkDecodeIfPresent(.controlPlaneFirewall)
+        clusterAutoscalerConfiguration = try container.sdkDecodeIfPresent(.clusterAutoscalerConfiguration)
+        sso = try container.sdkDecodeIfPresent(.sso)
+        routingAgent = try container.sdkDecodeIfPresent(.routingAgent)
+        p2pOciRegistryPlugin = try container.sdkDecodeIfPresent(.p2pOciRegistryPlugin)
+        nfsCsiPlugin = try container.sdkDecodeIfPresent(.nfsCsiPlugin)
+        amdGpuDevicePlugin = try container.sdkDecodeIfPresent(.amdGpuDevicePlugin)
+        amdGpuDeviceMetricsExporterPlugin = try container.sdkDecodeIfPresent(.amdGpuDeviceMetricsExporterPlugin)
+        nvidiaGpuDevicePlugin = try container.sdkDecodeIfPresent(.nvidiaGpuDevicePlugin)
+        nvidiaGpuDraDriver = try container.sdkDecodeIfPresent(.nvidiaGpuDraDriver)
+        amdGpuDraDriver = try container.sdkDecodeIfPresent(.amdGpuDraDriver)
+        rdmaSharedDevPlugin = try container.sdkDecodeIfPresent(.rdmaSharedDevPlugin)
+        corednsAutoscaler = try container.sdkDecodeIfPresent(.corednsAutoscaler)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.vpcUuid {
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.workerSubnetUuid {
+        if let value = workerSubnetUuid {
             try sdkValidateUuid("worker_subnet_uuid", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -331,11 +331,11 @@ public struct ClusterRegistries: Codable {
     }
 }
 
-extension ClusterRegistries {
-    public init(from decoder: Decoder) throws {
+public extension ClusterRegistries {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clusterUuids = try container.sdkDecodeIfPresent(.clusterUuids)
-        self.registries = try container.sdkDecodeIfPresent(.registries)
+        clusterUuids = try container.sdkDecodeIfPresent(.clusterUuids)
+        registries = try container.sdkDecodeIfPresent(.registries)
     }
 }
 
@@ -373,12 +373,12 @@ public struct ClusterAutoscalerConfiguration: Codable {
     }
 }
 
-extension ClusterAutoscalerConfiguration {
-    public init(from decoder: Decoder) throws {
+public extension ClusterAutoscalerConfiguration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scaleDownUtilizationThreshold = try container.sdkDecodeIfPresent(.scaleDownUtilizationThreshold)
-        self.scaleDownUnneededTime = try container.sdkDecodeIfPresent(.scaleDownUnneededTime)
-        self.expanders = try container.sdkDecodeIfPresent(.expanders)
+        scaleDownUtilizationThreshold = try container.sdkDecodeIfPresent(.scaleDownUtilizationThreshold)
+        scaleDownUnneededTime = try container.sdkDecodeIfPresent(.scaleDownUnneededTime)
+        expanders = try container.sdkDecodeIfPresent(.expanders)
     }
 }
 
@@ -403,11 +403,11 @@ public struct ClusterReadStatus: Codable {
     }
 }
 
-extension ClusterReadStatus {
-    public init(from decoder: Decoder) throws {
+public extension ClusterReadStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        state = try container.sdkDecodeIfPresent(.state)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -426,10 +426,10 @@ public struct ClusterRegistry: Codable {
     }
 }
 
-extension ClusterRegistry {
-    public init(from decoder: Decoder) throws {
+public extension ClusterRegistry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.clusterUuids = try container.sdkDecodeIfPresent(.clusterUuids)
+        clusterUuids = try container.sdkDecodeIfPresent(.clusterUuids)
     }
 }
 

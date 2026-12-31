@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To list signals sessions for a specific environment, send a GET request to
     /// `/v1/signals/agents/{agent_id}/sessions`. Results are paginated using cursor-based pagination with `limit` and
     /// `after` parameters.
@@ -24,7 +24,7 @@ extension SignalsMethods {
     ///     (RFC 3339).
     ///   - signalType: Filter results by signal type. Use the export options endpoint
     ///     to list available signal types.
-    public static func signalsListAgentSessions(
+    static func signalsListAgentSessions(
         config: ClientConfig,
         agentId: String,
         limit: Int? = nil,
@@ -36,15 +36,15 @@ extension SignalsMethods {
     ) async throws -> ListSessionsResponseResponse {
         try sdkValidateUuid("agent_id", agentId)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let startTime = startTime {
+        if let startTime {
             try sdkValidateDateTime("start_time", startTime)
         }
 
-        if let endTime = endTime {
+        if let endTime {
             try sdkValidateDateTime("end_time", endTime)
         }
 
@@ -67,8 +67,9 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

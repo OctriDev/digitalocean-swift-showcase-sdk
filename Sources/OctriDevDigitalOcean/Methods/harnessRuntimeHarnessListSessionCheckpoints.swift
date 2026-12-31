@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Keyset-paginated on an opaque cursor, like ListSessions.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension HarnessRuntimeMethods {
     ///   - pageSize: Page size. Defaults to 50 when omitted or non-positive.
     ///   - pageToken: Opaque keyset cursor returned by the previous page. Empty
     ///     starts from the beginning.
-    public static func harnessListSessionCheckpoints(
+    static func harnessListSessionCheckpoints(
         config: ClientConfig,
         sessionId: String,
         pageSize: Int? = nil,
@@ -41,8 +41,9 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension HarnessRuntimeMethods {
     ///   - pageSize: Page size. Defaults to 50 when omitted or non-positive.
     ///   - pageToken: Opaque keyset cursor returned by the previous page. Empty
     ///     starts from the beginning.
-    public static func harnessListSessionCheckpointsPaginated(
+    static func harnessListSessionCheckpointsPaginated(
         config: ClientConfig,
         sessionId: String,
         pageSize: Int? = nil,
@@ -71,20 +72,20 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListSessionCheckpointsPage {
+    struct HarnessListSessionCheckpointsPage {
         public let data: ListCheckpointsResponse
         public let items: [Checkpoint]
         public let hasMore: Bool
     }
 
-    public static func harnessListSessionCheckpointsPages(
+    static func harnessListSessionCheckpointsPages(
         config: ClientConfig,
         sessionId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HarnessListSessionCheckpointsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await harnessListSessionCheckpoints(
@@ -95,13 +96,19 @@ extension HarnessRuntimeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.checkpoints ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(
                     HarnessListSessionCheckpointsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

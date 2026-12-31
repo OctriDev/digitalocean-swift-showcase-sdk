@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Rollback an app to a previous deployment. A new deployment will be created to perform the rollback. The app will
     /// be pinned to the rollback deployment preventing any new deployments from being created, either manually or
     /// through Auto Deploy on Push webhooks. To resume deployments, the rollback must be either committed or reverted.
@@ -23,7 +23,7 @@ extension AppsMethods {
     ///     committed or reverted via the CommitAppRollback or RevertAppRollback
     ///     endpoints respectively. If true, the rollback will be immediately committed
     ///     and the app will remain unpinned.
-    public static func appsCreateRollback(
+    static func appsCreateRollback(
         config: ClientConfig,
         appId: String,
         deploymentId: String? = nil,
@@ -45,7 +45,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -58,7 +58,7 @@ struct AppsCreateRollbackRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.deploymentId, forKey: SdkCodingKey("deployment_id"))
-        try keyedContainer.encodeIfPresent(self.skipPin, forKey: SdkCodingKey("skip_pin"))
+        try keyedContainer.encodeIfPresent(deploymentId, forKey: SdkCodingKey("deployment_id"))
+        try keyedContainer.encodeIfPresent(skipPin, forKey: SdkCodingKey("skip_pin"))
     }
 }

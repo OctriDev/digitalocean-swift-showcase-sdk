@@ -21,9 +21,9 @@ public struct NeighborIds: Codable, SdkResource {
     }
 }
 
-extension NeighborIds {
-    public init(from decoder: Decoder) throws {
+public extension NeighborIds {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.neighborIds = try container.sdkDecodeIfPresent(.neighborIds)
+        neighborIds = try container.sdkDecodeIfPresent(.neighborIds)
     }
 }

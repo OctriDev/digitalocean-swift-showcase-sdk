@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_list_configs")
         let actual = try await client.harnessRuntime.harnessListConfigs(
-                    pageSize: 50,
-                    pageToken: "",
-                    search: "support"
-                )
+            pageSize: 50,
+            pageToken: "",
+            search: "support"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_list_configs", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessListConfigs(
-                    pageSize: 50,
-                    pageToken: "",
-                    search: "support"
-                )
+            try await client.harnessRuntime.harnessListConfigs(
+                pageSize: 50,
+                pageToken: "",
+                search: "support"
+            )
         }
     }
 }

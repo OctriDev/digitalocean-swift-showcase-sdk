@@ -63,17 +63,17 @@ public struct ApiModelSetting: Codable {
     }
 }
 
-extension ApiModelSetting {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelSetting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultString = try container.sdkDecodeIfPresent(.defaultString)
-        self.defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
+        defaultString = try container.sdkDecodeIfPresent(.defaultString)
+        defaultValue = try container.sdkDecodeIfPresent(.defaultValue)
         self.max = try container.sdkDecodeIfPresent(.max)
         self.min = try container.sdkDecodeIfPresent(.min)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.step = try container.sdkDecodeIfPresent(.step)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        options = try container.sdkDecodeIfPresent(.options)
+        step = try container.sdkDecodeIfPresent(.step)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -97,11 +97,11 @@ public struct ApiModelRouterTaskDetails: Codable {
     }
 }
 
-extension ApiModelRouterTaskDetails {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelRouterTaskDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -125,11 +125,11 @@ public struct ApiModelEndpoint: Codable {
     }
 }
 
-extension ApiModelEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
     }
 }
 
@@ -153,11 +153,11 @@ public struct ApiModelModalities: Codable {
     }
 }
 
-extension ApiModelModalities {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelModalities {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -214,19 +214,19 @@ public struct ApiModelAPIKeyInfo: Codable {
     }
 }
 
-extension ApiModelAPIKeyInfo {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelAPIKeyInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.secretKey = try container.sdkDecodeIfPresent(.secretKey)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        secretKey = try container.sdkDecodeIfPresent(.secretKey)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }
@@ -347,25 +347,25 @@ public struct ApiModelEvaluationPreset: Codable {
     }
 }
 
-extension ApiModelEvaluationPreset {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEvaluationPreset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateInferenceConfig = try container.sdkDecodeIfPresent(.candidateInferenceConfig)
-        self.candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
-        self.candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
-        self.candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
-        self.candidateSystemPrompt = try container.sdkDecodeIfPresent(.candidateSystemPrompt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.datasetName = try container.sdkDecodeIfPresent(.datasetName)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.evalPresetUuid = try container.sdkDecodeIfPresent(.evalPresetUuid)
-        self.judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
-        self.judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.savedSections = try container.sdkDecodeIfPresent(.savedSections)
-        self.starMetric = try container.sdkDecodeIfPresent(.starMetric)
-        if let value = self.createdAt {
+        candidateInferenceConfig = try container.sdkDecodeIfPresent(.candidateInferenceConfig)
+        candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
+        candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
+        candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
+        candidateSystemPrompt = try container.sdkDecodeIfPresent(.candidateSystemPrompt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        datasetName = try container.sdkDecodeIfPresent(.datasetName)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        evalPresetUuid = try container.sdkDecodeIfPresent(.evalPresetUuid)
+        judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
+        judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        name = try container.sdkDecodeIfPresent(.name)
+        savedSections = try container.sdkDecodeIfPresent(.savedSections)
+        starMetric = try container.sdkDecodeIfPresent(.starMetric)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -396,12 +396,12 @@ public struct ApiModelVersion: Codable {
     }
 }
 
-extension ApiModelVersion {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.major = try container.sdkDecodeIfPresent(.major)
-        self.minor = try container.sdkDecodeIfPresent(.minor)
-        self.patch = try container.sdkDecodeIfPresent(.patch)
+        major = try container.sdkDecodeIfPresent(.major)
+        minor = try container.sdkDecodeIfPresent(.minor)
+        patch = try container.sdkDecodeIfPresent(.patch)
     }
 }
 
@@ -438,13 +438,13 @@ public struct ApiModelRouterTaskPolicy: Codable {
     }
 }
 
-extension ApiModelRouterTaskPolicy {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelRouterTaskPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.customTask = try container.sdkDecodeIfPresent(.customTask)
-        self.models = try container.sdkDecodeIfPresent(.models)
-        self.selectionPolicy = try container.sdkDecodeIfPresent(.selectionPolicy)
-        self.taskSlug = try container.sdkDecodeIfPresent(.taskSlug)
+        customTask = try container.sdkDecodeIfPresent(.customTask)
+        models = try container.sdkDecodeIfPresent(.models)
+        selectionPolicy = try container.sdkDecodeIfPresent(.selectionPolicy)
+        taskSlug = try container.sdkDecodeIfPresent(.taskSlug)
     }
 }
 
@@ -476,11 +476,11 @@ public struct ApiModelEvaluationRunProgress: Codable {
     }
 }
 
-extension ApiModelEvaluationRunProgress {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEvaluationRunProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateRowsEvaluated = try container.sdkDecodeIfPresent(.candidateRowsEvaluated)
-        self.judgeRowsEvaluated = try container.sdkDecodeIfPresent(.judgeRowsEvaluated)
-        self.totalRows = try container.sdkDecodeIfPresent(.totalRows)
+        candidateRowsEvaluated = try container.sdkDecodeIfPresent(.candidateRowsEvaluated)
+        judgeRowsEvaluated = try container.sdkDecodeIfPresent(.judgeRowsEvaluated)
+        totalRows = try container.sdkDecodeIfPresent(.totalRows)
     }
 }

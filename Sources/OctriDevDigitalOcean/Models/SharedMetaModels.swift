@@ -20,10 +20,10 @@ public struct MetaProperties: Codable {
     }
 }
 
-extension MetaProperties {
-    public init(from decoder: Decoder) throws {
+public extension MetaProperties {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeIfPresent(.total)
+        total = try container.sdkDecodeIfPresent(.total)
     }
 }
 
@@ -42,10 +42,10 @@ public struct MetaMeta: Codable {
     }
 }
 
-extension MetaMeta {
-    public init(from decoder: Decoder) throws {
+public extension MetaMeta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeRequired(.total)
+        total = try container.sdkDecodeRequired(.total)
     }
 }
 
@@ -63,9 +63,9 @@ public struct Meta: Codable {
     }
 }
 
-extension Meta {
-    public init(from decoder: Decoder) throws {
+public extension Meta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
+        meta = try container.sdkDecodeRequired(.meta)
     }
 }

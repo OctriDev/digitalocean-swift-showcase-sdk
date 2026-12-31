@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_import_custom_model")
         let actual = try await client.agentPlatformApi.genaiImportCustomModel(
-                    options: AgentPlatformApiMethods.GenaiImportCustomModelOptions(
-                        acceptHfTokenStorage: true,
-                        acceptTermsAndConditions: true,
-                        description: "Production model for customer support",
-                        name: "my-mistral-7b",
-                        preferredGpuRegion: "nyc3",
-                        sourceRef: example.argument("sourceRef"),
-                        sourceType: example.argument("sourceType"),
-                        tags: example.argument("tags")
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiImportCustomModelOptions(
+                acceptHfTokenStorage: true,
+                acceptTermsAndConditions: true,
+                description: "Production model for customer support",
+                name: "my-mistral-7b",
+                preferredGpuRegion: "nyc3",
+                sourceRef: example.argument("sourceRef"),
+                sourceType: example.argument("sourceType"),
+                tags: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_import_custom_model", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiImportCustomModel(
-                    options: AgentPlatformApiMethods.GenaiImportCustomModelOptions(
-                        acceptHfTokenStorage: true,
-                        acceptTermsAndConditions: true,
-                        description: "Production model for customer support",
-                        name: "my-mistral-7b",
-                        preferredGpuRegion: "nyc3",
-                        sourceRef: example.argument("sourceRef"),
-                        sourceType: example.argument("sourceType"),
-                        tags: example.argument("tags")
-                    )
+            try await client.agentPlatformApi.genaiImportCustomModel(
+                options: AgentPlatformApiMethods.GenaiImportCustomModelOptions(
+                    acceptHfTokenStorage: true,
+                    acceptTermsAndConditions: true,
+                    description: "Production model for customer support",
+                    name: "my-mistral-7b",
+                    preferredGpuRegion: "nyc3",
+                    sourceRef: example.argument("sourceRef"),
+                    sourceType: example.argument("sourceType"),
+                    tags: example.argument("tags")
                 )
+            )
         }
     }
 }

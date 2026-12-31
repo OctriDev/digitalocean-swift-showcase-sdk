@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DedicatedInferenceMethods {
+public extension DedicatedInferenceMethods {
     /// Delete an existing Dedicated Inference. Send a DELETE request to
     /// `/v2/dedicated-inferences/{dedicated_inference_id}`. The response 202 Accepted indicates the request was
     /// accepted for processing.
@@ -15,7 +15,7 @@ extension DedicatedInferenceMethods {
     /// - Parameters:
     ///   - dedicatedInferenceId: A unique identifier for a Dedicated Inference
     ///     instance.
-    public static func dedicatedInferencesDelete(
+    static func dedicatedInferencesDelete(
         config: ClientConfig,
         dedicatedInferenceId: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -48,18 +48,18 @@ extension DedicatedInferenceMethods {
     ///   - page: Which 'page' of paginated results to return.
     ///   - region: Filter by region. Dedicated Inference is only available in nyc2,
     ///     tor1, and atl1.
-    public static func dedicatedInferencesList(
+    static func dedicatedInferencesList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         region: DedicatedInferencesListRegion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDedicatedInferences {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -75,7 +75,8 @@ extension DedicatedInferenceMethods {
             decoder: .json,
             operationId: "dedicatedInferences_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

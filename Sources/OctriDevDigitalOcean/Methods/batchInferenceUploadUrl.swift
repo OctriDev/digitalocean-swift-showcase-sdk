@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BatchInferenceMethods {
+public extension BatchInferenceMethods {
     /// Uploads raw JSONL bytes to the presigned URL returned by `POST /v1/batches/files`. Use the returned `upload_url`
     /// verbatim and send the bytes as `application/octet-stream` or omit `Content-Type` to avoid signature mismatches.
     /// The upload must complete before `POST /v1/batches` checks the object with a `HEAD` request.
@@ -20,7 +20,7 @@ extension BatchInferenceMethods {
     /// not completed. Send the raw JSONL bytes verbatim. Presigned PUT URLs are signature-sensitive to request headers
     /// — prefer `application/octet-stream` or omit `Content-Type` entirely. A custom value (for example
     /// `application/jsonl`) can cause signature mismatches unless the URL was signed for that exact header.
-    public static func inferenceUploadBatchFile(
+    static func inferenceUploadBatchFile(
         config: ClientConfig,
         body: Data,
         requestOptions: RequestOptions? = nil

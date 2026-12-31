@@ -22,20 +22,20 @@ public struct AppMetricsBandwidthUsageRequest: Codable {
     public init(appIds: [String], date: Date? = nil) throws {
         self.appIds = appIds
         self.date = date
-            try validateItems("app_ids", self.appIds, min: nil, max: 100)
+        try validateItems("app_ids", self.appIds, min: nil, max: 100)
         if let value = self.date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }
 }
 
-extension AppMetricsBandwidthUsageRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppMetricsBandwidthUsageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appIds = try container.sdkDecodeRequired(.appIds)
-        self.date = try container.sdkDecodeIfPresent(.date)
-            try validateItems("app_ids", self.appIds, min: nil, max: 100)
-        if let value = self.date {
+        appIds = try container.sdkDecodeRequired(.appIds)
+        date = try container.sdkDecodeIfPresent(.date)
+        try validateItems("app_ids", appIds, min: nil, max: 100)
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }
@@ -61,11 +61,11 @@ public struct AppMetricsBandwidthUsageDetails: Codable {
     }
 }
 
-extension AppMetricsBandwidthUsageDetails {
-    public init(from decoder: Decoder) throws {
+public extension AppMetricsBandwidthUsageDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
-        self.bandwidthBytes = try container.sdkDecodeIfPresent(.bandwidthBytes)
+        appId = try container.sdkDecodeIfPresent(.appId)
+        bandwidthBytes = try container.sdkDecodeIfPresent(.bandwidthBytes)
     }
 }
 
@@ -92,12 +92,12 @@ public struct AppMetricsBandwidthUsage: Codable, SdkResource {
     }
 }
 
-extension AppMetricsBandwidthUsage {
-    public init(from decoder: Decoder) throws {
+public extension AppMetricsBandwidthUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appBandwidthUsage = try container.sdkDecodeIfPresent(.appBandwidthUsage)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        if let value = self.date {
+        appBandwidthUsage = try container.sdkDecodeIfPresent(.appBandwidthUsage)
+        date = try container.sdkDecodeIfPresent(.date)
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }

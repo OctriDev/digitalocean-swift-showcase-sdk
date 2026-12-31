@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
     /// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total
     /// is reported.
@@ -25,7 +25,7 @@ extension ActionGatewayMethods {
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same query and `end_user_id`; otherwise the request is rejected with
     ///     400.
-    public static func sessionsListSearch(
+    static func sessionsListSearch(
         config: ClientConfig,
         query: String? = nil,
         endUserId: String? = nil,
@@ -33,7 +33,7 @@ extension ActionGatewayMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchSessionsResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 100)
         }
 
@@ -55,8 +55,9 @@ extension ActionGatewayMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -77,7 +78,7 @@ extension ActionGatewayMethods {
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same query and `end_user_id`; otherwise the request is rejected with
     ///     400.
-    public static func sessionsListSearchPaginated(
+    static func sessionsListSearchPaginated(
         config: ClientConfig,
         query: String? = nil,
         endUserId: String? = nil,
@@ -97,13 +98,13 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct SessionsListSearchPage {
+    struct SessionsListSearchPage {
         public let data: SearchSessionsResponse
         public let items: [Session]
         public let hasMore: Bool
     }
 
-    public static func sessionsListSearchPages(
+    static func sessionsListSearchPages(
         config: ClientConfig,
         query: String? = nil,
         endUserId: String? = nil,
@@ -111,7 +112,7 @@ extension ActionGatewayMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionsListSearchPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await sessionsListSearch(
@@ -123,11 +124,17 @@ extension ActionGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.sessions ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(SessionsListSearchPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

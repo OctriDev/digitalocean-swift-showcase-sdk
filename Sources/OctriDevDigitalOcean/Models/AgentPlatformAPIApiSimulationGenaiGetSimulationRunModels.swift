@@ -40,12 +40,12 @@ public struct ApiSimulationScenarioResult: Codable {
     }
 }
 
-extension ApiSimulationScenarioResult {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationScenarioResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.episodesFinished = try container.sdkDecodeIfPresent(.episodesFinished)
-        self.scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
-        self.totalEpisodes = try container.sdkDecodeIfPresent(.totalEpisodes)
-        self.verdictCounts = try container.sdkDecodeIfPresent(.verdictCounts)
+        episodesFinished = try container.sdkDecodeIfPresent(.episodesFinished)
+        scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
+        totalEpisodes = try container.sdkDecodeIfPresent(.totalEpisodes)
+        verdictCounts = try container.sdkDecodeIfPresent(.verdictCounts)
     }
 }

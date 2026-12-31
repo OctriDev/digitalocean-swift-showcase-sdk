@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object
     /// containing the agent.
     ///
     /// - Parameters:
     ///   - uuid: Unique agent id
-    public static func genaiGetAgent(
+    static func genaiGetAgent(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

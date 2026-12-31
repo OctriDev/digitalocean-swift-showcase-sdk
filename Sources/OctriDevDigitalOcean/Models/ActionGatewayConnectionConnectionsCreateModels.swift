@@ -27,12 +27,12 @@ public struct ConnectionCreateNetworkVpc: Codable {
     }
 }
 
-extension ConnectionCreateNetworkVpc {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionCreateNetworkVpc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.destinations = try container.sdkDecodeIfPresent(.destinations)
-        if let value = self.vpcUuid {
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        destinations = try container.sdkDecodeIfPresent(.destinations)
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
     }
@@ -63,12 +63,12 @@ public struct ConnectionCreateNetworkVpcDestinationsItem: Codable {
     }
 }
 
-extension ConnectionCreateNetworkVpcDestinationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionCreateNetworkVpcDestinationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.allowedIpCidrs = try container.sdkDecodeIfPresent(.allowedIpCidrs)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        allowedIpCidrs = try container.sdkDecodeIfPresent(.allowedIpCidrs)
     }
 }
 
@@ -117,20 +117,20 @@ public struct ConnectionCreate: Codable {
         self.connectionParameters = connectionParameters
         self.credential = credential
         self.network = network
-            try sdkValidatePattern("user_id", self.userId, #"^[A-Za-z0-9._-]{1,64}$"#)
+        try sdkValidatePattern("user_id", self.userId, #"^[A-Za-z0-9._-]{1,64}$"#)
     }
 }
 
-extension ConnectionCreate {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.userId = try container.sdkDecodeRequired(.userId)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.connectionParameters = try container.sdkDecodeIfPresent(.connectionParameters)
-        self.credential = try container.sdkDecodeIfPresent(.credential)
-        self.network = try container.sdkDecodeIfPresent(.network)
-            try sdkValidatePattern("user_id", self.userId, #"^[A-Za-z0-9._-]{1,64}$"#)
+        provider = try container.sdkDecodeRequired(.provider)
+        userId = try container.sdkDecodeRequired(.userId)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        connectionParameters = try container.sdkDecodeIfPresent(.connectionParameters)
+        credential = try container.sdkDecodeIfPresent(.credential)
+        network = try container.sdkDecodeIfPresent(.network)
+        try sdkValidatePattern("user_id", userId, #"^[A-Za-z0-9._-]{1,64}$"#)
     }
 }
 
@@ -149,10 +149,10 @@ public struct ConnectionCreateNetwork: Codable {
     }
 }
 
-extension ConnectionCreateNetwork {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionCreateNetwork {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpc = try container.sdkDecodeIfPresent(.vpc)
+        vpc = try container.sdkDecodeIfPresent(.vpc)
     }
 }
 
@@ -177,11 +177,11 @@ public struct ConnectionCreateCredential: Codable {
     }
 }
 
-extension ConnectionCreateCredential {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionCreateCredential {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.digitaloceanOauth = try container.sdkDecodeIfPresent(.digitaloceanOauth)
-        self.teamCredential = try container.sdkDecodeIfPresent(.teamCredential)
+        digitaloceanOauth = try container.sdkDecodeIfPresent(.digitaloceanOauth)
+        teamCredential = try container.sdkDecodeIfPresent(.teamCredential)
     }
 }
 
@@ -204,11 +204,11 @@ public struct ConnectionResponse: Codable, SdkResource {
     }
 }
 
-extension ConnectionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connection = try container.sdkDecodeIfPresent(.connection)
-        self.authorization = try container.sdkDecodeIfPresent(.authorization)
+        connection = try container.sdkDecodeIfPresent(.connection)
+        authorization = try container.sdkDecodeIfPresent(.authorization)
     }
 }
 
@@ -227,9 +227,9 @@ public struct ConnectionCreateCredentialTeamCredential: Codable {
     }
 }
 
-extension ConnectionCreateCredentialTeamCredential {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionCreateCredentialTeamCredential {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.credentialId = try container.sdkDecodeIfPresent(.credentialId)
+        credentialId = try container.sdkDecodeIfPresent(.credentialId)
     }
 }

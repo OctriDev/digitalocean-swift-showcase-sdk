@@ -27,12 +27,12 @@ public struct AllRepositories: Codable, SdkResource {
     }
 }
 
-extension AllRepositories {
-    public init(from decoder: Decoder) throws {
+public extension AllRepositories {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.repositories = try container.sdkDecodeIfPresent(.repositories)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        repositories = try container.sdkDecodeIfPresent(.repositories)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -70,13 +70,13 @@ public struct Repository: Codable {
     }
 }
 
-extension Repository {
-    public init(from decoder: Decoder) throws {
+public extension Repository {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registryName = try container.sdkDecodeIfPresent(.registryName)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.latestTag = try container.sdkDecodeIfPresent(.latestTag)
-        self.tagCount = try container.sdkDecodeIfPresent(.tagCount)
+        registryName = try container.sdkDecodeIfPresent(.registryName)
+        name = try container.sdkDecodeIfPresent(.name)
+        latestTag = try container.sdkDecodeIfPresent(.latestTag)
+        tagCount = try container.sdkDecodeIfPresent(.tagCount)
     }
 }
 
@@ -95,10 +95,10 @@ public struct RegistryRunGc: Codable {
     }
 }
 
-extension RegistryRunGc {
-    public init(from decoder: Decoder) throws {
+public extension RegistryRunGc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -117,10 +117,10 @@ public struct RegistryInfo: Codable, SdkResource {
     }
 }
 
-extension RegistryInfo {
-    public init(from decoder: Decoder) throws {
+public extension RegistryInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registry = try container.sdkDecodeIfPresent(.registry)
+        registry = try container.sdkDecodeIfPresent(.registry)
     }
 }
 
@@ -151,19 +151,19 @@ public struct RegistryCreate: Codable {
         self.name = name
         self.subscriptionTierSlug = subscriptionTierSlug
         self.region = region
-            try validateLength("name", self.name, min: nil, max: 63)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        try validateLength("name", self.name, min: nil, max: 63)
+        try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
     }
 }
 
-extension RegistryCreate {
-    public init(from decoder: Decoder) throws {
+public extension RegistryCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.subscriptionTierSlug = try container.sdkDecodeRequired(.subscriptionTierSlug)
-        self.region = try container.sdkDecodeIfPresent(.region)
-            try validateLength("name", self.name, min: nil, max: 63)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        name = try container.sdkDecodeRequired(.name)
+        subscriptionTierSlug = try container.sdkDecodeRequired(.subscriptionTierSlug)
+        region = try container.sdkDecodeIfPresent(.region)
+        try validateLength("name", name, min: nil, max: 63)
+        try sdkValidatePattern("name", name, #"^[a-z0-9-]{1,63}$"#)
     }
 }
 

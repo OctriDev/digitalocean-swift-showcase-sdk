@@ -31,12 +31,12 @@ public struct ApiSimulationEpisodeCounts: Codable {
     }
 }
 
-extension ApiSimulationEpisodeCounts {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationEpisodeCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.failureCount = try container.sdkDecodeIfPresent(.failureCount)
-        self.inconclusiveCount = try container.sdkDecodeIfPresent(.inconclusiveCount)
-        self.successCount = try container.sdkDecodeIfPresent(.successCount)
+        failureCount = try container.sdkDecodeIfPresent(.failureCount)
+        inconclusiveCount = try container.sdkDecodeIfPresent(.inconclusiveCount)
+        successCount = try container.sdkDecodeIfPresent(.successCount)
     }
 }
 
@@ -206,40 +206,40 @@ public struct ApiSimulationRun: Codable {
     }
 }
 
-extension ApiSimulationRun {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentConfig = try container.sdkDecodeIfPresent(.agentConfig)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdByUserEmail = try container.sdkDecodeIfPresent(.createdByUserEmail)
-        self.createdByUserId = try container.sdkDecodeIfPresent(.createdByUserId)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.evaluationRunUuid = try container.sdkDecodeIfPresent(.evaluationRunUuid)
-        self.explorationBudget = try container.sdkDecodeIfPresent(.explorationBudget)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.episodesFinished = try container.sdkDecodeIfPresent(.episodesFinished)
-        self.judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
-        self.judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
-        self.maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.resultSummary = try container.sdkDecodeIfPresent(.resultSummary)
-        self.runUuid = try container.sdkDecodeIfPresent(.runUuid)
-        self.scenarioCount = try container.sdkDecodeIfPresent(.scenarioCount)
-        self.scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.totalEpisodes = try container.sdkDecodeIfPresent(.totalEpisodes)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.userSimulatorConfig = try container.sdkDecodeIfPresent(.userSimulatorConfig)
-        self.userSimulatorModelName = try container.sdkDecodeIfPresent(.userSimulatorModelName)
-        self.userSimulatorModelUuid = try container.sdkDecodeIfPresent(.userSimulatorModelUuid)
-        self.workflowUuid = try container.sdkDecodeIfPresent(.workflowUuid)
-        if let value = self.createdAt {
+        agentConfig = try container.sdkDecodeIfPresent(.agentConfig)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdByUserEmail = try container.sdkDecodeIfPresent(.createdByUserEmail)
+        createdByUserId = try container.sdkDecodeIfPresent(.createdByUserId)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        evaluationRunUuid = try container.sdkDecodeIfPresent(.evaluationRunUuid)
+        explorationBudget = try container.sdkDecodeIfPresent(.explorationBudget)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        episodesFinished = try container.sdkDecodeIfPresent(.episodesFinished)
+        judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
+        judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
+        maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
+        name = try container.sdkDecodeIfPresent(.name)
+        resultSummary = try container.sdkDecodeIfPresent(.resultSummary)
+        runUuid = try container.sdkDecodeIfPresent(.runUuid)
+        scenarioCount = try container.sdkDecodeIfPresent(.scenarioCount)
+        scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
+        status = try container.sdkDecodeIfPresent(.status)
+        totalEpisodes = try container.sdkDecodeIfPresent(.totalEpisodes)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        userSimulatorConfig = try container.sdkDecodeIfPresent(.userSimulatorConfig)
+        userSimulatorModelName = try container.sdkDecodeIfPresent(.userSimulatorModelName)
+        userSimulatorModelUuid = try container.sdkDecodeIfPresent(.userSimulatorModelUuid)
+        workflowUuid = try container.sdkDecodeIfPresent(.workflowUuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -286,14 +286,14 @@ public struct ApiSimulationTokenUsage: Codable {
     }
 }
 
-extension ApiSimulationTokenUsage {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationTokenUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateAgentTokens = try container.sdkDecodeIfPresent(.candidateAgentTokens)
-        self.generatorTokens = try container.sdkDecodeIfPresent(.generatorTokens)
-        self.judgeTokens = try container.sdkDecodeIfPresent(.judgeTokens)
-        self.simulatorTokens = try container.sdkDecodeIfPresent(.simulatorTokens)
-        self.totalTokens = try container.sdkDecodeIfPresent(.totalTokens)
+        candidateAgentTokens = try container.sdkDecodeIfPresent(.candidateAgentTokens)
+        generatorTokens = try container.sdkDecodeIfPresent(.generatorTokens)
+        judgeTokens = try container.sdkDecodeIfPresent(.judgeTokens)
+        simulatorTokens = try container.sdkDecodeIfPresent(.simulatorTokens)
+        totalTokens = try container.sdkDecodeIfPresent(.totalTokens)
     }
 }
 
@@ -416,29 +416,29 @@ public struct ApiSimulationEpisode: Codable {
     }
 }
 
-extension ApiSimulationEpisode {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationEpisode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.durationSec = try container.sdkDecodeIfPresent(.durationSec)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.episodeIndex = try container.sdkDecodeIfPresent(.episodeIndex)
-        self.episodeUuid = try container.sdkDecodeIfPresent(.episodeUuid)
-        self.judgeReasoning = try container.sdkDecodeIfPresent(.judgeReasoning)
-        self.runUuid = try container.sdkDecodeIfPresent(.runUuid)
-        self.scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
-        self.trajectoryBucketName = try container.sdkDecodeIfPresent(.trajectoryBucketName)
-        self.trajectoryBucketRegion = try container.sdkDecodeIfPresent(.trajectoryBucketRegion)
-        self.trajectorySpacesKey = try container.sdkDecodeIfPresent(.trajectorySpacesKey)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.verdict = try container.sdkDecodeIfPresent(.verdict)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        durationSec = try container.sdkDecodeIfPresent(.durationSec)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        episodeIndex = try container.sdkDecodeIfPresent(.episodeIndex)
+        episodeUuid = try container.sdkDecodeIfPresent(.episodeUuid)
+        judgeReasoning = try container.sdkDecodeIfPresent(.judgeReasoning)
+        runUuid = try container.sdkDecodeIfPresent(.runUuid)
+        scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        status = try container.sdkDecodeIfPresent(.status)
+        tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
+        trajectoryBucketName = try container.sdkDecodeIfPresent(.trajectoryBucketName)
+        trajectoryBucketRegion = try container.sdkDecodeIfPresent(.trajectoryBucketRegion)
+        trajectorySpacesKey = try container.sdkDecodeIfPresent(.trajectorySpacesKey)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        verdict = try container.sdkDecodeIfPresent(.verdict)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -472,12 +472,12 @@ public struct ApiSimulationRunResultSummary: Codable {
     }
 }
 
-extension ApiSimulationRunResultSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationRunResultSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
-        self.totalDurationSec = try container.sdkDecodeIfPresent(.totalDurationSec)
-        self.verdictCounts = try container.sdkDecodeIfPresent(.verdictCounts)
+        tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
+        totalDurationSec = try container.sdkDecodeIfPresent(.totalDurationSec)
+        verdictCounts = try container.sdkDecodeIfPresent(.verdictCounts)
     }
 }
 

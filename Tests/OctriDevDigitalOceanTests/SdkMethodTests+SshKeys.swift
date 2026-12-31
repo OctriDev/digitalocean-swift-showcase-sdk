@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sshKeys_create")
         let actual = try await client.sshKeys.create(
-                    publicKey: example.argument("publicKey"),
-                    name: example.argument("name")
-                )
+            publicKey: example.argument("publicKey"),
+            name: example.argument("name")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("sshKeys_create", "401")
         await example.expectError(401) {
-        try await client.sshKeys.create(
-                    publicKey: example.argument("publicKey"),
-                    name: example.argument("name")
-                )
+            try await client.sshKeys.create(
+                publicKey: example.argument("publicKey"),
+                name: example.argument("name")
+            )
         }
     }
 
@@ -31,17 +31,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sshKeys_delete")
         _ = try await client.sshKeys.delete(
-                    sshKeyIdentifier: example.argument("sshKeyIdentifier")
-                )
+            sshKeyIdentifier: example.argument("sshKeyIdentifier")
+        )
     }
 
     func testSshKeysDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("sshKeys_delete", "401")
         await example.expectError(401) {
-        try await client.sshKeys.delete(
-                    sshKeyIdentifier: example.argument("sshKeyIdentifier")
-                )
+            try await client.sshKeys.delete(
+                sshKeyIdentifier: example.argument("sshKeyIdentifier")
+            )
         }
     }
 
@@ -49,8 +49,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sshKeys_get")
         let actual = try await client.sshKeys.get(
-                    sshKeyIdentifier: example.argument("sshKeyIdentifier")
-                )
+            sshKeyIdentifier: example.argument("sshKeyIdentifier")
+        )
         try example.expect(actual)
     }
 
@@ -58,9 +58,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("sshKeys_get", "401")
         await example.expectError(401) {
-        try await client.sshKeys.get(
-                    sshKeyIdentifier: example.argument("sshKeyIdentifier")
-                )
+            try await client.sshKeys.get(
+                sshKeyIdentifier: example.argument("sshKeyIdentifier")
+            )
         }
     }
 
@@ -68,9 +68,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sshKeys_list")
         let actual = try await client.sshKeys.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -78,10 +78,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("sshKeys_list", "401")
         await example.expectError(401) {
-        try await client.sshKeys.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.sshKeys.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -89,9 +89,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sshKeys_update")
         let actual = try await client.sshKeys.update(
-                    sshKeyIdentifier: example.argument("sshKeyIdentifier"),
-                    name: example.argument("name")
-                )
+            sshKeyIdentifier: example.argument("sshKeyIdentifier"),
+            name: example.argument("name")
+        )
         try example.expect(actual)
     }
 
@@ -99,10 +99,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("sshKeys_update", "401")
         await example.expectError(401) {
-        try await client.sshKeys.update(
-                    sshKeyIdentifier: example.argument("sshKeyIdentifier"),
-                    name: example.argument("name")
-                )
+            try await client.sshKeys.update(
+                sshKeyIdentifier: example.argument("sshKeyIdentifier"),
+                name: example.argument("name")
+            )
         }
     }
 }

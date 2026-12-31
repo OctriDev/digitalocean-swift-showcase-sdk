@@ -24,11 +24,11 @@ public struct AppsAssignAppAlertDestinationsRequest: Codable {
     }
 }
 
-extension AppsAssignAppAlertDestinationsRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsAssignAppAlertDestinationsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.slackWebhooks = try container.sdkDecodeIfPresent(.slackWebhooks)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        slackWebhooks = try container.sdkDecodeIfPresent(.slackWebhooks)
     }
 }
 
@@ -47,9 +47,9 @@ public struct AppsAlertResponse: Codable, SdkResource {
     }
 }
 
-extension AppsAlertResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsAlertResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alert = try container.sdkDecodeIfPresent(.alert)
+        alert = try container.sdkDecodeIfPresent(.alert)
     }
 }

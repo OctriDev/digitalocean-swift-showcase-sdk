@@ -66,22 +66,22 @@ public struct CreateExportRequest: Codable {
     }
 }
 
-extension CreateExportRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateExportRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.agentId = try container.sdkDecodeIfPresent(.agentId)
-        self.signalType = try container.sdkDecodeIfPresent(.signalType)
-        self.sessionIds = try container.sdkDecodeIfPresent(.sessionIds)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        if let value = self.agentId {
+        type = try container.sdkDecodeIfPresent(.type)
+        agentId = try container.sdkDecodeIfPresent(.agentId)
+        signalType = try container.sdkDecodeIfPresent(.signalType)
+        sessionIds = try container.sdkDecodeIfPresent(.sessionIds)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        if let value = agentId {
             try sdkValidateUuid("agent_id", value)
         }
-        if let value = self.startTime {
+        if let value = startTime {
             try sdkValidateDateTime("start_time", sdkWireString(value))
         }
-        if let value = self.endTime {
+        if let value = endTime {
             try sdkValidateDateTime("end_time", sdkWireString(value))
         }
     }

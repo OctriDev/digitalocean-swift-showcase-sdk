@@ -38,13 +38,13 @@ public struct KafkaTopicCreate: Codable {
     }
 }
 
-extension KafkaTopicCreate {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
-        self.partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        name = try container.sdkDecodeIfPresent(.name)
+        replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
+        partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -72,11 +72,11 @@ public struct KafkaTopicUpdate: Codable {
     }
 }
 
-extension KafkaTopicUpdate {
-    public init(from decoder: Decoder) throws {
+public extension KafkaTopicUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
-        self.partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        replicationFactor = try container.sdkDecodeIfPresent(.replicationFactor)
+        partitionCount = try container.sdkDecodeIfPresent(.partitionCount)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }

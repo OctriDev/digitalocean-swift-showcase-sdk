@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_get_simulation_episode_trajectory_url")
         let actual = try await client.agentPlatformApi.genaiGetSimulationEpisodeTrajectoryUrl(
-                    runUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    episodeUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
-                )
+            runUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            episodeUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_get_simulation_episode_trajectory_url", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiGetSimulationEpisodeTrajectoryUrl(
-                    runUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    episodeUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
-                )
+            try await client.agentPlatformApi.genaiGetSimulationEpisodeTrajectoryUrl(
+                runUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                episodeUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
+            )
         }
     }
 }

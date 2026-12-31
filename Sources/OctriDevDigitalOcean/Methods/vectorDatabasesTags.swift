@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorDatabasesMethods {
+public extension VectorDatabasesMethods {
     /// To update the tags on a vector database, send a PUT request to `/v2/vector-databases/{id}/tags`. The supplied
     /// set of tags replaces the database's existing tags.
     ///
@@ -15,7 +15,7 @@ extension VectorDatabasesMethods {
     ///   - id: Required. ID of the vector database to update tags for.
     ///   - id2: Required. ID of the vector database to update tags for.
     ///   - tags: Tags to set on the vector database. Replaces all existing tags.
-    public static func vectorDatabasesUpdateTags(
+    static func vectorDatabasesUpdateTags(
         config: ClientConfig,
         id: String,
         id2: String? = nil,
@@ -37,7 +37,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ struct VectorDatabasesUpdateTagsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.id2, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(id2, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
     }
 }

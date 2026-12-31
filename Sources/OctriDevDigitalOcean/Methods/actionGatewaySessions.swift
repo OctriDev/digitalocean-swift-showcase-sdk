@@ -44,7 +44,7 @@ extension ActionGatewayMethods {
         insights: SessionInsights? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSessionResponse {
-        if let actorId = actorId {
+        if let actorId {
             try sdkValidatePattern("actorId", actorId, #"^[A-Za-z0-9._-]{1,64}$"#)
         }
 
@@ -71,7 +71,7 @@ extension ActionGatewayMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -92,13 +92,13 @@ extension ActionGatewayMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.actorId, forKey: SdkCodingKey("actorId"))
-            try keyedContainer.encodeIfPresent(self.policy, forKey: SdkCodingKey("policy"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
-            try keyedContainer.encodeIfPresent(self.network, forKey: SdkCodingKey("network"))
-            try keyedContainer.encodeIfPresent(self.insights, forKey: SdkCodingKey("insights"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(actorId, forKey: SdkCodingKey("actorId"))
+            try keyedContainer.encodeIfPresent(policy, forKey: SdkCodingKey("policy"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
+            try keyedContainer.encodeIfPresent(network, forKey: SdkCodingKey("network"))
+            try keyedContainer.encodeIfPresent(insights, forKey: SdkCodingKey("insights"))
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and administer the cluster
     /// using the Kubernetes command line tool, `kubectl`, or other programs supporting kubeconfig files (e.g., client
     /// libraries). The resulting kubeconfig file uses token-based authentication for clusters supporting it, and
@@ -30,7 +30,7 @@ extension KubernetesMethods {
     ///   - type: The type of credentials to return in the kubeconfig. When omitted,
     ///     the default credential type for the cluster is used: `sso` for clusters with
     ///     SSO enabled, `token` for clusters without SSO enabled.
-    public static func kubernetesGetKubeconfig(
+    static func kubernetesGetKubeconfig(
         config: ClientConfig,
         clusterId: String,
         expirySeconds: Int? = nil,
@@ -39,7 +39,7 @@ extension KubernetesMethods {
     ) async throws -> Data {
         try sdkValidateUuid("cluster_id", clusterId)
 
-        if let expirySeconds = expirySeconds {
+        if let expirySeconds {
             try validateRange("expiry_seconds", Double(expirySeconds), min: 0)
         }
 
@@ -59,8 +59,9 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

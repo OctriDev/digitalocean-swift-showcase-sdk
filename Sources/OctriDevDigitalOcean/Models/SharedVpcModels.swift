@@ -36,16 +36,16 @@ public struct VpcPeeringBase: Codable {
     }
 }
 
-extension VpcPeeringBase {
-    public init(from decoder: Decoder) throws {
+public extension VpcPeeringBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -105,24 +105,24 @@ public struct VpcPeering: Codable {
     }
 }
 
-extension VpcPeering {
-    public init(from decoder: Decoder) throws {
+public extension VpcPeering {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.vpcIds {
+        if let value = vpcIds {
             try validateItems("vpc_ids", value, min: 2, max: 2)
         }
-        if let value = self.name {
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9\-]+$"#)
         }
     }
@@ -147,11 +147,11 @@ public struct VpcPeeringUpdatable: Codable {
     }
 }
 
-extension VpcPeeringUpdatable {
-    public init(from decoder: Decoder) throws {
+public extension VpcPeeringUpdatable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9\-]+$"#)
         }
     }
@@ -175,11 +175,11 @@ public struct VpcPeeringCreate: Codable {
     }
 }
 
-extension VpcPeeringCreate {
-    public init(from decoder: Decoder) throws {
+public extension VpcPeeringCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
-        if let value = self.vpcIds {
+        vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
+        if let value = vpcIds {
             try validateItems("vpc_ids", value, min: 2, max: 2)
         }
     }
@@ -212,23 +212,25 @@ public struct VpcMember: Codable {
                 "urn",
                 sdkWireString(value),
                 #"^do:(dbaas|domain|droplet|floatingip|loadbalancer|space|volume|kubernetes|vpc):."#
-                + #"*"#)
+                    + #"*"#
+            )
         }
     }
 }
 
-extension VpcMember {
-    public init(from decoder: Decoder) throws {
+public extension VpcMember {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.urn = try container.sdkDecodeIfPresent(.urn)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.urn {
+        name = try container.sdkDecodeIfPresent(.name)
+        urn = try container.sdkDecodeIfPresent(.urn)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = urn {
             try sdkValidatePattern(
                 "urn",
                 sdkWireString(value),
                 #"^do:(dbaas|domain|droplet|floatingip|loadbalancer|space|volume|kubernetes|vpc):."#
-                + #"*"#)
+                    + #"*"#
+            )
         }
     }
 }

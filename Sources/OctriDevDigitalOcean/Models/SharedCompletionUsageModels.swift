@@ -49,15 +49,15 @@ public struct CompletionUsage: Codable {
     }
 }
 
-extension CompletionUsage {
-    public init(from decoder: Decoder) throws {
+public extension CompletionUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.completionTokens = try container.sdkDecodeRequired(.completionTokens)
-        self.promptTokens = try container.sdkDecodeRequired(.promptTokens)
-        self.cacheCreatedInputTokens = try container.sdkDecodeRequired(.cacheCreatedInputTokens)
-        self.cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
-        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        completionTokens = try container.sdkDecodeRequired(.completionTokens)
+        promptTokens = try container.sdkDecodeRequired(.promptTokens)
+        cacheCreatedInputTokens = try container.sdkDecodeRequired(.cacheCreatedInputTokens)
+        cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
+        cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }
 
@@ -90,12 +90,12 @@ public struct ApiError: Codable, SdkResource {
     }
 }
 
-extension ApiError {
-    public init(from decoder: Decoder) throws {
+public extension ApiError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
+        id = try container.sdkDecodeRequired(.id)
+        message = try container.sdkDecodeRequired(.message)
+        requestId = try container.sdkDecodeIfPresent(.requestId)
     }
 }
 
@@ -121,12 +121,12 @@ public struct AllRepositoriesV2: Codable, SdkResource {
     }
 }
 
-extension AllRepositoriesV2 {
-    public init(from decoder: Decoder) throws {
+public extension AllRepositoriesV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.repositories = try container.sdkDecodeIfPresent(.repositories)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        repositories = try container.sdkDecodeIfPresent(.repositories)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -150,11 +150,11 @@ public struct ForwardLinks: Codable {
     }
 }
 
-extension ForwardLinks {
-    public init(from decoder: Decoder) throws {
+public extension ForwardLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.last = try container.sdkDecodeIfPresent(.last)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        last = try container.sdkDecodeIfPresent(.last)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -210,23 +210,23 @@ public struct NfsAction2: Codable {
         self.status = status
         self.type = type
         self.id = id
-            try sdkValidateUuid("resource_id", self.resourceId)
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        try sdkValidateUuid("resource_id", self.resourceId)
+        try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
     }
 }
 
-extension NfsAction2 {
-    public init(from decoder: Decoder) throws {
+public extension NfsAction2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regionSlug = try container.sdkDecodeRequired(.regionSlug)
-        self.resourceId = try container.sdkDecodeRequired(.resourceId)
-        self.resourceType = try container.sdkDecodeRequired(.resourceType)
-        self.startedAt = try container.sdkDecodeRequired(.startedAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.id = try container.sdkDecodeIfPresent(.id)
-            try sdkValidateUuid("resource_id", self.resourceId)
-            try sdkValidateDateTime("started_at", sdkWireString(self.startedAt))
+        regionSlug = try container.sdkDecodeRequired(.regionSlug)
+        resourceId = try container.sdkDecodeRequired(.resourceId)
+        resourceType = try container.sdkDecodeRequired(.resourceType)
+        startedAt = try container.sdkDecodeRequired(.startedAt)
+        status = try container.sdkDecodeRequired(.status)
+        type = try container.sdkDecodeRequired(.type)
+        id = try container.sdkDecodeIfPresent(.id)
+        try sdkValidateUuid("resource_id", resourceId)
+        try sdkValidateDateTime("started_at", sdkWireString(startedAt))
     }
 }
 
@@ -258,12 +258,12 @@ public struct Kernel: Codable {
     }
 }
 
-extension Kernel {
-    public init(from decoder: Decoder) throws {
+public extension Kernel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -280,17 +280,17 @@ public struct ValidateRegistry: Codable {
 
     public init(name: String) throws {
         self.name = name
-            try validateLength("name", self.name, min: nil, max: 63)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        try validateLength("name", self.name, min: nil, max: 63)
+        try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
     }
 }
 
-extension ValidateRegistry {
-    public init(from decoder: Decoder) throws {
+public extension ValidateRegistry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: nil, max: 63)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: nil, max: 63)
+        try sdkValidatePattern("name", name, #"^[a-z0-9-]{1,63}$"#)
     }
 }
 

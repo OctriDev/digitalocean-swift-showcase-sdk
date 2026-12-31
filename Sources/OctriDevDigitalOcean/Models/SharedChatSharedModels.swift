@@ -11,7 +11,6 @@ public indirect enum ChatCompletionRequestToolChoice {
 }
 
 extension ChatCompletionRequestToolChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -58,11 +57,11 @@ public struct ChatCompletionToolCallFunction: Codable {
     }
 }
 
-extension ChatCompletionToolCallFunction {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionToolCallFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
     }
 }
 
@@ -86,11 +85,11 @@ public struct ChatCompletionToolCallChunkFunction: Codable {
     }
 }
 
-extension ChatCompletionToolCallChunkFunction {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionToolCallChunkFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.arguments = try container.sdkDecodeIfPresent(.arguments)
+        name = try container.sdkDecodeIfPresent(.name)
+        arguments = try container.sdkDecodeIfPresent(.arguments)
     }
 }
 
@@ -112,11 +111,11 @@ public struct ChatCompletionChunkChoicesItemLogprobs: Codable {
     }
 }
 
-extension ChatCompletionChunkChoicesItemLogprobs {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionChunkChoicesItemLogprobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
     }
 }
 
@@ -144,12 +143,12 @@ public struct ChatCompletionToolCall: Codable {
     }
 }
 
-extension ChatCompletionToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
     }
 }
 
@@ -172,11 +171,11 @@ public struct ChatCompletionTool: Codable {
     }
 }
 
-extension ChatCompletionTool {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
     }
 }
 
@@ -196,10 +195,10 @@ public struct ChatCompletionRequestStreamOptions: Codable {
     }
 }
 
-extension ChatCompletionRequestStreamOptions {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestStreamOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.includeUsage = try container.sdkDecodeIfPresent(.includeUsage)
+        includeUsage = try container.sdkDecodeIfPresent(.includeUsage)
     }
 }
 
@@ -373,36 +372,36 @@ public struct ChatCompletionRequest: Codable {
     }
 }
 
-extension ChatCompletionRequest {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messages = try container.sdkDecodeRequired(.messages)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
-        self.frequencyPenalty = try container.sdkDecodeIfPresent(.frequencyPenalty)
-        self.presencePenalty = try container.sdkDecodeIfPresent(.presencePenalty)
-        self.topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.stop = try container.sdkDecodeIfPresent(.stop)
-        self.logitBias = try container.sdkDecodeIfPresent(.logitBias)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
-        self.n = try container.sdkDecodeIfPresent(.n)
-        self.streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.seed = try container.sdkDecodeIfPresent(.seed)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        messages = try container.sdkDecodeRequired(.messages)
+        model = try container.sdkDecodeRequired(.model)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        maxCompletionTokens = try container.sdkDecodeIfPresent(.maxCompletionTokens)
+        frequencyPenalty = try container.sdkDecodeIfPresent(.frequencyPenalty)
+        presencePenalty = try container.sdkDecodeIfPresent(.presencePenalty)
+        topLogprobs = try container.sdkDecodeIfPresent(.topLogprobs)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        stop = try container.sdkDecodeIfPresent(.stop)
+        logitBias = try container.sdkDecodeIfPresent(.logitBias)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        n = try container.sdkDecodeIfPresent(.n)
+        streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        seed = try container.sdkDecodeIfPresent(.seed)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        user = try container.sdkDecodeIfPresent(.user)
         try sdkValidateConstraints()
     }
 }
 
-extension ChatCompletionRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension ChatCompletionRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(messages, forKey: .messages)
         try container.encode(model, forKey: .model)
@@ -431,8 +430,8 @@ extension ChatCompletionRequest {
 
 extension ChatCompletionRequest {
     func sdkValidateConstraints() throws {
-            try validateItems("messages", self.messages, min: 1, max: nil)
-        if let value = self.maxTokens {
+        try validateItems("messages", messages, min: 1, max: nil)
+        if let value = maxTokens {
             try validateRange(
                 "max_tokens",
                 Double(value),
@@ -443,7 +442,7 @@ extension ChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.maxCompletionTokens {
+        if let value = maxCompletionTokens {
             try validateRange(
                 "max_completion_tokens",
                 Double(value),
@@ -454,7 +453,7 @@ extension ChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.frequencyPenalty {
+        if let value = frequencyPenalty {
             try validateRange(
                 "frequency_penalty",
                 Double(value),
@@ -465,7 +464,7 @@ extension ChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.presencePenalty {
+        if let value = presencePenalty {
             try validateRange(
                 "presence_penalty",
                 Double(value),
@@ -476,7 +475,7 @@ extension ChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.topLogprobs {
+        if let value = topLogprobs {
             try validateRange(
                 "top_logprobs",
                 Double(value),
@@ -487,7 +486,7 @@ extension ChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.n {
+        if let value = n {
             try validateRange(
                 "n",
                 Double(value),
@@ -498,7 +497,7 @@ extension ChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.temperature {
+        if let value = temperature {
             try validateRange(
                 "temperature",
                 Double(value),
@@ -509,7 +508,7 @@ extension ChatCompletionRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.topP {
+        if let value = topP {
             try validateRange(
                 "top_p",
                 Double(value),
@@ -571,14 +570,14 @@ public struct ChatCompletionChunk: Codable {
     }
 }
 
-extension ChatCompletionChunk {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionChunk {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        id = try container.sdkDecodeRequired(.id)
+        choices = try container.sdkDecodeRequired(.choices)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }

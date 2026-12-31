@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_create")
         let actual = try await client.projects.create(
-                    name: "my-web-api",
-                    purpose: "Service or API",
-                    description: "My website API",
-                    environment: example.argument("environment")
-                )
+            name: "my-web-api",
+            purpose: "Service or API",
+            description: "My website API",
+            environment: example.argument("environment")
+        )
         try example.expect(actual)
     }
 
@@ -22,29 +22,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_create", "401")
         await example.expectError(401) {
-        try await client.projects.create(
-                    name: "my-web-api",
-                    purpose: "Service or API",
-                    description: "My website API",
-                    environment: example.argument("environment")
-                )
+            try await client.projects.create(
+                name: "my-web-api",
+                purpose: "Service or API",
+                description: "My website API",
+                environment: example.argument("environment")
+            )
         }
     }
 
     func testProjectsDelete() async throws {
         let client = try mockClient()
         _ = try await client.projects.delete(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testProjectsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_delete", "401")
         await example.expectError(401) {
-        try await client.projects.delete(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.projects.delete(
+                projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -52,8 +52,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_get")
         let actual = try await client.projects.get(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -61,9 +61,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_get", "401")
         await example.expectError(401) {
-        try await client.projects.get(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.projects.get(
+                projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -78,7 +78,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_get_default", "401")
         await example.expectError(401) {
-        try await client.projects.getDefault()
+            try await client.projects.getDefault()
         }
     }
 
@@ -86,9 +86,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_list")
         let actual = try await client.projects.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -96,10 +96,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_list", "401")
         await example.expectError(401) {
-        try await client.projects.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.projects.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -107,9 +107,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_patch")
         let actual = try await client.projects.patch(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    body: example.argument("body")
-                )
+            projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -117,10 +117,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_patch", "401")
         await example.expectError(401) {
-        try await client.projects.patch(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    body: example.argument("body")
-                )
+            try await client.projects.patch(
+                projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -128,8 +128,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_patch_default")
         let actual = try await client.projects.patchDefault(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -137,9 +137,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_patch_default", "401")
         await example.expectError(401) {
-        try await client.projects.patchDefault(
-                    body: example.argument("body")
-                )
+            try await client.projects.patchDefault(
+                body: example.argument("body")
+            )
         }
     }
 
@@ -147,13 +147,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_update")
         let actual = try await client.projects.update(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "my-web-api",
-                    description: "My website API",
-                    purpose: "Service or API",
-                    environment: example.argument("environment"),
-                    isDefault: false
-                )
+            projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            name: "my-web-api",
+            description: "My website API",
+            purpose: "Service or API",
+            environment: example.argument("environment"),
+            isDefault: false
+        )
         try example.expect(actual)
     }
 
@@ -161,14 +161,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_update", "401")
         await example.expectError(401) {
-        try await client.projects.update(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "my-web-api",
-                    description: "My website API",
-                    purpose: "Service or API",
-                    environment: example.argument("environment"),
-                    isDefault: false
-                )
+            try await client.projects.update(
+                projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                name: "my-web-api",
+                description: "My website API",
+                purpose: "Service or API",
+                environment: example.argument("environment"),
+                isDefault: false
+            )
         }
     }
 
@@ -176,12 +176,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_update_default")
         let actual = try await client.projects.updateDefault(
-                    name: "my-web-api",
-                    description: "My website API",
-                    purpose: "Service or API",
-                    environment: example.argument("environment"),
-                    isDefault: false
-                )
+            name: "my-web-api",
+            description: "My website API",
+            purpose: "Service or API",
+            environment: example.argument("environment"),
+            isDefault: false
+        )
         try example.expect(actual)
     }
 
@@ -189,13 +189,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_update_default", "401")
         await example.expectError(401) {
-        try await client.projects.updateDefault(
-                    name: "my-web-api",
-                    description: "My website API",
-                    purpose: "Service or API",
-                    environment: example.argument("environment"),
-                    isDefault: false
-                )
+            try await client.projects.updateDefault(
+                name: "my-web-api",
+                description: "My website API",
+                purpose: "Service or API",
+                environment: example.argument("environment"),
+                isDefault: false
+            )
         }
     }
 }

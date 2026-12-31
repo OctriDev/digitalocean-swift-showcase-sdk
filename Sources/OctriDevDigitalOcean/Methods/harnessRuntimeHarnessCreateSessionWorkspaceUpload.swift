@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Upload a file or tar archive to a path in a session's sandbox workspace. Send the raw bytes in the request body
     /// and use `is_archive` to have the guest extract a tar stream under the destination path. Include
     /// `X-Content-Sha256` to verify the payload after it is written; uploads are capped at 500 MiB.
@@ -25,7 +25,7 @@ extension HarnessRuntimeMethods {
     ///     `path`. Defaults to false (single file).
     ///   - xContentSha256: Optional hex SHA-256 of the full payload. The guest
     ///     verifies it after writing; a mismatch returns 400.
-    public static func harnessCreateSessionWorkspaceUpload(
+    static func harnessCreateSessionWorkspaceUpload(
         config: ClientConfig,
         sessionId: String,
         path: String,
@@ -64,8 +64,9 @@ extension HarnessRuntimeMethods {
                 "501": ApiError.self,
                 "502": ApiError.self,
                 "503": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

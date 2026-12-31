@@ -39,13 +39,13 @@ public struct ApiUpdateKnowledgeBaseDataSourceInputPublic: Codable {
     }
 }
 
-extension ApiUpdateKnowledgeBaseDataSourceInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateKnowledgeBaseDataSourceInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
-        self.chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
-        self.dataSourceUuid = try container.sdkDecodeIfPresent(.dataSourceUuid)
-        self.knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
+        chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
+        chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
+        dataSourceUuid = try container.sdkDecodeIfPresent(.dataSourceUuid)
+        knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
     }
 }
 
@@ -64,9 +64,9 @@ public struct ApiUpdateKnowledgeBaseDataSourceOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateKnowledgeBaseDataSourceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateKnowledgeBaseDataSourceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.knowledgeBaseDataSource = try container.sdkDecodeIfPresent(.knowledgeBaseDataSource)
+        knowledgeBaseDataSource = try container.sdkDecodeIfPresent(.knowledgeBaseDataSource)
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ImagesMethods {
+public extension ImagesMethods {
     /// To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
     ///
     /// - Parameters:
     ///   - imageId: A unique number that can be used to identify and reference a
     ///     specific image.
-    public static func imagesDelete(
+    static func imagesDelete(
         config: ClientConfig,
         imageId: Int,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension ImagesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

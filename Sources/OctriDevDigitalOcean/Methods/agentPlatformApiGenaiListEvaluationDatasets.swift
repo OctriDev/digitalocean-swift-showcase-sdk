@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension AgentPlatformApiMethods {
     ///     shape).
     ///   - hasGroundTruth: Filter by whether the dataset includes ground-truth
     ///     values.
-    public static func genaiListEvaluationDatasets(
+    static func genaiListEvaluationDatasets(
         config: ClientConfig,
         datasetType: GenaiListEvaluationDatasetsDatasetType? = nil,
         datasetParadigm: ApiEvaluationDatasetParadigm? = nil,
@@ -40,8 +40,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

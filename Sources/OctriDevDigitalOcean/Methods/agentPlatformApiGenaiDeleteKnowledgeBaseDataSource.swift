@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete a data source from a knowledge base, send a DELETE request to
     /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
     ///
     /// - Parameters:
     ///   - knowledgeBaseUuid: Knowledge base id
     ///   - dataSourceUuid: Data source id
-    public static func genaiDeleteKnowledgeBaseDataSource(
+    static func genaiDeleteKnowledgeBaseDataSource(
         config: ClientConfig,
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
@@ -26,7 +26,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/knowledge_bases/",
                 sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
                 "/data_sources/",
-                sdkPathParameter("data_source_uuid", dataSourceUuid)
+                sdkPathParameter("data_source_uuid", dataSourceUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -37,7 +37,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - knowledgeBaseUuid: Knowledge base uuid in string
-    public static func genaiListIndexingJobsByKnowledgeBase(
+    static func genaiListIndexingJobsByKnowledgeBase(
         config: ClientConfig,
         knowledgeBaseUuid: String,
         requestOptions: RequestOptions? = nil
@@ -58,7 +58,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/knowledge_bases/",
                 sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
-                "/indexing_jobs"
+                "/indexing_jobs",
             ].joined(),
             config: config,
             decoder: .json,
@@ -69,7 +69,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,7 +80,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: Knowledge base id
-    public static func genaiGetKnowledgeBase(
+    static func genaiGetKnowledgeBase(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -97,7 +97,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

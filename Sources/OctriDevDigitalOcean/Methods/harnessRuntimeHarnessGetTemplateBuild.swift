@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its
     /// status, timestamps, and any reported error.
     ///
@@ -16,7 +16,7 @@ extension HarnessRuntimeMethods {
     /// - Parameters:
     ///   - templateId: The template UUID.
     ///   - buildId: The build UUID.
-    public static func harnessGetTemplateBuild(
+    static func harnessGetTemplateBuild(
         config: ClientConfig,
         templateId: String,
         buildId: String,
@@ -32,7 +32,7 @@ extension HarnessRuntimeMethods {
                 "/v2/agents/templates/",
                 sdkPathParameter("template_id", templateId),
                 "/builds/",
-                sdkPathParameter("build_id", buildId)
+                sdkPathParameter("build_id", buildId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -43,7 +43,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

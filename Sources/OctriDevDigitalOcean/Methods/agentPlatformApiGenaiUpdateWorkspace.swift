@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a
     /// JSON object containing the workspace.
     ///
@@ -16,7 +16,7 @@ extension AgentPlatformApiMethods {
     ///   - description: The new description of the workspace
     ///   - name: The new name of the workspace
     ///   - workspaceUuid2: Workspace UUID.
-    public static func genaiUpdateWorkspace(
+    static func genaiUpdateWorkspace(
         config: ClientConfig,
         workspaceUuid: String,
         description: String? = nil,
@@ -43,7 +43,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,7 +53,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - workspaceUuid: Workspace UUID.
-    public static func genaiDeleteWorkspace(
+    static func genaiDeleteWorkspace(
         config: ClientConfig,
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -70,7 +70,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -84,8 +84,8 @@ struct GenaiUpdateWorkspaceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.workspaceUuid2, forKey: SdkCodingKey("workspace_uuid"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(workspaceUuid2, forKey: SdkCodingKey("workspace_uuid"))
     }
 }

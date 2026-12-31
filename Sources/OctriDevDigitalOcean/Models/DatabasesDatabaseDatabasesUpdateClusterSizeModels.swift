@@ -32,11 +32,11 @@ public struct DatabaseClusterResize: Codable {
     }
 }
 
-extension DatabaseClusterResize {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterResize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.numNodes = try container.sdkDecodeRequired(.numNodes)
-        self.storageSizeMib = try container.sdkDecodeIfPresent(.storageSizeMib)
+        size = try container.sdkDecodeRequired(.size)
+        numNodes = try container.sdkDecodeRequired(.numNodes)
+        storageSizeMib = try container.sdkDecodeIfPresent(.storageSizeMib)
     }
 }

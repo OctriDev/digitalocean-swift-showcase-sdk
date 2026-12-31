@@ -13,15 +13,18 @@ public class ImagesNamespace {
         self.config = config
     }
 
-/// To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results -----
-/// It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
-/// Application or OS Distribution images can be filtered by using the `type` query parameter. > Important: The `type`
-/// query parameter does not directly relate to the `type` attribute. To retrieve only ***distribution*** images,
-/// include the `type` query parameter set to distribution, `/v2/images?type=distribution`. To retrieve only
-/// ***application*** images, include the `type` query parameter set to application, `/v2/images?type=application`.
-/// **User Images** To retrieve only the private images of a user, include the `private` query parameter set to true,
-/// `/v2/images?private=true`. **Tags** To list all images assigned to a specific tag, include the `tag_name` query
-/// parameter set to the name of the tag in your GET request. For example, `/v2/images?tag_name=$TAG_NAME`.
+    /// To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results
+    /// -----
+    /// It's possible to request filtered results by including certain query parameters. **Image Type** Either 1-Click
+    /// Application or OS Distribution images can be filtered by using the `type` query parameter. > Important: The
+    /// `type`
+    /// query parameter does not directly relate to the `type` attribute. To retrieve only ***distribution*** images,
+    /// include the `type` query parameter set to distribution, `/v2/images?type=distribution`. To retrieve only
+    /// ***application*** images, include the `type` query parameter set to application, `/v2/images?type=application`.
+    /// **User Images** To retrieve only the private images of a user, include the `private` query parameter set to
+    /// true,
+    /// `/v2/images?private=true`. **Tags** To list all images assigned to a specific tag, include the `tag_name` query
+    /// parameter set to the name of the tag in your GET request. For example, `/v2/images?tag_name=$TAG_NAME`.
     public func list(
         type: ImagesListType? = nil,
         private: Bool? = nil,
@@ -30,7 +33,7 @@ public class ImagesNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllImages {
-        return try await ImagesMethods.imagesList(
+        try await ImagesMethods.imagesList(
             config: config,
             type: type,
             private: `private`,
@@ -41,23 +44,25 @@ public class ImagesNamespace {
         )
     }
 
-/// To create a new custom image, send a POST request to /v2/images. The body must contain a url attribute pointing to a
-/// Linux virtual machine image to be imported into DigitalOcean. The image must be in the raw, qcow2, vhdx, vdi, or
-/// vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
+    /// To create a new custom image, send a POST request to /v2/images. The body must contain a url attribute pointing
+    /// to a
+    /// Linux virtual machine image to be imported into DigitalOcean. The image must be in the raw, qcow2, vhdx, vdi, or
+    /// vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being decompressed.
     public func createCustom(
         body: ImageNewCustom,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewCustomImage {
-        return try await ImagesMethods.imagesCreateCustom(config: config, body: body, requestOptions: requestOptions)
+        try await ImagesMethods.imagesCreateCustom(config: config, body: body, requestOptions: requestOptions)
     }
 
-/// To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
+    /// To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
     public func get(imageId: ImagesGetImageId, requestOptions: RequestOptions? = nil) async throws -> ExistingImage {
-        return try await ImagesMethods.imagesGet(config: config, imageId: imageId, requestOptions: requestOptions)
+        try await ImagesMethods.imagesGet(config: config, imageId: imageId, requestOptions: requestOptions)
     }
 
-/// To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value you
-/// would like to use. For custom images, the `description` and `distribution` attributes may also be updated.
+    /// To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value
+    /// you
+    /// would like to use. For custom images, the `description` and `distribution` attributes may also be updated.
     public func update(
         imageId: Int,
         name: ImageName? = nil,
@@ -65,7 +70,7 @@ public class ImagesNamespace {
         description: ImageDescription? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdatedImage {
-        return try await ImagesMethods.imagesUpdate(
+        try await ImagesMethods.imagesUpdate(
             config: config,
             imageId: imageId,
             name: name,
@@ -75,15 +80,18 @@ public class ImagesNamespace {
         )
     }
 
-/// To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
+    /// To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
     @discardableResult
     public func delete(imageId: Int, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesDelete(config: config, imageId: imageId, requestOptions: requestOptions)
+        try await ImagesMethods.imagesDelete(config: config, imageId: imageId, requestOptions: requestOptions)
     }
 
-/// Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either `recipient_email`
-/// or `recipient_uuid` to identify the recipient; the transfer must have exactly one recipient. A `transfer_id` of 0
-/// indicates that the transfer was accepted, while any other value indicates that it is pending recipient acceptance.
+    /// Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either
+    /// `recipient_email`
+    /// or `recipient_uuid` to identify the recipient; the transfer must have exactly one recipient. A `transfer_id` of
+    /// 0
+    /// indicates that the transfer was accepted, while any other value indicates that it is pending recipient
+    /// acceptance.
     ///
     /// To initiate an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer`.
     /// Only snapshot images may be transferred by this endpoint to another account. An image account transfer always
@@ -99,7 +107,7 @@ public class ImagesNamespace {
         body: ImagesPostAccountTransferCreate,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImagesPostAccountTransferCreated {
-        return try await ImagesMethods.imagesPostAccountTransferCreate(
+        try await ImagesMethods.imagesPostAccountTransferCreate(
             config: config,
             imageId: imageId,
             body: body,
@@ -107,14 +115,15 @@ public class ImagesNamespace {
         )
     }
 
-/// To accept an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer/accept`.
+    /// To accept an account transfer for an image, send a POST request to
+    /// `/v2/images/$IMAGE_ID/account_transfer/accept`.
     @discardableResult
     public func postAccountTransferAccept(
         imageId: Int,
         body: ImagesPostAccountTransferAccept,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesPostAccountTransferAccept(
+        try await ImagesMethods.imagesPostAccountTransferAccept(
             config: config,
             imageId: imageId,
             body: body,
@@ -122,16 +131,18 @@ public class ImagesNamespace {
         )
     }
 
-/// To cancel an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer/cancel`.
-/// Only the sender of an image account transfer can cancel the transfer. If the transfer is canceled, the image will
-/// remain in the sender's account and will not be transferred to the recipient.
+    /// To cancel an account transfer for an image, send a POST request to
+    /// `/v2/images/$IMAGE_ID/account_transfer/cancel`.
+    /// Only the sender of an image account transfer can cancel the transfer. If the transfer is canceled, the image
+    /// will
+    /// remain in the sender's account and will not be transferred to the recipient.
     @discardableResult
     public func postAccountTransferCancel(
         imageId: Int,
         transferId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesPostAccountTransferCancel(
+        try await ImagesMethods.imagesPostAccountTransferCancel(
             config: config,
             imageId: imageId,
             transferId: transferId,
@@ -140,17 +151,18 @@ public class ImagesNamespace {
     }
 }
 
-extension ImagesNamespace {
-/// To decline an account transfer for an image, send a POST request to `/v2/images/$IMAGE_ID/account_transfer/decline`.
-/// Only the recipient of an image account transfer can decline the transfer. If the transfer is declined, the image
-/// will remain in the sender's account and will not be transferred to the recipient.
+public extension ImagesNamespace {
+    /// To decline an account transfer for an image, send a POST request to
+    /// `/v2/images/$IMAGE_ID/account_transfer/decline`.
+    /// Only the recipient of an image account transfer can decline the transfer. If the transfer is declined, the image
+    /// will remain in the sender's account and will not be transferred to the recipient.
     @discardableResult
-    public func postAccountTransferDecline(
+    func postAccountTransferDecline(
         imageId: Int,
         transferId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesPostAccountTransferDecline(
+        try await ImagesMethods.imagesPostAccountTransferDecline(
             config: config,
             imageId: imageId,
             transferId: transferId,

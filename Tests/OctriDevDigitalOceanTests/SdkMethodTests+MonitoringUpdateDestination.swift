@@ -10,23 +10,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_update_destination")
         _ = try await client.monitoring.updateDestination(
-                    destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1",
-                    type: example.argument("type"),
-                    config: example.argument("config"),
-                    name: "managed_opensearch_cluster"
-                )
+            destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1",
+            type: example.argument("type"),
+            config: example.argument("config"),
+            name: "managed_opensearch_cluster"
+        )
     }
 
     func testMonitoringUpdateDestination401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_update_destination", "401")
         await example.expectError(401) {
-        try await client.monitoring.updateDestination(
-                    destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1",
-                    type: example.argument("type"),
-                    config: example.argument("config"),
-                    name: "managed_opensearch_cluster"
-                )
+            try await client.monitoring.updateDestination(
+                destinationUuid: "1a64809f-1708-48ee-a742-dec8d481b8d1",
+                type: example.argument("type"),
+                config: example.argument("config"),
+                name: "managed_opensearch_cluster"
+            )
         }
     }
 }

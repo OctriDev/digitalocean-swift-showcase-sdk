@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_get_alertPolicy")
         let actual = try await client.monitoring.getAlertPolicy(
-                    alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_get_alertPolicy", "401")
         await example.expectError(401) {
-        try await client.monitoring.getAlertPolicy(
-                    alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.monitoring.getAlertPolicy(
+                alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 }

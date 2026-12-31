@@ -21,10 +21,10 @@ public struct ClusterlintRun: Codable, SdkResource {
     }
 }
 
-extension ClusterlintRun {
-    public init(from decoder: Decoder) throws {
+public extension ClusterlintRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
+        runId = try container.sdkDecodeIfPresent(.runId)
     }
 }
 
@@ -71,17 +71,17 @@ public struct ClusterlintResults: Codable, SdkResource {
     }
 }
 
-extension ClusterlintResults {
-    public init(from decoder: Decoder) throws {
+public extension ClusterlintResults {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
-        self.requestedAt = try container.sdkDecodeIfPresent(.requestedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.diagnostics = try container.sdkDecodeIfPresent(.diagnostics)
-        if let value = self.requestedAt {
+        runId = try container.sdkDecodeIfPresent(.runId)
+        requestedAt = try container.sdkDecodeIfPresent(.requestedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        diagnostics = try container.sdkDecodeIfPresent(.diagnostics)
+        if let value = requestedAt {
             try sdkValidateDateTime("requested_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -112,12 +112,12 @@ public struct ClusterlintResultsDiagnosticsItemObject: Codable {
     }
 }
 
-extension ClusterlintResultsDiagnosticsItemObject {
-    public init(from decoder: Decoder) throws {
+public extension ClusterlintResultsDiagnosticsItemObject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
+        name = try container.sdkDecodeIfPresent(.name)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
     }
 }
 
@@ -155,13 +155,13 @@ public struct ClusterlintResultsDiagnosticsItem: Codable {
     }
 }
 
-extension ClusterlintResultsDiagnosticsItem {
-    public init(from decoder: Decoder) throws {
+public extension ClusterlintResultsDiagnosticsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkName = try container.sdkDecodeIfPresent(.checkName)
-        self.severity = try container.sdkDecodeIfPresent(.severity)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.object = try container.sdkDecodeIfPresent(.object)
+        checkName = try container.sdkDecodeIfPresent(.checkName)
+        severity = try container.sdkDecodeIfPresent(.severity)
+        message = try container.sdkDecodeIfPresent(.message)
+        object = try container.sdkDecodeIfPresent(.object)
     }
 }
 
@@ -200,12 +200,12 @@ public struct ClusterlintRequest: Codable {
     }
 }
 
-extension ClusterlintRequest {
-    public init(from decoder: Decoder) throws {
+public extension ClusterlintRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.includeGroups = try container.sdkDecodeIfPresent(.includeGroups)
-        self.includeChecks = try container.sdkDecodeIfPresent(.includeChecks)
-        self.excludeGroups = try container.sdkDecodeIfPresent(.excludeGroups)
-        self.excludeChecks = try container.sdkDecodeIfPresent(.excludeChecks)
+        includeGroups = try container.sdkDecodeIfPresent(.includeGroups)
+        includeChecks = try container.sdkDecodeIfPresent(.includeChecks)
+        excludeGroups = try container.sdkDecodeIfPresent(.excludeGroups)
+        excludeChecks = try container.sdkDecodeIfPresent(.excludeChecks)
     }
 }

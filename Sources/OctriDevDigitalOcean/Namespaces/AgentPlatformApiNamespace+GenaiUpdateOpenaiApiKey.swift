@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiNamespace {
-/// To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
-    public func genaiUpdateOpenaiApiKey(
+public extension AgentPlatformApiNamespace {
+    /// To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+    func genaiUpdateOpenaiApiKey(
         apiKeyUuid: String,
         apiKey: String? = nil,
         apiKeyUuid2: String? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateOpenAIAPIKeyOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateOpenaiApiKey(
+        try await AgentPlatformApiMethods.genaiUpdateOpenaiApiKey(
             config: config,
             apiKeyUuid: apiKeyUuid,
             apiKey: apiKey,
@@ -26,29 +26,29 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
-    public func genaiDeleteOpenaiApiKey(
+    /// To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+    func genaiDeleteOpenaiApiKey(
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteOpenAIAPIKeyOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteOpenaiApiKey(
+        try await AgentPlatformApiMethods.genaiDeleteOpenaiApiKey(
             config: config,
             apiKeyUuid: apiKeyUuid,
             requestOptions: requestOptions
         )
     }
 
-/// Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
-/// includes pagination metadata and links to other pages.
+    /// Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
+    /// includes pagination metadata and links to other pages.
     ///
     /// List Agents by OpenAI Key.
-    public func genaiListAgentsByOpenaiKey(
+    func genaiListAgentsByOpenaiKey(
         uuid: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListAgentsByOpenAIKeyOutput {
-        return try await AgentPlatformApiMethods.genaiListAgentsByOpenaiKey(
+        try await AgentPlatformApiMethods.genaiListAgentsByOpenaiKey(
             config: config,
             uuid: uuid,
             page: page,
@@ -57,13 +57,13 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
-    public func genaiListDatacenterRegions(
+    /// To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
+    func genaiListDatacenterRegions(
         servesInference: Bool? = nil,
         servesBatch: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListRegionsOutput {
-        return try await AgentPlatformApiMethods.genaiListDatacenterRegions(
+        try await AgentPlatformApiMethods.genaiListDatacenterRegions(
             config: config,
             servesInference: servesInference,
             servesBatch: servesBatch,
@@ -71,8 +71,9 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list the platform-curated Common Scenario & Goal Library, send a GET request to `/v2/gen-ai/scenario_library`.
-    public func genaiListScenarioLibrary(
+    /// To list the platform-curated Common Scenario & Goal Library, send a GET request to
+    /// `/v2/gen-ai/scenario_library`.
+    func genaiListScenarioLibrary(
         page: Int? = nil,
         perPage: Int? = nil,
         category: String? = nil,
@@ -81,7 +82,7 @@ extension AgentPlatformApiNamespace {
         sortDirection: GenaiListScenarioLibrarySortDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListScenarioLibraryOutput {
-        return try await AgentPlatformApiMethods.genaiListScenarioLibrary(
+        try await AgentPlatformApiMethods.genaiListScenarioLibrary(
             config: config,
             page: page,
             perPage: perPage,
@@ -93,16 +94,17 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create a scenario set from a Common Scenario & Goal Library entry, send a POST request to
-/// `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library scenarios are copied into a
-/// new scenario set owned by the calling team. The new set is ready to use when creating a simulation run.
-    public func genaiCreateScenarioSetFromLibrary(
+    /// To create a scenario set from a Common Scenario & Goal Library entry, send a POST request to
+    /// `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library scenarios are copied into
+    /// a
+    /// new scenario set owned by the calling team. The new set is ready to use when creating a simulation run.
+    func genaiCreateScenarioSetFromLibrary(
         libraryScenarioUuid: String,
         libraryScenarioUuid2: String? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateScenarioSetFromLibraryOutput {
-        return try await AgentPlatformApiMethods.genaiCreateScenarioSetFromLibrary(
+        try await AgentPlatformApiMethods.genaiCreateScenarioSetFromLibrary(
             config: config,
             libraryScenarioUuid: libraryScenarioUuid,
             libraryScenarioUuid2: libraryScenarioUuid2,
@@ -111,9 +113,10 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set, send
-/// a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
-    public func genaiListScenarioLibraryScenarios(
+    /// To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set,
+    /// send
+    /// a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
+    func genaiListScenarioLibraryScenarios(
         libraryScenarioUuid: String,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -122,7 +125,7 @@ extension AgentPlatformApiNamespace {
         sortDirection: GenaiListScenarioLibraryScenariosSortDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListScenariosOutput {
-        return try await AgentPlatformApiMethods.genaiListScenarioLibraryScenarios(
+        try await AgentPlatformApiMethods.genaiListScenarioLibraryScenarios(
             config: config,
             libraryScenarioUuid: libraryScenarioUuid,
             page: page,
@@ -134,8 +137,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
-    public func genaiListScenarioSets(
+    /// To list scenario sets, send a GET request to `/v2/gen-ai/scenario_sets`.
+    func genaiListScenarioSets(
         page: Int? = nil,
         perPage: Int? = nil,
         statuses: [GenaiListScenarioSetsStatus]? = nil,
@@ -145,7 +148,7 @@ extension AgentPlatformApiNamespace {
         sortDirection: GenaiListScenarioSetsSortDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListScenarioSetsOutput {
-        return try await AgentPlatformApiMethods.genaiListScenarioSets(
+        try await AgentPlatformApiMethods.genaiListScenarioSets(
             config: config,
             page: page,
             perPage: perPage,
@@ -159,16 +162,17 @@ extension AgentPlatformApiNamespace {
     }
 }
 
-extension AgentPlatformApiNamespace {
-/// To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly one of `scenarios` or
-/// `file_upload_scenario_set`. The set is created in the ready state.
-    public func genaiCreateScenarioSet(
+public extension AgentPlatformApiNamespace {
+    /// To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly one of `scenarios`
+    /// or
+    /// `file_upload_scenario_set`. The set is created in the ready state.
+    func genaiCreateScenarioSet(
         fileUploadScenarioSet: ApiFileUploadDataSource? = nil,
         name: String? = nil,
         scenarios: [ApiScenario]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateScenarioSetOutput {
-        return try await AgentPlatformApiMethods.genaiCreateScenarioSet(
+        try await AgentPlatformApiMethods.genaiCreateScenarioSet(
             config: config,
             fileUploadScenarioSet: fileUploadScenarioSet,
             name: name,
@@ -177,31 +181,33 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create presigned URLs for uploading a scenario set file, send a POST request to
-/// `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored object in Create Scenario
-/// Set as `file_upload_scenario_set`.
-    public func genaiCreateScenarioSetUploadPresignedUrls(
+    /// To create presigned URLs for uploading a scenario set file, send a POST request to
+    /// `/v2/gen-ai/scenario_sets/file_upload_presigned_urls`. After uploading, pass the stored object in Create
+    /// Scenario
+    /// Set as `file_upload_scenario_set`.
+    func genaiCreateScenarioSetUploadPresignedUrls(
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateDataSourceFileUploadPresignedUrlsOutput {
-        return try await AgentPlatformApiMethods.genaiCreateScenarioSetUploadPresignedUrls(
+        try await AgentPlatformApiMethods.genaiCreateScenarioSetUploadPresignedUrls(
             config: config,
             files: files,
             requestOptions: requestOptions
         )
     }
 
-/// To dispatch goal-driven scenario generation, send a POST request to `/v2/gen-ai/scenario_sets/generate`. The
-/// scenario set is returned in the generating state. Poll the retrieve scenario set endpoint until the set reaches a
-/// ready, failed, or cancelled status.
-    public func genaiCreateGeneratedScenarioSet(
+    /// To dispatch goal-driven scenario generation, send a POST request to `/v2/gen-ai/scenario_sets/generate`. The
+    /// scenario set is returned in the generating state. Poll the retrieve scenario set endpoint until the set reaches
+    /// a
+    /// ready, failed, or cancelled status.
+    func genaiCreateGeneratedScenarioSet(
         generatorModelUuid: String? = nil,
         goalDescription: String? = nil,
         name: String? = nil,
         numScenarios: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGenerateScenarioSetOutput {
-        return try await AgentPlatformApiMethods.genaiCreateGeneratedScenarioSet(
+        try await AgentPlatformApiMethods.genaiCreateGeneratedScenarioSet(
             config: config,
             generatorModelUuid: generatorModelUuid,
             goalDescription: goalDescription,
@@ -211,30 +217,33 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve a scenario set, send a GET request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
-    public func genaiGetScenarioSet(
+    /// To retrieve a scenario set, send a GET request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`.
+    func genaiGetScenarioSet(
         scenarioSetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetScenarioSetOutput {
-        return try await AgentPlatformApiMethods.genaiGetScenarioSet(
+        try await AgentPlatformApiMethods.genaiGetScenarioSet(
             config: config,
             scenarioSetUuid: scenarioSetUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To update a scenario set in place, send a PUT request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide a
-/// new `name` and/or replacement `scenarios`. At least one is required. Replacing contents keeps the same scenario set
-/// UUID, remints scenario UUIDs, and is rejected unless the set is ready and no simulation run references it. There is
-/// no file-upload path on update.
-    public func genaiUpdateScenarioSet(
+    /// To update a scenario set in place, send a PUT request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide
+    /// a
+    /// new `name` and/or replacement `scenarios`. At least one is required. Replacing contents keeps the same scenario
+    /// set
+    /// UUID, remints scenario UUIDs, and is rejected unless the set is ready and no simulation run references it. There
+    /// is
+    /// no file-upload path on update.
+    func genaiUpdateScenarioSet(
         scenarioSetUuid: String,
         name: String? = nil,
         scenarioSetUuid2: String? = nil,
         scenarios: [ApiScenario]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateScenarioSetOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateScenarioSet(
+        try await AgentPlatformApiMethods.genaiUpdateScenarioSet(
             config: config,
             scenarioSetUuid: scenarioSetUuid,
             name: name,
@@ -244,41 +253,43 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete a scenario set, send a DELETE request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario set
-/// that is referenced by a simulation run cannot be deleted.
-    public func genaiDeleteScenarioSet(
+    /// To delete a scenario set, send a DELETE request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. A scenario
+    /// set
+    /// that is referenced by a simulation run cannot be deleted.
+    func genaiDeleteScenarioSet(
         scenarioSetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteScenarioSetOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteScenarioSet(
+        try await AgentPlatformApiMethods.genaiDeleteScenarioSet(
             config: config,
             scenarioSetUuid: scenarioSetUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To retrieve a presigned download URL for a scenario set file, send a GET request to
-/// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/download_url`.
-    public func genaiGetScenarioSetDownloadUrl(
+    /// To retrieve a presigned download URL for a scenario set file, send a GET request to
+    /// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/download_url`.
+    func genaiGetScenarioSetDownloadUrl(
         scenarioSetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetScenarioSetDownloadURLOutput {
-        return try await AgentPlatformApiMethods.genaiGetScenarioSetDownloadUrl(
+        try await AgentPlatformApiMethods.genaiGetScenarioSetDownloadUrl(
             config: config,
             scenarioSetUuid: scenarioSetUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To duplicate a scenario set, send a POST request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`. The
-/// source set must be ready. The new set is named `{original name} duplicate` and contains a copy of the source
-/// scenarios.
-    public func genaiCreateDuplicateScenarioSet(
+    /// To duplicate a scenario set, send a POST request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/duplicate`.
+    /// The
+    /// source set must be ready. The new set is named `{original name} duplicate` and contains a copy of the source
+    /// scenarios.
+    func genaiCreateDuplicateScenarioSet(
         scenarioSetUuid: String,
         scenarioSetUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDuplicateScenarioSetOutput {
-        return try await AgentPlatformApiMethods.genaiCreateDuplicateScenarioSet(
+        try await AgentPlatformApiMethods.genaiCreateDuplicateScenarioSet(
             config: config,
             scenarioSetUuid: scenarioSetUuid,
             scenarioSetUuid2: scenarioSetUuid2,
@@ -287,10 +298,10 @@ extension AgentPlatformApiNamespace {
     }
 }
 
-extension AgentPlatformApiNamespace {
-/// To list the scenarios in a scenario set, send a GET request to
-/// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/scenarios`.
-    public func genaiListScenarios(
+public extension AgentPlatformApiNamespace {
+    /// To list the scenarios in a scenario set, send a GET request to
+    /// `/v2/gen-ai/scenario_sets/{scenario_set_uuid}/scenarios`.
+    func genaiListScenarios(
         scenarioSetUuid: String,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -299,7 +310,7 @@ extension AgentPlatformApiNamespace {
         sortDirection: GenaiListScenariosSortDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListScenariosOutput {
-        return try await AgentPlatformApiMethods.genaiListScenarios(
+        try await AgentPlatformApiMethods.genaiListScenarios(
             config: config,
             scenarioSetUuid: scenarioSetUuid,
             page: page,
@@ -311,14 +322,14 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
-    public func genaiCreateScheduledIndexing(
+    /// To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
+    func genaiCreateScheduledIndexing(
         days: [Int]? = nil,
         knowledgeBaseUuid: String? = nil,
         time: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateScheduledIndexingOutput {
-        return try await AgentPlatformApiMethods.genaiCreateScheduledIndexing(
+        try await AgentPlatformApiMethods.genaiCreateScheduledIndexing(
             config: config,
             days: days,
             knowledgeBaseUuid: knowledgeBaseUuid,
@@ -327,33 +338,33 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Get Scheduled Indexing for knowledge base using knoweldge base uuid, send a GET request to
-/// `/v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}`.
-    public func genaiGetScheduledIndexing(
+    /// Get Scheduled Indexing for knowledge base using knoweldge base uuid, send a GET request to
+    /// `/v2/gen-ai/scheduled-indexing/knowledge-base/{knowledge_base_uuid}`.
+    func genaiGetScheduledIndexing(
         knowledgeBaseUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetScheduledIndexingOutput {
-        return try await AgentPlatformApiMethods.genaiGetScheduledIndexing(
+        try await AgentPlatformApiMethods.genaiGetScheduledIndexing(
             config: config,
             knowledgeBaseUuid: knowledgeBaseUuid,
             requestOptions: requestOptions
         )
     }
 
-/// Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
-    public func genaiDeleteScheduledIndexing(
+    /// Delete Scheduled Indexing for knowledge base, send a DELETE request to `/v2/gen-ai/scheduled-indexing/{uuid}`.
+    func genaiDeleteScheduledIndexing(
         uuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteScheduledIndexingOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteScheduledIndexing(
+        try await AgentPlatformApiMethods.genaiDeleteScheduledIndexing(
             config: config,
             uuid: uuid,
             requestOptions: requestOptions
         )
     }
 
-/// To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
-    public func genaiListSimulationRuns(
+    /// To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
+    func genaiListSimulationRuns(
         scenarioSetUuid: String? = nil,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -363,7 +374,7 @@ extension AgentPlatformApiNamespace {
         sortDirection: GenaiListSimulationRunsSortDirection? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListSimulationRunsOutput {
-        return try await AgentPlatformApiMethods.genaiListSimulationRuns(
+        try await AgentPlatformApiMethods.genaiListSimulationRuns(
             config: config,
             scenarioSetUuid: scenarioSetUuid,
             page: page,
@@ -376,41 +387,42 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario set must be ready.
-/// Judge and user simulator models are optional and use platform defaults when omitted. The run is returned in the
-/// pending state.
-    public func genaiCreateSimulationRun(
+    /// To create a simulation run, send a POST request to `/v2/gen-ai/simulation_runs`. The scenario set must be ready.
+    /// Judge and user simulator models are optional and use platform defaults when omitted. The run is returned in the
+    /// pending state.
+    func genaiCreateSimulationRun(
         options: AgentPlatformApiMethods.GenaiCreateSimulationRunOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateSimulationRunOutput {
-        return try await AgentPlatformApiMethods.genaiCreateSimulationRun(
+        try await AgentPlatformApiMethods.genaiCreateSimulationRun(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// To retrieve a simulation run, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
-    public func genaiGetSimulationRun(
+    /// To retrieve a simulation run, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
+    func genaiGetSimulationRun(
         runUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetSimulationRunOutput {
-        return try await AgentPlatformApiMethods.genaiGetSimulationRun(
+        try await AgentPlatformApiMethods.genaiGetSimulationRun(
             config: config,
             runUuid: runUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To update a simulation run's display name, send a PUT request to `/v2/gen-ai/simulation_runs/{run_uuid}`. Only the
-/// name is mutable; run configuration and results are immutable.
-    public func genaiUpdateSimulationRun(
+    /// To update a simulation run's display name, send a PUT request to `/v2/gen-ai/simulation_runs/{run_uuid}`. Only
+    /// the
+    /// name is mutable; run configuration and results are immutable.
+    func genaiUpdateSimulationRun(
         runUuid: String,
         name: String? = nil,
         runUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateSimulationRunOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateSimulationRun(
+        try await AgentPlatformApiMethods.genaiUpdateSimulationRun(
             config: config,
             runUuid: runUuid,
             name: name,
@@ -420,29 +432,31 @@ extension AgentPlatformApiNamespace {
     }
 }
 
-extension AgentPlatformApiNamespace {
-/// To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`. The run must be in a
-/// terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`, `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`,
-/// `SIMULATION_RUN_STATUS_FAILED`, or `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the run
-/// first, then retry the delete.
-    public func genaiDeleteSimulationRun(
+public extension AgentPlatformApiNamespace {
+    /// To delete a simulation run, send a DELETE request to `/v2/gen-ai/simulation_runs/{run_uuid}`. The run must be in
+    /// a
+    /// terminal status (`SIMULATION_RUN_STATUS_SUCCEEDED`, `SIMULATION_RUN_STATUS_PARTIALLY_SUCCESSFUL`,
+    /// `SIMULATION_RUN_STATUS_FAILED`, or `SIMULATION_RUN_STATUS_CANCELLED`). For runs still in progress, cancel the
+    /// run
+    /// first, then retry the delete.
+    func genaiDeleteSimulationRun(
         runUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteSimulationRunOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteSimulationRun(
+        try await AgentPlatformApiMethods.genaiDeleteSimulationRun(
             config: config,
             runUuid: runUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To cancel an in-progress simulation run, send a PATCH request to `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
-    public func genaiPatchCancelSimulationRun(
+    /// To cancel an in-progress simulation run, send a PATCH request to `/v2/gen-ai/simulation_runs/{run_uuid}/cancel`.
+    func genaiPatchCancelSimulationRun(
         runUuid: String,
         runUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCancelSimulationRunOutput {
-        return try await AgentPlatformApiMethods.genaiPatchCancelSimulationRun(
+        try await AgentPlatformApiMethods.genaiPatchCancelSimulationRun(
             config: config,
             runUuid: runUuid,
             runUuid2: runUuid2,
@@ -450,26 +464,27 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list the episodes within a simulation run, send a GET request to
-/// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes`.
-    public func genaiListSimulationEpisodes(
+    /// To list the episodes within a simulation run, send a GET request to
+    /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes`.
+    func genaiListSimulationEpisodes(
         options: AgentPlatformApiMethods.GenaiListSimulationEpisodesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListSimulationEpisodesOutput {
-        return try await AgentPlatformApiMethods.genaiListSimulationEpisodes(
+        try await AgentPlatformApiMethods.genaiListSimulationEpisodes(
             config: config,
             options: options,
             requestOptions: requestOptions
         )
     }
 
-/// To retrieve a single episode, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}`.
-    public func genaiGetSimulationEpisode(
+    /// To retrieve a single episode, send a GET request to
+    /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}`.
+    func genaiGetSimulationEpisode(
         runUuid: String,
         episodeUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetSimulationEpisodeOutput {
-        return try await AgentPlatformApiMethods.genaiGetSimulationEpisode(
+        try await AgentPlatformApiMethods.genaiGetSimulationEpisode(
             config: config,
             runUuid: runUuid,
             episodeUuid: episodeUuid,
@@ -477,15 +492,15 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve an episode's live trajectory, send a GET request to
-/// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the episode is running to
-/// watch turn-by-turn progress.
-    public func genaiGetSimulationEpisodeTrajectory(
+    /// To retrieve an episode's live trajectory, send a GET request to
+    /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory`. Poll while the episode is running to
+    /// watch turn-by-turn progress.
+    func genaiGetSimulationEpisodeTrajectory(
         runUuid: String,
         episodeUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetSimulationEpisodeTrajectoryOutput {
-        return try await AgentPlatformApiMethods.genaiGetSimulationEpisodeTrajectory(
+        try await AgentPlatformApiMethods.genaiGetSimulationEpisodeTrajectory(
             config: config,
             runUuid: runUuid,
             episodeUuid: episodeUuid,
@@ -493,14 +508,14 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve a presigned download URL for an episode's trajectory, send a GET request to
-/// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory_url`.
-    public func genaiGetSimulationEpisodeTrajectoryUrl(
+    /// To retrieve a presigned download URL for an episode's trajectory, send a GET request to
+    /// `/v2/gen-ai/simulation_runs/{run_uuid}/episodes/{episode_uuid}/trajectory_url`.
+    func genaiGetSimulationEpisodeTrajectoryUrl(
         runUuid: String,
         episodeUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetSimulationEpisodeTrajectoryURLOutput {
-        return try await AgentPlatformApiMethods.genaiGetSimulationEpisodeTrajectoryUrl(
+        try await AgentPlatformApiMethods.genaiGetSimulationEpisodeTrajectoryUrl(
             config: config,
             runUuid: runUuid,
             episodeUuid: episodeUuid,
@@ -508,20 +523,21 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
-    public func genaiListWorkspaces(requestOptions: RequestOptions? = nil) async throws -> ApiListWorkspacesOutput {
-        return try await AgentPlatformApiMethods.genaiListWorkspaces(config: config, requestOptions: requestOptions)
+    /// To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
+    func genaiListWorkspaces(requestOptions: RequestOptions? = nil) async throws -> ApiListWorkspacesOutput {
+        try await AgentPlatformApiMethods.genaiListWorkspaces(config: config, requestOptions: requestOptions)
     }
 
-/// To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body contains a JSON object
-/// with the newly created workspace object.
-    public func genaiCreateWorkspace(
+    /// To create a new workspace, send a POST request to `/v2/gen-ai/workspaces`. The response body contains a JSON
+    /// object
+    /// with the newly created workspace object.
+    func genaiCreateWorkspace(
         agentUuids: [String]? = nil,
         description: String? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateWorkspaceOutput {
-        return try await AgentPlatformApiMethods.genaiCreateWorkspace(
+        try await AgentPlatformApiMethods.genaiCreateWorkspace(
             config: config,
             agentUuids: agentUuids,
             description: description,
@@ -531,30 +547,32 @@ extension AgentPlatformApiNamespace {
     }
 }
 
-extension AgentPlatformApiNamespace {
-/// To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a
-/// JSON object containing the workspace.
-    public func genaiGetWorkspace(
+public extension AgentPlatformApiNamespace {
+    /// To retrieve details of a workspace, GET request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body
+    /// is a
+    /// JSON object containing the workspace.
+    func genaiGetWorkspace(
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetWorkspaceOutput {
-        return try await AgentPlatformApiMethods.genaiGetWorkspace(
+        try await AgentPlatformApiMethods.genaiGetWorkspace(
             config: config,
             workspaceUuid: workspaceUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a JSON
-/// object containing the workspace.
-    public func genaiUpdateWorkspace(
+    /// To update a workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}`. The response body is a
+    /// JSON
+    /// object containing the workspace.
+    func genaiUpdateWorkspace(
         workspaceUuid: String,
         description: String? = nil,
         name: String? = nil,
         workspaceUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateWorkspaceOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateWorkspace(
+        try await AgentPlatformApiMethods.genaiUpdateWorkspace(
             config: config,
             workspaceUuid: workspaceUuid,
             description: description,

@@ -7,7 +7,5 @@ import Foundation
 
 /// Typed representation of the `OpensearchConnectionRequest` API schema.
 public struct OpensearchConnectionRequest: Codable {
-
-    public init() {
-    }
+    public init() {}
 }

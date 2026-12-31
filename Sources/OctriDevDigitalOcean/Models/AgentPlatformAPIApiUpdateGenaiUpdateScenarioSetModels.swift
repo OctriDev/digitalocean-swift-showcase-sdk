@@ -29,12 +29,12 @@ public struct ApiUpdateScenarioSetInputPublic: Codable {
     }
 }
 
-extension ApiUpdateScenarioSetInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateScenarioSetInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
-        self.scenarios = try container.sdkDecodeIfPresent(.scenarios)
+        name = try container.sdkDecodeIfPresent(.name)
+        scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
+        scenarios = try container.sdkDecodeIfPresent(.scenarios)
     }
 }
 
@@ -53,9 +53,9 @@ public struct ApiUpdateScenarioSetOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateScenarioSetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateScenarioSetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
+        scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
     }
 }

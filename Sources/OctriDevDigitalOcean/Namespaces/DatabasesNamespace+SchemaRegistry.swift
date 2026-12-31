@@ -7,29 +7,29 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To list all schemas for a Kafka cluster, send a GET request to `/v2/databases/$DATABASE_ID/schema-registry`.
-    public func listKafkaSchemas(
+public extension DatabasesNamespace {
+    /// To list all schemas for a Kafka cluster, send a GET request to `/v2/databases/$DATABASE_ID/schema-registry`.
+    func listKafkaSchemas(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaSchemas {
-        return try await DatabasesMethods.databasesListKafkaSchemas(
+        try await DatabasesMethods.databasesListKafkaSchemas(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To create a Kafka schema for a database cluster, send a POST request to
-/// `/v2/databases/$DATABASE_ID/schema-registry`.
-    public func createKafkaSchema(
+    /// To create a Kafka schema for a database cluster, send a POST request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry`.
+    func createKafkaSchema(
         databaseClusterUuid: String,
         subjectName: String,
         schemaType: DatabasesCreateKafkaSchemaRequestBodySchemaType,
         schema: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaSchema {
-        return try await DatabasesMethods.databasesCreateKafkaSchema(
+        try await DatabasesMethods.databasesCreateKafkaSchema(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             subjectName: subjectName,
@@ -39,14 +39,14 @@ extension DatabasesNamespace {
         )
     }
 
-/// To get a specific schema by subject name for a Kafka cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
-    public func getKafkaSchema(
+    /// To get a specific schema by subject name for a Kafka cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
+    func getKafkaSchema(
         databaseClusterUuid: String,
         subjectName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaSchemaVersion {
-        return try await DatabasesMethods.databasesGetKafkaSchema(
+        try await DatabasesMethods.databasesGetKafkaSchema(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             subjectName: subjectName,
@@ -54,15 +54,15 @@ extension DatabasesNamespace {
         )
     }
 
-/// To delete a specific schema by subject name for a Kafka cluster, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
+    /// To delete a specific schema by subject name for a Kafka cluster, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
     @discardableResult
-    public func deleteKafkaSchema(
+    func deleteKafkaSchema(
         databaseClusterUuid: String,
         subjectName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDeleteKafkaSchema(
+        try await DatabasesMethods.databasesDeleteKafkaSchema(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             subjectName: subjectName,
@@ -70,15 +70,15 @@ extension DatabasesNamespace {
         )
     }
 
-/// To get a specific schema by subject name for a Kafka cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME/versions/$VERSION`.
-    public func getKafkaSchemaVersion(
+    /// To get a specific schema by subject name for a Kafka cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME/versions/$VERSION`.
+    func getKafkaSchemaVersion(
         databaseClusterUuid: String,
         subjectName: String,
         version: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaSchemaVersion {
-        return try await DatabasesMethods.databasesGetKafkaSchemaVersion(
+        try await DatabasesMethods.databasesGetKafkaSchemaVersion(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             subjectName: subjectName,
@@ -87,29 +87,31 @@ extension DatabasesNamespace {
         )
     }
 
-/// To retrieve the Schema Registry configuration for a Kafka cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level` key,
-/// which is set to an object containing any database configuration parameters.
-    public func getKafkaSchemaConfig(
+    /// To retrieve the Schema Registry configuration for a Kafka cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level`
+    /// key,
+    /// which is set to an object containing any database configuration parameters.
+    func getKafkaSchemaConfig(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseSchemaRegistryConfig {
-        return try await DatabasesMethods.databasesGetKafkaSchemaConfig(
+        try await DatabasesMethods.databasesGetKafkaSchemaConfig(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To update the Schema Registry configuration for a Kafka cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level` key,
-/// which is set to an object containing any database configuration parameters.
-    public func updateKafkaSchemaConfig(
+    /// To update the Schema Registry configuration for a Kafka cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry/config`. The response is a JSON object with a `compatibility_level`
+    /// key,
+    /// which is set to an object containing any database configuration parameters.
+    func updateKafkaSchemaConfig(
         databaseClusterUuid: String,
         compatibilityLevel: DatabasesUpdateKafkaSchemaConfigRequestBodyCompatibilityLevel,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseSchemaRegistryConfig {
-        return try await DatabasesMethods.databasesUpdateKafkaSchemaConfig(
+        try await DatabasesMethods.databasesUpdateKafkaSchemaConfig(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             compatibilityLevel: compatibilityLevel,
@@ -117,15 +119,15 @@ extension DatabasesNamespace {
         )
     }
 
-/// To retrieve the Schema Registry configuration for a Subject of a Kafka cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
-/// `compatibility_level` key, which is set to an object containing any database configuration parameters.
-    public func getKafkaSchemaSubjectConfig(
+    /// To retrieve the Schema Registry configuration for a Subject of a Kafka cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
+    /// `compatibility_level` key, which is set to an object containing any database configuration parameters.
+    func getKafkaSchemaSubjectConfig(
         databaseClusterUuid: String,
         subjectName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseSchemaRegistrySubjectConfig {
-        return try await DatabasesMethods.databasesGetKafkaSchemaSubjectConfig(
+        try await DatabasesMethods.databasesGetKafkaSchemaSubjectConfig(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             subjectName: subjectName,
@@ -134,17 +136,17 @@ extension DatabasesNamespace {
     }
 }
 
-extension DatabasesNamespace {
-/// To update the Schema Registry configuration for a Subject of a Kafka cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
-/// `compatibility_level` key, which is set to an object containing any database configuration parameters.
-    public func updateKafkaSchemaSubjectConfig(
+public extension DatabasesNamespace {
+    /// To update the Schema Registry configuration for a Subject of a Kafka cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/schema-registry/config/$SUBJECT_NAME`. The response is a JSON object with a
+    /// `compatibility_level` key, which is set to an object containing any database configuration parameters.
+    func updateKafkaSchemaSubjectConfig(
         databaseClusterUuid: String,
         subjectName: String,
         compatibilityLevel: DatabasesUpdateKafkaSchemaSubjectConfigRequestBodyCompatibilityLevel,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseSchemaRegistrySubjectConfig {
-        return try await DatabasesMethods.databasesUpdateKafkaSchemaSubjectConfig(
+        try await DatabasesMethods.databasesUpdateKafkaSchemaSubjectConfig(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             subjectName: subjectName,

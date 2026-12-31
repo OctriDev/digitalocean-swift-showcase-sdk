@@ -47,14 +47,14 @@ public struct KafkaSchemaVersionVerbose: Codable {
     }
 }
 
-extension KafkaSchemaVersionVerbose {
-    public init(from decoder: Decoder) throws {
+public extension KafkaSchemaVersionVerbose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schemaId = try container.sdkDecodeIfPresent(.schemaId)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.subjectName = try container.sdkDecodeIfPresent(.subjectName)
-        self.schemaType = try container.sdkDecodeIfPresent(.schemaType)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
+        schemaId = try container.sdkDecodeIfPresent(.schemaId)
+        version = try container.sdkDecodeIfPresent(.version)
+        subjectName = try container.sdkDecodeIfPresent(.subjectName)
+        schemaType = try container.sdkDecodeIfPresent(.schemaType)
+        schema = try container.sdkDecodeIfPresent(.schema)
     }
 }
 

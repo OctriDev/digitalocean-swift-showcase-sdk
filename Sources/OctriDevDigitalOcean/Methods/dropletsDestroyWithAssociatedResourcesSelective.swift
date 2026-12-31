@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To destroy a Droplet along with a sub-set of its associated resources, send a DELETE request to the
     /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/selective` endpoint. The JSON body of the request
     /// should include `reserved_ips`, `snapshots`, `volumes`, or `volume_snapshots` keys each set to an array of IDs
@@ -28,7 +28,7 @@ extension DropletsMethods {
     ///     for deletion.
     ///   - volumeSnapshots: An array of unique identifiers for the volume snapshots
     ///     to be scheduled for deletion.
-    public static func dropletsDestroyWithAssociatedResourcesSelective(
+    static func dropletsDestroyWithAssociatedResourcesSelective(
         config: ClientConfig,
         dropletId: Int,
         floatingIps: [String]? = nil,
@@ -53,7 +53,7 @@ extension DropletsMethods {
             [
                 "/v2/droplets/",
                 sdkPathParameter("droplet_id", dropletId),
-                "/destroy_with_associated_resources/selective"
+                "/destroy_with_associated_resources/selective",
             ].joined(),
             config: config,
             body: requestBody,
@@ -65,7 +65,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -81,10 +81,10 @@ struct DropletsDestroyWithAssociatedResourcesSelectiveRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.floatingIps, forKey: SdkCodingKey("floating_ips"))
-        try keyedContainer.encodeIfPresent(self.reservedIps, forKey: SdkCodingKey("reserved_ips"))
-        try keyedContainer.encodeIfPresent(self.snapshots, forKey: SdkCodingKey("snapshots"))
-        try keyedContainer.encodeIfPresent(self.volumes, forKey: SdkCodingKey("volumes"))
-        try keyedContainer.encodeIfPresent(self.volumeSnapshots, forKey: SdkCodingKey("volume_snapshots"))
+        try keyedContainer.encodeIfPresent(floatingIps, forKey: SdkCodingKey("floating_ips"))
+        try keyedContainer.encodeIfPresent(reservedIps, forKey: SdkCodingKey("reserved_ips"))
+        try keyedContainer.encodeIfPresent(snapshots, forKey: SdkCodingKey("snapshots"))
+        try keyedContainer.encodeIfPresent(volumes, forKey: SdkCodingKey("volumes"))
+        try keyedContainer.encodeIfPresent(volumeSnapshots, forKey: SdkCodingKey("volume_snapshots"))
     }
 }

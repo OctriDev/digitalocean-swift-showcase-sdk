@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_knowledge_base_data_source")
         let actual = try await client.agentPlatformApi.genaiUpdateKnowledgeBaseDataSource(
-                    knowledgeBaseUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    dataSourceUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    chunkingAlgorithm: example.argument("chunkingAlgorithm"),
-                    chunkingOptions: example.argument("chunkingOptions"),
-                    dataSourceUuid2: "\"98765432-1234-1234-1234-123456789012\"",
-                    knowledgeBaseUuid2: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            knowledgeBaseUuid: "123e4567-e89b-12d3-a456-426614174000",
+            dataSourceUuid: "123e4567-e89b-12d3-a456-426614174000",
+            chunkingAlgorithm: example.argument("chunkingAlgorithm"),
+            chunkingOptions: example.argument("chunkingOptions"),
+            dataSourceUuid2: "\"98765432-1234-1234-1234-123456789012\"",
+            knowledgeBaseUuid2: "\"12345678-1234-1234-1234-123456789012\""
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_knowledge_base_data_source", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateKnowledgeBaseDataSource(
-                    knowledgeBaseUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    dataSourceUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    chunkingAlgorithm: example.argument("chunkingAlgorithm"),
-                    chunkingOptions: example.argument("chunkingOptions"),
-                    dataSourceUuid2: "\"98765432-1234-1234-1234-123456789012\"",
-                    knowledgeBaseUuid2: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            try await client.agentPlatformApi.genaiUpdateKnowledgeBaseDataSource(
+                knowledgeBaseUuid: "123e4567-e89b-12d3-a456-426614174000",
+                dataSourceUuid: "123e4567-e89b-12d3-a456-426614174000",
+                chunkingAlgorithm: example.argument("chunkingAlgorithm"),
+                chunkingOptions: example.argument("chunkingOptions"),
+                dataSourceUuid2: "\"98765432-1234-1234-1234-123456789012\"",
+                knowledgeBaseUuid2: "\"12345678-1234-1234-1234-123456789012\""
+            )
         }
     }
 }

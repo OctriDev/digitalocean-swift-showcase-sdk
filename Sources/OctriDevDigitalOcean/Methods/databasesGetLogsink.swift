@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To get a logsink for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - logsinkId: A unique identifier for a logsink of a database cluster
-    public static func databasesGetLogsink(
+    static func databasesGetLogsink(
         config: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
@@ -27,7 +27,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/logsink/",
-                sdkPathParameter("logsink_id", logsinkId)
+                sdkPathParameter("logsink_id", logsinkId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension DatabasesMethods {
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - logsinkId: A unique identifier for a logsink of a database cluster
     ///   - config2: Required API value serialized in the `config` wire field.
-    public static func databasesUpdateLogsink(
+    static func databasesUpdateLogsink(
         config: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
@@ -72,7 +72,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/logsink/",
-                sdkPathParameter("logsink_id", logsinkId)
+                sdkPathParameter("logsink_id", logsinkId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -84,7 +84,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -96,6 +96,6 @@ struct DatabasesUpdateLogsinkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encode(config2, forKey: SdkCodingKey("config"))
     }
 }

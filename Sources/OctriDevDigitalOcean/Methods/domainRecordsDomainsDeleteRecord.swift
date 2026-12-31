@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainRecordsMethods {
+public extension DomainRecordsMethods {
     /// To delete a record for a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME/records/$DOMAIN_RECORD_ID`.
     /// The record will be deleted and the response status will be a 204. This indicates a successful request with no
     /// body returned.
@@ -15,7 +15,7 @@ extension DomainRecordsMethods {
     /// - Parameters:
     ///   - domainName: The name of the domain itself.
     ///   - domainRecordId: The unique identifier of the domain record.
-    public static func domainsDeleteRecord(
+    static func domainsDeleteRecord(
         config: ClientConfig,
         domainName: String,
         domainRecordId: Int,
@@ -27,7 +27,7 @@ extension DomainRecordsMethods {
                 "/v2/domains/",
                 sdkPathParameter("domain_name", domainName),
                 "/records/",
-                sdkPathParameter("domain_record_id", domainRecordId)
+                sdkPathParameter("domain_record_id", domainRecordId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -38,7 +38,7 @@ extension DomainRecordsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -64,20 +64,20 @@ public struct GarbageCollection: Codable {
     }
 }
 
-extension GarbageCollection {
-    public init(from decoder: Decoder) throws {
+public extension GarbageCollection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.registryName = try container.sdkDecodeIfPresent(.registryName)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.blobsDeleted = try container.sdkDecodeIfPresent(.blobsDeleted)
-        self.freedBytes = try container.sdkDecodeIfPresent(.freedBytes)
-        if let value = self.createdAt {
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        registryName = try container.sdkDecodeIfPresent(.registryName)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        blobsDeleted = try container.sdkDecodeIfPresent(.blobsDeleted)
+        freedBytes = try container.sdkDecodeIfPresent(.freedBytes)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -98,10 +98,10 @@ public struct GarbageCollections: Codable, SdkResource {
     }
 }
 
-extension GarbageCollections {
-    public init(from decoder: Decoder) throws {
+public extension GarbageCollections {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.garbageCollections = try container.sdkDecodeIfPresent(.garbageCollections)
+        garbageCollections = try container.sdkDecodeIfPresent(.garbageCollections)
     }
 }
 
@@ -120,10 +120,10 @@ public struct GarbageCollectionResponse: Codable, SdkResource {
     }
 }
 
-extension GarbageCollectionResponse {
-    public init(from decoder: Decoder) throws {
+public extension GarbageCollectionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.garbageCollection = try container.sdkDecodeIfPresent(.garbageCollection)
+        garbageCollection = try container.sdkDecodeIfPresent(.garbageCollection)
     }
 }
 

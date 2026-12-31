@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load balancer, send a GET
     /// request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
     ///
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetLbDropletsHttpSessionDuration50p(
+    static func monitoringGetLbDropletsHttpSessionDuration50p(
         config: ClientConfig,
         lbId: String,
         start: String,
@@ -34,7 +34,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_lb_droplets_http_session_duration_50p",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension MonitoringMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetLbDropletsHttpSessionDuration95p(
+    static func monitoringGetLbDropletsHttpSessionDuration95p(
         config: ClientConfig,
         lbId: String,
         start: String,
@@ -64,7 +65,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_lb_droplets_http_session_duration_95p",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

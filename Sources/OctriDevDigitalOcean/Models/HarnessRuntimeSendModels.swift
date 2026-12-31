@@ -22,10 +22,10 @@ public struct SendInputResponse: Codable, SdkResource {
     }
 }
 
-extension SendInputResponse {
-    public init(from decoder: Decoder) throws {
+public extension SendInputResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
+        runId = try container.sdkDecodeIfPresent(.runId)
     }
 }
 
@@ -44,9 +44,9 @@ public struct SendInputRequest: Codable {
     }
 }
 
-extension SendInputRequest {
-    public init(from decoder: Decoder) throws {
+public extension SendInputRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.text = try container.sdkDecodeRequired(.text)
+        text = try container.sdkDecodeRequired(.text)
     }
 }

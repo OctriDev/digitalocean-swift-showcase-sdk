@@ -19,9 +19,9 @@ public struct ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic: Codable {
     }
 }
 
-extension ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeIfPresent(.files)
+        files = try container.sdkDecodeIfPresent(.files)
     }
 }

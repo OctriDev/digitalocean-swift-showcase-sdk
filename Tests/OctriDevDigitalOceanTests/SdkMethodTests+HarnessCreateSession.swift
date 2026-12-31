@@ -10,13 +10,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_create_session")
         let actual = try await client.harnessRuntime.harnessCreateSession(
-                    name: "demo-agent",
-                    configId: "11111111-2222-3333-4444-555555555555",
-                    openaiSessionId: "sess_abc123",
-                    resumeOnTopoff: false,
-                    xDeviceUuid: "device-uuid-example",
-                    resumeOnTopoff2: false
-                )
+            name: "demo-agent",
+            configId: "11111111-2222-3333-4444-555555555555",
+            openaiSessionId: "sess_abc123",
+            resumeOnTopoff: false,
+            xDeviceUuid: "device-uuid-example",
+            resumeOnTopoff2: false
+        )
         try example.expect(actual)
     }
 
@@ -24,14 +24,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_create_session", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessCreateSession(
-                    name: "demo-agent",
-                    configId: "11111111-2222-3333-4444-555555555555",
-                    openaiSessionId: "sess_abc123",
-                    resumeOnTopoff: false,
-                    xDeviceUuid: "device-uuid-example",
-                    resumeOnTopoff2: false
-                )
+            try await client.harnessRuntime.harnessCreateSession(
+                name: "demo-agent",
+                configId: "11111111-2222-3333-4444-555555555555",
+                openaiSessionId: "sess_abc123",
+                resumeOnTopoff: false,
+                xDeviceUuid: "device-uuid-example",
+                resumeOnTopoff2: false
+            )
         }
     }
 }

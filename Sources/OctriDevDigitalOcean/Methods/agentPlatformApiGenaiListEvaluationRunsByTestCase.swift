@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all evaluation runs by test case, send a GET request to
     /// `/v2/gen-ai/evaluation_test_cases/{evaluation_test_case_uuid}/evaluation_runs`.
     ///
     /// - Parameters:
     ///   - evaluationTestCaseUuid: Evaluation run UUID.
     ///   - evaluationTestCaseVersion: Version of the test case.
-    public static func genaiListEvaluationRunsByTestCase(
+    static func genaiListEvaluationRunsByTestCase(
         config: ClientConfig,
         evaluationTestCaseUuid: String,
         evaluationTestCaseVersion: Int? = nil,
@@ -25,7 +25,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/evaluation_test_cases/",
                 sdkPathParameter("evaluation_test_case_uuid", evaluationTestCaseUuid),
-                "/evaluation_runs"
+                "/evaluation_runs",
             ].joined(),
             config: config,
             query: [
@@ -39,8 +39,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - testCaseUuid: The test case uuid to retrieve.
     ///   - evaluationTestCaseVersion: Version of the test case.
-    public static func genaiGetEvaluationTestCase(
+    static func genaiGetEvaluationTestCase(
         config: ClientConfig,
         testCaseUuid: String,
         evaluationTestCaseVersion: Int? = nil,
@@ -71,8 +72,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

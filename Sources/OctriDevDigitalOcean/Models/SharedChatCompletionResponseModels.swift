@@ -50,15 +50,15 @@ public struct ChatCompletionResponse: Codable {
     }
 }
 
-extension ChatCompletionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        id = try container.sdkDecodeRequired(.id)
+        choices = try container.sdkDecodeRequired(.choices)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 

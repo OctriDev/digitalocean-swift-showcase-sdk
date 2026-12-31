@@ -32,20 +32,20 @@ public struct AgentConfigCreateRequest: Codable {
         self.name = name
         self.manifestYaml = manifestYaml
         self.insights = insights
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
-            try validateLength("manifest_yaml", self.manifestYaml, min: nil, max: 524288)
+        try validateLength("name", self.name, min: 1, max: 64)
+        try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
+        try validateLength("manifest_yaml", self.manifestYaml, min: nil, max: 524_288)
     }
 }
 
-extension AgentConfigCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension AgentConfigCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.manifestYaml = try container.sdkDecodeRequired(.manifestYaml)
-        self.insights = try container.sdkDecodeIfPresent(.insights)
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
-            try validateLength("manifest_yaml", self.manifestYaml, min: nil, max: 524288)
+        name = try container.sdkDecodeRequired(.name)
+        manifestYaml = try container.sdkDecodeRequired(.manifestYaml)
+        insights = try container.sdkDecodeIfPresent(.insights)
+        try validateLength("name", name, min: 1, max: 64)
+        try sdkValidatePattern("name", name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
+        try validateLength("manifest_yaml", manifestYaml, min: nil, max: 524_288)
     }
 }

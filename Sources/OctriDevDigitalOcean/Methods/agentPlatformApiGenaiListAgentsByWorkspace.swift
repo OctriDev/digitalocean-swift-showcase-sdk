@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AgentPlatformApiMethods {
     ///   - onlyDeployed: Only list agents that are deployed.
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAgentsByWorkspace(
+    static func genaiListAgentsByWorkspace(
         config: ClientConfig,
         workspaceUuid: String,
         onlyDeployed: Bool? = nil,
@@ -40,8 +40,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension AgentPlatformApiMethods {
     ///   - workspaceUuid: Workspace uuid to move agents to
     ///   - agentUuids: Agent uuids
     ///   - workspaceUuid2: Workspace uuid to move agents to
-    public static func genaiUpdateAgentsWorkspace(
+    static func genaiUpdateAgentsWorkspace(
         config: ClientConfig,
         workspaceUuid: String,
         agentUuids: [String]? = nil,
@@ -74,7 +75,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -87,7 +88,7 @@ struct GenaiUpdateAgentsWorkspaceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentUuids, forKey: SdkCodingKey("agent_uuids"))
-        try keyedContainer.encodeIfPresent(self.workspaceUuid2, forKey: SdkCodingKey("workspace_uuid"))
+        try keyedContainer.encodeIfPresent(agentUuids, forKey: SdkCodingKey("agent_uuids"))
+        try keyedContainer.encodeIfPresent(workspaceUuid2, forKey: SdkCodingKey("workspace_uuid"))
     }
 }

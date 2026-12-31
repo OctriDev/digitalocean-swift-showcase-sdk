@@ -23,11 +23,11 @@ public struct VideoGenerationOutput: Codable {
     }
 }
 
-extension VideoGenerationOutput {
-    public init(from decoder: Decoder) throws {
+public extension VideoGenerationOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        if let value = self.url {
+        url = try container.sdkDecodeIfPresent(.url)
+        if let value = url {
             try sdkValidateUri("url", value)
         }
     }
@@ -92,16 +92,16 @@ public struct VideoGeneration: Codable, SdkResource {
     }
 }
 
-extension VideoGeneration {
-    public init(from decoder: Decoder) throws {
+public extension VideoGeneration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.object = try container.sdkDecodeIfPresent(.object)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        id = try container.sdkDecodeRequired(.id)
+        status = try container.sdkDecodeRequired(.status)
+        object = try container.sdkDecodeIfPresent(.object)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        model = try container.sdkDecodeIfPresent(.model)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.xRequestId = try container.sdkDecodeIfPresent(.xRequestId)
+        xRequestId = try container.sdkDecodeIfPresent(.xRequestId)
     }
 }

@@ -30,12 +30,12 @@ public struct AssociatedResource: Codable {
     }
 }
 
-extension AssociatedResource {
-    public init(from decoder: Decoder) throws {
+public extension AssociatedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.cost = try container.sdkDecodeIfPresent(.cost)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        cost = try container.sdkDecodeIfPresent(.cost)
     }
 }
 
@@ -76,13 +76,13 @@ public struct AssociatedResourcesList: Codable, SdkResource {
     }
 }
 
-extension AssociatedResourcesList {
-    public init(from decoder: Decoder) throws {
+public extension AssociatedResourcesList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reservedIps = try container.sdkDecodeIfPresent(.reservedIps)
-        self.floatingIps = try container.sdkDecodeIfPresent(.floatingIps)
-        self.snapshots = try container.sdkDecodeIfPresent(.snapshots)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
+        reservedIps = try container.sdkDecodeIfPresent(.reservedIps)
+        floatingIps = try container.sdkDecodeIfPresent(.floatingIps)
+        snapshots = try container.sdkDecodeIfPresent(.snapshots)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
     }
 }

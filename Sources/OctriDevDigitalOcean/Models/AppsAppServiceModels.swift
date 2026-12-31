@@ -122,7 +122,7 @@ public struct AppServiceSpec: Codable {
         cors: AppServiceSpecCors? = nil,
         healthCheck: AppServiceSpecHealthCheck? = nil,
         livenessHealthCheck: AppHealthCheckSpec? = nil,
-        `protocol`: AppServiceSpecProtocol? = nil,
+        protocol: AppServiceSpecProtocol? = nil,
         httpPort: Int? = nil,
         internalPorts: [Int]? = nil,
         routes: [AppRouteSpec]? = nil,
@@ -147,13 +147,13 @@ public struct AppServiceSpec: Codable {
         self.cors = cors
         self.healthCheck = healthCheck
         self.livenessHealthCheck = livenessHealthCheck
-        self.`protocol` = `protocol`
+        self.protocol = `protocol`
         self.httpPort = httpPort
         self.internalPorts = internalPorts
         self.routes = routes
         self.termination = termination
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        try validateLength("name", self.name, min: 2, max: 32)
+        try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
         if let value = self.instanceCount {
             try validateRange(
                 "instance_count",
@@ -179,36 +179,36 @@ public struct AppServiceSpec: Codable {
     }
 }
 
-extension AppServiceSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppServiceSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.github = try container.sdkDecodeIfPresent(.github)
-        self.gitlab = try container.sdkDecodeIfPresent(.gitlab)
-        self.bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
-        self.image = try container.sdkDecodeIfPresent(.image)
-        self.dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
-        self.buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
-        self.runCommand = try container.sdkDecodeIfPresent(.runCommand)
-        self.sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
-        self.envs = try container.sdkDecodeIfPresent(.envs)
-        self.environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
-        self.logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
-        self.instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
-        self.instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
-        self.autoscaling = try container.sdkDecodeIfPresent(.autoscaling)
-        self.cors = try container.sdkDecodeIfPresent(.cors)
-        self.healthCheck = try container.sdkDecodeIfPresent(.healthCheck)
-        self.livenessHealthCheck = try container.sdkDecodeIfPresent(.livenessHealthCheck)
-        self.`protocol` = try container.sdkDecodeIfPresent(.`protocol`)
-        self.httpPort = try container.sdkDecodeIfPresent(.httpPort)
-        self.internalPorts = try container.sdkDecodeIfPresent(.internalPorts)
-        self.routes = try container.sdkDecodeIfPresent(.routes)
-        self.termination = try container.sdkDecodeIfPresent(.termination)
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
-        if let value = self.instanceCount {
+        name = try container.sdkDecodeRequired(.name)
+        git = try container.sdkDecodeIfPresent(.git)
+        github = try container.sdkDecodeIfPresent(.github)
+        gitlab = try container.sdkDecodeIfPresent(.gitlab)
+        bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
+        image = try container.sdkDecodeIfPresent(.image)
+        dockerfilePath = try container.sdkDecodeIfPresent(.dockerfilePath)
+        buildCommand = try container.sdkDecodeIfPresent(.buildCommand)
+        runCommand = try container.sdkDecodeIfPresent(.runCommand)
+        sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
+        envs = try container.sdkDecodeIfPresent(.envs)
+        environmentSlug = try container.sdkDecodeIfPresent(.environmentSlug)
+        logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
+        instanceCount = try container.sdkDecodeIfPresent(.instanceCount)
+        instanceSizeSlug = try container.sdkDecodeIfPresent(.instanceSizeSlug)
+        autoscaling = try container.sdkDecodeIfPresent(.autoscaling)
+        cors = try container.sdkDecodeIfPresent(.cors)
+        healthCheck = try container.sdkDecodeIfPresent(.healthCheck)
+        livenessHealthCheck = try container.sdkDecodeIfPresent(.livenessHealthCheck)
+        self.protocol = try container.sdkDecodeIfPresent(.protocol)
+        httpPort = try container.sdkDecodeIfPresent(.httpPort)
+        internalPorts = try container.sdkDecodeIfPresent(.internalPorts)
+        routes = try container.sdkDecodeIfPresent(.routes)
+        termination = try container.sdkDecodeIfPresent(.termination)
+        try validateLength("name", name, min: 2, max: 32)
+        try sdkValidatePattern("name", name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        if let value = instanceCount {
             try validateRange(
                 "instance_count",
                 Double(value),
@@ -219,7 +219,7 @@ extension AppServiceSpec {
                 multipleOf: nil
             )
         }
-        if let value = self.httpPort {
+        if let value = httpPort {
             try validateRange(
                 "http_port",
                 Double(value),
@@ -282,15 +282,15 @@ public struct AppServiceSpecCors: Codable {
     }
 }
 
-extension AppServiceSpecCors {
-    public init(from decoder: Decoder) throws {
+public extension AppServiceSpecCors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowOrigins = try container.sdkDecodeIfPresent(.allowOrigins)
-        self.allowMethods = try container.sdkDecodeIfPresent(.allowMethods)
-        self.allowHeaders = try container.sdkDecodeIfPresent(.allowHeaders)
-        self.exposeHeaders = try container.sdkDecodeIfPresent(.exposeHeaders)
-        self.maxAge = try container.sdkDecodeIfPresent(.maxAge)
-        self.allowCredentials = try container.sdkDecodeIfPresent(.allowCredentials)
+        allowOrigins = try container.sdkDecodeIfPresent(.allowOrigins)
+        allowMethods = try container.sdkDecodeIfPresent(.allowMethods)
+        allowHeaders = try container.sdkDecodeIfPresent(.allowHeaders)
+        exposeHeaders = try container.sdkDecodeIfPresent(.exposeHeaders)
+        maxAge = try container.sdkDecodeIfPresent(.maxAge)
+        allowCredentials = try container.sdkDecodeIfPresent(.allowCredentials)
     }
 }
 
@@ -339,12 +339,12 @@ public struct AppServiceSpecTermination: Codable {
     }
 }
 
-extension AppServiceSpecTermination {
-    public init(from decoder: Decoder) throws {
+public extension AppServiceSpecTermination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.drainSeconds = try container.sdkDecodeIfPresent(.drainSeconds)
-        self.gracePeriodSeconds = try container.sdkDecodeIfPresent(.gracePeriodSeconds)
-        if let value = self.drainSeconds {
+        drainSeconds = try container.sdkDecodeIfPresent(.drainSeconds)
+        gracePeriodSeconds = try container.sdkDecodeIfPresent(.gracePeriodSeconds)
+        if let value = drainSeconds {
             try validateRange(
                 "drain_seconds",
                 Double(value),
@@ -355,7 +355,7 @@ extension AppServiceSpecTermination {
                 multipleOf: nil
             )
         }
-        if let value = self.gracePeriodSeconds {
+        if let value = gracePeriodSeconds {
             try validateRange(
                 "grace_period_seconds",
                 Double(value),
@@ -435,17 +435,17 @@ public struct AppServiceSpecHealthCheck: Codable {
     }
 }
 
-extension AppServiceSpecHealthCheck {
-    public init(from decoder: Decoder) throws {
+public extension AppServiceSpecHealthCheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.failureThreshold = try container.sdkDecodeIfPresent(.failureThreshold)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.httpPath = try container.sdkDecodeIfPresent(.httpPath)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.periodSeconds = try container.sdkDecodeIfPresent(.periodSeconds)
-        self.successThreshold = try container.sdkDecodeIfPresent(.successThreshold)
-        self.timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
-        if let value = self.port {
+        failureThreshold = try container.sdkDecodeIfPresent(.failureThreshold)
+        port = try container.sdkDecodeIfPresent(.port)
+        httpPath = try container.sdkDecodeIfPresent(.httpPath)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        periodSeconds = try container.sdkDecodeIfPresent(.periodSeconds)
+        successThreshold = try container.sdkDecodeIfPresent(.successThreshold)
+        timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
+        if let value = port {
             try validateRange(
                 "port",
                 Double(value),

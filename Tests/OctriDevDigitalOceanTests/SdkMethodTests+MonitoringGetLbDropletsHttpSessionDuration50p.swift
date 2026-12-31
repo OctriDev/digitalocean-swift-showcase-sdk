@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_get_lb_droplets_http_session_duration_50p")
         let actual = try await client.monitoring.getLbDropletsHttpSessionDuration50p(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            start: "1620683817",
+            end: "1620705417"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_get_lb_droplets_http_session_duration_50p", "401")
         await example.expectError(401) {
-        try await client.monitoring.getLbDropletsHttpSessionDuration50p(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            try await client.monitoring.getLbDropletsHttpSessionDuration50p(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                start: "1620683817",
+                end: "1620705417"
+            )
         }
     }
 }

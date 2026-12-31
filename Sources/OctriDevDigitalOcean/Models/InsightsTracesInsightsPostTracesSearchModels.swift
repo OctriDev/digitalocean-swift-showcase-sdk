@@ -15,14 +15,11 @@ public indirect enum TracesFilterValue {
 }
 
 extension TracesFilterValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -58,10 +55,18 @@ extension TracesFilterValue {
 
 extension TracesFilterValue {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(String.self) { return .stringValue(value) }
-        if let value = try? container.decode(Double.self) { return .doubleValue(value) }
-        if let value = try? container.decode(Bool.self) { return .boolValue(value) }
-        if let value = try? container.decode([TracesFilterValueItem].self) { return .tracesFilterValueItemList(value) }
+        if let value = try? container.decode(String.self) {
+            return .stringValue(value)
+        }
+        if let value = try? container.decode(Double.self) {
+            return .doubleValue(value)
+        }
+        if let value = try? container.decode(Bool.self) {
+            return .boolValue(value)
+        }
+        if let value = try? container.decode([TracesFilterValueItem].self) {
+            return .tracesFilterValueItemList(value)
+        }
         if let value = try? container.decode(TracesFilterValueWithTypeString.self) {
             return .tracesFilterValueWithTypeString(value)
         }
@@ -109,11 +114,11 @@ public struct TracesTimeInstant: Codable {
     }
 }
 
-extension TracesTimeInstant {
-    public init(from decoder: Decoder) throws {
+public extension TracesTimeInstant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.absolute = try container.sdkDecodeIfPresent(.absolute)
-        self.relative = try container.sdkDecodeIfPresent(.relative)
+        absolute = try container.sdkDecodeIfPresent(.absolute)
+        relative = try container.sdkDecodeIfPresent(.relative)
     }
 }
 
@@ -161,14 +166,14 @@ public struct TracesFilterExpression: Codable {
         type: TracesFilterExpressionType? = nil,
         expressions: [TracesFilterExpression]? = nil,
         field: TracesFieldRef? = nil,
-        `operator`: TracesFilterExpressionOperator? = nil,
+        operator: TracesFilterExpressionOperator? = nil,
         value: TracesFilterValue? = nil,
         query: String? = nil
     ) throws {
         self.type = type
         self.expressions = expressions
         self.field = field
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.value = value
         self.query = query
         if let value = self.expressions {
@@ -180,19 +185,19 @@ public struct TracesFilterExpression: Codable {
     }
 }
 
-extension TracesFilterExpression {
-    public init(from decoder: Decoder) throws {
+public extension TracesFilterExpression {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.expressions = try container.sdkDecodeIfPresent(.expressions)
-        self.field = try container.sdkDecodeIfPresent(.field)
-        self.`operator` = try container.sdkDecodeIfPresent(.`operator`)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.query = try container.sdkDecodeIfPresent(.query)
-        if let value = self.expressions {
+        type = try container.sdkDecodeIfPresent(.type)
+        expressions = try container.sdkDecodeIfPresent(.expressions)
+        field = try container.sdkDecodeIfPresent(.field)
+        self.operator = try container.sdkDecodeIfPresent(.operator)
+        value = try container.sdkDecodeIfPresent(.value)
+        query = try container.sdkDecodeIfPresent(.query)
+        if let value = expressions {
             try validateItems("expressions", value, min: 1, max: 32)
         }
-        if let value = self.query {
+        if let value = query {
             try validateLength("query", value, min: nil, max: 256)
         }
     }
@@ -215,16 +220,16 @@ public struct TracesFilterValueStringArray: Codable {
     public init(type: TracesFilterValueStringArrayType, value: [String]) throws {
         self.type = type
         self.value = value
-            try validateItems("value", self.value, min: 1, max: 100)
+        try validateItems("value", self.value, min: 1, max: 100)
     }
 }
 
-extension TracesFilterValueStringArray {
-    public init(from decoder: Decoder) throws {
+public extension TracesFilterValueStringArray {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-            try validateItems("value", self.value, min: 1, max: 100)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        try validateItems("value", value, min: 1, max: 100)
     }
 }
 
@@ -256,11 +261,11 @@ public struct TracesPaginationRequest: Codable {
     }
 }
 
-extension TracesPaginationRequest {
-    public init(from decoder: Decoder) throws {
+public extension TracesPaginationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        if let value = self.limit {
+        limit = try container.sdkDecodeIfPresent(.limit)
+        if let value = limit {
             try validateRange(
                 "limit",
                 Double(value),
@@ -293,11 +298,11 @@ public struct TracesSearchResponse: Codable, SdkResource {
     }
 }
 
-extension TracesSearchResponse {
-    public init(from decoder: Decoder) throws {
+public extension TracesSearchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.pagination = try container.sdkDecodeRequired(.pagination)
+        data = try container.sdkDecodeRequired(.data)
+        pagination = try container.sdkDecodeRequired(.pagination)
     }
 }
 
@@ -364,18 +369,18 @@ public struct TracesTraceSummary: Codable {
     }
 }
 
-extension TracesTraceSummary {
-    public init(from decoder: Decoder) throws {
+public extension TracesTraceSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.traceId = try container.sdkDecodeRequired(.traceId)
-        self.started = try container.sdkDecodeIfPresent(.started)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.durationNs = try container.sdkDecodeIfPresent(.durationNs)
-        self.spanCount = try container.sdkDecodeIfPresent(.spanCount)
-        self.errorCount = try container.sdkDecodeIfPresent(.errorCount)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.spanNames = try container.sdkDecodeIfPresent(.spanNames)
-        if let value = self.started {
+        traceId = try container.sdkDecodeRequired(.traceId)
+        started = try container.sdkDecodeIfPresent(.started)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        durationNs = try container.sdkDecodeIfPresent(.durationNs)
+        spanCount = try container.sdkDecodeIfPresent(.spanCount)
+        errorCount = try container.sdkDecodeIfPresent(.errorCount)
+        status = try container.sdkDecodeIfPresent(.status)
+        spanNames = try container.sdkDecodeIfPresent(.spanNames)
+        if let value = started {
             try sdkValidateDateTime("started", sdkWireString(value))
         }
     }
@@ -402,11 +407,11 @@ public struct TracesFilterValueWithTypeString: Codable {
     }
 }
 
-extension TracesFilterValueWithTypeString {
-    public init(from decoder: Decoder) throws {
+public extension TracesFilterValueWithTypeString {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -417,7 +422,6 @@ public indirect enum TracesFilterValueWithTypeStringValue {
 }
 
 extension TracesFilterValueWithTypeStringValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -484,11 +488,11 @@ public struct TracesFieldRef: Codable {
     }
 }
 
-extension TracesFieldRef {
-    public init(from decoder: Decoder) throws {
+public extension TracesFieldRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
+        name = try container.sdkDecodeRequired(.name)
+        scope = try container.sdkDecodeIfPresent(.scope)
     }
 }
 
@@ -499,7 +503,6 @@ public indirect enum TracesFilterValueItem {
 }
 
 extension TracesFilterValueItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -554,9 +557,9 @@ public struct TracesPaginationResponse: Codable {
     }
 }
 
-extension TracesPaginationResponse {
-    public init(from decoder: Decoder) throws {
+public extension TracesPaginationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasMore = try container.sdkDecodeRequired(.hasMore)
+        hasMore = try container.sdkDecodeRequired(.hasMore)
     }
 }

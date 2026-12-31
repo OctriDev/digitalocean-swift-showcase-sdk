@@ -23,9 +23,9 @@ public struct PatchSessionRequest: Codable {
     }
 }
 
-extension PatchSessionRequest {
-    public init(from decoder: Decoder) throws {
+public extension PatchSessionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resumeOnTopoff = try container.sdkDecodeIfPresent(.resumeOnTopoff)
+        resumeOnTopoff = try container.sdkDecodeIfPresent(.resumeOnTopoff)
     }
 }

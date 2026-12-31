@@ -13,15 +13,15 @@ public class VpcRoutesPublicPreviewNamespace {
         self.config = config
     }
 
-/// To list the read-only VPC-scoped routes for a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped
-/// routes cannot be created, updated, or deleted through the public API.
+    /// To list the read-only VPC-scoped routes for a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/routes`. VPC-scoped
+    /// routes cannot be created, updated, or deleted through the public API.
     public func vpcRoutesList(
         vpcUuid: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcRoutes {
-        return try await VpcRoutesPublicPreviewMethods.vpcRoutesList(
+        try await VpcRoutesPublicPreviewMethods.vpcRoutesList(
             config: config,
             vpcUuid: vpcUuid,
             perPage: perPage,
@@ -30,8 +30,8 @@ public class VpcRoutesPublicPreviewNamespace {
         )
     }
 
-/// To list routes for a VPC subnet, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. The
-/// response includes VPC-scoped routes propagated into the subnet and subnet-scoped routes.
+    /// To list routes for a VPC subnet, send a GET request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. The
+    /// response includes VPC-scoped routes propagated into the subnet and subnet-scoped routes.
     public func vpcSubnetRoutesList(
         vpcUuid: String,
         subnetUuid: String,
@@ -39,7 +39,7 @@ public class VpcRoutesPublicPreviewNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcSubnetRoutes {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesList(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesList(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -49,10 +49,13 @@ public class VpcRoutesPublicPreviewNamespace {
         )
     }
 
-/// To add a static route to a VPC subnet, send a POST request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`. This
-/// route is additional to the routes the VPC already propagates to the subnet. The server assigns the route's `id` and
-/// `type`. Droplet targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value returns a 422
-/// response.
+    /// To add a static route to a VPC subnet, send a POST request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`.
+    /// This
+    /// route is additional to the routes the VPC already propagates to the subnet. The server assigns the route's `id`
+    /// and
+    /// `type`. Droplet targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value returns a
+    /// 422
+    /// response.
     public func vpcSubnetRoutesCreate(
         vpcUuid: String,
         subnetUuid: String,
@@ -60,7 +63,7 @@ public class VpcRoutesPublicPreviewNamespace {
         targetUrns: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleRoute {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesCreate(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesCreate(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -70,9 +73,9 @@ public class VpcRoutesPublicPreviewNamespace {
         )
     }
 
-/// To update the next hop for a user-defined VPC subnet route, send a PATCH request to
-/// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. The `destination_cidr` cannot be changed. Droplet
-/// targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value returns a 422 response.
+    /// To update the next hop for a user-defined VPC subnet route, send a PATCH request to
+    /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. The `destination_cidr` cannot be changed. Droplet
+    /// targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value returns a 422 response.
     public func vpcSubnetRoutesUpdate(
         vpcUuid: String,
         subnetUuid: String,
@@ -80,7 +83,7 @@ public class VpcRoutesPublicPreviewNamespace {
         targetUrns: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleRoute {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesUpdate(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesUpdate(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -90,9 +93,10 @@ public class VpcRoutesPublicPreviewNamespace {
         )
     }
 
-/// To delete a user-defined VPC subnet route, send a DELETE request to
-/// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. Managed routes cannot be deleted. A successful request
-/// returns a 204 status code with no response body.
+    /// To delete a user-defined VPC subnet route, send a DELETE request to
+    /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. Managed routes cannot be deleted. A successful
+    /// request
+    /// returns a 204 status code with no response body.
     @discardableResult
     public func vpcSubnetRoutesDelete(
         vpcUuid: String,
@@ -100,7 +104,7 @@ public class VpcRoutesPublicPreviewNamespace {
         routeUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesDelete(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesDelete(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,

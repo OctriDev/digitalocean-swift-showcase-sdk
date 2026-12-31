@@ -20,9 +20,9 @@ public struct ApiGetModelRouterOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetModelRouterOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetModelRouterOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
+        modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
     }
 }

@@ -20,9 +20,9 @@ public struct ExistingDroplet: Codable, SdkResource {
     }
 }
 
-extension ExistingDroplet {
-    public init(from decoder: Decoder) throws {
+public extension ExistingDroplet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.droplet = try container.sdkDecodeIfPresent(.droplet)
+        droplet = try container.sdkDecodeIfPresent(.droplet)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
     /// (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over
     /// that window over the time range.
@@ -20,7 +20,7 @@ extension MonitoringMethods {
     ///   - aggregate: Aggregation over the time range (avg or max).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlLoad(
+    static func monitoringGetDatabaseMysqlLoad(
         config: ClientConfig,
         dbId: String,
         metric: MonitoringGetDatabaseMysqlLoadMetric,
@@ -50,8 +50,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension MonitoringMethods {
     ///   - aggregate: Aggregation over the time range (avg, max, or min).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlMemoryUsage(
+    static func monitoringGetDatabaseMysqlMemoryUsage(
         config: ClientConfig,
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
@@ -90,8 +91,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

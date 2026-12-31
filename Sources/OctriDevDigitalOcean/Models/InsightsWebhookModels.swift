@@ -48,19 +48,19 @@ public struct WebhookNotificationConfigRequest: Codable {
         self.bearerToken = bearerToken
         self.headers = headers
         self.signature = signature
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookNotificationConfigRequest {
-    public init(from decoder: Decoder) throws {
+public extension WebhookNotificationConfigRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
-        self.bearerToken = try container.sdkDecodeIfPresent(.bearerToken)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
+        bearerToken = try container.sdkDecodeIfPresent(.bearerToken)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -81,10 +81,10 @@ public struct WebhookSignatureConfigRequest: Codable {
     }
 }
 
-extension WebhookSignatureConfigRequest {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSignatureConfigRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secret = try container.sdkDecodeIfPresent(.secret)
+        secret = try container.sdkDecodeIfPresent(.secret)
     }
 }
 
@@ -103,10 +103,10 @@ public struct WebhookBearerTokenResponse: Codable {
     }
 }
 
-extension WebhookBearerTokenResponse {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBearerTokenResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokenStatus = try container.sdkDecodeIfPresent(.tokenStatus)
+        tokenStatus = try container.sdkDecodeIfPresent(.tokenStatus)
     }
 }
 
@@ -125,10 +125,10 @@ public struct WebhookSignatureConfigResponse: Codable {
     }
 }
 
-extension WebhookSignatureConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension WebhookSignatureConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secretStatus = try container.sdkDecodeIfPresent(.secretStatus)
+        secretStatus = try container.sdkDecodeIfPresent(.secretStatus)
     }
 }
 
@@ -172,19 +172,19 @@ public struct WebhookNotificationConfigResponse: Codable {
         self.bearerToken = bearerToken
         self.headers = headers
         self.signature = signature
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookNotificationConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension WebhookNotificationConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
-        self.bearerToken = try container.sdkDecodeIfPresent(.bearerToken)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
+        bearerToken = try container.sdkDecodeIfPresent(.bearerToken)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        try sdkValidateUri("url", url)
     }
 }
 
@@ -205,10 +205,10 @@ public struct WebhookBearerTokenRequest: Codable {
     }
 }
 
-extension WebhookBearerTokenRequest {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBearerTokenRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }
 
@@ -232,11 +232,11 @@ public struct WebhookBasicAuthResponse: Codable {
     }
 }
 
-extension WebhookBasicAuthResponse {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBasicAuthResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.passwordStatus = try container.sdkDecodeIfPresent(.passwordStatus)
+        username = try container.sdkDecodeRequired(.username)
+        passwordStatus = try container.sdkDecodeIfPresent(.passwordStatus)
     }
 }
 
@@ -262,10 +262,10 @@ public struct WebhookBasicAuthRequest: Codable {
     }
 }
 
-extension WebhookBasicAuthRequest {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBasicAuthRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.username = try container.sdkDecodeRequired(.username)
-        self.password = try container.sdkDecodeIfPresent(.password)
+        username = try container.sdkDecodeRequired(.username)
+        password = try container.sdkDecodeIfPresent(.password)
     }
 }

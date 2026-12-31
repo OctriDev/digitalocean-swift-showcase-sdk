@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_rollback_to_agent_version")
         let actual = try await client.agentPlatformApi.genaiRollbackToAgentVersion(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    uuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    versionHash: "c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73"
-                )
+            uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            uuid2: "\"12345678-1234-1234-1234-123456789012\"",
+            versionHash: "c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_rollback_to_agent_version", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiRollbackToAgentVersion(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    uuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    versionHash: "c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73"
-                )
+            try await client.agentPlatformApi.genaiRollbackToAgentVersion(
+                uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                uuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                versionHash: "c3658d8b5c05494cd03ce042926ef08157889ed54b1b74b5ee0b3d66dcee4b73"
+            )
         }
     }
 }

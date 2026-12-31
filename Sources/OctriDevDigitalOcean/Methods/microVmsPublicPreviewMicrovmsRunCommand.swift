@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicroVmsPublicPreviewMethods {
+public extension MicroVmsPublicPreviewMethods {
     /// To run a command in a MicroVM's workload container, send a POST request to `/v2/microvms/{microvm_id}/exec`.
     /// `argv` runs directly, not through a shell, with standard input closed. If the MicroVM is paused and auto-resume
     /// is on, the request resumes it and waits until it is running. A command has 60 seconds to finish. Your team can
@@ -17,7 +17,7 @@ extension MicroVmsPublicPreviewMethods {
     ///   - microvmId: The unique ID of the MicroVM.
     ///   - argv: The command and its arguments.
     ///   - cwd: The working directory to run the command in.
-    public static func microvmsRunCommand(
+    static func microvmsRunCommand(
         config: ClientConfig,
         microvmId: String,
         argv: [String],
@@ -46,7 +46,7 @@ extension MicroVmsPublicPreviewMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "502": MicrovmError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,7 +62,7 @@ extension MicroVmsPublicPreviewMethods {
     ///   - microvmId: The unique ID of the MicroVM.
     ///   - rows: The initial number of terminal rows.
     ///   - cols: The initial number of terminal columns.
-    public static func microvmsGetConsole(
+    static func microvmsGetConsole(
         config: ClientConfig,
         microvmId: String,
         rows: Int? = nil,
@@ -71,11 +71,11 @@ extension MicroVmsPublicPreviewMethods {
     ) async throws -> ApiError {
         try sdkValidateUuid("microvm_id", microvmId)
 
-        if let rows = rows {
+        if let rows {
             try validateRange("rows", Double(rows), min: 1, max: 65535)
         }
 
-        if let cols = cols {
+        if let cols {
             try validateRange("cols", Double(cols), min: 1, max: 65535)
         }
 
@@ -96,8 +96,9 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -108,7 +109,7 @@ struct MicrovmsRunCommandRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.argv, forKey: SdkCodingKey("argv"))
-        try keyedContainer.encodeIfPresent(self.cwd, forKey: SdkCodingKey("cwd"))
+        try keyedContainer.encode(argv, forKey: SdkCodingKey("argv"))
+        try keyedContainer.encodeIfPresent(cwd, forKey: SdkCodingKey("cwd"))
     }
 }

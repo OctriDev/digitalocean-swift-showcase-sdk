@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testKubernetesDeleteNodePool() async throws {
         let client = try mockClient()
         _ = try await client.kubernetes.deleteNodePool(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d"
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+            nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d"
+        )
     }
 
     func testKubernetesDeleteNodePool401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_delete_nodePool", "401")
         await example.expectError(401) {
-        try await client.kubernetes.deleteNodePool(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d"
-                )
+            try await client.kubernetes.deleteNodePool(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d"
+            )
         }
     }
 }

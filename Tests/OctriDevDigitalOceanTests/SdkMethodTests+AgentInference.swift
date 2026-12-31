@@ -10,31 +10,31 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("agentInference_create_chat_completion")
         let actual = try await client.agentInference.createChatCompletion(
-                    options: AgentInferenceMethods.AgentInferenceCreateChatCompletionOptions(
-                        agent: true,
-                        messages: example.argument("messages"),
-                        model: "llama3-8b-instruct",
-                        maxTokens: 0,
-                        maxCompletionTokens: 256,
-                        frequencyPenalty: 0,
-                        presencePenalty: 0,
-                        topLogprobs: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stream: false,
-                        stop: example.argument("stop"),
-                        logitBias: example.argument("logitBias"),
-                        logprobs: false,
-                        n: 1,
-                        streamOptions: example.argument("logitBias"),
-                        reasoningEffort: example.argument("toolChoice"),
-                        seed: 1,
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
-                )
+            options: AgentInferenceMethods.AgentInferenceCreateChatCompletionOptions(
+                agent: true,
+                messages: example.argument("messages"),
+                model: "llama3-8b-instruct",
+                maxTokens: 0,
+                maxCompletionTokens: 256,
+                frequencyPenalty: 0,
+                presencePenalty: 0,
+                topLogprobs: 0,
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                stream: false,
+                stop: example.argument("stop"),
+                logitBias: example.argument("logitBias"),
+                logprobs: false,
+                n: 1,
+                streamOptions: example.argument("logitBias"),
+                reasoningEffort: example.argument("toolChoice"),
+                seed: 1,
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                user: "user-1234"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -42,32 +42,32 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("agentInference_create_chat_completion", "401")
         await example.expectError(401) {
-        try await client.agentInference.createChatCompletion(
-                    options: AgentInferenceMethods.AgentInferenceCreateChatCompletionOptions(
-                        agent: true,
-                        messages: example.argument("messages"),
-                        model: "llama3-8b-instruct",
-                        maxTokens: 0,
-                        maxCompletionTokens: 256,
-                        frequencyPenalty: 0,
-                        presencePenalty: 0,
-                        topLogprobs: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stream: false,
-                        stop: example.argument("stop"),
-                        logitBias: example.argument("logitBias"),
-                        logprobs: false,
-                        n: 1,
-                        streamOptions: example.argument("logitBias"),
-                        reasoningEffort: example.argument("toolChoice"),
-                        seed: 1,
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
+            try await client.agentInference.createChatCompletion(
+                options: AgentInferenceMethods.AgentInferenceCreateChatCompletionOptions(
+                    agent: true,
+                    messages: example.argument("messages"),
+                    model: "llama3-8b-instruct",
+                    maxTokens: 0,
+                    maxCompletionTokens: 256,
+                    frequencyPenalty: 0,
+                    presencePenalty: 0,
+                    topLogprobs: 0,
+                    tools: example.argument("tools"),
+                    toolChoice: example.argument("toolChoice"),
+                    stream: false,
+                    stop: example.argument("stop"),
+                    logitBias: example.argument("logitBias"),
+                    logprobs: false,
+                    n: 1,
+                    streamOptions: example.argument("logitBias"),
+                    reasoningEffort: example.argument("toolChoice"),
+                    seed: 1,
+                    metadata: example.argument("metadata"),
+                    temperature: 1,
+                    topP: 1,
+                    user: "user-1234"
                 )
+            )
         }
     }
 
@@ -78,30 +78,30 @@ extension SdkMethodTests {
             "agentInferenceCreateChatCompletionStream"
         )
         var events = try await client.agentInference.createChatCompletionStream(
-                    options: AgentInferenceMethods.AgentInferenceCreateChatCompletionStreamOptions(
-                        agent: true,
-                        messages: example.argument("messages"),
-                        model: "llama3-8b-instruct",
-                        maxTokens: 0,
-                        maxCompletionTokens: 256,
-                        frequencyPenalty: 0,
-                        presencePenalty: 0,
-                        topLogprobs: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stop: example.argument("stop"),
-                        logitBias: example.argument("logitBias"),
-                        logprobs: false,
-                        n: 1,
-                        streamOptions: example.argument("logitBias"),
-                        reasoningEffort: example.argument("toolChoice"),
-                        seed: 1,
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
-                ).makeAsyncIterator()
+            options: AgentInferenceMethods.AgentInferenceCreateChatCompletionStreamOptions(
+                agent: true,
+                messages: example.argument("messages"),
+                model: "llama3-8b-instruct",
+                maxTokens: 0,
+                maxCompletionTokens: 256,
+                frequencyPenalty: 0,
+                presencePenalty: 0,
+                topLogprobs: 0,
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                stop: example.argument("stop"),
+                logitBias: example.argument("logitBias"),
+                logprobs: false,
+                n: 1,
+                streamOptions: example.argument("logitBias"),
+                reasoningEffort: example.argument("toolChoice"),
+                seed: 1,
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                user: "user-1234"
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

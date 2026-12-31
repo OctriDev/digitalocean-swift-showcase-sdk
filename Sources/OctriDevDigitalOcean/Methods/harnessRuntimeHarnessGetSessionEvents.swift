@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Opens a `text/event-stream` of the session's canonical events, served by the MARS data plane (OHP). Each frame
     /// is `event: <type>` plus a `data:` line holding a JSON event envelope; comment lines (`: keepalive`) arrive about
     /// every 15s and must be ignored. Decode every `data:` with one envelope parser and dispatch on the envelope's
@@ -39,7 +39,7 @@ extension HarnessRuntimeMethods {
     ///     Its presence marks the request a reconnect, so OHP serves strictly what
     ///     follows it with no last-N floor. Persist it only after rendering.
     ///   - xDeviceUuid: A stable per-install device id. See `device_id`.
-    public static func harnessGetSessionEvents(
+    static func harnessGetSessionEvents(
         config: ClientConfig,
         sessionId: String,
         replayOnly: Bool? = nil,
@@ -50,7 +50,6 @@ extension HarnessRuntimeMethods {
         xDeviceUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<StreamEvent, Swift.Error> {
-
         let upstream = try await sdkStream(
             "GET",
             ["/v2/agents/sessions/", sdkPathParameter("session_id", sessionId), "/events"].joined(),
@@ -67,7 +66,7 @@ extension HarnessRuntimeMethods {
             chunkDomain: "bytes",
             extraHeaders: sdkHeaders([
                 ("Last-Event-ID", sdkHeaderValue(lastEventId)),
-                ("X-Device-UUID", sdkHeaderValue(xDeviceUuid))
+                ("X-Device-UUID", sdkHeaderValue(xDeviceUuid)),
             ]),
             options: requestOptions,
             errors: [
@@ -75,7 +74,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "503": ApiError.self
+                "503": ApiError.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in

@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_list_session_sandbox_sizes", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessListSessionSandboxSizes()
+            try await client.harnessRuntime.harnessListSessionSandboxSizes()
         }
     }
 }

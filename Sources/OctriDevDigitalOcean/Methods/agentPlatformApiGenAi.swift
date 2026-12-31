@@ -9,14 +9,14 @@ import Foundation
 
 public enum AgentPlatformApiMethods {}
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all agents, send a GET request to `/v2/gen-ai/agents`.
     ///
     /// - Parameters:
     ///   - onlyDeployed: Only list agents that are deployed.
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAgents(
+    static func genaiListAgents(
         config: ClientConfig,
         onlyDeployed: Bool? = nil,
         page: Int? = nil,
@@ -40,8 +40,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,20 +7,20 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Retrieve daily bandwidth usage metrics for a single app.
     ///
     /// - Parameters:
     ///   - appId: The app ID
     ///   - date: Optional day to query. Only the date component of the timestamp will
     ///     be considered. Default: yesterday.
-    public static func appsGetMetricsBandwidthDaily(
+    static func appsGetMetricsBandwidthDaily(
         config: ClientConfig,
         appId: String,
         date: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppMetricsBandwidthUsage {
-        if let date = date {
+        if let date {
             try sdkValidateDateTime("date", date)
         }
 
@@ -39,8 +39,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension AppsMethods {
     ///   - appIds: A list of app IDs to query bandwidth metrics for.
     ///   - date: Optional day to query. Only the date component of the timestamp will
     ///     be considered. Default: yesterday.
-    public static func appsListMetricsBandwidthDaily(
+    static func appsListMetricsBandwidthDaily(
         config: ClientConfig,
         appIds: [String],
         date: Date? = nil,
@@ -58,7 +59,7 @@ extension AppsMethods {
     ) async throws -> AppMetricsBandwidthUsage {
         try validateItems("app_ids", appIds, max: 100)
 
-        if let date = date {
+        if let date {
             try sdkValidateDateTime("date", date)
         }
 
@@ -77,7 +78,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -90,7 +91,7 @@ struct AppsListMetricsBandwidthDailyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.appIds, forKey: SdkCodingKey("app_ids"))
-        try keyedContainer.encodeIfPresent(self.date, forKey: SdkCodingKey("date"))
+        try keyedContainer.encode(appIds, forKey: SdkCodingKey("app_ids"))
+        try keyedContainer.encodeIfPresent(date, forKey: SdkCodingKey("date"))
     }
 }

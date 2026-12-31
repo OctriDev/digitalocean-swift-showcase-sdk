@@ -26,12 +26,12 @@ public struct ExecuteCodeResponseOutput: Codable {
     }
 }
 
-extension ExecuteCodeResponseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ExecuteCodeResponseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stdout = try container.sdkDecodeIfPresent(.stdout)
-        self.stderr = try container.sdkDecodeIfPresent(.stderr)
-        self.exitCode = try container.sdkDecodeIfPresent(.exitCode)
+        stdout = try container.sdkDecodeIfPresent(.stdout)
+        stderr = try container.sdkDecodeIfPresent(.stderr)
+        exitCode = try container.sdkDecodeIfPresent(.exitCode)
     }
 }
 
@@ -51,10 +51,10 @@ public struct ExecuteCodeRequest: Codable {
     }
 }
 
-extension ExecuteCodeRequest {
-    public init(from decoder: Decoder) throws {
+public extension ExecuteCodeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
+        code = try container.sdkDecodeRequired(.code)
     }
 }
 
@@ -104,13 +104,13 @@ public struct ExecuteCodeResponse: Codable, SdkResource {
     }
 }
 
-extension ExecuteCodeResponse {
-    public init(from decoder: Decoder) throws {
+public extension ExecuteCodeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        status = try container.sdkDecodeRequired(.status)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

@@ -7,38 +7,39 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To retrieve the status of the most recent online migration, send a GET request to
-/// `/v2/databases/$DATABASE_ID/online-migration`.
-    public func getMigrationStatus(
+public extension DatabasesNamespace {
+    /// To retrieve the status of the most recent online migration, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/online-migration`.
+    func getMigrationStatus(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OnlineMigration {
-        return try await DatabasesMethods.databasesGetMigrationStatus(
+        try await DatabasesMethods.databasesGetMigrationStatus(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// Submits an online migration that connects a database cluster to an existing source cluster and replicates its
-/// contents. Supply the source connection details in `source`; online migration is available for MySQL, PostgreSQL,
-/// Caching, and Valkey clusters. If the source database continues to receive writes, migration can continue for up to
-/// two weeks unless you stop it manually.
+    /// Submits an online migration that connects a database cluster to an existing source cluster and replicates its
+    /// contents. Supply the source connection details in `source`; online migration is available for MySQL, PostgreSQL,
+    /// Caching, and Valkey clusters. If the source database continues to receive writes, migration can continue for up
+    /// to
+    /// two weeks unless you stop it manually.
     ///
     /// To start an online migration, send a PUT request to `/v2/databases/$DATABASE_ID/online-migration` endpoint.
     /// Migrating a cluster establishes a connection with an existing cluster and replicates its contents to the target
     /// cluster. Online migration is only available for MySQL, PostgreSQL, Caching, and Valkey clusters. If the existing
     /// database is continuously being written to, the migration process will continue for up to two weeks unless it is
     /// manually stopped. Online migration is only available for MySQL, PostgreSQL, Caching, and Valkey clusters.
-    public func updateOnlineMigration(
+    func updateOnlineMigration(
         databaseClusterUuid: String,
         source: SourceDatabaseSource,
         disableSsl: Bool? = nil,
         ignoreDbs: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OnlineMigration {
-        return try await DatabasesMethods.databasesUpdateOnlineMigration(
+        try await DatabasesMethods.databasesUpdateOnlineMigration(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             source: source,
@@ -48,16 +49,18 @@ extension DatabasesNamespace {
         )
     }
 
-/// To stop an online migration, send a DELETE request to `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`. A
-/// status of 204 will be given. This indicates that the request was processed successfully, but that no response body
-/// is needed.
+    /// To stop an online migration, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`. A
+    /// status of 204 will be given. This indicates that the request was processed successfully, but that no response
+    /// body
+    /// is needed.
     @discardableResult
-    public func deleteOnlineMigration(
+    func deleteOnlineMigration(
         databaseClusterUuid: String,
         migrationId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDeleteOnlineMigration(
+        try await DatabasesMethods.databasesDeleteOnlineMigration(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             migrationId: migrationId,

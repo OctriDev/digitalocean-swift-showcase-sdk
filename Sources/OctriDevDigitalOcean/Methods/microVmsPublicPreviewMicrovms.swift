@@ -9,7 +9,7 @@ import Foundation
 
 public enum MicroVmsPublicPreviewMethods {}
 
-extension MicroVmsPublicPreviewMethods {
+public extension MicroVmsPublicPreviewMethods {
     /// To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`, `name`, and
     /// `tag_name` filters combine with AND.
     ///
@@ -20,7 +20,7 @@ extension MicroVmsPublicPreviewMethods {
     ///   - name: Only return the MicroVM with this exact name.
     ///   - tagName: Only return MicroVMs with this tag. A tag that matches no
     ///     MicroVMs returns an empty list.
-    public static func microvmsList(
+    static func microvmsList(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -29,11 +29,11 @@ extension MicroVmsPublicPreviewMethods {
         tagName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllMicrovms {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
@@ -51,7 +51,8 @@ extension MicroVmsPublicPreviewMethods {
             decoder: .json,
             operationId: "microvms_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ByoipPrefixesMethods {
+public extension ByoipPrefixesMethods {
     /// To list resources associated with BYOIP prefixes, send a GET request to
     /// `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated
     /// with the specified BYOIP prefix.
@@ -16,7 +16,7 @@ extension ByoipPrefixesMethods {
     ///   - byoipPrefixUuid: The unique identifier for the BYOIP Prefix.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func byoipPrefixesListResources(
+    static func byoipPrefixesListResources(
         config: ClientConfig,
         byoipPrefixUuid: String,
         perPage: Int? = nil,
@@ -25,11 +25,11 @@ extension ByoipPrefixesMethods {
     ) async throws -> ByoipPrefixListResources {
         try sdkValidateUuid("byoip_prefix_uuid", byoipPrefixUuid)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -49,8 +49,9 @@ extension ByoipPrefixesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

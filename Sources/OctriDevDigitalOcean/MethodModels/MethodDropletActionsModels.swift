@@ -22,18 +22,16 @@ public indirect enum DropletActionsPostRequestBody {
 }
 
 extension DropletActionsPostRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -69,31 +67,31 @@ extension DropletActionsPostRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "disable_backups":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "reboot":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "power_cycle":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "shutdown":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "power_off":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "power_on":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "password_reset":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "enable_ipv6":
-        return .dropletAction(try DropletAction(from: decoder))
-        case "change_backup_policy": return .dropletActionChangeBackupPolicy(
-            try DropletActionChangeBackupPolicy(from: decoder)
-        )
-        case "restore": return .dropletActionRestore(try DropletActionRestore(from: decoder))
-        case "resize": return .dropletActionResize(try DropletActionResize(from: decoder))
-        case "rebuild": return .dropletActionRebuild(try DropletActionRebuild(from: decoder))
-        case "rename": return .dropletActionRename(try DropletActionRename(from: decoder))
-        case "change_kernel": return .dropletActionChangeKernel(try DropletActionChangeKernel(from: decoder))
-        case "snapshot": return .dropletActionSnapshot(try DropletActionSnapshot(from: decoder))
-        default: return nil
+            try .dropletAction(DropletAction(from: decoder))
+        case "change_backup_policy": try .dropletActionChangeBackupPolicy(
+                DropletActionChangeBackupPolicy(from: decoder)
+            )
+        case "restore": try .dropletActionRestore(DropletActionRestore(from: decoder))
+        case "resize": try .dropletActionResize(DropletActionResize(from: decoder))
+        case "rebuild": try .dropletActionRebuild(DropletActionRebuild(from: decoder))
+        case "rename": try .dropletActionRename(DropletActionRename(from: decoder))
+        case "change_kernel": try .dropletActionChangeKernel(DropletActionChangeKernel(from: decoder))
+        case "snapshot": try .dropletActionSnapshot(DropletActionSnapshot(from: decoder))
+        default: nil
         }
     }
 }
@@ -115,7 +113,6 @@ public indirect enum DropletActionsPostByTagRequestBody {
 }
 
 extension DropletActionsPostByTagRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -144,21 +141,21 @@ extension DropletActionsPostByTagRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
         case "enable_backups":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "disable_backups":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "power_cycle":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "shutdown":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "power_off":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "power_on":
-        return .dropletAction(try DropletAction(from: decoder))
+            try .dropletAction(DropletAction(from: decoder))
         case "enable_ipv6":
-        return .dropletAction(try DropletAction(from: decoder))
-        case "snapshot": return .dropletActionSnapshot(try DropletActionSnapshot(from: decoder))
-        default: return nil
+            try .dropletAction(DropletAction(from: decoder))
+        case "snapshot": try .dropletActionSnapshot(DropletActionSnapshot(from: decoder))
+        default: nil
         }
     }
 }

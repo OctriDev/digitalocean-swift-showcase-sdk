@@ -20,9 +20,9 @@ public struct ConnectionPools: Codable, SdkResource {
     }
 }
 
-extension ConnectionPools {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionPools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pools = try container.sdkDecodeIfPresent(.pools)
+        pools = try container.sdkDecodeIfPresent(.pools)
     }
 }

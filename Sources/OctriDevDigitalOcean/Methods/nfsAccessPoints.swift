@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NfsMethods {
+public extension NfsMethods {
     /// To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful
     /// request will return the NFS access point.
     ///
     /// - Parameters:
     ///   - accessPointId: The unique identifier of the NFS access point.
-    public static func nfsGetAccessPoint(
+    static func nfsGetAccessPoint(
         config: ClientConfig,
         accessPointId: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -46,7 +46,7 @@ extension NfsMethods {
     ///
     /// - Parameters:
     ///   - accessPointId: The unique identifier of the NFS access point.
-    public static func nfsDeleteAccessPoint(
+    static func nfsDeleteAccessPoint(
         config: ClientConfig,
         accessPointId: String,
         requestOptions: RequestOptions? = nil
@@ -66,7 +66,7 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

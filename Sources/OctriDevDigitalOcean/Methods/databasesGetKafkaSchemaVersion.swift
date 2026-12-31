@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To get a specific schema by subject name for a Kafka cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME/versions/$VERSION`.
     ///
@@ -15,7 +15,7 @@ extension DatabasesMethods {
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - subjectName: The name of the Kafka schema subject.
     ///   - version: The version of the Kafka schema subject.
-    public static func databasesGetKafkaSchemaVersion(
+    static func databasesGetKafkaSchemaVersion(
         config: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
@@ -32,7 +32,7 @@ extension DatabasesMethods {
                 "/schema-registry/",
                 sdkPathParameter("subject_name", subjectName),
                 "/versions/",
-                sdkPathParameter("version", version)
+                sdkPathParameter("version", version),
             ].joined(),
             config: config,
             decoder: .json,
@@ -49,7 +49,7 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetKafkaSchemaConfig(
+    static func databasesGetKafkaSchemaConfig(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +61,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/schema-registry/config"
+                "/schema-registry/config",
             ].joined(),
             config: config,
             decoder: .json,
@@ -72,7 +72,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

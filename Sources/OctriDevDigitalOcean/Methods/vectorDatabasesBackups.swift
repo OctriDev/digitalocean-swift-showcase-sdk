@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorDatabasesMethods {
+public extension VectorDatabasesMethods {
     /// To list the available backups for a vector database, send a GET request to `/v2/vector-databases/{id}/backups`.
     /// Only backups with a status of `SUCCESS` are returned.
     ///
     /// - Parameters:
     ///   - id: Required. ID of the vector database.
-    public static func vectorDatabasesListBackups(
+    static func vectorDatabasesListBackups(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,7 +43,7 @@ extension VectorDatabasesMethods {
     /// - Parameters:
     ///   - id: Required. ID of the vector database.
     ///   - backupId: Required. ID of the backup being restored.
-    public static func vectorDatabasesGetRestoreStatus(
+    static func vectorDatabasesGetRestoreStatus(
         config: ClientConfig,
         id: String,
         backupId: String,
@@ -56,7 +56,7 @@ extension VectorDatabasesMethods {
                 sdkPathParameter("id", id),
                 "/backups/",
                 sdkPathParameter("backup_id", backupId),
-                "/restore"
+                "/restore",
             ].joined(),
             config: config,
             decoder: .json,
@@ -67,7 +67,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

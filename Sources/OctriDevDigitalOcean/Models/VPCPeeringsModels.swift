@@ -20,10 +20,10 @@ public struct ProvisioningVpcPeering: Codable, SdkResource {
     }
 }
 
-extension ProvisioningVpcPeering {
-    public init(from decoder: Decoder) throws {
+public extension ProvisioningVpcPeering {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcPeering = try container.sdkDecodeIfPresent(.vpcPeering)
+        vpcPeering = try container.sdkDecodeIfPresent(.vpcPeering)
     }
 }
 
@@ -42,10 +42,10 @@ public struct ActiveVpcPeering: Codable, SdkResource {
     }
 }
 
-extension ActiveVpcPeering {
-    public init(from decoder: Decoder) throws {
+public extension ActiveVpcPeering {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcPeering = try container.sdkDecodeIfPresent(.vpcPeering)
+        vpcPeering = try container.sdkDecodeIfPresent(.vpcPeering)
     }
 }
 
@@ -71,12 +71,12 @@ public struct AllVpcPeerings: Codable, SdkResource {
     }
 }
 
-extension AllVpcPeerings {
-    public init(from decoder: Decoder) throws {
+public extension AllVpcPeerings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.vpcPeerings = try container.sdkDecodeIfPresent(.vpcPeerings)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        vpcPeerings = try container.sdkDecodeIfPresent(.vpcPeerings)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -95,9 +95,9 @@ public struct DeletingVpcPeering: Codable, SdkResource {
     }
 }
 
-extension DeletingVpcPeering {
-    public init(from decoder: Decoder) throws {
+public extension DeletingVpcPeering {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcPeering = try container.sdkDecodeIfPresent(.vpcPeering)
+        vpcPeering = try container.sdkDecodeIfPresent(.vpcPeering)
     }
 }

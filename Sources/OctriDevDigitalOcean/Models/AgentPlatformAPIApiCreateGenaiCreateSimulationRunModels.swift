@@ -70,18 +70,18 @@ public struct ApiCreateSimulationRunInputPublic: Codable {
     }
 }
 
-extension ApiCreateSimulationRunInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateSimulationRunInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentConfig = try container.sdkDecodeIfPresent(.agentConfig)
-        self.evaluationConfig = try container.sdkDecodeIfPresent(.evaluationConfig)
-        self.explorationBudget = try container.sdkDecodeIfPresent(.explorationBudget)
-        self.judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
-        self.maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
-        self.userSimulatorConfig = try container.sdkDecodeIfPresent(.userSimulatorConfig)
-        self.userSimulatorModelUuid = try container.sdkDecodeIfPresent(.userSimulatorModelUuid)
+        agentConfig = try container.sdkDecodeIfPresent(.agentConfig)
+        evaluationConfig = try container.sdkDecodeIfPresent(.evaluationConfig)
+        explorationBudget = try container.sdkDecodeIfPresent(.explorationBudget)
+        judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
+        maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
+        name = try container.sdkDecodeIfPresent(.name)
+        scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
+        userSimulatorConfig = try container.sdkDecodeIfPresent(.userSimulatorConfig)
+        userSimulatorModelUuid = try container.sdkDecodeIfPresent(.userSimulatorModelUuid)
     }
 }
 
@@ -100,9 +100,9 @@ public struct ApiCreateSimulationRunOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCreateSimulationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateSimulationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
+        simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
     }
 }

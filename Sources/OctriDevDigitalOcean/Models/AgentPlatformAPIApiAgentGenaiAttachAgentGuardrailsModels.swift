@@ -25,10 +25,10 @@ public struct ApiAgentGuardrailInput: Codable {
     }
 }
 
-extension ApiAgentGuardrailInput {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentGuardrailInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.guardrailUuid = try container.sdkDecodeIfPresent(.guardrailUuid)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
+        guardrailUuid = try container.sdkDecodeIfPresent(.guardrailUuid)
+        priority = try container.sdkDecodeIfPresent(.priority)
     }
 }

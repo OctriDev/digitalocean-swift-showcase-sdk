@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To update a model evaluation run's display name, send a PATCH request to
     /// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`.
     ///
@@ -18,7 +18,7 @@ extension AgentPlatformApiMethods {
     ///     `CreateModelEvaluationRun` and listed via `ListModelEvaluationRuns`.
     ///   - name: Optional new display name for the evaluation run (max 255
     ///     characters).
-    public static func genaiUpdateModelEvaluationRun(
+    static func genaiUpdateModelEvaluationRun(
         config: ClientConfig,
         evalRunUuid: String,
         evalRunUuid2: String? = nil,
@@ -40,7 +40,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,7 +53,7 @@ struct GenaiUpdateModelEvaluationRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.evalRunUuid2, forKey: SdkCodingKey("eval_run_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(evalRunUuid2, forKey: SdkCodingKey("eval_run_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

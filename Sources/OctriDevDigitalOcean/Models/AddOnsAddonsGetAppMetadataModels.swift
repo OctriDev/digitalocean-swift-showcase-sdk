@@ -20,10 +20,10 @@ public struct AddonsGetAppMetadata: Codable, SdkResource {
     }
 }
 
-extension AddonsGetAppMetadata {
-    public init(from decoder: Decoder) throws {
+public extension AddonsGetAppMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
     }
 }
 
@@ -74,15 +74,15 @@ public struct AddonsAppMetadata: Codable {
     }
 }
 
-extension AddonsAppMetadata {
-    public init(from decoder: Decoder) throws {
+public extension AddonsAppMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.options = try container.sdkDecodeIfPresent(.options)
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        description = try container.sdkDecodeRequired(.description)
+        type = try container.sdkDecodeRequired(.type)
+        options = try container.sdkDecodeIfPresent(.options)
     }
 }
 

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_create")
         let actual = try await client.vpcs.create(
-                    name: "env.prod-vpc",
-                    region: "nyc1",
-                    description: "VPC for production environment",
-                    ipRange: "10.10.10.0/24"
-                )
+            name: "env.prod-vpc",
+            region: "nyc1",
+            description: "VPC for production environment",
+            ipRange: "10.10.10.0/24"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_create", "401")
         await example.expectError(401) {
-        try await client.vpcs.create(
-                    name: "env.prod-vpc",
-                    region: "nyc1",
-                    description: "VPC for production environment",
-                    ipRange: "10.10.10.0/24"
-                )
+            try await client.vpcs.create(
+                name: "env.prod-vpc",
+                region: "nyc1",
+                description: "VPC for production environment",
+                ipRange: "10.10.10.0/24"
+            )
         }
     }
 
@@ -35,10 +35,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_create_peerings")
         let actual = try await client.vpcs.createPeerings(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "nyc1-blr1-peering",
-                    vpcId2: "c140286f-e6ce-4131-8b7b-df4590ce8d6a"
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            name: "nyc1-blr1-peering",
+            vpcId2: "c140286f-e6ce-4131-8b7b-df4590ce8d6a"
+        )
         try example.expect(actual)
     }
 
@@ -46,28 +46,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_create_peerings", "401")
         await example.expectError(401) {
-        try await client.vpcs.createPeerings(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "nyc1-blr1-peering",
-                    vpcId2: "c140286f-e6ce-4131-8b7b-df4590ce8d6a"
-                )
+            try await client.vpcs.createPeerings(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                name: "nyc1-blr1-peering",
+                vpcId2: "c140286f-e6ce-4131-8b7b-df4590ce8d6a"
+            )
         }
     }
 
     func testVpcsDelete() async throws {
         let client = try mockClient()
         _ = try await client.vpcs.delete(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testVpcsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_delete", "401")
         await example.expectError(401) {
-        try await client.vpcs.delete(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.vpcs.delete(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -75,8 +75,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_get")
         let actual = try await client.vpcs.get(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -84,9 +84,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_get", "401")
         await example.expectError(401) {
-        try await client.vpcs.get(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.vpcs.get(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -94,9 +94,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_list")
         let actual = try await client.vpcs.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -104,10 +104,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_list", "401")
         await example.expectError(401) {
-        try await client.vpcs.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.vpcs.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -115,11 +115,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_list_members")
         let actual = try await client.vpcs.listMembers(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    resourceType: example.argument("resourceType"),
-                    perPage: 2,
-                    page: 1
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            resourceType: example.argument("resourceType"),
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -127,12 +127,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_list_members", "401")
         await example.expectError(401) {
-        try await client.vpcs.listMembers(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    resourceType: example.argument("resourceType"),
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.vpcs.listMembers(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                resourceType: example.argument("resourceType"),
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -140,10 +140,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_list_peerings")
         let actual = try await client.vpcs.listPeerings(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -151,11 +151,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_list_peerings", "401")
         await example.expectError(401) {
-        try await client.vpcs.listPeerings(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.vpcs.listPeerings(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -163,11 +163,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_patch")
         let actual = try await client.vpcs.patch(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "env.prod-vpc",
-                    description: "VPC for production environment",
-                    default: true
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            name: "env.prod-vpc",
+            description: "VPC for production environment",
+            default: true
+        )
         try example.expect(actual)
     }
 
@@ -175,12 +175,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_patch", "401")
         await example.expectError(401) {
-        try await client.vpcs.patch(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "env.prod-vpc",
-                    description: "VPC for production environment",
-                    default: true
-                )
+            try await client.vpcs.patch(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                name: "env.prod-vpc",
+                description: "VPC for production environment",
+                default: true
+            )
         }
     }
 
@@ -188,10 +188,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_patch_peerings")
         let actual = try await client.vpcs.patchPeerings(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    vpcPeeringId: "5a4981aa-9653-4bd1-bef5-d6bff52042e4",
-                    name: "nyc1-blr1-peering"
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            vpcPeeringId: "5a4981aa-9653-4bd1-bef5-d6bff52042e4",
+            name: "nyc1-blr1-peering"
+        )
         try example.expect(actual)
     }
 
@@ -199,11 +199,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_patch_peerings", "401")
         await example.expectError(401) {
-        try await client.vpcs.patchPeerings(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    vpcPeeringId: "5a4981aa-9653-4bd1-bef5-d6bff52042e4",
-                    name: "nyc1-blr1-peering"
-                )
+            try await client.vpcs.patchPeerings(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                vpcPeeringId: "5a4981aa-9653-4bd1-bef5-d6bff52042e4",
+                name: "nyc1-blr1-peering"
+            )
         }
     }
 
@@ -211,11 +211,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcs_update")
         let actual = try await client.vpcs.update(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "env.prod-vpc",
-                    description: "VPC for production environment",
-                    default: true
-                )
+            vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            name: "env.prod-vpc",
+            description: "VPC for production environment",
+            default: true
+        )
         try example.expect(actual)
     }
 
@@ -223,12 +223,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcs_update", "401")
         await example.expectError(401) {
-        try await client.vpcs.update(
-                    vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "env.prod-vpc",
-                    description: "VPC for production environment",
-                    default: true
-                )
+            try await client.vpcs.update(
+                vpcId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                name: "env.prod-vpc",
+                description: "VPC for production environment",
+                default: true
+            )
         }
     }
 }

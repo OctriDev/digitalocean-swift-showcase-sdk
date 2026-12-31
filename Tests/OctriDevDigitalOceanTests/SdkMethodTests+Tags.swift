@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tags_assign_resources")
         _ = try await client.tags.assignResources(
-                    tagId: "awesome",
-                    resources: example.argument("resources")
-                )
+            tagId: "awesome",
+            resources: example.argument("resources")
+        )
     }
 
     func testTagsAssignResources401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("tags_assign_resources", "401")
         await example.expectError(401) {
-        try await client.tags.assignResources(
-                    tagId: "awesome",
-                    resources: example.argument("resources")
-                )
+            try await client.tags.assignResources(
+                tagId: "awesome",
+                resources: example.argument("resources")
+            )
         }
     }
 
@@ -30,8 +30,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tags_create")
         let actual = try await client.tags.create(
-                    name: "extra-awesome"
-                )
+            name: "extra-awesome"
+        )
         try example.expect(actual)
     }
 
@@ -39,26 +39,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("tags_create", "400")
         await example.expectError(400) {
-        try await client.tags.create(
-                    name: "extra-awesome"
-                )
+            try await client.tags.create(
+                name: "extra-awesome"
+            )
         }
     }
 
     func testTagsDelete() async throws {
         let client = try mockClient()
         _ = try await client.tags.delete(
-                    tagId: "awesome"
-                )
+            tagId: "awesome"
+        )
     }
 
     func testTagsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("tags_delete", "401")
         await example.expectError(401) {
-        try await client.tags.delete(
-                    tagId: "awesome"
-                )
+            try await client.tags.delete(
+                tagId: "awesome"
+            )
         }
     }
 
@@ -66,8 +66,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tags_get")
         let actual = try await client.tags.get(
-                    tagId: "awesome"
-                )
+            tagId: "awesome"
+        )
         try example.expect(actual)
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("tags_get", "401")
         await example.expectError(401) {
-        try await client.tags.get(
-                    tagId: "awesome"
-                )
+            try await client.tags.get(
+                tagId: "awesome"
+            )
         }
     }
 
@@ -85,9 +85,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tags_list")
         let actual = try await client.tags.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -95,10 +95,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("tags_list", "401")
         await example.expectError(401) {
-        try await client.tags.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.tags.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -106,19 +106,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tags_unassign_resources")
         _ = try await client.tags.unassignResources(
-                    tagId: "awesome",
-                    resources: example.argument("resources")
-                )
+            tagId: "awesome",
+            resources: example.argument("resources")
+        )
     }
 
     func testTagsUnassignResources401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("tags_unassign_resources", "401")
         await example.expectError(401) {
-        try await client.tags.unassignResources(
-                    tagId: "awesome",
-                    resources: example.argument("resources")
-                )
+            try await client.tags.unassignResources(
+                tagId: "awesome",
+                resources: example.argument("resources")
+            )
         }
     }
 }

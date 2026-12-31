@@ -7,12 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To retrieve the public certificate used to secure the connection to the database cluster send a GET request to
-/// `/v2/databases/$DATABASE_ID/ca`. The response will be a JSON object with a `ca` key. This will be set to an object
-/// containing the base64 encoding of the public key certificate.
-    public func getCa(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> CaResponse {
-        return try await DatabasesMethods.databasesGetCa(
+public extension DatabasesNamespace {
+    /// To retrieve the public certificate used to secure the connection to the database cluster send a GET request to
+    /// `/v2/databases/$DATABASE_ID/ca`. The response will be a JSON object with a `ca` key. This will be set to an
+    /// object
+    /// containing the base64 encoding of the public key certificate.
+    func getCa(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> CaResponse {
+        try await DatabasesMethods.databasesGetCa(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions

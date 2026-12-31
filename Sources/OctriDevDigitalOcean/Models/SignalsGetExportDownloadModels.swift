@@ -25,15 +25,15 @@ public struct ExportDownload: Codable, SdkResource {
     public init(downloadUrl: String, expiresAt: Int) throws {
         self.downloadUrl = downloadUrl
         self.expiresAt = expiresAt
-            try sdkValidateUri("download_url", self.downloadUrl)
+        try sdkValidateUri("download_url", self.downloadUrl)
     }
 }
 
-extension ExportDownload {
-    public init(from decoder: Decoder) throws {
+public extension ExportDownload {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.downloadUrl = try container.sdkDecodeRequired(.downloadUrl)
-        self.expiresAt = try container.sdkDecodeRequired(.expiresAt)
-            try sdkValidateUri("download_url", self.downloadUrl)
+        downloadUrl = try container.sdkDecodeRequired(.downloadUrl)
+        expiresAt = try container.sdkDecodeRequired(.expiresAt)
+        try sdkValidateUri("download_url", downloadUrl)
     }
 }

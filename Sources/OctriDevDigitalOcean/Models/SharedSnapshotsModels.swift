@@ -38,19 +38,19 @@ public struct SnapshotsBase: Codable {
         self.regions = regions
         self.minDiskSize = minDiskSize
         self.sizeGigabytes = sizeGigabytes
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension SnapshotsBase {
-    public init(from decoder: Decoder) throws {
+public extension SnapshotsBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.regions = try container.sdkDecodeRequired(.regions)
-        self.minDiskSize = try container.sdkDecodeRequired(.minDiskSize)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        regions = try container.sdkDecodeRequired(.regions)
+        minDiskSize = try container.sdkDecodeRequired(.minDiskSize)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -117,23 +117,23 @@ public struct Snapshots: Codable {
         self.resourceId = resourceId
         self.resourceType = resourceType
         self.tags = tags
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension Snapshots {
-    public init(from decoder: Decoder) throws {
+public extension Snapshots {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.regions = try container.sdkDecodeRequired(.regions)
-        self.minDiskSize = try container.sdkDecodeRequired(.minDiskSize)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-        self.resourceId = try container.sdkDecodeRequired(.resourceId)
-        self.resourceType = try container.sdkDecodeRequired(.resourceType)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        regions = try container.sdkDecodeRequired(.regions)
+        minDiskSize = try container.sdkDecodeRequired(.minDiskSize)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        resourceId = try container.sdkDecodeRequired(.resourceId)
+        resourceType = try container.sdkDecodeRequired(.resourceType)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 

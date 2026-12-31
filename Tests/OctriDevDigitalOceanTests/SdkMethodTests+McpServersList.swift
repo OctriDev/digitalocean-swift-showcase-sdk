@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("mcpServers_list", "401")
         await example.expectError(401) {
-        try await client.actionGateway.mcpServersList()
+            try await client.actionGateway.mcpServersList()
         }
     }
 }

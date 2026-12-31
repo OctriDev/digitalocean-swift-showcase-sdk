@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainRecordsMethods {
-    public struct DomainsPatchRecordOptions: Codable {
+public extension DomainRecordsMethods {
+    struct DomainsPatchRecordOptions: Codable {
         public var domainName: String
         public var domainRecordId: Int
         public var type: String
@@ -70,7 +70,7 @@ extension DomainRecordsMethods {
     ///   - flags: An unsigned integer between 0-255 used for CAA records.
     ///   - tag: The parameter tag for CAA records. Valid values are "issue",
     ///     "issuewild", or "iodef"
-    public static func domainsPatchRecord(
+    static func domainsPatchRecord(
         config: ClientConfig,
         options: DomainsPatchRecordOptions,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,7 @@ extension DomainRecordsMethods {
                 "/v2/domains/",
                 sdkPathParameter("domain_name", options.domainName),
                 "/records/",
-                sdkPathParameter("domain_record_id", options.domainRecordId)
+                sdkPathParameter("domain_record_id", options.domainRecordId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -95,7 +95,7 @@ extension DomainRecordsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -122,27 +122,27 @@ extension DomainRecordsMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-            try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.data, forKey: SdkCodingKey("data"))
-            try keyedContainer.encodeIfPresent(self.priority, forKey: SdkCodingKey("priority"))
-            try keyedContainer.encodeIfPresent(self.port, forKey: SdkCodingKey("port"))
-            try keyedContainer.encodeIfPresent(self.ttl, forKey: SdkCodingKey("ttl"))
-            try keyedContainer.encodeIfPresent(self.weight, forKey: SdkCodingKey("weight"))
-            try keyedContainer.encodeIfPresent(self.flags, forKey: SdkCodingKey("flags"))
-            try keyedContainer.encodeIfPresent(self.tag, forKey: SdkCodingKey("tag"))
+            try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+            try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(data, forKey: SdkCodingKey("data"))
+            try keyedContainer.encodeIfPresent(priority, forKey: SdkCodingKey("priority"))
+            try keyedContainer.encodeIfPresent(port, forKey: SdkCodingKey("port"))
+            try keyedContainer.encodeIfPresent(ttl, forKey: SdkCodingKey("ttl"))
+            try keyedContainer.encodeIfPresent(weight, forKey: SdkCodingKey("weight"))
+            try keyedContainer.encodeIfPresent(flags, forKey: SdkCodingKey("flags"))
+            try keyedContainer.encodeIfPresent(tag, forKey: SdkCodingKey("tag"))
         }
 
         init(options: DomainsPatchRecordOptions) {
-            self.type = options.type
-            self.name = options.name
-            self.data = options.data
-            self.priority = options.priority
-            self.port = options.port
-            self.ttl = options.ttl
-            self.weight = options.weight
-            self.flags = options.flags
-            self.tag = options.tag
+            type = options.type
+            name = options.name
+            data = options.data
+            priority = options.priority
+            port = options.port
+            ttl = options.ttl
+            weight = options.weight
+            flags = options.flags
+            tag = options.tag
         }
     }
 }

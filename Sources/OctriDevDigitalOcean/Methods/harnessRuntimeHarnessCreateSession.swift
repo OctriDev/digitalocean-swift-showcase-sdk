@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Creates a Harness Runtime session from a JSON configuration reference or an environment spec supplied as YAML.
     /// For JSON, provide `name` and `config_id`; for YAML, send the environment spec with a supported YAML
     /// `Content-Type`. Sandbox boot continues asynchronously after the session row is allocated.
@@ -48,7 +48,7 @@ extension HarnessRuntimeMethods {
     ///     not config-scoped: the referenced config never confers this, so one shared
     ///     config cannot enrol every session created from it. Omit to leave the default
     ///     (or to let the ?resume_on_topoff= query parameter supply it).
-    public static func harnessCreateSession(
+    static func harnessCreateSession(
         config: ClientConfig,
         name: String,
         configId: String,
@@ -92,8 +92,9 @@ extension HarnessRuntimeMethods {
                 "500": ApiError.self,
                 "501": ApiError.self,
                 "503": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -105,8 +106,8 @@ struct HarnessCreateSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.configId, forKey: SdkCodingKey("config_id"))
-        try keyedContainer.encodeIfPresent(self.resumeOnTopoff2, forKey: SdkCodingKey("resume_on_topoff"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(configId, forKey: SdkCodingKey("config_id"))
+        try keyedContainer.encodeIfPresent(resumeOnTopoff2, forKey: SdkCodingKey("resume_on_topoff"))
     }
 }

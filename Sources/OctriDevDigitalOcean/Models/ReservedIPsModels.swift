@@ -11,14 +11,11 @@ public indirect enum ReservedIpCreate {
 }
 
 extension ReservedIpCreate: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -66,7 +63,6 @@ public indirect enum ReservedIpDroplet {
 }
 
 extension ReservedIpDroplet: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -130,20 +126,20 @@ public struct ReservedIpRegion: Codable {
     }
 }
 
-extension ReservedIpRegion {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.features = try container.sdkDecodeRequired(.features)
-        self.available = try container.sdkDecodeRequired(.available)
-        self.sizes = try container.sdkDecodeRequired(.sizes)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        features = try container.sdkDecodeRequired(.features)
+        available = try container.sdkDecodeRequired(.available)
+        sizes = try container.sdkDecodeRequired(.sizes)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension ReservedIpRegion {
-    public func encode(to encoder: Encoder) throws {
+public extension ReservedIpRegion {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
@@ -169,10 +165,10 @@ public struct ReservedIpResponse: Codable, SdkResource {
     }
 }
 
-extension ReservedIpResponse {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reservedIp = try container.sdkDecodeIfPresent(.reservedIp)
+        reservedIp = try container.sdkDecodeIfPresent(.reservedIp)
     }
 }
 
@@ -190,10 +186,10 @@ public struct ReservedIpCreateAssignToDroplet: Codable {
     }
 }
 
-extension ReservedIpCreateAssignToDroplet {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpCreateAssignToDroplet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
+        dropletId = try container.sdkDecodeRequired(.dropletId)
     }
 }
 
@@ -219,12 +215,12 @@ public struct ReservedIpCreateReserveToRegion: Codable {
     }
 }
 
-extension ReservedIpCreateReserveToRegion {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpCreateReserveToRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        if let value = self.projectId {
+        region = try container.sdkDecodeRequired(.region)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        if let value = projectId {
             try sdkValidateUuid("project_id", value)
         }
     }
@@ -249,11 +245,11 @@ public struct ReservedIpCreated: Codable, SdkResource {
     }
 }
 
-extension ReservedIpCreated {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reservedIp = try container.sdkDecodeIfPresent(.reservedIp)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        reservedIp = try container.sdkDecodeIfPresent(.reservedIp)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -275,11 +271,11 @@ public struct ReservedIpCreatedLinks: Codable {
     }
 }
 
-extension ReservedIpCreatedLinks {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpCreatedLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.droplets = try container.sdkDecodeIfPresent(.droplets)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
+        droplets = try container.sdkDecodeIfPresent(.droplets)
+        actions = try container.sdkDecodeIfPresent(.actions)
     }
 }
 
@@ -328,15 +324,15 @@ public struct ReservedIp: Codable {
     }
 }
 
-extension ReservedIp {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.droplet = try container.sdkDecodeIfPresent(.droplet)
-        self.locked = try container.sdkDecodeIfPresent(.locked)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        if let value = self.projectId {
+        ip = try container.sdkDecodeIfPresent(.ip)
+        region = try container.sdkDecodeIfPresent(.region)
+        droplet = try container.sdkDecodeIfPresent(.droplet)
+        locked = try container.sdkDecodeIfPresent(.locked)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        if let value = projectId {
             try sdkValidateUuid("project_id", value)
         }
     }
@@ -364,11 +360,11 @@ public struct ReservedIpList: Codable, SdkResource {
     }
 }
 
-extension ReservedIpList {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.reservedIps = try container.sdkDecodeIfPresent(.reservedIps)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        reservedIps = try container.sdkDecodeIfPresent(.reservedIps)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

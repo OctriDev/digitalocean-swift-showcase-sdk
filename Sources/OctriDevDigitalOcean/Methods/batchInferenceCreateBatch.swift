@@ -65,7 +65,7 @@ extension BatchInferenceMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -85,12 +85,12 @@ extension BatchInferenceMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.fileId, forKey: SdkCodingKey("file_id"))
-            try keyedContainer.encode(self.provider, forKey: SdkCodingKey("provider"))
-            try keyedContainer.encode(self.completionWindow, forKey: SdkCodingKey("completion_window"))
-            try keyedContainer.encode(self.requestId, forKey: SdkCodingKey("request_id"))
-            try keyedContainer.encodeIfPresent(self.endpoint, forKey: SdkCodingKey("endpoint"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encode(fileId, forKey: SdkCodingKey("file_id"))
+            try keyedContainer.encode(provider, forKey: SdkCodingKey("provider"))
+            try keyedContainer.encode(completionWindow, forKey: SdkCodingKey("completion_window"))
+            try keyedContainer.encode(requestId, forKey: SdkCodingKey("request_id"))
+            try keyedContainer.encodeIfPresent(endpoint, forKey: SdkCodingKey("endpoint"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
         }
     }
 }

@@ -35,13 +35,13 @@ public struct NetworkV6: Codable {
     }
 }
 
-extension NetworkV6 {
-    public init(from decoder: Decoder) throws {
+public extension NetworkV6 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
-        self.netmask = try container.sdkDecodeIfPresent(.netmask)
-        self.gateway = try container.sdkDecodeIfPresent(.gateway)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
+        netmask = try container.sdkDecodeIfPresent(.netmask)
+        gateway = try container.sdkDecodeIfPresent(.gateway)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -76,13 +76,13 @@ public struct NetworkV4: Codable {
     }
 }
 
-extension NetworkV4 {
-    public init(from decoder: Decoder) throws {
+public extension NetworkV4 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
-        self.netmask = try container.sdkDecodeIfPresent(.netmask)
-        self.gateway = try container.sdkDecodeIfPresent(.gateway)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
+        netmask = try container.sdkDecodeIfPresent(.netmask)
+        gateway = try container.sdkDecodeIfPresent(.gateway)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 

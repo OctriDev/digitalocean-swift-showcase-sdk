@@ -20,7 +20,8 @@ public enum NfsActionsMethods {
     /// the desired VPC ID | | <nobr>`detach`</nobr> | Detaches an NFS share from a VPC. Set the vpc_id attribute to the
     /// desired VPC ID | | <nobr>`reassign`</nobr> | Reassigns an NFS share from one VPC to another. Set the old_vpc_id
     /// and new_vpc_id attributes to the desired VPC IDs | | <nobr>`switch_performance_tier`</nobr> | Switches the
-    /// performance tier of an NFS share. Set the performance_tier attribute to the desired tier (e.g., standard, high) |
+    /// performance tier of an NFS share. Set the performance_tier attribute to the desired tier (e.g., standard, high)
+    /// |
     ///
     /// - Parameters:
     ///   - nfsId: The unique ID of the NFS share
@@ -34,7 +35,7 @@ public enum NfsActionsMethods {
             "POST",
             ["/v2/nfs/", sdkPathParameter("nfs_id", nfsId), "/actions"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "nfs_create_action",
             options: requestOptions,
@@ -43,7 +44,7 @@ public enum NfsActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

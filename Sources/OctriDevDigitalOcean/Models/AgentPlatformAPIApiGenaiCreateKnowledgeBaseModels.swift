@@ -75,19 +75,19 @@ public struct ApiKBDataSource: Codable {
     }
 }
 
-extension ApiKBDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiKBDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.awsDataSource = try container.sdkDecodeIfPresent(.awsDataSource)
-        self.bucketName = try container.sdkDecodeIfPresent(.bucketName)
-        self.bucketRegion = try container.sdkDecodeIfPresent(.bucketRegion)
-        self.chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
-        self.chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
-        self.dropboxDataSource = try container.sdkDecodeIfPresent(.dropboxDataSource)
-        self.fileUploadDataSource = try container.sdkDecodeIfPresent(.fileUploadDataSource)
-        self.googleDriveDataSource = try container.sdkDecodeIfPresent(.googleDriveDataSource)
-        self.itemPath = try container.sdkDecodeIfPresent(.itemPath)
-        self.spacesDataSource = try container.sdkDecodeIfPresent(.spacesDataSource)
-        self.webCrawlerDataSource = try container.sdkDecodeIfPresent(.webCrawlerDataSource)
+        awsDataSource = try container.sdkDecodeIfPresent(.awsDataSource)
+        bucketName = try container.sdkDecodeIfPresent(.bucketName)
+        bucketRegion = try container.sdkDecodeIfPresent(.bucketRegion)
+        chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
+        chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
+        dropboxDataSource = try container.sdkDecodeIfPresent(.dropboxDataSource)
+        fileUploadDataSource = try container.sdkDecodeIfPresent(.fileUploadDataSource)
+        googleDriveDataSource = try container.sdkDecodeIfPresent(.googleDriveDataSource)
+        itemPath = try container.sdkDecodeIfPresent(.itemPath)
+        spacesDataSource = try container.sdkDecodeIfPresent(.spacesDataSource)
+        webCrawlerDataSource = try container.sdkDecodeIfPresent(.webCrawlerDataSource)
     }
 }

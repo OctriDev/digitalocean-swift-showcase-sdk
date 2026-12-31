@@ -13,14 +13,11 @@ public indirect enum VolumesCreateRequestBody {
 }
 
 extension VolumesCreateRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -52,8 +49,12 @@ extension VolumesCreateRequestBody {
 
 extension VolumesCreateRequestBody {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VolumesExt4Request.self) { return .volumesExt4Request(value) }
-        if let value = try? container.decode(VolumesXfs.self) { return .volumesXfs(value) }
+        if let value = try? container.decode(VolumesExt4Request.self) {
+            return .volumesExt4Request(value)
+        }
+        if let value = try? container.decode(VolumesXfs.self) {
+            return .volumesXfs(value)
+        }
         return nil
     }
 }

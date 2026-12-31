@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_get_config")
         let actual = try await client.harnessRuntime.harnessGetConfig(
-                    configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
-                )
+            configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_get_config", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessGetConfig(
-                    configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
-                )
+            try await client.harnessRuntime.harnessGetConfig(
+                configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
+            )
         }
     }
 }

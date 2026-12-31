@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BatchInferenceMethods {
+public extension BatchInferenceMethods {
     /// Returns the current state of a batch job. Poll until `status` reaches a terminal value (`completed`, `failed`,
     /// `expired`, or `cancelled`).
     ///
     /// - Parameters:
     ///   - batchId: The batch job identifier.
-    public static func inferenceGetBatch(
+    static func inferenceGetBatch(
         config: ClientConfig,
         batchId: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension BatchInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension BatchInferenceMethods {
     ///
     /// - Parameters:
     ///   - batchId: The batch job identifier.
-    public static func inferenceGetBatchResults(
+    static func inferenceGetBatchResults(
         config: ClientConfig,
         batchId: String,
         requestOptions: RequestOptions? = nil
@@ -68,7 +68,7 @@ extension BatchInferenceMethods {
                 "412": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -82,7 +82,7 @@ extension BatchInferenceMethods {
     ///
     /// - Parameters:
     ///   - batchId: The batch job identifier.
-    public static func inferenceCancelBatch(
+    static func inferenceCancelBatch(
         config: ClientConfig,
         batchId: String,
         requestOptions: RequestOptions? = nil
@@ -103,7 +103,7 @@ extension BatchInferenceMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

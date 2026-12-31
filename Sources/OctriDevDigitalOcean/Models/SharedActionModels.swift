@@ -77,22 +77,22 @@ public struct Action: Codable, SdkResource {
     }
 }
 
-extension Action {
-    public init(from decoder: Decoder) throws {
+public extension Action {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        if let value = self.startedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        type = try container.sdkDecodeIfPresent(.type)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        region = try container.sdkDecodeIfPresent(.region)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -113,10 +113,10 @@ public struct ActionResponse: Codable, SdkResource {
     }
 }
 
-extension ActionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ActionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -148,13 +148,13 @@ public struct ActionLink: Codable {
     }
 }
 
-extension ActionLink {
-    public init(from decoder: Decoder) throws {
+public extension ActionLink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.rel = try container.sdkDecodeIfPresent(.rel)
-        self.href = try container.sdkDecodeIfPresent(.href)
-        if let value = self.href {
+        id = try container.sdkDecodeIfPresent(.id)
+        rel = try container.sdkDecodeIfPresent(.rel)
+        href = try container.sdkDecodeIfPresent(.href)
+        if let value = href {
             try sdkValidateUri("href", value)
         }
     }

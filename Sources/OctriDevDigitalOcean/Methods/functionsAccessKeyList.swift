@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
     /// `/v2/functions/namespaces/{namespace_id}/keys`.
     ///
     /// - Parameters:
     ///   - namespaceId: The ID of the namespace to be managed.
-    public static func functionsAccessKeyList(
+    static func functionsAccessKeyList(
         config: ClientConfig,
         namespaceId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -46,7 +46,7 @@ extension FunctionsMethods {
     ///   - expiresIn: The duration after which the access key expires, specified as a
     ///     human-readable duration string in the format `<int>h` (hours) or `<int>d`
     ///     (days). Minimum value is `1h`. If omitted, the key will never expire.
-    public static func functionsAccessKeyCreate(
+    static func functionsAccessKeyCreate(
         config: ClientConfig,
         namespaceId: String,
         name: String,
@@ -70,7 +70,7 @@ extension FunctionsMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -83,7 +83,7 @@ struct FunctionsAccessKeyCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.expiresIn, forKey: SdkCodingKey("expires_in"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(expiresIn, forKey: SdkCodingKey("expires_in"))
     }
 }

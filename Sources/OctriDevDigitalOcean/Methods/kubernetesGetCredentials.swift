@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes clients which
     /// cannot parse kubeconfig files. The resulting JSON object contains token-based authentication for clusters
     /// supporting it, and certificate-based authentication otherwise. For a list of supported versions and more
@@ -23,7 +23,7 @@ extension KubernetesMethods {
     ///   - expirySeconds: The duration in seconds that the returned Kubernetes
     ///     credentials will be valid. If not set or 0, the credentials will have a 7
     ///     day expiry.
-    public static func kubernetesGetCredentials(
+    static func kubernetesGetCredentials(
         config: ClientConfig,
         clusterId: String,
         expirySeconds: Int? = nil,
@@ -31,7 +31,7 @@ extension KubernetesMethods {
     ) async throws -> Credentials {
         try sdkValidateUuid("cluster_id", clusterId)
 
-        if let expirySeconds = expirySeconds {
+        if let expirySeconds {
             try validateRange("expiry_seconds", Double(expirySeconds), min: 0)
         }
 
@@ -50,8 +50,9 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -60,7 +61,7 @@ extension KubernetesMethods {
     ///
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
-    public static func kubernetesGetAvailableUpgrades(
+    static func kubernetesGetAvailableUpgrades(
         config: ClientConfig,
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -79,7 +80,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

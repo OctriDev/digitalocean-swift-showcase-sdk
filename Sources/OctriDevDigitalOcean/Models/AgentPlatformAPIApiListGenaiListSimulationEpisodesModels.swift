@@ -52,15 +52,15 @@ public struct ApiListSimulationEpisodesOutput: Codable, SdkResource {
     }
 }
 
-extension ApiListSimulationEpisodesOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListSimulationEpisodesOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
-        self.availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
-        self.availableStatuses = try container.sdkDecodeIfPresent(.availableStatuses)
-        self.availableVerdicts = try container.sdkDecodeIfPresent(.availableVerdicts)
-        self.episodes = try container.sdkDecodeIfPresent(.episodes)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
+        availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
+        availableStatuses = try container.sdkDecodeIfPresent(.availableStatuses)
+        availableVerdicts = try container.sdkDecodeIfPresent(.availableVerdicts)
+        episodes = try container.sdkDecodeIfPresent(.episodes)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("toolbelts_add_tools")
         let actual = try await client.actionGateway.toolbeltsAddTools(
-                    name: "search-toolbelt",
-                    tools: ["jira_create_issue"]
-                )
+            name: "search-toolbelt",
+            tools: ["jira_create_issue"]
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("toolbelts_add_tools", "400")
         await example.expectError(400) {
-        try await client.actionGateway.toolbeltsAddTools(
-                    name: "search-toolbelt",
-                    tools: ["jira_create_issue"]
-                )
+            try await client.actionGateway.toolbeltsAddTools(
+                name: "search-toolbelt",
+                tools: ["jira_create_issue"]
+            )
         }
     }
 }

@@ -20,10 +20,10 @@ public struct ListWebhookProvidersResponse: Codable, SdkResource {
     }
 }
 
-extension ListWebhookProvidersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListWebhookProvidersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providers = try container.sdkDecodeIfPresent(.providers)
+        providers = try container.sdkDecodeIfPresent(.providers)
     }
 }
 
@@ -46,11 +46,11 @@ public struct ListAgentConfigsResponse: Codable, SdkResource {
     }
 }
 
-extension ListAgentConfigsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListAgentConfigsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configs = try container.sdkDecodeIfPresent(.configs)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        configs = try container.sdkDecodeIfPresent(.configs)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -73,11 +73,11 @@ public struct ListTriggersResponse: Codable, SdkResource {
     }
 }
 
-extension ListTriggersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListTriggersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.triggers = try container.sdkDecodeIfPresent(.triggers)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        triggers = try container.sdkDecodeIfPresent(.triggers)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -100,11 +100,11 @@ public struct ListCheckpointsResponse: Codable, SdkResource {
     }
 }
 
-extension ListCheckpointsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListCheckpointsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkpoints = try container.sdkDecodeIfPresent(.checkpoints)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        checkpoints = try container.sdkDecodeIfPresent(.checkpoints)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -127,11 +127,11 @@ public struct ListTriggerExecutionsResponse: Codable, SdkResource {
     }
 }
 
-extension ListTriggerExecutionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListTriggerExecutionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.executions = try container.sdkDecodeIfPresent(.executions)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        executions = try container.sdkDecodeIfPresent(.executions)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -154,11 +154,11 @@ public struct ListReusableSessionsResponse: Codable, SdkResource {
     }
 }
 
-extension ListReusableSessionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListReusableSessionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessions = try container.sdkDecodeIfPresent(.sessions)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        sessions = try container.sdkDecodeIfPresent(.sessions)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -181,11 +181,11 @@ public struct ListTemplatesResponse: Codable, SdkResource {
     }
 }
 
-extension ListTemplatesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListTemplatesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.templates = try container.sdkDecodeIfPresent(.templates)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        templates = try container.sdkDecodeIfPresent(.templates)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -208,10 +208,10 @@ public struct ListTemplateBuildsResponse: Codable, SdkResource {
     }
 }
 
-extension ListTemplateBuildsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListTemplateBuildsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.builds = try container.sdkDecodeIfPresent(.builds)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        builds = try container.sdkDecodeIfPresent(.builds)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }

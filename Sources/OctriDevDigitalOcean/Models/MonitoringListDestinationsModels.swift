@@ -20,9 +20,9 @@ public struct MonitoringListDestinations: Codable, SdkResource {
     }
 }
 
-extension MonitoringListDestinations {
-    public init(from decoder: Decoder) throws {
+public extension MonitoringListDestinations {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.destinations = try container.sdkDecodeIfPresent(.destinations)
+        destinations = try container.sdkDecodeIfPresent(.destinations)
     }
 }

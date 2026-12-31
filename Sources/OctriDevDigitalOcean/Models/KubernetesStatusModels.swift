@@ -28,12 +28,12 @@ public struct StatusMessages: Codable {
     }
 }
 
-extension StatusMessages {
-    public init(from decoder: Decoder) throws {
+public extension StatusMessages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.timestamp = try container.sdkDecodeIfPresent(.timestamp)
-        if let value = self.timestamp {
+        message = try container.sdkDecodeIfPresent(.message)
+        timestamp = try container.sdkDecodeIfPresent(.timestamp)
+        if let value = timestamp {
             try sdkValidateDateTime("timestamp", sdkWireString(value))
         }
     }
@@ -54,9 +54,9 @@ public struct StatusMessagesResponse: Codable, SdkResource {
     }
 }
 
-extension StatusMessagesResponse {
-    public init(from decoder: Decoder) throws {
+public extension StatusMessagesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.messages = try container.sdkDecodeIfPresent(.messages)
+        messages = try container.sdkDecodeIfPresent(.messages)
     }
 }

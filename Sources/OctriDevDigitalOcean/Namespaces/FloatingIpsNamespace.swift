@@ -13,13 +13,13 @@ public class FloatingIpsNamespace {
         self.config = config
     }
 
-/// To list all of the floating IPs available on your account, send a GET request to `/v2/floating_ips`.
+    /// To list all of the floating IPs available on your account, send a GET request to `/v2/floating_ips`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpList {
-        return try await FloatingIpsMethods.floatingIpsList(
+        try await FloatingIpsMethods.floatingIpsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -27,10 +27,11 @@ public class FloatingIpsNamespace {
         )
     }
 
-/// Creates a floating IP assigned to a Droplet or reserved to a region. Supply `droplet_id` to assign it to a Droplet,
-/// or supply `region` to reserve it; `project_id` can associate a region-reserved floating IP with a project. A 202
-/// response returns the floating IP object and, when assigning it to a Droplet, links to the Droplet and assignment
-/// action.
+    /// Creates a floating IP assigned to a Droplet or reserved to a region. Supply `droplet_id` to assign it to a
+    /// Droplet,
+    /// or supply `region` to reserve it; `project_id` can associate a region-reserved floating IP with a project. A 202
+    /// response returns the floating IP object and, when assigning it to a Droplet, links to the Droplet and assignment
+    /// action.
     ///
     /// On creation, a floating IP must be either assigned to a Droplet or reserved to a region. * To create a new
     /// floating IP assigned to a Droplet, send a POST request to `/v2/floating_ips` with the `droplet_id` attribute. *
@@ -40,28 +41,29 @@ public class FloatingIpsNamespace {
         body: FloatingIpCreate,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpCreated {
-        return try await FloatingIpsMethods.floatingIpsCreate(
+        try await FloatingIpsMethods.floatingIpsCreate(
             config: config,
             body: body,
             requestOptions: requestOptions
         )
     }
 
-/// To show information about a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP_ADDR`.
+    /// To show information about a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP_ADDR`.
     public func get(floatingIp: String, requestOptions: RequestOptions? = nil) async throws -> FloatingIpResponse {
-        return try await FloatingIpsMethods.floatingIpsGet(
+        try await FloatingIpsMethods.floatingIpsGet(
             config: config,
             floatingIp: floatingIp,
             requestOptions: requestOptions
         )
     }
 
-/// To delete a floating IP and remove it from your account, send a DELETE request to
-/// `/v2/floating_ips/$FLOATING_IP_ADDR`. A successful request will receive a 204 status code with no body in response.
-/// This indicates that the request was processed successfully.
+    /// To delete a floating IP and remove it from your account, send a DELETE request to
+    /// `/v2/floating_ips/$FLOATING_IP_ADDR`. A successful request will receive a 204 status code with no body in
+    /// response.
+    /// This indicates that the request was processed successfully.
     @discardableResult
     public func delete(floatingIp: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await FloatingIpsMethods.floatingIpsDelete(
+        try await FloatingIpsMethods.floatingIpsDelete(
             config: config,
             floatingIp: floatingIp,
             requestOptions: requestOptions

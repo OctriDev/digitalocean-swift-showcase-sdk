@@ -44,14 +44,14 @@ public struct Balance: Codable, SdkResource {
     }
 }
 
-extension Balance {
-    public init(from decoder: Decoder) throws {
+public extension Balance {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.monthToDateBalance = try container.sdkDecodeIfPresent(.monthToDateBalance)
-        self.accountBalance = try container.sdkDecodeIfPresent(.accountBalance)
-        self.monthToDateUsage = try container.sdkDecodeIfPresent(.monthToDateUsage)
-        self.generatedAt = try container.sdkDecodeIfPresent(.generatedAt)
-        if let value = self.generatedAt {
+        monthToDateBalance = try container.sdkDecodeIfPresent(.monthToDateBalance)
+        accountBalance = try container.sdkDecodeIfPresent(.accountBalance)
+        monthToDateUsage = try container.sdkDecodeIfPresent(.monthToDateUsage)
+        generatedAt = try container.sdkDecodeIfPresent(.generatedAt)
+        if let value = generatedAt {
             try sdkValidateDateTime("generated_at", sdkWireString(value))
         }
     }

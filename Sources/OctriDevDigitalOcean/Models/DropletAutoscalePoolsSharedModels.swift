@@ -11,14 +11,11 @@ public indirect enum AutoscalePoolConfig {
 }
 
 extension AutoscalePoolConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -66,14 +63,11 @@ public indirect enum AutoscalePoolCreateConfig {
 }
 
 extension AutoscalePoolCreateConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -153,24 +147,24 @@ public struct AutoscalePoolDynamicConfig: Codable {
         self.targetCpuUtilization = targetCpuUtilization
         self.targetMemoryUtilization = targetMemoryUtilization
         self.cooldownMinutes = cooldownMinutes
-            try validateRange(
-                "min_instances",
-                Double(self.minInstances),
-                min: 1,
-                max: 500,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "max_instances",
-                Double(self.maxInstances),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "min_instances",
+            Double(self.minInstances),
+            min: 1,
+            max: 500,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "max_instances",
+            Double(self.maxInstances),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
         if let value = self.targetCpuUtilization {
             try validateRange(
                 "target_cpu_utilization",
@@ -207,33 +201,33 @@ public struct AutoscalePoolDynamicConfig: Codable {
     }
 }
 
-extension AutoscalePoolDynamicConfig {
-    public init(from decoder: Decoder) throws {
+public extension AutoscalePoolDynamicConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.minInstances = try container.sdkDecodeRequired(.minInstances)
-        self.maxInstances = try container.sdkDecodeRequired(.maxInstances)
-        self.targetCpuUtilization = try container.sdkDecodeIfPresent(.targetCpuUtilization)
-        self.targetMemoryUtilization = try container.sdkDecodeIfPresent(.targetMemoryUtilization)
-        self.cooldownMinutes = try container.sdkDecodeIfPresent(.cooldownMinutes)
-            try validateRange(
-                "min_instances",
-                Double(self.minInstances),
-                min: 1,
-                max: 500,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-            try validateRange(
-                "max_instances",
-                Double(self.maxInstances),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.targetCpuUtilization {
+        minInstances = try container.sdkDecodeRequired(.minInstances)
+        maxInstances = try container.sdkDecodeRequired(.maxInstances)
+        targetCpuUtilization = try container.sdkDecodeIfPresent(.targetCpuUtilization)
+        targetMemoryUtilization = try container.sdkDecodeIfPresent(.targetMemoryUtilization)
+        cooldownMinutes = try container.sdkDecodeIfPresent(.cooldownMinutes)
+        try validateRange(
+            "min_instances",
+            Double(minInstances),
+            min: 1,
+            max: 500,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        try validateRange(
+            "max_instances",
+            Double(maxInstances),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = targetCpuUtilization {
             try validateRange(
                 "target_cpu_utilization",
                 Double(value),
@@ -244,7 +238,7 @@ extension AutoscalePoolDynamicConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.targetMemoryUtilization {
+        if let value = targetMemoryUtilization {
             try validateRange(
                 "target_memory_utilization",
                 Double(value),
@@ -255,7 +249,7 @@ extension AutoscalePoolDynamicConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.cooldownMinutes {
+        if let value = cooldownMinutes {
             try validateRange(
                 "cooldown_minutes",
                 Double(value),
@@ -360,21 +354,21 @@ public struct AutoscalePoolDropletTemplate: Codable {
     }
 }
 
-extension AutoscalePoolDropletTemplate {
-    public init(from decoder: Decoder) throws {
+public extension AutoscalePoolDropletTemplate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.sshKeys = try container.sdkDecodeRequired(.sshKeys)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.ipv6 = try container.sdkDecodeIfPresent(.ipv6)
-        self.userData = try container.sdkDecodeIfPresent(.userData)
-        self.publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
+        region = try container.sdkDecodeRequired(.region)
+        size = try container.sdkDecodeRequired(.size)
+        image = try container.sdkDecodeRequired(.image)
+        sshKeys = try container.sdkDecodeRequired(.sshKeys)
+        name = try container.sdkDecodeIfPresent(.name)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        ipv6 = try container.sdkDecodeIfPresent(.ipv6)
+        userData = try container.sdkDecodeIfPresent(.userData)
+        publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
     }
 }
 
@@ -393,10 +387,10 @@ public struct AutoscalePoolCreateResponse: Codable, SdkResource {
     }
 }
 
-extension AutoscalePoolCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension AutoscalePoolCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoscalePool = try container.sdkDecodeIfPresent(.autoscalePool)
+        autoscalePool = try container.sdkDecodeIfPresent(.autoscalePool)
     }
 }
 
@@ -412,31 +406,31 @@ public struct AutoscalePoolStaticConfig: Codable {
 
     public init(targetNumberInstances: Int) throws {
         self.targetNumberInstances = targetNumberInstances
-            try validateRange(
-                "target_number_instances",
-                Double(self.targetNumberInstances),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "target_number_instances",
+            Double(self.targetNumberInstances),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension AutoscalePoolStaticConfig {
-    public init(from decoder: Decoder) throws {
+public extension AutoscalePoolStaticConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetNumberInstances = try container.sdkDecodeRequired(.targetNumberInstances)
-            try validateRange(
-                "target_number_instances",
-                Double(self.targetNumberInstances),
-                min: 1,
-                max: 1000,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        targetNumberInstances = try container.sdkDecodeRequired(.targetNumberInstances)
+        try validateRange(
+            "target_number_instances",
+            Double(targetNumberInstances),
+            min: 1,
+            max: 1000,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -464,12 +458,12 @@ public struct AutoscalePoolCreate: Codable {
     }
 }
 
-extension AutoscalePoolCreate {
-    public init(from decoder: Decoder) throws {
+public extension AutoscalePoolCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.dropletTemplate = try container.sdkDecodeRequired(.dropletTemplate)
+        name = try container.sdkDecodeRequired(.name)
+        config = try container.sdkDecodeRequired(.config)
+        dropletTemplate = try container.sdkDecodeRequired(.dropletTemplate)
     }
 }
 
@@ -536,24 +530,24 @@ public struct AutoscalePool: Codable {
         self.status = status
         self.activeResourcesCount = activeResourcesCount
         self.currentUtilization = currentUtilization
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AutoscalePool {
-    public init(from decoder: Decoder) throws {
+public extension AutoscalePool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.config = try container.sdkDecodeRequired(.config)
-        self.dropletTemplate = try container.sdkDecodeRequired(.dropletTemplate)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.activeResourcesCount = try container.sdkDecodeRequired(.activeResourcesCount)
-        self.currentUtilization = try container.sdkDecodeIfPresent(.currentUtilization)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        config = try container.sdkDecodeRequired(.config)
+        dropletTemplate = try container.sdkDecodeRequired(.dropletTemplate)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        status = try container.sdkDecodeRequired(.status)
+        activeResourcesCount = try container.sdkDecodeRequired(.activeResourcesCount)
+        currentUtilization = try container.sdkDecodeIfPresent(.currentUtilization)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }

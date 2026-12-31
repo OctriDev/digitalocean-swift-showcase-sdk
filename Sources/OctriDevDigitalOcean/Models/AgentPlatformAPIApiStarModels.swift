@@ -41,13 +41,13 @@ public struct ApiStarMetric: Codable {
     }
 }
 
-extension ApiStarMetric {
-    public init(from decoder: Decoder) throws {
+public extension ApiStarMetric {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.successThreshold = try container.sdkDecodeIfPresent(.successThreshold)
-        self.successThresholdPct = try container.sdkDecodeIfPresent(.successThresholdPct)
+        metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        successThreshold = try container.sdkDecodeIfPresent(.successThreshold)
+        successThresholdPct = try container.sdkDecodeIfPresent(.successThresholdPct)
     }
 }
 
@@ -76,11 +76,11 @@ public struct ApiStarMetricSummary: Codable {
     }
 }
 
-extension ApiStarMetricSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiStarMetricSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricName = try container.sdkDecodeIfPresent(.metricName)
-        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
+        metricName = try container.sdkDecodeIfPresent(.metricName)
+        metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
     }
 }

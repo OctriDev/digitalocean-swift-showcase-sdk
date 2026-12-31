@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AgentPlatformApiMethods {
     ///   - apiKey: OpenAI API key
     ///   - apiKeyUuid2: API key ID
     ///   - name: Name of the key
-    public static func genaiUpdateOpenaiApiKey(
+    static func genaiUpdateOpenaiApiKey(
         config: ClientConfig,
         apiKeyUuid: String,
         apiKey: String? = nil,
@@ -38,7 +38,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - apiKeyUuid: API key ID
-    public static func genaiDeleteOpenaiApiKey(
+    static func genaiDeleteOpenaiApiKey(
         config: ClientConfig,
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -65,7 +65,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,8 +79,8 @@ struct GenaiUpdateOpenaiApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.apiKey, forKey: SdkCodingKey("api_key"))
-        try keyedContainer.encodeIfPresent(self.apiKeyUuid2, forKey: SdkCodingKey("api_key_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(apiKey, forKey: SdkCodingKey("api_key"))
+        try keyedContainer.encodeIfPresent(apiKeyUuid2, forKey: SdkCodingKey("api_key_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

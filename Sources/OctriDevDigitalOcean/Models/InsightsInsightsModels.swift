@@ -28,12 +28,12 @@ public struct InsightsListAlertRulesResponse: Codable, SdkResource {
     }
 }
 
-extension InsightsListAlertRulesResponse {
-    public init(from decoder: Decoder) throws {
+public extension InsightsListAlertRulesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alertRules = try container.sdkDecodeRequired(.alertRules)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        alertRules = try container.sdkDecodeRequired(.alertRules)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -60,12 +60,12 @@ public struct InsightsListNotificationChannelsResponse: Codable, SdkResource {
     }
 }
 
-extension InsightsListNotificationChannelsResponse {
-    public init(from decoder: Decoder) throws {
+public extension InsightsListNotificationChannelsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.notificationChannels = try container.sdkDecodeRequired(.notificationChannels)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        notificationChannels = try container.sdkDecodeRequired(.notificationChannels)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

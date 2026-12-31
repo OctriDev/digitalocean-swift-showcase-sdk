@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
-    public struct AppsGetJobInvocationLogsOptions: Codable {
+public extension AppsMethods {
+    struct AppsGetJobInvocationLogsOptions: Codable {
         public var appId: String
         public var jobName: String
         public var jobInvocationId: String
@@ -54,7 +54,7 @@ extension AppsMethods {
     ///   - podConnectionTimeout: An optional time duration to wait if the underlying
     ///     component instance is not immediately available. Default: `3m`.
     ///   - tailLines: The number of lines from the end of the logs to retrieve.
-    public static func appsGetJobInvocationLogs(
+    static func appsGetJobInvocationLogs(
         config: ClientConfig,
         options: AppsGetJobInvocationLogsOptions,
         requestOptions: RequestOptions? = nil
@@ -68,7 +68,7 @@ extension AppsMethods {
                 sdkPathParameter("job_name", options.jobName),
                 "/invocations/",
                 sdkPathParameter("job_invocation_id", options.jobInvocationId),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             query: [
@@ -86,8 +86,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To list values for a label name, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/label/{name}/values`.
     ///
@@ -20,7 +20,7 @@ extension InsightsMethods {
     ///     UNIX timestamp.
     ///   - match: One or more series selectors. Repeat the parameter for multiple
     ///     matchers.
-    public static func insightsGetPromLabelValues(
+    static func insightsGetPromLabelValues(
         config: ClientConfig,
         region: String,
         name: String,
@@ -36,7 +36,7 @@ extension InsightsMethods {
                 sdkPathParameter("region", region),
                 "/prom/api/v1/label/",
                 sdkPathParameter("name", name),
-                "/values"
+                "/values",
             ].joined(),
             config: config,
             query: [
@@ -56,8 +56,9 @@ extension InsightsMethods {
                 "429": ApiError.self,
                 "500": PromError.self,
                 "503": PromError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

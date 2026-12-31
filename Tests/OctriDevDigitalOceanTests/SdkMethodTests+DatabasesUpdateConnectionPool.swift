@@ -9,27 +9,27 @@ extension SdkMethodTests {
     func testDatabasesUpdateConnectionPool() async throws {
         let client = try mockClient()
         _ = try await client.databases.updateConnectionPool(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    poolName: "backend-pool",
-                    mode: "transaction",
-                    size: 10,
-                    db: "defaultdb",
-                    user: "doadmin"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            poolName: "backend-pool",
+            mode: "transaction",
+            size: 10,
+            db: "defaultdb",
+            user: "doadmin"
+        )
     }
 
     func testDatabasesUpdateConnectionPool401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_connectionPool", "401")
         await example.expectError(401) {
-        try await client.databases.updateConnectionPool(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    poolName: "backend-pool",
-                    mode: "transaction",
-                    size: 10,
-                    db: "defaultdb",
-                    user: "doadmin"
-                )
+            try await client.databases.updateConnectionPool(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                poolName: "backend-pool",
+                mode: "transaction",
+                size: 10,
+                db: "defaultdb",
+                user: "doadmin"
+            )
         }
     }
 }

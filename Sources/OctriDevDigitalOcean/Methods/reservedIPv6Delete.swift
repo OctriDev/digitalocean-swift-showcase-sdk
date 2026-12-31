@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReservedIPv6Methods {
+public extension ReservedIPv6Methods {
     /// To delete a reserved IP and remove it from your account, send a DELETE request to
     /// `/v2/reserved_ipv6/$RESERVED_IPV6`. A successful request will receive a 204 status code with no body in
     /// response. This indicates that the request was processed successfully.
     ///
     /// - Parameters:
     ///   - reservedIpv6: A reserved IPv6 address.
-    public static func reservedIPv6Delete(
+    static func reservedIPv6Delete(
         config: ClientConfig,
         reservedIpv6: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension ReservedIPv6Methods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oneClicks_install_kubernetes")
         let actual = try await client.n1ClickApplications.oneClicksInstallKubernetes(
-                    addonSlugs: ["kube-state-metrics", "loki"],
-                    clusterUuid: "50a994b6-c303-438f-9495-7e896cfe6b08"
-                )
+            addonSlugs: ["kube-state-metrics", "loki"],
+            clusterUuid: "50a994b6-c303-438f-9495-7e896cfe6b08"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("oneClicks_install_kubernetes", "401")
         await example.expectError(401) {
-        try await client.n1ClickApplications.oneClicksInstallKubernetes(
-                    addonSlugs: ["kube-state-metrics", "loki"],
-                    clusterUuid: "50a994b6-c303-438f-9495-7e896cfe6b08"
-                )
+            try await client.n1ClickApplications.oneClicksInstallKubernetes(
+                addonSlugs: ["kube-state-metrics", "loki"],
+                clusterUuid: "50a994b6-c303-438f-9495-7e896cfe6b08"
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("oneClicks_list")
         let actual = try await client.n1ClickApplications.oneClicksList(
-                    type: example.argument("type")
-                )
+            type: example.argument("type")
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("oneClicks_list", "401")
         await example.expectError(401) {
-        try await client.n1ClickApplications.oneClicksList(
-                    type: example.argument("type")
-                )
+            try await client.n1ClickApplications.oneClicksList(
+                type: example.argument("type")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
     /// `components` to limit the restart; omit it to restart all components. A successful response includes the
     /// resulting deployment object.
@@ -18,7 +18,7 @@ extension AppsMethods {
     ///   - appId: The app ID
     ///   - components: Optional array value serialized in the `components` wire
     ///     field.
-    public static func appsRestart(
+    static func appsRestart(
         config: ClientConfig,
         appId: String,
         components: [String]? = nil,
@@ -39,7 +39,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,6 +51,6 @@ struct AppsRestartRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.components, forKey: SdkCodingKey("components"))
+        try keyedContainer.encodeIfPresent(components, forKey: SdkCodingKey("components"))
     }
 }

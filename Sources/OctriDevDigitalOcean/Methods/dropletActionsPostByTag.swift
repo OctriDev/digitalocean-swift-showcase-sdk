@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletActionsMethods {
+public extension DropletActionsMethods {
     /// Triggers a supported action on Droplets that match a tag. Set the action `type` in the request body; bulk
     /// actions support power, shutdown, IPv6, backup, and snapshot operations, with IPv6 enablement requiring the
     /// Droplet to be powered off. A 201 response includes an action object for each affected Droplet.
@@ -21,7 +21,7 @@ extension DropletActionsMethods {
     /// - Parameters:
     ///   - tagName: Used to filter Droplets by a specific tag. Can not be combined
     ///     with `name` or `type`. Requires `tag:read` scope.
-    public static func dropletActionsPostByTag(
+    static func dropletActionsPostByTag(
         config: ClientConfig,
         tagName: String? = nil,
         body: DropletActionsPostByTagRequestBody? = nil,
@@ -34,11 +34,12 @@ extension DropletActionsMethods {
             query: [
                 SdkQueryParameter("tag_name", value: tagName),
             ],
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "dropletActions_post_byTag",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -49,7 +50,7 @@ extension DropletActionsMethods {
     ///   - dropletId: A unique identifier for a Droplet instance.
     ///   - actionId: A unique numeric ID that can be used to identify and reference
     ///     an action.
-    public static func dropletActionsGet(
+    static func dropletActionsGet(
         config: ClientConfig,
         dropletId: Int,
         actionId: Int,
@@ -65,7 +66,7 @@ extension DropletActionsMethods {
                 "/v2/droplets/",
                 sdkPathParameter("droplet_id", dropletId),
                 "/actions/",
-                sdkPathParameter("action_id", actionId)
+                sdkPathParameter("action_id", actionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -76,7 +77,7 @@ extension DropletActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

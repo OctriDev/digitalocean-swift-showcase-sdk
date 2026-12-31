@@ -26,11 +26,11 @@ public struct AppsUpdateAppRequest: Codable {
     }
 }
 
-extension AppsUpdateAppRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsUpdateAppRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.updateAllSourceVersions = try container.sdkDecodeIfPresent(.updateAllSourceVersions)
+        spec = try container.sdkDecodeRequired(.spec)
+        updateAllSourceVersions = try container.sdkDecodeIfPresent(.updateAllSourceVersions)
     }
 }
 
@@ -55,10 +55,10 @@ public struct AppsUpdateAppRequestRequest: Codable {
     }
 }
 
-extension AppsUpdateAppRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsUpdateAppRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.updateAllSourceVersions = try container.sdkDecodeIfPresent(.updateAllSourceVersions)
+        spec = try container.sdkDecodeRequired(.spec)
+        updateAllSourceVersions = try container.sdkDecodeIfPresent(.updateAllSourceVersions)
     }
 }

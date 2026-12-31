@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_get_dropletFilesystemFreeMetrics")
         let actual = try await client.monitoring.getDropletFilesystemFreeMetrics(
-                    hostId: "17209102",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            hostId: "17209102",
+            start: "1620683817",
+            end: "1620705417"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_get_dropletFilesystemFreeMetrics", "401")
         await example.expectError(401) {
-        try await client.monitoring.getDropletFilesystemFreeMetrics(
-                    hostId: "17209102",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            try await client.monitoring.getDropletFilesystemFreeMetrics(
+                hostId: "17209102",
+                start: "1620683817",
+                end: "1620705417"
+            )
         }
     }
 }

@@ -27,12 +27,12 @@ public struct Invoice: Codable, SdkResource {
     }
 }
 
-extension Invoice {
-    public init(from decoder: Decoder) throws {
+public extension Invoice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.invoiceItems = try container.sdkDecodeIfPresent(.invoiceItems)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        invoiceItems = try container.sdkDecodeIfPresent(.invoiceItems)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -113,19 +113,19 @@ public struct InvoiceItem: Codable {
     }
 }
 
-extension InvoiceItem {
-    public init(from decoder: Decoder) throws {
+public extension InvoiceItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.product = try container.sdkDecodeIfPresent(.product)
-        self.resourceUuid = try container.sdkDecodeIfPresent(.resourceUuid)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.groupDescription = try container.sdkDecodeIfPresent(.groupDescription)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.duration = try container.sdkDecodeIfPresent(.duration)
-        self.durationUnit = try container.sdkDecodeIfPresent(.durationUnit)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.projectName = try container.sdkDecodeIfPresent(.projectName)
+        product = try container.sdkDecodeIfPresent(.product)
+        resourceUuid = try container.sdkDecodeIfPresent(.resourceUuid)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        groupDescription = try container.sdkDecodeIfPresent(.groupDescription)
+        description = try container.sdkDecodeIfPresent(.description)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        duration = try container.sdkDecodeIfPresent(.duration)
+        durationUnit = try container.sdkDecodeIfPresent(.durationUnit)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        projectName = try container.sdkDecodeIfPresent(.projectName)
     }
 }

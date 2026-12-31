@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_custom_model_metadata")
         let actual = try await client.agentPlatformApi.genaiUpdateCustomModelMetadata(
-                    options: AgentPlatformApiMethods.GenaiUpdateCustomModelMetadataOptions(
-                        uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        description: "example string",
-                        inputModalities: ["example string"],
-                        license: "example string",
-                        name: "example name",
-                        outputModalities: ["example string"],
-                        parameters: "12345",
-                        tags: example.argument("tags"),
-                        uuid2: "a1b2c3d4-..."
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiUpdateCustomModelMetadataOptions(
+                uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                description: "example string",
+                inputModalities: ["example string"],
+                license: "example string",
+                name: "example name",
+                outputModalities: ["example string"],
+                parameters: "12345",
+                tags: example.argument("tags"),
+                uuid2: "a1b2c3d4-..."
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_custom_model_metadata", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateCustomModelMetadata(
-                    options: AgentPlatformApiMethods.GenaiUpdateCustomModelMetadataOptions(
-                        uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        description: "example string",
-                        inputModalities: ["example string"],
-                        license: "example string",
-                        name: "example name",
-                        outputModalities: ["example string"],
-                        parameters: "12345",
-                        tags: example.argument("tags"),
-                        uuid2: "a1b2c3d4-..."
-                    )
+            try await client.agentPlatformApi.genaiUpdateCustomModelMetadata(
+                options: AgentPlatformApiMethods.GenaiUpdateCustomModelMetadataOptions(
+                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                    description: "example string",
+                    inputModalities: ["example string"],
+                    license: "example string",
+                    name: "example name",
+                    outputModalities: ["example string"],
+                    parameters: "12345",
+                    tags: example.argument("tags"),
+                    uuid2: "a1b2c3d4-..."
                 )
+            )
         }
     }
 }

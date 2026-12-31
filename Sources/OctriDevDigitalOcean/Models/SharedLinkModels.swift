@@ -20,10 +20,10 @@ public struct LinkToLastPage: Codable {
     }
 }
 
-extension LinkToLastPage {
-    public init(from decoder: Decoder) throws {
+public extension LinkToLastPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.last = try container.sdkDecodeIfPresent(.last)
+        last = try container.sdkDecodeIfPresent(.last)
     }
 }
 
@@ -42,10 +42,10 @@ public struct LinkToNextPage: Codable {
     }
 }
 
-extension LinkToNextPage {
-    public init(from decoder: Decoder) throws {
+public extension LinkToNextPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.next = try container.sdkDecodeIfPresent(.next)
+        next = try container.sdkDecodeIfPresent(.next)
     }
 }
 
@@ -64,10 +64,10 @@ public struct LinkToFirstPage: Codable {
     }
 }
 
-extension LinkToFirstPage {
-    public init(from decoder: Decoder) throws {
+public extension LinkToFirstPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.first = try container.sdkDecodeIfPresent(.first)
+        first = try container.sdkDecodeIfPresent(.first)
     }
 }
 
@@ -86,9 +86,9 @@ public struct LinkToPrevPage: Codable {
     }
 }
 
-extension LinkToPrevPage {
-    public init(from decoder: Decoder) throws {
+public extension LinkToPrevPage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
+        prev = try container.sdkDecodeIfPresent(.prev)
     }
 }

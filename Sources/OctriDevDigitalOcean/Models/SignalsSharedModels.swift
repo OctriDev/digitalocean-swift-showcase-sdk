@@ -52,20 +52,20 @@ public struct ConsentRecord: Codable {
         self.agentId = agentId
         self.enabled = enabled
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension ConsentRecord {
-    public init(from decoder: Decoder) throws {
+public extension ConsentRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.agentId = try container.sdkDecodeRequired(.agentId)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        source = try container.sdkDecodeRequired(.source)
+        agentId = try container.sdkDecodeRequired(.agentId)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -132,25 +132,25 @@ public struct ExportJob: Codable, SdkResource {
         self.completedAt = completedAt
         self.expiresAt = expiresAt
         self.errorMessage = errorMessage
-            try sdkValidateUuid("export_id", self.exportId)
-            try sdkValidateUuid("agent_id", self.agentId)
+        try sdkValidateUuid("export_id", self.exportId)
+        try sdkValidateUuid("agent_id", self.agentId)
     }
 }
 
-extension ExportJob {
-    public init(from decoder: Decoder) throws {
+public extension ExportJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exportId = try container.sdkDecodeRequired(.exportId)
-        self.agentId = try container.sdkDecodeRequired(.agentId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.filters = try container.sdkDecodeIfPresent(.filters)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-            try sdkValidateUuid("export_id", self.exportId)
-            try sdkValidateUuid("agent_id", self.agentId)
+        exportId = try container.sdkDecodeRequired(.exportId)
+        agentId = try container.sdkDecodeRequired(.agentId)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        type = try container.sdkDecodeIfPresent(.type)
+        filters = try container.sdkDecodeIfPresent(.filters)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        try sdkValidateUuid("export_id", exportId)
+        try sdkValidateUuid("agent_id", agentId)
     }
 }
 
@@ -224,19 +224,19 @@ public struct DeletionJob: Codable, SdkResource {
     }
 }
 
-extension DeletionJob {
-    public init(from decoder: Decoder) throws {
+public extension DeletionJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.deletionId = try container.sdkDecodeRequired(.deletionId)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.agentId = try container.sdkDecodeIfPresent(.agentId)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        if let value = self.agentId {
+        teamId = try container.sdkDecodeRequired(.teamId)
+        deletionId = try container.sdkDecodeRequired(.deletionId)
+        type = try container.sdkDecodeRequired(.type)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        agentId = try container.sdkDecodeIfPresent(.agentId)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        if let value = agentId {
             try sdkValidateUuid("agent_id", value)
         }
     }
@@ -262,11 +262,11 @@ public struct ExportJobFilters: Codable {
     }
 }
 
-extension ExportJobFilters {
-    public init(from decoder: Decoder) throws {
+public extension ExportJobFilters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signalType = try container.sdkDecodeIfPresent(.signalType)
-        self.sessionIds = try container.sdkDecodeIfPresent(.sessionIds)
+        signalType = try container.sdkDecodeIfPresent(.signalType)
+        sessionIds = try container.sdkDecodeIfPresent(.sessionIds)
     }
 }
 

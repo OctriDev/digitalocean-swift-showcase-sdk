@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BatchInferenceMethods {
+public extension BatchInferenceMethods {
     /// Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and
     /// `after` to page forward using the `last_id` from the previous response.
     ///
@@ -17,18 +17,18 @@ extension BatchInferenceMethods {
     ///   - limit: Maximum number of batches to return per page.
     ///   - status: Optional filter restricting results to batches in the given
     ///     lifecycle state.
-    public static func inferenceListBatches(
+    static func inferenceListBatches(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
         status: InferenceListBatchesStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchListResponse {
-        if let after = after {
+        if let after {
             try sdkValidateUuid("after", after)
         }
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -49,8 +49,9 @@ extension BatchInferenceMethods {
                 "403": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +64,7 @@ extension BatchInferenceMethods {
     ///   - limit: Maximum number of batches to return per page.
     ///   - status: Optional filter restricting results to batches in the given
     ///     lifecycle state.
-    public static func inferenceListBatchesPaginated(
+    static func inferenceListBatchesPaginated(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
@@ -81,20 +82,20 @@ extension BatchInferenceMethods {
         ) { $0.items }
     }
 
-    public struct InferenceListBatchesPage {
+    struct InferenceListBatchesPage {
         public let data: BatchListResponse
         public let items: [Batch]
         public let hasMore: Bool
     }
 
-    public static func inferenceListBatchesPages(
+    static func inferenceListBatchesPages(
         config: ClientConfig,
         after: String? = nil,
         limit: Int? = nil,
         status: InferenceListBatchesStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<InferenceListBatchesPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = after
             while true {
                 let pageResponse = try await inferenceListBatches(
@@ -105,11 +106,17 @@ extension BatchInferenceMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.data
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageResponse.hasMore && pageResponse.lastId != nil
                 pageContinuation.yield(InferenceListBatchesPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.lastId else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.lastId else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

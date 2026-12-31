@@ -13,14 +13,15 @@ public class TagsNamespace {
         self.config = config
     }
 
-/// To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged resources
-/// that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
+    /// To list all of your tags, you can send a GET request to `/v2/tags`. This endpoint will only return tagged
+    /// resources
+    /// that you are authorized to see (e.g. Droplets will only be returned if you have `droplet:read`).
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagsAll {
-        return try await TagsMethods.tagsList(
+        try await TagsMethods.tagsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -28,38 +29,41 @@ public class TagsNamespace {
         )
     }
 
-/// To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
+    /// To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
     public func create(name: String? = nil, requestOptions: RequestOptions? = nil) async throws -> TagsNew {
-        return try await TagsMethods.tagsCreate(config: config, name: name, requestOptions: requestOptions)
+        try await TagsMethods.tagsCreate(config: config, name: name, requestOptions: requestOptions)
     }
 
-/// To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only return
-/// tagged resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read`
-/// scope.
+    /// To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only
+    /// return
+    /// tagged resources that you are authorized to see. For example, to see tagged Droplets, include the `droplet:read`
+    /// scope.
     public func get(tagId: String, requestOptions: RequestOptions? = nil) async throws -> TagsExisting {
-        return try await TagsMethods.tagsGet(config: config, tagId: tagId, requestOptions: requestOptions)
+        try await TagsMethods.tagsGet(config: config, tagId: tagId, requestOptions: requestOptions)
     }
 
-/// A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
-/// resources that have previously been tagged by the Tag
+    /// A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
+    /// resources that have previously been tagged by the Tag
     @discardableResult
     public func delete(tagId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.tagsDelete(config: config, tagId: tagId, requestOptions: requestOptions)
+        try await TagsMethods.tagsDelete(config: config, tagId: tagId, requestOptions: requestOptions)
     }
 
-/// Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json objects
-/// containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets, Databases, Images,
-/// Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`, `database`,
-/// `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In order
-/// to tag a resource, you must have both `tag:create` and `<resource type>:update` scopes. For example, to tag a
-/// Droplet, you must have `tag:create` and `droplet:update`.
+    /// Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json
+    /// objects
+    /// containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets, Databases, Images,
+    /// Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`, `database`,
+    /// `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a string. In
+    /// order
+    /// to tag a resource, you must have both `tag:create` and `<resource type>:update` scopes. For example, to tag a
+    /// Droplet, you must have `tag:create` and `droplet:update`.
     @discardableResult
     public func assignResources(
         tagId: String,
         resources: [TagsResourceResourcesItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.tagsAssignResources(
+        try await TagsMethods.tagsAssignResources(
             config: config,
             tagId: tagId,
             resources: resources,
@@ -67,19 +71,20 @@ public class TagsNamespace {
         )
     }
 
-/// Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with an array of json
-/// objects containing `resource_id` and `resource_type` attributes. Currently only untagging of Droplets, Databases,
-/// Images, Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`,
-/// `database`, `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a
-/// string. In order to untag a resource, you must have both `tag:delete` and `<resource type>:update` scopes. For
-/// example, to untag a Droplet, you must have `tag:delete` and `droplet:update`.
+    /// Resources can be untagged by sending a DELETE request to `/v2/tags/$TAG_NAME/resources` with an array of json
+    /// objects containing `resource_id` and `resource_type` attributes. Currently only untagging of Droplets,
+    /// Databases,
+    /// Images, Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`,
+    /// `database`, `image`, `volume` or `volume_snapshot`. `resource_id` is expected to be the ID of the resource as a
+    /// string. In order to untag a resource, you must have both `tag:delete` and `<resource type>:update` scopes. For
+    /// example, to untag a Droplet, you must have `tag:delete` and `droplet:update`.
     @discardableResult
     public func unassignResources(
         tagId: String,
         resources: [TagsResourceResourcesItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.tagsUnassignResources(
+        try await TagsMethods.tagsUnassignResources(
             config: config,
             tagId: tagId,
             resources: resources,

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete a saved model evaluation preset, send a DELETE request to
     /// `/v2/gen-ai/model_evaluation_presets/{eval_preset_uuid}`.
     ///
     /// - Parameters:
     ///   - evalPresetUuid: UUID of the evaluation preset to delete.
-    public static func genaiDeleteModelEvaluationPreset(
+    static func genaiDeleteModelEvaluationPreset(
         config: ClientConfig,
         evalPresetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

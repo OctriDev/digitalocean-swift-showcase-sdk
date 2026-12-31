@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcsMethods {
+public extension VpcsMethods {
     /// To delete a VPC, send a DELETE request to `/v2/vpcs/$VPC_ID`. A 204 status code with no body will be returned in
     /// response to a successful request. The default VPC for a region can not be deleted. Additionally, a VPC can only
     /// be deleted if it does not contain any member resources. Attempting to delete a region's default VPC or a VPC
@@ -15,7 +15,7 @@ extension VpcsMethods {
     ///
     /// - Parameters:
     ///   - vpcId: A unique identifier for a VPC.
-    public static func vpcsDelete(
+    static func vpcsDelete(
         config: ClientConfig,
         vpcId: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension VpcsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

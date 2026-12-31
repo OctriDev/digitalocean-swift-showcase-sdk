@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_get_appMemoryPercentageMetrics")
         let actual = try await client.monitoring.getAppMemoryPercentageMetrics(
-                    appId: "2db3c021-15ad-4088-bfe8-99dc972b9cf6",
-                    start: "1620683817",
-                    end: "1620705417",
-                    appComponent: "sample-application"
-                )
+            appId: "2db3c021-15ad-4088-bfe8-99dc972b9cf6",
+            start: "1620683817",
+            end: "1620705417",
+            appComponent: "sample-application"
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_get_appMemoryPercentageMetrics", "401")
         await example.expectError(401) {
-        try await client.monitoring.getAppMemoryPercentageMetrics(
-                    appId: "2db3c021-15ad-4088-bfe8-99dc972b9cf6",
-                    start: "1620683817",
-                    end: "1620705417",
-                    appComponent: "sample-application"
-                )
+            try await client.monitoring.getAppMemoryPercentageMetrics(
+                appId: "2db3c021-15ad-4088-bfe8-99dc972b9cf6",
+                start: "1620683817",
+                end: "1620705417",
+                appComponent: "sample-application"
+            )
         }
     }
 }

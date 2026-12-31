@@ -20,10 +20,10 @@ public struct DropletsSupportedBackupPolicies: Codable, SdkResource {
     }
 }
 
-extension DropletsSupportedBackupPolicies {
-    public init(from decoder: Decoder) throws {
+public extension DropletsSupportedBackupPolicies {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.supportedPolicies = try container.sdkDecodeIfPresent(.supportedPolicies)
+        supportedPolicies = try container.sdkDecodeIfPresent(.supportedPolicies)
     }
 }
 
@@ -68,13 +68,13 @@ public struct SupportedDropletBackupPolicy: Codable {
     }
 }
 
-extension SupportedDropletBackupPolicy {
-    public init(from decoder: Decoder) throws {
+public extension SupportedDropletBackupPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.possibleWindowStarts = try container.sdkDecodeIfPresent(.possibleWindowStarts)
-        self.windowLengthHours = try container.sdkDecodeIfPresent(.windowLengthHours)
-        self.retentionPeriodDays = try container.sdkDecodeIfPresent(.retentionPeriodDays)
-        self.possibleDays = try container.sdkDecodeIfPresent(.possibleDays)
+        name = try container.sdkDecodeIfPresent(.name)
+        possibleWindowStarts = try container.sdkDecodeIfPresent(.possibleWindowStarts)
+        windowLengthHours = try container.sdkDecodeIfPresent(.windowLengthHours)
+        retentionPeriodDays = try container.sdkDecodeIfPresent(.retentionPeriodDays)
+        possibleDays = try container.sdkDecodeIfPresent(.possibleDays)
     }
 }

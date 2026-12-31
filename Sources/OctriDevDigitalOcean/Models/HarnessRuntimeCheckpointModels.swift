@@ -78,19 +78,19 @@ public struct Checkpoint: Codable {
     }
 }
 
-extension Checkpoint {
-    public init(from decoder: Decoder) throws {
+public extension Checkpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkpointId = try container.sdkDecodeIfPresent(.checkpointId)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        if let value = self.createdAt {
+        checkpointId = try container.sdkDecodeIfPresent(.checkpointId)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        status = try container.sdkDecodeIfPresent(.status)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        label = try container.sdkDecodeIfPresent(.label)
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

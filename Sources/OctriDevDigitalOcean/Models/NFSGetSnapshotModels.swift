@@ -20,9 +20,9 @@ public struct NfsSnapshotGetResponse: Codable, SdkResource {
     }
 }
 
-extension NfsSnapshotGetResponse {
-    public init(from decoder: Decoder) throws {
+public extension NfsSnapshotGetResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeIfPresent(.snapshot)
+        snapshot = try container.sdkDecodeIfPresent(.snapshot)
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This
     /// works for both model and agent evaluation datasets.
     ///
     /// - Parameters:
     ///   - datasetUuid: UUID of the evaluation dataset to delete.
-    public static func genaiDeleteEvaluationDataset(
+    static func genaiDeleteEvaluationDataset(
         config: ClientConfig,
         datasetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -41,7 +41,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - datasetUuid: UUID of the evaluation dataset.
-    public static func genaiGetEvaluationDatasetDownloadUrl(
+    static func genaiGetEvaluationDatasetDownloadUrl(
         config: ClientConfig,
         datasetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -51,7 +51,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/evaluation_datasets/",
                 sdkPathParameter("dataset_uuid", datasetUuid),
-                "/download_url"
+                "/download_url",
             ].joined(),
             config: config,
             decoder: .json,
@@ -62,14 +62,14 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
     /// To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
-    public static func genaiListEvaluationMetrics(
+    static func genaiListEvaluationMetrics(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListEvaluationMetricsOutput {
@@ -85,7 +85,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

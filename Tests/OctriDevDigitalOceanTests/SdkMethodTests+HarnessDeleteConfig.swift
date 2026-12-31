@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testHarnessDeleteConfig() async throws {
         let client = try mockClient()
         _ = try await client.harnessRuntime.harnessDeleteConfig(
-                    configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
-                )
+            configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
+        )
     }
 
     func testHarnessDeleteConfig400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_delete_config", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessDeleteConfig(
-                    configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
-                )
+            try await client.harnessRuntime.harnessDeleteConfig(
+                configId: "019fb39c-14d9-7080-933e-b9b90e25acda"
+            )
         }
     }
 }

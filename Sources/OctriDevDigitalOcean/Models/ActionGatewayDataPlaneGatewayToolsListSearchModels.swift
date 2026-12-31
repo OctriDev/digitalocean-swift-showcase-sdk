@@ -28,11 +28,11 @@ public struct SearchQuery: Codable {
     }
 }
 
-extension SearchQuery {
-    public init(from decoder: Decoder) throws {
+public extension SearchQuery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.useCase = try container.sdkDecodeRequired(.useCase)
-        self.knownFields = try container.sdkDecodeIfPresent(.knownFields)
+        useCase = try container.sdkDecodeRequired(.useCase)
+        knownFields = try container.sdkDecodeIfPresent(.knownFields)
     }
 }
 
@@ -63,7 +63,7 @@ public struct SearchToolsRequest: Codable {
         self.providers = providers
         self.tags = tags
         self.limit = limit
-            try validateItems("queries", self.queries, min: 1, max: 5)
+        try validateItems("queries", self.queries, min: 1, max: 5)
         if let value = self.limit {
             try validateRange(
                 "limit",
@@ -78,15 +78,15 @@ public struct SearchToolsRequest: Codable {
     }
 }
 
-extension SearchToolsRequest {
-    public init(from decoder: Decoder) throws {
+public extension SearchToolsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.queries = try container.sdkDecodeRequired(.queries)
-        self.providers = try container.sdkDecodeIfPresent(.providers)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-            try validateItems("queries", self.queries, min: 1, max: 5)
-        if let value = self.limit {
+        queries = try container.sdkDecodeRequired(.queries)
+        providers = try container.sdkDecodeIfPresent(.providers)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        limit = try container.sdkDecodeIfPresent(.limit)
+        try validateItems("queries", queries, min: 1, max: 5)
+        if let value = limit {
             try validateRange(
                 "limit",
                 Double(value),
@@ -146,14 +146,14 @@ public struct DataPlaneSearchToolsResponse: Codable, SdkResource {
     }
 }
 
-extension DataPlaneSearchToolsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DataPlaneSearchToolsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.callId = try container.sdkDecodeRequired(.callId)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        status = try container.sdkDecodeRequired(.status)
+        callId = try container.sdkDecodeRequired(.callId)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }
 
@@ -204,15 +204,15 @@ public struct SearchToolsResult: Codable {
     }
 }
 
-extension SearchToolsResult {
-    public init(from decoder: Decoder) throws {
+public extension SearchToolsResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
-        self.score = try container.sdkDecodeIfPresent(.score)
+        name = try container.sdkDecodeIfPresent(.name)
+        version = try container.sdkDecodeIfPresent(.version)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
+        score = try container.sdkDecodeIfPresent(.score)
     }
 }
 
@@ -229,10 +229,10 @@ public struct DataPlaneSearchToolsResponseOutput: Codable {
     }
 }
 
-extension DataPlaneSearchToolsResponseOutput {
-    public init(from decoder: Decoder) throws {
+public extension DataPlaneSearchToolsResponseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.results = try container.sdkDecodeIfPresent(.results)
+        results = try container.sdkDecodeIfPresent(.results)
     }
 }
 
@@ -270,12 +270,12 @@ public struct SearchToolsGroup: Codable {
     }
 }
 
-extension SearchToolsGroup {
-    public init(from decoder: Decoder) throws {
+public extension SearchToolsGroup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.useCase = try container.sdkDecodeIfPresent(.useCase)
-        self.results = try container.sdkDecodeIfPresent(.results)
-        self.guidance = try container.sdkDecodeIfPresent(.guidance)
+        index = try container.sdkDecodeIfPresent(.index)
+        useCase = try container.sdkDecodeIfPresent(.useCase)
+        results = try container.sdkDecodeIfPresent(.results)
+        guidance = try container.sdkDecodeIfPresent(.guidance)
     }
 }

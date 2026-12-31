@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testDatabasesPromoteReplica() async throws {
         let client = try mockClient()
         _ = try await client.databases.promoteReplica(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    replicaName: "read-nyc3-01"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            replicaName: "read-nyc3-01"
+        )
     }
 
     func testDatabasesPromoteReplica401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_promote_replica", "401")
         await example.expectError(401) {
-        try await client.databases.promoteReplica(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    replicaName: "read-nyc3-01"
-                )
+            try await client.databases.promoteReplica(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                replicaName: "read-nyc3-01"
+            )
         }
     }
 }

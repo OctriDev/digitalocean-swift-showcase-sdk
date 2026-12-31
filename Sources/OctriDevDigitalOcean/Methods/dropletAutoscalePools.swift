@@ -9,7 +9,7 @@ import Foundation
 
 public enum DropletAutoscalePoolsMethods {}
 
-extension DropletAutoscalePoolsMethods {
+public extension DropletAutoscalePoolsMethods {
     /// To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The response body will
     /// be a JSON object with a key of `autoscale_pools` containing an array of autoscale pool objects. These each
     /// contain the standard autoscale pool attributes.
@@ -18,18 +18,18 @@ extension DropletAutoscalePoolsMethods {
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
     ///   - name: The name of the autoscale pool
-    public static func autoscalepoolsList(
+    static func autoscalepoolsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllAutoscalePools {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -45,7 +45,8 @@ extension DropletAutoscalePoolsMethods {
             decoder: .json,
             operationId: "autoscalepools_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

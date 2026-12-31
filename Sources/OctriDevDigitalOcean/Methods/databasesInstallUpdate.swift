@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To start the installation of updates for a database cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/install_update`. A successful request will receive a 204 No Content status code with
     /// no body in response.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesInstallUpdate(
+    static func databasesInstallUpdate(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -26,7 +26,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/install_update"
+                "/install_update",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -37,7 +37,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -7,30 +7,31 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
-/// To retrieve the configured eviction policy for an existing Caching or Valkey cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/eviction_policy`. The response will be a JSON object with an `eviction_policy` key. This
-/// will be set to a string representing the eviction policy.
-    public func getEvictionPolicy(
+public extension DatabasesNamespace {
+    /// To retrieve the configured eviction policy for an existing Caching or Valkey cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/eviction_policy`. The response will be a JSON object with an `eviction_policy` key.
+    /// This
+    /// will be set to a string representing the eviction policy.
+    func getEvictionPolicy(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EvictionPolicyResponse {
-        return try await DatabasesMethods.databasesGetEvictionPolicy(
+        try await DatabasesMethods.databasesGetEvictionPolicy(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
         )
     }
 
-/// To configure an eviction policy for an existing Caching or Valkey cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/eviction_policy` specifying the desired policy.
+    /// To configure an eviction policy for an existing Caching or Valkey cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/eviction_policy` specifying the desired policy.
     @discardableResult
-    public func updateEvictionPolicy(
+    func updateEvictionPolicy(
         databaseClusterUuid: String,
         evictionPolicy: EvictionPolicyModel,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateEvictionPolicy(
+        try await DatabasesMethods.databasesUpdateEvictionPolicy(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             evictionPolicy: evictionPolicy,

@@ -27,12 +27,12 @@ public struct HistoryEvents: Codable, SdkResource {
     }
 }
 
-extension HistoryEvents {
-    public init(from decoder: Decoder) throws {
+public extension HistoryEvents {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.history = try container.sdkDecodeIfPresent(.history)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        history = try container.sdkDecodeIfPresent(.history)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -86,23 +86,23 @@ public struct History: Codable {
         self.status = status
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension History {
-    public init(from decoder: Decoder) throws {
+public extension History {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.historyEventId = try container.sdkDecodeRequired(.historyEventId)
-        self.currentInstanceCount = try container.sdkDecodeRequired(.currentInstanceCount)
-        self.desiredInstanceCount = try container.sdkDecodeRequired(.desiredInstanceCount)
-        self.reason = try container.sdkDecodeRequired(.reason)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        historyEventId = try container.sdkDecodeRequired(.historyEventId)
+        currentInstanceCount = try container.sdkDecodeRequired(.currentInstanceCount)
+        desiredInstanceCount = try container.sdkDecodeRequired(.desiredInstanceCount)
+        reason = try container.sdkDecodeRequired(.reason)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

@@ -9,23 +9,23 @@ import Foundation
 
 public enum ReservedIPv6Methods {}
 
-extension ReservedIPv6Methods {
+public extension ReservedIPv6Methods {
     /// To list all of the reserved IPv6s available on your account, send a GET request to `/v2/reserved_ipv6`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func reservedIPv6List(
+    static func reservedIPv6List(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIPv6ListResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -40,7 +40,8 @@ extension ReservedIPv6Methods {
             decoder: .json,
             operationId: "reservedIPv6_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension ReservedIPv6Methods {
     /// - Parameters:
     ///   - regionSlug: The slug identifier for the region the reserved IPv6 will be
     ///     reserved to.
-    public static func reservedIPv6Create(
+    static func reservedIPv6Create(
         config: ClientConfig,
         regionSlug: String,
         requestOptions: RequestOptions? = nil
@@ -74,7 +75,7 @@ extension ReservedIPv6Methods {
     ///
     /// - Parameters:
     ///   - reservedIpv6: A reserved IPv6 address.
-    public static func reservedIPv6Get(
+    static func reservedIPv6Get(
         config: ClientConfig,
         reservedIpv6: String,
         requestOptions: RequestOptions? = nil
@@ -91,7 +92,7 @@ extension ReservedIPv6Methods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -103,6 +104,6 @@ struct ReservedIPv6CreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.regionSlug, forKey: SdkCodingKey("region_slug"))
+        try keyedContainer.encode(regionSlug, forKey: SdkCodingKey("region_slug"))
     }
 }

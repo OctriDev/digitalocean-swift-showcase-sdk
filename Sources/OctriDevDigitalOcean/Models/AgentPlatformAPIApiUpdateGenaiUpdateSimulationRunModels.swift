@@ -25,11 +25,11 @@ public struct ApiUpdateSimulationRunInputPublic: Codable {
     }
 }
 
-extension ApiUpdateSimulationRunInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateSimulationRunInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.runUuid = try container.sdkDecodeIfPresent(.runUuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        runUuid = try container.sdkDecodeIfPresent(.runUuid)
     }
 }
 
@@ -48,9 +48,9 @@ public struct ApiUpdateSimulationRunOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateSimulationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateSimulationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
+        simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
     }
 }

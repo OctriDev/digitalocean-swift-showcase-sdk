@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcSubnetsPublicPreviewMethods {
+public extension VpcSubnetsPublicPreviewMethods {
     /// To delete a specific subnet from a VPC, send a DELETE request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID`. A
     /// successful request returns a 204 status code with no response body.
     ///
     /// - Parameters:
     ///   - vpcUuid: The unique identifier of the VPC to which the subnet belongs.
     ///   - subnetUuid: The unique identifier of a VPC subnet.
-    public static func vpcSubnetsDelete(
+    static func vpcSubnetsDelete(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -30,7 +30,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 "/v2/vpcs/",
                 sdkPathParameter("vpc_uuid", vpcUuid),
                 "/subnets/",
-                sdkPathParameter("subnet_uuid", subnetUuid)
+                sdkPathParameter("subnet_uuid", subnetUuid),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -41,7 +41,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

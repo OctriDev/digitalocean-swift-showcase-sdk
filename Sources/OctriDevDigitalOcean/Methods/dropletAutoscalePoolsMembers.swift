@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletAutoscalePoolsMethods {
+public extension DropletAutoscalePoolsMethods {
     /// To list the Droplets in an autoscale pool, send a GET request to
     /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object with a key of
     /// `droplets`. This will be set to an array containing information about each of the Droplets in the autoscale
@@ -17,18 +17,18 @@ extension DropletAutoscalePoolsMethods {
     ///   - autoscalePoolId: A unique identifier for an autoscale pool.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func autoscalepoolsListMembers(
+    static func autoscalepoolsListMembers(
         config: ClientConfig,
         autoscalePoolId: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllMembers {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -48,8 +48,9 @@ extension DropletAutoscalePoolsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

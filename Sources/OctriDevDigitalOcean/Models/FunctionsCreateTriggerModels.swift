@@ -39,13 +39,13 @@ public struct CreateTrigger: Codable {
     }
 }
 
-extension CreateTrigger {
-    public init(from decoder: Decoder) throws {
+public extension CreateTrigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.function = try container.sdkDecodeRequired(.function)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.isEnabled = try container.sdkDecodeRequired(.isEnabled)
-        self.scheduledDetails = try container.sdkDecodeRequired(.scheduledDetails)
+        name = try container.sdkDecodeRequired(.name)
+        function = try container.sdkDecodeRequired(.function)
+        type = try container.sdkDecodeRequired(.type)
+        isEnabled = try container.sdkDecodeRequired(.isEnabled)
+        scheduledDetails = try container.sdkDecodeRequired(.scheduledDetails)
     }
 }

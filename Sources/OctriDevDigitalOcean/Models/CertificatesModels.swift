@@ -116,14 +116,14 @@ public struct CertificateRequestCustom: Codable {
     }
 }
 
-extension CertificateRequestCustom {
-    public init(from decoder: Decoder) throws {
+public extension CertificateRequestCustom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.privateKey = try container.sdkDecodeRequired(.privateKey)
-        self.leafCertificate = try container.sdkDecodeRequired(.leafCertificate)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.certificateChain = try container.sdkDecodeIfPresent(.certificateChain)
+        name = try container.sdkDecodeRequired(.name)
+        privateKey = try container.sdkDecodeRequired(.privateKey)
+        leafCertificate = try container.sdkDecodeRequired(.leafCertificate)
+        type = try container.sdkDecodeIfPresent(.type)
+        certificateChain = try container.sdkDecodeIfPresent(.certificateChain)
     }
 }
 
@@ -149,12 +149,12 @@ public struct AllCertificates: Codable, SdkResource {
     }
 }
 
-extension AllCertificates {
-    public init(from decoder: Decoder) throws {
+public extension AllCertificates {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.certificates = try container.sdkDecodeIfPresent(.certificates)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        certificates = try container.sdkDecodeIfPresent(.certificates)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -229,24 +229,24 @@ public struct Certificate: Codable {
     }
 }
 
-extension Certificate {
-    public init(from decoder: Decoder) throws {
+public extension Certificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.notAfter = try container.sdkDecodeIfPresent(.notAfter)
-        self.sha1Fingerprint = try container.sdkDecodeIfPresent(.sha1Fingerprint)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.dnsNames = try container.sdkDecodeIfPresent(.dnsNames)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        notAfter = try container.sdkDecodeIfPresent(.notAfter)
+        sha1Fingerprint = try container.sdkDecodeIfPresent(.sha1Fingerprint)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        dnsNames = try container.sdkDecodeIfPresent(.dnsNames)
+        state = try container.sdkDecodeIfPresent(.state)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.notAfter {
+        if let value = notAfter {
             try sdkValidateDateTime("not_after", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -267,10 +267,10 @@ public struct NewCertificate: Codable, SdkResource {
     }
 }
 
-extension NewCertificate {
-    public init(from decoder: Decoder) throws {
+public extension NewCertificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certificate = try container.sdkDecodeIfPresent(.certificate)
+        certificate = try container.sdkDecodeIfPresent(.certificate)
     }
 }
 
@@ -301,12 +301,12 @@ public struct CertificateRequestLetsEncrypt: Codable {
     }
 }
 
-extension CertificateRequestLetsEncrypt {
-    public init(from decoder: Decoder) throws {
+public extension CertificateRequestLetsEncrypt {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dnsNames = try container.sdkDecodeRequired(.dnsNames)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeRequired(.name)
+        dnsNames = try container.sdkDecodeRequired(.dnsNames)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -331,11 +331,11 @@ public struct CertificateCreateBase: Codable {
     }
 }
 
-extension CertificateCreateBase {
-    public init(from decoder: Decoder) throws {
+public extension CertificateCreateBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -354,10 +354,10 @@ public struct ExistingCertificate: Codable, SdkResource {
     }
 }
 
-extension ExistingCertificate {
-    public init(from decoder: Decoder) throws {
+public extension ExistingCertificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certificate = try container.sdkDecodeIfPresent(.certificate)
+        certificate = try container.sdkDecodeIfPresent(.certificate)
     }
 }
 

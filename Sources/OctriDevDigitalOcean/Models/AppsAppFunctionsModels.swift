@@ -71,27 +71,27 @@ public struct AppFunctionsSpec: Codable {
         self.gitlab = gitlab
         self.bitbucket = bitbucket
         self.logDestinations = logDestinations
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        try validateLength("name", self.name, min: 2, max: 32)
+        try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
     }
 }
 
-extension AppFunctionsSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppFunctionsSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.cors = try container.sdkDecodeIfPresent(.cors)
-        self.routes = try container.sdkDecodeIfPresent(.routes)
-        self.sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
-        self.alerts = try container.sdkDecodeIfPresent(.alerts)
-        self.envs = try container.sdkDecodeIfPresent(.envs)
-        self.git = try container.sdkDecodeIfPresent(.git)
-        self.github = try container.sdkDecodeIfPresent(.github)
-        self.gitlab = try container.sdkDecodeIfPresent(.gitlab)
-        self.bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
-        self.logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
-            try validateLength("name", self.name, min: 2, max: 32)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
+        name = try container.sdkDecodeRequired(.name)
+        cors = try container.sdkDecodeIfPresent(.cors)
+        routes = try container.sdkDecodeIfPresent(.routes)
+        sourceDir = try container.sdkDecodeIfPresent(.sourceDir)
+        alerts = try container.sdkDecodeIfPresent(.alerts)
+        envs = try container.sdkDecodeIfPresent(.envs)
+        git = try container.sdkDecodeIfPresent(.git)
+        github = try container.sdkDecodeIfPresent(.github)
+        gitlab = try container.sdkDecodeIfPresent(.gitlab)
+        bitbucket = try container.sdkDecodeIfPresent(.bitbucket)
+        logDestinations = try container.sdkDecodeIfPresent(.logDestinations)
+        try validateLength("name", name, min: 2, max: 32)
+        try sdkValidatePattern("name", name, #"^[a-z][a-z0-9-]{0,30}[a-z0-9]$"#)
     }
 }
 
@@ -144,15 +144,15 @@ public struct AppFunctionsSpecCors: Codable {
     }
 }
 
-extension AppFunctionsSpecCors {
-    public init(from decoder: Decoder) throws {
+public extension AppFunctionsSpecCors {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowOrigins = try container.sdkDecodeIfPresent(.allowOrigins)
-        self.allowMethods = try container.sdkDecodeIfPresent(.allowMethods)
-        self.allowHeaders = try container.sdkDecodeIfPresent(.allowHeaders)
-        self.exposeHeaders = try container.sdkDecodeIfPresent(.exposeHeaders)
-        self.maxAge = try container.sdkDecodeIfPresent(.maxAge)
-        self.allowCredentials = try container.sdkDecodeIfPresent(.allowCredentials)
+        allowOrigins = try container.sdkDecodeIfPresent(.allowOrigins)
+        allowMethods = try container.sdkDecodeIfPresent(.allowMethods)
+        allowHeaders = try container.sdkDecodeIfPresent(.allowHeaders)
+        exposeHeaders = try container.sdkDecodeIfPresent(.exposeHeaders)
+        maxAge = try container.sdkDecodeIfPresent(.maxAge)
+        allowCredentials = try container.sdkDecodeIfPresent(.allowCredentials)
     }
 }
 
@@ -181,12 +181,12 @@ public struct AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem: Co
     }
 }
 
-extension AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem {
-    public init(from decoder: Decoder) throws {
+public extension AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metricLabel = try container.sdkDecodeIfPresent(.metricLabel)
-        self.metricValue = try container.sdkDecodeIfPresent(.metricValue)
-        self.timeWindow = try container.sdkDecodeIfPresent(.timeWindow)
+        metricLabel = try container.sdkDecodeIfPresent(.metricLabel)
+        metricValue = try container.sdkDecodeIfPresent(.metricValue)
+        timeWindow = try container.sdkDecodeIfPresent(.timeWindow)
     }
 }
 
@@ -216,10 +216,10 @@ public struct AppFunctionsComponentHealth: Codable {
     }
 }
 
-extension AppFunctionsComponentHealth {
-    public init(from decoder: Decoder) throws {
+public extension AppFunctionsComponentHealth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.functionsComponentHealthMetrics = try container.sdkDecodeIfPresent(.functionsComponentHealthMetrics)
+        name = try container.sdkDecodeIfPresent(.name)
+        functionsComponentHealthMetrics = try container.sdkDecodeIfPresent(.functionsComponentHealthMetrics)
     }
 }

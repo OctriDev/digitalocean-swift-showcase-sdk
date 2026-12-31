@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("mcpServers_patch")
         let actual = try await client.actionGateway.mcpServersPatch(
-                    serverRef: "docs",
-                    description: "Internal documentation and runbook search."
-                )
+            serverRef: "docs",
+            description: "Internal documentation and runbook search."
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("mcpServers_patch", "400")
         await example.expectError(400) {
-        try await client.actionGateway.mcpServersPatch(
-                    serverRef: "docs",
-                    description: "Internal documentation and runbook search."
-                )
+            try await client.actionGateway.mcpServersPatch(
+                serverRef: "docs",
+                description: "Internal documentation and runbook search."
+            )
         }
     }
 }

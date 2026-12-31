@@ -13,9 +13,10 @@ public class LoadBalancersNamespace {
         self.config = config
     }
 
-/// Creates a load balancer in the specified region and assigns Droplets to it. Provide either `droplet_ids` to select
-/// Droplets individually or `tag` to select Droplets by tag; these methods are mutually exclusive. A 202 response
-/// confirms acceptance and returns the load balancer object.
+    /// Creates a load balancer in the specified region and assigns Droplets to it. Provide either `droplet_ids` to
+    /// select
+    /// Droplets individually or `tag` to select Droplets by tag; these methods are mutually exclusive. A 202 response
+    /// confirms acceptance and returns the load balancer object.
     ///
     /// To create a new load balancer instance, send a POST request to `/v2/load_balancers`. You can specify the
     /// Droplets that will sit behind the load balancer using one of two methods: * Set `droplet_ids` to a list of
@@ -26,20 +27,20 @@ public class LoadBalancersNamespace {
         body: LoadBalancerCreateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> LoadBalancerCreateResponse {
-        return try await LoadBalancersMethods.loadBalancersCreate(
+        try await LoadBalancersMethods.loadBalancersCreate(
             config: config,
             body: body,
             requestOptions: requestOptions
         )
     }
 
-/// To list all of the load balancer instances on your account, send a GET request to `/v2/load_balancers`.
+    /// To list all of the load balancer instances on your account, send a GET request to `/v2/load_balancers`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllLoadBalancers {
-        return try await LoadBalancersMethods.loadBalancersList(
+        try await LoadBalancersMethods.loadBalancersList(
             config: config,
             perPage: perPage,
             page: page,
@@ -47,18 +48,19 @@ public class LoadBalancersNamespace {
         )
     }
 
-/// To show information about a load balancer instance, send a GET request to `/v2/load_balancers/$LOAD_BALANCER_ID`.
+    /// To show information about a load balancer instance, send a GET request to
+    /// `/v2/load_balancers/$LOAD_BALANCER_ID`.
     public func get(lbId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingLoadBalancer {
-        return try await LoadBalancersMethods.loadBalancersGet(
+        try await LoadBalancersMethods.loadBalancersGet(
             config: config,
             lbId: lbId,
             requestOptions: requestOptions
         )
     }
 
-/// Replaces the settings for a load balancer. Send a full representation, including existing attributes you want to
-/// retain; any omitted attribute is reset to its default value. Choose either `droplet_ids` or `tag` to assign
-/// Droplets, and include `region` and `forwarding_rules`.
+    /// Replaces the settings for a load balancer. Send a full representation, including existing attributes you want to
+    /// retain; any omitted attribute is reset to its default value. Choose either `droplet_ids` or `tag` to assign
+    /// Droplets, and include `region` and `forwarding_rules`.
     ///
     /// To update a load balancer's settings, send a PUT request to `/v2/load_balancers/$LOAD_BALANCER_ID`. The request
     /// should contain a full representation of the load balancer including existing attributes. It may contain _one of_
@@ -69,7 +71,7 @@ public class LoadBalancersNamespace {
         body: LoadBalancerUpdateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdatedLoadBalancer {
-        return try await LoadBalancersMethods.loadBalancersUpdate(
+        try await LoadBalancersMethods.loadBalancersUpdate(
             config: config,
             lbId: lbId,
             body: body,
@@ -77,43 +79,49 @@ public class LoadBalancersNamespace {
         )
     }
 
-/// To delete a load balancer instance, disassociating any Droplets assigned to it and removing it from your account,
-/// send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID`. A successful request will receive a 204 status code
-/// with no body in response. This indicates that the request was processed successfully.
+    /// To delete a load balancer instance, disassociating any Droplets assigned to it and removing it from your
+    /// account,
+    /// send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID`. A successful request will receive a 204 status
+    /// code
+    /// with no body in response. This indicates that the request was processed successfully.
     @discardableResult
     public func delete(lbId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersDelete(
+        try await LoadBalancersMethods.loadBalancersDelete(
             config: config,
             lbId: lbId,
             requestOptions: requestOptions
         )
     }
 
-/// To delete a Global load balancer CDN cache, send a DELETE request to `/v2/load_balancers/$LOAD_BALANCER_ID/cache`. A
-/// successful request will receive a 204 status code with no body in response. This indicates that the request was
-/// processed successfully.
+    /// To delete a Global load balancer CDN cache, send a DELETE request to
+    /// `/v2/load_balancers/$LOAD_BALANCER_ID/cache`. A
+    /// successful request will receive a 204 status code with no body in response. This indicates that the request was
+    /// processed successfully.
     @discardableResult
     public func deleteCache(lbId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersDeleteCache(
+        try await LoadBalancersMethods.loadBalancersDeleteCache(
             config: config,
             lbId: lbId,
             requestOptions: requestOptions
         )
     }
 
-/// To assign a Droplet to a load balancer instance, send a POST request to
-/// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
-/// attribute containing a list of Droplet IDs. Individual Droplets can not be added to a load balancer configured with
-/// a Droplet tag. Attempting to do so will result in a "422 Unprocessable Entity" response from the API. No response
-/// body will be sent back, but the response code will indicate success. Specifically, the response code will be a 204,
-/// which means that the action was successful with no returned body data.
+    /// To assign a Droplet to a load balancer instance, send a POST request to
+    /// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
+    /// attribute containing a list of Droplet IDs. Individual Droplets can not be added to a load balancer configured
+    /// with
+    /// a Droplet tag. Attempting to do so will result in a "422 Unprocessable Entity" response from the API. No
+    /// response
+    /// body will be sent back, but the response code will indicate success. Specifically, the response code will be a
+    /// 204,
+    /// which means that the action was successful with no returned body data.
     @discardableResult
     public func addDroplets(
         lbId: String,
         dropletIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersAddDroplets(
+        try await LoadBalancersMethods.loadBalancersAddDroplets(
             config: config,
             lbId: lbId,
             dropletIds: dropletIds,
@@ -121,18 +129,20 @@ public class LoadBalancersNamespace {
         )
     }
 
-/// To remove a Droplet from a load balancer instance, send a DELETE request to
-/// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
-/// attribute containing a list of Droplet IDs. No response body will be sent back, but the response code will indicate
-/// success. Specifically, the response code will be a 204, which means that the action was successful with no returned
-/// body data.
+    /// To remove a Droplet from a load balancer instance, send a DELETE request to
+    /// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
+    /// attribute containing a list of Droplet IDs. No response body will be sent back, but the response code will
+    /// indicate
+    /// success. Specifically, the response code will be a 204, which means that the action was successful with no
+    /// returned
+    /// body data.
     @discardableResult
     public func removeDroplets(
         lbId: String,
         dropletIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersRemoveDroplets(
+        try await LoadBalancersMethods.loadBalancersRemoveDroplets(
             config: config,
             lbId: lbId,
             dropletIds: dropletIds,
@@ -141,9 +151,9 @@ public class LoadBalancersNamespace {
     }
 }
 
-extension LoadBalancersNamespace {
-/// Adds one or more forwarding rules to a load balancer. Provide at least one rule in `forwarding_rules`, with the
-/// required entry and target protocols and ports. A 204 response confirms the rules were added and returns no body.
+public extension LoadBalancersNamespace {
+    /// Adds one or more forwarding rules to a load balancer. Provide at least one rule in `forwarding_rules`, with the
+    /// required entry and target protocols and ports. A 204 response confirms the rules were added and returns no body.
     ///
     /// To add an additional forwarding rule to a load balancer instance, send a POST request to
     /// `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the body of the request, there should be a
@@ -151,12 +161,12 @@ extension LoadBalancersNamespace {
     /// the response code will indicate success. Specifically, the response code will be a 204, which means that the
     /// action was successful with no returned body data.
     @discardableResult
-    public func addForwardingRules(
+    func addForwardingRules(
         lbId: String,
         forwardingRules: [ForwardingRule],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersAddForwardingRules(
+        try await LoadBalancersMethods.loadBalancersAddForwardingRules(
             config: config,
             lbId: lbId,
             forwardingRules: forwardingRules,
@@ -164,9 +174,9 @@ extension LoadBalancersNamespace {
         )
     }
 
-/// Removes one or more forwarding rules from a load balancer. Provide at least one rule in `forwarding_rules`,
-/// including each rule's entry and target protocols and ports. A 204 response confirms the rules were removed and
-/// returns no body.
+    /// Removes one or more forwarding rules from a load balancer. Provide at least one rule in `forwarding_rules`,
+    /// including each rule's entry and target protocols and ports. A 204 response confirms the rules were removed and
+    /// returns no body.
     ///
     /// To remove forwarding rules from a load balancer instance, send a DELETE request to
     /// `/v2/load_balancers/$LOAD_BALANCER_ID/forwarding_rules`. In the body of the request, there should be a
@@ -174,12 +184,12 @@ extension LoadBalancersNamespace {
     /// the response code will indicate success. Specifically, the response code will be a 204, which means that the
     /// action was successful with no returned body data.
     @discardableResult
-    public func removeForwardingRules(
+    func removeForwardingRules(
         lbId: String,
         forwardingRules: [ForwardingRule],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersRemoveForwardingRules(
+        try await LoadBalancersMethods.loadBalancersRemoveForwardingRules(
             config: config,
             lbId: lbId,
             forwardingRules: forwardingRules,

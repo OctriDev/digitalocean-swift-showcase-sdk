@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list all of the options available for the offered database engines, send a GET request to
     /// `/v2/databases/options`. The result will be a JSON object with an `options` key.
-    public static func databasesListOptions(
+    static func databasesListOptions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> Options {
@@ -26,7 +26,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

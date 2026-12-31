@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testLoadBalancersAddDroplets() async throws {
         let client = try mockClient()
         _ = try await client.loadBalancers.addDroplets(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    dropletIds: [3164444, 3164445]
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            dropletIds: [3_164_444, 3_164_445]
+        )
     }
 
     func testLoadBalancersAddDroplets401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_add_droplets", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.addDroplets(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    dropletIds: [3164444, 3164445]
-                )
+            try await client.loadBalancers.addDroplets(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                dropletIds: [3_164_444, 3_164_445]
+            )
         }
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("loadBalancers_add_forwardingRules")
         _ = try await client.loadBalancers.addForwardingRules(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    forwardingRules: example.argument("forwardingRules")
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            forwardingRules: example.argument("forwardingRules")
+        )
     }
 
     func testLoadBalancersAddForwardingRules401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_add_forwardingRules", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.addForwardingRules(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    forwardingRules: example.argument("forwardingRules")
-                )
+            try await client.loadBalancers.addForwardingRules(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                forwardingRules: example.argument("forwardingRules")
+            )
         }
     }
 
@@ -49,8 +49,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("loadBalancers_create")
         let actual = try await client.loadBalancers.create(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -58,43 +58,43 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_create", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.create(
-                    body: example.argument("body")
-                )
+            try await client.loadBalancers.create(
+                body: example.argument("body")
+            )
         }
     }
 
     func testLoadBalancersDelete() async throws {
         let client = try mockClient()
         _ = try await client.loadBalancers.delete(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testLoadBalancersDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_delete", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.delete(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.loadBalancers.delete(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
     func testLoadBalancersDeleteCache() async throws {
         let client = try mockClient()
         _ = try await client.loadBalancers.deleteCache(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testLoadBalancersDeleteCache401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_delete_cache", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.deleteCache(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.loadBalancers.deleteCache(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -102,8 +102,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("loadBalancers_get")
         let actual = try await client.loadBalancers.get(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -111,9 +111,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_get", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.get(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.loadBalancers.get(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -121,9 +121,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("loadBalancers_list")
         let actual = try await client.loadBalancers.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -131,29 +131,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_list", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.loadBalancers.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
     func testLoadBalancersRemoveDroplets() async throws {
         let client = try mockClient()
         _ = try await client.loadBalancers.removeDroplets(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    dropletIds: [3164444, 3164445]
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            dropletIds: [3_164_444, 3_164_445]
+        )
     }
 
     func testLoadBalancersRemoveDroplets401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_remove_droplets", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.removeDroplets(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    dropletIds: [3164444, 3164445]
-                )
+            try await client.loadBalancers.removeDroplets(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                dropletIds: [3_164_444, 3_164_445]
+            )
         }
     }
 
@@ -161,19 +161,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("loadBalancers_remove_forwardingRules")
         _ = try await client.loadBalancers.removeForwardingRules(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    forwardingRules: example.argument("forwardingRules")
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            forwardingRules: example.argument("forwardingRules")
+        )
     }
 
     func testLoadBalancersRemoveForwardingRules401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_remove_forwardingRules", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.removeForwardingRules(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    forwardingRules: example.argument("forwardingRules")
-                )
+            try await client.loadBalancers.removeForwardingRules(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                forwardingRules: example.argument("forwardingRules")
+            )
         }
     }
 
@@ -181,9 +181,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("loadBalancers_update")
         let actual = try await client.loadBalancers.update(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    body: example.argument("body")
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -191,10 +191,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("loadBalancers_update", "401")
         await example.expectError(401) {
-        try await client.loadBalancers.update(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    body: example.argument("body")
-                )
+            try await client.loadBalancers.update(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                body: example.argument("body")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all tags in
     /// your container registry repository, send a GET request to
     /// `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`. Note that if your repository name contains `/`
@@ -23,7 +23,7 @@ extension ContainerRegistryMethods {
     ///   - page: Which 'page' of paginated results to return.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    public static func registryListRepositoryTags(
+    static func registryListRepositoryTags(
         config: ClientConfig,
         registryName: String,
         repositoryName: String,
@@ -31,11 +31,11 @@ extension ContainerRegistryMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryTags {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -46,7 +46,7 @@ extension ContainerRegistryMethods {
                 sdkPathParameter("registry_name", registryName),
                 "/repositories/",
                 sdkPathParameter("repository_name", repositoryName),
-                "/tags"
+                "/tags",
             ].joined(),
             config: config,
             query: [
@@ -61,8 +61,9 @@ extension ContainerRegistryMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

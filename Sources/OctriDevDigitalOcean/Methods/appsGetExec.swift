@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
     /// deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
     /// specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent
@@ -19,7 +19,7 @@ extension AppsMethods {
     ///   - componentName: An optional component name. If set, logs will be limited to
     ///     this component only.
     ///   - instanceName: The name of the actively running ephemeral compute instance
-    public static func appsGetExec(
+    static func appsGetExec(
         config: ClientConfig,
         appId: String,
         deploymentId: String,
@@ -36,7 +36,7 @@ extension AppsMethods {
                 sdkPathParameter("deployment_id", deploymentId),
                 "/components/",
                 sdkPathParameter("component_name", componentName),
-                "/exec"
+                "/exec",
             ].joined(),
             config: config,
             query: [
@@ -50,8 +50,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -20,9 +20,9 @@ public struct ApiGetAgentOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetAgentOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetAgentOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }

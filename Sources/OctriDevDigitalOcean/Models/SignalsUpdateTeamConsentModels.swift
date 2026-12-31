@@ -21,10 +21,10 @@ public struct UpdateTeamConsentResponse: Codable, SdkResource {
     }
 }
 
-extension UpdateTeamConsentResponse {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTeamConsentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.consent = try container.sdkDecodeRequired(.consent)
+        consent = try container.sdkDecodeRequired(.consent)
     }
 }
 

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_agent_deployment_visibility")
         let actual = try await client.agentPlatformApi.genaiUpdateAgentDeploymentVisibility(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    uuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    visibility: example.argument("visibility")
-                )
+            uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            uuid2: "\"12345678-1234-1234-1234-123456789012\"",
+            visibility: example.argument("visibility")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_agent_deployment_visibility", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateAgentDeploymentVisibility(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    uuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    visibility: example.argument("visibility")
-                )
+            try await client.agentPlatformApi.genaiUpdateAgentDeploymentVisibility(
+                uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                uuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                visibility: example.argument("visibility")
+            )
         }
     }
 }

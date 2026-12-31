@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_get_lb_frontend_tls_connections_limit")
         let actual = try await client.monitoring.getLbFrontendTlsConnectionsLimit(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            start: "1620683817",
+            end: "1620705417"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_get_lb_frontend_tls_connections_limit", "401")
         await example.expectError(401) {
-        try await client.monitoring.getLbFrontendTlsConnectionsLimit(
-                    lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            try await client.monitoring.getLbFrontendTlsConnectionsLimit(
+                lbId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                start: "1620683817",
+                end: "1620705417"
+            )
         }
     }
 }

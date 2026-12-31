@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To retrieve the available filter options for creating an export, send a GET request to
     /// `/v1/signals/exports/options`. The response lists valid signal types that can be used in the `signal_type`
     /// filter when creating an export.
-    public static func signalsGetExportOptions(
+    static func signalsGetExportOptions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExportOptions {
@@ -32,7 +32,7 @@ extension SignalsMethods {
     ///
     /// - Parameters:
     ///   - exportId: A unique identifier for an export job.
-    public static func signalsGetExport(
+    static func signalsGetExport(
         config: ClientConfig,
         exportId: String,
         requestOptions: RequestOptions? = nil
@@ -51,7 +51,7 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -63,7 +63,7 @@ extension SignalsMethods {
     ///
     /// - Parameters:
     ///   - exportId: A unique identifier for an export job.
-    public static func signalsGetExportDownload(
+    static func signalsGetExportDownload(
         config: ClientConfig,
         exportId: String,
         requestOptions: RequestOptions? = nil
@@ -82,7 +82,7 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

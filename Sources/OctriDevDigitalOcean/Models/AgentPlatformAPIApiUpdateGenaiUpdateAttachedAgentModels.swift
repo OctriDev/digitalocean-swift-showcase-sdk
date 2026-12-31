@@ -41,13 +41,13 @@ public struct ApiUpdateLinkedAgentOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateLinkedAgentOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateLinkedAgentOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
-        self.parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
-        self.rollback = try container.sdkDecodeIfPresent(.rollback)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
+        parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
+        rollback = try container.sdkDecodeIfPresent(.rollback)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }
 
@@ -92,13 +92,13 @@ public struct ApiUpdateLinkedAgentInputPublic: Codable {
     }
 }
 
-extension ApiUpdateLinkedAgentInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateLinkedAgentInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
-        self.ifCase = try container.sdkDecodeIfPresent(.ifCase)
-        self.parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
-        self.routeName = try container.sdkDecodeIfPresent(.routeName)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
+        ifCase = try container.sdkDecodeIfPresent(.ifCase)
+        parentAgentUuid = try container.sdkDecodeIfPresent(.parentAgentUuid)
+        routeName = try container.sdkDecodeIfPresent(.routeName)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }

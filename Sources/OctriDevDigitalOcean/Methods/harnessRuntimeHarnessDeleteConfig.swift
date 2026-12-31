@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Releases the active team-scoped name; the config row is retained (soft delete), so sessions created from it keep
     /// a resolvable config_id.
     ///
     /// - Parameters:
     ///   - configId: The Environment Config UUID.
-    public static func harnessDeleteConfig(
+    static func harnessDeleteConfig(
         config: ClientConfig,
         configId: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension HarnessRuntimeMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -52,7 +52,7 @@ extension HarnessRuntimeMethods {
     ///   - oauthAssignments: Write-only map from oauth logical slot to an OAuth
     ///     assignment UUID. Required when the source declares those slots; never copied
     ///     from the source.
-    public static func harnessCreateConfigClone(
+    static func harnessCreateConfigClone(
         config: ClientConfig,
         configId: String,
         name: String,
@@ -88,7 +88,7 @@ extension HarnessRuntimeMethods {
                 "415": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -102,8 +102,8 @@ struct HarnessCreateConfigCloneRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.secrets, forKey: SdkCodingKey("secrets"))
-        try keyedContainer.encodeIfPresent(self.oauthAssignments, forKey: SdkCodingKey("oauth_assignments"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(secrets, forKey: SdkCodingKey("secrets"))
+        try keyedContainer.encodeIfPresent(oauthAssignments, forKey: SdkCodingKey("oauth_assignments"))
     }
 }

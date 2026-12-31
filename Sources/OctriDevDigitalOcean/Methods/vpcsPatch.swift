@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcsMethods {
+public extension VpcsMethods {
     /// To update a subset of information about a VPC, send a PATCH request to `/v2/vpcs/$VPC_ID`.
     ///
     /// - Parameters:
@@ -23,7 +23,7 @@ extension VpcsMethods {
     ///     default VPC network, update the `default` field of another VPC network in
     ///     the same region. The previous network's `default` field will be set to
     ///     `false` when a new default VPC has been defined.
-    public static func vpcsPatch(
+    static func vpcsPatch(
         config: ClientConfig,
         vpcId: String,
         name: String? = nil,
@@ -33,11 +33,11 @@ extension VpcsMethods {
     ) async throws -> ExistingVpc {
         try sdkValidateUuid("vpc_id", vpcId)
 
-        if let name = name {
+        if let name {
             try sdkValidatePattern("name", name, #"^[a-zA-Z0-9\-\.]+$"#)
         }
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 255)
         }
 
@@ -56,7 +56,7 @@ extension VpcsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,8 +70,8 @@ struct VpcsPatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.`default`, forKey: SdkCodingKey("default"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(self.default, forKey: SdkCodingKey("default"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Returns the current transfer state. For a completed download the response also carries a freshly minted
     /// presigned GET `download_url` (its TTL starts at poll time) and the payload `sha256` for client-side
     /// verification.
@@ -15,7 +15,7 @@ extension HarnessRuntimeMethods {
     /// - Parameters:
     ///   - sessionId: The session UUID.
     ///   - transferId: The workspace transfer identifier.
-    public static func harnessGetSessionWorkspaceTransfer(
+    static func harnessGetSessionWorkspaceTransfer(
         config: ClientConfig,
         sessionId: String,
         transferId: String,
@@ -27,7 +27,7 @@ extension HarnessRuntimeMethods {
                 "/v2/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/workspace/transfers/",
-                sdkPathParameter("transfer_id", transferId)
+                sdkPathParameter("transfer_id", transferId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -41,7 +41,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension HarnessRuntimeMethods {
     ///   - sessionId: The session UUID.
     ///   - transferId: The workspace transfer identifier.
     ///   - reason: Optional caller-visible audit/debug context.
-    public static func harnessCancelSessionWorkspaceTransfer(
+    static func harnessCancelSessionWorkspaceTransfer(
         config: ClientConfig,
         sessionId: String,
         transferId: String,
@@ -70,7 +70,7 @@ extension HarnessRuntimeMethods {
                 sdkPathParameter("session_id", sessionId),
                 "/workspace/transfers/",
                 sdkPathParameter("transfer_id", transferId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             body: requestBody,
@@ -85,7 +85,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -97,6 +97,6 @@ struct HarnessCancelSessionWorkspaceTransferRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.reason, forKey: SdkCodingKey("reason"))
+        try keyedContainer.encodeIfPresent(reason, forKey: SdkCodingKey("reason"))
     }
 }

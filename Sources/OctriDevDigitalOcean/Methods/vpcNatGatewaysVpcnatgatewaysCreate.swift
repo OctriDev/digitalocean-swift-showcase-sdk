@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcNatGatewaysMethods {
-    public struct VpcnatgatewaysCreateOptions: Codable {
+public extension VpcNatGatewaysMethods {
+    struct VpcnatgatewaysCreateOptions: Codable {
         public var name: String
         public var type: VpcNatGatewayCreateType
         public var region: VpcNatGatewayCreateRegion
@@ -58,7 +58,7 @@ extension VpcNatGatewaysMethods {
     ///   - egresses: An optional object specifying the public egress IP address to
     ///     assign to the VPC NAT gateway. Provide this only to use a specific address.
     ///     If omitted, DigitalOcean allocates a public IP address automatically.
-    public static func vpcnatgatewaysCreate(
+    static func vpcnatgatewaysCreate(
         config: ClientConfig,
         options: VpcnatgatewaysCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -92,26 +92,26 @@ struct VpcnatgatewaysCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encode(self.vpcs, forKey: SdkCodingKey("vpcs"))
-        try keyedContainer.encodeIfPresent(self.udpTimeoutSeconds, forKey: SdkCodingKey("udp_timeout_seconds"))
-        try keyedContainer.encodeIfPresent(self.icmpTimeoutSeconds, forKey: SdkCodingKey("icmp_timeout_seconds"))
-        try keyedContainer.encodeIfPresent(self.tcpTimeoutSeconds, forKey: SdkCodingKey("tcp_timeout_seconds"))
-        try keyedContainer.encodeIfPresent(self.egresses, forKey: SdkCodingKey("egresses"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encode(vpcs, forKey: SdkCodingKey("vpcs"))
+        try keyedContainer.encodeIfPresent(udpTimeoutSeconds, forKey: SdkCodingKey("udp_timeout_seconds"))
+        try keyedContainer.encodeIfPresent(icmpTimeoutSeconds, forKey: SdkCodingKey("icmp_timeout_seconds"))
+        try keyedContainer.encodeIfPresent(tcpTimeoutSeconds, forKey: SdkCodingKey("tcp_timeout_seconds"))
+        try keyedContainer.encodeIfPresent(egresses, forKey: SdkCodingKey("egresses"))
     }
 
     init(options: VpcNatGatewaysMethods.VpcnatgatewaysCreateOptions) {
-        self.name = options.name
-        self.type = options.type
-        self.region = options.region
-        self.size = options.size
-        self.vpcs = options.vpcs
-        self.udpTimeoutSeconds = options.udpTimeoutSeconds
-        self.icmpTimeoutSeconds = options.icmpTimeoutSeconds
-        self.tcpTimeoutSeconds = options.tcpTimeoutSeconds
-        self.egresses = options.egresses
+        name = options.name
+        type = options.type
+        region = options.region
+        size = options.size
+        vpcs = options.vpcs
+        udpTimeoutSeconds = options.udpTimeoutSeconds
+        icmpTimeoutSeconds = options.icmpTimeoutSeconds
+        tcpTimeoutSeconds = options.tcpTimeoutSeconds
+        egresses = options.egresses
     }
 }

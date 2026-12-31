@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_create")
         let actual = try await client.droplets.create(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,106 +19,106 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_create", "401")
         await example.expectError(401) {
-        try await client.droplets.create(
-                    body: example.argument("body")
-                )
+            try await client.droplets.create(
+                body: example.argument("body")
+            )
         }
     }
 
     func testDropletsDestroy() async throws {
         let client = try mockClient()
         _ = try await client.droplets.destroy(
-                    dropletId: 3164444
-                )
+            dropletId: 3_164_444
+        )
     }
 
     func testDropletsDestroy401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_destroy", "401")
         await example.expectError(401) {
-        try await client.droplets.destroy(
-                    dropletId: 3164444
-                )
+            try await client.droplets.destroy(
+                dropletId: 3_164_444
+            )
         }
     }
 
     func testDropletsDestroyByTag() async throws {
         let client = try mockClient()
         _ = try await client.droplets.destroyByTag(
-                    tagName: "env:test"
-                )
+            tagName: "env:test"
+        )
     }
 
     func testDropletsDestroyByTag401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_destroy_byTag", "401")
         await example.expectError(401) {
-        try await client.droplets.destroyByTag(
-                    tagName: "env:test"
-                )
+            try await client.droplets.destroyByTag(
+                tagName: "env:test"
+            )
         }
     }
 
     func testDropletsDestroyRetryWithAssociatedResources() async throws {
         let client = try mockClient()
         _ = try await client.droplets.destroyRetryWithAssociatedResources(
-                    dropletId: 3164444
-                )
+            dropletId: 3_164_444
+        )
     }
 
     func testDropletsDestroyRetryWithAssociatedResources401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_destroy_retryWithAssociatedResources", "401")
         await example.expectError(401) {
-        try await client.droplets.destroyRetryWithAssociatedResources(
-                    dropletId: 3164444
-                )
+            try await client.droplets.destroyRetryWithAssociatedResources(
+                dropletId: 3_164_444
+            )
         }
     }
 
     func testDropletsDestroyWithAssociatedResourcesDangerous() async throws {
         let client = try mockClient()
         _ = try await client.droplets.destroyWithAssociatedResourcesDangerous(
-                    dropletId: 3164444,
-                    xDangerous: true
-                )
+            dropletId: 3_164_444,
+            xDangerous: true
+        )
     }
 
     func testDropletsDestroyWithAssociatedResourcesDangerous401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_destroy_withAssociatedResourcesDangerous", "401")
         await example.expectError(401) {
-        try await client.droplets.destroyWithAssociatedResourcesDangerous(
-                    dropletId: 3164444,
-                    xDangerous: true
-                )
+            try await client.droplets.destroyWithAssociatedResourcesDangerous(
+                dropletId: 3_164_444,
+                xDangerous: true
+            )
         }
     }
 
     func testDropletsDestroyWithAssociatedResourcesSelective() async throws {
         let client = try mockClient()
         _ = try await client.droplets.destroyWithAssociatedResourcesSelective(
-                    dropletId: 3164444,
-                    floatingIps: ["6186916"],
-                    reservedIps: ["6186916"],
-                    snapshots: ["61486916"],
-                    volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
-                    volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
-                )
+            dropletId: 3_164_444,
+            floatingIps: ["6186916"],
+            reservedIps: ["6186916"],
+            snapshots: ["61486916"],
+            volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
+            volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
+        )
     }
 
     func testDropletsDestroyWithAssociatedResourcesSelective401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_destroy_withAssociatedResourcesSelective", "401")
         await example.expectError(401) {
-        try await client.droplets.destroyWithAssociatedResourcesSelective(
-                    dropletId: 3164444,
-                    floatingIps: ["6186916"],
-                    reservedIps: ["6186916"],
-                    snapshots: ["61486916"],
-                    volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
-                    volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
-                )
+            try await client.droplets.destroyWithAssociatedResourcesSelective(
+                dropletId: 3_164_444,
+                floatingIps: ["6186916"],
+                reservedIps: ["6186916"],
+                snapshots: ["61486916"],
+                volumes: ["ba49449a-7435-11ea-b89e-0a58ac14480f"],
+                volumeSnapshots: ["edb0478d-7436-11ea-86e6-0a58ac144b91"]
+            )
         }
     }
 
@@ -126,8 +126,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_get")
         let actual = try await client.droplets.get(
-                    dropletId: 3164444
-                )
+            dropletId: 3_164_444
+        )
         try example.expect(actual)
     }
 
@@ -135,9 +135,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_get", "401")
         await example.expectError(401) {
-        try await client.droplets.get(
-                    dropletId: 3164444
-                )
+            try await client.droplets.get(
+                dropletId: 3_164_444
+            )
         }
     }
 
@@ -145,8 +145,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_get_backup_policy")
         let actual = try await client.droplets.getBackupPolicy(
-                    dropletId: 3164444
-                )
+            dropletId: 3_164_444
+        )
         try example.expect(actual)
     }
 
@@ -154,9 +154,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_get_backup_policy", "401")
         await example.expectError(401) {
-        try await client.droplets.getBackupPolicy(
-                    dropletId: 3164444
-                )
+            try await client.droplets.getBackupPolicy(
+                dropletId: 3_164_444
+            )
         }
     }
 
@@ -164,8 +164,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_get_DestroyAssociatedResourcesStatus")
         let actual = try await client.droplets.getDestroyAssociatedResourcesStatus(
-                    dropletId: 3164444
-                )
+            dropletId: 3_164_444
+        )
         try example.expect(actual)
     }
 
@@ -173,9 +173,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_get_DestroyAssociatedResourcesStatus", "401")
         await example.expectError(401) {
-        try await client.droplets.getDestroyAssociatedResourcesStatus(
-                    dropletId: 3164444
-                )
+            try await client.droplets.getDestroyAssociatedResourcesStatus(
+                dropletId: 3_164_444
+            )
         }
     }
 
@@ -183,12 +183,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_list")
         let actual = try await client.droplets.list(
-                    perPage: 2,
-                    page: 1,
-                    tagName: "env:prod",
-                    name: "web-01",
-                    type: example.argument("type")
-                )
+            perPage: 2,
+            page: 1,
+            tagName: "env:prod",
+            name: "web-01",
+            type: example.argument("type")
+        )
         try example.expect(actual)
     }
 
@@ -196,13 +196,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list", "401")
         await example.expectError(401) {
-        try await client.droplets.list(
-                    perPage: 2,
-                    page: 1,
-                    tagName: "env:prod",
-                    name: "web-01",
-                    type: example.argument("type")
-                )
+            try await client.droplets.list(
+                perPage: 2,
+                page: 1,
+                tagName: "env:prod",
+                name: "web-01",
+                type: example.argument("type")
+            )
         }
     }
 
@@ -210,8 +210,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_list_associatedResources")
         let actual = try await client.droplets.listAssociatedResources(
-                    dropletId: 3164444
-                )
+            dropletId: 3_164_444
+        )
         try example.expect(actual)
     }
 
@@ -219,9 +219,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_associatedResources", "401")
         await example.expectError(401) {
-        try await client.droplets.listAssociatedResources(
-                    dropletId: 3164444
-                )
+            try await client.droplets.listAssociatedResources(
+                dropletId: 3_164_444
+            )
         }
     }
 
@@ -229,10 +229,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_list_backups")
         let actual = try await client.droplets.listBackups(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            dropletId: 3_164_444,
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -240,11 +240,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_backups", "401")
         await example.expectError(401) {
-        try await client.droplets.listBackups(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.droplets.listBackups(
+                dropletId: 3_164_444,
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -252,10 +252,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_list_firewalls")
         let actual = try await client.droplets.listFirewalls(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            dropletId: 3_164_444,
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -263,11 +263,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_firewalls", "401")
         await example.expectError(401) {
-        try await client.droplets.listFirewalls(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.droplets.listFirewalls(
+                dropletId: 3_164_444,
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -275,10 +275,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_list_kernels")
         let actual = try await client.droplets.listKernels(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            dropletId: 3_164_444,
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -286,11 +286,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_kernels", "401")
         await example.expectError(401) {
-        try await client.droplets.listKernels(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.droplets.listKernels(
+                dropletId: 3_164_444,
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -298,8 +298,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_list_neighbors")
         let actual = try await client.droplets.listNeighbors(
-                    dropletId: 3164444
-                )
+            dropletId: 3_164_444
+        )
         try example.expect(actual)
     }
 
@@ -307,9 +307,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_neighbors", "401")
         await example.expectError(401) {
-        try await client.droplets.listNeighbors(
-                    dropletId: 3164444
-                )
+            try await client.droplets.listNeighbors(
+                dropletId: 3_164_444
+            )
         }
     }
 
@@ -324,7 +324,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_neighborsIds", "401")
         await example.expectError(401) {
-        try await client.droplets.listNeighborsIds()
+            try await client.droplets.listNeighborsIds()
         }
     }
 
@@ -332,10 +332,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("droplets_list_snapshots")
         let actual = try await client.droplets.listSnapshots(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            dropletId: 3_164_444,
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -343,11 +343,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_snapshots", "401")
         await example.expectError(401) {
-        try await client.droplets.listSnapshots(
-                    dropletId: 3164444,
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.droplets.listSnapshots(
+                dropletId: 3_164_444,
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -362,7 +362,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("droplets_list_supported_backup_policies", "401")
         await example.expectError(401) {
-        try await client.droplets.listSupportedBackupPolicies()
+            try await client.droplets.listSupportedBackupPolicies()
         }
     }
 
@@ -370,9 +370,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("listAllBackupPolicies")
         let actual = try await client.droplets.listAllBackupPolicies(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -380,10 +380,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("listAllBackupPolicies", "401")
         await example.expectError(401) {
-        try await client.droplets.listAllBackupPolicies(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.droplets.listAllBackupPolicies(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 }

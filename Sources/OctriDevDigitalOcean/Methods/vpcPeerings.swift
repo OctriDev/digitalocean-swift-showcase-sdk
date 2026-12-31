@@ -9,7 +9,7 @@ import Foundation
 
 public enum VpcPeeringsMethods {}
 
-extension VpcPeeringsMethods {
+public extension VpcPeeringsMethods {
     /// To list all of the VPC peerings on your account, send a GET request to `/v2/vpc_peerings`.
     ///
     /// - Parameters:
@@ -17,18 +17,18 @@ extension VpcPeeringsMethods {
     ///   - page: Which 'page' of paginated results to return.
     ///   - region: The slug identifier for the region where the resource is
     ///     available.
-    public static func vpcPeeringsList(
+    static func vpcPeeringsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         region: RegionSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcPeerings {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -49,8 +49,9 @@ extension VpcPeeringsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension VpcPeeringsMethods {
     ///   - name: The name of the VPC peering. Must be unique within the team and may
     ///     only contain alphanumeric characters and dashes.
     ///   - vpcIds: An array of the two peered VPCs IDs.
-    public static func vpcPeeringsCreate(
+    static func vpcPeeringsCreate(
         config: ClientConfig,
         name: String,
         vpcIds: [String],
@@ -94,7 +95,7 @@ struct VpcPeeringsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.vpcIds, forKey: SdkCodingKey("vpc_ids"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(vpcIds, forKey: SdkCodingKey("vpc_ids"))
     }
 }

@@ -9,23 +9,23 @@ import Foundation
 
 public enum FirewallsMethods {}
 
-extension FirewallsMethods {
+public extension FirewallsMethods {
     /// To list all of the firewalls available on your account, send a GET request to `/v2/firewalls`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func firewallsList(
+    static func firewallsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFirewallsResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -40,7 +40,8 @@ extension FirewallsMethods {
             decoder: .json,
             operationId: "firewalls_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension FirewallsMethods {
     ///
     /// To create a new firewall, send a POST request to `/v2/firewalls`. The request must contain at least one inbound
     /// or outbound access rule.
-    public static func firewallsCreate(
+    static func firewallsCreate(
         config: ClientConfig,
         body: FirewallsCreateRequestBody? = nil,
         requestOptions: RequestOptions? = nil
@@ -59,7 +60,7 @@ extension FirewallsMethods {
             "POST",
             "/v2/firewalls",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "firewalls_create",
             options: requestOptions,
@@ -68,7 +69,7 @@ extension FirewallsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,7 +80,7 @@ extension FirewallsMethods {
     /// - Parameters:
     ///   - firewallId: A unique ID that can be used to identify and reference a
     ///     firewall.
-    public static func firewallsGet(
+    static func firewallsGet(
         config: ClientConfig,
         firewallId: String,
         requestOptions: RequestOptions? = nil
@@ -98,7 +99,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Webhook triggers only (409 for cron). Issues a new secret (shown once) and moves the old value to the previous
     /// slot, where it keeps verifying deliveries until previous_secret_expires_at. Default grace is 5 minutes when
     /// grace_period_seconds is omitted, so deliveries already in flight (signed with the old value) still succeed while
@@ -23,13 +23,13 @@ extension HarnessRuntimeMethods {
     ///     up to the server max (default 1 hour); above the max is 400. Send at most
     ///     once with an explicit non-negative integer - bare keys, empty values,
     ///     non-integers, negatives, and duplicates are 400.
-    public static func harnessPostTriggerRotateSecret(
+    static func harnessPostTriggerRotateSecret(
         config: ClientConfig,
         triggerId: String,
         gracePeriodSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RotateSecretResponse {
-        if let gracePeriodSeconds = gracePeriodSeconds {
+        if let gracePeriodSeconds {
             try validateRange("grace_period_seconds", Double(gracePeriodSeconds), min: 0)
         }
 
@@ -50,8 +50,9 @@ extension HarnessRuntimeMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -73,7 +74,7 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - triggerId: The trigger UUID.
-    public static func harnessPostTriggerWebhook(
+    static func harnessPostTriggerWebhook(
         config: ClientConfig,
         triggerId: String,
         body: Data,
@@ -94,7 +95,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

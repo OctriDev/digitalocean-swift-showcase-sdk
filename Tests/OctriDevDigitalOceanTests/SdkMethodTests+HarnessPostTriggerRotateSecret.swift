@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_post_trigger_rotate_secret")
         let actual = try await client.harnessRuntime.harnessPostTriggerRotateSecret(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
-                    gracePeriodSeconds: 300
-                )
+            triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
+            gracePeriodSeconds: 300
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_post_trigger_rotate_secret", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessPostTriggerRotateSecret(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
-                    gracePeriodSeconds: 300
-                )
+            try await client.harnessRuntime.harnessPostTriggerRotateSecret(
+                triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
+                gracePeriodSeconds: 300
+            )
         }
     }
 }

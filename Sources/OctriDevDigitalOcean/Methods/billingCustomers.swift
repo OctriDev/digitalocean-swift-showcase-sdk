@@ -9,9 +9,9 @@ import Foundation
 
 public enum BillingMethods {}
 
-extension BillingMethods {
+public extension BillingMethods {
     /// To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
-    public static func balanceGet(config: ClientConfig, requestOptions: RequestOptions? = nil) async throws -> Balance {
+    static func balanceGet(config: ClientConfig, requestOptions: RequestOptions? = nil) async throws -> Balance {
         let responseEnvelope: SdkResponse<Balance> = try await sdkRequest(
             "GET",
             "/v2/customers/my/balance",
@@ -24,7 +24,7 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -32,7 +32,7 @@ extension BillingMethods {
 
     /// To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET
     /// request to `/v2/customers/my/prepayment_config`.
-    public static func prepaymentConfigGet(
+    static func prepaymentConfigGet(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrepaymentConfigResponse {
@@ -48,7 +48,7 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension BillingMethods {
 
     /// To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
     /// `/v2/customers/my/prepayment_status`.
-    public static func prepaymentStatusGet(
+    static func prepaymentStatusGet(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> PrepaymentStatusResponse {
@@ -72,14 +72,14 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
     /// To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
-    public static func billingHistoryList(
+    static func billingHistoryList(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> BillingHistoryResponse {
@@ -95,7 +95,7 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -20,9 +20,9 @@ public struct ApiListModelEvaluationPresetsOutput: Codable, SdkResource {
     }
 }
 
-extension ApiListModelEvaluationPresetsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListModelEvaluationPresetsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.presets = try container.sdkDecodeIfPresent(.presets)
+        presets = try container.sdkDecodeIfPresent(.presets)
     }
 }

@@ -44,13 +44,13 @@ public struct NotificationChannelRequestRequest: Codable {
     }
 }
 
-extension NotificationChannelRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension NotificationChannelRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.slack = try container.sdkDecodeIfPresent(.slack)
-        self.webhook = try container.sdkDecodeIfPresent(.webhook)
+        name = try container.sdkDecodeRequired(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        slack = try container.sdkDecodeIfPresent(.slack)
+        webhook = try container.sdkDecodeIfPresent(.webhook)
     }
 }
 
@@ -69,10 +69,10 @@ public struct NotificationChannelUsage: Codable {
     }
 }
 
-extension NotificationChannelUsage {
-    public init(from decoder: Decoder) throws {
+public extension NotificationChannelUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ruleCount = try container.sdkDecodeIfPresent(.ruleCount)
+        ruleCount = try container.sdkDecodeIfPresent(.ruleCount)
     }
 }
 
@@ -95,16 +95,16 @@ public struct NotificationChannelBinding: Codable {
     public init(notificationChannelId: String, notifyOn: [NotificationChannelBindingNotifyOnItem]? = nil) throws {
         self.notificationChannelId = notificationChannelId
         self.notifyOn = notifyOn
-            try sdkValidateUuid("notification_channel_id", self.notificationChannelId)
+        try sdkValidateUuid("notification_channel_id", self.notificationChannelId)
     }
 }
 
-extension NotificationChannelBinding {
-    public init(from decoder: Decoder) throws {
+public extension NotificationChannelBinding {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.notificationChannelId = try container.sdkDecodeRequired(.notificationChannelId)
-        self.notifyOn = try container.sdkDecodeIfPresent(.notifyOn)
-            try sdkValidateUuid("notification_channel_id", self.notificationChannelId)
+        notificationChannelId = try container.sdkDecodeRequired(.notificationChannelId)
+        notifyOn = try container.sdkDecodeIfPresent(.notifyOn)
+        try sdkValidateUuid("notification_channel_id", notificationChannelId)
     }
 }
 
@@ -123,10 +123,10 @@ public struct NotificationChannelResponse: Codable, SdkResource {
     }
 }
 
-extension NotificationChannelResponse {
-    public init(from decoder: Decoder) throws {
+public extension NotificationChannelResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
+        notificationChannel = try container.sdkDecodeRequired(.notificationChannel)
     }
 }
 
@@ -192,27 +192,27 @@ public struct NotificationChannel: Codable {
         self.slack = slack
         self.webhook = webhook
         self.usage = usage
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension NotificationChannel {
-    public init(from decoder: Decoder) throws {
+public extension NotificationChannel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.channelType = try container.sdkDecodeRequired(.channelType)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.slack = try container.sdkDecodeIfPresent(.slack)
-        self.webhook = try container.sdkDecodeIfPresent(.webhook)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        channelType = try container.sdkDecodeRequired(.channelType)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        email = try container.sdkDecodeIfPresent(.email)
+        slack = try container.sdkDecodeIfPresent(.slack)
+        webhook = try container.sdkDecodeIfPresent(.webhook)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        try sdkValidateUuid("id", id)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 

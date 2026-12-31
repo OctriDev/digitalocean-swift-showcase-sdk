@@ -30,12 +30,12 @@ public struct AgentConfigCredentialSlot: Codable {
     }
 }
 
-extension AgentConfigCredentialSlot {
-    public init(from decoder: Decoder) throws {
+public extension AgentConfigCredentialSlot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeIfPresent(.source)
+        provider = try container.sdkDecodeIfPresent(.provider)
     }
 }
 
@@ -92,16 +92,16 @@ public struct AgentManifestSpecSandboxMountsItem: Codable {
     }
 }
 
-extension AgentManifestSpecSandboxMountsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecSandboxMountsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.accessKeyRef = try container.sdkDecodeRequired(.accessKeyRef)
-        self.secretKeyRef = try container.sdkDecodeRequired(.secretKeyRef)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.readOnly = try container.sdkDecodeIfPresent(.readOnly)
+        type = try container.sdkDecodeRequired(.type)
+        path = try container.sdkDecodeRequired(.path)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        accessKeyRef = try container.sdkDecodeRequired(.accessKeyRef)
+        secretKeyRef = try container.sdkDecodeRequired(.secretKeyRef)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        readOnly = try container.sdkDecodeIfPresent(.readOnly)
     }
 }
 
@@ -141,12 +141,12 @@ public struct AgentManifestSpecRuntime: Codable {
     }
 }
 
-extension AgentManifestSpecRuntime {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecRuntime {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.adapter = try container.sdkDecodeRequired(.adapter)
-        self.custom = try container.sdkDecodeIfPresent(.custom)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        adapter = try container.sdkDecodeRequired(.adapter)
+        custom = try container.sdkDecodeIfPresent(.custom)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -222,30 +222,30 @@ public struct AgentConfig: Codable {
         self.updatedAt = updatedAt
         self.insights = insights
         self.credentials = credentials
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("content_hash", self.contentHash, #"^[0-9a-f]{64}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidatePattern("content_hash", self.contentHash, #"^[0-9a-f]{64}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AgentConfig {
-    public init(from decoder: Decoder) throws {
+public extension AgentConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.agentspecSchemaVersion = try container.sdkDecodeRequired(.agentspecSchemaVersion)
-        self.manifest = try container.sdkDecodeRequired(.manifest)
-        self.contentHash = try container.sdkDecodeRequired(.contentHash)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.insights = try container.sdkDecodeIfPresent(.insights)
-        self.credentials = try container.sdkDecodeIfPresent(.credentials)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("content_hash", self.contentHash, #"^[0-9a-f]{64}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        agentspecSchemaVersion = try container.sdkDecodeRequired(.agentspecSchemaVersion)
+        manifest = try container.sdkDecodeRequired(.manifest)
+        contentHash = try container.sdkDecodeRequired(.contentHash)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        insights = try container.sdkDecodeIfPresent(.insights)
+        credentials = try container.sdkDecodeIfPresent(.credentials)
+        try sdkValidateUuid("id", id)
+        try sdkValidatePattern("content_hash", contentHash, #"^[0-9a-f]{64}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -311,17 +311,17 @@ public struct AgentManifestSpecSandbox: Codable {
     }
 }
 
-extension AgentManifestSpecSandbox {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecSandbox {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.template = try container.sdkDecodeIfPresent(.template)
-        self.persistentWorkspace = try container.sdkDecodeIfPresent(.persistentWorkspace)
-        self.idleTimeoutSeconds = try container.sdkDecodeIfPresent(.idleTimeoutSeconds)
-        self.maxLifetimeSeconds = try container.sdkDecodeIfPresent(.maxLifetimeSeconds)
-        self.sizeSlug = try container.sdkDecodeIfPresent(.sizeSlug)
-        self.mounts = try container.sdkDecodeIfPresent(.mounts)
-        self.egress = try container.sdkDecodeIfPresent(.egress)
-        if let value = self.mounts {
+        template = try container.sdkDecodeIfPresent(.template)
+        persistentWorkspace = try container.sdkDecodeIfPresent(.persistentWorkspace)
+        idleTimeoutSeconds = try container.sdkDecodeIfPresent(.idleTimeoutSeconds)
+        maxLifetimeSeconds = try container.sdkDecodeIfPresent(.maxLifetimeSeconds)
+        sizeSlug = try container.sdkDecodeIfPresent(.sizeSlug)
+        mounts = try container.sdkDecodeIfPresent(.mounts)
+        egress = try container.sdkDecodeIfPresent(.egress)
+        if let value = mounts {
             try validateItems("mounts", value, min: nil, max: 8)
         }
     }
@@ -362,13 +362,13 @@ public struct AgentManifestSpecDefaultsBudget: Codable {
     }
 }
 
-extension AgentManifestSpecDefaultsBudget {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecDefaultsBudget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxCostUsd = try container.sdkDecodeIfPresent(.maxCostUsd)
-        self.maxSteps = try container.sdkDecodeIfPresent(.maxSteps)
-        self.maxWallClockSeconds = try container.sdkDecodeIfPresent(.maxWallClockSeconds)
-        self.onBreach = try container.sdkDecodeIfPresent(.onBreach)
+        maxCostUsd = try container.sdkDecodeIfPresent(.maxCostUsd)
+        maxSteps = try container.sdkDecodeIfPresent(.maxSteps)
+        maxWallClockSeconds = try container.sdkDecodeIfPresent(.maxWallClockSeconds)
+        onBreach = try container.sdkDecodeIfPresent(.onBreach)
     }
 }
 
@@ -388,10 +388,10 @@ public struct AgentManifestSpecWorkspace: Codable {
     }
 }
 
-extension AgentManifestSpecWorkspace {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecWorkspace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.repos = try container.sdkDecodeIfPresent(.repos)
+        repos = try container.sdkDecodeIfPresent(.repos)
     }
 }
 
@@ -410,10 +410,10 @@ public struct AgentManifestSpecDefaults: Codable {
     }
 }
 
-extension AgentManifestSpecDefaults {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecDefaults {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.budget = try container.sdkDecodeIfPresent(.budget)
+        budget = try container.sdkDecodeIfPresent(.budget)
     }
 }
 
@@ -464,26 +464,26 @@ public struct AgentManifestSpecSkillsItem: Codable {
         self.license = license
         self.metadata = metadata
         self.allowedTools = allowedTools
-            try validateLength("name", self.name, min: nil, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9]+(-[a-z0-9]+)*$"#)
-            try validateLength("description", self.description, min: nil, max: 1024)
-            try validateLength("instructions", self.instructions, min: nil, max: 32768)
+        try validateLength("name", self.name, min: nil, max: 64)
+        try sdkValidatePattern("name", self.name, #"^[a-z0-9]+(-[a-z0-9]+)*$"#)
+        try validateLength("description", self.description, min: nil, max: 1024)
+        try validateLength("instructions", self.instructions, min: nil, max: 32768)
     }
 }
 
-extension AgentManifestSpecSkillsItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecSkillsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.description = try container.sdkDecodeRequired(.description)
-        self.instructions = try container.sdkDecodeRequired(.instructions)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
-            try validateLength("name", self.name, min: nil, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9]+(-[a-z0-9]+)*$"#)
-            try validateLength("description", self.description, min: nil, max: 1024)
-            try validateLength("instructions", self.instructions, min: nil, max: 32768)
+        name = try container.sdkDecodeRequired(.name)
+        description = try container.sdkDecodeRequired(.description)
+        instructions = try container.sdkDecodeRequired(.instructions)
+        license = try container.sdkDecodeIfPresent(.license)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        allowedTools = try container.sdkDecodeIfPresent(.allowedTools)
+        try validateLength("name", name, min: nil, max: 64)
+        try sdkValidatePattern("name", name, #"^[a-z0-9]+(-[a-z0-9]+)*$"#)
+        try validateLength("description", description, min: nil, max: 1024)
+        try validateLength("instructions", instructions, min: nil, max: 32768)
     }
 }
 
@@ -502,10 +502,10 @@ public struct AgentManifestSpecSandboxEgressAllowItem: Codable {
     }
 }
 
-extension AgentManifestSpecSandboxEgressAllowItem {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecSandboxEgressAllowItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeRequired(.host)
+        host = try container.sdkDecodeRequired(.host)
     }
 }
 
@@ -525,10 +525,10 @@ public struct AgentConfigResponse: Codable, SdkResource {
     }
 }
 
-extension AgentConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension AgentConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -552,11 +552,11 @@ public struct AgentManifestSpecMemory: Codable {
     }
 }
 
-extension AgentManifestSpecMemory {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecMemory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backend = try container.sdkDecodeRequired(.backend)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
+        backend = try container.sdkDecodeRequired(.backend)
+        scope = try container.sdkDecodeIfPresent(.scope)
     }
 }
 
@@ -588,12 +588,12 @@ public struct AgentManifestMetadata: Codable {
     }
 }
 
-extension AgentManifestMetadata {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        labels = try container.sdkDecodeIfPresent(.labels)
     }
 }
 
@@ -612,9 +612,9 @@ public struct AgentManifestSpecServingScaleToZero: Codable {
     }
 }
 
-extension AgentManifestSpecServingScaleToZero {
-    public init(from decoder: Decoder) throws {
+public extension AgentManifestSpecServingScaleToZero {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.idleSeconds = try container.sdkDecodeIfPresent(.idleSeconds)
+        idleSeconds = try container.sdkDecodeIfPresent(.idleSeconds)
     }
 }

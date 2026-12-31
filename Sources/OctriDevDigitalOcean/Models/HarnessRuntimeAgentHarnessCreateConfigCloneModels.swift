@@ -26,18 +26,18 @@ public struct AgentConfigCloneRequest: Codable {
         self.name = name
         self.secrets = secrets
         self.oauthAssignments = oauthAssignments
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
+        try validateLength("name", self.name, min: 1, max: 64)
+        try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
     }
 }
 
-extension AgentConfigCloneRequest {
-    public init(from decoder: Decoder) throws {
+public extension AgentConfigCloneRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.secrets = try container.sdkDecodeIfPresent(.secrets)
-        self.oauthAssignments = try container.sdkDecodeIfPresent(.oauthAssignments)
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
+        name = try container.sdkDecodeRequired(.name)
+        secrets = try container.sdkDecodeIfPresent(.secrets)
+        oauthAssignments = try container.sdkDecodeIfPresent(.oauthAssignments)
+        try validateLength("name", name, min: 1, max: 64)
+        try sdkValidatePattern("name", name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
     }
 }

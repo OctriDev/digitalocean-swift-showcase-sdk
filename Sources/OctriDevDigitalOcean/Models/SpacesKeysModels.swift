@@ -20,10 +20,10 @@ public struct KeyUpdate: Codable, SdkResource {
     }
 }
 
-extension KeyUpdate {
-    public init(from decoder: Decoder) throws {
+public extension KeyUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
+        key = try container.sdkDecodeIfPresent(.key)
     }
 }
 
@@ -71,15 +71,15 @@ public struct KeyCreateResponse: Codable {
     }
 }
 
-extension KeyCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension KeyCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.secretKey = try container.sdkDecodeIfPresent(.secretKey)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.grants = try container.sdkDecodeIfPresent(.grants)
-        self.accessKey = try container.sdkDecodeIfPresent(.accessKey)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.createdAt {
+        secretKey = try container.sdkDecodeIfPresent(.secretKey)
+        name = try container.sdkDecodeIfPresent(.name)
+        grants = try container.sdkDecodeIfPresent(.grants)
+        accessKey = try container.sdkDecodeIfPresent(.accessKey)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -117,14 +117,14 @@ public struct Key: Codable {
     }
 }
 
-extension Key {
-    public init(from decoder: Decoder) throws {
+public extension Key {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.grants = try container.sdkDecodeIfPresent(.grants)
-        self.accessKey = try container.sdkDecodeIfPresent(.accessKey)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.createdAt {
+        name = try container.sdkDecodeIfPresent(.name)
+        grants = try container.sdkDecodeIfPresent(.grants)
+        accessKey = try container.sdkDecodeIfPresent(.accessKey)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -149,11 +149,11 @@ public struct KeyRequest: Codable {
     }
 }
 
-extension KeyRequest {
-    public init(from decoder: Decoder) throws {
+public extension KeyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.grants = try container.sdkDecodeIfPresent(.grants)
+        name = try container.sdkDecodeIfPresent(.name)
+        grants = try container.sdkDecodeIfPresent(.grants)
     }
 }
 
@@ -178,11 +178,11 @@ public struct Grant: Codable {
     }
 }
 
-extension Grant {
-    public init(from decoder: Decoder) throws {
+public extension Grant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucket = try container.sdkDecodeRequired(.bucket)
-        self.permission = try container.sdkDecodeRequired(.permission)
+        bucket = try container.sdkDecodeRequired(.bucket)
+        permission = try container.sdkDecodeRequired(.permission)
     }
 }
 
@@ -201,10 +201,10 @@ public struct KeyCreate: Codable, SdkResource {
     }
 }
 
-extension KeyCreate {
-    public init(from decoder: Decoder) throws {
+public extension KeyCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
+        key = try container.sdkDecodeIfPresent(.key)
     }
 }
 
@@ -230,12 +230,12 @@ public struct KeyList: Codable, SdkResource {
     }
 }
 
-extension KeyList {
-    public init(from decoder: Decoder) throws {
+public extension KeyList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        keys = try container.sdkDecodeIfPresent(.keys)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -253,9 +253,9 @@ public struct KeyGet: Codable, SdkResource {
     }
 }
 
-extension KeyGet {
-    public init(from decoder: Decoder) throws {
+public extension KeyGet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.keys = try container.sdkDecodeIfPresent(.keys)
+        keys = try container.sdkDecodeIfPresent(.keys)
     }
 }

@@ -13,14 +13,14 @@ public class VpcPeeringsNamespace {
         self.config = config
     }
 
-/// To list all of the VPC peerings on your account, send a GET request to `/v2/vpc_peerings`.
+    /// To list all of the VPC peerings on your account, send a GET request to `/v2/vpc_peerings`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
         region: RegionSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcPeerings {
-        return try await VpcPeeringsMethods.vpcPeeringsList(
+        try await VpcPeeringsMethods.vpcPeeringsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -29,15 +29,17 @@ public class VpcPeeringsNamespace {
         )
     }
 
-/// To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and a list of two VPC IDs
-/// to peer. The response code, 202 Accepted, does not indicate the success or failure of the operation, just that the
-/// request has been accepted for processing.
+    /// To create a new VPC Peering, send a POST request to `/v2/vpc_peerings` specifying a name and a list of two VPC
+    /// IDs
+    /// to peer. The response code, 202 Accepted, does not indicate the success or failure of the operation, just that
+    /// the
+    /// request has been accepted for processing.
     public func create(
         name: String,
         vpcIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> ProvisioningVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsCreate(
+        try await VpcPeeringsMethods.vpcPeeringsCreate(
             config: config,
             name: name,
             vpcIds: vpcIds,
@@ -45,23 +47,24 @@ public class VpcPeeringsNamespace {
         )
     }
 
-/// To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
+    /// To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
     public func get(vpcPeeringId: String, requestOptions: RequestOptions? = nil) async throws -> ActiveVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsGet(
+        try await VpcPeeringsMethods.vpcPeeringsGet(
             config: config,
             vpcPeeringId: vpcPeeringId,
             requestOptions: requestOptions
         )
     }
 
-/// To update the name of a VPC peering, send a PATCH request to `/v2/vpc_peerings/$VPC_PEERING_ID` with the new `name`
-/// in the request body.
+    /// To update the name of a VPC peering, send a PATCH request to `/v2/vpc_peerings/$VPC_PEERING_ID` with the new
+    /// `name`
+    /// in the request body.
     public func patch(
         vpcPeeringId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActiveVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsPatch(
+        try await VpcPeeringsMethods.vpcPeeringsPatch(
             config: config,
             vpcPeeringId: vpcPeeringId,
             name: name,
@@ -69,9 +72,9 @@ public class VpcPeeringsNamespace {
         )
     }
 
-/// To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
+    /// To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
     public func delete(vpcPeeringId: String, requestOptions: RequestOptions? = nil) async throws -> DeletingVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsDelete(
+        try await VpcPeeringsMethods.vpcPeeringsDelete(
             config: config,
             vpcPeeringId: vpcPeeringId,
             requestOptions: requestOptions

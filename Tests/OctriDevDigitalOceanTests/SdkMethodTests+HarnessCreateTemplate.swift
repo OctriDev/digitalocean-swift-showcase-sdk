@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_create_template")
         let actual = try await client.harnessRuntime.harnessCreateTemplate(
-                    name: "Example Name",
-                    baseTemplate: "base_template",
-                    sourceOciRef: "source_oci_ref"
-                )
+            name: "Example Name",
+            baseTemplate: "base_template",
+            sourceOciRef: "source_oci_ref"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_create_template", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessCreateTemplate(
-                    name: "Example Name",
-                    baseTemplate: "base_template",
-                    sourceOciRef: "source_oci_ref"
-                )
+            try await client.harnessRuntime.harnessCreateTemplate(
+                name: "Example Name",
+                baseTemplate: "base_template",
+                sourceOciRef: "source_oci_ref"
+            )
         }
     }
 }

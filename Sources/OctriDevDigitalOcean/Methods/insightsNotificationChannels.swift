@@ -7,24 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
     /// Results are paginated with `page` and `per_page` (default `20`, maximum `200`).
     ///
     /// - Parameters:
     ///   - page: Which 'page' of paginated results to return.
     ///   - perPage: Number of items returned per page
-    public static func insightsListNotificationChannels(
+    static func insightsListNotificationChannels(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InsightsListNotificationChannelsResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
@@ -39,7 +39,8 @@ extension InsightsMethods {
             decoder: .json,
             operationId: "insights_list_notificationChannels",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -13,16 +13,17 @@ public class DropletActionsNamespace {
         self.config = config
     }
 
-/// To retrieve a list of all actions that have been executed for a Droplet, send a GET request to
-/// `/v2/droplets/$DROPLET_ID/actions`. The results will be returned as a JSON object with an `actions` key. This will
-/// be set to an array filled with `action` objects containing the standard `action` attributes.
+    /// To retrieve a list of all actions that have been executed for a Droplet, send a GET request to
+    /// `/v2/droplets/$DROPLET_ID/actions`. The results will be returned as a JSON object with an `actions` key. This
+    /// will
+    /// be set to an array filled with `action` objects containing the standard `action` attributes.
     public func list(
         dropletId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDropletActions {
-        return try await DropletActionsMethods.dropletActionsList(
+        try await DropletActionsMethods.dropletActionsList(
             config: config,
             dropletId: dropletId,
             perPage: perPage,
@@ -31,9 +32,11 @@ public class DropletActionsNamespace {
         )
     }
 
-/// Triggers an action on a specific Droplet, such as rebooting it, changing its size, or creating a snapshot. Supply
-/// the action `type` and any additional fields required for that action; restoring a Droplet requires a backup image of
-/// that Droplet. A 201 response includes an action object you can use to track the operation.
+    /// Triggers an action on a specific Droplet, such as rebooting it, changing its size, or creating a snapshot.
+    /// Supply
+    /// the action `type` and any additional fields required for that action; restoring a Droplet requires a backup
+    /// image of
+    /// that Droplet. A 201 response includes an action object you can use to track the operation.
     ///
     /// To initiate an action on a Droplet send a POST request to `/v2/droplets/$DROPLET_ID/actions`. In the JSON body
     /// to the request, set the `type` attribute to one of the supported action types: | Action | Details | Required
@@ -59,7 +62,7 @@ public class DropletActionsNamespace {
         body: DropletActionsPostRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DropletActionResponse {
-        return try await DropletActionsMethods.dropletActionsPost(
+        try await DropletActionsMethods.dropletActionsPost(
             config: config,
             dropletId: dropletId,
             body: body,
@@ -67,9 +70,10 @@ public class DropletActionsNamespace {
         )
     }
 
-/// Triggers a supported action on Droplets that match a tag. Set the action `type` in the request body; bulk actions
-/// support power, shutdown, IPv6, backup, and snapshot operations, with IPv6 enablement requiring the Droplet to be
-/// powered off. A 201 response includes an action object for each affected Droplet.
+    /// Triggers a supported action on Droplets that match a tag. Set the action `type` in the request body; bulk
+    /// actions
+    /// support power, shutdown, IPv6, backup, and snapshot operations, with IPv6 enablement requiring the Droplet to be
+    /// powered off. A 201 response includes an action object for each affected Droplet.
     ///
     /// Some actions can be performed in bulk on tagged Droplets. The actions can be initiated by sending a POST to
     /// `/v2/droplets/actions?tag_name=$TAG_NAME` with the action arguments. Only a sub-set of action types are
@@ -81,7 +85,7 @@ public class DropletActionsNamespace {
         body: DropletActionsPostByTagRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DropletActionsResponse {
-        return try await DropletActionsMethods.dropletActionsPostByTag(
+        try await DropletActionsMethods.dropletActionsPostByTag(
             config: config,
             tagName: tagName,
             body: body,
@@ -89,14 +93,15 @@ public class DropletActionsNamespace {
         )
     }
 
-/// To retrieve a Droplet action, send a GET request to `/v2/droplets/$DROPLET_ID/actions/$ACTION_ID`. The response will
-/// be a JSON object with a key called `action`. The value will be a Droplet action object.
+    /// To retrieve a Droplet action, send a GET request to `/v2/droplets/$DROPLET_ID/actions/$ACTION_ID`. The response
+    /// will
+    /// be a JSON object with a key called `action`. The value will be a Droplet action object.
     public func get(
         dropletId: Int,
         actionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionResponse {
-        return try await DropletActionsMethods.dropletActionsGet(
+        try await DropletActionsMethods.dropletActionsGet(
             config: config,
             dropletId: dropletId,
             actionId: actionId,

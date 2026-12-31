@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
     /// deployment to stop. The response contains the deployment after it has been cancelled.
     ///
@@ -16,7 +16,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - appId: The app ID
     ///   - deploymentId: The deployment ID
-    public static func appsCancelDeployment(
+    static func appsCancelDeployment(
         config: ClientConfig,
         appId: String,
         deploymentId: String,
@@ -29,7 +29,7 @@ extension AppsMethods {
                 sdkPathParameter("app_id", appId),
                 "/deployments/",
                 sdkPathParameter("deployment_id", deploymentId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_update_nodePool")
         let actual = try await client.kubernetes.updateNodePool(
-                    options: KubernetesMethods.KubernetesUpdateNodePoolOptions(
-                        clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                        nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d",
-                        name: "frontend-pool",
-                        count: 3,
-                        tags: example.argument("tags"),
-                        labels: example.argument("labels"),
-                        taints: example.argument("taints"),
-                        autoScale: true,
-                        minNodes: 3,
-                        maxNodes: 6
-                    )
-                )
+            options: KubernetesMethods.KubernetesUpdateNodePoolOptions(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d",
+                name: "frontend-pool",
+                count: 3,
+                tags: example.argument("tags"),
+                labels: example.argument("labels"),
+                taints: example.argument("taints"),
+                autoScale: true,
+                minNodes: 3,
+                maxNodes: 6
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_update_nodePool", "401")
         await example.expectError(401) {
-        try await client.kubernetes.updateNodePool(
-                    options: KubernetesMethods.KubernetesUpdateNodePoolOptions(
-                        clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                        nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d",
-                        name: "frontend-pool",
-                        count: 3,
-                        tags: example.argument("tags"),
-                        labels: example.argument("labels"),
-                        taints: example.argument("taints"),
-                        autoScale: true,
-                        minNodes: 3,
-                        maxNodes: 6
-                    )
+            try await client.kubernetes.updateNodePool(
+                options: KubernetesMethods.KubernetesUpdateNodePoolOptions(
+                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                    nodePoolId: "cdda885e-7663-40c8-bc74-3a036c66545d",
+                    name: "frontend-pool",
+                    count: 3,
+                    tags: example.argument("tags"),
+                    labels: example.argument("labels"),
+                    taints: example.argument("taints"),
+                    autoScale: true,
+                    minNodes: 3,
+                    maxNodes: 6
                 )
+            )
         }
     }
 }

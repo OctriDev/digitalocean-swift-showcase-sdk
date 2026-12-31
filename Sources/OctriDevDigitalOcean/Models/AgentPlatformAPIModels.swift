@@ -46,14 +46,14 @@ public struct GenaiapiRegion: Codable {
     }
 }
 
-extension GenaiapiRegion {
-    public init(from decoder: Decoder) throws {
+public extension GenaiapiRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inferenceUrl = try container.sdkDecodeIfPresent(.inferenceUrl)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.servesBatch = try container.sdkDecodeIfPresent(.servesBatch)
-        self.servesInference = try container.sdkDecodeIfPresent(.servesInference)
-        self.streamInferenceUrl = try container.sdkDecodeIfPresent(.streamInferenceUrl)
+        inferenceUrl = try container.sdkDecodeIfPresent(.inferenceUrl)
+        region = try container.sdkDecodeIfPresent(.region)
+        servesBatch = try container.sdkDecodeIfPresent(.servesBatch)
+        servesInference = try container.sdkDecodeIfPresent(.servesInference)
+        streamInferenceUrl = try container.sdkDecodeIfPresent(.streamInferenceUrl)
     }
 }
 

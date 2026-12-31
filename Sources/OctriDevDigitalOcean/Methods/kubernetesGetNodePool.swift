@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To show information about a specific node pool in a Kubernetes cluster, send a GET request to
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
     ///
@@ -15,7 +15,7 @@ extension KubernetesMethods {
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
     ///   - nodePoolId: A unique ID that can be used to reference a Kubernetes node
     ///     pool.
-    public static func kubernetesGetNodePool(
+    static func kubernetesGetNodePool(
         config: ClientConfig,
         clusterId: String,
         nodePoolId: String,
@@ -31,7 +31,7 @@ extension KubernetesMethods {
                 "/v2/kubernetes/clusters/",
                 sdkPathParameter("cluster_id", clusterId),
                 "/node_pools/",
-                sdkPathParameter("node_pool_id", nodePoolId)
+                sdkPathParameter("node_pool_id", nodePoolId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -42,7 +42,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

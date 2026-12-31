@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_attach_agent_guardrails")
         let actual = try await client.agentPlatformApi.genaiAttachAgentGuardrails(
-                    agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    guardrails: example.argument("guardrails")
-                )
+            agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+            guardrails: example.argument("guardrails")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_attach_agent_guardrails", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiAttachAgentGuardrails(
-                    agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    guardrails: example.argument("guardrails")
-                )
+            try await client.agentPlatformApi.genaiAttachAgentGuardrails(
+                agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                guardrails: example.argument("guardrails")
+            )
         }
     }
 }

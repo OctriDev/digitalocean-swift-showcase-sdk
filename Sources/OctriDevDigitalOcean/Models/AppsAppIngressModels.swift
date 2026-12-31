@@ -47,14 +47,14 @@ public struct AppIngressSpecRuleRoutingRedirect: Codable {
     }
 }
 
-extension AppIngressSpecRuleRoutingRedirect {
-    public init(from decoder: Decoder) throws {
+public extension AppIngressSpecRuleRoutingRedirect {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.authority = try container.sdkDecodeIfPresent(.authority)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.scheme = try container.sdkDecodeIfPresent(.scheme)
-        self.redirectCode = try container.sdkDecodeIfPresent(.redirectCode)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        authority = try container.sdkDecodeIfPresent(.authority)
+        port = try container.sdkDecodeIfPresent(.port)
+        scheme = try container.sdkDecodeIfPresent(.scheme)
+        redirectCode = try container.sdkDecodeIfPresent(.redirectCode)
     }
 }
 
@@ -84,12 +84,12 @@ public struct AppIngressSpec: Codable {
     }
 }
 
-extension AppIngressSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppIngressSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rules = try container.sdkDecodeIfPresent(.rules)
-        self.customErrorPageUrl = try container.sdkDecodeIfPresent(.customErrorPageUrl)
-        if let value = self.customErrorPageUrl {
+        rules = try container.sdkDecodeIfPresent(.rules)
+        customErrorPageUrl = try container.sdkDecodeIfPresent(.customErrorPageUrl)
+        if let value = customErrorPageUrl {
             try sdkValidatePattern("custom_error_page_url", value, #"^https://"#)
             try sdkValidateUri("custom_error_page_url", value)
         }
@@ -115,18 +115,18 @@ public struct AppIngressSpecRuleStringMatchPrefix: Codable {
     }
 }
 
-extension AppIngressSpecRuleStringMatchPrefix {
-    public init(from decoder: Decoder) throws {
+public extension AppIngressSpecRuleStringMatchPrefix {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-        if let value = self.prefix {
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        if let value = prefix {
             try validateLength("prefix", value, min: nil, max: 256)
         }
     }
 }
 
-extension AppIngressSpecRuleStringMatchPrefix {
-    public func encode(to encoder: Encoder) throws {
+public extension AppIngressSpecRuleStringMatchPrefix {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(prefix, forKey: .prefix)
     }
@@ -165,12 +165,12 @@ public struct AppIngressSpecRuleRoutingComponent: Codable {
     }
 }
 
-extension AppIngressSpecRuleRoutingComponent {
-    public init(from decoder: Decoder) throws {
+public extension AppIngressSpecRuleRoutingComponent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.preservePathPrefix = try container.sdkDecodeIfPresent(.preservePathPrefix)
-        self.rewrite = try container.sdkDecodeIfPresent(.rewrite)
+        name = try container.sdkDecodeRequired(.name)
+        preservePathPrefix = try container.sdkDecodeIfPresent(.preservePathPrefix)
+        rewrite = try container.sdkDecodeIfPresent(.rewrite)
     }
 }
 
@@ -195,11 +195,11 @@ public struct AppIngressSpecRuleMatch: Codable {
     }
 }
 
-extension AppIngressSpecRuleMatch {
-    public init(from decoder: Decoder) throws {
+public extension AppIngressSpecRuleMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.authority = try container.sdkDecodeIfPresent(.authority)
+        path = try container.sdkDecodeIfPresent(.path)
+        authority = try container.sdkDecodeIfPresent(.authority)
     }
 }
 
@@ -222,18 +222,18 @@ public struct AppIngressSpecRuleStringMatchExact: Codable {
     }
 }
 
-extension AppIngressSpecRuleStringMatchExact {
-    public init(from decoder: Decoder) throws {
+public extension AppIngressSpecRuleStringMatchExact {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exact = try container.sdkDecodeIfPresent(.exact)
-        if let value = self.exact {
+        exact = try container.sdkDecodeIfPresent(.exact)
+        if let value = exact {
             try validateLength("exact", value, min: nil, max: 256)
         }
     }
 }
 
-extension AppIngressSpecRuleStringMatchExact {
-    public func encode(to encoder: Encoder) throws {
+public extension AppIngressSpecRuleStringMatchExact {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(exact, forKey: .exact)
     }
@@ -270,12 +270,12 @@ public struct AppIngressSpecRule: Codable {
     }
 }
 
-extension AppIngressSpecRule {
-    public init(from decoder: Decoder) throws {
+public extension AppIngressSpecRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.cors = try container.sdkDecodeIfPresent(.cors)
-        self.component = try container.sdkDecodeIfPresent(.component)
-        self.redirect = try container.sdkDecodeIfPresent(.redirect)
+        match = try container.sdkDecodeIfPresent(.match)
+        cors = try container.sdkDecodeIfPresent(.cors)
+        component = try container.sdkDecodeIfPresent(.component)
+        redirect = try container.sdkDecodeIfPresent(.redirect)
     }
 }

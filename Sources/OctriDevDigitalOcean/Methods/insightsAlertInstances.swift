@@ -9,7 +9,7 @@ import Foundation
 
 public enum InsightsMethods {}
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To list alert instances for your account, send a GET request to `/v2/insights/alert-instances`. Alert instances
     /// are read-only records of alert rule firings against your resources. Results can optionally be filtered by
     /// `status`, `rule_id`, or `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because
@@ -26,7 +26,7 @@ extension InsightsMethods {
     ///     rule with this ID are returned.
     ///   - resourceUrn: Optional filter. When set, only resources associated with
     ///     this resource URN are returned.
-    public static func insightsListAlertInstances(
+    static func insightsListAlertInstances(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -35,15 +35,15 @@ extension InsightsMethods {
         resourceUrn: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAlertInstancesResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let ruleId = ruleId {
+        if let ruleId {
             try sdkValidateUuid("rule_id", ruleId)
         }
 
@@ -66,8 +66,9 @@ extension InsightsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -75,7 +76,7 @@ extension InsightsMethods {
     ///
     /// - Parameters:
     ///   - id: A unique identifier for an alert instance.
-    public static func insightsGetAlertInstance(
+    static func insightsGetAlertInstance(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -94,7 +95,7 @@ extension InsightsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

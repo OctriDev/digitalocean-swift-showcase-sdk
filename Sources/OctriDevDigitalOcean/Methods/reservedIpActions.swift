@@ -9,13 +9,13 @@ import Foundation
 
 public enum ReservedIpActionsMethods {}
 
-extension ReservedIpActionsMethods {
+public extension ReservedIpActionsMethods {
     /// To retrieve all actions that have been executed on a reserved IP, send a GET request to
     /// `/v2/reserved_ips/$RESERVED_IP/actions`.
     ///
     /// - Parameters:
     ///   - reservedIp: A reserved IP address.
-    public static func reservedIpsActionsList(
+    static func reservedIpsActionsList(
         config: ClientConfig,
         reservedIp: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension ReservedIpActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,12 +43,13 @@ extension ReservedIpActionsMethods {
     /// operation.
     ///
     /// To initiate an action on a reserved IP send a POST request to `/v2/reserved_ips/$RESERVED_IP/actions`. In the
-    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
+    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details
+    /// |------------|-------- |
     /// `assign` | Assigns a reserved IP to a Droplet | `unassign` | Unassign a reserved IP from a Droplet
     ///
     /// - Parameters:
     ///   - reservedIp: A reserved IP address.
-    public static func reservedIpsActionsPost(
+    static func reservedIpsActionsPost(
         config: ClientConfig,
         reservedIp: String,
         body: ReservedIPsActionsPostRequestBody? = nil,
@@ -58,7 +59,7 @@ extension ReservedIpActionsMethods {
             "POST",
             ["/v2/reserved_ips/", sdkPathParameter("reserved_ip", reservedIp), "/actions"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "reservedIPsActions_post",
             options: requestOptions,
@@ -67,7 +68,7 @@ extension ReservedIpActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

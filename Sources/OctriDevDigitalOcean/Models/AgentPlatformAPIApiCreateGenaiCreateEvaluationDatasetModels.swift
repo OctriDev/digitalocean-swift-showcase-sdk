@@ -21,10 +21,10 @@ public struct ApiCreateEvaluationDatasetOutput: Codable, SdkResource {
     }
 }
 
-extension ApiCreateEvaluationDatasetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateEvaluationDatasetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evaluationDatasetUuid = try container.sdkDecodeIfPresent(.evaluationDatasetUuid)
+        evaluationDatasetUuid = try container.sdkDecodeIfPresent(.evaluationDatasetUuid)
     }
 }
 
@@ -63,12 +63,12 @@ public struct ApiCreateEvaluationDatasetInputPublic: Codable {
     }
 }
 
-extension ApiCreateEvaluationDatasetInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateEvaluationDatasetInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.datasetParadigm = try container.sdkDecodeIfPresent(.datasetParadigm)
-        self.datasetType = try container.sdkDecodeIfPresent(.datasetType)
-        self.fileUploadDataset = try container.sdkDecodeIfPresent(.fileUploadDataset)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        datasetParadigm = try container.sdkDecodeIfPresent(.datasetParadigm)
+        datasetType = try container.sdkDecodeIfPresent(.datasetType)
+        fileUploadDataset = try container.sdkDecodeIfPresent(.fileUploadDataset)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }

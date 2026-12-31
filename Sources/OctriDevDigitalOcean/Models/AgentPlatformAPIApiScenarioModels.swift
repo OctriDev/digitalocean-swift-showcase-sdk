@@ -78,22 +78,22 @@ public struct ApiScenarioLibraryEntry: Codable {
     }
 }
 
-extension ApiScenarioLibraryEntry {
-    public init(from decoder: Decoder) throws {
+public extension ApiScenarioLibraryEntry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.goalDescription = try container.sdkDecodeIfPresent(.goalDescription)
-        self.libraryScenarioUuid = try container.sdkDecodeIfPresent(.libraryScenarioUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scenarioCount = try container.sdkDecodeIfPresent(.scenarioCount)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        category = try container.sdkDecodeIfPresent(.category)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        goalDescription = try container.sdkDecodeIfPresent(.goalDescription)
+        libraryScenarioUuid = try container.sdkDecodeIfPresent(.libraryScenarioUuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        scenarioCount = try container.sdkDecodeIfPresent(.scenarioCount)
+        status = try container.sdkDecodeIfPresent(.status)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -153,16 +153,16 @@ public struct ApiScenario: Codable {
     }
 }
 
-extension ApiScenario {
-    public init(from decoder: Decoder) throws {
+public extension ApiScenario {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.explorationBudget = try container.sdkDecodeIfPresent(.explorationBudget)
-        self.maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
-        self.stoppingCriteria = try container.sdkDecodeIfPresent(.stoppingCriteria)
-        self.userPersona = try container.sdkDecodeIfPresent(.userPersona)
+        description = try container.sdkDecodeIfPresent(.description)
+        explorationBudget = try container.sdkDecodeIfPresent(.explorationBudget)
+        maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
+        name = try container.sdkDecodeIfPresent(.name)
+        scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
+        stoppingCriteria = try container.sdkDecodeIfPresent(.stoppingCriteria)
+        userPersona = try container.sdkDecodeIfPresent(.userPersona)
     }
 }
 
@@ -303,34 +303,34 @@ public struct ApiScenarioSet: Codable {
     }
 }
 
-extension ApiScenarioSet {
-    public init(from decoder: Decoder) throws {
+public extension ApiScenarioSet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucketName = try container.sdkDecodeIfPresent(.bucketName)
-        self.bucketRegion = try container.sdkDecodeIfPresent(.bucketRegion)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.generatorModelUuid = try container.sdkDecodeIfPresent(.generatorModelUuid)
-        self.libraryScenarioUuid = try container.sdkDecodeIfPresent(.libraryScenarioUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scenarioCount = try container.sdkDecodeIfPresent(.scenarioCount)
-        self.scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
-        self.sourceExportId = try container.sdkDecodeIfPresent(.sourceExportId)
-        self.sourceGoalDescription = try container.sdkDecodeIfPresent(.sourceGoalDescription)
-        self.sourceKind = try container.sdkDecodeIfPresent(.sourceKind)
-        self.spacesKey = try container.sdkDecodeIfPresent(.spacesKey)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.workflowUuid = try container.sdkDecodeIfPresent(.workflowUuid)
-        if let value = self.createdAt {
+        bucketName = try container.sdkDecodeIfPresent(.bucketName)
+        bucketRegion = try container.sdkDecodeIfPresent(.bucketRegion)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        generatorModelUuid = try container.sdkDecodeIfPresent(.generatorModelUuid)
+        libraryScenarioUuid = try container.sdkDecodeIfPresent(.libraryScenarioUuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        scenarioCount = try container.sdkDecodeIfPresent(.scenarioCount)
+        scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
+        sourceExportId = try container.sdkDecodeIfPresent(.sourceExportId)
+        sourceGoalDescription = try container.sdkDecodeIfPresent(.sourceGoalDescription)
+        sourceKind = try container.sdkDecodeIfPresent(.sourceKind)
+        spacesKey = try container.sdkDecodeIfPresent(.spacesKey)
+        status = try container.sdkDecodeIfPresent(.status)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        workflowUuid = try container.sdkDecodeIfPresent(.workflowUuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

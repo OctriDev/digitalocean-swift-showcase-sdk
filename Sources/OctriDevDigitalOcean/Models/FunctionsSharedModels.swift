@@ -20,10 +20,10 @@ public struct TriggerResponse: Codable, SdkResource {
     }
 }
 
-extension TriggerResponse {
-    public init(from decoder: Decoder) throws {
+public extension TriggerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.trigger = try container.sdkDecodeIfPresent(.trigger)
+        trigger = try container.sdkDecodeIfPresent(.trigger)
     }
 }
 
@@ -42,10 +42,10 @@ public struct NamespaceCreated: Codable, SdkResource {
     }
 }
 
-extension NamespaceCreated {
-    public init(from decoder: Decoder) throws {
+public extension NamespaceCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
     }
 }
 
@@ -99,21 +99,21 @@ public struct AccessKey: Codable {
     }
 }
 
-extension AccessKey {
-    public init(from decoder: Decoder) throws {
+public extension AccessKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.expiresAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -180,17 +180,17 @@ public struct NamespaceInfo: Codable {
     }
 }
 
-extension NamespaceInfo {
-    public init(from decoder: Decoder) throws {
+public extension NamespaceInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiHost = try container.sdkDecodeIfPresent(.apiHost)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.key = try container.sdkDecodeIfPresent(.key)
+        apiHost = try container.sdkDecodeIfPresent(.apiHost)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        label = try container.sdkDecodeIfPresent(.label)
+        region = try container.sdkDecodeIfPresent(.region)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        key = try container.sdkDecodeIfPresent(.key)
     }
 }
 
@@ -209,10 +209,10 @@ public struct ScheduledDetailsBody: Codable {
     }
 }
 
-extension ScheduledDetailsBody {
-    public init(from decoder: Decoder) throws {
+public extension ScheduledDetailsBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -236,11 +236,11 @@ public struct TriggerInfoScheduledRuns: Codable {
     }
 }
 
-extension TriggerInfoScheduledRuns {
-    public init(from decoder: Decoder) throws {
+public extension TriggerInfoScheduledRuns {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.lastRunAt = try container.sdkDecodeIfPresent(.lastRunAt)
-        self.nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
+        lastRunAt = try container.sdkDecodeIfPresent(.lastRunAt)
+        nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
     }
 }
 
@@ -307,18 +307,18 @@ public struct TriggerInfo: Codable {
     }
 }
 
-extension TriggerInfo {
-    public init(from decoder: Decoder) throws {
+public extension TriggerInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.function = try container.sdkDecodeIfPresent(.function)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.scheduledDetails = try container.sdkDecodeIfPresent(.scheduledDetails)
-        self.scheduledRuns = try container.sdkDecodeIfPresent(.scheduledRuns)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
+        name = try container.sdkDecodeIfPresent(.name)
+        function = try container.sdkDecodeIfPresent(.function)
+        type = try container.sdkDecodeIfPresent(.type)
+        isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        scheduledDetails = try container.sdkDecodeIfPresent(.scheduledDetails)
+        scheduledRuns = try container.sdkDecodeIfPresent(.scheduledRuns)
     }
 }
 
@@ -349,16 +349,16 @@ public struct ScheduledDetails: Codable {
     }
 }
 
-extension ScheduledDetails {
-    public init(from decoder: Decoder) throws {
+public extension ScheduledDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cron = try container.sdkDecodeRequired(.cron)
-        self.body = try container.sdkDecodeIfPresent(.body)
+        cron = try container.sdkDecodeRequired(.cron)
+        body = try container.sdkDecodeIfPresent(.body)
     }
 }
 
-extension ScheduledDetails {
-    public func encode(to encoder: Encoder) throws {
+public extension ScheduledDetails {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(cron, forKey: .cron)
         try container.encodeIfPresent(body, forKey: .body)

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
     ///
     /// - Parameters:
     ///   - uuid: Indexing job id
-    public static func genaiGetIndexingJob(
+    static func genaiGetIndexingJob(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -40,7 +40,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - uuid: A unique identifier for an indexing job.
     ///   - uuid2: A unique identifier for an indexing job.
-    public static func genaiCancelIndexingJob(
+    static func genaiCancelIndexingJob(
         config: ClientConfig,
         uuid: String,
         uuid2: String? = nil,
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListKnowledgeBases(
+    static func genaiListKnowledgeBases(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -94,8 +94,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -105,6 +106,6 @@ struct GenaiCancelIndexingJobRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
     }
 }

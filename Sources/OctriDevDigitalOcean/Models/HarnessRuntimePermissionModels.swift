@@ -20,17 +20,17 @@ public struct PermissionNetwork: Codable {
         case allow
     }
 
-    public init(`default`: PermissionNetworkDefault? = nil, allow: [String]? = nil) {
-        self.`default` = `default`
+    public init(default: PermissionNetworkDefault? = nil, allow: [String]? = nil) {
+        self.default = `default`
         self.allow = allow
     }
 }
 
-extension PermissionNetwork {
-    public init(from decoder: Decoder) throws {
+public extension PermissionNetwork {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.allow = try container.sdkDecodeIfPresent(.allow)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        allow = try container.sdkDecodeIfPresent(.allow)
     }
 }
 
@@ -54,11 +54,11 @@ public struct PermissionFilesystem: Codable {
     }
 }
 
-extension PermissionFilesystem {
-    public init(from decoder: Decoder) throws {
+public extension PermissionFilesystem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.allowWrite = try container.sdkDecodeIfPresent(.allowWrite)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        allowWrite = try container.sdkDecodeIfPresent(.allowWrite)
     }
 }
 
@@ -99,13 +99,13 @@ public struct PermissionRule: Codable {
     }
 }
 
-extension PermissionRule {
-    public init(from decoder: Decoder) throws {
+public extension PermissionRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tool = try container.sdkDecodeRequired(.tool)
-        self.action = try container.sdkDecodeRequired(.action)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.enforcement = try container.sdkDecodeIfPresent(.enforcement)
+        tool = try container.sdkDecodeRequired(.tool)
+        action = try container.sdkDecodeRequired(.action)
+        match = try container.sdkDecodeIfPresent(.match)
+        enforcement = try container.sdkDecodeIfPresent(.enforcement)
     }
 }
 

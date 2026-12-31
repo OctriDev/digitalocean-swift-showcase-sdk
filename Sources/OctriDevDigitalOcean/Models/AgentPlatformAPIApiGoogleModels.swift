@@ -25,11 +25,11 @@ public struct ApiGoogleDriveDataSourceDisplay: Codable {
     }
 }
 
-extension ApiGoogleDriveDataSourceDisplay {
-    public init(from decoder: Decoder) throws {
+public extension ApiGoogleDriveDataSourceDisplay {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.folderId = try container.sdkDecodeIfPresent(.folderId)
-        self.folderName = try container.sdkDecodeIfPresent(.folderName)
+        folderId = try container.sdkDecodeIfPresent(.folderId)
+        folderName = try container.sdkDecodeIfPresent(.folderName)
     }
 }
 
@@ -54,10 +54,10 @@ public struct ApiGoogleDriveDataSource: Codable {
     }
 }
 
-extension ApiGoogleDriveDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiGoogleDriveDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.folderId = try container.sdkDecodeIfPresent(.folderId)
-        self.refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
+        folderId = try container.sdkDecodeIfPresent(.folderId)
+        refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
     }
 }

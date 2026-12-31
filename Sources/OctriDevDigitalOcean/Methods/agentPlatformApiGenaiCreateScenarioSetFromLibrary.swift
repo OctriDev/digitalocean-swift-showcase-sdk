@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To create a scenario set from a Common Scenario & Goal Library entry, send a POST request to
     /// `/v2/gen-ai/scenario_library/{library_scenario_uuid}/create_scenario_set`. The library scenarios are copied into
     /// a new scenario set owned by the calling team. The new set is ready to use when creating a simulation run.
@@ -17,7 +17,7 @@ extension AgentPlatformApiMethods {
     ///   - libraryScenarioUuid2: UUID of the library entry to copy.
     ///   - name: Optional name for the new scenario set. Defaults to the library
     ///     entry's name when unset.
-    public static func genaiCreateScenarioSetFromLibrary(
+    static func genaiCreateScenarioSetFromLibrary(
         config: ClientConfig,
         libraryScenarioUuid: String,
         libraryScenarioUuid2: String? = nil,
@@ -34,7 +34,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/scenario_library/",
                 sdkPathParameter("library_scenario_uuid", libraryScenarioUuid),
-                "/create_scenario_set"
+                "/create_scenario_set",
             ].joined(),
             config: config,
             body: requestBody,
@@ -46,7 +46,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,7 +59,7 @@ struct GenaiCreateScenarioSetFromLibraryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.libraryScenarioUuid2, forKey: SdkCodingKey("library_scenario_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(libraryScenarioUuid2, forKey: SdkCodingKey("library_scenario_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

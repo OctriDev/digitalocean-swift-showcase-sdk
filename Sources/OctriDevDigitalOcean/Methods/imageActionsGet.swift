@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ImageActionsMethods {
+public extension ImageActionsMethods {
     /// To retrieve the status of an image action, send a GET request to
     /// `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
     ///
@@ -16,7 +16,7 @@ extension ImageActionsMethods {
     ///     specific image.
     ///   - actionId: A unique numeric ID that can be used to identify and reference
     ///     an action.
-    public static func imageActionsGet(
+    static func imageActionsGet(
         config: ClientConfig,
         imageId: Int,
         actionId: Int,
@@ -30,7 +30,7 @@ extension ImageActionsMethods {
                 "/v2/images/",
                 sdkPathParameter("image_id", imageId),
                 "/actions/",
-                sdkPathParameter("action_id", actionId)
+                sdkPathParameter("action_id", actionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -41,7 +41,7 @@ extension ImageActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

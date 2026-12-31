@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_create_alertRule")
         let actual = try await client.insights.createAlertRule(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_create_alertRule", "400")
         await example.expectError(400) {
-        try await client.insights.createAlertRule(
-                    body: example.argument("body")
-                )
+            try await client.insights.createAlertRule(
+                body: example.argument("body")
+            )
         }
     }
 
@@ -29,11 +29,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_create_notificationChannel")
         let actual = try await client.insights.createNotificationChannel(
-                    name: "Platform alerts",
-                    email: example.argument("email"),
-                    slack: example.argument("slack"),
-                    webhook: example.argument("email")
-                )
+            name: "Platform alerts",
+            email: example.argument("email"),
+            slack: example.argument("slack"),
+            webhook: example.argument("email")
+        )
         try example.expect(actual)
     }
 
@@ -41,46 +41,46 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_create_notificationChannel", "400")
         await example.expectError(400) {
-        try await client.insights.createNotificationChannel(
-                    name: "Platform alerts",
-                    email: example.argument("email"),
-                    slack: example.argument("slack"),
-                    webhook: example.argument("email")
-                )
+            try await client.insights.createNotificationChannel(
+                name: "Platform alerts",
+                email: example.argument("email"),
+                slack: example.argument("slack"),
+                webhook: example.argument("email")
+            )
         }
     }
 
     func testInsightsDeleteAlertRule() async throws {
         let client = try mockClient()
         _ = try await client.insights.deleteAlertRule(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+        )
     }
 
     func testInsightsDeleteAlertRule401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_delete_alertRule", "401")
         await example.expectError(401) {
-        try await client.insights.deleteAlertRule(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            try await client.insights.deleteAlertRule(
+                id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            )
         }
     }
 
     func testInsightsDeleteNotificationChannel() async throws {
         let client = try mockClient()
         _ = try await client.insights.deleteNotificationChannel(
-                    id: "550e8400-e29b-41d4-a716-446655440000"
-                )
+            id: "550e8400-e29b-41d4-a716-446655440000"
+        )
     }
 
     func testInsightsDeleteNotificationChannel401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_delete_notificationChannel", "401")
         await example.expectError(401) {
-        try await client.insights.deleteNotificationChannel(
-                    id: "550e8400-e29b-41d4-a716-446655440000"
-                )
+            try await client.insights.deleteNotificationChannel(
+                id: "550e8400-e29b-41d4-a716-446655440000"
+            )
         }
     }
 
@@ -88,8 +88,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_alertInstance")
         let actual = try await client.insights.getAlertInstance(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+        )
         try example.expect(actual)
     }
 
@@ -97,9 +97,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_get_alertInstance", "401")
         await example.expectError(401) {
-        try await client.insights.getAlertInstance(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            try await client.insights.getAlertInstance(
+                id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            )
         }
     }
 
@@ -107,8 +107,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_alertRule")
         let actual = try await client.insights.getAlertRule(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+        )
         try example.expect(actual)
     }
 
@@ -116,9 +116,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_get_alertRule", "401")
         await example.expectError(401) {
-        try await client.insights.getAlertRule(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            try await client.insights.getAlertRule(
+                id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            )
         }
     }
 
@@ -126,8 +126,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_notificationChannel")
         let actual = try await client.insights.getNotificationChannel(
-                    id: "550e8400-e29b-41d4-a716-446655440000"
-                )
+            id: "550e8400-e29b-41d4-a716-446655440000"
+        )
         try example.expect(actual)
     }
 
@@ -135,9 +135,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_get_notificationChannel", "401")
         await example.expectError(401) {
-        try await client.insights.getNotificationChannel(
-                    id: "550e8400-e29b-41d4-a716-446655440000"
-                )
+            try await client.insights.getNotificationChannel(
+                id: "550e8400-e29b-41d4-a716-446655440000"
+            )
         }
     }
 
@@ -145,11 +145,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_promLabels")
         let actual = try await client.insights.getPromLabels(
-                    region: "nyc3",
-                    start: "1620683817",
-                    end: "1620705417",
-                    match: ["{__name__=~\".+\"}"]
-                )
+            region: "nyc3",
+            start: "1620683817",
+            end: "1620705417",
+            match: ["{__name__=~\".+\"}"]
+        )
         try example.expect(actual)
     }
 
@@ -157,12 +157,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_get_promLabels", "400")
         await example.expectError(400) {
-        try await client.insights.getPromLabels(
-                    region: "nyc3",
-                    start: "1620683817",
-                    end: "1620705417",
-                    match: ["{__name__=~\".+\"}"]
-                )
+            try await client.insights.getPromLabels(
+                region: "nyc3",
+                start: "1620683817",
+                end: "1620705417",
+                match: ["{__name__=~\".+\"}"]
+            )
         }
     }
 
@@ -170,12 +170,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_promLabelValues")
         let actual = try await client.insights.getPromLabelValues(
-                    region: "nyc3",
-                    name: "__name__",
-                    start: "1620683817",
-                    end: "1620705417",
-                    match: ["{__name__=~\".+\"}"]
-                )
+            region: "nyc3",
+            name: "__name__",
+            start: "1620683817",
+            end: "1620705417",
+            match: ["{__name__=~\".+\"}"]
+        )
         try example.expect(actual)
     }
 
@@ -183,13 +183,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_get_promLabelValues", "400")
         await example.expectError(400) {
-        try await client.insights.getPromLabelValues(
-                    region: "nyc3",
-                    name: "__name__",
-                    start: "1620683817",
-                    end: "1620705417",
-                    match: ["{__name__=~\".+\"}"]
-                )
+            try await client.insights.getPromLabelValues(
+                region: "nyc3",
+                name: "__name__",
+                start: "1620683817",
+                end: "1620705417",
+                match: ["{__name__=~\".+\"}"]
+            )
         }
     }
 
@@ -197,11 +197,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_promQuery")
         let actual = try await client.insights.getPromQuery(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    time: "1620683817",
-                    timeout: "30s"
-                )
+            region: "nyc3",
+            query: "do.droplets.cpu_time",
+            time: "1620683817",
+            timeout: "30s"
+        )
         try example.expect(actual)
     }
 
@@ -209,12 +209,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_get_promQuery", "400")
         await example.expectError(400) {
-        try await client.insights.getPromQuery(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    time: "1620683817",
-                    timeout: "30s"
-                )
+            try await client.insights.getPromQuery(
+                region: "nyc3",
+                query: "do.droplets.cpu_time",
+                time: "1620683817",
+                timeout: "30s"
+            )
         }
     }
 
@@ -222,13 +222,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_promQueryRange")
         let actual = try await client.insights.getPromQueryRange(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    start: "1620683817",
-                    end: "1620705417",
-                    step: "15s",
-                    timeout: "30s"
-                )
+            region: "nyc3",
+            query: "do.droplets.cpu_time",
+            start: "1620683817",
+            end: "1620705417",
+            step: "15s",
+            timeout: "30s"
+        )
         try example.expect(actual)
     }
 
@@ -236,14 +236,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_get_promQueryRange", "400")
         await example.expectError(400) {
-        try await client.insights.getPromQueryRange(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    start: "1620683817",
-                    end: "1620705417",
-                    step: "15s",
-                    timeout: "30s"
-                )
+            try await client.insights.getPromQueryRange(
+                region: "nyc3",
+                query: "do.droplets.cpu_time",
+                start: "1620683817",
+                end: "1620705417",
+                step: "15s",
+                timeout: "30s"
+            )
         }
     }
 
@@ -251,11 +251,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_promSeries")
         let actual = try await client.insights.getPromSeries(
-                    region: "nyc3",
-                    match: ["{__name__=\"do.droplets.cpu_time\"}"],
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            region: "nyc3",
+            match: ["{__name__=\"do.droplets.cpu_time\"}"],
+            start: "1620683817",
+            end: "1620705417"
+        )
         try example.expect(actual)
     }
 
@@ -263,12 +263,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_get_promSeries", "400")
         await example.expectError(400) {
-        try await client.insights.getPromSeries(
-                    region: "nyc3",
-                    match: ["{__name__=\"do.droplets.cpu_time\"}"],
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            try await client.insights.getPromSeries(
+                region: "nyc3",
+                match: ["{__name__=\"do.droplets.cpu_time\"}"],
+                start: "1620683817",
+                end: "1620705417"
+            )
         }
     }
 
@@ -276,11 +276,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_get_trace")
         let actual = try await client.insights.getTrace(
-                    region: "nyc3",
-                    traceId: "7b0b4e56abab38362b24e5498eb9ec64",
-                    from: "24h",
-                    to: "now"
-                )
+            region: "nyc3",
+            traceId: "7b0b4e56abab38362b24e5498eb9ec64",
+            from: "24h",
+            to: "now"
+        )
         try example.expect(actual)
     }
 
@@ -288,12 +288,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_get_trace", "401")
         await example.expectError(401) {
-        try await client.insights.getTrace(
-                    region: "nyc3",
-                    traceId: "7b0b4e56abab38362b24e5498eb9ec64",
-                    from: "24h",
-                    to: "now"
-                )
+            try await client.insights.getTrace(
+                region: "nyc3",
+                traceId: "7b0b4e56abab38362b24e5498eb9ec64",
+                from: "24h",
+                to: "now"
+            )
         }
     }
 
@@ -301,12 +301,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_list_alertInstances")
         let actual = try await client.insights.listAlertInstances(
-                    perPage: 2,
-                    page: 1,
-                    status: example.argument("status"),
-                    ruleId: "8f3a2b1c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
-                    resourceUrn: "do:droplet:12345"
-                )
+            perPage: 2,
+            page: 1,
+            status: example.argument("status"),
+            ruleId: "8f3a2b1c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+            resourceUrn: "do:droplet:12345"
+        )
         try example.expect(actual)
     }
 
@@ -314,13 +314,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_list_alertInstances", "400")
         await example.expectError(400) {
-        try await client.insights.listAlertInstances(
-                    perPage: 2,
-                    page: 1,
-                    status: example.argument("status"),
-                    ruleId: "8f3a2b1c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
-                    resourceUrn: "do:droplet:12345"
-                )
+            try await client.insights.listAlertInstances(
+                perPage: 2,
+                page: 1,
+                status: example.argument("status"),
+                ruleId: "8f3a2b1c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+                resourceUrn: "do:droplet:12345"
+            )
         }
     }
 
@@ -328,10 +328,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_list_alertRules")
         let actual = try await client.insights.listAlertRules(
-                    page: 1,
-                    perPage: 2,
-                    resourceUrn: "do:droplet:12345"
-                )
+            page: 1,
+            perPage: 2,
+            resourceUrn: "do:droplet:12345"
+        )
         try example.expect(actual)
     }
 
@@ -339,11 +339,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_list_alertRules", "401")
         await example.expectError(401) {
-        try await client.insights.listAlertRules(
-                    page: 1,
-                    perPage: 2,
-                    resourceUrn: "do:droplet:12345"
-                )
+            try await client.insights.listAlertRules(
+                page: 1,
+                perPage: 2,
+                resourceUrn: "do:droplet:12345"
+            )
         }
     }
 
@@ -351,9 +351,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_list_notificationChannels")
         let actual = try await client.insights.listNotificationChannels(
-                    page: 1,
-                    perPage: 2
-                )
+            page: 1,
+            perPage: 2
+        )
         try example.expect(actual)
     }
 
@@ -361,10 +361,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_list_notificationChannels", "401")
         await example.expectError(401) {
-        try await client.insights.listNotificationChannels(
-                    page: 1,
-                    perPage: 2
-                )
+            try await client.insights.listNotificationChannels(
+                page: 1,
+                perPage: 2
+            )
         }
     }
 
@@ -372,12 +372,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_post_logsSearch")
         let actual = try await client.insights.postLogsSearch(
-                    region: "nyc3",
-                    timeRange: example.argument("timeRange"),
-                    filter: example.argument("filter"),
-                    orderBy: example.argument("orderBy"),
-                    pagination: example.argument("pagination")
-                )
+            region: "nyc3",
+            timeRange: example.argument("timeRange"),
+            filter: example.argument("filter"),
+            orderBy: example.argument("orderBy"),
+            pagination: example.argument("pagination")
+        )
         try example.expect(actual)
     }
 
@@ -385,13 +385,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_post_logsSearch", "400")
         await example.expectError(400) {
-        try await client.insights.postLogsSearch(
-                    region: "nyc3",
-                    timeRange: example.argument("timeRange"),
-                    filter: example.argument("filter"),
-                    orderBy: example.argument("orderBy"),
-                    pagination: example.argument("pagination")
-                )
+            try await client.insights.postLogsSearch(
+                region: "nyc3",
+                timeRange: example.argument("timeRange"),
+                filter: example.argument("filter"),
+                orderBy: example.argument("orderBy"),
+                pagination: example.argument("pagination")
+            )
         }
     }
 
@@ -399,11 +399,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_post_promLabels")
         let actual = try await client.insights.postPromLabels(
-                    region: "nyc3",
-                    start: "1620683817",
-                    end: "1620705417",
-                    match: ["match[]"]
-                )
+            region: "nyc3",
+            start: "1620683817",
+            end: "1620705417",
+            match: ["match[]"]
+        )
         try example.expect(actual)
     }
 
@@ -411,12 +411,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_post_promLabels", "400")
         await example.expectError(400) {
-        try await client.insights.postPromLabels(
-                    region: "nyc3",
-                    start: "1620683817",
-                    end: "1620705417",
-                    match: ["match[]"]
-                )
+            try await client.insights.postPromLabels(
+                region: "nyc3",
+                start: "1620683817",
+                end: "1620705417",
+                match: ["match[]"]
+            )
         }
     }
 
@@ -424,11 +424,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_post_promQuery")
         let actual = try await client.insights.postPromQuery(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    time: "1620683817",
-                    timeout: "30s"
-                )
+            region: "nyc3",
+            query: "do.droplets.cpu_time",
+            time: "1620683817",
+            timeout: "30s"
+        )
         try example.expect(actual)
     }
 
@@ -436,12 +436,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_post_promQuery", "400")
         await example.expectError(400) {
-        try await client.insights.postPromQuery(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    time: "1620683817",
-                    timeout: "30s"
-                )
+            try await client.insights.postPromQuery(
+                region: "nyc3",
+                query: "do.droplets.cpu_time",
+                time: "1620683817",
+                timeout: "30s"
+            )
         }
     }
 
@@ -449,13 +449,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_post_promQueryRange")
         let actual = try await client.insights.postPromQueryRange(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    start: "1620683817",
-                    end: "1620705417",
-                    step: "15s",
-                    timeout: "30s"
-                )
+            region: "nyc3",
+            query: "do.droplets.cpu_time",
+            start: "1620683817",
+            end: "1620705417",
+            step: "15s",
+            timeout: "30s"
+        )
         try example.expect(actual)
     }
 
@@ -463,14 +463,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_post_promQueryRange", "400")
         await example.expectError(400) {
-        try await client.insights.postPromQueryRange(
-                    region: "nyc3",
-                    query: "do.droplets.cpu_time",
-                    start: "1620683817",
-                    end: "1620705417",
-                    step: "15s",
-                    timeout: "30s"
-                )
+            try await client.insights.postPromQueryRange(
+                region: "nyc3",
+                query: "do.droplets.cpu_time",
+                start: "1620683817",
+                end: "1620705417",
+                step: "15s",
+                timeout: "30s"
+            )
         }
     }
 
@@ -478,11 +478,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_post_promSeries")
         let actual = try await client.insights.postPromSeries(
-                    region: "nyc3",
-                    match: ["match[]"],
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            region: "nyc3",
+            match: ["match[]"],
+            start: "1620683817",
+            end: "1620705417"
+        )
         try example.expect(actual)
     }
 
@@ -490,12 +490,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_post_promSeries", "400")
         await example.expectError(400) {
-        try await client.insights.postPromSeries(
-                    region: "nyc3",
-                    match: ["match[]"],
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            try await client.insights.postPromSeries(
+                region: "nyc3",
+                match: ["match[]"],
+                start: "1620683817",
+                end: "1620705417"
+            )
         }
     }
 
@@ -503,12 +503,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_post_spansSearch")
         let actual = try await client.insights.postSpansSearch(
-                    region: "nyc3",
-                    timeRange: example.argument("timeRange"),
-                    filter: example.argument("filter"),
-                    orderBy: example.argument("orderBy"),
-                    pagination: example.argument("pagination")
-                )
+            region: "nyc3",
+            timeRange: example.argument("timeRange"),
+            filter: example.argument("filter"),
+            orderBy: example.argument("orderBy"),
+            pagination: example.argument("pagination")
+        )
         try example.expect(actual)
     }
 
@@ -516,13 +516,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_post_spansSearch", "400")
         await example.expectError(400) {
-        try await client.insights.postSpansSearch(
-                    region: "nyc3",
-                    timeRange: example.argument("timeRange"),
-                    filter: example.argument("filter"),
-                    orderBy: example.argument("orderBy"),
-                    pagination: example.argument("pagination")
-                )
+            try await client.insights.postSpansSearch(
+                region: "nyc3",
+                timeRange: example.argument("timeRange"),
+                filter: example.argument("filter"),
+                orderBy: example.argument("orderBy"),
+                pagination: example.argument("pagination")
+            )
         }
     }
 
@@ -530,12 +530,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_post_tracesSearch")
         let actual = try await client.insights.postTracesSearch(
-                    region: "nyc3",
-                    timeRange: example.argument("timeRange"),
-                    filter: example.argument("filter"),
-                    orderBy: example.argument("filter"),
-                    pagination: example.argument("pagination")
-                )
+            region: "nyc3",
+            timeRange: example.argument("timeRange"),
+            filter: example.argument("filter"),
+            orderBy: example.argument("filter"),
+            pagination: example.argument("pagination")
+        )
         try example.expect(actual)
     }
 
@@ -543,13 +543,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("insights_post_tracesSearch", "401")
         await example.expectError(401) {
-        try await client.insights.postTracesSearch(
-                    region: "nyc3",
-                    timeRange: example.argument("timeRange"),
-                    filter: example.argument("filter"),
-                    orderBy: example.argument("filter"),
-                    pagination: example.argument("pagination")
-                )
+            try await client.insights.postTracesSearch(
+                region: "nyc3",
+                timeRange: example.argument("timeRange"),
+                filter: example.argument("filter"),
+                orderBy: example.argument("filter"),
+                pagination: example.argument("pagination")
+            )
         }
     }
 
@@ -557,10 +557,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_update_alertRule")
         let actual = try await client.insights.updateAlertRule(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    spec: example.argument("spec"),
-                    status: example.argument("status")
-                )
+            id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            spec: example.argument("spec"),
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -568,11 +568,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_update_alertRule", "400")
         await example.expectError(400) {
-        try await client.insights.updateAlertRule(
-                    id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    spec: example.argument("spec"),
-                    status: example.argument("status")
-                )
+            try await client.insights.updateAlertRule(
+                id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                spec: example.argument("spec"),
+                status: example.argument("status")
+            )
         }
     }
 
@@ -580,12 +580,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("insights_update_notificationChannel")
         let actual = try await client.insights.updateNotificationChannel(
-                    id: "550e8400-e29b-41d4-a716-446655440000",
-                    name: "Platform alerts (updated)",
-                    email: example.argument("email"),
-                    slack: example.argument("slack"),
-                    webhook: example.argument("email")
-                )
+            id: "550e8400-e29b-41d4-a716-446655440000",
+            name: "Platform alerts (updated)",
+            email: example.argument("email"),
+            slack: example.argument("slack"),
+            webhook: example.argument("email")
+        )
         try example.expect(actual)
     }
 
@@ -593,13 +593,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("insights_update_notificationChannel", "400")
         await example.expectError(400) {
-        try await client.insights.updateNotificationChannel(
-                    id: "550e8400-e29b-41d4-a716-446655440000",
-                    name: "Platform alerts (updated)",
-                    email: example.argument("email"),
-                    slack: example.argument("slack"),
-                    webhook: example.argument("email")
-                )
+            try await client.insights.updateNotificationChannel(
+                id: "550e8400-e29b-41d4-a716-446655440000",
+                name: "Platform alerts (updated)",
+                email: example.argument("email"),
+                slack: example.argument("slack"),
+                webhook: example.argument("email")
+            )
         }
     }
 }

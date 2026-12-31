@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DedicatedInferenceMethods {
+public extension DedicatedInferenceMethods {
     /// Retrieve a single accelerator by ID for a Dedicated Inference instance. Send a GET request to
     /// `/v2/dedicated-inferences/{dedicated_inference_id}/accelerators/{accelerator_id}`.
     ///
@@ -15,7 +15,7 @@ extension DedicatedInferenceMethods {
     ///   - dedicatedInferenceId: A unique identifier for a Dedicated Inference
     ///     instance.
     ///   - acceleratorId: A unique identifier for a Dedicated Inference accelerator.
-    public static func dedicatedInferencesGetAccelerator(
+    static func dedicatedInferencesGetAccelerator(
         config: ClientConfig,
         dedicatedInferenceId: String,
         acceleratorId: String,
@@ -31,7 +31,7 @@ extension DedicatedInferenceMethods {
                 "/v2/dedicated-inferences/",
                 sdkPathParameter("dedicated_inference_id", dedicatedInferenceId),
                 "/accelerators/",
-                sdkPathParameter("accelerator_id", acceleratorId)
+                sdkPathParameter("accelerator_id", acceleratorId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -42,7 +42,7 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension DedicatedInferenceMethods {
     /// - Parameters:
     ///   - dedicatedInferenceId: A unique identifier for a Dedicated Inference
     ///     instance.
-    public static func dedicatedInferencesGetCa(
+    static func dedicatedInferencesGetCa(
         config: ClientConfig,
         dedicatedInferenceId: String,
         requestOptions: RequestOptions? = nil
@@ -66,7 +66,7 @@ extension DedicatedInferenceMethods {
             [
                 "/v2/dedicated-inferences/",
                 sdkPathParameter("dedicated_inference_id", dedicatedInferenceId),
-                "/ca"
+                "/ca",
             ].joined(),
             config: config,
             decoder: .json,
@@ -77,7 +77,7 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To find series matching one or more selectors, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/series`.
     ///
@@ -19,7 +19,7 @@ extension InsightsMethods {
     ///     UNIX timestamp.
     ///   - end: Optional end timestamp (inclusive). Accepts a RFC3339 string or a
     ///     UNIX timestamp.
-    public static func insightsGetPromSeries(
+    static func insightsGetPromSeries(
         config: ClientConfig,
         region: String,
         match: [String],
@@ -48,8 +48,9 @@ extension InsightsMethods {
                 "429": ApiError.self,
                 "500": PromError.self,
                 "503": PromError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension InsightsMethods {
     ///   - match: One or more series selectors.
     ///   - start: Optional start timestamp.
     ///   - end: Optional end timestamp.
-    public static func insightsPostPromSeries(
+    static func insightsPostPromSeries(
         config: ClientConfig,
         region: String,
         match: [String],
@@ -89,7 +90,7 @@ extension InsightsMethods {
                 "429": ApiError.self,
                 "500": PromError.self,
                 "503": PromError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -103,8 +104,8 @@ struct InsightsPostPromSeriesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.match, forKey: SdkCodingKey("match[]"))
-        try keyedContainer.encodeIfPresent(self.start, forKey: SdkCodingKey("start"))
-        try keyedContainer.encodeIfPresent(self.end, forKey: SdkCodingKey("end"))
+        try keyedContainer.encode(match, forKey: SdkCodingKey("match[]"))
+        try keyedContainer.encodeIfPresent(start, forKey: SdkCodingKey("start"))
+        try keyedContainer.encodeIfPresent(end, forKey: SdkCodingKey("end"))
     }
 }

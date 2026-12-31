@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Deletes the session and its policy. Succeeds without deleting anything when the session does not exist or you
     /// cannot delete it, so repeating a delete also succeeds. A malformed `session_urn` is rejected with 400.
     ///
     /// - Parameters:
     ///   - sessionUrn: URN of the session, for example
     ///     `do:managed_agent_session:<uuid>`.
-    public static func sessionsDelete(
+    static func sessionsDelete(
         config: ClientConfig,
         sessionUrn: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

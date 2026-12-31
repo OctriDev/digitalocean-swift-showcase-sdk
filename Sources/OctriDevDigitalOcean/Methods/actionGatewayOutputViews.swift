@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// An output view is a named projection of one tool version's output: tool calls that use it return only the listed
     /// fields, and its `output_schema` describes the result. The view is bound to the tool version your catalog
     /// currently releases. Returns 409 when your team already has a view with this name on the tool version, and 429
@@ -29,7 +29,7 @@ extension ActionGatewayMethods {
     ///     other version returns 404.
     ///   - toolId: Opaque ID of the tool version; see tool.
     ///   - description: Optional description. At most 512 bytes.
-    public static func outputViewsCreate(
+    static func outputViewsCreate(
         config: ClientConfig,
         name: String,
         fields: [String],
@@ -42,7 +42,7 @@ extension ActionGatewayMethods {
 
         try validateItems("fields", fields, min: 1, max: 64)
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 512)
         }
 
@@ -69,7 +69,7 @@ extension ActionGatewayMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -85,10 +85,10 @@ struct OutputViewsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.fields, forKey: SdkCodingKey("fields"))
-        try keyedContainer.encodeIfPresent(self.tool, forKey: SdkCodingKey("tool"))
-        try keyedContainer.encodeIfPresent(self.toolId, forKey: SdkCodingKey("tool_id"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(fields, forKey: SdkCodingKey("fields"))
+        try keyedContainer.encodeIfPresent(tool, forKey: SdkCodingKey("tool"))
+        try keyedContainer.encodeIfPresent(toolId, forKey: SdkCodingKey("tool_id"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 }

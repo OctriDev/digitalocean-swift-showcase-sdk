@@ -28,11 +28,11 @@ public struct ApiListAgentsByWorkspaceOutput: Codable, SdkResource {
     }
 }
 
-extension ApiListAgentsByWorkspaceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListAgentsByWorkspaceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agents = try container.sdkDecodeIfPresent(.agents)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        agents = try container.sdkDecodeIfPresent(.agents)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

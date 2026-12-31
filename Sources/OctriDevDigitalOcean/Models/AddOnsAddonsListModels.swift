@@ -20,9 +20,9 @@ public struct AddonsList: Codable, SdkResource {
     }
 }
 
-extension AddonsList {
-    public init(from decoder: Decoder) throws {
+public extension AddonsList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
+        resources = try container.sdkDecodeIfPresent(.resources)
     }
 }

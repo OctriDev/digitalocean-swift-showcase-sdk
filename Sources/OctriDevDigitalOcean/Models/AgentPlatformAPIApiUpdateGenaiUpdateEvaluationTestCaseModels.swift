@@ -50,15 +50,15 @@ public struct ApiUpdateEvaluationTestCaseInputPublic: Codable {
     }
 }
 
-extension ApiUpdateEvaluationTestCaseInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateEvaluationTestCaseInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.starMetric = try container.sdkDecodeIfPresent(.starMetric)
-        self.testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        name = try container.sdkDecodeIfPresent(.name)
+        starMetric = try container.sdkDecodeIfPresent(.starMetric)
+        testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
     }
 }
 
@@ -83,10 +83,10 @@ public struct ApiUpdateEvaluationTestCaseOutput: Codable, SdkResource {
     }
 }
 
-extension ApiUpdateEvaluationTestCaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateEvaluationTestCaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }

@@ -28,21 +28,21 @@ public struct MicrovmUrl: Codable {
         case status
     }
 
-    public init(hostname: String? = nil, port: Int? = nil, `default`: Bool? = nil, status: MicrovmUrlStatus? = nil) {
+    public init(hostname: String? = nil, port: Int? = nil, default: Bool? = nil, status: MicrovmUrlStatus? = nil) {
         self.hostname = hostname
         self.port = port
-        self.`default` = `default`
+        self.default = `default`
         self.status = status
     }
 }
 
-extension MicrovmUrl {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hostname = try container.sdkDecodeIfPresent(.hostname)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        hostname = try container.sdkDecodeIfPresent(.hostname)
+        port = try container.sdkDecodeIfPresent(.port)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -71,12 +71,12 @@ public struct MicrovmSource: Codable {
     }
 }
 
-extension MicrovmSource {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ociRef = try container.sdkDecodeIfPresent(.ociRef)
-        self.checkpointId = try container.sdkDecodeIfPresent(.checkpointId)
-        if let value = self.checkpointId {
+        ociRef = try container.sdkDecodeIfPresent(.ociRef)
+        checkpointId = try container.sdkDecodeIfPresent(.checkpointId)
+        if let value = checkpointId {
             try sdkValidateUuid("checkpoint_id", value)
         }
     }
@@ -207,38 +207,38 @@ public struct Microvm: Codable {
     }
 }
 
-extension Microvm {
-    public init(from decoder: Decoder) throws {
+public extension Microvm {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.networking = try container.sdkDecodeIfPresent(.networking)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.autoPause = try container.sdkDecodeIfPresent(.autoPause)
-        self.autoResume = try container.sdkDecodeIfPresent(.autoResume)
-        self.httpProtocol = try container.sdkDecodeIfPresent(.httpProtocol)
-        self.ports = try container.sdkDecodeIfPresent(.ports)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.urls = try container.sdkDecodeIfPresent(.urls)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        source = try container.sdkDecodeIfPresent(.source)
+        state = try container.sdkDecodeIfPresent(.state)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        networking = try container.sdkDecodeIfPresent(.networking)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        autoPause = try container.sdkDecodeIfPresent(.autoPause)
+        autoResume = try container.sdkDecodeIfPresent(.autoResume)
+        httpProtocol = try container.sdkDecodeIfPresent(.httpProtocol)
+        ports = try container.sdkDecodeIfPresent(.ports)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        urls = try container.sdkDecodeIfPresent(.urls)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.name {
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-z0-9-]{1,63}$"#)
         }
-        if let value = self.vpcUuid {
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.ports {
+        if let value = ports {
             try validateItems("ports", value, min: nil, max: 5)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -266,11 +266,11 @@ public struct MicrovmAutoPause: Codable {
     }
 }
 
-extension MicrovmAutoPause {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmAutoPause {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.idleTimeout = try container.sdkDecodeIfPresent(.idleTimeout)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        idleTimeout = try container.sdkDecodeIfPresent(.idleTimeout)
     }
 }
 
@@ -289,10 +289,10 @@ public struct CheckpointResponse: Codable, SdkResource {
     }
 }
 
-extension CheckpointResponse {
-    public init(from decoder: Decoder) throws {
+public extension CheckpointResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkpoint = try container.sdkDecodeIfPresent(.checkpoint)
+        checkpoint = try container.sdkDecodeIfPresent(.checkpoint)
     }
 }
 
@@ -311,10 +311,10 @@ public struct MicrovmResponse: Codable, SdkResource {
     }
 }
 
-extension MicrovmResponse {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.microvm = try container.sdkDecodeIfPresent(.microvm)
+        microvm = try container.sdkDecodeIfPresent(.microvm)
     }
 }
 
@@ -338,11 +338,11 @@ public struct MicrovmError: Codable {
     }
 }
 
-extension MicrovmError {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeRequired(.code)
-        self.message = try container.sdkDecodeRequired(.message)
+        code = try container.sdkDecodeRequired(.code)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -426,26 +426,26 @@ public struct Checkpoint2: Codable {
     }
 }
 
-extension Checkpoint2 {
-    public init(from decoder: Decoder) throws {
+public extension Checkpoint2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.microvmId = try container.sdkDecodeIfPresent(.microvmId)
-        self.microvmName = try container.sdkDecodeIfPresent(.microvmName)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.memoryBytes = try container.sdkDecodeIfPresent(.memoryBytes)
-        self.diskBytes = try container.sdkDecodeIfPresent(.diskBytes)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        microvmId = try container.sdkDecodeIfPresent(.microvmId)
+        microvmName = try container.sdkDecodeIfPresent(.microvmName)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        status = try container.sdkDecodeIfPresent(.status)
+        memoryBytes = try container.sdkDecodeIfPresent(.memoryBytes)
+        diskBytes = try container.sdkDecodeIfPresent(.diskBytes)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.microvmId {
+        if let value = microvmId {
             try sdkValidateUuid("microvm_id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -477,12 +477,12 @@ public struct MicrovmSize: Codable {
     }
 }
 
-extension MicrovmSize {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cpu = try container.sdkDecodeRequired(.cpu)
-        self.memory = try container.sdkDecodeRequired(.memory)
-        self.disk = try container.sdkDecodeIfPresent(.disk)
+        cpu = try container.sdkDecodeRequired(.cpu)
+        memory = try container.sdkDecodeRequired(.memory)
+        disk = try container.sdkDecodeIfPresent(.disk)
     }
 }
 

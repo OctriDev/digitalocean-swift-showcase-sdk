@@ -20,10 +20,10 @@ public struct VectordbUpdateVectorDBTagsResponse: Codable, SdkResource {
     }
 }
 
-extension VectordbUpdateVectorDBTagsResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbUpdateVectorDBTagsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorDb = try container.sdkDecodeIfPresent(.vectorDb)
+        vectorDb = try container.sdkDecodeIfPresent(.vectorDb)
     }
 }
 
@@ -47,10 +47,10 @@ public struct VectordbUpdateVectorDBTagsRequest: Codable {
     }
 }
 
-extension VectordbUpdateVectorDBTagsRequest {
-    public init(from decoder: Decoder) throws {
+public extension VectordbUpdateVectorDBTagsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        id = try container.sdkDecodeIfPresent(.id)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }

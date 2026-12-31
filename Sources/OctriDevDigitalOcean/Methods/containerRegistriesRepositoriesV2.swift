@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// To list all repositories in your container registry, send a GET request to
     /// `/v2/registries/$REGISTRY_NAME/repositoriesV2`. It is similar to GET
     /// `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
@@ -19,7 +19,7 @@ extension ContainerRegistriesMethods {
     ///     'page_token' is provided.
     ///   - pageToken: Token to retrieve of the next or previous set of results more
     ///     quickly than using 'page'.
-    public static func registriesListRepositoriesV2(
+    static func registriesListRepositoriesV2(
         config: ClientConfig,
         registryName: String,
         perPage: Int? = nil,
@@ -27,11 +27,11 @@ extension ContainerRegistriesMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllRepositoriesV2 {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -53,8 +53,9 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

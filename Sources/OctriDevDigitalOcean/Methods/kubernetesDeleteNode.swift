@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To delete a single node in a pool, send a DELETE request to
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending the `skip_drain=1`
     /// query parameter to the request causes node draining to be skipped. Omitting the query parameter or setting its
@@ -29,7 +29,7 @@ extension KubernetesMethods {
     ///     deleted. Setting it to `1` causes the node to be replaced by a new one after
     ///     deletion. Omitting the query parameter or setting its value to `0` deletes
     ///     without replacement.
-    public static func kubernetesDeleteNode(
+    static func kubernetesDeleteNode(
         config: ClientConfig,
         clusterId: String,
         nodePoolId: String,
@@ -44,11 +44,11 @@ extension KubernetesMethods {
 
         try sdkValidateUuid("node_id", nodeId)
 
-        if let skipDrain = skipDrain {
+        if let skipDrain {
             try validateRange("skip_drain", Double(skipDrain), min: 0, max: 1)
         }
 
-        if let replace = replace {
+        if let replace {
             try validateRange("replace", Double(replace), min: 0, max: 1)
         }
 
@@ -60,7 +60,7 @@ extension KubernetesMethods {
                 "/node_pools/",
                 sdkPathParameter("node_pool_id", nodePoolId),
                 "/nodes/",
-                sdkPathParameter("node_id", nodeId)
+                sdkPathParameter("node_id", nodeId),
             ].joined(),
             config: config,
             query: [
@@ -75,8 +75,9 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

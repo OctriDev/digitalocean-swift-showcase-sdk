@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_get_oauth2_url")
         let actual = try await client.agentPlatformApi.genaiGetOauth2Url(
-                    type: "\"example string\"",
-                    redirectUrl: "\"example string\""
-                )
+            type: "\"example string\"",
+            redirectUrl: "\"example string\""
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_get_oauth2_url", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiGetOauth2Url(
-                    type: "\"example string\"",
-                    redirectUrl: "\"example string\""
-                )
+            try await client.agentPlatformApi.genaiGetOauth2Url(
+                type: "\"example string\"",
+                redirectUrl: "\"example string\""
+            )
         }
     }
 }

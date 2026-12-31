@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To show the credentials for all database clusters' metrics endpoints, send a GET request to
     /// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
-    public static func databasesGetClusterMetricsCredentials(
+    static func databasesGetClusterMetricsCredentials(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseMetricsAuth {
@@ -26,7 +26,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,7 +43,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - credentials: Optional object value serialized in the `credentials` wire
     ///     field.
-    public static func databasesUpdateClusterMetricsCredentials(
+    static func databasesUpdateClusterMetricsCredentials(
         config: ClientConfig,
         credentials: DatabasesBasicAuthCredentials? = nil,
         requestOptions: RequestOptions? = nil
@@ -69,6 +69,6 @@ struct DatabasesUpdateClusterMetricsCredentialsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.credentials, forKey: SdkCodingKey("credentials"))
+        try keyedContainer.encodeIfPresent(credentials, forKey: SdkCodingKey("credentials"))
     }
 }

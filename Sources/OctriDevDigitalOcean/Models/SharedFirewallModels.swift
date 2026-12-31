@@ -30,25 +30,25 @@ public struct FirewallRulesInboundRulesItem: Codable {
     }
 
     public init(
-        `protocol`: FirewallRulesInboundRulesItemProtocol,
+        protocol: FirewallRulesInboundRulesItemProtocol,
         ports: String,
         sources: FirewallRuleTarget,
         action: FirewallRulesInboundRulesItemAction? = nil
     ) {
-        self.`protocol` = `protocol`
+        self.protocol = `protocol`
         self.ports = ports
         self.sources = sources
         self.action = action
     }
 }
 
-extension FirewallRulesInboundRulesItem {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRulesInboundRulesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`protocol` = try container.sdkDecodeRequired(.`protocol`)
-        self.ports = try container.sdkDecodeRequired(.ports)
-        self.sources = try container.sdkDecodeRequired(.sources)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        self.protocol = try container.sdkDecodeRequired(.protocol)
+        ports = try container.sdkDecodeRequired(.ports)
+        sources = try container.sdkDecodeRequired(.sources)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -93,14 +93,14 @@ public struct FirewallRuleTarget: Codable {
     }
 }
 
-extension FirewallRuleTarget {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRuleTarget {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addresses = try container.sdkDecodeIfPresent(.addresses)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.loadBalancerUids = try container.sdkDecodeIfPresent(.loadBalancerUids)
-        self.kubernetesIds = try container.sdkDecodeIfPresent(.kubernetesIds)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        addresses = try container.sdkDecodeIfPresent(.addresses)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        loadBalancerUids = try container.sdkDecodeIfPresent(.loadBalancerUids)
+        kubernetesIds = try container.sdkDecodeIfPresent(.kubernetesIds)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -129,25 +129,25 @@ public struct FirewallRulesOutboundRulesItem: Codable {
     }
 
     public init(
-        `protocol`: FirewallRulesOutboundRulesItemProtocol,
+        protocol: FirewallRulesOutboundRulesItemProtocol,
         ports: String,
         destinations: FirewallRuleTarget,
         action: FirewallRulesOutboundRulesItemAction? = nil
     ) {
-        self.`protocol` = `protocol`
+        self.protocol = `protocol`
         self.ports = ports
         self.destinations = destinations
         self.action = action
     }
 }
 
-extension FirewallRulesOutboundRulesItem {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRulesOutboundRulesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`protocol` = try container.sdkDecodeRequired(.`protocol`)
-        self.ports = try container.sdkDecodeRequired(.ports)
-        self.destinations = try container.sdkDecodeRequired(.destinations)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        self.protocol = try container.sdkDecodeRequired(.protocol)
+        ports = try container.sdkDecodeRequired(.ports)
+        destinations = try container.sdkDecodeRequired(.destinations)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -175,12 +175,12 @@ public struct FirewallPendingChangesItem: Codable {
     }
 }
 
-extension FirewallPendingChangesItem {
-    public init(from decoder: Decoder) throws {
+public extension FirewallPendingChangesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dropletId = try container.sdkDecodeIfPresent(.dropletId)
-        self.removing = try container.sdkDecodeIfPresent(.removing)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        dropletId = try container.sdkDecodeIfPresent(.dropletId)
+        removing = try container.sdkDecodeIfPresent(.removing)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -256,22 +256,22 @@ public struct Firewall: Codable {
     }
 }
 
-extension Firewall {
-    public init(from decoder: Decoder) throws {
+public extension Firewall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.pendingChanges = try container.sdkDecodeIfPresent(.pendingChanges)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
-        self.outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        pendingChanges = try container.sdkDecodeIfPresent(.pendingChanges)
+        name = try container.sdkDecodeIfPresent(.name)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
+        outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.name {
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
         }
     }
@@ -308,16 +308,16 @@ public struct FirewallRules: Codable {
     }
 }
 
-extension FirewallRules {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRules {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
-        self.outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
+        inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
+        outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
     }
 }
 
-extension FirewallRules {
-    public func encode(to encoder: Encoder) throws {
+public extension FirewallRules {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(inboundRules, forKey: .inboundRules)
         try container.encodeIfPresent(outboundRules, forKey: .outboundRules)

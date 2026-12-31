@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page
     /// of its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
     ///
@@ -23,7 +23,7 @@ extension ActionGatewayMethods {
     ///     description, provider, or category contains this value, case-insensitively.
     ///     It does not filter toolbelt.tools. This is a substring match, not a filter
     ///     expression.
-    public static func toolbeltsGet(
+    static func toolbeltsGet(
         config: ClientConfig,
         name: String,
         version: String? = nil,
@@ -34,11 +34,11 @@ extension ActionGatewayMethods {
     ) async throws -> GetToolbeltResponse {
         try sdkValidatePattern("name", name, #"^[a-z][a-z0-9_-]{0,63}$"#)
 
-        if let version = version {
+        if let version {
             try sdkValidatePattern("version", version, #"^[0-9]+$"#)
         }
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 100)
         }
 
@@ -61,8 +61,9 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -81,7 +82,7 @@ extension ActionGatewayMethods {
     ///     description, provider, or category contains this value, case-insensitively.
     ///     It does not filter toolbelt.tools. This is a substring match, not a filter
     ///     expression.
-    public static func toolbeltsGetPaginated(
+    static func toolbeltsGetPaginated(
         config: ClientConfig,
         name: String,
         version: String? = nil,
@@ -103,13 +104,13 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ToolbeltsGetPage {
+    struct ToolbeltsGetPage {
         public let data: GetToolbeltResponse
         public let items: [ToolbeltToolDetail]
         public let hasMore: Bool
     }
 
-    public static func toolbeltsGetPages(
+    static func toolbeltsGetPages(
         config: ClientConfig,
         name: String,
         version: String? = nil,
@@ -118,7 +119,7 @@ extension ActionGatewayMethods {
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ToolbeltsGetPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await toolbeltsGet(
@@ -131,11 +132,17 @@ extension ActionGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.toolDetails ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(ToolbeltsGetPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

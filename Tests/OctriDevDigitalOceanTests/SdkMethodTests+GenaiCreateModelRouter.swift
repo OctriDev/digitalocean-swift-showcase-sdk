@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_model_router")
         let actual = try await client.agentPlatformApi.genaiCreateModelRouter(
-                    description: "\"My Model Router Description\"",
-                    fallbackModels: ["example string"],
-                    name: "\"my-model-router\"",
-                    policies: example.argument("policies"),
-                    regions: ["example string"]
-                )
+            description: "\"My Model Router Description\"",
+            fallbackModels: ["example string"],
+            name: "\"my-model-router\"",
+            policies: example.argument("policies"),
+            regions: ["example string"]
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_model_router", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateModelRouter(
-                    description: "\"My Model Router Description\"",
-                    fallbackModels: ["example string"],
-                    name: "\"my-model-router\"",
-                    policies: example.argument("policies"),
-                    regions: ["example string"]
-                )
+            try await client.agentPlatformApi.genaiCreateModelRouter(
+                description: "\"My Model Router Description\"",
+                fallbackModels: ["example string"],
+                name: "\"my-model-router\"",
+                policies: example.argument("policies"),
+                regions: ["example string"]
+            )
         }
     }
 }

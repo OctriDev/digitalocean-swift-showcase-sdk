@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_list_job_invocations")
         let actual = try await client.apps.listJobInvocations(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    jobNames: example.argument("jobNames"),
-                    deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
-                    page: 1,
-                    perPage: 2
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            jobNames: example.argument("jobNames"),
+            deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
+            page: 1,
+            perPage: 2
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_list_job_invocations", "401")
         await example.expectError(401) {
-        try await client.apps.listJobInvocations(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    jobNames: example.argument("jobNames"),
-                    deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
-                    page: 1,
-                    perPage: 2
-                )
+            try await client.apps.listJobInvocations(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                jobNames: example.argument("jobNames"),
+                deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
+                page: 1,
+                perPage: 2
+            )
         }
     }
 }

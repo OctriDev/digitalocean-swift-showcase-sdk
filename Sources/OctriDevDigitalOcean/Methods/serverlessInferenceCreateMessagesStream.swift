@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
-    public struct InferenceCreateMessagesStreamOptions {
+public extension ServerlessInferenceMethods {
+    struct InferenceCreateMessagesStreamOptions {
         public var model: String
         public var maxTokens: Int
         public var messages: [MessagesApiMessageParam]
@@ -81,13 +81,12 @@ extension ServerlessInferenceMethods {
     ///     not supported.
     ///   - thinking: Extended thinking configuration. Executors that do not support
     ///     thinking may ignore this field.
-    public static func inferenceCreateMessagesStream(
+    static func inferenceCreateMessagesStream(
         config: ClientConfig,
         options: InferenceCreateMessagesStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<MessagesStreamEvent, Swift.Error> {
         let requestBody = InferenceCreateMessagesStreamStreamRequestBody(options: options)
-
 
         let upstream = try await sdkStream(
             "POST",
@@ -103,7 +102,7 @@ extension ServerlessInferenceMethods {
                 "400": MessagesCreateErrorResponse.self,
                 "401": ApiError.self,
                 "429": ApiError.self,
-                "500": ApiError.self
+                "500": ApiError.self,
             ]
         )
         return sdkDecodedStream(upstream) { event in
@@ -138,37 +137,37 @@ extension ServerlessInferenceMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encode(self.maxTokens, forKey: SdkCodingKey("max_tokens"))
-            try keyedContainer.encode(self.messages, forKey: SdkCodingKey("messages"))
-            try keyedContainer.encodeIfPresent(self.system, forKey: SdkCodingKey("system"))
-            try keyedContainer.encodeIfPresent(self.stopSequences, forKey: SdkCodingKey("stop_sequences"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-            try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-            try keyedContainer.encodeIfPresent(self.topK, forKey: SdkCodingKey("top_k"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
-            try keyedContainer.encodeIfPresent(self.speed, forKey: SdkCodingKey("speed"))
-            try keyedContainer.encodeIfPresent(self.thinking, forKey: SdkCodingKey("thinking"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encode(maxTokens, forKey: SdkCodingKey("max_tokens"))
+            try keyedContainer.encode(messages, forKey: SdkCodingKey("messages"))
+            try keyedContainer.encodeIfPresent(system, forKey: SdkCodingKey("system"))
+            try keyedContainer.encodeIfPresent(stopSequences, forKey: SdkCodingKey("stop_sequences"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+            try keyedContainer.encodeIfPresent(topK, forKey: SdkCodingKey("top_k"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(reasoningEffort, forKey: SdkCodingKey("reasoning_effort"))
+            try keyedContainer.encodeIfPresent(speed, forKey: SdkCodingKey("speed"))
+            try keyedContainer.encodeIfPresent(thinking, forKey: SdkCodingKey("thinking"))
         }
 
         init(options: InferenceCreateMessagesStreamOptions) {
-            self.model = options.model
-            self.maxTokens = options.maxTokens
-            self.messages = options.messages
-            self.system = options.system
-            self.stopSequences = options.stopSequences
-            self.temperature = options.temperature
-            self.topP = options.topP
-            self.topK = options.topK
-            self.tools = options.tools
-            self.toolChoice = options.toolChoice
-            self.metadata = options.metadata
-            self.reasoningEffort = options.reasoningEffort
-            self.speed = options.speed
-            self.thinking = options.thinking
+            model = options.model
+            maxTokens = options.maxTokens
+            messages = options.messages
+            system = options.system
+            stopSequences = options.stopSequences
+            temperature = options.temperature
+            topP = options.topP
+            topK = options.topK
+            tools = options.tools
+            toolChoice = options.toolChoice
+            metadata = options.metadata
+            reasoningEffort = options.reasoningEffort
+            speed = options.speed
+            thinking = options.thinking
         }
     }
 }

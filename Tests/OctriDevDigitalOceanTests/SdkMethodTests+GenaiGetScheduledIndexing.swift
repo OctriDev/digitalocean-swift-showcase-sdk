@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_get_scheduled_indexing")
         let actual = try await client.agentPlatformApi.genaiGetScheduledIndexing(
-                    knowledgeBaseUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
-                )
+            knowledgeBaseUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_get_scheduled_indexing", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiGetScheduledIndexing(
-                    knowledgeBaseUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
-                )
+            try await client.agentPlatformApi.genaiGetScheduledIndexing(
+                knowledgeBaseUuid: "\"123e4567-e89b-12d3-a456-426614174000\""
+            )
         }
     }
 }

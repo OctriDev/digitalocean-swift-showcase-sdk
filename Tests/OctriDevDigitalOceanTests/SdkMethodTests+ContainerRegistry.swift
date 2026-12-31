@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_create")
         let actual = try await client.containerRegistry.registryCreate(
-                    name: "example",
-                    subscriptionTierSlug: example.argument("subscriptionTierSlug"),
-                    region: example.argument("region")
-                )
+            name: "example",
+            subscriptionTierSlug: example.argument("subscriptionTierSlug"),
+            region: example.argument("region")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_create", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryCreate(
-                    name: "example",
-                    subscriptionTierSlug: example.argument("subscriptionTierSlug"),
-                    region: example.argument("region")
-                )
+            try await client.containerRegistry.registryCreate(
+                name: "example",
+                subscriptionTierSlug: example.argument("subscriptionTierSlug"),
+                region: example.argument("region")
+            )
         }
     }
 
@@ -38,7 +38,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryDelete()
+            try await client.containerRegistry.registryDelete()
         }
     }
 
@@ -46,42 +46,42 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_delete_repositoryManifest")
         _ = try await client.containerRegistry.registryDeleteRepositoryManifest(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    manifestDigest: example.argument("manifestDigest")
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            manifestDigest: example.argument("manifestDigest")
+        )
     }
 
     func testRegistryDeleteRepositoryManifest401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete_repositoryManifest", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryDeleteRepositoryManifest(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    manifestDigest: example.argument("manifestDigest")
-                )
+            try await client.containerRegistry.registryDeleteRepositoryManifest(
+                registryName: "example",
+                repositoryName: "repo-1",
+                manifestDigest: example.argument("manifestDigest")
+            )
         }
     }
 
     func testRegistryDeleteRepositoryTag() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryDeleteRepositoryTag(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    repositoryTag: "06a447a"
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            repositoryTag: "06a447a"
+        )
     }
 
     func testRegistryDeleteRepositoryTag401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete_repositoryTag", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryDeleteRepositoryTag(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    repositoryTag: "06a447a"
-                )
+            try await client.containerRegistry.registryDeleteRepositoryTag(
+                registryName: "example",
+                repositoryName: "repo-1",
+                repositoryTag: "06a447a"
+            )
         }
     }
 
@@ -96,7 +96,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGet()
+            try await client.containerRegistry.registryGet()
         }
     }
 
@@ -104,9 +104,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_get_dockerCredentials")
         let actual = try await client.containerRegistry.registryGetDockerCredentials(
-                    expirySeconds: 3600,
-                    readWrite: true
-                )
+            expirySeconds: 3600,
+            readWrite: true
+        )
         try example.expect(actual)
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_dockerCredentials", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetDockerCredentials(
-                    expirySeconds: 3600,
-                    readWrite: true
-                )
+            try await client.containerRegistry.registryGetDockerCredentials(
+                expirySeconds: 3600,
+                readWrite: true
+            )
         }
     }
 
@@ -125,8 +125,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_get_garbageCollection")
         let actual = try await client.containerRegistry.registryGetGarbageCollection(
-                    registryName: "example"
-                )
+            registryName: "example"
+        )
         try example.expect(actual)
     }
 
@@ -134,9 +134,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_garbageCollection", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetGarbageCollection(
-                    registryName: "example"
-                )
+            try await client.containerRegistry.registryGetGarbageCollection(
+                registryName: "example"
+            )
         }
     }
 
@@ -151,7 +151,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_options", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetOptions()
+            try await client.containerRegistry.registryGetOptions()
         }
     }
 
@@ -166,7 +166,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_subscription", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetSubscription()
+            try await client.containerRegistry.registryGetSubscription()
         }
     }
 
@@ -174,10 +174,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_list_garbageCollections")
         let actual = try await client.containerRegistry.registryListGarbageCollections(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -185,11 +185,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_garbageCollections", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListGarbageCollections(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListGarbageCollections(
+                registryName: "example",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -197,10 +197,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositories")
         let actual = try await client.containerRegistry.registryListRepositories(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -208,11 +208,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositories", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListRepositories(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListRepositories(
+                registryName: "example",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -220,11 +220,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoriesV2")
         let actual = try await client.containerRegistry.registryListRepositoriesV2(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1,
-                    pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
-                )
+            registryName: "example",
+            perPage: 2,
+            page: 1,
+            pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
+        )
         try example.expect(actual)
     }
 
@@ -232,12 +232,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("registry_list_repositoriesV2", "400")
         await example.expectError(400) {
-        try await client.containerRegistry.registryListRepositoriesV2(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1,
-                    pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
-                )
+            try await client.containerRegistry.registryListRepositoriesV2(
+                registryName: "example",
+                perPage: 2,
+                page: 1,
+                pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
+            )
         }
     }
 
@@ -245,11 +245,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoryManifests")
         let actual = try await client.containerRegistry.registryListRepositoryManifests(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -257,12 +257,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositoryManifests", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListRepositoryManifests(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListRepositoryManifests(
+                registryName: "example",
+                repositoryName: "repo-1",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -270,11 +270,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoryTags")
         let actual = try await client.containerRegistry.registryListRepositoryTags(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -282,12 +282,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositoryTags", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListRepositoryTags(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListRepositoryTags(
+                registryName: "example",
+                repositoryName: "repo-1",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -295,9 +295,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_run_garbageCollection")
         let actual = try await client.containerRegistry.registryRunGarbageCollection(
-                    registryName: "example",
-                    type: example.argument("type")
-                )
+            registryName: "example",
+            type: example.argument("type")
+        )
         try example.expect(actual)
     }
 
@@ -305,10 +305,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_run_garbageCollection", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryRunGarbageCollection(
-                    registryName: "example",
-                    type: example.argument("type")
-                )
+            try await client.containerRegistry.registryRunGarbageCollection(
+                registryName: "example",
+                type: example.argument("type")
+            )
         }
     }
 
@@ -316,10 +316,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_update_garbageCollection")
         let actual = try await client.containerRegistry.registryUpdateGarbageCollection(
-                    registryName: "example",
-                    garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
-                    cancel: true
-                )
+            registryName: "example",
+            garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
+            cancel: true
+        )
         try example.expect(actual)
     }
 
@@ -327,11 +327,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_update_garbageCollection", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryUpdateGarbageCollection(
-                    registryName: "example",
-                    garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
-                    cancel: true
-                )
+            try await client.containerRegistry.registryUpdateGarbageCollection(
+                registryName: "example",
+                garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
+                cancel: true
+            )
         }
     }
 
@@ -339,8 +339,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("registry_update_subscription")
         let actual = try await client.containerRegistry.registryUpdateSubscription(
-                    tierSlug: example.argument("tierSlug")
-                )
+            tierSlug: example.argument("tierSlug")
+        )
         try example.expect(actual)
     }
 
@@ -348,26 +348,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_update_subscription", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryUpdateSubscription(
-                    tierSlug: example.argument("tierSlug")
-                )
+            try await client.containerRegistry.registryUpdateSubscription(
+                tierSlug: example.argument("tierSlug")
+            )
         }
     }
 
     func testRegistryValidateName() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryValidateName(
-                    name: "example"
-                )
+            name: "example"
+        )
     }
 
     func testRegistryValidateName401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_validate_name", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryValidateName(
-                    name: "example"
-                )
+            try await client.containerRegistry.registryValidateName(
+                name: "example"
+            )
         }
     }
 }

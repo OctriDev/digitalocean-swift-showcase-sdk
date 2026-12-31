@@ -13,13 +13,13 @@ public class ReservedIpsNamespace {
         self.config = config
     }
 
-/// To list all of the reserved IPs available on your account, send a GET request to `/v2/reserved_ips`.
+    /// To list all of the reserved IPs available on your account, send a GET request to `/v2/reserved_ips`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpList {
-        return try await ReservedIpsMethods.reservedIpsList(
+        try await ReservedIpsMethods.reservedIpsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -27,10 +27,12 @@ public class ReservedIpsNamespace {
         )
     }
 
-/// Creates a reserved IP and either assigns it to a Droplet or reserves it to a region. Provide `droplet_id` for a
-/// Droplet assignment, or `region` to reserve the address to a region; `project_id` can optionally associate it with a
-/// project. When you assign the address during creation, the response includes links to the Droplet and the assignment
-/// action.
+    /// Creates a reserved IP and either assigns it to a Droplet or reserves it to a region. Provide `droplet_id` for a
+    /// Droplet assignment, or `region` to reserve the address to a region; `project_id` can optionally associate it
+    /// with a
+    /// project. When you assign the address during creation, the response includes links to the Droplet and the
+    /// assignment
+    /// action.
     ///
     /// On creation, a reserved IP must be either assigned to a Droplet or reserved to a region. * To create a new
     /// reserved IP assigned to a Droplet, send a POST request to `/v2/reserved_ips` with the `droplet_id` attribute. *
@@ -40,28 +42,29 @@ public class ReservedIpsNamespace {
         body: ReservedIpCreate,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpCreated {
-        return try await ReservedIpsMethods.reservedIpsCreate(
+        try await ReservedIpsMethods.reservedIpsCreate(
             config: config,
             body: body,
             requestOptions: requestOptions
         )
     }
 
-/// To show information about a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP_ADDR`.
+    /// To show information about a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP_ADDR`.
     public func get(reservedIp: String, requestOptions: RequestOptions? = nil) async throws -> ReservedIpResponse {
-        return try await ReservedIpsMethods.reservedIpsGet(
+        try await ReservedIpsMethods.reservedIpsGet(
             config: config,
             reservedIp: reservedIp,
             requestOptions: requestOptions
         )
     }
 
-/// To delete a reserved IP and remove it from your account, send a DELETE request to
-/// `/v2/reserved_ips/$RESERVED_IP_ADDR`. A successful request will receive a 204 status code with no body in response.
-/// This indicates that the request was processed successfully.
+    /// To delete a reserved IP and remove it from your account, send a DELETE request to
+    /// `/v2/reserved_ips/$RESERVED_IP_ADDR`. A successful request will receive a 204 status code with no body in
+    /// response.
+    /// This indicates that the request was processed successfully.
     @discardableResult
     public func delete(reservedIp: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ReservedIpsMethods.reservedIpsDelete(
+        try await ReservedIpsMethods.reservedIpsDelete(
             config: config,
             reservedIp: reservedIp,
             requestOptions: requestOptions

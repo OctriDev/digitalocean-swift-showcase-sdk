@@ -20,10 +20,10 @@ public struct DedicatedInferenceGpuModelConfigsResponse: Codable, SdkResource {
     }
 }
 
-extension DedicatedInferenceGpuModelConfigsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceGpuModelConfigsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gpuModelConfigs = try container.sdkDecodeIfPresent(.gpuModelConfigs)
+        gpuModelConfigs = try container.sdkDecodeIfPresent(.gpuModelConfigs)
     }
 }
 
@@ -61,12 +61,12 @@ public struct DedicatedInferenceGpuModelConfig: Codable {
     }
 }
 
-extension DedicatedInferenceGpuModelConfig {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceGpuModelConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.gpuSlugs = try container.sdkDecodeIfPresent(.gpuSlugs)
-        self.modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
-        self.modelName = try container.sdkDecodeIfPresent(.modelName)
-        self.isGatedModel = try container.sdkDecodeIfPresent(.isGatedModel)
+        gpuSlugs = try container.sdkDecodeIfPresent(.gpuSlugs)
+        modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
+        modelName = try container.sdkDecodeIfPresent(.modelName)
+        isGatedModel = try container.sdkDecodeIfPresent(.isGatedModel)
     }
 }

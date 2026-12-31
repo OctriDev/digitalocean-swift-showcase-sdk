@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PartnerNetworkConnectMethods {
+public extension PartnerNetworkConnectMethods {
     /// This operation generates a new service key for the specified partner attachment. The operation is asynchronous,
     /// and the response is an empty JSON object returned with a 202 status code. To poll for the new service key, send
     /// a `GET` request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
     ///
     /// - Parameters:
     ///   - paId: A unique identifier for a partner attachment.
-    public static func partnerAttachmentsCreateServiceKey(
+    static func partnerAttachmentsCreateServiceKey(
         config: ClientConfig,
         paId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension PartnerNetworkConnectMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

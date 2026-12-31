@@ -34,12 +34,12 @@ public struct AppRollbackValidationCondition: Codable {
     }
 }
 
-extension AppRollbackValidationCondition {
-    public init(from decoder: Decoder) throws {
+public extension AppRollbackValidationCondition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.components = try container.sdkDecodeIfPresent(.components)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
+        components = try container.sdkDecodeIfPresent(.components)
     }
 }
 

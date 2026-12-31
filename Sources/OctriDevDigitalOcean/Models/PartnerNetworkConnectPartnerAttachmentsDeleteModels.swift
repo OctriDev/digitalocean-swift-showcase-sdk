@@ -19,9 +19,9 @@ public struct SinglePartnerAttachmentDeleting: Codable, SdkResource {
     }
 }
 
-extension SinglePartnerAttachmentDeleting {
-    public init(from decoder: Decoder) throws {
+public extension SinglePartnerAttachmentDeleting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.partnerAttachment = try container.sdkDecodeIfPresent(.partnerAttachment)
+        partnerAttachment = try container.sdkDecodeIfPresent(.partnerAttachment)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NfsMethods {
+public extension NfsMethods {
     /// To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return
     /// the NFS share.
     ///
@@ -15,7 +15,7 @@ extension NfsMethods {
     ///   - nfsId: The unique ID of the NFS share
     ///   - region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
     ///     share resides.
-    public static func nfsGet(
+    static func nfsGet(
         config: ClientConfig,
         nfsId: String,
         region: String? = nil,
@@ -36,8 +36,9 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -48,7 +49,7 @@ extension NfsMethods {
     ///   - nfsId: The unique ID of the NFS share
     ///   - region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
     ///     share resides.
-    public static func nfsDelete(
+    static func nfsDelete(
         config: ClientConfig,
         nfsId: String,
         region: String? = nil,
@@ -69,8 +70,9 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

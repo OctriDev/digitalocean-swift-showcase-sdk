@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcPeeringsMethods {
+public extension VpcPeeringsMethods {
     /// To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
     ///
     /// - Parameters:
     ///   - vpcPeeringId: A unique identifier for a VPC peering.
-    public static func vpcPeeringsGet(
+    static func vpcPeeringsGet(
         config: ClientConfig,
         vpcPeeringId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension VpcPeeringsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension VpcPeeringsMethods {
     ///   - vpcPeeringId: A unique identifier for a VPC peering.
     ///   - name: The name of the VPC peering. Must be unique within the team and may
     ///     only contain alphanumeric characters and dashes.
-    public static func vpcPeeringsPatch(
+    static func vpcPeeringsPatch(
         config: ClientConfig,
         vpcPeeringId: String,
         name: String,
@@ -69,7 +69,7 @@ extension VpcPeeringsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,7 +79,7 @@ extension VpcPeeringsMethods {
     ///
     /// - Parameters:
     ///   - vpcPeeringId: A unique identifier for a VPC peering.
-    public static func vpcPeeringsDelete(
+    static func vpcPeeringsDelete(
         config: ClientConfig,
         vpcPeeringId: String,
         requestOptions: RequestOptions? = nil
@@ -98,7 +98,7 @@ extension VpcPeeringsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -110,6 +110,6 @@ struct VpcPeeringsPatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

@@ -20,10 +20,10 @@ public struct AppEgressSpec: Codable {
     }
 }
 
-extension AppEgressSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppEgressSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 

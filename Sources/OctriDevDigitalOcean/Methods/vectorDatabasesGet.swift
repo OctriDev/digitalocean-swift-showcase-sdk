@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VectorDatabasesMethods {
+public extension VectorDatabasesMethods {
     /// To show information about an existing vector database, send a GET request to `/v2/vector-databases/{id}`. The
     /// response body contains a JSON object with a `vector_db` key holding the standard vector database attributes,
     /// including an embedded `endpoints` object with the connection information needed to access the database.
     ///
     /// - Parameters:
     ///   - id: ID of the vector database.
-    public static func vectorDatabasesGet(
+    static func vectorDatabasesGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -45,7 +45,7 @@ extension VectorDatabasesMethods {
     ///   - config2: VectorDBConfig holds optional, advanced cluster settings.
     ///   - id2: ID of the vector database.
     ///   - projectId: Optional. New project UUID to assign the database to.
-    public static func vectorDatabasesUpdate(
+    static func vectorDatabasesUpdate(
         config: ClientConfig,
         id: String,
         config2: VectordbVectorDBConfig? = nil,
@@ -68,7 +68,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,7 +79,7 @@ extension VectorDatabasesMethods {
     ///
     /// - Parameters:
     ///   - id: ID of the vector database.
-    public static func vectorDatabasesDelete(
+    static func vectorDatabasesDelete(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -110,8 +110,8 @@ struct VectorDatabasesUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.id2, forKey: SdkCodingKey("id"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(id2, forKey: SdkCodingKey("id"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("project_id"))
     }
 }

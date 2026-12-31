@@ -13,8 +13,9 @@ public class VectorDatabasesNamespace {
         self.config = config
     }
 
-/// Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the results. The response
-/// includes the `vector_dbs` array and the overall count in `total`.
+    /// Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the results. The
+    /// response
+    /// includes the `vector_dbs` array and the overall count in `total`.
     ///
     /// To list all of the vector databases on your account, send a GET request to `/v2/vector-databases`. Use the
     /// `page` and `per_page` query parameters to paginate the results. The response body contains a `vector_dbs` array
@@ -24,7 +25,7 @@ public class VectorDatabasesNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbListVectorDBsResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesList(
+        try await VectorDatabasesMethods.vectorDatabasesList(
             config: config,
             page: page,
             perPage: perPage,
@@ -32,9 +33,10 @@ public class VectorDatabasesNamespace {
         )
     }
 
-/// To create a vector database, send a POST request to `/v2/vector-databases`. The response body contains a JSON object
-/// with a `vector_db` key holding the newly created database. Its initial `status` is `creating` and changes to
-/// `active` once the database is ready to receive traffic.
+    /// To create a vector database, send a POST request to `/v2/vector-databases`. The response body contains a JSON
+    /// object
+    /// with a `vector_db` key holding the newly created database. Its initial `status` is `creating` and changes to
+    /// `active` once the database is ready to receive traffic.
     public func create(
         name: String? = nil,
         projectId: String? = nil,
@@ -43,7 +45,7 @@ public class VectorDatabasesNamespace {
         tags: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbCreateVectorDBResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesCreate(
+        try await VectorDatabasesMethods.vectorDatabasesCreate(
             config: config,
             name: name,
             projectId: projectId,
@@ -54,19 +56,20 @@ public class VectorDatabasesNamespace {
         )
     }
 
-/// To show information about an existing vector database, send a GET request to `/v2/vector-databases/{id}`. The
-/// response body contains a JSON object with a `vector_db` key holding the standard vector database attributes,
-/// including an embedded `endpoints` object with the connection information needed to access the database.
+    /// To show information about an existing vector database, send a GET request to `/v2/vector-databases/{id}`. The
+    /// response body contains a JSON object with a `vector_db` key holding the standard vector database attributes,
+    /// including an embedded `endpoints` object with the connection information needed to access the database.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> VectordbGetVectorDBResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesGet(
+        try await VectorDatabasesMethods.vectorDatabasesGet(
             config: config,
             id: id,
             requestOptions: requestOptions
         )
     }
 
-/// To update an existing vector database, send a PUT request to `/v2/vector-databases/{id}`. The response body contains
-/// a JSON object with a `vector_db` key holding the updated vector database.
+    /// To update an existing vector database, send a PUT request to `/v2/vector-databases/{id}`. The response body
+    /// contains
+    /// a JSON object with a `vector_db` key holding the updated vector database.
     public func update(
         id: String,
         config: VectordbVectorDBConfig? = nil,
@@ -74,7 +77,7 @@ public class VectorDatabasesNamespace {
         projectId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbUpdateVectorDBResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesUpdate(
+        try await VectorDatabasesMethods.vectorDatabasesUpdate(
             config: self.config,
             id: id,
             config2: config,
@@ -84,39 +87,40 @@ public class VectorDatabasesNamespace {
         )
     }
 
-/// To delete a vector database, send a DELETE request to `/v2/vector-databases/{id}`. Deleting a vector database is
-/// irreversible and destroys the underlying instance along with its data.
+    /// To delete a vector database, send a DELETE request to `/v2/vector-databases/{id}`. Deleting a vector database is
+    /// irreversible and destroys the underlying instance along with its data.
     @discardableResult
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesDelete(
+        try await VectorDatabasesMethods.vectorDatabasesDelete(
             config: config,
             id: id,
             requestOptions: requestOptions
         )
     }
 
-/// To list the available backups for a vector database, send a GET request to `/v2/vector-databases/{id}/backups`. Only
-/// backups with a status of `SUCCESS` are returned.
+    /// To list the available backups for a vector database, send a GET request to `/v2/vector-databases/{id}/backups`.
+    /// Only
+    /// backups with a status of `SUCCESS` are returned.
     public func listBackups(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbListBackupsResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesListBackups(
+        try await VectorDatabasesMethods.vectorDatabasesListBackups(
             config: config,
             id: id,
             requestOptions: requestOptions
         )
     }
 
-/// To check the status of a restore operation, send a GET request to
-/// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The response body contains the current status of the
-/// restore.
+    /// To check the status of a restore operation, send a GET request to
+    /// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The response body contains the current status of the
+    /// restore.
     public func getRestoreStatus(
         id: String,
         backupId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbGetRestoreStatusResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesGetRestoreStatus(
+        try await VectorDatabasesMethods.vectorDatabasesGetRestoreStatus(
             config: config,
             id: id,
             backupId: backupId,
@@ -124,9 +128,9 @@ public class VectorDatabasesNamespace {
         )
     }
 
-/// To restore a vector database from a backup, send a POST request to
-/// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The restore runs asynchronously; use the restore-status
-/// endpoint to monitor its progress.
+    /// To restore a vector database from a backup, send a POST request to
+    /// `/v2/vector-databases/{id}/backups/{backup_id}/restore`. The restore runs asynchronously; use the restore-status
+    /// endpoint to monitor its progress.
     public func postRestoreBackup(
         id: String,
         backupId: String,
@@ -134,7 +138,7 @@ public class VectorDatabasesNamespace {
         id2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbRestoreBackupResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesPostRestoreBackup(
+        try await VectorDatabasesMethods.vectorDatabasesPostRestoreBackup(
             config: config,
             id: id,
             backupId: backupId,
@@ -145,30 +149,32 @@ public class VectorDatabasesNamespace {
     }
 }
 
-extension VectorDatabasesNamespace {
-/// To retrieve the admin credentials for a vector database, send a GET request to
-/// `/v2/vector-databases/{id}/credentials`. The response body contains the `user_id` and `api_token` for the admin user
-/// provisioned on the cluster.
-    public func getCredentials(
+public extension VectorDatabasesNamespace {
+    /// To retrieve the admin credentials for a vector database, send a GET request to
+    /// `/v2/vector-databases/{id}/credentials`. The response body contains the `user_id` and `api_token` for the admin
+    /// user
+    /// provisioned on the cluster.
+    func getCredentials(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbGetVectorDBAdminCredentialsResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesGetCredentials(
+        try await VectorDatabasesMethods.vectorDatabasesGetCredentials(
             config: config,
             id: id,
             requestOptions: requestOptions
         )
     }
 
-/// To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This changes the database's
-/// resource tier. The response body contains a JSON object with the updated vector database.
-    public func postResize(
+    /// To resize a vector database, send a POST request to `/v2/vector-databases/{id}/resize`. This changes the
+    /// database's
+    /// resource tier. The response body contains a JSON object with the updated vector database.
+    func postResize(
         id: String,
         id2: String? = nil,
         size: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbResizeVectorDBResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesPostResize(
+        try await VectorDatabasesMethods.vectorDatabasesPostResize(
             config: config,
             id: id,
             id2: id2,
@@ -177,15 +183,16 @@ extension VectorDatabasesNamespace {
         )
     }
 
-/// To update the tags on a vector database, send a PUT request to `/v2/vector-databases/{id}/tags`. The supplied set of
-/// tags replaces the database's existing tags.
-    public func updateTags(
+    /// To update the tags on a vector database, send a PUT request to `/v2/vector-databases/{id}/tags`. The supplied
+    /// set of
+    /// tags replaces the database's existing tags.
+    func updateTags(
         id: String,
         id2: String? = nil,
         tags: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VectordbUpdateVectorDBTagsResponse {
-        return try await VectorDatabasesMethods.vectorDatabasesUpdateTags(
+        try await VectorDatabasesMethods.vectorDatabasesUpdateTags(
             config: config,
             id: id,
             id2: id2,

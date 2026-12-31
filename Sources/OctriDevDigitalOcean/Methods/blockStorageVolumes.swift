@@ -9,7 +9,7 @@ import Foundation
 
 public enum BlockStorageMethods {}
 
-extension BlockStorageMethods {
+public extension BlockStorageMethods {
     /// To list all of the block storage volumes available on your account, send a GET request to `/v2/volumes`. ##
     /// Filtering Results ### By Region The `region` may be provided as query parameter in order to restrict results to
     /// volumes available in a specific region. For example: `/v2/volumes?region=nyc1` ### By Name It is also possible
@@ -25,7 +25,7 @@ extension BlockStorageMethods {
     ///     available.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func volumesList(
+    static func volumesList(
         config: ClientConfig,
         name: String? = nil,
         region: RegionSlug? = nil,
@@ -33,24 +33,29 @@ extension BlockStorageMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Volumes {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        let responseEnvelope: SdkResponse<Volumes> = try await sdkRequest("GET", "/v2/volumes", config: config, query: [
-            SdkQueryParameter("name", value: name),
-            SdkQueryParameter("region", value: region),
-            SdkQueryParameter("per_page", value: perPage),
-            SdkQueryParameter("page", value: page),
-        ],
-        decoder: .json,
-        operationId: "volumes_list",
-        options: requestOptions,
-        errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+        let responseEnvelope: SdkResponse<Volumes> = try await sdkRequest(
+            "GET",
+            "/v2/volumes",
+            config: config,
+            query: [
+                SdkQueryParameter("name", value: name),
+                SdkQueryParameter("region", value: region),
+                SdkQueryParameter("per_page", value: perPage),
+                SdkQueryParameter("page", value: page),
+            ],
+            decoder: .json,
+            operationId: "volumes_list",
+            options: requestOptions,
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +68,7 @@ extension BlockStorageMethods {
     /// provided in order to automatically format the volume's filesystem. Pre-formatted volumes are automatically
     /// mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and CentOS Droplets created on or after April
     /// 26, 2018. Attaching pre-formatted volumes to Droplets without support for auto-mounting is not recommended.
-    public static func volumesCreate(
+    static func volumesCreate(
         config: ClientConfig,
         body: VolumesCreateRequestBody,
         requestOptions: RequestOptions? = nil
@@ -72,7 +77,7 @@ extension BlockStorageMethods {
             "POST",
             "/v2/volumes",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "volumes_create",
             options: requestOptions,
@@ -82,7 +87,7 @@ extension BlockStorageMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -8,7 +8,5 @@ import Foundation
 /// Optional HMAC signature configuration for a webhook create or update request. `secret` is write-only: send the
 /// full value to set or rotate. Omit `secret` on update to keep the existing secret.
 public struct WebhookSignatureConfig: Codable {
-
-    public init() {
-    }
+    public init() {}
 }

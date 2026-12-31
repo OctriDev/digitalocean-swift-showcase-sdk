@@ -20,9 +20,9 @@ public struct ApiListIndexingJobDataSourcesOutput: Codable, SdkResource {
     }
 }
 
-extension ApiListIndexingJobDataSourcesOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListIndexingJobDataSourcesOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.indexedDataSources = try container.sdkDecodeIfPresent(.indexedDataSources)
+        indexedDataSources = try container.sdkDecodeIfPresent(.indexedDataSources)
     }
 }

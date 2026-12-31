@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
     ///
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListModelRouterTaskPresets(
+    static func genaiListModelRouterTaskPresets(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -35,8 +35,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -44,7 +45,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: Model router id
-    public static func genaiGetModelRouter(
+    static func genaiGetModelRouter(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +62,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

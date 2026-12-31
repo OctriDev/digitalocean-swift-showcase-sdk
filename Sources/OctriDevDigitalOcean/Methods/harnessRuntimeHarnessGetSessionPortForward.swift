@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Upgrades the request to a WebSocket and bridges it to one TCP connection on the session sandbox's guest `port`.
     /// Binary frames carry the opaque byte stream in both directions; the server closes with a descriptive WebSocket
     /// close code when the tunnel ends. This is the raw TCP tunnel; browser clients reaching the in-guest OpenHands
@@ -20,7 +20,7 @@ extension HarnessRuntimeMethods {
     /// - Parameters:
     ///   - sessionId: The session UUID.
     ///   - port: The guest TCP port to connect to. Must be between 1024 and 65535.
-    public static func harnessGetSessionPortForward(
+    static func harnessGetSessionPortForward(
         config: ClientConfig,
         sessionId: String,
         port: Int,
@@ -34,7 +34,7 @@ extension HarnessRuntimeMethods {
                 "/v2/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/port-forward/",
-                sdkPathParameter("port", port)
+                sdkPathParameter("port", port),
             ].joined(),
             config: config,
             decoder: .json,
@@ -50,7 +50,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "502": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -66,7 +66,7 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - sessionId: The session UUID.
-    public static func harnessGetSessionIngress(
+    static func harnessGetSessionIngress(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -87,7 +87,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

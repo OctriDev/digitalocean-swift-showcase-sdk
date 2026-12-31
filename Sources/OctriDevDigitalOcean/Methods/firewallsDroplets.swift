@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FirewallsMethods {
+public extension FirewallsMethods {
     /// To assign a Droplet to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of
     /// the request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will
     /// be sent back, but the response code will indicate success. Specifically, the response code will be a 204, which
@@ -18,7 +18,7 @@ extension FirewallsMethods {
     ///     firewall.
     ///   - dropletIds: An array containing the IDs of the Droplets to be assigned to
     ///     the firewall.
-    public static func firewallsAssignDroplets(
+    static func firewallsAssignDroplets(
         config: ClientConfig,
         firewallId: String,
         dropletIds: [Int],
@@ -42,7 +42,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -58,7 +58,7 @@ extension FirewallsMethods {
     ///     firewall.
     ///   - dropletIds: An array containing the IDs of the Droplets to be removed from
     ///     the firewall.
-    public static func firewallsDeleteDroplets(
+    static func firewallsDeleteDroplets(
         config: ClientConfig,
         firewallId: String,
         dropletIds: [Int],
@@ -82,7 +82,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -94,7 +94,7 @@ struct FirewallsAssignDropletsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.dropletIds, forKey: SdkCodingKey("droplet_ids"))
+        try keyedContainer.encode(dropletIds, forKey: SdkCodingKey("droplet_ids"))
     }
 }
 
@@ -103,6 +103,6 @@ struct FirewallsDeleteDropletsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.dropletIds, forKey: SdkCodingKey("droplet_ids"))
+        try keyedContainer.encode(dropletIds, forKey: SdkCodingKey("droplet_ids"))
     }
 }

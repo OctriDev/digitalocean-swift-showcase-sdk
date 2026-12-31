@@ -32,13 +32,13 @@ public struct HealthSnapshot: Codable {
     }
 }
 
-extension HealthSnapshot {
-    public init(from decoder: Decoder) throws {
+public extension HealthSnapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.measuredAt = try container.sdkDecodeIfPresent(.measuredAt)
-        self.window = try container.sdkDecodeIfPresent(.window)
-        self.stale = try container.sdkDecodeIfPresent(.stale)
-        if let value = self.measuredAt {
+        measuredAt = try container.sdkDecodeIfPresent(.measuredAt)
+        window = try container.sdkDecodeIfPresent(.window)
+        stale = try container.sdkDecodeIfPresent(.stale)
+        if let value = measuredAt {
             try sdkValidateDateTime("measured_at", sdkWireString(value))
         }
     }
@@ -83,13 +83,13 @@ public struct HealthMetrics: Codable {
     }
 }
 
-extension HealthMetrics {
-    public init(from decoder: Decoder) throws {
+public extension HealthMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataStatus = try container.sdkDecodeIfPresent(.dataStatus)
-        self.uptimePercentage = try container.sdkDecodeIfPresent(.uptimePercentage)
-        self.latencyP50Ms = try container.sdkDecodeIfPresent(.latencyP50Ms)
-        self.latencyP95Ms = try container.sdkDecodeIfPresent(.latencyP95Ms)
+        dataStatus = try container.sdkDecodeIfPresent(.dataStatus)
+        uptimePercentage = try container.sdkDecodeIfPresent(.uptimePercentage)
+        latencyP50Ms = try container.sdkDecodeIfPresent(.latencyP50Ms)
+        latencyP95Ms = try container.sdkDecodeIfPresent(.latencyP95Ms)
     }
 }
 

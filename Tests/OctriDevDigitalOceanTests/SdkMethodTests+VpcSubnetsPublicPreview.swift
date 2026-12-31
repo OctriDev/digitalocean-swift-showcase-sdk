@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcSubnets_create")
         let actual = try await client.vpcSubnetsPublicPreview.vpcSubnetsCreate(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    name: "new-subnet",
-                    ipRange: "10.20.0.0/16"
-                )
+            vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+            name: "new-subnet",
+            ipRange: "10.20.0.0/16"
+        )
         try example.expect(actual)
     }
 
@@ -21,30 +21,30 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcSubnets_create", "401")
         await example.expectError(401) {
-        try await client.vpcSubnetsPublicPreview.vpcSubnetsCreate(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    name: "new-subnet",
-                    ipRange: "10.20.0.0/16"
-                )
+            try await client.vpcSubnetsPublicPreview.vpcSubnetsCreate(
+                vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+                name: "new-subnet",
+                ipRange: "10.20.0.0/16"
+            )
         }
     }
 
     func testVpcSubnetsDelete() async throws {
         let client = try mockClient()
         _ = try await client.vpcSubnetsPublicPreview.vpcSubnetsDelete(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+            subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testVpcSubnetsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcSubnets_delete", "401")
         await example.expectError(401) {
-        try await client.vpcSubnetsPublicPreview.vpcSubnetsDelete(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.vpcSubnetsPublicPreview.vpcSubnetsDelete(
+                vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+                subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -52,9 +52,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcSubnets_get")
         let actual = try await client.vpcSubnetsPublicPreview.vpcSubnetsGet(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+            subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -62,10 +62,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcSubnets_get", "401")
         await example.expectError(401) {
-        try await client.vpcSubnetsPublicPreview.vpcSubnetsGet(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.vpcSubnetsPublicPreview.vpcSubnetsGet(
+                vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+                subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -73,10 +73,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcSubnets_list")
         let actual = try await client.vpcSubnetsPublicPreview.vpcSubnetsList(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    perPage: 2,
-                    page: 1
-                )
+            vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -84,11 +84,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcSubnets_list", "401")
         await example.expectError(401) {
-        try await client.vpcSubnetsPublicPreview.vpcSubnetsList(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.vpcSubnetsPublicPreview.vpcSubnetsList(
+                vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -96,12 +96,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcSubnets_list_members")
         let actual = try await client.vpcSubnetsPublicPreview.vpcSubnetsListMembers(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    resourceType: example.argument("resourceType"),
-                    perPage: 2,
-                    page: 1
-                )
+            vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+            subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            resourceType: example.argument("resourceType"),
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -109,13 +109,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcSubnets_list_members", "401")
         await example.expectError(401) {
-        try await client.vpcSubnetsPublicPreview.vpcSubnetsListMembers(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    resourceType: example.argument("resourceType"),
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.vpcSubnetsPublicPreview.vpcSubnetsListMembers(
+                vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+                subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                resourceType: example.argument("resourceType"),
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -123,10 +123,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcSubnets_update")
         let actual = try await client.vpcSubnetsPublicPreview.vpcSubnetsUpdate(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "renamed-subnet"
-                )
+            vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+            subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            name: "renamed-subnet"
+        )
         try example.expect(actual)
     }
 
@@ -134,11 +134,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcSubnets_update", "401")
         await example.expectError(401) {
-        try await client.vpcSubnetsPublicPreview.vpcSubnetsUpdate(
-                    vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
-                    subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "renamed-subnet"
-                )
+            try await client.vpcSubnetsPublicPreview.vpcSubnetsUpdate(
+                vpcUuid: "997615ce-132d-4bae-9270-9ee21b395e5d",
+                subnetUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                name: "renamed-subnet"
+            )
         }
     }
 }

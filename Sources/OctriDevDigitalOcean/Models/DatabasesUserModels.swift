@@ -28,11 +28,11 @@ public struct UserSettingsUpdateOpensearchAclItem: Codable {
     }
 }
 
-extension UserSettingsUpdateOpensearchAclItem {
-    public init(from decoder: Decoder) throws {
+public extension UserSettingsUpdateOpensearchAclItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.permission = try container.sdkDecodeIfPresent(.permission)
+        index = try container.sdkDecodeIfPresent(.index)
+        permission = try container.sdkDecodeIfPresent(.permission)
     }
 }
 
@@ -61,11 +61,11 @@ public struct UserSettingsMongoUserSettings: Codable {
     }
 }
 
-extension UserSettingsMongoUserSettings {
-    public init(from decoder: Decoder) throws {
+public extension UserSettingsMongoUserSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.databases = try container.sdkDecodeIfPresent(.databases)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        databases = try container.sdkDecodeIfPresent(.databases)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -97,12 +97,12 @@ public struct UserSettingsUpdateAclItem: Codable {
     }
 }
 
-extension UserSettingsUpdateAclItem {
-    public init(from decoder: Decoder) throws {
+public extension UserSettingsUpdateAclItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.permission = try container.sdkDecodeRequired(.permission)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        topic = try container.sdkDecodeRequired(.topic)
+        permission = try container.sdkDecodeRequired(.permission)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 
@@ -137,12 +137,12 @@ public struct UserSettingsUpdate: Codable {
     }
 }
 
-extension UserSettingsUpdate {
-    public init(from decoder: Decoder) throws {
+public extension UserSettingsUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pgAllowReplication = try container.sdkDecodeIfPresent(.pgAllowReplication)
-        self.opensearchAcl = try container.sdkDecodeIfPresent(.opensearchAcl)
-        self.acl = try container.sdkDecodeIfPresent(.acl)
+        pgAllowReplication = try container.sdkDecodeIfPresent(.pgAllowReplication)
+        opensearchAcl = try container.sdkDecodeIfPresent(.opensearchAcl)
+        acl = try container.sdkDecodeIfPresent(.acl)
     }
 }
 
@@ -169,11 +169,11 @@ public struct UserSettingsOpensearchAclItem: Codable {
     }
 }
 
-extension UserSettingsOpensearchAclItem {
-    public init(from decoder: Decoder) throws {
+public extension UserSettingsOpensearchAclItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.permission = try container.sdkDecodeIfPresent(.permission)
+        index = try container.sdkDecodeIfPresent(.index)
+        permission = try container.sdkDecodeIfPresent(.permission)
     }
 }
 
@@ -213,13 +213,13 @@ public struct UserSettings: Codable {
     }
 }
 
-extension UserSettings {
-    public init(from decoder: Decoder) throws {
+public extension UserSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pgAllowReplication = try container.sdkDecodeIfPresent(.pgAllowReplication)
-        self.opensearchAcl = try container.sdkDecodeIfPresent(.opensearchAcl)
-        self.acl = try container.sdkDecodeIfPresent(.acl)
-        self.mongoUserSettings = try container.sdkDecodeIfPresent(.mongoUserSettings)
+        pgAllowReplication = try container.sdkDecodeIfPresent(.pgAllowReplication)
+        opensearchAcl = try container.sdkDecodeIfPresent(.opensearchAcl)
+        acl = try container.sdkDecodeIfPresent(.acl)
+        mongoUserSettings = try container.sdkDecodeIfPresent(.mongoUserSettings)
     }
 }
 
@@ -238,10 +238,10 @@ public struct UserResponse: Codable, SdkResource {
     }
 }
 
-extension UserResponse {
-    public init(from decoder: Decoder) throws {
+public extension UserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeRequired(.user)
+        user = try container.sdkDecodeRequired(.user)
     }
 }
 
@@ -273,12 +273,12 @@ public struct UserSettingsAclItem: Codable {
     }
 }
 
-extension UserSettingsAclItem {
-    public init(from decoder: Decoder) throws {
+public extension UserSettingsAclItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.topic = try container.sdkDecodeRequired(.topic)
-        self.permission = try container.sdkDecodeRequired(.permission)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        topic = try container.sdkDecodeRequired(.topic)
+        permission = try container.sdkDecodeRequired(.permission)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }
 

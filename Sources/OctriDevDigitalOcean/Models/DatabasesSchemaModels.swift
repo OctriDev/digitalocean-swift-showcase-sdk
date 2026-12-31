@@ -52,21 +52,19 @@ public struct SchemaRegistryConnection: Codable {
     }
 }
 
-extension SchemaRegistryConnection {
-    public init(from decoder: Decoder) throws {
+public extension SchemaRegistryConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
 /// Typed representation of the `SchemaRegistryConnectionRequest` API schema.
 public struct SchemaRegistryConnectionRequest: Codable {
-
-    public init() {
-    }
+    public init() {}
 }

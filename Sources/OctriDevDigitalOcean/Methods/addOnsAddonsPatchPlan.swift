@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AddOnsMethods {
+public extension AddOnsMethods {
     /// To change the plan associated with an Add-On Resource, send a PATCH request to
     /// `/v2/add-ons/saas/{resource_uuid}/plan`. Replace `{resource_uuid}` with the UUID of the resource for which you
     /// want to change the plan.
@@ -16,7 +16,7 @@ extension AddOnsMethods {
     ///   - resourceUuid: The UUID of the add-on resource to update.
     ///   - planSlug: The slug identifier for the new plan to apply to the add-on
     ///     resource.
-    public static func addonsPatchPlan(
+    static func addonsPatchPlan(
         config: ClientConfig,
         resourceUuid: String,
         planSlug: String,
@@ -37,7 +37,7 @@ extension AddOnsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,6 +49,6 @@ struct AddonsPatchPlanRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.planSlug, forKey: SdkCodingKey("plan_slug"))
+        try keyedContainer.encode(planSlug, forKey: SdkCodingKey("plan_slug"))
     }
 }

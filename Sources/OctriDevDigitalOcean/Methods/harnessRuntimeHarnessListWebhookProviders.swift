@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// A static, code-defined registry (not a database table), webhook-only. Cron triggers have no provider and never
     /// call this. Used to populate the provider dropdown with display name, docs link, paste hint, and the signature
     /// scheme.
-    public static func harnessListWebhookProviders(
+    static func harnessListWebhookProviders(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListWebhookProvidersResponse {

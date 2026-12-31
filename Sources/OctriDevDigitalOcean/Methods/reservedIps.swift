@@ -9,23 +9,23 @@ import Foundation
 
 public enum ReservedIpsMethods {}
 
-extension ReservedIpsMethods {
+public extension ReservedIpsMethods {
     /// To list all of the reserved IPs available on your account, send a GET request to `/v2/reserved_ips`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func reservedIpsList(
+    static func reservedIpsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -40,7 +40,8 @@ extension ReservedIpsMethods {
             decoder: .json,
             operationId: "reservedIPs_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension ReservedIpsMethods {
     /// reserved IP assigned to a Droplet, send a POST request to `/v2/reserved_ips` with the `droplet_id` attribute. *
     /// To create a new reserved IP reserved to a region, send a POST request to `/v2/reserved_ips` with the `region`
     /// attribute.
-    public static func reservedIpsCreate(
+    static func reservedIpsCreate(
         config: ClientConfig,
         body: ReservedIpCreate,
         requestOptions: RequestOptions? = nil
@@ -62,7 +63,7 @@ extension ReservedIpsMethods {
             "POST",
             "/v2/reserved_ips",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "reservedIPs_create",
             options: requestOptions,
@@ -75,7 +76,7 @@ extension ReservedIpsMethods {
     ///
     /// - Parameters:
     ///   - reservedIp: A reserved IP address.
-    public static func reservedIpsGet(
+    static func reservedIpsGet(
         config: ClientConfig,
         reservedIp: String,
         requestOptions: RequestOptions? = nil
@@ -92,7 +93,7 @@ extension ReservedIpsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

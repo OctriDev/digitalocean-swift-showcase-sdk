@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testKubernetesUpgradeCluster() async throws {
         let client = try mockClient()
         _ = try await client.kubernetes.upgradeCluster(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    version: "1.16.13-do.0"
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+            version: "1.16.13-do.0"
+        )
     }
 
     func testKubernetesUpgradeCluster401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_upgrade_cluster", "401")
         await example.expectError(401) {
-        try await client.kubernetes.upgradeCluster(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    version: "1.16.13-do.0"
-                )
+            try await client.kubernetes.upgradeCluster(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                version: "1.16.13-do.0"
+            )
         }
     }
 }

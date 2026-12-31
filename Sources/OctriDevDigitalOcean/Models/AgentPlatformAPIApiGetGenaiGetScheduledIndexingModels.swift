@@ -20,9 +20,9 @@ public struct ApiGetScheduledIndexingOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetScheduledIndexingOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetScheduledIndexingOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.indexingInfo = try container.sdkDecodeIfPresent(.indexingInfo)
+        indexingInfo = try container.sdkDecodeIfPresent(.indexingInfo)
     }
 }

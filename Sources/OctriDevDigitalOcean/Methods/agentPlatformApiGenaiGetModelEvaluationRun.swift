@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To retrieve a model evaluation run, send a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
     ///
     /// - Parameters:
     ///   - evalRunUuid: UUID of the evaluation run.
     ///   - page: Page number for per-prompt results (defaults to 1).
     ///   - perPage: Number of per-prompt results per page (defaults to 50).
-    public static func genaiGetModelEvaluationRun(
+    static func genaiGetModelEvaluationRun(
         config: ClientConfig,
         evalRunUuid: String,
         page: Int? = nil,
@@ -37,8 +37,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension AgentPlatformApiMethods {
     ///     in a terminal status (`successful`, `partially_successful`, `failed`, or
     ///     `cancelled`). For runs still in progress, either wait for the run to finish
     ///     or cancel it, then retry the delete.
-    public static func genaiDeleteModelEvaluationRun(
+    static func genaiDeleteModelEvaluationRun(
         config: ClientConfig,
         evalRunUuid: String,
         requestOptions: RequestOptions? = nil
@@ -69,7 +70,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

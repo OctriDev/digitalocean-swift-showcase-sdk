@@ -27,11 +27,11 @@ public struct DomainRequest: Codable {
     }
 }
 
-extension DomainRequest {
-    public init(from decoder: Decoder) throws {
+public extension DomainRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
+        name = try container.sdkDecodeIfPresent(.name)
+        ipAddress = try container.sdkDecodeIfPresent(.ipAddress)
     }
 }
 
@@ -50,10 +50,10 @@ public struct ExistingDomain: Codable, SdkResource {
     }
 }
 
-extension ExistingDomain {
-    public init(from decoder: Decoder) throws {
+public extension ExistingDomain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
+        domain = try container.sdkDecodeIfPresent(.domain)
     }
 }
 
@@ -80,12 +80,12 @@ public struct AllDomainsResponse: Codable, SdkResource {
     }
 }
 
-extension AllDomainsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AllDomainsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domains = try container.sdkDecodeRequired(.domains)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        domains = try container.sdkDecodeRequired(.domains)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -104,10 +104,10 @@ public struct CreateDomainResponse: Codable, SdkResource {
     }
 }
 
-extension CreateDomainResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateDomainResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeIfPresent(.domain)
+        domain = try container.sdkDecodeIfPresent(.domain)
     }
 }
 
@@ -144,11 +144,11 @@ public struct Domain: Codable {
     }
 }
 
-extension Domain {
-    public init(from decoder: Decoder) throws {
+public extension Domain {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.zoneFile = try container.sdkDecodeIfPresent(.zoneFile)
+        name = try container.sdkDecodeIfPresent(.name)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        zoneFile = try container.sdkDecodeIfPresent(.zoneFile)
     }
 }

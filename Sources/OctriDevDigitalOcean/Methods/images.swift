@@ -9,7 +9,7 @@ import Foundation
 
 public enum ImagesMethods {}
 
-extension ImagesMethods {
+public extension ImagesMethods {
     /// To list all of the images available on your account, send a GET request to /v2/images. ## Filtering Results
     /// ----- It's possible to request filtered results by including certain query parameters. **Image Type** Either
     /// 1-Click Application or OS Distribution images can be filtered by using the `type` query parameter. > Important:
@@ -27,7 +27,7 @@ extension ImagesMethods {
     ///   - tagName: Used to filter images by a specific tag.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func imagesList(
+    static func imagesList(
         config: ClientConfig,
         type: ImagesListType? = nil,
         private: Bool? = nil,
@@ -36,11 +36,11 @@ extension ImagesMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllImages {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -58,7 +58,8 @@ extension ImagesMethods {
             decoder: .json,
             operationId: "images_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension ImagesMethods {
     /// to a Linux virtual machine image to be imported into DigitalOcean. The image must be in the raw, qcow2, vhdx,
     /// vdi, or vmdk format. It may be compressed using gzip or bzip2 and must be smaller than 100 GB after being
     /// decompressed.
-    public static func imagesCreateCustom(
+    static func imagesCreateCustom(
         config: ClientConfig,
         body: ImageNewCustom,
         requestOptions: RequestOptions? = nil
@@ -75,7 +76,7 @@ extension ImagesMethods {
             "POST",
             "/v2/images",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "images_create_custom",
             options: requestOptions,

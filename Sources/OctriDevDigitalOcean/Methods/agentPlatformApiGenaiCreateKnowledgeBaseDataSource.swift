@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Adds a data source configuration to a knowledge base. Supply the source-specific settings for an AWS S3 bucket,
     /// Spaces bucket, or web crawler, and optionally configure chunking. Use this operation to add sources after
     /// creating a knowledge base or to attach a source during a later update.
@@ -25,7 +25,7 @@ extension AgentPlatformApiMethods {
     ///   - knowledgeBaseUuid2: Knowledge base id
     ///   - spacesDataSource: Spaces Bucket Data Source
     ///   - webCrawlerDataSource: WebCrawlerDataSource
-    public static func genaiCreateKnowledgeBaseDataSource(
+    static func genaiCreateKnowledgeBaseDataSource(
         config: ClientConfig,
         knowledgeBaseUuid: String,
         awsDataSource: ApiAWSDataSource? = nil,
@@ -50,7 +50,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/knowledge_bases/",
                 sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
-                "/data_sources"
+                "/data_sources",
             ].joined(),
             config: config,
             body: requestBody,
@@ -62,7 +62,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,11 +79,11 @@ struct GenaiCreateKnowledgeBaseDataSourceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.awsDataSource, forKey: SdkCodingKey("aws_data_source"))
-        try keyedContainer.encodeIfPresent(self.chunkingAlgorithm, forKey: SdkCodingKey("chunking_algorithm"))
-        try keyedContainer.encodeIfPresent(self.chunkingOptions, forKey: SdkCodingKey("chunking_options"))
-        try keyedContainer.encodeIfPresent(self.knowledgeBaseUuid2, forKey: SdkCodingKey("knowledge_base_uuid"))
-        try keyedContainer.encodeIfPresent(self.spacesDataSource, forKey: SdkCodingKey("spaces_data_source"))
-        try keyedContainer.encodeIfPresent(self.webCrawlerDataSource, forKey: SdkCodingKey("web_crawler_data_source"))
+        try keyedContainer.encodeIfPresent(awsDataSource, forKey: SdkCodingKey("aws_data_source"))
+        try keyedContainer.encodeIfPresent(chunkingAlgorithm, forKey: SdkCodingKey("chunking_algorithm"))
+        try keyedContainer.encodeIfPresent(chunkingOptions, forKey: SdkCodingKey("chunking_options"))
+        try keyedContainer.encodeIfPresent(knowledgeBaseUuid2, forKey: SdkCodingKey("knowledge_base_uuid"))
+        try keyedContainer.encodeIfPresent(spacesDataSource, forKey: SdkCodingKey("spaces_data_source"))
+        try keyedContainer.encodeIfPresent(webCrawlerDataSource, forKey: SdkCodingKey("web_crawler_data_source"))
     }
 }

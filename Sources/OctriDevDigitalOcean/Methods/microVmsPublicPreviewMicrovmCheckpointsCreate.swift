@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicroVmsPublicPreviewMethods {
+public extension MicroVmsPublicPreviewMethods {
     /// To create a checkpoint of a running or paused MicroVM, send a POST request to
     /// `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not change the MicroVM's
     /// state. Poll `GET /v2/microvms/checkpoints/{checkpoint_id}` until `status` is `CHECKPOINT_AVAILABLE`.
@@ -16,7 +16,7 @@ extension MicroVmsPublicPreviewMethods {
     ///   - microvmId: The unique ID of the MicroVM.
     ///   - name: A name for the checkpoint. If you omit it, a name such as
     ///     `checkpoint-20260929-143559` is generated.
-    public static func microvmCheckpointsCreate(
+    static func microvmCheckpointsCreate(
         config: ClientConfig,
         microvmId: String,
         name: String? = nil,
@@ -40,7 +40,7 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,6 +52,6 @@ struct MicrovmCheckpointsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

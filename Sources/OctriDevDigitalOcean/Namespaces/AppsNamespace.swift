@@ -13,15 +13,16 @@ public class AppsNamespace {
         self.config = config
     }
 
-/// List all apps on your account. Information about the current active deployment as well as any in progress ones will
-/// also be included for each app.
+    /// List all apps on your account. Information about the current active deployment as well as any in progress ones
+    /// will
+    /// also be included for each app.
     public func list(
         page: Int? = nil,
         perPage: Int? = nil,
         withProjects: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsResponse {
-        return try await AppsMethods.appsList(
+        try await AppsMethods.appsList(
             config: config,
             page: page,
             perPage: perPage,
@@ -30,15 +31,16 @@ public class AppsNamespace {
         )
     }
 
-/// Create a new app by submitting an app specification. For documentation on app specifications (`AppSpec` objects),
-/// please refer to the product documentation.
+    /// Create a new app by submitting an app specification. For documentation on app specifications (`AppSpec`
+    /// objects),
+    /// please refer to the product documentation.
     public func create(
         spec: AppSpecRequest,
         accept: AppsCreateAccept? = nil,
         projectId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppResponse {
-        return try await AppsMethods.appsCreate(
+        try await AppsMethods.appsCreate(
             config: config,
             spec: spec,
             accept: accept,
@@ -47,32 +49,35 @@ public class AppsNamespace {
         )
     }
 
-/// Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted. If
-/// needed, be sure to back up your app specification so that you may re-create it at a later time.
+    /// Delete an existing app. Once deleted, all active deployments will be permanently shut down and the app deleted.
+    /// If
+    /// needed, be sure to back up your app specification so that you may re-create it at a later time.
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> AppsDeleteAppResponse {
-        return try await AppsMethods.appsDelete(config: config, id: id, requestOptions: requestOptions)
+        try await AppsMethods.appsDelete(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Retrieve details about an existing app by either its ID or name. To retrieve an app by its name, do not include an
-/// ID in the request path. Information about the current active deployment as well as any in progress ones will also be
-/// included in the response.
+    /// Retrieve details about an existing app by either its ID or name. To retrieve an app by its name, do not include
+    /// an
+    /// ID in the request path. Information about the current active deployment as well as any in progress ones will
+    /// also be
+    /// included in the response.
     public func get(
         id: String,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppResponse {
-        return try await AppsMethods.appsGet(config: config, id: id, name: name, requestOptions: requestOptions)
+        try await AppsMethods.appsGet(config: config, id: id, name: name, requestOptions: requestOptions)
     }
 
-/// Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec`
-/// objects), please refer to the product documentation.
+    /// Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec`
+    /// objects), please refer to the product documentation.
     public func update(
         id: String,
         spec: AppSpecRequest,
         updateAllSourceVersions: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppResponse {
-        return try await AppsMethods.appsUpdate(
+        try await AppsMethods.appsUpdate(
             config: config,
             id: id,
             spec: spec,

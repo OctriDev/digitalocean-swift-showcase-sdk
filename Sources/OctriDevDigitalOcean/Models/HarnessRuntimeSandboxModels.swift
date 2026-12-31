@@ -35,13 +35,13 @@ public struct SandboxTemplateImageSource: Codable {
     }
 }
 
-extension SandboxTemplateImageSource {
-    public init(from decoder: Decoder) throws {
+public extension SandboxTemplateImageSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registry = try container.sdkDecodeIfPresent(.registry)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
+        registry = try container.sdkDecodeIfPresent(.registry)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        tag = try container.sdkDecodeIfPresent(.tag)
+        digest = try container.sdkDecodeIfPresent(.digest)
     }
 }
 
@@ -88,24 +88,24 @@ public struct SandboxTemplate: Codable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.spec = spec
-            try sdkValidateUuid("template_id", self.templateId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUuid("template_id", self.templateId)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension SandboxTemplate {
-    public init(from decoder: Decoder) throws {
+public extension SandboxTemplate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.templateId = try container.sdkDecodeRequired(.templateId)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-            try sdkValidateUuid("template_id", self.templateId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        templateId = try container.sdkDecodeRequired(.templateId)
+        name = try container.sdkDecodeRequired(.name)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        try sdkValidateUuid("template_id", templateId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -124,10 +124,10 @@ public struct SandboxSizesResponse: Codable, SdkResource {
     }
 }
 
-extension SandboxSizesResponse {
-    public init(from decoder: Decoder) throws {
+public extension SandboxSizesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sizes = try container.sdkDecodeIfPresent(.sizes)
+        sizes = try container.sdkDecodeIfPresent(.sizes)
     }
 }
 
@@ -172,14 +172,14 @@ public struct SandboxSize: Codable {
     }
 }
 
-extension SandboxSize {
-    public init(from decoder: Decoder) throws {
+public extension SandboxSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.vcpus = try container.sdkDecodeIfPresent(.vcpus)
-        self.memoryMb = try container.sdkDecodeIfPresent(.memoryMb)
-        self.pricePerHourUsd = try container.sdkDecodeIfPresent(.pricePerHourUsd)
-        self.pricePerMonthUsd = try container.sdkDecodeIfPresent(.pricePerMonthUsd)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        vcpus = try container.sdkDecodeIfPresent(.vcpus)
+        memoryMb = try container.sdkDecodeIfPresent(.memoryMb)
+        pricePerHourUsd = try container.sdkDecodeIfPresent(.pricePerHourUsd)
+        pricePerMonthUsd = try container.sdkDecodeIfPresent(.pricePerMonthUsd)
     }
 }
 
@@ -237,30 +237,30 @@ public struct SandboxTemplateBuild: Codable {
         self.name = name
         self.spec = spec
         self.error = error
-            try sdkValidateUuid("build_id", self.buildId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUuid("build_id", self.buildId)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
         if let value = self.templateId {
             try sdkValidateUuid("template_id", value)
         }
     }
 }
 
-extension SandboxTemplateBuild {
-    public init(from decoder: Decoder) throws {
+public extension SandboxTemplateBuild {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.buildId = try container.sdkDecodeRequired(.buildId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.templateId = try container.sdkDecodeIfPresent(.templateId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
+        buildId = try container.sdkDecodeRequired(.buildId)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        templateId = try container.sdkDecodeIfPresent(.templateId)
+        name = try container.sdkDecodeIfPresent(.name)
+        spec = try container.sdkDecodeIfPresent(.spec)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateUuid("build_id", self.buildId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
-        if let value = self.templateId {
+        try sdkValidateUuid("build_id", buildId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
+        if let value = templateId {
             try sdkValidateUuid("template_id", value)
         }
     }
@@ -286,11 +286,11 @@ public struct SandboxTemplateSpec: Codable {
     }
 }
 
-extension SandboxTemplateSpec {
-    public init(from decoder: Decoder) throws {
+public extension SandboxTemplateSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.baseTemplate = try container.sdkDecodeIfPresent(.baseTemplate)
-        self.image = try container.sdkDecodeIfPresent(.image)
+        baseTemplate = try container.sdkDecodeIfPresent(.baseTemplate)
+        image = try container.sdkDecodeIfPresent(.image)
     }
 }
 

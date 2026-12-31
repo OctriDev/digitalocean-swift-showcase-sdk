@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("tools_list_providers", "401")
         await example.expectError(401) {
-        try await client.actionGateway.toolsListProviders()
+            try await client.actionGateway.toolsListProviders()
         }
     }
 }

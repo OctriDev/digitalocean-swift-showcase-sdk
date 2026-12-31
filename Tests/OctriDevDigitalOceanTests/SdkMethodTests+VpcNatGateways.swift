@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcnatgateways_create")
         let actual = try await client.vpcNatGateways.create(
-                    options: VpcNatGatewaysMethods.VpcnatgatewaysCreateOptions(
-                        name: "test-vpc-nat-gateways",
-                        type: example.argument("type"),
-                        region: example.argument("region"),
-                        size: 1,
-                        vpcs: example.argument("vpcs"),
-                        udpTimeoutSeconds: 30,
-                        icmpTimeoutSeconds: 30,
-                        tcpTimeoutSeconds: 30,
-                        egresses: example.argument("egresses")
-                    )
-                )
+            options: VpcNatGatewaysMethods.VpcnatgatewaysCreateOptions(
+                name: "test-vpc-nat-gateways",
+                type: example.argument("type"),
+                region: example.argument("region"),
+                size: 1,
+                vpcs: example.argument("vpcs"),
+                udpTimeoutSeconds: 30,
+                icmpTimeoutSeconds: 30,
+                tcpTimeoutSeconds: 30,
+                egresses: example.argument("egresses")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,36 +29,36 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcnatgateways_create", "401")
         await example.expectError(401) {
-        try await client.vpcNatGateways.create(
-                    options: VpcNatGatewaysMethods.VpcnatgatewaysCreateOptions(
-                        name: "test-vpc-nat-gateways",
-                        type: example.argument("type"),
-                        region: example.argument("region"),
-                        size: 1,
-                        vpcs: example.argument("vpcs"),
-                        udpTimeoutSeconds: 30,
-                        icmpTimeoutSeconds: 30,
-                        tcpTimeoutSeconds: 30,
-                        egresses: example.argument("egresses")
-                    )
+            try await client.vpcNatGateways.create(
+                options: VpcNatGatewaysMethods.VpcnatgatewaysCreateOptions(
+                    name: "test-vpc-nat-gateways",
+                    type: example.argument("type"),
+                    region: example.argument("region"),
+                    size: 1,
+                    vpcs: example.argument("vpcs"),
+                    udpTimeoutSeconds: 30,
+                    icmpTimeoutSeconds: 30,
+                    tcpTimeoutSeconds: 30,
+                    egresses: example.argument("egresses")
                 )
+            )
         }
     }
 
     func testVpcnatgatewaysDelete() async throws {
         let client = try mockClient()
         _ = try await client.vpcNatGateways.delete(
-                    id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
-                )
+            id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
+        )
     }
 
     func testVpcnatgatewaysDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcnatgateways_delete", "401")
         await example.expectError(401) {
-        try await client.vpcNatGateways.delete(
-                    id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
-                )
+            try await client.vpcNatGateways.delete(
+                id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
+            )
         }
     }
 
@@ -66,8 +66,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcnatgateways_get")
         let actual = try await client.vpcNatGateways.get(
-                    id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
-                )
+            id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
+        )
         try example.expect(actual)
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcnatgateways_get", "401")
         await example.expectError(401) {
-        try await client.vpcNatGateways.get(
-                    id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
-                )
+            try await client.vpcNatGateways.get(
+                id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
+            )
         }
     }
 
@@ -85,13 +85,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcnatgateways_list")
         let actual = try await client.vpcNatGateways.list(
-                    perPage: 2,
-                    page: 1,
-                    state: example.argument("state"),
-                    region: example.argument("region"),
-                    type: example.argument("type"),
-                    name: "my-vpc-nat-gateway"
-                )
+            perPage: 2,
+            page: 1,
+            state: example.argument("state"),
+            region: example.argument("region"),
+            type: example.argument("type"),
+            name: "my-vpc-nat-gateway"
+        )
         try example.expect(actual)
     }
 
@@ -99,14 +99,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcnatgateways_list", "401")
         await example.expectError(401) {
-        try await client.vpcNatGateways.list(
-                    perPage: 2,
-                    page: 1,
-                    state: example.argument("state"),
-                    region: example.argument("region"),
-                    type: example.argument("type"),
-                    name: "my-vpc-nat-gateway"
-                )
+            try await client.vpcNatGateways.list(
+                perPage: 2,
+                page: 1,
+                state: example.argument("state"),
+                region: example.argument("region"),
+                type: example.argument("type"),
+                name: "my-vpc-nat-gateway"
+            )
         }
     }
 
@@ -114,14 +114,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vpcnatgateways_update")
         let actual = try await client.vpcNatGateways.update(
-                    id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51",
-                    name: "test-vpc-nat-gateways-updated",
-                    size: 2,
-                    vpcs: example.argument("vpcs"),
-                    udpTimeoutSeconds: 60,
-                    icmpTimeoutSeconds: 60,
-                    tcpTimeoutSeconds: 60
-                )
+            id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51",
+            name: "test-vpc-nat-gateways-updated",
+            size: 2,
+            vpcs: example.argument("vpcs"),
+            udpTimeoutSeconds: 60,
+            icmpTimeoutSeconds: 60,
+            tcpTimeoutSeconds: 60
+        )
         try example.expect(actual)
     }
 
@@ -129,15 +129,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vpcnatgateways_update", "401")
         await example.expectError(401) {
-        try await client.vpcNatGateways.update(
-                    id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51",
-                    name: "test-vpc-nat-gateways-updated",
-                    size: 2,
-                    vpcs: example.argument("vpcs"),
-                    udpTimeoutSeconds: 60,
-                    icmpTimeoutSeconds: 60,
-                    tcpTimeoutSeconds: 60
-                )
+            try await client.vpcNatGateways.update(
+                id: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51",
+                name: "test-vpc-nat-gateways-updated",
+                size: 2,
+                vpcs: example.argument("vpcs"),
+                udpTimeoutSeconds: 60,
+                icmpTimeoutSeconds: 60,
+                tcpTimeoutSeconds: 60
+            )
         }
     }
 }

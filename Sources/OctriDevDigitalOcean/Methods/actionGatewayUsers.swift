@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the user IDs known for your team: session `actor_id` values, the `user_id` of connections that are not
     /// revoked, and actors with limit overrides. Only sessions and connections you can see count. Offset-paged with
     /// page and `per_page`.
@@ -20,7 +20,7 @@ extension ActionGatewayMethods {
     ///   - sortDirection: asc|desc. Defaults to desc.
     ///   - page: 1-based page number. Values below 1 are treated as 1.
     ///   - perPage: Page size. Defaults to 20; values above 100 are capped at 100.
-    public static func usersList(
+    static func usersList(
         config: ClientConfig,
         userId: String? = nil,
         sort: UsersListSort? = nil,
@@ -29,11 +29,11 @@ extension ActionGatewayMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsersResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -56,8 +56,9 @@ extension ActionGatewayMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension ActionGatewayMethods {
     ///
     /// - Parameters:
     ///   - userId: User ID.
-    public static func usersGet(
+    static func usersGet(
         config: ClientConfig,
         userId: String,
         requestOptions: RequestOptions? = nil
@@ -83,7 +84,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

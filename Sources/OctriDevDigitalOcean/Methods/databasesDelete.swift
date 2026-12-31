@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To delete a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. A status of
     /// 204 will be given. This indicates that the request was processed successfully, but that no response body is
     /// needed. Note: Database management is not supported for Caching or Valkey clusters.
@@ -15,7 +15,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - databaseName: The name of the database.
-    public static func databasesDelete(
+    static func databasesDelete(
         config: ClientConfig,
         databaseClusterUuid: String,
         databaseName: String,
@@ -29,7 +29,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/dbs/",
-                sdkPathParameter("database_name", databaseName)
+                sdkPathParameter("database_name", databaseName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -40,7 +40,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

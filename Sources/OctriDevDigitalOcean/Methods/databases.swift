@@ -9,7 +9,7 @@ import Foundation
 
 public enum DatabasesMethods {}
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list all of the database clusters available on your account, send a GET request to `/v2/databases`. To limit
     /// the results to database clusters with a specific tag, include the `tag_name` query parameter set to the name of
     /// the tag. For example, `/v2/databases?tag_name=$TAG_NAME`. The result will be a JSON object with a `databases`
@@ -22,7 +22,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - tagName: Limits the results to database clusters with a specific tag.
     ///     Requires `tag:read` scope.
-    public static func databasesListClusters(
+    static func databasesListClusters(
         config: ClientConfig,
         tagName: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -42,8 +42,9 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

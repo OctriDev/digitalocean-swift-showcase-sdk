@@ -20,10 +20,10 @@ public struct EventsLogsResponse: Codable, SdkResource {
     }
 }
 
-extension EventsLogsResponse {
-    public init(from decoder: Decoder) throws {
+public extension EventsLogsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.events = try container.sdkDecodeIfPresent(.events)
+        events = try container.sdkDecodeIfPresent(.events)
     }
 }
 
@@ -62,13 +62,13 @@ public struct EventsLogs: Codable {
     }
 }
 
-extension EventsLogs {
-    public init(from decoder: Decoder) throws {
+public extension EventsLogs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.clusterName = try container.sdkDecodeIfPresent(.clusterName)
-        self.eventType = try container.sdkDecodeIfPresent(.eventType)
-        self.createTime = try container.sdkDecodeIfPresent(.createTime)
+        id = try container.sdkDecodeIfPresent(.id)
+        clusterName = try container.sdkDecodeIfPresent(.clusterName)
+        eventType = try container.sdkDecodeIfPresent(.eventType)
+        createTime = try container.sdkDecodeIfPresent(.createTime)
     }
 }
 

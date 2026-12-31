@@ -45,7 +45,7 @@ public struct BatchResultsResponse: Codable, SdkResource {
         self.outputFileUrl = outputFileUrl
         self.errorFileUrl = errorFileUrl
         self.expiresAt = expiresAt
-            try sdkValidateUuid("batch_id", self.batchId)
+        try sdkValidateUuid("batch_id", self.batchId)
         if let value = self.outputFileUrl {
             try sdkValidateUri("output_file_url", value)
         }
@@ -58,22 +58,22 @@ public struct BatchResultsResponse: Codable, SdkResource {
     }
 }
 
-extension BatchResultsResponse {
-    public init(from decoder: Decoder) throws {
+public extension BatchResultsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.batchId = try container.sdkDecodeRequired(.batchId)
-        self.resultAvailable = try container.sdkDecodeRequired(.resultAvailable)
-        self.outputFileUrl = try container.sdkDecodeIfPresent(.outputFileUrl)
-        self.errorFileUrl = try container.sdkDecodeIfPresent(.errorFileUrl)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-            try sdkValidateUuid("batch_id", self.batchId)
-        if let value = self.outputFileUrl {
+        batchId = try container.sdkDecodeRequired(.batchId)
+        resultAvailable = try container.sdkDecodeRequired(.resultAvailable)
+        outputFileUrl = try container.sdkDecodeIfPresent(.outputFileUrl)
+        errorFileUrl = try container.sdkDecodeIfPresent(.errorFileUrl)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        try sdkValidateUuid("batch_id", batchId)
+        if let value = outputFileUrl {
             try sdkValidateUri("output_file_url", value)
         }
-        if let value = self.errorFileUrl {
+        if let value = errorFileUrl {
             try sdkValidateUri("error_file_url", value)
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }

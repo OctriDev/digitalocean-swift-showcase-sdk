@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may not exceed your
     /// team's current limit for the category (400 otherwise), and 0 blocks every call in the category. The actor does
     /// not need to exist yet.
@@ -16,7 +16,7 @@ extension ActionGatewayMethods {
     ///   - actorId: Actor ID: a session `actor_id` or a connection `user_id`, 1 to 64
     ///     characters from `[A-Za-z0-9._-]`.
     ///   - overrides: Required. Limits to set, at most one per category.
-    public static func actorLimitsUpdate(
+    static func actorLimitsUpdate(
         config: ClientConfig,
         actorId: String,
         overrides: [LimitOverride],
@@ -42,7 +42,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -54,6 +54,6 @@ struct ActorLimitsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.overrides, forKey: SdkCodingKey("overrides"))
+        try keyedContainer.encode(overrides, forKey: SdkCodingKey("overrides"))
     }
 }

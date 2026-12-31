@@ -19,10 +19,10 @@ public struct LogsFilterExpressionAnd: Codable {
     }
 }
 
-extension LogsFilterExpressionAnd {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterExpressionAnd {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expressions = try container.sdkDecodeRequired(.expressions)
+        expressions = try container.sdkDecodeRequired(.expressions)
     }
 }
 
@@ -38,15 +38,15 @@ public struct LogsFilterValueStringArrayValue: Codable {
 
     public init(values: [String]) throws {
         self.values = values
-            try validateItems("values", self.values, min: 1, max: nil)
+        try validateItems("values", self.values, min: 1, max: nil)
     }
 }
 
-extension LogsFilterValueStringArrayValue {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterValueStringArrayValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.values = try container.sdkDecodeRequired(.values)
-            try validateItems("values", self.values, min: 1, max: nil)
+        values = try container.sdkDecodeRequired(.values)
+        try validateItems("values", values, min: 1, max: nil)
     }
 }
 
@@ -79,13 +79,13 @@ public struct LogsTimeInstant: Codable {
     }
 }
 
-extension LogsTimeInstant {
-    public init(from decoder: Decoder) throws {
+public extension LogsTimeInstant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.absolute = try container.sdkDecodeIfPresent(.absolute)
-        self.relative = try container.sdkDecodeIfPresent(.relative)
-        self.unixNano = try container.sdkDecodeIfPresent(.unixNano)
-        if let value = self.absolute {
+        absolute = try container.sdkDecodeIfPresent(.absolute)
+        relative = try container.sdkDecodeIfPresent(.relative)
+        unixNano = try container.sdkDecodeIfPresent(.unixNano)
+        if let value = absolute {
             try sdkValidateDateTime("absolute", sdkWireString(value))
         }
     }
@@ -110,11 +110,11 @@ public struct LogsSearchResponse: Codable, SdkResource {
     }
 }
 
-extension LogsSearchResponse {
-    public init(from decoder: Decoder) throws {
+public extension LogsSearchResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        data = try container.sdkDecodeIfPresent(.data)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -134,19 +134,19 @@ public struct LogsFilterCondition: Codable {
         case value
     }
 
-    public init(field: LogsFieldRef, `operator`: LogsFilterConditionOperator, value: LogsFilterValue? = nil) {
+    public init(field: LogsFieldRef, operator: LogsFilterConditionOperator, value: LogsFilterValue? = nil) {
         self.field = field
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.value = value
     }
 }
 
-extension LogsFilterCondition {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterCondition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeRequired(.field)
-        self.`operator` = try container.sdkDecodeRequired(.`operator`)
-        self.value = try container.sdkDecodeIfPresent(.value)
+        field = try container.sdkDecodeRequired(.field)
+        self.operator = try container.sdkDecodeRequired(.operator)
+        value = try container.sdkDecodeIfPresent(.value)
     }
 }
 
@@ -212,23 +212,23 @@ public struct LogsLogRecord: Codable {
         self.serviceName = serviceName
         self.resource = resource
         self.attributes = attributes
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
     }
 }
 
-extension LogsLogRecord {
-    public init(from decoder: Decoder) throws {
+public extension LogsLogRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timestamp = try container.sdkDecodeRequired(.timestamp)
-        self.severityNumber = try container.sdkDecodeIfPresent(.severityNumber)
-        self.severityText = try container.sdkDecodeIfPresent(.severityText)
-        self.body = try container.sdkDecodeIfPresent(.body)
-        self.traceId = try container.sdkDecodeIfPresent(.traceId)
-        self.spanId = try container.sdkDecodeIfPresent(.spanId)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-            try sdkValidateDateTime("timestamp", sdkWireString(self.timestamp))
+        timestamp = try container.sdkDecodeRequired(.timestamp)
+        severityNumber = try container.sdkDecodeIfPresent(.severityNumber)
+        severityText = try container.sdkDecodeIfPresent(.severityText)
+        body = try container.sdkDecodeIfPresent(.body)
+        traceId = try container.sdkDecodeIfPresent(.traceId)
+        spanId = try container.sdkDecodeIfPresent(.spanId)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        try sdkValidateDateTime("timestamp", sdkWireString(timestamp))
     }
 }
 
@@ -263,12 +263,12 @@ public struct LogsPaginationRequest: Codable {
     }
 }
 
-extension LogsPaginationRequest {
-    public init(from decoder: Decoder) throws {
+public extension LogsPaginationRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.limit = try container.sdkDecodeIfPresent(.limit)
-        self.cursor = try container.sdkDecodeIfPresent(.cursor)
-        if let value = self.limit {
+        limit = try container.sdkDecodeIfPresent(.limit)
+        cursor = try container.sdkDecodeIfPresent(.cursor)
+        if let value = limit {
             try validateRange(
                 "limit",
                 Double(value),
@@ -301,11 +301,11 @@ public struct LogsOrderBy: Codable {
     }
 }
 
-extension LogsOrderBy {
-    public init(from decoder: Decoder) throws {
+public extension LogsOrderBy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeRequired(.field)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
+        field = try container.sdkDecodeRequired(.field)
+        direction = try container.sdkDecodeIfPresent(.direction)
     }
 }
 
@@ -329,11 +329,11 @@ public struct LogsPaginationResponse: Codable {
     }
 }
 
-extension LogsPaginationResponse {
-    public init(from decoder: Decoder) throws {
+public extension LogsPaginationResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasMore = try container.sdkDecodeIfPresent(.hasMore)
-        self.nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
+        hasMore = try container.sdkDecodeIfPresent(.hasMore)
+        nextCursor = try container.sdkDecodeIfPresent(.nextCursor)
     }
 }
 
@@ -373,14 +373,14 @@ public struct LogsFilterExpression: Codable {
     }
 }
 
-extension LogsFilterExpression {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterExpression {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.condition = try container.sdkDecodeIfPresent(.condition)
-        self.and = try container.sdkDecodeIfPresent(.and)
-        self.or = try container.sdkDecodeIfPresent(.or)
-        self.not = try container.sdkDecodeIfPresent(.not)
-        self.textSearch = try container.sdkDecodeIfPresent(.textSearch)
+        condition = try container.sdkDecodeIfPresent(.condition)
+        and = try container.sdkDecodeIfPresent(.and)
+        or = try container.sdkDecodeIfPresent(.or)
+        not = try container.sdkDecodeIfPresent(.not)
+        textSearch = try container.sdkDecodeIfPresent(.textSearch)
     }
 }
 
@@ -396,15 +396,15 @@ public struct LogsFilterValueNumberArrayValue: Codable {
 
     public init(values: [Double]) throws {
         self.values = values
-            try validateItems("values", self.values, min: 1, max: nil)
+        try validateItems("values", self.values, min: 1, max: nil)
     }
 }
 
-extension LogsFilterValueNumberArrayValue {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterValueNumberArrayValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.values = try container.sdkDecodeRequired(.values)
-            try validateItems("values", self.values, min: 1, max: nil)
+        values = try container.sdkDecodeRequired(.values)
+        try validateItems("values", values, min: 1, max: nil)
     }
 }
 
@@ -439,13 +439,13 @@ public struct LogsSearchRequest: Codable {
     }
 }
 
-extension LogsSearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension LogsSearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeRange = try container.sdkDecodeRequired(.timeRange)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
-        self.orderBy = try container.sdkDecodeIfPresent(.orderBy)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        timeRange = try container.sdkDecodeRequired(.timeRange)
+        filter = try container.sdkDecodeIfPresent(.filter)
+        orderBy = try container.sdkDecodeIfPresent(.orderBy)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -473,11 +473,11 @@ public struct LogsFieldRef: Codable {
     }
 }
 
-extension LogsFieldRef {
-    public init(from decoder: Decoder) throws {
+public extension LogsFieldRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.scope = try container.sdkDecodeIfPresent(.scope)
+        name = try container.sdkDecodeRequired(.name)
+        scope = try container.sdkDecodeIfPresent(.scope)
     }
 }
 
@@ -496,10 +496,10 @@ public struct LogsFilterExpressionTextSearch: Codable {
     }
 }
 
-extension LogsFilterExpressionTextSearch {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterExpressionTextSearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.query = try container.sdkDecodeRequired(.query)
+        query = try container.sdkDecodeRequired(.query)
     }
 }
 
@@ -517,10 +517,10 @@ public struct LogsFilterExpressionOr: Codable {
     }
 }
 
-extension LogsFilterExpressionOr {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterExpressionOr {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expressions = try container.sdkDecodeRequired(.expressions)
+        expressions = try container.sdkDecodeRequired(.expressions)
     }
 }
 
@@ -563,14 +563,14 @@ public struct LogsFilterValue: Codable {
     }
 }
 
-extension LogsFilterValue {
-    public init(from decoder: Decoder) throws {
+public extension LogsFilterValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stringValue = try container.sdkDecodeIfPresent(.stringValue)
-        self.numberValue = try container.sdkDecodeIfPresent(.numberValue)
-        self.boolValue = try container.sdkDecodeIfPresent(.boolValue)
-        self.stringArrayValue = try container.sdkDecodeIfPresent(.stringArrayValue)
-        self.numberArrayValue = try container.sdkDecodeIfPresent(.numberArrayValue)
+        stringValue = try container.sdkDecodeIfPresent(.stringValue)
+        numberValue = try container.sdkDecodeIfPresent(.numberValue)
+        boolValue = try container.sdkDecodeIfPresent(.boolValue)
+        stringArrayValue = try container.sdkDecodeIfPresent(.stringArrayValue)
+        numberArrayValue = try container.sdkDecodeIfPresent(.numberArrayValue)
     }
 }
 
@@ -592,11 +592,11 @@ public struct LogsTimeRange: Codable {
     }
 }
 
-extension LogsTimeRange {
-    public init(from decoder: Decoder) throws {
+public extension LogsTimeRange {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 

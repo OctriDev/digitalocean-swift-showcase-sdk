@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Replaces the configurable details of an API key for an agent. Use the agent and API key identifiers to select
     /// the key, and supply `name` in the optional request body to set its name. A 200 response returns the API key
     /// information.
@@ -20,7 +20,7 @@ extension AgentPlatformApiMethods {
     ///   - agentUuid2: Agent id
     ///   - apiKeyUuid2: API key ID
     ///   - name: Name
-    public static func genaiUpdateAgentApiKey(
+    static func genaiUpdateAgentApiKey(
         config: ClientConfig,
         agentUuid: String,
         apiKeyUuid: String,
@@ -41,7 +41,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("agent_uuid", agentUuid),
                 "/api_keys/",
-                sdkPathParameter("api_key_uuid", apiKeyUuid)
+                sdkPathParameter("api_key_uuid", apiKeyUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -53,7 +53,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -65,7 +65,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - agentUuid: A unique identifier for your agent.
     ///   - apiKeyUuid: API key for an agent.
-    public static func genaiDeleteAgentApiKey(
+    static func genaiDeleteAgentApiKey(
         config: ClientConfig,
         agentUuid: String,
         apiKeyUuid: String,
@@ -77,7 +77,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("agent_uuid", agentUuid),
                 "/api_keys/",
-                sdkPathParameter("api_key_uuid", apiKeyUuid)
+                sdkPathParameter("api_key_uuid", apiKeyUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -88,7 +88,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -102,8 +102,8 @@ struct GenaiUpdateAgentApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentUuid2, forKey: SdkCodingKey("agent_uuid"))
-        try keyedContainer.encodeIfPresent(self.apiKeyUuid2, forKey: SdkCodingKey("api_key_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(agentUuid2, forKey: SdkCodingKey("agent_uuid"))
+        try keyedContainer.encodeIfPresent(apiKeyUuid2, forKey: SdkCodingKey("api_key_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

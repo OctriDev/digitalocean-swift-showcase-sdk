@@ -97,35 +97,35 @@ public struct Project: Codable {
     }
 }
 
-extension Project {
-    public init(from decoder: Decoder) throws {
+public extension Project {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.ownerUuid = try container.sdkDecodeIfPresent(.ownerUuid)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.purpose = try container.sdkDecodeIfPresent(.purpose)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.isDefault = try container.sdkDecodeIfPresent(.isDefault)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        ownerUuid = try container.sdkDecodeIfPresent(.ownerUuid)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        purpose = try container.sdkDecodeIfPresent(.purpose)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        isDefault = try container.sdkDecodeIfPresent(.isDefault)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: nil, max: 175)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
-        if let value = self.purpose {
+        if let value = purpose {
             try validateLength("purpose", value, min: nil, max: 255)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -146,10 +146,10 @@ public struct DefaultProject: Codable, SdkResource {
     }
 }
 
-extension DefaultProject {
-    public init(from decoder: Decoder) throws {
+public extension DefaultProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeIfPresent(.project)
+        project = try container.sdkDecodeIfPresent(.project)
     }
 }
 
@@ -201,20 +201,20 @@ public struct ProjectBaseRequest: Codable {
     }
 }
 
-extension ProjectBaseRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBaseRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.purpose = try container.sdkDecodeIfPresent(.purpose)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        purpose = try container.sdkDecodeIfPresent(.purpose)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 175)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
-        if let value = self.purpose {
+        if let value = purpose {
             try validateLength("purpose", value, min: nil, max: 255)
         }
     }
@@ -307,34 +307,34 @@ public struct ProjectBase: Codable {
     }
 }
 
-extension ProjectBase {
-    public init(from decoder: Decoder) throws {
+public extension ProjectBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.ownerUuid = try container.sdkDecodeIfPresent(.ownerUuid)
-        self.ownerId = try container.sdkDecodeIfPresent(.ownerId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.purpose = try container.sdkDecodeIfPresent(.purpose)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        ownerUuid = try container.sdkDecodeIfPresent(.ownerUuid)
+        ownerId = try container.sdkDecodeIfPresent(.ownerId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        purpose = try container.sdkDecodeIfPresent(.purpose)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: nil, max: 175)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
-        if let value = self.purpose {
+        if let value = purpose {
             try validateLength("purpose", value, min: nil, max: 255)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -355,10 +355,10 @@ public struct ExistingProject: Codable, SdkResource {
     }
 }
 
-extension ExistingProject {
-    public init(from decoder: Decoder) throws {
+public extension ExistingProject {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.project = try container.sdkDecodeIfPresent(.project)
+        project = try container.sdkDecodeIfPresent(.project)
     }
 }
 
@@ -384,12 +384,12 @@ public struct ProjectsList: Codable, SdkResource {
     }
 }
 
-extension ProjectsList {
-    public init(from decoder: Decoder) throws {
+public extension ProjectsList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.projects = try container.sdkDecodeIfPresent(.projects)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        projects = try container.sdkDecodeIfPresent(.projects)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -446,21 +446,21 @@ public struct ProjectRequest: Codable {
     }
 }
 
-extension ProjectRequest {
-    public init(from decoder: Decoder) throws {
+public extension ProjectRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.purpose = try container.sdkDecodeIfPresent(.purpose)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.isDefault = try container.sdkDecodeIfPresent(.isDefault)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        purpose = try container.sdkDecodeIfPresent(.purpose)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        isDefault = try container.sdkDecodeIfPresent(.isDefault)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 175)
         }
-        if let value = self.description {
+        if let value = description {
             try validateLength("description", value, min: nil, max: 255)
         }
-        if let value = self.purpose {
+        if let value = purpose {
             try validateLength("purpose", value, min: nil, max: 255)
         }
     }

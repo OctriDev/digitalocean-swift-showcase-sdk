@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("outputViews_validate")
         let actual = try await client.actionGateway.outputViewsValidate(
-                    fields: ["results.title", "results.url"],
-                    tool: "exa_web_search",
-                    toolId: example.argument("toolId"),
-                    name: example.argument("toolId"),
-                    description: example.argument("toolId")
-                )
+            fields: ["results.title", "results.url"],
+            tool: "exa_web_search",
+            toolId: example.argument("toolId"),
+            name: example.argument("toolId"),
+            description: example.argument("toolId")
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("outputViews_validate", "400")
         await example.expectError(400) {
-        try await client.actionGateway.outputViewsValidate(
-                    fields: ["results.title", "results.url"],
-                    tool: "exa_web_search",
-                    toolId: example.argument("toolId"),
-                    name: example.argument("toolId"),
-                    description: example.argument("toolId")
-                )
+            try await client.actionGateway.outputViewsValidate(
+                fields: ["results.title", "results.url"],
+                tool: "exa_web_search",
+                toolId: example.argument("toolId"),
+                name: example.argument("toolId"),
+                description: example.argument("toolId")
+            )
         }
     }
 }

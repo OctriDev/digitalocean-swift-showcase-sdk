@@ -20,9 +20,9 @@ public struct NfsGetResponse: Codable, SdkResource {
     }
 }
 
-extension NfsGetResponse {
-    public init(from decoder: Decoder) throws {
+public extension NfsGetResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.share = try container.sdkDecodeIfPresent(.share)
+        share = try container.sdkDecodeIfPresent(.share)
     }
 }

@@ -10,20 +10,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_model_catalog")
         let actual = try await client.agentPlatformApi.genaiListModelCatalog(
-                    options: AgentPlatformApiMethods.GenaiListModelCatalogOptions(
-                        page: 1,
-                        limit: 1,
-                        search: "llama",
-                        modelType: ["chat"],
-                        provider: ["Meta"],
-                        availability: ["serverless"],
-                        badges: ["featured"],
-                        sortBy: example.argument("sortBy"),
-                        perPage: 1,
-                        sortDirection: example.argument("sortDirection"),
-                        useCase: example.argument("useCase")
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiListModelCatalogOptions(
+                page: 1,
+                limit: 1,
+                search: "llama",
+                modelType: ["chat"],
+                provider: ["Meta"],
+                availability: ["serverless"],
+                badges: ["featured"],
+                sortBy: example.argument("sortBy"),
+                perPage: 1,
+                sortDirection: example.argument("sortDirection"),
+                useCase: example.argument("useCase")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -31,21 +31,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_model_catalog", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListModelCatalog(
-                    options: AgentPlatformApiMethods.GenaiListModelCatalogOptions(
-                        page: 1,
-                        limit: 1,
-                        search: "llama",
-                        modelType: ["chat"],
-                        provider: ["Meta"],
-                        availability: ["serverless"],
-                        badges: ["featured"],
-                        sortBy: example.argument("sortBy"),
-                        perPage: 1,
-                        sortDirection: example.argument("sortDirection"),
-                        useCase: example.argument("useCase")
-                    )
+            try await client.agentPlatformApi.genaiListModelCatalog(
+                options: AgentPlatformApiMethods.GenaiListModelCatalogOptions(
+                    page: 1,
+                    limit: 1,
+                    search: "llama",
+                    modelType: ["chat"],
+                    provider: ["Meta"],
+                    availability: ["serverless"],
+                    badges: ["featured"],
+                    sortBy: example.argument("sortBy"),
+                    perPage: 1,
+                    sortDirection: example.argument("sortDirection"),
+                    useCase: example.argument("useCase")
                 )
+            )
         }
     }
 }

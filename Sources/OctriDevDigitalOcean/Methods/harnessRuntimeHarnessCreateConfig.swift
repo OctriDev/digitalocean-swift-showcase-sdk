@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Creates an immutable Environment Config for the team from a name and environment-spec YAML. Supply `name` and
     /// `manifest_yaml`; optionally set per-signal Insights telemetry preferences with `insights`. Declare tenant
     /// secrets in the environment spec, not as sibling request fields; secret values are never returned, and you must
@@ -28,7 +28,7 @@ extension HarnessRuntimeMethods {
     ///     content-hashed, while this value can be changed later from the Insights
     ///     settings page. When omitted, no choice is recorded and the product default
     ///     applies.
-    public static func harnessCreateConfig(
+    static func harnessCreateConfig(
         config: ClientConfig,
         name: String,
         manifestYaml: String,
@@ -38,7 +38,7 @@ extension HarnessRuntimeMethods {
         try validateLength("name", name, min: 1, max: 64)
         try sdkValidatePattern("name", name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
 
-        try validateLength("manifest_yaml", manifestYaml, max: 524288)
+        try validateLength("manifest_yaml", manifestYaml, max: 524_288)
 
         let requestBody = HarnessCreateConfigRequestBody(name: name, manifestYaml: manifestYaml, insights: insights)
 
@@ -58,7 +58,7 @@ extension HarnessRuntimeMethods {
                 "415": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -69,7 +69,7 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - configId: The Environment Config UUID.
-    public static func harnessGetConfig(
+    static func harnessGetConfig(
         config: ClientConfig,
         configId: String,
         requestOptions: RequestOptions? = nil
@@ -89,7 +89,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -103,8 +103,8 @@ struct HarnessCreateConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.manifestYaml, forKey: SdkCodingKey("manifest_yaml"))
-        try keyedContainer.encodeIfPresent(self.insights, forKey: SdkCodingKey("insights"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(manifestYaml, forKey: SdkCodingKey("manifest_yaml"))
+        try keyedContainer.encodeIfPresent(insights, forKey: SdkCodingKey("insights"))
     }
 }

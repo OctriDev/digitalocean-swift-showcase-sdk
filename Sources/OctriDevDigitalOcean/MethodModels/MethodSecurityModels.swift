@@ -26,10 +26,10 @@ public struct SecurityUpdateSettingsPlanRequestBodyTierCoverageValue: Codable {
     }
 }
 
-extension SecurityUpdateSettingsPlanRequestBodyTierCoverageValue {
-    public init(from decoder: Decoder) throws {
+public extension SecurityUpdateSettingsPlanRequestBodyTierCoverageValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }

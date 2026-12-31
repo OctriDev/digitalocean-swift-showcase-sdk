@@ -52,15 +52,15 @@ public struct DatabaseClusterReadSchemaRegistryConnection: Codable {
     }
 }
 
-extension DatabaseClusterReadSchemaRegistryConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterReadSchemaRegistryConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -155,25 +155,25 @@ public struct DatabaseReplicaRead: Codable {
     }
 }
 
-extension DatabaseReplicaRead {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseReplicaRead {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.privateNetworkUuid = try container.sdkDecodeIfPresent(.privateNetworkUuid)
-        self.connection = try container.sdkDecodeIfPresent(.connection)
-        self.privateConnection = try container.sdkDecodeIfPresent(.privateConnection)
-        self.storageSizeMib = try container.sdkDecodeIfPresent(.storageSizeMib)
-        self.doSettings = try container.sdkDecodeIfPresent(.doSettings)
-        if let value = self.id {
+        name = try container.sdkDecodeRequired(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        status = try container.sdkDecodeIfPresent(.status)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        privateNetworkUuid = try container.sdkDecodeIfPresent(.privateNetworkUuid)
+        connection = try container.sdkDecodeIfPresent(.connection)
+        privateConnection = try container.sdkDecodeIfPresent(.privateConnection)
+        storageSizeMib = try container.sdkDecodeIfPresent(.storageSizeMib)
+        doSettings = try container.sdkDecodeIfPresent(.doSettings)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -193,10 +193,10 @@ public struct DatabaseAutoscaleParams: Codable {
     }
 }
 
-extension DatabaseAutoscaleParams {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseAutoscaleParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.storage = try container.sdkDecodeIfPresent(.storage)
+        storage = try container.sdkDecodeIfPresent(.storage)
     }
 }
 
@@ -215,10 +215,10 @@ public struct DatabaseReplicaResponse: Codable, SdkResource {
     }
 }
 
-extension DatabaseReplicaResponse {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseReplicaResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.replica = try container.sdkDecodeIfPresent(.replica)
+        replica = try container.sdkDecodeIfPresent(.replica)
     }
 }
 
@@ -276,16 +276,16 @@ public struct DatabaseClusterReadStandbyConnection: Codable {
     }
 }
 
-extension DatabaseClusterReadStandbyConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterReadStandbyConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -337,13 +337,13 @@ public struct DatabaseStorageAutoscaleParams: Codable {
     }
 }
 
-extension DatabaseStorageAutoscaleParams {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseStorageAutoscaleParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.thresholdPercent = try container.sdkDecodeIfPresent(.thresholdPercent)
-        self.incrementGib = try container.sdkDecodeIfPresent(.incrementGib)
-        if let value = self.thresholdPercent {
+        enabled = try container.sdkDecodeRequired(.enabled)
+        thresholdPercent = try container.sdkDecodeIfPresent(.thresholdPercent)
+        incrementGib = try container.sdkDecodeIfPresent(.incrementGib)
+        if let value = thresholdPercent {
             try validateRange(
                 "threshold_percent",
                 Double(value),
@@ -354,7 +354,7 @@ extension DatabaseStorageAutoscaleParams {
                 multipleOf: nil
             )
         }
-        if let value = self.incrementGib {
+        if let value = incrementGib {
             try validateRange(
                 "increment_gib",
                 Double(value),
@@ -422,16 +422,16 @@ public struct DatabaseReplicaReadConnection: Codable {
     }
 }
 
-extension DatabaseReplicaReadConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseReplicaReadConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -450,18 +450,16 @@ public struct Database: Codable {
     }
 }
 
-extension Database {
-    public init(from decoder: Decoder) throws {
+public extension Database {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
 /// Typed representation of the `DatabaseConnectionRequest` API schema.
 public struct DatabaseConnectionRequest: Codable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 /// Typed representation of the `DatabaseMaintenanceWindow` API schema.
@@ -494,13 +492,13 @@ public struct DatabaseMaintenanceWindow: Codable {
     }
 }
 
-extension DatabaseMaintenanceWindow {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseMaintenanceWindow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.day = try container.sdkDecodeRequired(.day)
-        self.hour = try container.sdkDecodeRequired(.hour)
-        self.pending = try container.sdkDecodeIfPresent(.pending)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        day = try container.sdkDecodeRequired(.day)
+        hour = try container.sdkDecodeRequired(.hour)
+        pending = try container.sdkDecodeIfPresent(.pending)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -534,13 +532,13 @@ public struct DatabaseClusterReadMaintenanceWindow: Codable {
     }
 }
 
-extension DatabaseClusterReadMaintenanceWindow {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterReadMaintenanceWindow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.day = try container.sdkDecodeRequired(.day)
-        self.hour = try container.sdkDecodeRequired(.hour)
-        self.pending = try container.sdkDecodeIfPresent(.pending)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        day = try container.sdkDecodeRequired(.day)
+        hour = try container.sdkDecodeRequired(.hour)
+        pending = try container.sdkDecodeIfPresent(.pending)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -564,11 +562,11 @@ public struct DatabaseMaintenanceWindowRequest: Codable {
     }
 }
 
-extension DatabaseMaintenanceWindowRequest {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseMaintenanceWindowRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.day = try container.sdkDecodeRequired(.day)
-        self.hour = try container.sdkDecodeRequired(.hour)
+        day = try container.sdkDecodeRequired(.day)
+        hour = try container.sdkDecodeRequired(.hour)
     }
 }
 
@@ -587,9 +585,9 @@ public struct DatabaseSchemaRegistryConfig: Codable, SdkResource {
     }
 }
 
-extension DatabaseSchemaRegistryConfig {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseSchemaRegistryConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.compatibilityLevel = try container.sdkDecodeRequired(.compatibilityLevel)
+        compatibilityLevel = try container.sdkDecodeRequired(.compatibilityLevel)
     }
 }

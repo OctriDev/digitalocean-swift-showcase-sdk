@@ -28,11 +28,11 @@ public struct ApiListAnthropicAPIKeysOutput: Codable, SdkResource {
     }
 }
 
-extension ApiListAnthropicAPIKeysOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListAnthropicAPIKeysOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfos = try container.sdkDecodeIfPresent(.apiKeyInfos)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        apiKeyInfos = try container.sdkDecodeIfPresent(.apiKeyInfos)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_agents_by_anthropic_key")
         let actual = try await client.agentPlatformApi.genaiListAgentsByAnthropicKey(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    page: 1,
-                    perPage: 1
-                )
+            uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            page: 1,
+            perPage: 1
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_agents_by_anthropic_key", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListAgentsByAnthropicKey(
-                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    page: 1,
-                    perPage: 1
-                )
+            try await client.agentPlatformApi.genaiListAgentsByAnthropicKey(
+                uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                page: 1,
+                perPage: 1
+            )
         }
     }
 }

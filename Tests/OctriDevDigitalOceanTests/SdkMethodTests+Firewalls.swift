@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_add_rules")
         _ = try await client.firewalls.addRules(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    body: example.argument("body")
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+            body: example.argument("body")
+        )
     }
 
     func testFirewallsAddRules400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_add_rules", "400")
         await example.expectError(400) {
-        try await client.firewalls.addRules(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    body: example.argument("body")
-                )
+            try await client.firewalls.addRules(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -30,38 +30,38 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_add_tags")
         _ = try await client.firewalls.addTags(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    tags: example.argument("tags")
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+            tags: example.argument("tags")
+        )
     }
 
     func testFirewallsAddTags400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_add_tags", "400")
         await example.expectError(400) {
-        try await client.firewalls.addTags(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    tags: example.argument("tags")
-                )
+            try await client.firewalls.addTags(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+                tags: example.argument("tags")
+            )
         }
     }
 
     func testFirewallsAssignDroplets() async throws {
         let client = try mockClient()
         _ = try await client.firewalls.assignDroplets(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    dropletIds: [49696269]
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+            dropletIds: [49_696_269]
+        )
     }
 
     func testFirewallsAssignDroplets400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_assign_droplets", "400")
         await example.expectError(400) {
-        try await client.firewalls.assignDroplets(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    dropletIds: [49696269]
-                )
+            try await client.firewalls.assignDroplets(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+                dropletIds: [49_696_269]
+            )
         }
     }
 
@@ -69,8 +69,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_create")
         let actual = try await client.firewalls.create(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -78,45 +78,45 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_create", "400")
         await example.expectError(400) {
-        try await client.firewalls.create(
-                    body: example.argument("body")
-                )
+            try await client.firewalls.create(
+                body: example.argument("body")
+            )
         }
     }
 
     func testFirewallsDelete() async throws {
         let client = try mockClient()
         _ = try await client.firewalls.delete(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
+        )
     }
 
     func testFirewallsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("firewalls_delete", "401")
         await example.expectError(401) {
-        try await client.firewalls.delete(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
-                )
+            try await client.firewalls.delete(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
+            )
         }
     }
 
     func testFirewallsDeleteDroplets() async throws {
         let client = try mockClient()
         _ = try await client.firewalls.deleteDroplets(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    dropletIds: [49696269]
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+            dropletIds: [49_696_269]
+        )
     }
 
     func testFirewallsDeleteDroplets400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_delete_droplets", "400")
         await example.expectError(400) {
-        try await client.firewalls.deleteDroplets(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    dropletIds: [49696269]
-                )
+            try await client.firewalls.deleteDroplets(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+                dropletIds: [49_696_269]
+            )
         }
     }
 
@@ -124,19 +124,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_delete_rules")
         _ = try await client.firewalls.deleteRules(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    body: example.argument("body")
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+            body: example.argument("body")
+        )
     }
 
     func testFirewallsDeleteRules400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_delete_rules", "400")
         await example.expectError(400) {
-        try await client.firewalls.deleteRules(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    body: example.argument("body")
-                )
+            try await client.firewalls.deleteRules(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+                body: example.argument("body")
+            )
         }
     }
 
@@ -144,19 +144,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_delete_tags")
         _ = try await client.firewalls.deleteTags(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    tags: example.argument("tags")
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+            tags: example.argument("tags")
+        )
     }
 
     func testFirewallsDeleteTags400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_delete_tags", "400")
         await example.expectError(400) {
-        try await client.firewalls.deleteTags(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    tags: example.argument("tags")
-                )
+            try await client.firewalls.deleteTags(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+                tags: example.argument("tags")
+            )
         }
     }
 
@@ -164,8 +164,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_get")
         let actual = try await client.firewalls.get(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
+        )
         try example.expect(actual)
     }
 
@@ -173,9 +173,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("firewalls_get", "401")
         await example.expectError(401) {
-        try await client.firewalls.get(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
-                )
+            try await client.firewalls.get(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c"
+            )
         }
     }
 
@@ -183,9 +183,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_list")
         let actual = try await client.firewalls.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -193,10 +193,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("firewalls_list", "401")
         await example.expectError(401) {
-        try await client.firewalls.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.firewalls.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -204,9 +204,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("firewalls_update")
         let actual = try await client.firewalls.update(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    body: example.argument("body")
-                )
+            firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -214,10 +214,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("firewalls_update", "400")
         await example.expectError(400) {
-        try await client.firewalls.update(
-                    firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
-                    body: example.argument("body")
-                )
+            try await client.firewalls.update(
+                firewallId: "bb4b2611-3d72-467b-8602-280330ecd65c",
+                body: example.argument("body")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To delete a node pool, send a DELETE request to
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code with no body will be
     /// returned in response to a successful request. Nodes in the pool will subsequently be drained and deleted.
@@ -16,7 +16,7 @@ extension KubernetesMethods {
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
     ///   - nodePoolId: A unique ID that can be used to reference a Kubernetes node
     ///     pool.
-    public static func kubernetesDeleteNodePool(
+    static func kubernetesDeleteNodePool(
         config: ClientConfig,
         clusterId: String,
         nodePoolId: String,
@@ -32,7 +32,7 @@ extension KubernetesMethods {
                 "/v2/kubernetes/clusters/",
                 sdkPathParameter("cluster_id", clusterId),
                 "/node_pools/",
-                sdkPathParameter("node_pool_id", nodePoolId)
+                sdkPathParameter("node_pool_id", nodePoolId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -43,7 +43,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

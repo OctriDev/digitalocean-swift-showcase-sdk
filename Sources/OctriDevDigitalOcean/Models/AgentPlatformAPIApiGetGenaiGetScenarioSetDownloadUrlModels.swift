@@ -29,12 +29,12 @@ public struct ApiGetScenarioSetDownloadURLOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetScenarioSetDownloadURLOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetScenarioSetDownloadURLOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }

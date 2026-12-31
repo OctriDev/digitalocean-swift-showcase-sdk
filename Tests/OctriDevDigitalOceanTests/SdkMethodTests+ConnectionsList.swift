@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("connections_list")
         let actual = try await client.actionGateway.connectionsList(
-                    provider: "jira",
-                    userId: "alice",
-                    status: example.argument("status"),
-                    sort: example.argument("sort"),
-                    sortDirection: example.argument("sortDirection"),
-                    page: 1,
-                    perPage: 20
-                )
+            provider: "jira",
+            userId: "alice",
+            status: example.argument("status"),
+            sort: example.argument("sort"),
+            sortDirection: example.argument("sortDirection"),
+            page: 1,
+            perPage: 20
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("connections_list", "400")
         await example.expectError(400) {
-        try await client.actionGateway.connectionsList(
-                    provider: "jira",
-                    userId: "alice",
-                    status: example.argument("status"),
-                    sort: example.argument("sort"),
-                    sortDirection: example.argument("sortDirection"),
-                    page: 1,
-                    perPage: 20
-                )
+            try await client.actionGateway.connectionsList(
+                provider: "jira",
+                userId: "alice",
+                status: example.argument("status"),
+                sort: example.argument("sort"),
+                sortDirection: example.argument("sortDirection"),
+                page: 1,
+                perPage: 20
+            )
         }
     }
 }

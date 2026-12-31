@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_create_record")
         let actual = try await client.domainRecords.domainsCreateRecord(
-                    domainName: "example.com",
-                    body: example.argument("body")
-                )
+            domainName: "example.com",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -20,29 +20,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_create_record", "401")
         await example.expectError(401) {
-        try await client.domainRecords.domainsCreateRecord(
-                    domainName: "example.com",
-                    body: example.argument("body")
-                )
+            try await client.domainRecords.domainsCreateRecord(
+                domainName: "example.com",
+                body: example.argument("body")
+            )
         }
     }
 
     func testDomainsDeleteRecord() async throws {
         let client = try mockClient()
         _ = try await client.domainRecords.domainsDeleteRecord(
-                    domainName: "example.com",
-                    domainRecordId: 3352896
-                )
+            domainName: "example.com",
+            domainRecordId: 3_352_896
+        )
     }
 
     func testDomainsDeleteRecord401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_delete_record", "401")
         await example.expectError(401) {
-        try await client.domainRecords.domainsDeleteRecord(
-                    domainName: "example.com",
-                    domainRecordId: 3352896
-                )
+            try await client.domainRecords.domainsDeleteRecord(
+                domainName: "example.com",
+                domainRecordId: 3_352_896
+            )
         }
     }
 
@@ -50,9 +50,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_get_record")
         let actual = try await client.domainRecords.domainsGetRecord(
-                    domainName: "example.com",
-                    domainRecordId: 3352896
-                )
+            domainName: "example.com",
+            domainRecordId: 3_352_896
+        )
         try example.expect(actual)
     }
 
@@ -60,10 +60,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_get_record", "401")
         await example.expectError(401) {
-        try await client.domainRecords.domainsGetRecord(
-                    domainName: "example.com",
-                    domainRecordId: 3352896
-                )
+            try await client.domainRecords.domainsGetRecord(
+                domainName: "example.com",
+                domainRecordId: 3_352_896
+            )
         }
     }
 
@@ -71,12 +71,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_list_records")
         let actual = try await client.domainRecords.domainsListRecords(
-                    domainName: "example.com",
-                    name: "sub.example.com",
-                    type: example.argument("type"),
-                    perPage: 2,
-                    page: 1
-                )
+            domainName: "example.com",
+            name: "sub.example.com",
+            type: example.argument("type"),
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -84,13 +84,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_list_records", "401")
         await example.expectError(401) {
-        try await client.domainRecords.domainsListRecords(
-                    domainName: "example.com",
-                    name: "sub.example.com",
-                    type: example.argument("type"),
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.domainRecords.domainsListRecords(
+                domainName: "example.com",
+                name: "sub.example.com",
+                type: example.argument("type"),
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -98,20 +98,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_patch_record")
         let actual = try await client.domainRecords.domainsPatchRecord(
-                    options: DomainRecordsMethods.DomainsPatchRecordOptions(
-                        domainName: "example.com",
-                        domainRecordId: 3352896,
-                        type: "A",
-                        name: "blog",
-                        data: example.argument("data"),
-                        priority: example.argument("data"),
-                        port: example.argument("data"),
-                        ttl: example.argument("data"),
-                        weight: example.argument("data"),
-                        flags: example.argument("data"),
-                        tag: example.argument("data")
-                    )
-                )
+            options: DomainRecordsMethods.DomainsPatchRecordOptions(
+                domainName: "example.com",
+                domainRecordId: 3_352_896,
+                type: "A",
+                name: "blog",
+                data: example.argument("data"),
+                priority: example.argument("data"),
+                port: example.argument("data"),
+                ttl: example.argument("data"),
+                weight: example.argument("data"),
+                flags: example.argument("data"),
+                tag: example.argument("data")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -119,21 +119,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_patch_record", "401")
         await example.expectError(401) {
-        try await client.domainRecords.domainsPatchRecord(
-                    options: DomainRecordsMethods.DomainsPatchRecordOptions(
-                        domainName: "example.com",
-                        domainRecordId: 3352896,
-                        type: "A",
-                        name: "blog",
-                        data: example.argument("data"),
-                        priority: example.argument("data"),
-                        port: example.argument("data"),
-                        ttl: example.argument("data"),
-                        weight: example.argument("data"),
-                        flags: example.argument("data"),
-                        tag: example.argument("data")
-                    )
+            try await client.domainRecords.domainsPatchRecord(
+                options: DomainRecordsMethods.DomainsPatchRecordOptions(
+                    domainName: "example.com",
+                    domainRecordId: 3_352_896,
+                    type: "A",
+                    name: "blog",
+                    data: example.argument("data"),
+                    priority: example.argument("data"),
+                    port: example.argument("data"),
+                    ttl: example.argument("data"),
+                    weight: example.argument("data"),
+                    flags: example.argument("data"),
+                    tag: example.argument("data")
                 )
+            )
         }
     }
 
@@ -141,20 +141,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_update_record")
         let actual = try await client.domainRecords.domainsUpdateRecord(
-                    options: DomainRecordsMethods.DomainsUpdateRecordOptions(
-                        domainName: "example.com",
-                        domainRecordId: 3352896,
-                        type: "CNAME",
-                        name: "blog",
-                        data: example.argument("data"),
-                        priority: example.argument("data"),
-                        port: example.argument("data"),
-                        ttl: example.argument("data"),
-                        weight: example.argument("data"),
-                        flags: example.argument("data"),
-                        tag: example.argument("data")
-                    )
-                )
+            options: DomainRecordsMethods.DomainsUpdateRecordOptions(
+                domainName: "example.com",
+                domainRecordId: 3_352_896,
+                type: "CNAME",
+                name: "blog",
+                data: example.argument("data"),
+                priority: example.argument("data"),
+                port: example.argument("data"),
+                ttl: example.argument("data"),
+                weight: example.argument("data"),
+                flags: example.argument("data"),
+                tag: example.argument("data")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -162,21 +162,21 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_update_record", "401")
         await example.expectError(401) {
-        try await client.domainRecords.domainsUpdateRecord(
-                    options: DomainRecordsMethods.DomainsUpdateRecordOptions(
-                        domainName: "example.com",
-                        domainRecordId: 3352896,
-                        type: "CNAME",
-                        name: "blog",
-                        data: example.argument("data"),
-                        priority: example.argument("data"),
-                        port: example.argument("data"),
-                        ttl: example.argument("data"),
-                        weight: example.argument("data"),
-                        flags: example.argument("data"),
-                        tag: example.argument("data")
-                    )
+            try await client.domainRecords.domainsUpdateRecord(
+                options: DomainRecordsMethods.DomainsUpdateRecordOptions(
+                    domainName: "example.com",
+                    domainRecordId: 3_352_896,
+                    type: "CNAME",
+                    name: "blog",
+                    data: example.argument("data"),
+                    priority: example.argument("data"),
+                    port: example.argument("data"),
+                    ttl: example.argument("data"),
+                    weight: example.argument("data"),
+                    flags: example.argument("data"),
+                    tag: example.argument("data")
                 )
+            )
         }
     }
 }

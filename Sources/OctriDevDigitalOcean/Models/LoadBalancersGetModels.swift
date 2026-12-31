@@ -20,9 +20,9 @@ public struct ExistingLoadBalancer: Codable, SdkResource {
     }
 }
 
-extension ExistingLoadBalancer {
-    public init(from decoder: Decoder) throws {
+public extension ExistingLoadBalancer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.loadBalancer = try container.sdkDecodeIfPresent(.loadBalancer)
+        loadBalancer = try container.sdkDecodeIfPresent(.loadBalancer)
     }
 }

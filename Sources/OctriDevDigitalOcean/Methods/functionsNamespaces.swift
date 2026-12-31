@@ -9,10 +9,10 @@ import Foundation
 
 public enum FunctionsMethods {}
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
     /// `/v2/functions/namespaces`.
-    public static func functionsListNamespaces(
+    static func functionsListNamespaces(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListNamespaces {
@@ -35,7 +35,7 @@ extension FunctionsMethods {
     /// - Parameters:
     ///   - region: The datacenter region in which to create the namespace.
     ///   - label: The namespace's unique name.
-    public static func functionsCreateNamespace(
+    static func functionsCreateNamespace(
         config: ClientConfig,
         region: String,
         label: String,
@@ -57,7 +57,7 @@ extension FunctionsMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -68,7 +68,7 @@ extension FunctionsMethods {
     ///
     /// - Parameters:
     ///   - namespaceId: The ID of the namespace to be managed.
-    public static func functionsGetNamespace(
+    static func functionsGetNamespace(
         config: ClientConfig,
         namespaceId: String,
         requestOptions: RequestOptions? = nil
@@ -86,7 +86,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -99,7 +99,7 @@ struct FunctionsCreateNamespaceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encode(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(label, forKey: SdkCodingKey("label"))
     }
 }

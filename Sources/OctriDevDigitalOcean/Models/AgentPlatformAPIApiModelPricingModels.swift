@@ -134,28 +134,28 @@ public struct ApiModelPricing: Codable {
     }
 }
 
-extension ApiModelPricing {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelPricing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheReadInputPricePerMillion)
-        self.cacheWrite1hInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheWrite1hInputPricePerMillion)
-        self.cacheWrite5mInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheWrite5mInputPricePerMillion)
-        self.imageCacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.imageCacheReadInputPricePerMillion)
-        self.imageInputPricePerMillion = try container.sdkDecodeIfPresent(.imageInputPricePerMillion)
-        self.imageOutputPricePerMillion = try container.sdkDecodeIfPresent(.imageOutputPricePerMillion)
-        self.inputCacheRead = try container.sdkDecodeIfPresent(.inputCacheRead)
-        self.inputPricePerMillion = try container.sdkDecodeIfPresent(.inputPricePerMillion)
-        self.outputPricePerMillion = try container.sdkDecodeIfPresent(.outputPricePerMillion)
-        self.pricePerAudio = try container.sdkDecodeIfPresent(.pricePerAudio)
-        self.pricePerImage = try container.sdkDecodeIfPresent(.pricePerImage)
-        self.pricePerMegapixel = try container.sdkDecodeIfPresent(.pricePerMegapixel)
-        self.pricePerSecond = try container.sdkDecodeIfPresent(.pricePerSecond)
-        self.pricePerThousandCharacters = try container.sdkDecodeIfPresent(.pricePerThousandCharacters)
-        self.pricePerVideo = try container.sdkDecodeIfPresent(.pricePerVideo)
-        self.reasoningPricePerMillion = try container.sdkDecodeIfPresent(.reasoningPricePerMillion)
-        self.textCacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.textCacheReadInputPricePerMillion)
-        self.textInputPricePerMillion = try container.sdkDecodeIfPresent(.textInputPricePerMillion)
-        self.textOutputPricePerMillion = try container.sdkDecodeIfPresent(.textOutputPricePerMillion)
+        cacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheReadInputPricePerMillion)
+        cacheWrite1hInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheWrite1hInputPricePerMillion)
+        cacheWrite5mInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheWrite5mInputPricePerMillion)
+        imageCacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.imageCacheReadInputPricePerMillion)
+        imageInputPricePerMillion = try container.sdkDecodeIfPresent(.imageInputPricePerMillion)
+        imageOutputPricePerMillion = try container.sdkDecodeIfPresent(.imageOutputPricePerMillion)
+        inputCacheRead = try container.sdkDecodeIfPresent(.inputCacheRead)
+        inputPricePerMillion = try container.sdkDecodeIfPresent(.inputPricePerMillion)
+        outputPricePerMillion = try container.sdkDecodeIfPresent(.outputPricePerMillion)
+        pricePerAudio = try container.sdkDecodeIfPresent(.pricePerAudio)
+        pricePerImage = try container.sdkDecodeIfPresent(.pricePerImage)
+        pricePerMegapixel = try container.sdkDecodeIfPresent(.pricePerMegapixel)
+        pricePerSecond = try container.sdkDecodeIfPresent(.pricePerSecond)
+        pricePerThousandCharacters = try container.sdkDecodeIfPresent(.pricePerThousandCharacters)
+        pricePerVideo = try container.sdkDecodeIfPresent(.pricePerVideo)
+        reasoningPricePerMillion = try container.sdkDecodeIfPresent(.reasoningPricePerMillion)
+        textCacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.textCacheReadInputPricePerMillion)
+        textInputPricePerMillion = try container.sdkDecodeIfPresent(.textInputPricePerMillion)
+        textOutputPricePerMillion = try container.sdkDecodeIfPresent(.textOutputPricePerMillion)
     }
 }
 
@@ -226,24 +226,24 @@ public struct ApiModelProviderKeyInfo: Codable {
     }
 }
 
-extension ApiModelProviderKeyInfo {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelProviderKeyInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyUuid = try container.sdkDecodeIfPresent(.apiKeyUuid)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.models = try container.sdkDecodeIfPresent(.models)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        apiKeyUuid = try container.sdkDecodeIfPresent(.apiKeyUuid)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        models = try container.sdkDecodeIfPresent(.models)
+        name = try container.sdkDecodeIfPresent(.name)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -337,22 +337,22 @@ public struct ApiModelEvaluationRunSummary: Codable {
     }
 }
 
-extension ApiModelEvaluationRunSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelEvaluationRunSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
-        self.candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
-        self.candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.datasetName = try container.sdkDecodeIfPresent(.datasetName)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
-        self.judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
-        self.judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.progress = try container.sdkDecodeIfPresent(.progress)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        if let value = self.createdAt {
+        candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
+        candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
+        candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        datasetName = try container.sdkDecodeIfPresent(.datasetName)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
+        judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
+        judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        progress = try container.sdkDecodeIfPresent(.progress)
+        status = try container.sdkDecodeIfPresent(.status)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -416,20 +416,20 @@ public struct ApiModelRouter: Codable {
     }
 }
 
-extension ApiModelRouter {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelRouter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        config = try container.sdkDecodeIfPresent(.config)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

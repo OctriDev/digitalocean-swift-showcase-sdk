@@ -20,9 +20,9 @@ public struct ApiGetChildrenOutput: Codable, SdkResource {
     }
 }
 
-extension ApiGetChildrenOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetChildrenOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.children = try container.sdkDecodeIfPresent(.children)
+        children = try container.sdkDecodeIfPresent(.children)
     }
 }

@@ -35,13 +35,13 @@ public struct AddonsDimensionVolumeWithPrice: Codable {
     }
 }
 
-extension AddonsDimensionVolumeWithPrice {
-    public init(from decoder: Decoder) throws {
+public extension AddonsDimensionVolumeWithPrice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.lowVolume = try container.sdkDecodeRequired(.lowVolume)
-        self.maxVolume = try container.sdkDecodeRequired(.maxVolume)
-        self.pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
+        id = try container.sdkDecodeRequired(.id)
+        lowVolume = try container.sdkDecodeRequired(.lowVolume)
+        maxVolume = try container.sdkDecodeRequired(.maxVolume)
+        pricePerUnit = try container.sdkDecodeRequired(.pricePerUnit)
     }
 }
 
@@ -141,31 +141,31 @@ public struct AddonsPlan: Codable {
         self.description = description
         self.features = features
         self.dimensions = dimensions
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AddonsPlan {
-    public init(from decoder: Decoder) throws {
+public extension AddonsPlan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.appId = try container.sdkDecodeRequired(.appId)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.pricePerMonth = try container.sdkDecodeRequired(.pricePerMonth)
-        self.active = try container.sdkDecodeRequired(.active)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.available = try container.sdkDecodeRequired(.available)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.byDefault = try container.sdkDecodeRequired(.byDefault)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.features = try container.sdkDecodeIfPresent(.features)
-        self.dimensions = try container.sdkDecodeIfPresent(.dimensions)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        appId = try container.sdkDecodeRequired(.appId)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        slug = try container.sdkDecodeRequired(.slug)
+        pricePerMonth = try container.sdkDecodeRequired(.pricePerMonth)
+        active = try container.sdkDecodeRequired(.active)
+        state = try container.sdkDecodeRequired(.state)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        available = try container.sdkDecodeRequired(.available)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        byDefault = try container.sdkDecodeRequired(.byDefault)
+        description = try container.sdkDecodeIfPresent(.description)
+        features = try container.sdkDecodeIfPresent(.features)
+        dimensions = try container.sdkDecodeIfPresent(.dimensions)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -175,7 +175,6 @@ public indirect enum AddonsFeatureValue {
 }
 
 extension AddonsFeatureValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -248,15 +247,15 @@ public struct AddonsDimensionWithPrice: Codable {
     }
 }
 
-extension AddonsDimensionWithPrice {
-    public init(from decoder: Decoder) throws {
+public extension AddonsDimensionWithPrice {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.sku = try container.sdkDecodeRequired(.sku)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.displayName = try container.sdkDecodeRequired(.displayName)
-        self.featureName = try container.sdkDecodeRequired(.featureName)
-        self.volumes = try container.sdkDecodeRequired(.volumes)
+        id = try container.sdkDecodeRequired(.id)
+        sku = try container.sdkDecodeRequired(.sku)
+        slug = try container.sdkDecodeRequired(.slug)
+        displayName = try container.sdkDecodeRequired(.displayName)
+        featureName = try container.sdkDecodeRequired(.featureName)
+        volumes = try container.sdkDecodeRequired(.volumes)
     }
 }
 
@@ -310,23 +309,23 @@ public struct AddonsFeature: Codable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt
         self.unit = unit
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AddonsFeature {
-    public init(from decoder: Decoder) throws {
+public extension AddonsFeature {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.unit = try container.sdkDecodeIfPresent(.unit)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        value = try container.sdkDecodeRequired(.value)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        unit = try container.sdkDecodeIfPresent(.unit)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -359,13 +358,13 @@ public struct AddonsAppInfo: Codable {
     }
 }
 
-extension AddonsAppInfo {
-    public init(from decoder: Decoder) throws {
+public extension AddonsAppInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appSlug = try container.sdkDecodeRequired(.appSlug)
-        self.tos = try container.sdkDecodeRequired(.tos)
-        self.eula = try container.sdkDecodeRequired(.eula)
-        self.plans = try container.sdkDecodeRequired(.plans)
+        appSlug = try container.sdkDecodeRequired(.appSlug)
+        tos = try container.sdkDecodeRequired(.tos)
+        eula = try container.sdkDecodeRequired(.eula)
+        plans = try container.sdkDecodeRequired(.plans)
     }
 }
 
@@ -384,10 +383,10 @@ public struct AddonsGetApp: Codable, SdkResource {
     }
 }
 
-extension AddonsGetApp {
-    public init(from decoder: Decoder) throws {
+public extension AddonsGetApp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apps = try container.sdkDecodeIfPresent(.apps)
+        apps = try container.sdkDecodeIfPresent(.apps)
     }
 }
 

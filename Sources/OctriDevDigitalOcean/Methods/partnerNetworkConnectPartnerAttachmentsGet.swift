@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension PartnerNetworkConnectMethods {
+public extension PartnerNetworkConnectMethods {
     /// To get the details of a partner attachment, send a `GET` request to
     /// `/v2/partner_network_connect/attachments/{pa_id}`.
     ///
     /// - Parameters:
     ///   - paId: A unique identifier for a partner attachment.
-    public static func partnerAttachmentsGet(
+    static func partnerAttachmentsGet(
         config: ClientConfig,
         paId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension PartnerNetworkConnectMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -46,7 +46,7 @@ extension PartnerNetworkConnectMethods {
     ///
     /// - Parameters:
     ///   - paId: A unique identifier for a partner attachment.
-    public static func partnerAttachmentsPatch(
+    static func partnerAttachmentsPatch(
         config: ClientConfig,
         paId: String,
         body: PartnerAttachmentUpdatable? = nil,
@@ -56,7 +56,7 @@ extension PartnerNetworkConnectMethods {
             "PATCH",
             ["/v2/partner_network_connect/attachments/", sdkPathParameter("pa_id", paId)].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "partnerAttachments_patch",
             options: requestOptions,
@@ -65,7 +65,7 @@ extension PartnerNetworkConnectMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,7 +76,7 @@ extension PartnerNetworkConnectMethods {
     ///
     /// - Parameters:
     ///   - paId: A unique identifier for a partner attachment.
-    public static func partnerAttachmentsDelete(
+    static func partnerAttachmentsDelete(
         config: ClientConfig,
         paId: String,
         requestOptions: RequestOptions? = nil
@@ -93,7 +93,7 @@ extension PartnerNetworkConnectMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

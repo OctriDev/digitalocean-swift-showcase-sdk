@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
     ///
     /// - Parameters:
     ///   - uuid: Model router id
-    public static func genaiDeleteModelRouter(
+    static func genaiDeleteModelRouter(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -41,7 +41,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - code: The oauth2 code from google
     ///   - redirectUrl: Redirect url
-    public static func genaiCreateOauth2DropboxTokens(
+    static func genaiCreateOauth2DropboxTokens(
         config: ClientConfig,
         code: String? = nil,
         redirectUrl: String? = nil,
@@ -62,7 +62,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -74,7 +74,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - type: Type "google" / "dropbox".
     ///   - redirectUrl: The redirect url.
-    public static func genaiGetOauth2Url(
+    static func genaiGetOauth2Url(
         config: ClientConfig,
         type: String? = nil,
         redirectUrl: String? = nil,
@@ -96,8 +96,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -108,7 +109,7 @@ struct GenaiCreateOauth2DropboxTokensRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.code, forKey: SdkCodingKey("code"))
-        try keyedContainer.encodeIfPresent(self.redirectUrl, forKey: SdkCodingKey("redirect_url"))
+        try keyedContainer.encodeIfPresent(code, forKey: SdkCodingKey("code"))
+        try keyedContainer.encodeIfPresent(redirectUrl, forKey: SdkCodingKey("redirect_url"))
     }
 }

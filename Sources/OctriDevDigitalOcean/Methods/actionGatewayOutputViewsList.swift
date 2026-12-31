@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
     /// Cursor-paged with `page_size` and `page_token`; no total is reported.
     ///
@@ -21,7 +21,7 @@ extension ActionGatewayMethods {
     ///     values are rejected with 400.
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same tool selection; otherwise the request is rejected with 400.
-    public static func outputViewsList(
+    static func outputViewsList(
         config: ClientConfig,
         tool: String? = nil,
         toolId: String? = nil,
@@ -29,7 +29,7 @@ extension ActionGatewayMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOutputViewsResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 100)
         }
 
@@ -52,8 +52,9 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -70,7 +71,7 @@ extension ActionGatewayMethods {
     ///     values are rejected with 400.
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same tool selection; otherwise the request is rejected with 400.
-    public static func outputViewsListPaginated(
+    static func outputViewsListPaginated(
         config: ClientConfig,
         tool: String? = nil,
         toolId: String? = nil,
@@ -90,13 +91,13 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct OutputViewsListPage {
+    struct OutputViewsListPage {
         public let data: ListOutputViewsResponse
         public let items: [OutputView]
         public let hasMore: Bool
     }
 
-    public static func outputViewsListPages(
+    static func outputViewsListPages(
         config: ClientConfig,
         tool: String? = nil,
         toolId: String? = nil,
@@ -104,7 +105,7 @@ extension ActionGatewayMethods {
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OutputViewsListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await outputViewsList(
@@ -116,11 +117,17 @@ extension ActionGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.views ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(OutputViewsListPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

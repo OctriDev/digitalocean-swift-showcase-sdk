@@ -20,9 +20,9 @@ public struct DatabaseClusters: Codable, SdkResource {
     }
 }
 
-extension DatabaseClusters {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.databases = try container.sdkDecodeIfPresent(.databases)
+        databases = try container.sdkDecodeIfPresent(.databases)
     }
 }

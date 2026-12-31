@@ -19,10 +19,10 @@ public struct ApiLinks: Codable {
     }
 }
 
-extension ApiLinks {
-    public init(from decoder: Decoder) throws {
+public extension ApiLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -64,13 +64,13 @@ public struct ApiWebCrawlerDataSource: Codable {
     }
 }
 
-extension ApiWebCrawlerDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiWebCrawlerDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
-        self.crawlingOption = try container.sdkDecodeIfPresent(.crawlingOption)
-        self.embedMedia = try container.sdkDecodeIfPresent(.embedMedia)
-        self.excludeTags = try container.sdkDecodeIfPresent(.excludeTags)
+        baseUrl = try container.sdkDecodeIfPresent(.baseUrl)
+        crawlingOption = try container.sdkDecodeIfPresent(.crawlingOption)
+        embedMedia = try container.sdkDecodeIfPresent(.embedMedia)
+        excludeTags = try container.sdkDecodeIfPresent(.excludeTags)
     }
 }
 
@@ -104,13 +104,13 @@ public struct ApiPages: Codable {
     }
 }
 
-extension ApiPages {
-    public init(from decoder: Decoder) throws {
+public extension ApiPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.first = try container.sdkDecodeIfPresent(.first)
-        self.last = try container.sdkDecodeIfPresent(.last)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.previous = try container.sdkDecodeIfPresent(.previous)
+        first = try container.sdkDecodeIfPresent(.first)
+        last = try container.sdkDecodeIfPresent(.last)
+        next = try container.sdkDecodeIfPresent(.next)
+        previous = try container.sdkDecodeIfPresent(.previous)
     }
 }
 
@@ -157,15 +157,15 @@ public struct ApiSpanCommon: Codable {
     }
 }
 
-extension ApiSpanCommon {
-    public init(from decoder: Decoder) throws {
+public extension ApiSpanCommon {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.durationNs = try container.sdkDecodeIfPresent(.durationNs)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        durationNs = try container.sdkDecodeIfPresent(.durationNs)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -227,22 +227,22 @@ public struct ApiAnthropicAPIKeyInfo: Codable {
     }
 }
 
-extension ApiAnthropicAPIKeyInfo {
-    public init(from decoder: Decoder) throws {
+public extension ApiAnthropicAPIKeyInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -287,14 +287,14 @@ public struct ApiAgentSpan: Codable {
     }
 }
 
-extension ApiAgentSpan {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentSpan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentType = try container.sdkDecodeIfPresent(.agentType)
-        self.common = try container.sdkDecodeIfPresent(.common)
-        self.redactedInput = try container.sdkDecodeIfPresent(.redactedInput)
-        self.redactedOutput = try container.sdkDecodeIfPresent(.redactedOutput)
-        self.spans = try container.sdkDecodeIfPresent(.spans)
+        agentType = try container.sdkDecodeIfPresent(.agentType)
+        common = try container.sdkDecodeIfPresent(.common)
+        redactedInput = try container.sdkDecodeIfPresent(.redactedInput)
+        redactedOutput = try container.sdkDecodeIfPresent(.redactedOutput)
+        spans = try container.sdkDecodeIfPresent(.spans)
     }
 }
 
@@ -316,11 +316,11 @@ public struct ApiWorkflowSpan: Codable {
     }
 }
 
-extension ApiWorkflowSpan {
-    public init(from decoder: Decoder) throws {
+public extension ApiWorkflowSpan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.common = try container.sdkDecodeIfPresent(.common)
-        self.spans = try container.sdkDecodeIfPresent(.spans)
+        common = try container.sdkDecodeIfPresent(.common)
+        spans = try container.sdkDecodeIfPresent(.spans)
     }
 }
 
@@ -343,11 +343,11 @@ public struct ApiToolSpan: Codable {
     }
 }
 
-extension ApiToolSpan {
-    public init(from decoder: Decoder) throws {
+public extension ApiToolSpan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.common = try container.sdkDecodeIfPresent(.common)
-        self.toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
+        common = try container.sdkDecodeIfPresent(.common)
+        toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
     }
 }
 
@@ -365,10 +365,10 @@ public struct ApiRetrieverSpan: Codable {
     }
 }
 
-extension ApiRetrieverSpan {
-    public init(from decoder: Decoder) throws {
+public extension ApiRetrieverSpan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.common = try container.sdkDecodeIfPresent(.common)
+        common = try container.sdkDecodeIfPresent(.common)
     }
 }
 

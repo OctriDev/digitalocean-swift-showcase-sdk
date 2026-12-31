@@ -21,10 +21,10 @@ public struct WebhookAcceptedResponse: Codable, SdkResource {
     }
 }
 
-extension WebhookAcceptedResponse {
-    public init(from decoder: Decoder) throws {
+public extension WebhookAcceptedResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.executionId = try container.sdkDecodeIfPresent(.executionId)
+        executionId = try container.sdkDecodeIfPresent(.executionId)
     }
 }
 
@@ -49,11 +49,11 @@ public struct WebhookConfig: Codable {
     }
 }
 
-extension WebhookConfig {
-    public init(from decoder: Decoder) throws {
+public extension WebhookConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
     }
 }
 
@@ -103,15 +103,15 @@ public struct WebhookProvider: Codable {
     }
 }
 
-extension WebhookProvider {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProvider {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeIfPresent(.key)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.docsUrl = try container.sdkDecodeIfPresent(.docsUrl)
-        self.pasteHint = try container.sdkDecodeIfPresent(.pasteHint)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
+        key = try container.sdkDecodeIfPresent(.key)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        description = try container.sdkDecodeIfPresent(.description)
+        docsUrl = try container.sdkDecodeIfPresent(.docsUrl)
+        pasteHint = try container.sdkDecodeIfPresent(.pasteHint)
+        signature = try container.sdkDecodeIfPresent(.signature)
     }
 }
 
@@ -136,11 +136,11 @@ public struct WebhookProviderSignature: Codable {
     }
 }
 
-extension WebhookProviderSignature {
-    public init(from decoder: Decoder) throws {
+public extension WebhookProviderSignature {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.header = try container.sdkDecodeIfPresent(.header)
-        self.scheme = try container.sdkDecodeIfPresent(.scheme)
+        header = try container.sdkDecodeIfPresent(.header)
+        scheme = try container.sdkDecodeIfPresent(.scheme)
     }
 }
 

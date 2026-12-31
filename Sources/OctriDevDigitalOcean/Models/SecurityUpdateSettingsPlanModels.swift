@@ -20,10 +20,10 @@ public struct TierCoverage: Codable, SdkResource {
     }
 }
 
-extension TierCoverage {
-    public init(from decoder: Decoder) throws {
+public extension TierCoverage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tierCoverage = try container.sdkDecodeIfPresent(.tierCoverage)
+        tierCoverage = try container.sdkDecodeIfPresent(.tierCoverage)
     }
 }
 
@@ -44,10 +44,10 @@ public struct TierCoverageTierCoverageValue: Codable {
     }
 }
 
-extension TierCoverageTierCoverageValue {
-    public init(from decoder: Decoder) throws {
+public extension TierCoverageTierCoverageValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }

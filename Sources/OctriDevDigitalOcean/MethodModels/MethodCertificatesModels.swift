@@ -13,14 +13,11 @@ public indirect enum CertificatesCreateRequestBody {
 }
 
 extension CertificatesCreateRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
-                return
-            }
+        if let raw = try? container.decode(JSONValue.self), let value = Self.decodeLossless(from: container, raw) {
+            self = value
+            return
         }
         if let value = Self.decodeBranches(from: container) {
             self = value
@@ -55,7 +52,9 @@ extension CertificatesCreateRequestBody {
         if let value = try? container.decode(CertificateRequestLetsEncrypt.self) {
             return .certificateRequestLetsEncrypt(value)
         }
-        if let value = try? container.decode(CertificateRequestCustom.self) { return .certificateRequestCustom(value) }
+        if let value = try? container.decode(CertificateRequestCustom.self) {
+            return .certificateRequestCustom(value)
+        }
         return nil
     }
 }

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_models")
         let actual = try await client.agentPlatformApi.genaiListModels(
-                    usecases: example.argument("usecases"),
-                    publicOnly: true,
-                    page: 1,
-                    perPage: 1
-                )
+            usecases: example.argument("usecases"),
+            publicOnly: true,
+            page: 1,
+            perPage: 1
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_models", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListModels(
-                    usecases: example.argument("usecases"),
-                    publicOnly: true,
-                    page: 1,
-                    perPage: 1
-                )
+            try await client.agentPlatformApi.genaiListModels(
+                usecases: example.argument("usecases"),
+                publicOnly: true,
+                page: 1,
+                perPage: 1
+            )
         }
     }
 }
