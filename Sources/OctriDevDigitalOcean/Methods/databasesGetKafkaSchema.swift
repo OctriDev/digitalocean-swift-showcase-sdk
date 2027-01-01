@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To get a specific schema by subject name for a Kafka cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/schema-registry/$SUBJECT_NAME`.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - subjectName: The name of the Kafka schema subject.
-    public static func databasesGetKafkaSchema(
+    static func databasesGetKafkaSchema(
         config: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
@@ -28,7 +28,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/schema-registry/",
-                sdkPathParameter("subject_name", subjectName)
+                sdkPathParameter("subject_name", subjectName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -45,7 +45,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - subjectName: The name of the Kafka schema subject.
-    public static func databasesDeleteKafkaSchema(
+    static func databasesDeleteKafkaSchema(
         config: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
@@ -59,7 +59,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/schema-registry/",
-                sdkPathParameter("subject_name", subjectName)
+                sdkPathParameter("subject_name", subjectName),
             ].joined(),
             config: config,
             decoder: .empty,

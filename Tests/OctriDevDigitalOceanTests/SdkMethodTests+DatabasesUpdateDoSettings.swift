@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_do_settings")
         _ = try await client.databases.updateDoSettings(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    doSettings: example.argument("doSettings")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            doSettings: example.argument("doSettings")
+        )
     }
 
     func testDatabasesUpdateDoSettings400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("databases_update_do_settings", "400")
         await example.expectError(400) {
-        try await client.databases.updateDoSettings(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    doSettings: example.argument("doSettings")
-                )
+            try await client.databases.updateDoSettings(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                doSettings: example.argument("doSettings")
+            )
         }
     }
 }

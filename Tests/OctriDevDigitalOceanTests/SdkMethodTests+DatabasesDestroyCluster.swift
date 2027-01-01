@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testDatabasesDestroyCluster() async throws {
         let client = try mockClient()
         _ = try await client.databases.destroyCluster(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
+        )
     }
 
     func testDatabasesDestroyCluster401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_destroy_cluster", "401")
         await example.expectError(401) {
-        try await client.databases.destroyCluster(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
-                )
+            try await client.databases.destroyCluster(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
+            )
         }
     }
 }

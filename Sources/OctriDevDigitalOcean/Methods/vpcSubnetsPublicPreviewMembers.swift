@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcSubnetsPublicPreviewMethods {
+public extension VpcSubnetsPublicPreviewMethods {
     /// To list all resources that are members of a VPC subnet, send a GET request to
     /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/members`. To list only members of a specific type, include the
     /// `resource_type` query parameter. Only resources that you are authorized to view are returned. For example,
@@ -19,7 +19,7 @@ extension VpcSubnetsPublicPreviewMethods {
     ///   - resourceType: Used to filter VPC subnet members by resource type.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func vpcSubnetsListMembers(
+    static func vpcSubnetsListMembers(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -32,11 +32,11 @@ extension VpcSubnetsPublicPreviewMethods {
 
         try sdkValidateUuid("subnet_uuid", subnetUuid)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -47,7 +47,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 sdkPathParameter("vpc_uuid", vpcUuid),
                 "/subnets/",
                 sdkPathParameter("subnet_uuid", subnetUuid),
-                "/members"
+                "/members",
             ].joined(),
             config: config,
             query: [
@@ -63,8 +63,9 @@ extension VpcSubnetsPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

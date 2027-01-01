@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_create_sink")
         _ = try await client.monitoring.createSink(
-                    destinationUuid: "9df2b7e9-3fb2-4577-b60a-e9c0d53f9a99",
-                    resources: example.argument("resources")
-                )
+            destinationUuid: "9df2b7e9-3fb2-4577-b60a-e9c0d53f9a99",
+            resources: example.argument("resources")
+        )
     }
 
     func testMonitoringCreateSink401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_create_sink", "401")
         await example.expectError(401) {
-        try await client.monitoring.createSink(
-                    destinationUuid: "9df2b7e9-3fb2-4577-b60a-e9c0d53f9a99",
-                    resources: example.argument("resources")
-                )
+            try await client.monitoring.createSink(
+                destinationUuid: "9df2b7e9-3fb2-4577-b60a-e9c0d53f9a99",
+                resources: example.argument("resources")
+            )
         }
     }
 }

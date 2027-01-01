@@ -30,7 +30,7 @@ public struct CreateVideoRequest: Codable, Sendable {
         self.prompt = prompt
         self.size = size
         self.fps = fps
-            try validateLength("prompt", self.prompt, min: 1, max: nil)
+        try validateLength("prompt", self.prompt, min: 1, max: nil)
         if let value = self.fps {
             try validateRange(
                 "fps",
@@ -45,15 +45,15 @@ public struct CreateVideoRequest: Codable, Sendable {
     }
 }
 
-extension CreateVideoRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateVideoRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.fps = try container.sdkDecodeIfPresent(.fps)
-            try validateLength("prompt", self.prompt, min: 1, max: nil)
-        if let value = self.fps {
+        model = try container.sdkDecodeRequired(.model)
+        prompt = try container.sdkDecodeRequired(.prompt)
+        size = try container.sdkDecodeIfPresent(.size)
+        fps = try container.sdkDecodeIfPresent(.fps)
+        try validateLength("prompt", prompt, min: 1, max: nil)
+        if let value = fps {
             try validateRange(
                 "fps",
                 Double(value),

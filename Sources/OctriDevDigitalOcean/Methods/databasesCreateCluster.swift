@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
-    public struct DatabasesCreateClusterOptions: Codable, Sendable {
+public extension DatabasesMethods {
+    struct DatabasesCreateClusterOptions: Codable, Sendable {
         public var name: String
         public var engine: DatabasesCreateClusterRequestBodyEngine
         public var numNodes: Int
@@ -135,7 +135,7 @@ extension DatabasesMethods {
     ///     for the cluster.
     ///   - doSettings: DigitalOcean-specific settings for the database cluster,
     ///     including custom service CNAMEs.
-    public static func databasesCreateCluster(
+    static func databasesCreateCluster(
         config: ClientConfig,
         options: DatabasesCreateClusterOptions,
         requestOptions: RequestOptions? = nil
@@ -167,7 +167,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -202,57 +202,57 @@ extension DatabasesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.engine, forKey: SdkCodingKey("engine"))
-            try keyedContainer.encode(self.numNodes, forKey: SdkCodingKey("num_nodes"))
-            try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-            try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-            try keyedContainer.encodeIfPresent(self.version, forKey: SdkCodingKey("version"))
-            try keyedContainer.encodeIfPresent(self.privateNetworkUuid, forKey: SdkCodingKey("private_network_uuid"))
-            try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-            try keyedContainer.encodeIfPresent(self.uiConnection, forKey: SdkCodingKey("ui_connection"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(engine, forKey: SdkCodingKey("engine"))
+            try keyedContainer.encode(numNodes, forKey: SdkCodingKey("num_nodes"))
+            try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+            try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+            try keyedContainer.encodeIfPresent(version, forKey: SdkCodingKey("version"))
+            try keyedContainer.encodeIfPresent(privateNetworkUuid, forKey: SdkCodingKey("private_network_uuid"))
+            try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+            try keyedContainer.encodeIfPresent(uiConnection, forKey: SdkCodingKey("ui_connection"))
             try keyedContainer.encodeIfPresent(
-                self.schemaRegistryConnection,
+                schemaRegistryConnection,
                 forKey: SdkCodingKey("schema_registry_connection")
             )
-            try keyedContainer.encodeIfPresent(self.connection, forKey: SdkCodingKey("connection"))
-            try keyedContainer.encodeIfPresent(self.privateConnection, forKey: SdkCodingKey("private_connection"))
-            try keyedContainer.encodeIfPresent(self.standbyConnection, forKey: SdkCodingKey("standby_connection"))
+            try keyedContainer.encodeIfPresent(connection, forKey: SdkCodingKey("connection"))
+            try keyedContainer.encodeIfPresent(privateConnection, forKey: SdkCodingKey("private_connection"))
+            try keyedContainer.encodeIfPresent(standbyConnection, forKey: SdkCodingKey("standby_connection"))
             try keyedContainer.encodeIfPresent(
-                self.standbyPrivateConnection,
+                standbyPrivateConnection,
                 forKey: SdkCodingKey("standby_private_connection")
             )
-            try keyedContainer.encodeIfPresent(self.maintenanceWindow, forKey: SdkCodingKey("maintenance_window"))
-            try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("project_id"))
-            try keyedContainer.encodeIfPresent(self.rules, forKey: SdkCodingKey("rules"))
-            try keyedContainer.encodeIfPresent(self.storageSizeMib, forKey: SdkCodingKey("storage_size_mib"))
-            try keyedContainer.encodeIfPresent(self.autoscale, forKey: SdkCodingKey("autoscale"))
-            try keyedContainer.encodeIfPresent(self.doSettings, forKey: SdkCodingKey("do_settings"))
-            try keyedContainer.encodeIfPresent(self.backupRestore, forKey: SdkCodingKey("backup_restore"))
+            try keyedContainer.encodeIfPresent(maintenanceWindow, forKey: SdkCodingKey("maintenance_window"))
+            try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("project_id"))
+            try keyedContainer.encodeIfPresent(rules, forKey: SdkCodingKey("rules"))
+            try keyedContainer.encodeIfPresent(storageSizeMib, forKey: SdkCodingKey("storage_size_mib"))
+            try keyedContainer.encodeIfPresent(autoscale, forKey: SdkCodingKey("autoscale"))
+            try keyedContainer.encodeIfPresent(doSettings, forKey: SdkCodingKey("do_settings"))
+            try keyedContainer.encodeIfPresent(backupRestore, forKey: SdkCodingKey("backup_restore"))
         }
 
         init(options: DatabasesCreateClusterOptions) {
-            self.name = options.name
-            self.engine = options.engine
-            self.numNodes = options.numNodes
-            self.size = options.size
-            self.region = options.region
-            self.version = options.version
-            self.privateNetworkUuid = options.privateNetworkUuid
-            self.tags = options.tags
-            self.uiConnection = options.uiConnection
-            self.schemaRegistryConnection = options.schemaRegistryConnection
-            self.connection = options.connection
-            self.privateConnection = options.privateConnection
-            self.standbyConnection = options.standbyConnection
-            self.standbyPrivateConnection = options.standbyPrivateConnection
-            self.maintenanceWindow = options.maintenanceWindow
-            self.projectId = options.projectId
-            self.rules = options.rules
-            self.storageSizeMib = options.storageSizeMib
-            self.autoscale = options.autoscale
-            self.doSettings = options.doSettings
-            self.backupRestore = options.backupRestore
+            name = options.name
+            engine = options.engine
+            numNodes = options.numNodes
+            size = options.size
+            region = options.region
+            version = options.version
+            privateNetworkUuid = options.privateNetworkUuid
+            tags = options.tags
+            uiConnection = options.uiConnection
+            schemaRegistryConnection = options.schemaRegistryConnection
+            connection = options.connection
+            privateConnection = options.privateConnection
+            standbyConnection = options.standbyConnection
+            standbyPrivateConnection = options.standbyPrivateConnection
+            maintenanceWindow = options.maintenanceWindow
+            projectId = options.projectId
+            rules = options.rules
+            storageSizeMib = options.storageSizeMib
+            autoscale = options.autoscale
+            doSettings = options.doSettings
+            backupRestore = options.backupRestore
         }
     }
 }

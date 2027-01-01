@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_create")
         let actual = try await client.apps.create(
-                    spec: example.argument("spec"),
-                    accept: example.argument("accept"),
-                    projectId: example.argument("projectId")
-                )
+            spec: example.argument("spec"),
+            accept: example.argument("accept"),
+            projectId: example.argument("projectId")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_create", "401")
         await example.expectError(401) {
-        try await client.apps.create(
-                    spec: example.argument("spec"),
-                    accept: example.argument("accept"),
-                    projectId: example.argument("projectId")
-                )
+            try await client.apps.create(
+                spec: example.argument("spec"),
+                accept: example.argument("accept"),
+                projectId: example.argument("projectId")
+            )
         }
     }
 }

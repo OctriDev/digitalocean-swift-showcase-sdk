@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_create_action")
         let actual = try await client.nfsActions.nfsCreateAction(
-                    nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    body: example.argument("body")
-                )
+            nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_create_action", "401")
         await example.expectError(401) {
-        try await client.nfsActions.nfsCreateAction(
-                    nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    body: example.argument("body")
-                )
+            try await client.nfsActions.nfsCreateAction(
+                nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+                body: example.argument("body")
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Keyset-paginated on an opaque cursor. Results are scoped to the authenticated team. Destroyed and failed
     /// sessions are omitted by default (matching the Cloud Console); pass `status=SESSION_STATUS_ALL` to list every
     /// session regardless of status, or an explicit status such as `status=SESSION_STATUS_FAILED` or
@@ -35,7 +35,7 @@ extension HarnessRuntimeMethods {
     ///     (contains), for callers that don't know the exact name (e.g. a UI search
     ///     box). Unlike `name`, this may return zero, one, or many sessions, including
     ///     terminal ones. Independent of `name`; at most 64 characters.
-    public static func harnessListSessions(
+    static func harnessListSessions(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -44,11 +44,11 @@ extension HarnessRuntimeMethods {
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DefinitionsListSessionsResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 200)
         }
 
-        if let search = search {
+        if let search {
             try validateLength("search", search, max: 64)
         }
 
@@ -72,8 +72,9 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -104,7 +105,7 @@ extension HarnessRuntimeMethods {
     ///     (contains), for callers that don't know the exact name (e.g. a UI search
     ///     box). Unlike `name`, this may return zero, one, or many sessions, including
     ///     terminal ones. Independent of `name`; at most 64 characters.
-    public static func harnessListSessionsPaginated(
+    static func harnessListSessionsPaginated(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -126,13 +127,13 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListSessionsPage: Sendable {
+    struct HarnessListSessionsPage: Sendable {
         public let data: DefinitionsListSessionsResponse
         public let items: [DefinitionsSession]
         public let hasMore: Bool
     }
 
-    public static func harnessListSessionsPages(
+    static func harnessListSessionsPages(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -141,7 +142,7 @@ extension HarnessRuntimeMethods {
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HarnessListSessionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await harnessListSessions(
@@ -154,11 +155,17 @@ extension HarnessRuntimeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.sessions ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(HarnessListSessionsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

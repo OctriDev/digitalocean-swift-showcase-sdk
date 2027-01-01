@@ -15,7 +15,6 @@ public indirect enum FloatingIPsActionPostRequestBody: Sendable {
 }
 
 extension FloatingIPsActionPostRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,9 +42,9 @@ extension FloatingIPsActionPostRequestBody: Codable {
 extension FloatingIPsActionPostRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "unassign": return .floatingIpActionUnassign(try FloatingIpActionUnassign(from: decoder))
-        case "assign": return .floatingIpActionAssign(try FloatingIpActionAssign(from: decoder))
-        default: return nil
+        case "unassign": try .floatingIpActionUnassign(FloatingIpActionUnassign(from: decoder))
+        case "assign": try .floatingIpActionAssign(FloatingIpActionAssign(from: decoder))
+        default: nil
         }
     }
 }

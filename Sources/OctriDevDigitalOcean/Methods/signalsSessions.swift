@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To list the dialogue turns within a specific session, send a GET request to
     /// `/v1/signals/sessions/{session_id}/dialogues`. Each dialogue represents a single turn of conversation between a
     /// user and the environment, along with any signals detected. Results are paginated using cursor-based pagination.
@@ -23,7 +23,7 @@ extension SignalsMethods {
     ///     (RFC 3339).
     ///   - signalType: Filter results by signal type. Use the export options endpoint
     ///     to list available signal types.
-    public static func signalsListSessionDialogues(
+    static func signalsListSessionDialogues(
         config: ClientConfig,
         sessionId: String,
         limit: Int? = nil,
@@ -35,15 +35,15 @@ extension SignalsMethods {
     ) async throws -> ListDialoguesResponse {
         try sdkValidateUuid("session_id", sessionId)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
-        if let startTime = startTime {
+        if let startTime {
             try sdkValidateDateTime("start_time", startTime)
         }
 
-        if let endTime = endTime {
+        if let endTime {
             try sdkValidateDateTime("end_time", endTime)
         }
 
@@ -66,8 +66,9 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

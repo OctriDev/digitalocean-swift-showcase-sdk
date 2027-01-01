@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Updates the details of the given trigger. To update a trigger, send a PUT request to
     /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or
     /// `scheduled_details` properties.
@@ -18,7 +18,7 @@ extension FunctionsMethods {
     ///   - isEnabled: Indicates weather the trigger is paused or unpaused.
     ///   - scheduledDetails: Trigger details for SCHEDULED type, where body is
     ///     optional.
-    public static func functionsUpdateTrigger(
+    static func functionsUpdateTrigger(
         config: ClientConfig,
         namespaceId: String,
         triggerName: String,
@@ -34,7 +34,7 @@ extension FunctionsMethods {
                 "/v2/functions/namespaces/",
                 sdkPathParameter("namespace_id", namespaceId),
                 "/triggers/",
-                sdkPathParameter("trigger_name", triggerName)
+                sdkPathParameter("trigger_name", triggerName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -47,7 +47,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,7 +59,7 @@ extension FunctionsMethods {
     /// - Parameters:
     ///   - namespaceId: The ID of the namespace to be managed.
     ///   - triggerName: The name of the trigger to be managed.
-    public static func functionsDeleteTrigger(
+    static func functionsDeleteTrigger(
         config: ClientConfig,
         namespaceId: String,
         triggerName: String,
@@ -71,7 +71,7 @@ extension FunctionsMethods {
                 "/v2/functions/namespaces/",
                 sdkPathParameter("namespace_id", namespaceId),
                 "/triggers/",
-                sdkPathParameter("trigger_name", triggerName)
+                sdkPathParameter("trigger_name", triggerName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -82,7 +82,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -95,7 +95,7 @@ struct FunctionsUpdateTriggerRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.isEnabled, forKey: SdkCodingKey("is_enabled"))
-        try keyedContainer.encodeIfPresent(self.scheduledDetails, forKey: SdkCodingKey("scheduled_details"))
+        try keyedContainer.encodeIfPresent(isEnabled, forKey: SdkCodingKey("is_enabled"))
+        try keyedContainer.encodeIfPresent(scheduledDetails, forKey: SdkCodingKey("scheduled_details"))
     }
 }

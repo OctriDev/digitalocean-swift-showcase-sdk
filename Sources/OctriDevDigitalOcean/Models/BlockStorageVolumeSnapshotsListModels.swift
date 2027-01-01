@@ -22,11 +22,11 @@ public struct VolumeSnapshots: Codable, Sendable, SdkResource {
     }
 }
 
-extension VolumeSnapshots {
-    public init(from decoder: Decoder) throws {
+public extension VolumeSnapshots {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.snapshots = try container.sdkDecodeIfPresent(.snapshots)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        snapshots = try container.sdkDecodeIfPresent(.snapshots)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

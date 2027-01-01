@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** Garbage collection
     /// enables users to clear out unreferenced blobs (layer & manifest data) after deleting one or more manifests from
     /// a repository. If there are no unreferenced blobs resulting from the deletion of one or more manifests, garbage
@@ -26,8 +27,7 @@ extension ContainerRegistryMethods {
     ///   - type: Type of the garbage collection to run against this registry
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryRunGarbageCollection(
+    static func registryRunGarbageCollection(
         config: ClientConfig,
         registryName: String,
         type: RegistryRunGcType? = nil,
@@ -48,7 +48,7 @@ extension ContainerRegistryMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,8 +62,7 @@ extension ContainerRegistryMethods {
     ///   - registryName: The name of a container registry.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryGetGarbageCollection(
+    static func registryGetGarbageCollection(
         config: ClientConfig,
         registryName: String,
         requestOptions: RequestOptions? = nil
@@ -80,7 +79,7 @@ extension ContainerRegistryMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -92,6 +91,6 @@ struct RegistryRunGarbageCollectionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
     }
 }

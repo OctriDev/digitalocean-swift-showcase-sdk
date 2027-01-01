@@ -133,33 +133,33 @@ public struct DropletSingleCreate: Codable, Sendable {
         self.subnetUuid = subnetUuid
         self.withDropletAgent = withDropletAgent
         self.publicNetworking = publicNetworking
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
     }
 }
 
-extension DropletSingleCreate {
-    public init(from decoder: Decoder) throws {
+public extension DropletSingleCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
-        self.backups = try container.sdkDecodeIfPresent(.backups)
-        self.backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
-        self.ipv6 = try container.sdkDecodeIfPresent(.ipv6)
-        self.monitoring = try container.sdkDecodeIfPresent(.monitoring)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.userData = try container.sdkDecodeIfPresent(.userData)
-        self.privateNetworking = try container.sdkDecodeIfPresent(.privateNetworking)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
-        self.publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
+        name = try container.sdkDecodeRequired(.name)
+        size = try container.sdkDecodeRequired(.size)
+        image = try container.sdkDecodeRequired(.image)
+        region = try container.sdkDecodeIfPresent(.region)
+        sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
+        backups = try container.sdkDecodeIfPresent(.backups)
+        backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
+        ipv6 = try container.sdkDecodeIfPresent(.ipv6)
+        monitoring = try container.sdkDecodeIfPresent(.monitoring)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        userData = try container.sdkDecodeIfPresent(.userData)
+        privateNetworking = try container.sdkDecodeIfPresent(.privateNetworking)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
+        publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
+        try validateLength("name", name, min: nil, max: 255)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
     }
 }
 
@@ -178,15 +178,15 @@ public struct DropletActionEnableBackups: Codable, Sendable {
     public init(type: DropletActionType, backupPolicy: DropletBackupPolicy? = nil) throws {
         self.type = type
         self.backupPolicy = backupPolicy
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
     }
 }
 
-extension DropletActionEnableBackups {
-    public init(from decoder: Decoder) throws {
+public extension DropletActionEnableBackups {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
-            try sdkValidateRawEnum("type", self.type, DropletActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
+        try sdkValidateRawEnum("type", type, DropletActionType.allCases.map(\.rawValue))
     }
 }

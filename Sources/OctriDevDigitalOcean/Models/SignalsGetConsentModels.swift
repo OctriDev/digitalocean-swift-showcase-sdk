@@ -48,24 +48,24 @@ public struct AgentConsent: Codable, Sendable, SdkResource {
         self.enabled = enabled
         self.id = id
         self.updatedAt = updatedAt
-            try sdkValidateUuid("agent_id", self.agentId)
+        try sdkValidateUuid("agent_id", self.agentId)
         if let value = self.updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
 }
 
-extension AgentConsent {
-    public init(from decoder: Decoder) throws {
+public extension AgentConsent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.agentId = try container.sdkDecodeRequired(.agentId)
-        self.enabled = try container.sdkDecodeRequired(.enabled)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-            try sdkValidateUuid("agent_id", self.agentId)
-        if let value = self.updatedAt {
+        teamId = try container.sdkDecodeRequired(.teamId)
+        source = try container.sdkDecodeRequired(.source)
+        agentId = try container.sdkDecodeRequired(.agentId)
+        enabled = try container.sdkDecodeRequired(.enabled)
+        id = try container.sdkDecodeIfPresent(.id)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        try sdkValidateUuid("agent_id", agentId)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiListModelEvaluationRunsOptions: Codable, Sendable {
+public extension AgentPlatformApiMethods {
+    struct GenaiListModelEvaluationRunsOptions: Codable, Sendable {
         public var evalPresetUuid: String?
         public var status: GenaiListModelEvaluationRunsStatus?
         public var page: Int?
@@ -56,7 +56,7 @@ extension AgentPlatformApiMethods {
     ///     and dataset name (case-insensitive substring match). Empty means no search.
     ///   - sortBy: Field to sort by. Defaults to creation date when unspecified.
     ///   - sortDirection: Sort direction. Defaults to descending when unspecified.
-    public static func genaiListModelEvaluationRuns(
+    static func genaiListModelEvaluationRuns(
         config: ClientConfig,
         options: GenaiListModelEvaluationRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -84,8 +84,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

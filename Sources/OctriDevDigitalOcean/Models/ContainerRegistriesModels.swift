@@ -55,22 +55,22 @@ public struct Multiregistry: Codable, Sendable {
     }
 }
 
-extension Multiregistry {
-    public init(from decoder: Decoder) throws {
+public extension Multiregistry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.storageUsageBytes = try container.sdkDecodeIfPresent(.storageUsageBytes)
-        self.storageUsageBytesUpdatedAt = try container.sdkDecodeIfPresent(.storageUsageBytesUpdatedAt)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        region = try container.sdkDecodeIfPresent(.region)
+        storageUsageBytes = try container.sdkDecodeIfPresent(.storageUsageBytes)
+        storageUsageBytesUpdatedAt = try container.sdkDecodeIfPresent(.storageUsageBytesUpdatedAt)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 63)
             try sdkValidatePattern("name", value, #"^[a-z0-9-]{1,63}$"#)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.storageUsageBytesUpdatedAt {
+        if let value = storageUsageBytesUpdatedAt {
             try sdkValidateDateTime("storage_usage_bytes_updated_at", sdkWireString(value))
         }
     }
@@ -89,10 +89,10 @@ public struct AllRegistriesInfo: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllRegistriesInfo {
-    public init(from decoder: Decoder) throws {
+public extension AllRegistriesInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registries = try container.sdkDecodeIfPresent(.registries)
+        registries = try container.sdkDecodeIfPresent(.registries)
     }
 }
 
@@ -109,10 +109,10 @@ public struct MultiregistryInfo: Codable, Sendable, SdkResource {
     }
 }
 
-extension MultiregistryInfo {
-    public init(from decoder: Decoder) throws {
+public extension MultiregistryInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registry = try container.sdkDecodeIfPresent(.registry)
+        registry = try container.sdkDecodeIfPresent(.registry)
     }
 }
 
@@ -121,7 +121,6 @@ public indirect enum AllRegistriesInfoRegistriesItem: Sendable {
 }
 
 extension AllRegistriesInfoRegistriesItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Registry.self) {
@@ -165,19 +164,19 @@ public struct MultiregistryCreate: Codable, Sendable {
         self.name = name
         self.subscriptionTierSlug = subscriptionTierSlug
         self.region = region
-            try validateLength("name", self.name, min: nil, max: 63)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        try validateLength("name", self.name, min: nil, max: 63)
+        try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
     }
 }
 
-extension MultiregistryCreate {
-    public init(from decoder: Decoder) throws {
+public extension MultiregistryCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.subscriptionTierSlug = try container.sdkDecodeIfPresent(.subscriptionTierSlug)
-        self.region = try container.sdkDecodeIfPresent(.region)
-            try validateLength("name", self.name, min: nil, max: 63)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        name = try container.sdkDecodeRequired(.name)
+        subscriptionTierSlug = try container.sdkDecodeIfPresent(.subscriptionTierSlug)
+        region = try container.sdkDecodeIfPresent(.region)
+        try validateLength("name", name, min: nil, max: 63)
+        try sdkValidatePattern("name", name, #"^[a-z0-9-]{1,63}$"#)
     }
 }
 

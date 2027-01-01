@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_cluster_metrics_credentials")
         _ = try await client.databases.updateClusterMetricsCredentials(
-                    credentials: example.argument("credentials")
-                )
+            credentials: example.argument("credentials")
+        )
     }
 
     func testDatabasesUpdateClusterMetricsCredentials401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_cluster_metrics_credentials", "401")
         await example.expectError(401) {
-        try await client.databases.updateClusterMetricsCredentials(
-                    credentials: example.argument("credentials")
-                )
+            try await client.databases.updateClusterMetricsCredentials(
+                credentials: example.argument("credentials")
+            )
         }
     }
 }

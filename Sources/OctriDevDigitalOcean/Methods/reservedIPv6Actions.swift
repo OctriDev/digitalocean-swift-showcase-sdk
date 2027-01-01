@@ -13,7 +13,8 @@ public enum ReservedIPv6ActionsMethods {
     /// object.
     ///
     /// To initiate an action on a reserved IPv6 send a POST request to `/v2/reserved_ipv6/$RESERVED_IPV6/actions`. In
-    /// the JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
+    /// the JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details
+    /// |------------|-------- |
     /// `assign` | Assigns a reserved IPv6 to a Droplet | `unassign` | Unassign a reserved IPv6 from a Droplet
     ///
     /// - Parameters:
@@ -28,7 +29,7 @@ public enum ReservedIPv6ActionsMethods {
             "POST",
             ["/v2/reserved_ipv6/", sdkPathParameter("reserved_ipv6", reservedIpv6), "/actions"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "reservedIPv6Actions_post",
             options: requestOptions,
@@ -37,7 +38,7 @@ public enum ReservedIPv6ActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

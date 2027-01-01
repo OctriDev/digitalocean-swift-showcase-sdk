@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiUpdateAgentFunctionOptions: Codable, Sendable {
+public extension AgentPlatformApiMethods {
+    struct GenaiUpdateAgentFunctionOptions: Codable, Sendable {
         public var agentUuid: String
         public var functionUuid: String
         public var agentUuid2: String?
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
     ///     call it
     ///   - outputSchema: Describe the output schema for the function so the agent
     ///     handle its response
-    public static func genaiUpdateAgentFunction(
+    static func genaiUpdateAgentFunction(
         config: ClientConfig,
         options: GenaiUpdateAgentFunctionOptions,
         requestOptions: RequestOptions? = nil
@@ -74,7 +74,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("agent_uuid", options.agentUuid),
                 "/functions/",
-                sdkPathParameter("function_uuid", options.functionUuid)
+                sdkPathParameter("function_uuid", options.functionUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -86,7 +86,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -105,24 +105,24 @@ struct GenaiUpdateAgentFunctionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentUuid2, forKey: SdkCodingKey("agent_uuid"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.faasName, forKey: SdkCodingKey("faas_name"))
-        try keyedContainer.encodeIfPresent(self.faasNamespace, forKey: SdkCodingKey("faas_namespace"))
-        try keyedContainer.encodeIfPresent(self.functionName, forKey: SdkCodingKey("function_name"))
-        try keyedContainer.encodeIfPresent(self.functionUuid2, forKey: SdkCodingKey("function_uuid"))
-        try keyedContainer.encodeIfPresent(self.inputSchema, forKey: SdkCodingKey("input_schema"))
-        try keyedContainer.encodeIfPresent(self.outputSchema, forKey: SdkCodingKey("output_schema"))
+        try keyedContainer.encodeIfPresent(agentUuid2, forKey: SdkCodingKey("agent_uuid"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(faasName, forKey: SdkCodingKey("faas_name"))
+        try keyedContainer.encodeIfPresent(faasNamespace, forKey: SdkCodingKey("faas_namespace"))
+        try keyedContainer.encodeIfPresent(functionName, forKey: SdkCodingKey("function_name"))
+        try keyedContainer.encodeIfPresent(functionUuid2, forKey: SdkCodingKey("function_uuid"))
+        try keyedContainer.encodeIfPresent(inputSchema, forKey: SdkCodingKey("input_schema"))
+        try keyedContainer.encodeIfPresent(outputSchema, forKey: SdkCodingKey("output_schema"))
     }
 
     init(options: AgentPlatformApiMethods.GenaiUpdateAgentFunctionOptions) {
-        self.agentUuid2 = options.agentUuid2
-        self.description = options.description
-        self.faasName = options.faasName
-        self.faasNamespace = options.faasNamespace
-        self.functionName = options.functionName
-        self.functionUuid2 = options.functionUuid2
-        self.inputSchema = options.inputSchema
-        self.outputSchema = options.outputSchema
+        agentUuid2 = options.agentUuid2
+        description = options.description
+        faasName = options.faasName
+        faasNamespace = options.faasNamespace
+        functionName = options.functionName
+        functionUuid2 = options.functionUuid2
+        inputSchema = options.inputSchema
+        outputSchema = options.outputSchema
     }
 }

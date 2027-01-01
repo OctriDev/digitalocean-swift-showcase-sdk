@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("mcpServers_run_resync")
         let actual = try await client.actionGateway.mcpServersRunResync(
-                    serverRef: "docs",
-                    userId: example.argument("userId")
-                )
+            serverRef: "docs",
+            userId: example.argument("userId")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("mcpServers_run_resync", "400")
         await example.expectError(400) {
-        try await client.actionGateway.mcpServersRunResync(
-                    serverRef: "docs",
-                    userId: example.argument("userId")
-                )
+            try await client.actionGateway.mcpServersRunResync(
+                serverRef: "docs",
+                userId: example.argument("userId")
+            )
         }
     }
 }

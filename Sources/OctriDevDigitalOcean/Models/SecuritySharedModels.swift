@@ -78,19 +78,19 @@ public struct ScanFindingsItem: Codable, Sendable {
     }
 }
 
-extension ScanFindingsItem {
-    public init(from decoder: Decoder) throws {
+public extension ScanFindingsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ruleUuid = try container.sdkDecodeIfPresent(.ruleUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.details = try container.sdkDecodeIfPresent(.details)
-        self.foundAt = try container.sdkDecodeIfPresent(.foundAt)
-        self.severity = try container.sdkDecodeIfPresent(.severity)
-        self.businessImpact = try container.sdkDecodeIfPresent(.businessImpact)
-        self.technicalDetails = try container.sdkDecodeIfPresent(.technicalDetails)
-        self.mitigationSteps = try container.sdkDecodeIfPresent(.mitigationSteps)
-        self.affectedResourcesCount = try container.sdkDecodeIfPresent(.affectedResourcesCount)
-        if let value = self.foundAt {
+        ruleUuid = try container.sdkDecodeIfPresent(.ruleUuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        details = try container.sdkDecodeIfPresent(.details)
+        foundAt = try container.sdkDecodeIfPresent(.foundAt)
+        severity = try container.sdkDecodeIfPresent(.severity)
+        businessImpact = try container.sdkDecodeIfPresent(.businessImpact)
+        technicalDetails = try container.sdkDecodeIfPresent(.technicalDetails)
+        mitigationSteps = try container.sdkDecodeIfPresent(.mitigationSteps)
+        affectedResourcesCount = try container.sdkDecodeIfPresent(.affectedResourcesCount)
+        if let value = foundAt {
             try sdkValidateDateTime("found_at", sdkWireString(value))
         }
     }
@@ -120,12 +120,12 @@ public struct ScanFindingsItemMitigationStepsItem: Codable, Sendable {
     }
 }
 
-extension ScanFindingsItemMitigationStepsItem {
-    public init(from decoder: Decoder) throws {
+public extension ScanFindingsItemMitigationStepsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.step = try container.sdkDecodeIfPresent(.step)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        step = try container.sdkDecodeIfPresent(.step)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -154,13 +154,13 @@ public struct SuppressedResourceRootLinksPages: Codable, Sendable {
     }
 }
 
-extension SuppressedResourceRootLinksPages {
-    public init(from decoder: Decoder) throws {
+public extension SuppressedResourceRootLinksPages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.first = try container.sdkDecodeIfPresent(.first)
-        self.prev = try container.sdkDecodeIfPresent(.prev)
-        self.next = try container.sdkDecodeIfPresent(.next)
-        self.last = try container.sdkDecodeIfPresent(.last)
+        first = try container.sdkDecodeIfPresent(.first)
+        prev = try container.sdkDecodeIfPresent(.prev)
+        next = try container.sdkDecodeIfPresent(.next)
+        last = try container.sdkDecodeIfPresent(.last)
     }
 }
 
@@ -187,12 +187,12 @@ public struct SuppressedResourceRoot: Codable, Sendable, SdkResource {
     }
 }
 
-extension SuppressedResourceRoot {
-    public init(from decoder: Decoder) throws {
+public extension SuppressedResourceRoot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -209,10 +209,10 @@ public struct ScanResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ScanResponse {
-    public init(from decoder: Decoder) throws {
+public extension ScanResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scan = try container.sdkDecodeIfPresent(.scan)
+        scan = try container.sdkDecodeIfPresent(.scan)
     }
 }
 
@@ -237,12 +237,12 @@ public struct SuppressedResourceRootMeta: Codable, Sendable {
     }
 }
 
-extension SuppressedResourceRootMeta {
-    public init(from decoder: Decoder) throws {
+public extension SuppressedResourceRootMeta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-        self.total = try container.sdkDecodeIfPresent(.total)
+        page = try container.sdkDecodeIfPresent(.page)
+        pages = try container.sdkDecodeIfPresent(.pages)
+        total = try container.sdkDecodeIfPresent(.total)
     }
 }
 
@@ -258,10 +258,10 @@ public struct SuppressedResourceRootLinks: Codable, Sendable {
     }
 }
 
-extension SuppressedResourceRootLinks {
-    public init(from decoder: Decoder) throws {
+public extension SuppressedResourceRootLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -301,14 +301,14 @@ public struct Scan: Codable, Sendable {
     }
 }
 
-extension Scan {
-    public init(from decoder: Decoder) throws {
+public extension Scan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.findings = try container.sdkDecodeIfPresent(.findings)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        findings = try container.sdkDecodeIfPresent(.findings)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -354,14 +354,14 @@ public struct SuppressedResource: Codable, Sendable {
     }
 }
 
-extension SuppressedResource {
-    public init(from decoder: Decoder) throws {
+public extension SuppressedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.ruleUuid = try container.sdkDecodeIfPresent(.ruleUuid)
-        self.ruleName = try container.sdkDecodeIfPresent(.ruleName)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        id = try container.sdkDecodeIfPresent(.id)
+        ruleUuid = try container.sdkDecodeIfPresent(.ruleUuid)
+        ruleName = try container.sdkDecodeIfPresent(.ruleName)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
     }
 }
 

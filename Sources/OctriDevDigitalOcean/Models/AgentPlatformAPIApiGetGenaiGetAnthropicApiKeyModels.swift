@@ -17,9 +17,9 @@ public struct ApiGetAnthropicAPIKeyOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiGetAnthropicAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetAnthropicAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }

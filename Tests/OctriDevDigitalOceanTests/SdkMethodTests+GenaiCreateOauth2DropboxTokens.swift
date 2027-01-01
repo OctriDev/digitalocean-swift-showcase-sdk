@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_oauth2_dropbox_tokens")
         let actual = try await client.agentPlatformApi.genaiCreateOauth2DropboxTokens(
-                    code: "example string",
-                    redirectUrl: "example string"
-                )
+            code: "example string",
+            redirectUrl: "example string"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_oauth2_dropbox_tokens", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateOauth2DropboxTokens(
-                    code: "example string",
-                    redirectUrl: "example string"
-                )
+            try await client.agentPlatformApi.genaiCreateOauth2DropboxTokens(
+                code: "example string",
+                redirectUrl: "example string"
+            )
         }
     }
 }

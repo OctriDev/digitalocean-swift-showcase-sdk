@@ -22,12 +22,12 @@ public struct MonitoringListAlertPolicyResponse: Codable, Sendable, SdkResource 
     }
 }
 
-extension MonitoringListAlertPolicyResponse {
-    public init(from decoder: Decoder) throws {
+public extension MonitoringListAlertPolicyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.policies = try container.sdkDecodeRequired(.policies)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        policies = try container.sdkDecodeRequired(.policies)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -43,9 +43,9 @@ public struct ListAlertPolicy: Codable, Sendable {
     }
 }
 
-extension ListAlertPolicy {
-    public init(from decoder: Decoder) throws {
+public extension ListAlertPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.policies = try container.sdkDecodeRequired(.policies)
+        policies = try container.sdkDecodeRequired(.policies)
     }
 }

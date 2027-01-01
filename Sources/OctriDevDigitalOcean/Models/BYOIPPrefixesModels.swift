@@ -22,12 +22,12 @@ public struct ByoipPrefixList: Codable, Sendable, SdkResource {
     }
 }
 
-extension ByoipPrefixList {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.byoipPrefixes = try container.sdkDecodeIfPresent(.byoipPrefixes)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        byoipPrefixes = try container.sdkDecodeIfPresent(.byoipPrefixes)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -97,19 +97,19 @@ public struct ByoipPrefix: Codable, Sendable {
     }
 }
 
-extension ByoipPrefix {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefix {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.validations = try container.sdkDecodeIfPresent(.validations)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.locked = try container.sdkDecodeIfPresent(.locked)
-        self.advertised = try container.sdkDecodeIfPresent(.advertised)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        status = try container.sdkDecodeIfPresent(.status)
+        region = try container.sdkDecodeIfPresent(.region)
+        validations = try container.sdkDecodeIfPresent(.validations)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        locked = try container.sdkDecodeIfPresent(.locked)
+        advertised = try container.sdkDecodeIfPresent(.advertised)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
     }
 }
 
@@ -136,12 +136,12 @@ public struct ByoipPrefixValidationsItem: Codable, Sendable {
     }
 }
 
-extension ByoipPrefixValidationsItem {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixValidationsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.note = try container.sdkDecodeIfPresent(.note)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        note = try container.sdkDecodeIfPresent(.note)
     }
 }
 
@@ -169,12 +169,12 @@ public struct ByoipPrefixCreate: Codable, Sendable {
     }
 }
 
-extension ByoipPrefixCreate {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prefix = try container.sdkDecodeRequired(.prefix)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.signature = try container.sdkDecodeRequired(.signature)
+        prefix = try container.sdkDecodeRequired(.prefix)
+        region = try container.sdkDecodeRequired(.region)
+        signature = try container.sdkDecodeRequired(.signature)
     }
 }
 
@@ -221,15 +221,15 @@ public struct ByoipPrefixResource: Codable, Sendable {
     }
 }
 
-extension ByoipPrefixResource {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.byoip = try container.sdkDecodeIfPresent(.byoip)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.assignedAt = try container.sdkDecodeIfPresent(.assignedAt)
-        if let value = self.assignedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        byoip = try container.sdkDecodeIfPresent(.byoip)
+        region = try container.sdkDecodeIfPresent(.region)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        assignedAt = try container.sdkDecodeIfPresent(.assignedAt)
+        if let value = assignedAt {
             try sdkValidateDateTime("assigned_at", sdkWireString(value))
         }
     }
@@ -254,12 +254,12 @@ public struct ByoipPrefixListResources: Codable, Sendable, SdkResource {
     }
 }
 
-extension ByoipPrefixListResources {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixListResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.ips = try container.sdkDecodeIfPresent(.ips)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        ips = try container.sdkDecodeIfPresent(.ips)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -276,10 +276,10 @@ public struct ByoipPrefixGet: Codable, Sendable, SdkResource {
     }
 }
 
-extension ByoipPrefixGet {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixGet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.byoipPrefix = try container.sdkDecodeIfPresent(.byoipPrefix)
+        byoipPrefix = try container.sdkDecodeIfPresent(.byoipPrefix)
     }
 }
 
@@ -308,12 +308,12 @@ public struct ByoipPrefixCreateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ByoipPrefixCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        region = try container.sdkDecodeIfPresent(.region)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -331,10 +331,10 @@ public struct ByoipPrefixUpdate: Codable, Sendable {
     }
 }
 
-extension ByoipPrefixUpdate {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.advertise = try container.sdkDecodeIfPresent(.advertise)
+        advertise = try container.sdkDecodeIfPresent(.advertise)
     }
 }
 
@@ -351,9 +351,9 @@ public struct ByoipPrefixUpdateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ByoipPrefixUpdateResponse {
-    public init(from decoder: Decoder) throws {
+public extension ByoipPrefixUpdateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.byoipPrefix = try container.sdkDecodeIfPresent(.byoipPrefix)
+        byoipPrefix = try container.sdkDecodeIfPresent(.byoipPrefix)
     }
 }

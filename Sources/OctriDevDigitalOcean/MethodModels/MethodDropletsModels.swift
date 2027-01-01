@@ -13,7 +13,6 @@ public indirect enum DropletsCreateRequestBody: Sendable {
 }
 
 extension DropletsCreateRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,8 +40,8 @@ extension DropletsCreateRequestBody: Codable {
 
 extension DropletsCreateRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(DropletSingleCreateRequest.self, as: Self.dropletSingleCreateRequest)
-        closest.offer(DropletMultiCreate.self, as: Self.dropletMultiCreate)
+        closest.offer(DropletSingleCreateRequest.self, as: dropletSingleCreateRequest)
+        closest.offer(DropletMultiCreate.self, as: dropletMultiCreate)
     }
 }
 
@@ -51,7 +50,9 @@ extension DropletsCreateRequestBody {
         if let value = try? container.decode(DropletSingleCreateRequest.self) {
             return .dropletSingleCreateRequest(value)
         }
-        if let value = try? container.decode(DropletMultiCreate.self) { return .dropletMultiCreate(value) }
+        if let value = try? container.decode(DropletMultiCreate.self) {
+            return .dropletMultiCreate(value)
+        }
         return nil
     }
 }

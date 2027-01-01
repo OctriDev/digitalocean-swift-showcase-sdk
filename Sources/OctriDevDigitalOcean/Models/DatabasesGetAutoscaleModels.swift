@@ -17,9 +17,9 @@ public struct Autoscale: Codable, Sendable, SdkResource {
     }
 }
 
-extension Autoscale {
-    public init(from decoder: Decoder) throws {
+public extension Autoscale {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.autoscale = try container.sdkDecodeIfPresent(.autoscale)
+        autoscale = try container.sdkDecodeIfPresent(.autoscale)
     }
 }

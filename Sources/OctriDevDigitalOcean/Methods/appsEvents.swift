@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// List all events for an app, including deployments and autoscaling events.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AppsMethods {
     ///   - page: Which 'page' of paginated results to return.
     ///   - perPage: Number of items returned per page
     ///   - eventTypes: Filter events by event type.
-    public static func appsListEvents(
+    static func appsListEvents(
         config: ClientConfig,
         appId: String,
         page: Int? = nil,
@@ -23,11 +23,11 @@ extension AppsMethods {
         eventTypes: [AppsListEventsEventType]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppEvents {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
@@ -48,8 +48,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - appId: The app ID
     ///   - eventId: The event ID
-    public static func appsGetEvent(
+    static func appsGetEvent(
         config: ClientConfig,
         appId: String,
         eventId: String,
@@ -73,7 +74,7 @@ extension AppsMethods {
                 "/v2/apps/",
                 sdkPathParameter("app_id", appId),
                 "/events/",
-                sdkPathParameter("event_id", eventId)
+                sdkPathParameter("event_id", eventId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -84,7 +85,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

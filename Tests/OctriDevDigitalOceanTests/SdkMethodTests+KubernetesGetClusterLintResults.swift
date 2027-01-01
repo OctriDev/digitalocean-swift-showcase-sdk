@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_get_clusterLintResults")
         let actual = try await client.kubernetes.getClusterLintResults(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    runId: "50c2f44c-011d-493e-aee5-361a4a0d1844"
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+            runId: "50c2f44c-011d-493e-aee5-361a4a0d1844"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_get_clusterLintResults", "401")
         await example.expectError(401) {
-        try await client.kubernetes.getClusterLintResults(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    runId: "50c2f44c-011d-493e-aee5-361a4a0d1844"
-                )
+            try await client.kubernetes.getClusterLintResults(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                runId: "50c2f44c-011d-493e-aee5-361a4a0d1844"
+            )
         }
     }
 }

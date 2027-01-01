@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("connections_delete")
         let actual = try await client.actionGateway.connectionsDelete(
-                    id: "39f9f768-a7f9-4c91-9557-3328c53dd054"
-                )
+            id: "39f9f768-a7f9-4c91-9557-3328c53dd054"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("connections_delete", "401")
         await example.expectError(401) {
-        try await client.actionGateway.connectionsDelete(
-                    id: "39f9f768-a7f9-4c91-9557-3328c53dd054"
-                )
+            try await client.actionGateway.connectionsDelete(
+                id: "39f9f768-a7f9-4c91-9557-3328c53dd054"
+            )
         }
     }
 }

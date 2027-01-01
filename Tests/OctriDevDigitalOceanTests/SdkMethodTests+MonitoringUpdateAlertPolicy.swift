@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_update_alertPolicy")
         let actual = try await client.monitoring.updateAlertPolicy(
-                    options: MonitoringMethods.MonitoringUpdateAlertPolicyOptions(
-                        alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                        alerts: example.argument("alerts"),
-                        compare: example.argument("compare"),
-                        description: "CPU Alert",
-                        enabled: true,
-                        entities: ["192018292"],
-                        tags: ["droplet_tag"],
-                        type: example.argument("type"),
-                        value: 80,
-                        window: example.argument("window")
-                    )
-                )
+            options: MonitoringMethods.MonitoringUpdateAlertPolicyOptions(
+                alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                alerts: example.argument("alerts"),
+                compare: example.argument("compare"),
+                description: "CPU Alert",
+                enabled: true,
+                entities: ["192018292"],
+                tags: ["droplet_tag"],
+                type: example.argument("type"),
+                value: 80,
+                window: example.argument("window")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_update_alertPolicy", "401")
         await example.expectError(401) {
-        try await client.monitoring.updateAlertPolicy(
-                    options: MonitoringMethods.MonitoringUpdateAlertPolicyOptions(
-                        alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                        alerts: example.argument("alerts"),
-                        compare: example.argument("compare"),
-                        description: "CPU Alert",
-                        enabled: true,
-                        entities: ["192018292"],
-                        tags: ["droplet_tag"],
-                        type: example.argument("type"),
-                        value: 80,
-                        window: example.argument("window")
-                    )
+            try await client.monitoring.updateAlertPolicy(
+                options: MonitoringMethods.MonitoringUpdateAlertPolicyOptions(
+                    alertUuid: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                    alerts: example.argument("alerts"),
+                    compare: example.argument("compare"),
+                    description: "CPU Alert",
+                    enabled: true,
+                    entities: ["192018292"],
+                    tags: ["droplet_tag"],
+                    type: example.argument("type"),
+                    value: 80,
+                    window: example.argument("window")
                 )
+            )
         }
     }
 }

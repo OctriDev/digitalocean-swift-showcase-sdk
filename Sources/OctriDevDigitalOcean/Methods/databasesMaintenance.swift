@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To configure the window when automatic maintenance should be performed for a database cluster, send a PUT
     /// request to `/v2/databases/$DATABASE_ID/maintenance`. A successful request will receive a 204 No Content status
     /// code with no body in response.
@@ -17,7 +17,7 @@ extension DatabasesMethods {
     ///   - day: The day of the week on which to apply maintenance updates.
     ///   - hour: The hour in UTC at which maintenance updates will be applied in 24
     ///     hour format.
-    public static func databasesUpdateMaintenanceWindow(
+    static func databasesUpdateMaintenanceWindow(
         config: ClientConfig,
         databaseClusterUuid: String,
         day: String,
@@ -41,7 +41,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -54,7 +54,7 @@ struct DatabasesUpdateMaintenanceWindowRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.day, forKey: SdkCodingKey("day"))
-        try keyedContainer.encode(self.hour, forKey: SdkCodingKey("hour"))
+        try keyedContainer.encode(day, forKey: SdkCodingKey("day"))
+        try keyedContainer.encode(hour, forKey: SdkCodingKey("hour"))
     }
 }

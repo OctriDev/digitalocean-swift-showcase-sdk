@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NfsMethods {
+public extension NfsMethods {
     /// To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You may
     /// use query parameters to filter by status. A successful request will return a list of NFS access points ordered
     /// with the default access point first, then by `created_at` ascending.
@@ -15,7 +15,7 @@ extension NfsMethods {
     /// - Parameters:
     ///   - shareId: The unique identifier of the NFS share.
     ///   - status: Filter access points by status.
-    public static func nfsListAccessPoints(
+    static func nfsListAccessPoints(
         config: ClientConfig,
         shareId: String,
         status: NfsListAccessPointsStatus? = nil,
@@ -39,8 +39,9 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

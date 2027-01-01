@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reservedIPv6_create")
         let actual = try await client.reservedIPv6.create(
-                    regionSlug: "nyc3"
-                )
+            regionSlug: "nyc3"
+        )
         try example.expect(actual)
     }
 
@@ -19,26 +19,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPv6_create", "401")
         await example.expectError(401) {
-        try await client.reservedIPv6.create(
-                    regionSlug: "nyc3"
-                )
+            try await client.reservedIPv6.create(
+                regionSlug: "nyc3"
+            )
         }
     }
 
     func testReservedIPv6Delete() async throws {
         let client = try mockClient()
         _ = try await client.reservedIPv6.delete(
-                    reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
-                )
+            reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
+        )
     }
 
     func testReservedIPv6Delete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPv6_delete", "401")
         await example.expectError(401) {
-        try await client.reservedIPv6.delete(
-                    reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
-                )
+            try await client.reservedIPv6.delete(
+                reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
+            )
         }
     }
 
@@ -46,8 +46,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reservedIPv6_get")
         let actual = try await client.reservedIPv6.get(
-                    reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
-                )
+            reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
+        )
         try example.expect(actual)
     }
 
@@ -55,9 +55,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPv6_get", "401")
         await example.expectError(401) {
-        try await client.reservedIPv6.get(
-                    reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
-                )
+            try await client.reservedIPv6.get(
+                reservedIpv6: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
+            )
         }
     }
 
@@ -65,9 +65,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reservedIPv6_list")
         let actual = try await client.reservedIPv6.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -75,10 +75,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPv6_list", "401")
         await example.expectError(401) {
-        try await client.reservedIPv6.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.reservedIPv6.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 }

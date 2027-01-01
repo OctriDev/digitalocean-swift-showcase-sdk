@@ -10,7 +10,6 @@ public indirect enum PartnerAttachmentUpdatable: Sendable {
 }
 
 extension PartnerAttachmentUpdatable: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,9 +38,9 @@ extension PartnerAttachmentUpdatable: Codable {
 
 extension PartnerAttachmentUpdatable {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(PartnerAttachmentUpdatableName.self, as: Self.partnerAttachmentUpdatableName)
-        closest.offer(PartnerAttachmentUpdatableVPCIDs.self, as: Self.partnerAttachmentUpdatableVpcids)
-        closest.offer(PartnerAttachmentUpdatableBgp.self, as: Self.partnerAttachmentUpdatableBgp)
+        closest.offer(PartnerAttachmentUpdatableName.self, as: partnerAttachmentUpdatableName)
+        closest.offer(PartnerAttachmentUpdatableVPCIDs.self, as: partnerAttachmentUpdatableVpcids)
+        closest.offer(PartnerAttachmentUpdatableBgp.self, as: partnerAttachmentUpdatableBgp)
     }
 }
 
@@ -71,15 +70,15 @@ public struct PartnerAttachmentUpdatableVPCIDs: Codable, Sendable {
 
     public init(vpcIds: [String]) throws {
         self.vpcIds = vpcIds
-            try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
+        try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
     }
 }
 
-extension PartnerAttachmentUpdatableVPCIDs {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableVPCIDs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcIds = try container.sdkDecodeRequired(.vpcIds)
-            try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
+        vpcIds = try container.sdkDecodeRequired(.vpcIds)
+        try validateItems("vpc_ids", vpcIds, min: 1, max: nil)
     }
 }
 
@@ -113,13 +112,13 @@ public struct PartnerAttachmentUpdatableBgpBgp: Codable, Sendable {
     }
 }
 
-extension PartnerAttachmentUpdatableBgpBgp {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableBgpBgp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.localRouterIp = try container.sdkDecodeRequired(.localRouterIp)
-        self.peerRouterIp = try container.sdkDecodeRequired(.peerRouterIp)
-        self.peerRouterAsn = try container.sdkDecodeRequired(.peerRouterAsn)
-        self.authKey = try container.sdkDecodeRequired(.authKey)
+        localRouterIp = try container.sdkDecodeRequired(.localRouterIp)
+        peerRouterIp = try container.sdkDecodeRequired(.peerRouterIp)
+        peerRouterAsn = try container.sdkDecodeRequired(.peerRouterAsn)
+        authKey = try container.sdkDecodeRequired(.authKey)
     }
 }
 
@@ -135,15 +134,15 @@ public struct PartnerAttachmentUpdatableName: Codable, Sendable {
 
     public init(name: String) throws {
         self.name = name
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
     }
 }
 
-extension PartnerAttachmentUpdatableName {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableName {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9\-\.]+$"#)
     }
 }
 
@@ -160,9 +159,9 @@ public struct PartnerAttachmentUpdatableBgp: Codable, Sendable {
     }
 }
 
-extension PartnerAttachmentUpdatableBgp {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentUpdatableBgp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bgp = try container.sdkDecodeIfPresent(.bgp)
+        bgp = try container.sdkDecodeIfPresent(.bgp)
     }
 }

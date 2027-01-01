@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either
     /// real-time logs of an in-progress or active deployment or archived logs of a past deployment.
     ///
@@ -23,7 +23,7 @@ extension AppsMethods {
     ///   - follow: Whether the logs should follow live updates.
     ///   - podConnectionTimeout: An optional time duration to wait if the underlying
     ///     component instance is not immediately available. Default: `3m`.
-    public static func appsGetLogs(
+    static func appsGetLogs(
         config: ClientConfig,
         appId: String,
         deploymentId: String,
@@ -42,7 +42,7 @@ extension AppsMethods {
                 sdkPathParameter("deployment_id", deploymentId),
                 "/components/",
                 sdkPathParameter("component_name", componentName),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             query: [
@@ -58,8 +58,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// To propose and validate a spec for a new or existing app, send a POST request to the `/v2/apps/propose`
     /// endpoint. The request returns some information about the proposed app, including app cost and upgrade cost. If
     /// an existing app ID is specified, the app spec is treated as a proposed update to the existing app.
@@ -17,7 +17,7 @@ extension AppsMethods {
     ///   - appId: An optional ID of an existing app. If set, the spec will be treated
     ///     as a proposed update to the specified app. The existing app is not modified
     ///     using this method.
-    public static func appsValidateAppSpec(
+    static func appsValidateAppSpec(
         config: ClientConfig,
         spec: AppSpecRequest,
         appId: String? = nil,
@@ -45,7 +45,7 @@ struct AppsValidateAppSpecRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.spec, forKey: SdkCodingKey("spec"))
-        try keyedContainer.encodeIfPresent(self.appId, forKey: SdkCodingKey("app_id"))
+        try keyedContainer.encode(spec, forKey: SdkCodingKey("spec"))
+        try keyedContainer.encodeIfPresent(appId, forKey: SdkCodingKey("app_id"))
     }
 }

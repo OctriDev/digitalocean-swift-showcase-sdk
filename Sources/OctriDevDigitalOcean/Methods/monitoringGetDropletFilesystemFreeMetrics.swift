@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve filesystem free metrics for a given droplet, send a GET request to
     /// `/v2/monitoring/metrics/droplet/filesystem_free`.
     ///
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - hostId: The droplet ID.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDropletFilesystemFreeMetrics(
+    static func monitoringGetDropletFilesystemFreeMetrics(
         config: ClientConfig,
         hostId: String,
         start: String,
@@ -34,7 +34,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_dropletFilesystemFreeMetrics",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension MonitoringMethods {
     ///   - hostId: The droplet ID.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDropletFilesystemSizeMetrics(
+    static func monitoringGetDropletFilesystemSizeMetrics(
         config: ClientConfig,
         hostId: String,
         start: String,
@@ -64,7 +65,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_dropletFilesystemSizeMetrics",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

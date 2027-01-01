@@ -13,15 +13,15 @@ public struct FloatingIPsAction: Codable, Sendable {
 
     public init(type: FloatingIPsActionType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension FloatingIPsAction {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIPsAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, FloatingIPsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -40,16 +40,16 @@ public struct FloatingIpActionAssign: Codable, Sendable {
     public init(type: FloatingIPsActionType, dropletId: Int) throws {
         self.type = type
         self.dropletId = dropletId
-            try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension FloatingIpActionAssign {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpActionAssign {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
-            try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        dropletId = try container.sdkDecodeRequired(.dropletId)
+        try sdkValidateRawEnum("type", type, FloatingIPsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -72,12 +72,12 @@ public struct FloatingIpActions: Codable, Sendable, SdkResource {
     }
 }
 
-extension FloatingIpActions {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpActions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -91,15 +91,15 @@ public struct FloatingIpActionUnassign: Codable, Sendable {
 
     public init(type: FloatingIPsActionType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension FloatingIpActionUnassign {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpActionUnassign {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, FloatingIPsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, FloatingIPsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -116,10 +116,10 @@ public struct FloatingIpAction: Codable, Sendable, SdkResource {
     }
 }
 
-extension FloatingIpAction {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -201,26 +201,26 @@ public struct FloatingIpActionAction: Codable, Sendable {
     }
 }
 
-extension FloatingIpActionAction {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpActionAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        if let value = self.startedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        type = try container.sdkDecodeIfPresent(.type)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        region = try container.sdkDecodeIfPresent(.region)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.projectId {
+        if let value = projectId {
             try sdkValidateUuid("project_id", value)
         }
     }

@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_agent_function")
         let actual = try await client.agentPlatformApi.genaiUpdateAgentFunction(
-                    options: AgentPlatformApiMethods.GenaiUpdateAgentFunctionOptions(
-                        agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        functionUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                        description: "\"My Function Description\"",
-                        faasName: "\"my-function\"",
-                        faasNamespace: "\"default\"",
-                        functionName: "\"My Function\"",
-                        functionUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                        inputSchema: example.argument("inputSchema"),
-                        outputSchema: example.argument("outputSchema")
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiUpdateAgentFunctionOptions(
+                agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                functionUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                description: "\"My Function Description\"",
+                faasName: "\"my-function\"",
+                faasNamespace: "\"default\"",
+                functionName: "\"My Function\"",
+                functionUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                inputSchema: example.argument("inputSchema"),
+                outputSchema: example.argument("outputSchema")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_agent_function", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateAgentFunction(
-                    options: AgentPlatformApiMethods.GenaiUpdateAgentFunctionOptions(
-                        agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        functionUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                        description: "\"My Function Description\"",
-                        faasName: "\"my-function\"",
-                        faasNamespace: "\"default\"",
-                        functionName: "\"My Function\"",
-                        functionUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                        inputSchema: example.argument("inputSchema"),
-                        outputSchema: example.argument("outputSchema")
-                    )
+            try await client.agentPlatformApi.genaiUpdateAgentFunction(
+                options: AgentPlatformApiMethods.GenaiUpdateAgentFunctionOptions(
+                    agentUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                    functionUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                    agentUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                    description: "\"My Function Description\"",
+                    faasName: "\"my-function\"",
+                    faasNamespace: "\"default\"",
+                    functionName: "\"My Function\"",
+                    functionUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                    inputSchema: example.argument("inputSchema"),
+                    outputSchema: example.argument("outputSchema")
                 )
+            )
         }
     }
 }

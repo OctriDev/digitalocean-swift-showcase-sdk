@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CertificatesMethods {
+public extension CertificatesMethods {
     /// To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
     ///
     /// - Parameters:
     ///   - certificateId: A unique identifier for a certificate.
-    public static func certificatesDelete(
+    static func certificatesDelete(
         config: ClientConfig,
         certificateId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension CertificatesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

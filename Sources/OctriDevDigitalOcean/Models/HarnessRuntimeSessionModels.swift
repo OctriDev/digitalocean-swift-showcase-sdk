@@ -53,16 +53,16 @@ public struct SessionIngressUrl: Codable, Sendable {
     }
 }
 
-extension SessionIngressUrl {
-    public init(from decoder: Decoder) throws {
+public extension SessionIngressUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ingressUrlId = try container.sdkDecodeIfPresent(.ingressUrlId)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.createdAt {
+        ingressUrlId = try container.sdkDecodeIfPresent(.ingressUrlId)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        port = try container.sdkDecodeIfPresent(.port)
+        url = try container.sdkDecodeIfPresent(.url)
+        state = try container.sdkDecodeIfPresent(.state)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

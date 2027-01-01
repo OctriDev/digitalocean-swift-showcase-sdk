@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To cancel the
     /// currently-active garbage collection for a registry, send a PUT request to
     /// `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below.
@@ -19,8 +20,7 @@ extension ContainerRegistryMethods {
     ///     cancelled.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryUpdateGarbageCollection(
+    static func registryUpdateGarbageCollection(
         config: ClientConfig,
         registryName: String,
         garbageCollectionUuid: String,
@@ -35,7 +35,7 @@ extension ContainerRegistryMethods {
                 "/v2/registry/",
                 sdkPathParameter("registry_name", registryName),
                 "/garbage-collection/",
-                sdkPathParameter("garbage_collection_uuid", garbageCollectionUuid)
+                sdkPathParameter("garbage_collection_uuid", garbageCollectionUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -47,7 +47,7 @@ extension ContainerRegistryMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,6 +59,6 @@ struct RegistryUpdateGarbageCollectionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.cancel, forKey: SdkCodingKey("cancel"))
+        try keyedContainer.encodeIfPresent(cancel, forKey: SdkCodingKey("cancel"))
     }
 }

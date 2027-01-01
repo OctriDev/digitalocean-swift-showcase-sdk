@@ -21,7 +21,7 @@ public final class SshKeysNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SshKeysAll {
-        return try await SshKeysMethods.sshKeysList(
+        try await SshKeysMethods.sshKeysList(
             config: config,
             perPage: perPage,
             page: page,
@@ -37,7 +37,7 @@ public final class SshKeysNamespace: Sendable {
         name: SshKeyName,
         requestOptions: RequestOptions? = nil
     ) async throws -> SshKeysNew {
-        return try await SshKeysMethods.sshKeysCreate(
+        try await SshKeysMethods.sshKeysCreate(
             config: config,
             publicKey: publicKey,
             name: name,
@@ -52,7 +52,7 @@ public final class SshKeysNamespace: Sendable {
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
         requestOptions: RequestOptions? = nil
     ) async throws -> SshKeysExisting {
-        return try await SshKeysMethods.sshKeysGet(
+        try await SshKeysMethods.sshKeysGet(
             config: config,
             sshKeyIdentifier: sshKeyIdentifier,
             requestOptions: requestOptions
@@ -66,7 +66,7 @@ public final class SshKeysNamespace: Sendable {
         name: SshKeyName? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SshKeysExisting {
-        return try await SshKeysMethods.sshKeysUpdate(
+        try await SshKeysMethods.sshKeysUpdate(
             config: config,
             sshKeyIdentifier: sshKeyIdentifier,
             name: name,
@@ -82,7 +82,7 @@ public final class SshKeysNamespace: Sendable {
         sshKeyIdentifier: SshKeysGetSshKeyIdentifier,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SshKeysMethods.sshKeysDelete(
+        try await SshKeysMethods.sshKeysDelete(
             config: config,
             sshKeyIdentifier: sshKeyIdentifier,
             requestOptions: requestOptions

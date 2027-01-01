@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ByoipPrefixesMethods {
+public extension ByoipPrefixesMethods {
     /// To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
     /// return the details of the specified BYOIP prefix.
     ///
     /// - Parameters:
     ///   - byoipPrefixUuid: The unique identifier for the BYOIP Prefix.
-    public static func byoipPrefixesGet(
+    static func byoipPrefixesGet(
         config: ClientConfig,
         byoipPrefixUuid: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension ByoipPrefixesMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -45,7 +45,7 @@ extension ByoipPrefixesMethods {
     ///
     /// - Parameters:
     ///   - byoipPrefixUuid: The unique identifier for the BYOIP Prefix.
-    public static func byoipPrefixesDelete(
+    static func byoipPrefixesDelete(
         config: ClientConfig,
         byoipPrefixUuid: String,
         requestOptions: RequestOptions? = nil
@@ -65,7 +65,7 @@ extension ByoipPrefixesMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -77,7 +77,7 @@ extension ByoipPrefixesMethods {
     /// - Parameters:
     ///   - byoipPrefixUuid: A unique identifier for a BYOIP prefix.
     ///   - advertise: Whether the BYOIP prefix should be advertised
-    public static func byoipPrefixesPatch(
+    static func byoipPrefixesPatch(
         config: ClientConfig,
         byoipPrefixUuid: String,
         advertise: Bool? = nil,
@@ -101,7 +101,7 @@ extension ByoipPrefixesMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -113,6 +113,6 @@ struct ByoipPrefixesPatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.advertise, forKey: SdkCodingKey("advertise"))
+        try keyedContainer.encodeIfPresent(advertise, forKey: SdkCodingKey("advertise"))
     }
 }

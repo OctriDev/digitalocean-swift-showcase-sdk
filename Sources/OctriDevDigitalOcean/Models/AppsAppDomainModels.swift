@@ -46,25 +46,25 @@ public struct AppDomainSpec: Codable, Sendable {
         self.wildcard = wildcard
         self.zone = zone
         self.minimumTlsVersion = minimumTlsVersion
-            try validateLength("domain", self.domain, min: 4, max: 253)
-            try sdkValidatePattern("domain", self.domain, #"^((xn--)?[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}\.?$"#)
+        try validateLength("domain", self.domain, min: 4, max: 253)
+        try sdkValidatePattern("domain", self.domain, #"^((xn--)?[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}\.?$"#)
         if let value = self.minimumTlsVersion {
             try validateLength("minimum_tls_version", sdkWireString(value), min: 3, max: 3)
         }
     }
 }
 
-extension AppDomainSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppDomainSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.domain = try container.sdkDecodeRequired(.domain)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.wildcard = try container.sdkDecodeIfPresent(.wildcard)
-        self.zone = try container.sdkDecodeIfPresent(.zone)
-        self.minimumTlsVersion = try container.sdkDecodeIfPresent(.minimumTlsVersion)
-            try validateLength("domain", self.domain, min: 4, max: 253)
-            try sdkValidatePattern("domain", self.domain, #"^((xn--)?[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}\.?$"#)
-        if let value = self.minimumTlsVersion {
+        domain = try container.sdkDecodeRequired(.domain)
+        type = try container.sdkDecodeIfPresent(.type)
+        wildcard = try container.sdkDecodeIfPresent(.wildcard)
+        zone = try container.sdkDecodeIfPresent(.zone)
+        minimumTlsVersion = try container.sdkDecodeIfPresent(.minimumTlsVersion)
+        try validateLength("domain", domain, min: 4, max: 253)
+        try sdkValidatePattern("domain", domain, #"^((xn--)?[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*\.)+[a-zA-Z]{2,}\.?$"#)
+        if let value = minimumTlsVersion {
             try validateLength("minimum_tls_version", sdkWireString(value), min: 3, max: 3)
         }
     }
@@ -89,11 +89,11 @@ public struct AppDomainValidation: Codable, Sendable {
     }
 }
 
-extension AppDomainValidation {
-    public init(from decoder: Decoder) throws {
+public extension AppDomainValidation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.txtName = try container.sdkDecodeIfPresent(.txtName)
-        self.txtValue = try container.sdkDecodeIfPresent(.txtValue)
+        txtName = try container.sdkDecodeIfPresent(.txtName)
+        txtValue = try container.sdkDecodeIfPresent(.txtValue)
     }
 }
 

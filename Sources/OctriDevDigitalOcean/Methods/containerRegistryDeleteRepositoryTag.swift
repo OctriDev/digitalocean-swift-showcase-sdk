@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete a container
     /// repository tag, send a DELETE request to `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`.
     /// Note that if your repository name contains `/` characters, it must be URL-encoded in the request URL. For
@@ -22,8 +23,7 @@ extension ContainerRegistryMethods {
     ///   - repositoryTag: The name of a container registry repository tag.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryDeleteRepositoryTag(
+    static func registryDeleteRepositoryTag(
         config: ClientConfig,
         registryName: String,
         repositoryName: String,
@@ -38,7 +38,7 @@ extension ContainerRegistryMethods {
                 "/repositories/",
                 sdkPathParameter("repository_name", repositoryName),
                 "/tags/",
-                sdkPathParameter("repository_tag", repositoryTag)
+                sdkPathParameter("repository_tag", repositoryTag),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -49,7 +49,7 @@ extension ContainerRegistryMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

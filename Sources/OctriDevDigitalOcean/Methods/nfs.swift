@@ -9,7 +9,7 @@ import Foundation
 
 public enum NfsMethods {}
 
-extension NfsMethods {
+public extension NfsMethods {
     /// To create a new NFS share, send a POST request to `/v2/nfs`.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension NfsMethods {
     ///     share resides.
     ///   - vpcIds: List of VPC IDs that should be able to access the share.
     ///   - performanceTier: The performance tier of the share.
-    public static func nfsCreate(
+    static func nfsCreate(
         config: ClientConfig,
         name: String,
         sizeGib: Int,
@@ -50,7 +50,7 @@ extension NfsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,7 +62,7 @@ extension NfsMethods {
     /// - Parameters:
     ///   - region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
     ///     share resides.
-    public static func nfsList(
+    static func nfsList(
         config: ClientConfig,
         region: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -82,8 +82,9 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -97,10 +98,10 @@ struct NfsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.sizeGib, forKey: SdkCodingKey("size_gib"))
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encode(self.vpcIds, forKey: SdkCodingKey("vpc_ids"))
-        try keyedContainer.encodeIfPresent(self.performanceTier, forKey: SdkCodingKey("performance_tier"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(sizeGib, forKey: SdkCodingKey("size_gib"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(vpcIds, forKey: SdkCodingKey("vpc_ids"))
+        try keyedContainer.encodeIfPresent(performanceTier, forKey: SdkCodingKey("performance_tier"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
     /// total amount, region, SKU, and description for a specified date range. It is important to note that the daily
     /// resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
@@ -21,7 +21,7 @@ extension BillingMethods {
     ///     within 31 days of start_date
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func billingInsightsList(
+    static func billingInsightsList(
         config: ClientConfig,
         accountUrn: String,
         startDate: String,
@@ -34,11 +34,11 @@ extension BillingMethods {
 
         try sdkValidateDate("end_date", endDate)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -50,7 +50,7 @@ extension BillingMethods {
                 "/insights/",
                 sdkPathParameter("start_date", startDate),
                 "/",
-                sdkPathParameter("end_date", endDate)
+                sdkPathParameter("end_date", endDate),
             ].joined(),
             config: config,
             query: [
@@ -65,8 +65,9 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -83,7 +84,7 @@ extension BillingMethods {
     ///     within 31 days of start_date
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func billingInsightsListPaginated(
+    static func billingInsightsListPaginated(
         config: ClientConfig,
         accountUrn: String,
         startDate: String,
@@ -105,13 +106,13 @@ extension BillingMethods {
         ) { $0.items }
     }
 
-    public struct BillingInsightsListPage: Sendable {
+    struct BillingInsightsListPage: Sendable {
         public let data: BillingInsights
         public let items: [BillingDataPoint]
         public let hasMore: Bool
     }
 
-    public static func billingInsightsListPages(
+    static func billingInsightsListPages(
         config: ClientConfig,
         accountUrn: String,
         startDate: String,
@@ -120,7 +121,7 @@ extension BillingMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BillingInsightsListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageNumber: Int = page ?? 1
             while true {
                 let pageResponse = try await billingInsightsList(
@@ -133,10 +134,14 @@ extension BillingMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = pageResponse.dataPoints
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = pageNumber + 1 <= pageResponse.totalPages
                 pageContinuation.yield(BillingInsightsListPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
+                if !hasMore {
+                    break
+                }
                 pageNumber += 1
             }
         }

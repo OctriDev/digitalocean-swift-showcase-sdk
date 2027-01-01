@@ -10,30 +10,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_create_cluster")
         let actual = try await client.databases.createCluster(
-                    options: DatabasesMethods.DatabasesCreateClusterOptions(
-                        name: "backend",
-                        engine: example.argument("engine"),
-                        numNodes: 2,
-                        size: "db-s-2vcpu-4gb",
-                        region: "nyc3",
-                        version: "14",
-                        privateNetworkUuid: example.argument("privateNetworkUuid"),
-                        tags: ["production"],
-                        uiConnection: example.argument("privateNetworkUuid"),
-                        schemaRegistryConnection: example.argument("privateNetworkUuid"),
-                        connection: example.argument("privateNetworkUuid"),
-                        privateConnection: example.argument("privateNetworkUuid"),
-                        standbyConnection: example.argument("privateNetworkUuid"),
-                        standbyPrivateConnection: example.argument("privateNetworkUuid"),
-                        maintenanceWindow: example.argument("privateNetworkUuid"),
-                        projectId: example.argument("privateNetworkUuid"),
-                        rules: example.argument("privateNetworkUuid"),
-                        storageSizeMib: 61440,
-                        autoscale: example.argument("privateNetworkUuid"),
-                        doSettings: example.argument("privateNetworkUuid"),
-                        backupRestore: example.argument("privateNetworkUuid")
-                    )
-                )
+            options: DatabasesMethods.DatabasesCreateClusterOptions(
+                name: "backend",
+                engine: example.argument("engine"),
+                numNodes: 2,
+                size: "db-s-2vcpu-4gb",
+                region: "nyc3",
+                version: "14",
+                privateNetworkUuid: example.argument("privateNetworkUuid"),
+                tags: ["production"],
+                uiConnection: example.argument("privateNetworkUuid"),
+                schemaRegistryConnection: example.argument("privateNetworkUuid"),
+                connection: example.argument("privateNetworkUuid"),
+                privateConnection: example.argument("privateNetworkUuid"),
+                standbyConnection: example.argument("privateNetworkUuid"),
+                standbyPrivateConnection: example.argument("privateNetworkUuid"),
+                maintenanceWindow: example.argument("privateNetworkUuid"),
+                projectId: example.argument("privateNetworkUuid"),
+                rules: example.argument("privateNetworkUuid"),
+                storageSizeMib: 61440,
+                autoscale: example.argument("privateNetworkUuid"),
+                doSettings: example.argument("privateNetworkUuid"),
+                backupRestore: example.argument("privateNetworkUuid")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -41,31 +41,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_create_cluster", "401")
         await example.expectError(401) {
-        try await client.databases.createCluster(
-                    options: DatabasesMethods.DatabasesCreateClusterOptions(
-                        name: "backend",
-                        engine: example.argument("engine"),
-                        numNodes: 2,
-                        size: "db-s-2vcpu-4gb",
-                        region: "nyc3",
-                        version: "14",
-                        privateNetworkUuid: example.argument("privateNetworkUuid"),
-                        tags: ["production"],
-                        uiConnection: example.argument("privateNetworkUuid"),
-                        schemaRegistryConnection: example.argument("privateNetworkUuid"),
-                        connection: example.argument("privateNetworkUuid"),
-                        privateConnection: example.argument("privateNetworkUuid"),
-                        standbyConnection: example.argument("privateNetworkUuid"),
-                        standbyPrivateConnection: example.argument("privateNetworkUuid"),
-                        maintenanceWindow: example.argument("privateNetworkUuid"),
-                        projectId: example.argument("privateNetworkUuid"),
-                        rules: example.argument("privateNetworkUuid"),
-                        storageSizeMib: 61440,
-                        autoscale: example.argument("privateNetworkUuid"),
-                        doSettings: example.argument("privateNetworkUuid"),
-                        backupRestore: example.argument("privateNetworkUuid")
-                    )
+            try await client.databases.createCluster(
+                options: DatabasesMethods.DatabasesCreateClusterOptions(
+                    name: "backend",
+                    engine: example.argument("engine"),
+                    numNodes: 2,
+                    size: "db-s-2vcpu-4gb",
+                    region: "nyc3",
+                    version: "14",
+                    privateNetworkUuid: example.argument("privateNetworkUuid"),
+                    tags: ["production"],
+                    uiConnection: example.argument("privateNetworkUuid"),
+                    schemaRegistryConnection: example.argument("privateNetworkUuid"),
+                    connection: example.argument("privateNetworkUuid"),
+                    privateConnection: example.argument("privateNetworkUuid"),
+                    standbyConnection: example.argument("privateNetworkUuid"),
+                    standbyPrivateConnection: example.argument("privateNetworkUuid"),
+                    maintenanceWindow: example.argument("privateNetworkUuid"),
+                    projectId: example.argument("privateNetworkUuid"),
+                    rules: example.argument("privateNetworkUuid"),
+                    storageSizeMib: 61440,
+                    autoscale: example.argument("privateNetworkUuid"),
+                    doSettings: example.argument("privateNetworkUuid"),
+                    backupRestore: example.argument("privateNetworkUuid")
                 )
+            )
         }
     }
 }

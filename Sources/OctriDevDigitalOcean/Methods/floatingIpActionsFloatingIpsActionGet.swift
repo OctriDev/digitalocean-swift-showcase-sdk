@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FloatingIpActionsMethods {
+public extension FloatingIpActionsMethods {
     /// To retrieve the status of a floating IP action, send a GET request to
     /// `/v2/floating_ips/$FLOATING_IP/actions/$ACTION_ID`.
     ///
@@ -15,7 +15,7 @@ extension FloatingIpActionsMethods {
     ///   - floatingIp: A floating IP address.
     ///   - actionId: A unique numeric ID that can be used to identify and reference
     ///     an action.
-    public static func floatingIpsActionGet(
+    static func floatingIpsActionGet(
         config: ClientConfig,
         floatingIp: String,
         actionId: Int,
@@ -29,7 +29,7 @@ extension FloatingIpActionsMethods {
                 "/v2/floating_ips/",
                 sdkPathParameter("floating_ip", floatingIp),
                 "/actions/",
-                sdkPathParameter("action_id", actionId)
+                sdkPathParameter("action_id", actionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension FloatingIpActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

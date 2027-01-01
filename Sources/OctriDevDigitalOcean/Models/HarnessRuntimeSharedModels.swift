@@ -40,13 +40,13 @@ public struct Permissions: Codable, Sendable {
     }
 }
 
-extension Permissions {
-    public init(from decoder: Decoder) throws {
+public extension Permissions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultAction = try container.sdkDecodeIfPresent(.defaultAction)
-        self.rules = try container.sdkDecodeIfPresent(.rules)
-        self.filesystem = try container.sdkDecodeIfPresent(.filesystem)
-        self.network = try container.sdkDecodeIfPresent(.network)
+        defaultAction = try container.sdkDecodeIfPresent(.defaultAction)
+        rules = try container.sdkDecodeIfPresent(.rules)
+        filesystem = try container.sdkDecodeIfPresent(.filesystem)
+        network = try container.sdkDecodeIfPresent(.network)
     }
 }
 
@@ -85,17 +85,17 @@ public struct InsightsOptIn: Codable, Sendable {
     }
 }
 
-extension InsightsOptIn {
-    public init(from decoder: Decoder) throws {
+public extension InsightsOptIn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.logs = try container.sdkDecodeIfPresent(.logs)
-        self.traces = try container.sdkDecodeIfPresent(.traces)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        logs = try container.sdkDecodeIfPresent(.logs)
+        traces = try container.sdkDecodeIfPresent(.traces)
     }
 }
 
-extension InsightsOptIn {
-    public func encode(to encoder: Encoder) throws {
+public extension InsightsOptIn {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metrics, forKey: .metrics)
         try container.encodeIfPresent(logs, forKey: .logs)
@@ -132,13 +132,13 @@ public struct CronConfig: Codable, Sendable {
     }
 }
 
-extension CronConfig {
-    public init(from decoder: Decoder) throws {
+public extension CronConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cronExpr = try container.sdkDecodeIfPresent(.cronExpr)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-        self.nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
-        if let value = self.nextRunAt {
+        cronExpr = try container.sdkDecodeIfPresent(.cronExpr)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
+        if let value = nextRunAt {
             try sdkValidateDateTime("next_run_at", sdkWireString(value))
         }
     }
@@ -160,10 +160,10 @@ public struct SlackOutputWrite: Codable, Sendable {
     }
 }
 
-extension SlackOutputWrite {
-    public init(from decoder: Decoder) throws {
+public extension SlackOutputWrite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.webhookUrl = try container.sdkDecodeRequired(.webhookUrl)
+        webhookUrl = try container.sdkDecodeRequired(.webhookUrl)
     }
 }
 

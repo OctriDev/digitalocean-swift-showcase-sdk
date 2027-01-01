@@ -19,7 +19,7 @@ public final class FloatingIpsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpList {
-        return try await FloatingIpsMethods.floatingIpsList(
+        try await FloatingIpsMethods.floatingIpsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -40,7 +40,7 @@ public final class FloatingIpsNamespace: Sendable {
         body: FloatingIpCreate,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpCreated {
-        return try await FloatingIpsMethods.floatingIpsCreate(
+        try await FloatingIpsMethods.floatingIpsCreate(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -49,7 +49,7 @@ public final class FloatingIpsNamespace: Sendable {
 
     /// To show information about a floating IP, send a GET request to `/v2/floating_ips/$FLOATING_IP_ADDR`.
     public func get(floatingIp: String, requestOptions: RequestOptions? = nil) async throws -> FloatingIpResponse {
-        return try await FloatingIpsMethods.floatingIpsGet(
+        try await FloatingIpsMethods.floatingIpsGet(
             config: config,
             floatingIp: floatingIp,
             requestOptions: requestOptions
@@ -61,7 +61,7 @@ public final class FloatingIpsNamespace: Sendable {
     /// response. This indicates that the request was processed successfully.
     @discardableResult
     public func delete(floatingIp: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await FloatingIpsMethods.floatingIpsDelete(
+        try await FloatingIpsMethods.floatingIpsDelete(
             config: config,
             floatingIp: floatingIp,
             requestOptions: requestOptions

@@ -16,9 +16,9 @@ public struct AddonsGet: Codable, Sendable, SdkResource {
     }
 }
 
-extension AddonsGet {
-    public init(from decoder: Decoder) throws {
+public extension AddonsGet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
+        resource = try container.sdkDecodeIfPresent(.resource)
     }
 }

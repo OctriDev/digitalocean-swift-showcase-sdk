@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list the scenarios inside a Common Scenario & Goal Library entry without creating a team-owned scenario set,
     /// send a GET request to `/v2/gen-ai/scenario_library/{library_scenario_uuid}/scenarios`.
     ///
@@ -24,7 +24,7 @@ extension AgentPlatformApiMethods {
     ///     SCENARIO_SORT_FIELD_DESCRIPTION: Sort by scenario description
     ///     (case-insensitive).
     ///   - sortDirection: Sort direction. Defaults to ascending when unspecified.
-    public static func genaiListScenarioLibraryScenarios(
+    static func genaiListScenarioLibraryScenarios(
         config: ClientConfig,
         libraryScenarioUuid: String,
         page: Int? = nil,
@@ -39,7 +39,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/scenario_library/",
                 sdkPathParameter("library_scenario_uuid", libraryScenarioUuid),
-                "/scenarios"
+                "/scenarios",
             ].joined(),
             config: config,
             query: [
@@ -57,8 +57,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

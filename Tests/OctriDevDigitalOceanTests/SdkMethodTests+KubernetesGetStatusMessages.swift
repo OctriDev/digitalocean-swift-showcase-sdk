@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_get_status_messages")
         let actual = try await client.kubernetes.getStatusMessages(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    since: example.argument("since")
-                )
+            clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+            since: example.argument("since")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_get_status_messages", "401")
         await example.expectError(401) {
-        try await client.kubernetes.getStatusMessages(
-                    clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
-                    since: example.argument("since")
-                )
+            try await client.kubernetes.getStatusMessages(
+                clusterId: "bd5f5959-5e1e-4205-a714-a914373942af",
+                since: example.argument("since")
+            )
         }
     }
 }

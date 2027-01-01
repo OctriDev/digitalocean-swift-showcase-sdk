@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_autoscale")
         _ = try await client.databases.updateAutoscale(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    storage: example.argument("storage")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            storage: example.argument("storage")
+        )
     }
 
     func testDatabasesUpdateAutoscale401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_autoscale", "401")
         await example.expectError(401) {
-        try await client.databases.updateAutoscale(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    storage: example.argument("storage")
-                )
+            try await client.databases.updateAutoscale(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                storage: example.argument("storage")
+            )
         }
     }
 }

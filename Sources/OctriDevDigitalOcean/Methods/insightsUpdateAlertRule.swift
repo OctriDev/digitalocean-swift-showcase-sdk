@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// This PUT endpoint uses merge semantics. To update an alert rule, send a request to
     /// `/v2/insights/alert-rules/{id}` with a full `spec`. Omit `notification_channels` to keep existing bindings. Omit
     /// `status` or `re_alert_duration` to keep those existing values.
@@ -20,7 +20,7 @@ extension InsightsMethods {
     ///     explicit empty list is rejected.
     ///   - status: Desired alert rule status. Allowed values: -
     ///     `ALERT_RULE_STATUS_ACTIVE` = active - `ALERT_RULE_STATUS_PAUSED` = paused
-    public static func insightsUpdateAlertRule(
+    static func insightsUpdateAlertRule(
         config: ClientConfig,
         id: String,
         spec: AlertRuleSpec,
@@ -46,7 +46,7 @@ extension InsightsMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension InsightsMethods {
     ///
     /// - Parameters:
     ///   - id: A unique identifier for an alert rule.
-    public static func insightsDeleteAlertRule(
+    static func insightsDeleteAlertRule(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,7 @@ extension InsightsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -88,7 +88,7 @@ struct InsightsUpdateAlertRuleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.spec, forKey: SdkCodingKey("spec"))
-        try keyedContainer.encodeIfPresent(self.status, forKey: SdkCodingKey("status"))
+        try keyedContainer.encode(spec, forKey: SdkCodingKey("spec"))
+        try keyedContainer.encodeIfPresent(status, forKey: SdkCodingKey("status"))
     }
 }

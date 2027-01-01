@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// List alerts associated to the app and any components. This includes configuration information about the alerts
     /// including emails, slack webhooks, and triggering events or conditions.
-    public func listAlerts(
+    func listAlerts(
         appId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsListAlertsResponse {
-        return try await AppsMethods.appsListAlerts(config: config, appId: appId, requestOptions: requestOptions)
+        try await AppsMethods.appsListAlerts(config: config, appId: appId, requestOptions: requestOptions)
     }
 
     /// Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
@@ -23,14 +23,14 @@ extension AppsNamespace {
     ///
     /// Updates the emails and slack webhook destinations for app alerts. Emails must be associated to a user with
     /// access to the app.
-    public func assignAlertDestinations(
+    func assignAlertDestinations(
         appId: String,
         alertId: String,
         emails: [AppAlertEmail]? = nil,
         slackWebhooks: [AppAlertSlackWebhook]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsAlertResponse {
-        return try await AppsMethods.appsAssignAlertDestinations(
+        try await AppsMethods.appsAssignAlertDestinations(
             config: config,
             appId: appId,
             alertId: alertId,

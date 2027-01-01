@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testHarnessDeleteTrigger() async throws {
         let client = try mockClient()
         _ = try await client.harnessRuntime.harnessDeleteTrigger(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
-                )
+            triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
+        )
     }
 
     func testHarnessDeleteTrigger401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_delete_trigger", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessDeleteTrigger(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
-                )
+            try await client.harnessRuntime.harnessDeleteTrigger(
+                triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
+            )
         }
     }
 }

@@ -9,14 +9,14 @@ import Foundation
 
 public enum VectorDatabasesMethods {}
 
-extension VectorDatabasesMethods {
+public extension VectorDatabasesMethods {
     /// Lists vector databases provisioned on your account. Use `page` and `per_page` to paginate the results. The
     /// response includes the `vector_dbs` array and the overall count in `total`.
     ///
     /// To list all of the vector databases on your account, send a GET request to `/v2/vector-databases`. Use the
     /// `page` and `per_page` query parameters to paginate the results. The response body contains a `vector_dbs` array
     /// of vector database objects and a `total` field with the overall count.
-    public static func vectorDatabasesList(
+    static func vectorDatabasesList(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -38,8 +38,9 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -53,7 +54,7 @@ extension VectorDatabasesMethods {
     ///   - region: Required. Region slug where the database will be provisioned.
     ///   - size: Required. Resource tier: small, medium, or large.
     ///   - tags: A set of arbitrary tags to organize your vector database
-    public static func vectorDatabasesCreate(
+    static func vectorDatabasesCreate(
         config: ClientConfig,
         name: String? = nil,
         projectId: String? = nil,
@@ -83,7 +84,7 @@ extension VectorDatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -99,10 +100,10 @@ struct VectorDatabasesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
     }
 }

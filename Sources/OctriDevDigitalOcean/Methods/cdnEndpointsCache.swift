@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CdnEndpointsMethods {
+public extension CdnEndpointsMethods {
     /// To purge cached content from a CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID/cache`.
     /// The body of the request should include a `files` attribute containing a list of cached file paths to be purged.
     /// A path may be for a single file or may contain a wildcard (`*`) to recursively purge all files under a
@@ -20,7 +20,7 @@ extension CdnEndpointsMethods {
     ///   - cdnId: A unique identifier for a CDN endpoint.
     ///   - files: An array of strings containing the path to the content to be purged
     ///     from the CDN cache.
-    public static func cdnPurgeCache(
+    static func cdnPurgeCache(
         config: ClientConfig,
         cdnId: String,
         files: [String],
@@ -43,7 +43,7 @@ extension CdnEndpointsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -55,6 +55,6 @@ struct CdnPurgeCacheRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encode(files, forKey: SdkCodingKey("files"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
     /// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
     /// `pagination.limit` defaults to 100 and must be between 1 and 1000. Results are ordered by `startTime` descending
@@ -25,7 +25,7 @@ extension InsightsMethods {
     ///   - orderBy: Sort clauses applied to the result set. Defaults to `startTime`
     ///     descending when omitted.
     ///   - pagination: Limits the number of spans returned.
-    public static func insightsPostSpansSearch(
+    static func insightsPostSpansSearch(
         config: ClientConfig,
         region: String,
         timeRange: SpansTimeRange,
@@ -56,7 +56,7 @@ extension InsightsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,9 +71,9 @@ struct InsightsPostSpansSearchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.timeRange, forKey: SdkCodingKey("timeRange"))
-        try keyedContainer.encodeIfPresent(self.filter, forKey: SdkCodingKey("filter"))
-        try keyedContainer.encodeIfPresent(self.orderBy, forKey: SdkCodingKey("orderBy"))
-        try keyedContainer.encodeIfPresent(self.pagination, forKey: SdkCodingKey("pagination"))
+        try keyedContainer.encode(timeRange, forKey: SdkCodingKey("timeRange"))
+        try keyedContainer.encodeIfPresent(filter, forKey: SdkCodingKey("filter"))
+        try keyedContainer.encodeIfPresent(orderBy, forKey: SdkCodingKey("orderBy"))
+        try keyedContainer.encodeIfPresent(pagination, forKey: SdkCodingKey("pagination"))
     }
 }

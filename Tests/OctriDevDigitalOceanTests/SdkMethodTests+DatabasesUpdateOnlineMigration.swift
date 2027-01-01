@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_onlineMigration")
         let actual = try await client.databases.updateOnlineMigration(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    source: example.argument("source"),
-                    disableSsl: false,
-                    ignoreDbs: ["db0", "db1"]
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            source: example.argument("source"),
+            disableSsl: false,
+            ignoreDbs: ["db0", "db1"]
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_onlineMigration", "401")
         await example.expectError(401) {
-        try await client.databases.updateOnlineMigration(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    source: example.argument("source"),
-                    disableSsl: false,
-                    ignoreDbs: ["db0", "db1"]
-                )
+            try await client.databases.updateOnlineMigration(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                source: example.argument("source"),
+                disableSsl: false,
+                ignoreDbs: ["db0", "db1"]
+            )
         }
     }
 }

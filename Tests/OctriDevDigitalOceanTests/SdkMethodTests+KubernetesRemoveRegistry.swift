@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_remove_registry")
         _ = try await client.kubernetes.removeRegistry(
-                    clusterUuids: example.argument("clusterUuids")
-                )
+            clusterUuids: example.argument("clusterUuids")
+        )
     }
 
     func testKubernetesRemoveRegistry401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_remove_registry", "401")
         await example.expectError(401) {
-        try await client.kubernetes.removeRegistry(
-                    clusterUuids: example.argument("clusterUuids")
-                )
+            try await client.kubernetes.removeRegistry(
+                clusterUuids: example.argument("clusterUuids")
+            )
         }
     }
 }

@@ -22,11 +22,11 @@ public struct AllCheckpoints: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllCheckpoints {
-    public init(from decoder: Decoder) throws {
+public extension AllCheckpoints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.checkpoints = try container.sdkDecodeIfPresent(.checkpoints)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        checkpoints = try container.sdkDecodeIfPresent(.checkpoints)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

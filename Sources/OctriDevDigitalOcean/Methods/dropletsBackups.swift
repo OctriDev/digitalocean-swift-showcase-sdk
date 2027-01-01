@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To retrieve any backups associated with a Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/backups`. You
     /// will get back a JSON object that has a `backups` key. This will be set to an array of backup objects, each of
     /// which contain the standard Droplet backup attributes.
@@ -16,7 +16,7 @@ extension DropletsMethods {
     ///   - dropletId: A unique identifier for a Droplet instance.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func dropletsListBackups(
+    static func dropletsListBackups(
         config: ClientConfig,
         dropletId: Int,
         perPage: Int? = nil,
@@ -25,11 +25,11 @@ extension DropletsMethods {
     ) async throws -> AllDropletBackups {
         try validateRange("droplet_id", Double(dropletId), min: 1)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -49,8 +49,9 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletsGetBackupPolicy(
+    static func dropletsGetBackupPolicy(
         config: ClientConfig,
         dropletId: Int,
         requestOptions: RequestOptions? = nil
@@ -78,7 +79,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

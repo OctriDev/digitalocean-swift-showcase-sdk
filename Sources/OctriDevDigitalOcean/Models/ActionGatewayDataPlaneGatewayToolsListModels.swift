@@ -28,12 +28,12 @@ public struct ListSessionToolsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListSessionToolsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListSessionToolsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        version = try container.sdkDecodeIfPresent(.version)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -105,18 +105,18 @@ public struct SessionTool: Codable, Sendable {
     }
 }
 
-extension SessionTool {
-    public init(from decoder: Decoder) throws {
+public extension SessionTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.title = try container.sdkDecodeIfPresent(.title)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.annotations = try container.sdkDecodeIfPresent(.annotations)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.parallelizable = try container.sdkDecodeIfPresent(.parallelizable)
-        self.streamingSafe = try container.sdkDecodeIfPresent(.streamingSafe)
+        name = try container.sdkDecodeIfPresent(.name)
+        title = try container.sdkDecodeIfPresent(.title)
+        description = try container.sdkDecodeIfPresent(.description)
+        inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        annotations = try container.sdkDecodeIfPresent(.annotations)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        version = try container.sdkDecodeIfPresent(.version)
+        parallelizable = try container.sdkDecodeIfPresent(.parallelizable)
+        streamingSafe = try container.sdkDecodeIfPresent(.streamingSafe)
     }
 }

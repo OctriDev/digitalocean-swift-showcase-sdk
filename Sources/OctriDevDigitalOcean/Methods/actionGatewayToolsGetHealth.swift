@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns availability and latency for one catalog tool over the requested window, optionally with a history
     /// series. Metrics are aggregated across all customers; request volumes are not reported. Returns 404 when
     /// `tool_slug` is not a catalog tool.
@@ -22,7 +22,7 @@ extension ActionGatewayMethods {
     ///     - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty days; history points are 24 hours.
     ///   - includeHistory: Additionally returns the window split into
     ///     resolution-aligned points (the history field below).
-    public static func toolsGetHealth(
+    static func toolsGetHealth(
         config: ClientConfig,
         toolSlug: String,
         window: ToolsListHealthWindow? = nil,
@@ -46,15 +46,16 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
     /// Returns the active catalog providers with at least one released tool, sorted by display name, with the
     /// credential kinds each accepts and the parameters a connection or team credential needs. Your team's MCP servers
     /// are listed separately under `/v2/action-gateway/mcp-servers`.
-    public static func toolsListProviders(
+    static func toolsListProviders(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProvidersResponse {

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LoadBalancersMethods {
+public extension LoadBalancersMethods {
     /// To assign a Droplet to a load balancer instance, send a POST request to
     /// `/v2/load_balancers/$LOAD_BALANCER_ID/droplets`. In the body of the request, there should be a `droplet_ids`
     /// attribute containing a list of Droplet IDs. Individual Droplets can not be added to a load balancer configured
@@ -19,7 +19,7 @@ extension LoadBalancersMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - dropletIds: An array containing the IDs of the Droplets assigned to the
     ///     load balancer.
-    public static func loadBalancersAddDroplets(
+    static func loadBalancersAddDroplets(
         config: ClientConfig,
         lbId: String,
         dropletIds: [Int],
@@ -40,7 +40,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -56,7 +56,7 @@ extension LoadBalancersMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - dropletIds: An array containing the IDs of the Droplets assigned to the
     ///     load balancer.
-    public static func loadBalancersRemoveDroplets(
+    static func loadBalancersRemoveDroplets(
         config: ClientConfig,
         lbId: String,
         dropletIds: [Int],
@@ -77,7 +77,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -89,7 +89,7 @@ struct LoadBalancersAddDropletsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.dropletIds, forKey: SdkCodingKey("droplet_ids"))
+        try keyedContainer.encode(dropletIds, forKey: SdkCodingKey("droplet_ids"))
     }
 }
 
@@ -98,6 +98,6 @@ struct LoadBalancersRemoveDropletsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.dropletIds, forKey: SdkCodingKey("droplet_ids"))
+        try keyedContainer.encode(dropletIds, forKey: SdkCodingKey("droplet_ids"))
     }
 }

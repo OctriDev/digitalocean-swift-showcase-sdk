@@ -31,12 +31,12 @@ public struct StickySessions: Codable, Sendable {
     }
 }
 
-extension StickySessions {
-    public init(from decoder: Decoder) throws {
+public extension StickySessions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.cookieName = try container.sdkDecodeIfPresent(.cookieName)
-        self.cookieTtlSeconds = try container.sdkDecodeIfPresent(.cookieTtlSeconds)
+        type = try container.sdkDecodeIfPresent(.type)
+        cookieName = try container.sdkDecodeIfPresent(.cookieName)
+        cookieTtlSeconds = try container.sdkDecodeIfPresent(.cookieTtlSeconds)
     }
 }
 
@@ -54,10 +54,10 @@ public struct LoadBalancerDropletIds: Codable, Sendable {
     }
 }
 
-extension LoadBalancerDropletIds {
-    public init(from decoder: Decoder) throws {
+public extension LoadBalancerDropletIds {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
     }
 }
 
@@ -76,10 +76,10 @@ public struct GlbSettingsCdn: Codable, Sendable {
     }
 }
 
-extension GlbSettingsCdn {
-    public init(from decoder: Decoder) throws {
+public extension GlbSettingsCdn {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
+        isEnabled = try container.sdkDecodeIfPresent(.isEnabled)
     }
 }
 
@@ -268,47 +268,47 @@ public struct LoadBalancerBase: Codable, Sendable {
     }
 }
 
-extension LoadBalancerBase {
-    public init(from decoder: Decoder) throws {
+public extension LoadBalancerBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.forwardingRules = try container.sdkDecodeRequired(.forwardingRules)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.ipv6 = try container.sdkDecodeIfPresent(.ipv6)
-        self.sizeUnit = try container.sdkDecodeIfPresent(.sizeUnit)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.algorithm = try container.sdkDecodeIfPresent(.algorithm)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.healthCheck = try container.sdkDecodeIfPresent(.healthCheck)
-        self.stickySessions = try container.sdkDecodeIfPresent(.stickySessions)
-        self.redirectHttpToHttps = try container.sdkDecodeIfPresent(.redirectHttpToHttps)
-        self.enableProxyProtocol = try container.sdkDecodeIfPresent(.enableProxyProtocol)
-        self.enableBackendKeepalive = try container.sdkDecodeIfPresent(.enableBackendKeepalive)
-        self.httpIdleTimeoutSeconds = try container.sdkDecodeIfPresent(.httpIdleTimeoutSeconds)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.disableLetsEncryptDnsRecords = try container.sdkDecodeIfPresent(.disableLetsEncryptDnsRecords)
-        self.firewall = try container.sdkDecodeIfPresent(.firewall)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.networkStack = try container.sdkDecodeIfPresent(.networkStack)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.domains = try container.sdkDecodeIfPresent(.domains)
-        self.glbSettings = try container.sdkDecodeIfPresent(.glbSettings)
-        self.targetLoadBalancerIds = try container.sdkDecodeIfPresent(.targetLoadBalancerIds)
-        self.tlsCipherPolicy = try container.sdkDecodeIfPresent(.tlsCipherPolicy)
+        forwardingRules = try container.sdkDecodeRequired(.forwardingRules)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        ipv6 = try container.sdkDecodeIfPresent(.ipv6)
+        sizeUnit = try container.sdkDecodeIfPresent(.sizeUnit)
+        size = try container.sdkDecodeIfPresent(.size)
+        algorithm = try container.sdkDecodeIfPresent(.algorithm)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        healthCheck = try container.sdkDecodeIfPresent(.healthCheck)
+        stickySessions = try container.sdkDecodeIfPresent(.stickySessions)
+        redirectHttpToHttps = try container.sdkDecodeIfPresent(.redirectHttpToHttps)
+        enableProxyProtocol = try container.sdkDecodeIfPresent(.enableProxyProtocol)
+        enableBackendKeepalive = try container.sdkDecodeIfPresent(.enableBackendKeepalive)
+        httpIdleTimeoutSeconds = try container.sdkDecodeIfPresent(.httpIdleTimeoutSeconds)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        disableLetsEncryptDnsRecords = try container.sdkDecodeIfPresent(.disableLetsEncryptDnsRecords)
+        firewall = try container.sdkDecodeIfPresent(.firewall)
+        network = try container.sdkDecodeIfPresent(.network)
+        networkStack = try container.sdkDecodeIfPresent(.networkStack)
+        type = try container.sdkDecodeIfPresent(.type)
+        domains = try container.sdkDecodeIfPresent(.domains)
+        glbSettings = try container.sdkDecodeIfPresent(.glbSettings)
+        targetLoadBalancerIds = try container.sdkDecodeIfPresent(.targetLoadBalancerIds)
+        tlsCipherPolicy = try container.sdkDecodeIfPresent(.tlsCipherPolicy)
         try sdkValidateConstraints()
     }
 }
 
 extension LoadBalancerBase {
     func sdkValidateConstraints() throws {
-            try validateItems("forwarding_rules", self.forwardingRules, min: 1, max: nil)
-        if let value = self.id {
+        try validateItems("forwarding_rules", forwardingRules, min: 1, max: nil)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.sizeUnit {
+        if let value = sizeUnit {
             try validateRange(
                 "size_unit",
                 Double(value),
@@ -319,10 +319,10 @@ extension LoadBalancerBase {
                 multipleOf: nil
             )
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.httpIdleTimeoutSeconds {
+        if let value = httpIdleTimeoutSeconds {
             try validateRange(
                 "http_idle_timeout_seconds",
                 Double(value),
@@ -333,10 +333,10 @@ extension LoadBalancerBase {
                 multipleOf: nil
             )
         }
-        if let value = self.vpcUuid {
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.subnetUuid {
+        if let value = subnetUuid {
             try sdkValidateUuid("subnet_uuid", value)
         }
     }
@@ -394,14 +394,14 @@ public struct ForwardingRule: Codable, Sendable {
     }
 }
 
-extension ForwardingRule {
-    public init(from decoder: Decoder) throws {
+public extension ForwardingRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.entryProtocol = try container.sdkDecodeRequired(.entryProtocol)
-        self.entryPort = try container.sdkDecodeRequired(.entryPort)
-        self.targetProtocol = try container.sdkDecodeRequired(.targetProtocol)
-        self.targetPort = try container.sdkDecodeRequired(.targetPort)
-        self.certificateId = try container.sdkDecodeIfPresent(.certificateId)
-        self.tlsPassthrough = try container.sdkDecodeIfPresent(.tlsPassthrough)
+        entryProtocol = try container.sdkDecodeRequired(.entryProtocol)
+        entryPort = try container.sdkDecodeRequired(.entryPort)
+        targetProtocol = try container.sdkDecodeRequired(.targetProtocol)
+        targetPort = try container.sdkDecodeRequired(.targetPort)
+        certificateId = try container.sdkDecodeIfPresent(.certificateId)
+        tlsPassthrough = try container.sdkDecodeIfPresent(.tlsPassthrough)
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiCreateSimulationRunOptions: Codable, Sendable {
+public extension AgentPlatformApiMethods {
+    struct GenaiCreateSimulationRunOptions: Codable, Sendable {
         public var agentConfig: ApiCandidateAgentConfig?
         public var evaluationConfig: ApiSimulationEvaluationConfig?
         public var explorationBudget: Int?
@@ -67,7 +67,7 @@ extension AgentPlatformApiMethods {
     ///     temperature and max_tokens.
     ///   - userSimulatorModelUuid: Optional model override for the user simulator.
     ///     Platform default when unset.
-    public static func genaiCreateSimulationRun(
+    static func genaiCreateSimulationRun(
         config: ClientConfig,
         options: GenaiCreateSimulationRunOptions,
         requestOptions: RequestOptions? = nil
@@ -87,7 +87,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -107,29 +107,29 @@ struct GenaiCreateSimulationRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentConfig, forKey: SdkCodingKey("agent_config"))
-        try keyedContainer.encodeIfPresent(self.evaluationConfig, forKey: SdkCodingKey("evaluation_config"))
-        try keyedContainer.encodeIfPresent(self.explorationBudget, forKey: SdkCodingKey("exploration_budget"))
-        try keyedContainer.encodeIfPresent(self.judgeModelUuid, forKey: SdkCodingKey("judge_model_uuid"))
-        try keyedContainer.encodeIfPresent(self.maxTurns, forKey: SdkCodingKey("max_turns"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.scenarioSetUuid, forKey: SdkCodingKey("scenario_set_uuid"))
-        try keyedContainer.encodeIfPresent(self.userSimulatorConfig, forKey: SdkCodingKey("user_simulator_config"))
+        try keyedContainer.encodeIfPresent(agentConfig, forKey: SdkCodingKey("agent_config"))
+        try keyedContainer.encodeIfPresent(evaluationConfig, forKey: SdkCodingKey("evaluation_config"))
+        try keyedContainer.encodeIfPresent(explorationBudget, forKey: SdkCodingKey("exploration_budget"))
+        try keyedContainer.encodeIfPresent(judgeModelUuid, forKey: SdkCodingKey("judge_model_uuid"))
+        try keyedContainer.encodeIfPresent(maxTurns, forKey: SdkCodingKey("max_turns"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(scenarioSetUuid, forKey: SdkCodingKey("scenario_set_uuid"))
+        try keyedContainer.encodeIfPresent(userSimulatorConfig, forKey: SdkCodingKey("user_simulator_config"))
         try keyedContainer.encodeIfPresent(
-            self.userSimulatorModelUuid,
+            userSimulatorModelUuid,
             forKey: SdkCodingKey("user_simulator_model_uuid")
         )
     }
 
     init(options: AgentPlatformApiMethods.GenaiCreateSimulationRunOptions) {
-        self.agentConfig = options.agentConfig
-        self.evaluationConfig = options.evaluationConfig
-        self.explorationBudget = options.explorationBudget
-        self.judgeModelUuid = options.judgeModelUuid
-        self.maxTurns = options.maxTurns
-        self.name = options.name
-        self.scenarioSetUuid = options.scenarioSetUuid
-        self.userSimulatorConfig = options.userSimulatorConfig
-        self.userSimulatorModelUuid = options.userSimulatorModelUuid
+        agentConfig = options.agentConfig
+        evaluationConfig = options.evaluationConfig
+        explorationBudget = options.explorationBudget
+        judgeModelUuid = options.judgeModelUuid
+        maxTurns = options.maxTurns
+        name = options.name
+        scenarioSetUuid = options.scenarioSetUuid
+        userSimulatorConfig = options.userSimulatorConfig
+        userSimulatorModelUuid = options.userSimulatorModelUuid
     }
 }

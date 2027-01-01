@@ -18,11 +18,11 @@ public struct UpdateTemplateRequest: Codable, Sendable {
     }
 }
 
-extension UpdateTemplateRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTemplateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sourceOciRef = try container.sdkDecodeIfPresent(.sourceOciRef)
-        self.baseTemplate = try container.sdkDecodeIfPresent(.baseTemplate)
+        sourceOciRef = try container.sdkDecodeIfPresent(.sourceOciRef)
+        baseTemplate = try container.sdkDecodeIfPresent(.baseTemplate)
     }
 }
 
@@ -85,21 +85,21 @@ public struct UpdateTriggerRequest: Codable, Sendable {
     }
 }
 
-extension UpdateTriggerRequest {
-    public init(from decoder: Decoder) throws {
+public extension UpdateTriggerRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.promptTemplate = try container.sdkDecodeIfPresent(.promptTemplate)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.sessionTemplate = try container.sdkDecodeIfPresent(.sessionTemplate)
-        self.boundSessionId = try container.sdkDecodeIfPresent(.boundSessionId)
-        self.cron = try container.sdkDecodeIfPresent(.cron)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        promptTemplate = try container.sdkDecodeIfPresent(.promptTemplate)
+        output = try container.sdkDecodeIfPresent(.output)
+        sessionTemplate = try container.sdkDecodeIfPresent(.sessionTemplate)
+        boundSessionId = try container.sdkDecodeIfPresent(.boundSessionId)
+        cron = try container.sdkDecodeIfPresent(.cron)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 64)
             try sdkValidatePattern("name", value, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
         }
-        if let value = self.boundSessionId {
+        if let value = boundSessionId {
             try sdkValidateUuid("bound_session_id", value)
         }
     }

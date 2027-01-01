@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tools_list_search_providers")
         let actual = try await client.actionGateway.toolsListSearchProviders(
-                    query: "search",
-                    pageSize: 20,
-                    pageToken: "ZXhhX3dlYl9zZWFyY2hAMQ"
-                )
+            query: "search",
+            pageSize: 20,
+            pageToken: "ZXhhX3dlYl9zZWFyY2hAMQ"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("tools_list_search_providers", "400")
         await example.expectError(400) {
-        try await client.actionGateway.toolsListSearchProviders(
-                    query: "search",
-                    pageSize: 20,
-                    pageToken: "ZXhhX3dlYl9zZWFyY2hAMQ"
-                )
+            try await client.actionGateway.toolsListSearchProviders(
+                query: "search",
+                pageSize: 20,
+                pageToken: "ZXhhX3dlYl9zZWFyY2hAMQ"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// ListTemplateBuilds returns build history for a template.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension HarnessRuntimeMethods {
     ///   - pageSize: Page size. Defaults to 50 when omitted or non-positive.
     ///   - pageToken: Optional pagination cursor (opaque). Empty starts from the
     ///     beginning.
-    public static func harnessListTemplateBuilds(
+    static func harnessListTemplateBuilds(
         config: ClientConfig,
         templateId: String,
         pageSize: Int? = nil,
@@ -40,8 +40,9 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension HarnessRuntimeMethods {
     ///   - pageSize: Page size. Defaults to 50 when omitted or non-positive.
     ///   - pageToken: Optional pagination cursor (opaque). Empty starts from the
     ///     beginning.
-    public static func harnessListTemplateBuildsPaginated(
+    static func harnessListTemplateBuildsPaginated(
         config: ClientConfig,
         templateId: String,
         pageSize: Int? = nil,
@@ -70,20 +71,20 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListTemplateBuildsPage: Sendable {
+    struct HarnessListTemplateBuildsPage: Sendable {
         public let data: ListTemplateBuildsResponse
         public let items: [SandboxTemplateBuild]
         public let hasMore: Bool
     }
 
-    public static func harnessListTemplateBuildsPages(
+    static func harnessListTemplateBuildsPages(
         config: ClientConfig,
         templateId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HarnessListTemplateBuildsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await harnessListTemplateBuilds(
@@ -94,13 +95,19 @@ extension HarnessRuntimeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.builds ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(
                     HarnessListTemplateBuildsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

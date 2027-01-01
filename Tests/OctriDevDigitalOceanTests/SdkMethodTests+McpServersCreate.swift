@@ -10,22 +10,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("mcpServers_create")
         let actual = try await client.actionGateway.mcpServersCreate(
-                    options: ActionGatewayMethods.McpServersCreateOptions(
-                        serverRef: "docs",
-                        endpoint: "https://mcp.example.com/mcp",
-                        transport: example.argument("transport"),
-                        credentialRefSource: example.argument("credentialRefSource"),
-                        description: "Internal documentation search.",
-                        credentialRef: example.argument("transport"),
-                        apiKey: "sk_live_example",
-                        oauthClientId: example.argument("transport"),
-                        oauthClientSecret: example.argument("transport"),
-                        oauthAuthorizeUrl: example.argument("transport"),
-                        oauthTokenUrl: example.argument("transport"),
-                        oauthScopes: example.argument("transport"),
-                        oauthAuthorizationTtlSeconds: example.argument("transport")
-                    )
-                )
+            options: ActionGatewayMethods.McpServersCreateOptions(
+                serverRef: "docs",
+                endpoint: "https://mcp.example.com/mcp",
+                transport: example.argument("transport"),
+                credentialRefSource: example.argument("credentialRefSource"),
+                description: "Internal documentation search.",
+                credentialRef: example.argument("transport"),
+                apiKey: "sk_live_example",
+                oauthClientId: example.argument("transport"),
+                oauthClientSecret: example.argument("transport"),
+                oauthAuthorizeUrl: example.argument("transport"),
+                oauthTokenUrl: example.argument("transport"),
+                oauthScopes: example.argument("transport"),
+                oauthAuthorizationTtlSeconds: example.argument("transport")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -33,23 +33,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("mcpServers_create", "400")
         await example.expectError(400) {
-        try await client.actionGateway.mcpServersCreate(
-                    options: ActionGatewayMethods.McpServersCreateOptions(
-                        serverRef: "docs",
-                        endpoint: "https://mcp.example.com/mcp",
-                        transport: example.argument("transport"),
-                        credentialRefSource: example.argument("credentialRefSource"),
-                        description: "Internal documentation search.",
-                        credentialRef: example.argument("transport"),
-                        apiKey: "sk_live_example",
-                        oauthClientId: example.argument("transport"),
-                        oauthClientSecret: example.argument("transport"),
-                        oauthAuthorizeUrl: example.argument("transport"),
-                        oauthTokenUrl: example.argument("transport"),
-                        oauthScopes: example.argument("transport"),
-                        oauthAuthorizationTtlSeconds: example.argument("transport")
-                    )
+            try await client.actionGateway.mcpServersCreate(
+                options: ActionGatewayMethods.McpServersCreateOptions(
+                    serverRef: "docs",
+                    endpoint: "https://mcp.example.com/mcp",
+                    transport: example.argument("transport"),
+                    credentialRefSource: example.argument("credentialRefSource"),
+                    description: "Internal documentation search.",
+                    credentialRef: example.argument("transport"),
+                    apiKey: "sk_live_example",
+                    oauthClientId: example.argument("transport"),
+                    oauthClientSecret: example.argument("transport"),
+                    oauthAuthorizeUrl: example.argument("transport"),
+                    oauthTokenUrl: example.argument("transport"),
+                    oauthScopes: example.argument("transport"),
+                    oauthAuthorizationTtlSeconds: example.argument("transport")
                 )
+            )
         }
     }
 }

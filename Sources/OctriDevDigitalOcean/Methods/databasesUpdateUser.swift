@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To update an existing database user, send a PUT request to `/v2/databases/$DATABASE_ID/users/$USERNAME` with the
     /// desired settings. **Note**: only `settings` can be updated via this type of request. If you wish to change the
     /// name of a user, you must recreate a new user. For PostgreSQL clusters, you can update
@@ -28,7 +28,7 @@ extension DatabasesMethods {
     ///     other engines, the request returns a 422. MongoDB user roles and database
     ///     access (`mongo_user_settings`) cannot be updated after creation; recreate
     ///     the user to change them.
-    public static func databasesUpdateUser(
+    static func databasesUpdateUser(
         config: ClientConfig,
         databaseClusterUuid: String,
         username: String,
@@ -45,7 +45,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/users/",
-                sdkPathParameter("username", username)
+                sdkPathParameter("username", username),
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,7 +58,7 @@ extension DatabasesMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,6 +70,6 @@ struct DatabasesUpdateUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.settings, forKey: SdkCodingKey("settings"))
+        try keyedContainer.encode(settings, forKey: SdkCodingKey("settings"))
     }
 }

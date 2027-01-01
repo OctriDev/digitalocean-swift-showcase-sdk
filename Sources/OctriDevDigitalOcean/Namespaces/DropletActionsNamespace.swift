@@ -22,7 +22,7 @@ public final class DropletActionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDropletActions {
-        return try await DropletActionsMethods.dropletActionsList(
+        try await DropletActionsMethods.dropletActionsList(
             config: config,
             dropletId: dropletId,
             perPage: perPage,
@@ -59,7 +59,7 @@ public final class DropletActionsNamespace: Sendable {
         body: DropletActionsPostRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DropletActionResponse {
-        return try await DropletActionsMethods.dropletActionsPost(
+        try await DropletActionsMethods.dropletActionsPost(
             config: config,
             dropletId: dropletId,
             body: body,
@@ -81,7 +81,7 @@ public final class DropletActionsNamespace: Sendable {
         body: DropletActionsPostByTagRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DropletActionsResponse {
-        return try await DropletActionsMethods.dropletActionsPostByTag(
+        try await DropletActionsMethods.dropletActionsPostByTag(
             config: config,
             tagName: tagName,
             body: body,
@@ -96,7 +96,7 @@ public final class DropletActionsNamespace: Sendable {
         actionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActionResponse {
-        return try await DropletActionsMethods.dropletActionsGet(
+        try await DropletActionsMethods.dropletActionsGet(
             config: config,
             dropletId: dropletId,
             actionId: actionId,

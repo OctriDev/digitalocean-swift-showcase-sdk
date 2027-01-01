@@ -26,7 +26,7 @@ public final class SnapshotsNamespace: Sendable {
         resourceType: SnapshotsListResourceType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SnapshotsResponse {
-        return try await SnapshotsMethods.snapshotsList(
+        try await SnapshotsMethods.snapshotsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -42,7 +42,7 @@ public final class SnapshotsNamespace: Sendable {
         snapshotId: SnapshotsGetSnapshotId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SnapshotsExisting {
-        return try await SnapshotsMethods.snapshotsGet(
+        try await SnapshotsMethods.snapshotsGet(
             config: config,
             snapshotId: snapshotId,
             requestOptions: requestOptions
@@ -57,7 +57,7 @@ public final class SnapshotsNamespace: Sendable {
         snapshotId: SnapshotsGetSnapshotId,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await SnapshotsMethods.snapshotsDelete(
+        try await SnapshotsMethods.snapshotsDelete(
             config: config,
             snapshotId: snapshotId,
             requestOptions: requestOptions

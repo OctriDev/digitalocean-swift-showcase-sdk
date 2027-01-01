@@ -75,22 +75,22 @@ public struct KubernetesNodePoolUpdateRequest: Codable, Sendable {
     }
 }
 
-extension KubernetesNodePoolUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesNodePoolUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.count = try container.sdkDecodeRequired(.count)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.labels = try container.sdkDecodeIfPresent(.labels)
-        self.taints = try container.sdkDecodeIfPresent(.taints)
-        self.autoScale = try container.sdkDecodeIfPresent(.autoScale)
-        self.minNodes = try container.sdkDecodeIfPresent(.minNodes)
-        self.maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
+        name = try container.sdkDecodeRequired(.name)
+        count = try container.sdkDecodeRequired(.count)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        labels = try container.sdkDecodeIfPresent(.labels)
+        taints = try container.sdkDecodeIfPresent(.taints)
+        autoScale = try container.sdkDecodeIfPresent(.autoScale)
+        minNodes = try container.sdkDecodeIfPresent(.minNodes)
+        maxNodes = try container.sdkDecodeIfPresent(.maxNodes)
     }
 }
 
-extension KubernetesNodePoolUpdateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension KubernetesNodePoolUpdateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(count, forKey: .count)

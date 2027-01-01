@@ -22,7 +22,7 @@ public final class Model1ClickApplicationsNamespace: Sendable {
         type: OneClicksListType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OneClicksAll {
-        return try await Model1ClickApplicationsMethods.oneClicksList(
+        try await Model1ClickApplicationsMethods.oneClicksList(
             config: config,
             type: type,
             requestOptions: requestOptions
@@ -38,7 +38,7 @@ public final class Model1ClickApplicationsNamespace: Sendable {
         clusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OneClicksCreateResponse {
-        return try await Model1ClickApplicationsMethods.oneClicksInstallKubernetes(
+        try await Model1ClickApplicationsMethods.oneClicksInstallKubernetes(
             config: config,
             addonSlugs: addonSlugs,
             clusterUuid: clusterUuid,

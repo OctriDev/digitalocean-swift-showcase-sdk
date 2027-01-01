@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_get_event_logs")
         let actual = try await client.apps.getEventLogs(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    eventId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    type: example.argument("type"),
-                    follow: true,
-                    podConnectionTimeout: "3m"
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            eventId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            type: example.argument("type"),
+            follow: true,
+            podConnectionTimeout: "3m"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_get_event_logs", "401")
         await example.expectError(401) {
-        try await client.apps.getEventLogs(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    eventId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    type: example.argument("type"),
-                    follow: true,
-                    podConnectionTimeout: "3m"
-                )
+            try await client.apps.getEventLogs(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                eventId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                type: example.argument("type"),
+                follow: true,
+                podConnectionTimeout: "3m"
+            )
         }
     }
 }

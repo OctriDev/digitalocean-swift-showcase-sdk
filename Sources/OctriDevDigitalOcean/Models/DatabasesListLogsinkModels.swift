@@ -16,9 +16,9 @@ public struct Logsinks: Codable, Sendable, SdkResource {
     }
 }
 
-extension Logsinks {
-    public init(from decoder: Decoder) throws {
+public extension Logsinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinks = try container.sdkDecodeIfPresent(.sinks)
+        sinks = try container.sdkDecodeIfPresent(.sinks)
     }
 }

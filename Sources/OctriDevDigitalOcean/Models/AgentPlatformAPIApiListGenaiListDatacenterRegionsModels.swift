@@ -18,9 +18,9 @@ public struct ApiListRegionsOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListRegionsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListRegionsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
+        regions = try container.sdkDecodeIfPresent(.regions)
     }
 }

@@ -22,11 +22,11 @@ public struct DoSettings: Codable, Sendable {
     }
 }
 
-extension DoSettings {
-    public init(from decoder: Decoder) throws {
+public extension DoSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceCnames = try container.sdkDecodeIfPresent(.serviceCnames)
-        if let value = self.serviceCnames {
+        serviceCnames = try container.sdkDecodeIfPresent(.serviceCnames)
+        if let value = serviceCnames {
             try validateItems("service_cnames", value, min: nil, max: 16)
         }
     }
@@ -46,9 +46,9 @@ public struct DoSettingsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DoSettingsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DoSettingsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.doSettings = try container.sdkDecodeRequired(.doSettings)
+        doSettings = try container.sdkDecodeRequired(.doSettings)
     }
 }

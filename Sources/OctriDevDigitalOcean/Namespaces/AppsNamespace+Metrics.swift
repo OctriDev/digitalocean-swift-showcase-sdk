@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// Retrieve daily bandwidth usage metrics for a single app.
-    public func getMetricsBandwidthDaily(
+    func getMetricsBandwidthDaily(
         appId: String,
         date: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppMetricsBandwidthUsage {
-        return try await AppsMethods.appsGetMetricsBandwidthDaily(
+        try await AppsMethods.appsGetMetricsBandwidthDaily(
             config: config,
             appId: appId,
             date: date,
@@ -23,12 +23,12 @@ extension AppsNamespace {
     }
 
     /// Retrieve daily bandwidth usage metrics for multiple apps.
-    public func listMetricsBandwidthDaily(
+    func listMetricsBandwidthDaily(
         appIds: [String],
         date: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppMetricsBandwidthUsage {
-        return try await AppsMethods.appsListMetricsBandwidthDaily(
+        try await AppsMethods.appsListMetricsBandwidthDaily(
             config: config,
             appIds: appIds,
             date: date,

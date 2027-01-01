@@ -35,13 +35,13 @@ public struct RotateSecretResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension RotateSecretResponse {
-    public init(from decoder: Decoder) throws {
+public extension RotateSecretResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
-        self.previousSecretExpiresAt = try container.sdkDecodeIfPresent(.previousSecretExpiresAt)
-        self.previousSecretRevoked = try container.sdkDecodeIfPresent(.previousSecretRevoked)
-        if let value = self.previousSecretExpiresAt {
+        webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
+        previousSecretExpiresAt = try container.sdkDecodeIfPresent(.previousSecretExpiresAt)
+        previousSecretRevoked = try container.sdkDecodeIfPresent(.previousSecretRevoked)
+        if let value = previousSecretExpiresAt {
             try sdkValidateDateTime("previous_secret_expires_at", sdkWireString(value))
         }
     }

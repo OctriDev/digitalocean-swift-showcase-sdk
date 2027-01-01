@@ -17,9 +17,9 @@ public struct VectordbGetVectorDBResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension VectordbGetVectorDBResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbGetVectorDBResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorDb = try container.sdkDecodeIfPresent(.vectorDb)
+        vectorDb = try container.sdkDecodeIfPresent(.vectorDb)
     }
 }

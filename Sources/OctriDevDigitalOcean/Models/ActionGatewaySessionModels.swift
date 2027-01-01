@@ -28,12 +28,12 @@ public struct SessionPolicyRulesItem: Codable, Sendable {
     }
 }
 
-extension SessionPolicyRulesItem {
-    public init(from decoder: Decoder) throws {
+public extension SessionPolicyRulesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        match = try container.sdkDecodeIfPresent(.match)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -51,10 +51,10 @@ public struct SessionTools: Codable, Sendable {
     }
 }
 
-extension SessionTools {
-    public init(from decoder: Decoder) throws {
+public extension SessionTools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.references = try container.sdkDecodeIfPresent(.references)
+        references = try container.sdkDecodeIfPresent(.references)
     }
 }
 
@@ -128,24 +128,24 @@ public struct SessionCreate: Codable, Sendable {
     }
 }
 
-extension SessionCreate {
-    public init(from decoder: Decoder) throws {
+public extension SessionCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.policy = try container.sdkDecodeIfPresent(.policy)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.insights = try container.sdkDecodeIfPresent(.insights)
-        if let value = self.actorId {
+        name = try container.sdkDecodeRequired(.name)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        policy = try container.sdkDecodeIfPresent(.policy)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        config = try container.sdkDecodeIfPresent(.config)
+        network = try container.sdkDecodeIfPresent(.network)
+        insights = try container.sdkDecodeIfPresent(.insights)
+        if let value = actorId {
             try sdkValidatePattern("actorId", value, #"^[A-Za-z0-9._-]{1,64}$"#)
         }
     }
 }
 
-extension SessionCreate {
-    public func encode(to encoder: Encoder) throws {
+public extension SessionCreate {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(actorId, forKey: .actorId)
@@ -177,11 +177,11 @@ public struct SessionPolicy: Codable, Sendable {
     }
 }
 
-extension SessionPolicy {
-    public init(from decoder: Decoder) throws {
+public extension SessionPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultAction = try container.sdkDecodeIfPresent(.defaultAction)
-        self.rules = try container.sdkDecodeIfPresent(.rules)
+        defaultAction = try container.sdkDecodeIfPresent(.defaultAction)
+        rules = try container.sdkDecodeIfPresent(.rules)
     }
 }
 
@@ -203,11 +203,11 @@ public struct SessionNetwork: Codable, Sendable {
     }
 }
 
-extension SessionNetwork {
-    public init(from decoder: Decoder) throws {
+public extension SessionNetwork {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        if let value = self.vpcUuid {
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        if let value = vpcUuid {
             try sdkValidateUuid("vpcUuid", value)
         }
     }
@@ -237,12 +237,12 @@ public struct SessionToolsReferencesItem: Codable, Sendable {
     }
 }
 
-extension SessionToolsReferencesItem {
-    public init(from decoder: Decoder) throws {
+public extension SessionToolsReferencesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        name = try container.sdkDecodeIfPresent(.name)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }
 
@@ -280,17 +280,17 @@ public struct SessionInsights: Codable, Sendable {
     }
 }
 
-extension SessionInsights {
-    public init(from decoder: Decoder) throws {
+public extension SessionInsights {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.logs = try container.sdkDecodeIfPresent(.logs)
-        self.traces = try container.sdkDecodeIfPresent(.traces)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        logs = try container.sdkDecodeIfPresent(.logs)
+        traces = try container.sdkDecodeIfPresent(.traces)
     }
 }
 
-extension SessionInsights {
-    public func encode(to encoder: Encoder) throws {
+public extension SessionInsights {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(metrics, forKey: .metrics)
         try container.encodeIfPresent(logs, forKey: .logs)
@@ -389,26 +389,26 @@ public struct Session: Codable, Sendable {
     }
 }
 
-extension Session {
-    public init(from decoder: Decoder) throws {
+public extension Session {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionUrn = try container.sdkDecodeIfPresent(.sessionUrn)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.policy = try container.sdkDecodeIfPresent(.policy)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.insights = try container.sdkDecodeIfPresent(.insights)
-        self.agentUrn = try container.sdkDecodeIfPresent(.agentUrn)
-        self.agentName = try container.sdkDecodeIfPresent(.agentName)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.owningUserId = try container.sdkDecodeIfPresent(.owningUserId)
-        if let value = self.createdAt {
+        sessionUrn = try container.sdkDecodeIfPresent(.sessionUrn)
+        name = try container.sdkDecodeIfPresent(.name)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        policy = try container.sdkDecodeIfPresent(.policy)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        config = try container.sdkDecodeIfPresent(.config)
+        network = try container.sdkDecodeIfPresent(.network)
+        insights = try container.sdkDecodeIfPresent(.insights)
+        agentUrn = try container.sdkDecodeIfPresent(.agentUrn)
+        agentName = try container.sdkDecodeIfPresent(.agentName)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        owningUserId = try container.sdkDecodeIfPresent(.owningUserId)
+        if let value = createdAt {
             try sdkValidateDateTime("createdAt", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updatedAt", sdkWireString(value))
         }
     }

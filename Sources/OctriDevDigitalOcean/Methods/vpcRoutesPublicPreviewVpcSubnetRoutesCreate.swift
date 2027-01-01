@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcRoutesPublicPreviewMethods {
+public extension VpcRoutesPublicPreviewMethods {
     /// To add a static route to a VPC subnet, send a POST request to `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes`.
     /// This route is additional to the routes the VPC already propagates to the subnet. The server assigns the route's
     /// `id` and `type`. Droplet targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value
@@ -20,7 +20,7 @@ extension VpcRoutesPublicPreviewMethods {
     ///   - targetUrns: The URNs of supported next-hop resources. Droplet targets must
     ///     use a numeric ID in the format `do:droplet:<id>`. VPC NAT Gateway targets
     ///     use a UUID in the format `do:nat_gateway:<uuid>`.
-    public static func vpcSubnetRoutesCreate(
+    static func vpcSubnetRoutesCreate(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -41,7 +41,7 @@ extension VpcRoutesPublicPreviewMethods {
                 sdkPathParameter("vpc_uuid", vpcUuid),
                 "/subnets/",
                 sdkPathParameter("subnet_uuid", subnetUuid),
-                "/routes"
+                "/routes",
             ].joined(),
             config: config,
             body: requestBody,
@@ -55,7 +55,7 @@ extension VpcRoutesPublicPreviewMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -68,7 +68,7 @@ struct VpcSubnetRoutesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.destinationCidr, forKey: SdkCodingKey("destination_cidr"))
-        try keyedContainer.encode(self.targetUrns, forKey: SdkCodingKey("target_urns"))
+        try keyedContainer.encode(destinationCidr, forKey: SdkCodingKey("destination_cidr"))
+        try keyedContainer.encode(targetUrns, forKey: SdkCodingKey("target_urns"))
     }
 }

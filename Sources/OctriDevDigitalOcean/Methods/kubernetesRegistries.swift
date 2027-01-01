@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To integrate the container registries with Kubernetes clusters, send a POST request to
     /// `/v2/kubernetes/registries`.
     ///
     /// - Parameters:
     ///   - clusterUuids: An array containing the UUIDs of Kubernetes clusters.
     ///   - registries: An array containing the registry names.
-    public static func kubernetesAddRegistries(
+    static func kubernetesAddRegistries(
         config: ClientConfig,
         clusterUuids: [String]? = nil,
         registries: [String]? = nil,
@@ -41,7 +41,7 @@ extension KubernetesMethods {
     /// - Parameters:
     ///   - clusterUuids: An array containing the UUIDs of Kubernetes clusters.
     ///   - registries: An array containing the registry names.
-    public static func kubernetesRemoveRegistries(
+    static func kubernetesRemoveRegistries(
         config: ClientConfig,
         clusterUuids: [String]? = nil,
         registries: [String]? = nil,
@@ -69,8 +69,8 @@ struct KubernetesAddRegistriesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
-        try keyedContainer.encodeIfPresent(self.registries, forKey: SdkCodingKey("registries"))
+        try keyedContainer.encodeIfPresent(clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
+        try keyedContainer.encodeIfPresent(registries, forKey: SdkCodingKey("registries"))
     }
 }
 
@@ -80,7 +80,7 @@ struct KubernetesRemoveRegistriesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
-        try keyedContainer.encodeIfPresent(self.registries, forKey: SdkCodingKey("registries"))
+        try keyedContainer.encodeIfPresent(clusterUuids, forKey: SdkCodingKey("cluster_uuids"))
+        try keyedContainer.encodeIfPresent(registries, forKey: SdkCodingKey("registries"))
     }
 }

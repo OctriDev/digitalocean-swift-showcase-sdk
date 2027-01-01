@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_get_logsink")
         let actual = try await client.databases.getLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_get_logsink", "401")
         await example.expectError(401) {
-        try await client.databases.getLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
-                )
+            try await client.databases.getLogsink(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
+            )
         }
     }
 }

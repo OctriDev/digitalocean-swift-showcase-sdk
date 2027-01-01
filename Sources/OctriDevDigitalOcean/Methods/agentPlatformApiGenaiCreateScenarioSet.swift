@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To create a scenario set, send a POST request to `/v2/gen-ai/scenario_sets`. Provide exactly one of `scenarios`
     /// or `file_upload_scenario_set`. The set is created in the ready state.
     ///
@@ -17,7 +17,7 @@ extension AgentPlatformApiMethods {
     ///   - name: The name of the scenario set.
     ///   - scenarios: Inline scenarios. Provide this or `file_upload_scenario_set`,
     ///     not both.
-    public static func genaiCreateScenarioSet(
+    static func genaiCreateScenarioSet(
         config: ClientConfig,
         fileUploadScenarioSet: ApiFileUploadDataSource? = nil,
         name: String? = nil,
@@ -43,7 +43,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - files: A list of files to generate presigned URLs for.
-    public static func genaiCreateScenarioSetUploadPresignedUrls(
+    static func genaiCreateScenarioSetUploadPresignedUrls(
         config: ClientConfig,
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
@@ -75,7 +75,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -89,9 +89,9 @@ struct GenaiCreateScenarioSetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.fileUploadScenarioSet, forKey: SdkCodingKey("file_upload_scenario_set"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.scenarios, forKey: SdkCodingKey("scenarios"))
+        try keyedContainer.encodeIfPresent(fileUploadScenarioSet, forKey: SdkCodingKey("file_upload_scenario_set"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(scenarios, forKey: SdkCodingKey("scenarios"))
     }
 }
 
@@ -100,6 +100,6 @@ struct GenaiCreateScenarioSetUploadPresignedUrlsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
     }
 }

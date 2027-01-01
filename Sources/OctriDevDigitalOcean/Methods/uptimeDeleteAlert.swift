@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UptimeMethods {
+public extension UptimeMethods {
     /// To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status
     /// code with no body will be returned in response to a successful request.
     ///
     /// - Parameters:
     ///   - checkId: A unique identifier for a check.
     ///   - alertId: A unique identifier for an alert.
-    public static func uptimeDeleteAlert(
+    static func uptimeDeleteAlert(
         config: ClientConfig,
         checkId: String,
         alertId: String,
@@ -30,7 +30,7 @@ extension UptimeMethods {
                 "/v2/uptime/checks/",
                 sdkPathParameter("check_id", checkId),
                 "/alerts/",
-                sdkPathParameter("alert_id", alertId)
+                sdkPathParameter("alert_id", alertId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -41,7 +41,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

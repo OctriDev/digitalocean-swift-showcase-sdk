@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_cancel_session_workspace_transfer")
         let actual = try await client.harnessRuntime.harnessCancelSessionWorkspaceTransfer(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    transferId: "tr_example",
-                    reason: "example"
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            transferId: "tr_example",
+            reason: "example"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_cancel_session_workspace_transfer", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessCancelSessionWorkspaceTransfer(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    transferId: "tr_example",
-                    reason: "example"
-                )
+            try await client.harnessRuntime.harnessCancelSessionWorkspaceTransfer(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                transferId: "tr_example",
+                reason: "example"
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LoadBalancersMethods {
+public extension LoadBalancersMethods {
     /// Adds one or more forwarding rules to a load balancer. Provide at least one rule in `forwarding_rules`, with the
     /// required entry and target protocols and ports. A 204 response confirms the rules were added and returns no body.
     ///
@@ -19,7 +19,7 @@ extension LoadBalancersMethods {
     ///
     /// - Parameters:
     ///   - lbId: A unique identifier for a load balancer.
-    public static func loadBalancersAddForwardingRules(
+    static func loadBalancersAddForwardingRules(
         config: ClientConfig,
         lbId: String,
         forwardingRules: [ForwardingRule],
@@ -42,7 +42,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -60,7 +60,7 @@ extension LoadBalancersMethods {
     ///
     /// - Parameters:
     ///   - lbId: A unique identifier for a load balancer.
-    public static func loadBalancersRemoveForwardingRules(
+    static func loadBalancersRemoveForwardingRules(
         config: ClientConfig,
         lbId: String,
         forwardingRules: [ForwardingRule],
@@ -83,7 +83,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -95,7 +95,7 @@ struct LoadBalancersAddForwardingRulesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.forwardingRules, forKey: SdkCodingKey("forwarding_rules"))
+        try keyedContainer.encode(forwardingRules, forKey: SdkCodingKey("forwarding_rules"))
     }
 }
 
@@ -104,6 +104,6 @@ struct LoadBalancersRemoveForwardingRulesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.forwardingRules, forKey: SdkCodingKey("forwarding_rules"))
+        try keyedContainer.encode(forwardingRules, forKey: SdkCodingKey("forwarding_rules"))
     }
 }

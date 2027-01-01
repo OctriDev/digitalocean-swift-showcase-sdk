@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To retrieve the configured SQL modes for an existing MySQL cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/sql_mode`. The response will be a JSON object with a `sql_mode` key. This will be
     /// set to a string representing the configured SQL modes.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetSqlMode(
+    static func databasesGetSqlMode(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension DatabasesMethods {
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - sqlMode: A string specifying the configured SQL modes for the MySQL
     ///     cluster.
-    public static func databasesUpdateSqlMode(
+    static func databasesUpdateSqlMode(
         config: ClientConfig,
         databaseClusterUuid: String,
         sqlMode: String,
@@ -71,7 +71,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -83,6 +83,6 @@ struct DatabasesUpdateSqlModeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.sqlMode, forKey: SdkCodingKey("sql_mode"))
+        try keyedContainer.encode(sqlMode, forKey: SdkCodingKey("sql_mode"))
     }
 }

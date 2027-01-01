@@ -22,11 +22,11 @@ public struct ApiRollbackToAgentVersionOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiRollbackToAgentVersionOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiRollbackToAgentVersionOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.auditHeader = try container.sdkDecodeIfPresent(.auditHeader)
-        self.versionHash = try container.sdkDecodeIfPresent(.versionHash)
+        auditHeader = try container.sdkDecodeIfPresent(.auditHeader)
+        versionHash = try container.sdkDecodeIfPresent(.versionHash)
     }
 }
 
@@ -49,10 +49,10 @@ public struct ApiRollbackToAgentVersionInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiRollbackToAgentVersionInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiRollbackToAgentVersionInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.versionHash = try container.sdkDecodeIfPresent(.versionHash)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        versionHash = try container.sdkDecodeIfPresent(.versionHash)
     }
 }

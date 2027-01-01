@@ -21,9 +21,9 @@ public struct ApiGetModelEvaluationPresetOutput: Codable, Sendable, SdkResource 
     }
 }
 
-extension ApiGetModelEvaluationPresetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetModelEvaluationPresetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.preset = try container.sdkDecodeIfPresent(.preset)
+        preset = try container.sdkDecodeIfPresent(.preset)
     }
 }

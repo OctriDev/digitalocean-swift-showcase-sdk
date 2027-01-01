@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_evictionPolicy")
         _ = try await client.databases.updateEvictionPolicy(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    evictionPolicy: example.argument("evictionPolicy")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            evictionPolicy: example.argument("evictionPolicy")
+        )
     }
 
     func testDatabasesUpdateEvictionPolicy401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_evictionPolicy", "401")
         await example.expectError(401) {
-        try await client.databases.updateEvictionPolicy(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    evictionPolicy: example.argument("evictionPolicy")
-                )
+            try await client.databases.updateEvictionPolicy(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                evictionPolicy: example.argument("evictionPolicy")
+            )
         }
     }
 }

@@ -3,9 +3,9 @@
 
 import Foundation
 
-extension PostgresAdvancedConfig {
+public extension PostgresAdvancedConfig {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         autovacuumFreezeMaxAge: Int? = nil,
         autovacuumMaxWorkers: Int? = nil,
         autovacuumNaptime: Int? = nil,
@@ -131,18 +131,18 @@ extension PostgresAdvancedConfig {
 
 extension PostgresAdvancedConfig {
     func sdkValidateConstraintsFromAutovacuumFreezeMaxAge() throws {
-        if let value = self.autovacuumFreezeMaxAge {
+        if let value = autovacuumFreezeMaxAge {
             try validateRange(
                 "autovacuum_freeze_max_age",
                 Double(value),
-                min: 200000000,
-                max: 1500000000,
+                min: 200_000_000,
+                max: 1_500_000_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumMaxWorkers {
+        if let value = autovacuumMaxWorkers {
             try validateRange(
                 "autovacuum_max_workers",
                 Double(value),
@@ -153,7 +153,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumNaptime {
+        if let value = autovacuumNaptime {
             try validateRange(
                 "autovacuum_naptime",
                 Double(value),
@@ -164,29 +164,29 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumVacuumThreshold {
+        if let value = autovacuumVacuumThreshold {
             try validateRange(
                 "autovacuum_vacuum_threshold",
                 Double(value),
                 min: 0,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumAnalyzeThreshold {
+        if let value = autovacuumAnalyzeThreshold {
             try validateRange(
                 "autovacuum_analyze_threshold",
                 Double(value),
                 min: 0,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumVacuumScaleFactor {
+        if let value = autovacuumVacuumScaleFactor {
             try validateRange(
                 "autovacuum_vacuum_scale_factor",
                 Double(value),
@@ -197,7 +197,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumAnalyzeScaleFactor {
+        if let value = autovacuumAnalyzeScaleFactor {
             try validateRange(
                 "autovacuum_analyze_scale_factor",
                 Double(value),
@@ -208,7 +208,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumVacuumCostDelay {
+        if let value = autovacuumVacuumCostDelay {
             try validateRange(
                 "autovacuum_vacuum_cost_delay",
                 Double(value),
@@ -219,7 +219,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.autovacuumVacuumCostLimit {
+        if let value = autovacuumVacuumCostLimit {
             try validateRange(
                 "autovacuum_vacuum_cost_limit",
                 Double(value),
@@ -230,7 +230,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.backupHour {
+        if let value = backupHour {
             try validateRange(
                 "backup_hour",
                 Double(value),
@@ -241,7 +241,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.backupMinute {
+        if let value = backupMinute {
             try validateRange(
                 "backup_minute",
                 Double(value),
@@ -252,7 +252,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.bgwriterDelay {
+        if let value = bgwriterDelay {
             try validateRange(
                 "bgwriter_delay",
                 Double(value),
@@ -268,7 +268,7 @@ extension PostgresAdvancedConfig {
 
 extension PostgresAdvancedConfig {
     func sdkValidateConstraintsFromBgwriterFlushAfter() throws {
-        if let value = self.bgwriterFlushAfter {
+        if let value = bgwriterFlushAfter {
             try validateRange(
                 "bgwriter_flush_after",
                 Double(value),
@@ -279,18 +279,18 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.bgwriterLruMaxpages {
+        if let value = bgwriterLruMaxpages {
             try validateRange(
                 "bgwriter_lru_maxpages",
                 Double(value),
                 min: 0,
-                max: 1073741823,
+                max: 1_073_741_823,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.bgwriterLruMultiplier {
+        if let value = bgwriterLruMultiplier {
             try validateRange(
                 "bgwriter_lru_multiplier",
                 Double(value),
@@ -301,51 +301,51 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.deadlockTimeout {
+        if let value = deadlockTimeout {
             try validateRange(
                 "deadlock_timeout",
                 Double(value),
                 min: 500,
-                max: 1800000,
+                max: 1_800_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.idleInTransactionSessionTimeout {
+        if let value = idleInTransactionSessionTimeout {
             try validateRange(
                 "idle_in_transaction_session_timeout",
                 Double(value),
                 min: 0,
-                max: 604800000,
+                max: 604_800_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logAutovacuumMinDuration {
+        if let value = logAutovacuumMinDuration {
             try validateRange(
                 "log_autovacuum_min_duration",
                 Double(value),
                 min: -1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.logMinDurationStatement {
+        if let value = logMinDurationStatement {
             try validateRange(
                 "log_min_duration_statement",
                 Double(value),
                 min: -1,
-                max: 86400000,
+                max: 86_400_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxFilesPerProcess {
+        if let value = maxFilesPerProcess {
             try validateRange(
                 "max_files_per_process",
                 Double(value),
@@ -356,7 +356,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxPreparedTransactions {
+        if let value = maxPreparedTransactions {
             try validateRange(
                 "max_prepared_transactions",
                 Double(value),
@@ -367,7 +367,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxPredLocksPerTransaction {
+        if let value = maxPredLocksPerTransaction {
             try validateRange(
                 "max_pred_locks_per_transaction",
                 Double(value),
@@ -378,7 +378,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxLocksPerTransaction {
+        if let value = maxLocksPerTransaction {
             try validateRange(
                 "max_locks_per_transaction",
                 Double(value),
@@ -389,12 +389,12 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxStackDepth {
+        if let value = maxStackDepth {
             try validateRange(
                 "max_stack_depth",
                 Double(value),
-                min: 2097152,
-                max: 6291456,
+                min: 2_097_152,
+                max: 6_291_456,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -405,29 +405,29 @@ extension PostgresAdvancedConfig {
 
 extension PostgresAdvancedConfig {
     func sdkValidateConstraintsFromMaxStandbyArchiveDelay() throws {
-        if let value = self.maxStandbyArchiveDelay {
+        if let value = maxStandbyArchiveDelay {
             try validateRange(
                 "max_standby_archive_delay",
                 Double(value),
                 min: 1,
-                max: 43200000,
+                max: 43_200_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxStandbyStreamingDelay {
+        if let value = maxStandbyStreamingDelay {
             try validateRange(
                 "max_standby_streaming_delay",
                 Double(value),
                 min: 1,
-                max: 43200000,
+                max: 43_200_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxReplicationSlots {
+        if let value = maxReplicationSlots {
             try validateRange(
                 "max_replication_slots",
                 Double(value),
@@ -438,7 +438,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxLogicalReplicationWorkers {
+        if let value = maxLogicalReplicationWorkers {
             try validateRange(
                 "max_logical_replication_workers",
                 Double(value),
@@ -449,7 +449,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxParallelWorkers {
+        if let value = maxParallelWorkers {
             try validateRange(
                 "max_parallel_workers",
                 Double(value),
@@ -460,7 +460,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxParallelWorkersPerGather {
+        if let value = maxParallelWorkersPerGather {
             try validateRange(
                 "max_parallel_workers_per_gather",
                 Double(value),
@@ -471,7 +471,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxWorkerProcesses {
+        if let value = maxWorkerProcesses {
             try validateRange(
                 "max_worker_processes",
                 Double(value),
@@ -482,36 +482,36 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.pgPartmanBgwRole {
+        if let value = pgPartmanBgwRole {
             try validateLength("pg_partman_bgw.role", value, min: nil, max: 64)
             try sdkValidatePattern("pg_partman_bgw.role", value, #"^[_A-Za-z0-9][-._A-Za-z0-9]{0,63}$"#)
         }
-        if let value = self.pgPartmanBgwInterval {
+        if let value = pgPartmanBgwInterval {
             try validateRange(
                 "pg_partman_bgw.interval",
                 Double(value),
                 min: 3600,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.tempFileLimit {
+        if let value = tempFileLimit {
             try validateRange(
                 "temp_file_limit",
                 Double(value),
                 min: -1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.timezone {
+        if let value = timezone {
             try validateLength("timezone", value, min: nil, max: 64)
         }
-        if let value = self.trackActivityQuerySize {
+        if let value = trackActivityQuerySize {
             try validateRange(
                 "track_activity_query_size",
                 Double(value),
@@ -527,7 +527,7 @@ extension PostgresAdvancedConfig {
 
 extension PostgresAdvancedConfig {
     func sdkValidateConstraintsFromMaxWalSenders() throws {
-        if let value = self.maxWalSenders {
+        if let value = maxWalSenders {
             try validateRange(
                 "max_wal_senders",
                 Double(value),
@@ -538,18 +538,18 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.walSenderTimeout {
+        if let value = walSenderTimeout {
             try validateRange(
                 "wal_sender_timeout",
                 Double(value),
                 min: 0,
-                max: 10800000,
+                max: 10_800_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.walWriterDelay {
+        if let value = walWriterDelay {
             try validateRange(
                 "wal_writer_delay",
                 Double(value),
@@ -560,7 +560,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.sharedBuffersPercentage {
+        if let value = sharedBuffersPercentage {
             try validateRange(
                 "shared_buffers_percentage",
                 Double(value),
@@ -571,7 +571,7 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.workMem {
+        if let value = workMem {
             try validateRange(
                 "work_mem",
                 Double(value),
@@ -582,18 +582,18 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxFailoverReplicationTimeLag {
+        if let value = maxFailoverReplicationTimeLag {
             try validateRange(
                 "max_failover_replication_time_lag",
                 Double(value),
                 min: 10,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxConnections {
+        if let value = maxConnections {
             try validateRange(
                 "max_connections",
                 Double(value),
@@ -604,12 +604,12 @@ extension PostgresAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.maxSlotWalKeepSize {
+        if let value = maxSlotWalKeepSize {
             try validateRange(
                 "max_slot_wal_keep_size",
                 Double(value),
                 min: -1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil

@@ -10,37 +10,37 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("kubernetes_create_cluster")
         let actual = try await client.kubernetes.createCluster(
-                    options: KubernetesMethods.KubernetesCreateClusterOptions(
-                        name: "prod-cluster-01",
-                        region: "nyc1",
-                        version: "1.18.6-do.0",
-                        nodePools: example.argument("nodePools"),
-                        clusterSubnet: example.argument("clusterSubnet"),
-                        serviceSubnet: example.argument("clusterSubnet"),
-                        vpcUuid: example.argument("clusterSubnet"),
-                        workerSubnetUuid: example.argument("clusterSubnet"),
-                        tags: example.argument("clusterSubnet"),
-                        maintenancePolicy: example.argument("clusterSubnet"),
-                        autoUpgrade: example.argument("clusterSubnet"),
-                        isolatedWorkers: false,
-                        gpuOperatorReady: false,
-                        surgeUpgrade: example.argument("clusterSubnet"),
-                        ha: example.argument("clusterSubnet"),
-                        controlPlaneFirewall: example.argument("clusterSubnet"),
-                        clusterAutoscalerConfiguration: example.argument("clusterSubnet"),
-                        sso: example.argument("clusterSubnet"),
-                        routingAgent: example.argument("clusterSubnet"),
-                        p2pOciRegistryPlugin: example.argument("clusterSubnet"),
-                        nfsCsiPlugin: example.argument("clusterSubnet"),
-                        amdGpuDevicePlugin: example.argument("clusterSubnet"),
-                        amdGpuDeviceMetricsExporterPlugin: example.argument("clusterSubnet"),
-                        nvidiaGpuDevicePlugin: example.argument("clusterSubnet"),
-                        nvidiaGpuDraDriver: example.argument("clusterSubnet"),
-                        amdGpuDraDriver: example.argument("clusterSubnet"),
-                        rdmaSharedDevPlugin: example.argument("clusterSubnet"),
-                        corednsAutoscaler: example.argument("clusterSubnet")
-                    )
-                )
+            options: KubernetesMethods.KubernetesCreateClusterOptions(
+                name: "prod-cluster-01",
+                region: "nyc1",
+                version: "1.18.6-do.0",
+                nodePools: example.argument("nodePools"),
+                clusterSubnet: example.argument("clusterSubnet"),
+                serviceSubnet: example.argument("clusterSubnet"),
+                vpcUuid: example.argument("clusterSubnet"),
+                workerSubnetUuid: example.argument("clusterSubnet"),
+                tags: example.argument("clusterSubnet"),
+                maintenancePolicy: example.argument("clusterSubnet"),
+                autoUpgrade: example.argument("clusterSubnet"),
+                isolatedWorkers: false,
+                gpuOperatorReady: false,
+                surgeUpgrade: example.argument("clusterSubnet"),
+                ha: example.argument("clusterSubnet"),
+                controlPlaneFirewall: example.argument("clusterSubnet"),
+                clusterAutoscalerConfiguration: example.argument("clusterSubnet"),
+                sso: example.argument("clusterSubnet"),
+                routingAgent: example.argument("clusterSubnet"),
+                p2pOciRegistryPlugin: example.argument("clusterSubnet"),
+                nfsCsiPlugin: example.argument("clusterSubnet"),
+                amdGpuDevicePlugin: example.argument("clusterSubnet"),
+                amdGpuDeviceMetricsExporterPlugin: example.argument("clusterSubnet"),
+                nvidiaGpuDevicePlugin: example.argument("clusterSubnet"),
+                nvidiaGpuDraDriver: example.argument("clusterSubnet"),
+                amdGpuDraDriver: example.argument("clusterSubnet"),
+                rdmaSharedDevPlugin: example.argument("clusterSubnet"),
+                corednsAutoscaler: example.argument("clusterSubnet")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -48,38 +48,38 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_create_cluster", "401")
         await example.expectError(401) {
-        try await client.kubernetes.createCluster(
-                    options: KubernetesMethods.KubernetesCreateClusterOptions(
-                        name: "prod-cluster-01",
-                        region: "nyc1",
-                        version: "1.18.6-do.0",
-                        nodePools: example.argument("nodePools"),
-                        clusterSubnet: example.argument("clusterSubnet"),
-                        serviceSubnet: example.argument("clusterSubnet"),
-                        vpcUuid: example.argument("clusterSubnet"),
-                        workerSubnetUuid: example.argument("clusterSubnet"),
-                        tags: example.argument("clusterSubnet"),
-                        maintenancePolicy: example.argument("clusterSubnet"),
-                        autoUpgrade: example.argument("clusterSubnet"),
-                        isolatedWorkers: false,
-                        gpuOperatorReady: false,
-                        surgeUpgrade: example.argument("clusterSubnet"),
-                        ha: example.argument("clusterSubnet"),
-                        controlPlaneFirewall: example.argument("clusterSubnet"),
-                        clusterAutoscalerConfiguration: example.argument("clusterSubnet"),
-                        sso: example.argument("clusterSubnet"),
-                        routingAgent: example.argument("clusterSubnet"),
-                        p2pOciRegistryPlugin: example.argument("clusterSubnet"),
-                        nfsCsiPlugin: example.argument("clusterSubnet"),
-                        amdGpuDevicePlugin: example.argument("clusterSubnet"),
-                        amdGpuDeviceMetricsExporterPlugin: example.argument("clusterSubnet"),
-                        nvidiaGpuDevicePlugin: example.argument("clusterSubnet"),
-                        nvidiaGpuDraDriver: example.argument("clusterSubnet"),
-                        amdGpuDraDriver: example.argument("clusterSubnet"),
-                        rdmaSharedDevPlugin: example.argument("clusterSubnet"),
-                        corednsAutoscaler: example.argument("clusterSubnet")
-                    )
+            try await client.kubernetes.createCluster(
+                options: KubernetesMethods.KubernetesCreateClusterOptions(
+                    name: "prod-cluster-01",
+                    region: "nyc1",
+                    version: "1.18.6-do.0",
+                    nodePools: example.argument("nodePools"),
+                    clusterSubnet: example.argument("clusterSubnet"),
+                    serviceSubnet: example.argument("clusterSubnet"),
+                    vpcUuid: example.argument("clusterSubnet"),
+                    workerSubnetUuid: example.argument("clusterSubnet"),
+                    tags: example.argument("clusterSubnet"),
+                    maintenancePolicy: example.argument("clusterSubnet"),
+                    autoUpgrade: example.argument("clusterSubnet"),
+                    isolatedWorkers: false,
+                    gpuOperatorReady: false,
+                    surgeUpgrade: example.argument("clusterSubnet"),
+                    ha: example.argument("clusterSubnet"),
+                    controlPlaneFirewall: example.argument("clusterSubnet"),
+                    clusterAutoscalerConfiguration: example.argument("clusterSubnet"),
+                    sso: example.argument("clusterSubnet"),
+                    routingAgent: example.argument("clusterSubnet"),
+                    p2pOciRegistryPlugin: example.argument("clusterSubnet"),
+                    nfsCsiPlugin: example.argument("clusterSubnet"),
+                    amdGpuDevicePlugin: example.argument("clusterSubnet"),
+                    amdGpuDeviceMetricsExporterPlugin: example.argument("clusterSubnet"),
+                    nvidiaGpuDevicePlugin: example.argument("clusterSubnet"),
+                    nvidiaGpuDraDriver: example.argument("clusterSubnet"),
+                    amdGpuDraDriver: example.argument("clusterSubnet"),
+                    rdmaSharedDevPlugin: example.argument("clusterSubnet"),
+                    corednsAutoscaler: example.argument("clusterSubnet")
                 )
+            )
         }
     }
 }

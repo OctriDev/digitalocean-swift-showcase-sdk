@@ -9,14 +9,14 @@ import Foundation
 
 public enum VpcSubnetsPublicPreviewMethods {}
 
-extension VpcSubnetsPublicPreviewMethods {
+public extension VpcSubnetsPublicPreviewMethods {
     /// To list all subnets within a VPC, send a GET request to `/v2/vpcs/$VPC_UUID/subnets`.
     ///
     /// - Parameters:
     ///   - vpcUuid: The unique identifier of the VPC to which the subnet belongs.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func vpcSubnetsList(
+    static func vpcSubnetsList(
         config: ClientConfig,
         vpcUuid: String,
         perPage: Int? = nil,
@@ -25,11 +25,11 @@ extension VpcSubnetsPublicPreviewMethods {
     ) async throws -> AllVpcSubnets {
         try sdkValidateUuid("vpc_uuid", vpcUuid)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -49,8 +49,9 @@ extension VpcSubnetsPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -62,7 +63,7 @@ extension VpcSubnetsPublicPreviewMethods {
     ///   - name: The human-readable name of the VPC subnet.
     ///   - ipRange: An RFC1918 CIDR range between /16 and /24 that does not overlap
     ///     another team or VPC network.
-    public static func vpcSubnetsCreate(
+    static func vpcSubnetsCreate(
         config: ClientConfig,
         vpcUuid: String,
         name: String,
@@ -89,7 +90,7 @@ extension VpcSubnetsPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -102,7 +103,7 @@ struct VpcSubnetsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.ipRange, forKey: SdkCodingKey("ip_range"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(ipRange, forKey: SdkCodingKey("ip_range"))
     }
 }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_reset_auth")
         let actual = try await client.databases.resetAuth(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    username: "app-01",
-                    mysqlSettings: example.argument("mysqlSettings")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            username: "app-01",
+            mysqlSettings: example.argument("mysqlSettings")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_reset_auth", "401")
         await example.expectError(401) {
-        try await client.databases.resetAuth(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    username: "app-01",
-                    mysqlSettings: example.argument("mysqlSettings")
-                )
+            try await client.databases.resetAuth(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                username: "app-01",
+                mysqlSettings: example.argument("mysqlSettings")
+            )
         }
     }
 }

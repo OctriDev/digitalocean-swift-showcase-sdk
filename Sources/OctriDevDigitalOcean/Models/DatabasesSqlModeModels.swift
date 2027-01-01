@@ -19,10 +19,10 @@ public struct SqlMode: Codable, Sendable, SdkResource {
     }
 }
 
-extension SqlMode {
-    public init(from decoder: Decoder) throws {
+public extension SqlMode {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sqlMode = try container.sdkDecodeRequired(.sqlMode)
+        sqlMode = try container.sdkDecodeRequired(.sqlMode)
     }
 }
 
@@ -111,15 +111,15 @@ public struct MongoAdvancedConfig: Codable, Sendable {
     }
 }
 
-extension MongoAdvancedConfig {
-    public init(from decoder: Decoder) throws {
+public extension MongoAdvancedConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.defaultReadConcern = try container.sdkDecodeIfPresent(.defaultReadConcern)
-        self.defaultWriteConcern = try container.sdkDecodeIfPresent(.defaultWriteConcern)
-        self.transactionLifetimeLimitSeconds = try container.sdkDecodeIfPresent(.transactionLifetimeLimitSeconds)
-        self.slowOpThresholdMs = try container.sdkDecodeIfPresent(.slowOpThresholdMs)
-        self.verbosity = try container.sdkDecodeIfPresent(.verbosity)
-        if let value = self.transactionLifetimeLimitSeconds {
+        defaultReadConcern = try container.sdkDecodeIfPresent(.defaultReadConcern)
+        defaultWriteConcern = try container.sdkDecodeIfPresent(.defaultWriteConcern)
+        transactionLifetimeLimitSeconds = try container.sdkDecodeIfPresent(.transactionLifetimeLimitSeconds)
+        slowOpThresholdMs = try container.sdkDecodeIfPresent(.slowOpThresholdMs)
+        verbosity = try container.sdkDecodeIfPresent(.verbosity)
+        if let value = transactionLifetimeLimitSeconds {
             try validateRange(
                 "transaction_lifetime_limit_seconds",
                 Double(value),
@@ -130,7 +130,7 @@ extension MongoAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.slowOpThresholdMs {
+        if let value = slowOpThresholdMs {
             try validateRange(
                 "slow_op_threshold_ms",
                 Double(value),
@@ -141,7 +141,7 @@ extension MongoAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.verbosity {
+        if let value = verbosity {
             try validateRange(
                 "verbosity",
                 Double(value),
@@ -217,15 +217,15 @@ public struct ElasticsearchLogsink: Codable, Sendable {
     }
 }
 
-extension ElasticsearchLogsink {
-    public init(from decoder: Decoder) throws {
+public extension ElasticsearchLogsink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.indexPrefix = try container.sdkDecodeRequired(.indexPrefix)
-        self.indexDaysMax = try container.sdkDecodeIfPresent(.indexDaysMax)
-        self.timeout = try container.sdkDecodeIfPresent(.timeout)
-        self.ca = try container.sdkDecodeIfPresent(.ca)
-        if let value = self.indexDaysMax {
+        url = try container.sdkDecodeRequired(.url)
+        indexPrefix = try container.sdkDecodeRequired(.indexPrefix)
+        indexDaysMax = try container.sdkDecodeIfPresent(.indexDaysMax)
+        timeout = try container.sdkDecodeIfPresent(.timeout)
+        ca = try container.sdkDecodeIfPresent(.ca)
+        if let value = indexDaysMax {
             try validateRange(
                 "index_days_max",
                 Double(value),
@@ -236,7 +236,7 @@ extension ElasticsearchLogsink {
                 multipleOf: nil
             )
         }
-        if let value = self.timeout {
+        if let value = timeout {
             try validateRange(
                 "timeout",
                 Double(value),
@@ -529,68 +529,68 @@ extension PostgresAdvancedConfig {
     }
 }
 
-extension PostgresAdvancedConfig {
+public extension PostgresAdvancedConfig {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.autovacuumFreezeMaxAge = try container.sdkDecodeIfPresent(.autovacuumFreezeMaxAge)
-        self.autovacuumMaxWorkers = try container.sdkDecodeIfPresent(.autovacuumMaxWorkers)
-        self.autovacuumNaptime = try container.sdkDecodeIfPresent(.autovacuumNaptime)
-        self.autovacuumVacuumThreshold = try container.sdkDecodeIfPresent(.autovacuumVacuumThreshold)
-        self.autovacuumAnalyzeThreshold = try container.sdkDecodeIfPresent(.autovacuumAnalyzeThreshold)
-        self.autovacuumVacuumScaleFactor = try container.sdkDecodeIfPresent(.autovacuumVacuumScaleFactor)
-        self.autovacuumAnalyzeScaleFactor = try container.sdkDecodeIfPresent(.autovacuumAnalyzeScaleFactor)
-        self.autovacuumVacuumCostDelay = try container.sdkDecodeIfPresent(.autovacuumVacuumCostDelay)
-        self.autovacuumVacuumCostLimit = try container.sdkDecodeIfPresent(.autovacuumVacuumCostLimit)
-        self.backupHour = try container.sdkDecodeIfPresent(.backupHour)
-        self.backupMinute = try container.sdkDecodeIfPresent(.backupMinute)
-        self.bgwriterDelay = try container.sdkDecodeIfPresent(.bgwriterDelay)
-        self.bgwriterFlushAfter = try container.sdkDecodeIfPresent(.bgwriterFlushAfter)
-        self.bgwriterLruMaxpages = try container.sdkDecodeIfPresent(.bgwriterLruMaxpages)
-        self.bgwriterLruMultiplier = try container.sdkDecodeIfPresent(.bgwriterLruMultiplier)
-        self.deadlockTimeout = try container.sdkDecodeIfPresent(.deadlockTimeout)
-        self.defaultToastCompression = try container.sdkDecodeIfPresent(.defaultToastCompression)
-        self.idleInTransactionSessionTimeout = try container.sdkDecodeIfPresent(.idleInTransactionSessionTimeout)
-        self.jit = try container.sdkDecodeIfPresent(.jit)
-        self.logAutovacuumMinDuration = try container.sdkDecodeIfPresent(.logAutovacuumMinDuration)
-        self.logErrorVerbosity = try container.sdkDecodeIfPresent(.logErrorVerbosity)
-        self.logLinePrefix = try container.sdkDecodeIfPresent(.logLinePrefix)
-        self.logMinDurationStatement = try container.sdkDecodeIfPresent(.logMinDurationStatement)
-        self.maxFilesPerProcess = try container.sdkDecodeIfPresent(.maxFilesPerProcess)
-        self.maxPreparedTransactions = try container.sdkDecodeIfPresent(.maxPreparedTransactions)
-        self.maxPredLocksPerTransaction = try container.sdkDecodeIfPresent(.maxPredLocksPerTransaction)
-        self.maxLocksPerTransaction = try container.sdkDecodeIfPresent(.maxLocksPerTransaction)
-        self.maxStackDepth = try container.sdkDecodeIfPresent(.maxStackDepth)
-        self.maxStandbyArchiveDelay = try container.sdkDecodeIfPresent(.maxStandbyArchiveDelay)
-        self.maxStandbyStreamingDelay = try container.sdkDecodeIfPresent(.maxStandbyStreamingDelay)
-        self.maxReplicationSlots = try container.sdkDecodeIfPresent(.maxReplicationSlots)
-        self.maxLogicalReplicationWorkers = try container.sdkDecodeIfPresent(.maxLogicalReplicationWorkers)
-        self.maxParallelWorkers = try container.sdkDecodeIfPresent(.maxParallelWorkers)
-        self.maxParallelWorkersPerGather = try container.sdkDecodeIfPresent(.maxParallelWorkersPerGather)
-        self.maxWorkerProcesses = try container.sdkDecodeIfPresent(.maxWorkerProcesses)
-        self.pgPartmanBgwRole = try container.sdkDecodeIfPresent(.pgPartmanBgwRole)
-        self.pgPartmanBgwInterval = try container.sdkDecodeIfPresent(.pgPartmanBgwInterval)
-        self.pgStatStatementsTrack = try container.sdkDecodeIfPresent(.pgStatStatementsTrack)
-        self.tempFileLimit = try container.sdkDecodeIfPresent(.tempFileLimit)
-        self.timezone = try container.sdkDecodeIfPresent(.timezone)
-        self.trackActivityQuerySize = try container.sdkDecodeIfPresent(.trackActivityQuerySize)
-        self.trackCommitTimestamp = try container.sdkDecodeIfPresent(.trackCommitTimestamp)
-        self.trackFunctions = try container.sdkDecodeIfPresent(.trackFunctions)
-        self.trackIoTiming = try container.sdkDecodeIfPresent(.trackIoTiming)
-        self.maxWalSenders = try container.sdkDecodeIfPresent(.maxWalSenders)
-        self.walSenderTimeout = try container.sdkDecodeIfPresent(.walSenderTimeout)
-        self.walWriterDelay = try container.sdkDecodeIfPresent(.walWriterDelay)
-        self.sharedBuffersPercentage = try container.sdkDecodeIfPresent(.sharedBuffersPercentage)
-        self.pgbouncer = try container.sdkDecodeIfPresent(.pgbouncer)
-        self.workMem = try container.sdkDecodeIfPresent(.workMem)
-        self.timescaledb = try container.sdkDecodeIfPresent(.timescaledb)
-        self.synchronousReplication = try container.sdkDecodeIfPresent(.synchronousReplication)
-        self.statMonitorEnable = try container.sdkDecodeIfPresent(.statMonitorEnable)
-        self.maxFailoverReplicationTimeLag = try container.sdkDecodeIfPresent(.maxFailoverReplicationTimeLag)
-        self.maxConnections = try container.sdkDecodeIfPresent(.maxConnections)
-        self.maxSlotWalKeepSize = try container.sdkDecodeIfPresent(.maxSlotWalKeepSize)
-        self.pgaudit = try container.sdkDecodeIfPresent(.pgaudit)
+        autovacuumFreezeMaxAge = try container.sdkDecodeIfPresent(.autovacuumFreezeMaxAge)
+        autovacuumMaxWorkers = try container.sdkDecodeIfPresent(.autovacuumMaxWorkers)
+        autovacuumNaptime = try container.sdkDecodeIfPresent(.autovacuumNaptime)
+        autovacuumVacuumThreshold = try container.sdkDecodeIfPresent(.autovacuumVacuumThreshold)
+        autovacuumAnalyzeThreshold = try container.sdkDecodeIfPresent(.autovacuumAnalyzeThreshold)
+        autovacuumVacuumScaleFactor = try container.sdkDecodeIfPresent(.autovacuumVacuumScaleFactor)
+        autovacuumAnalyzeScaleFactor = try container.sdkDecodeIfPresent(.autovacuumAnalyzeScaleFactor)
+        autovacuumVacuumCostDelay = try container.sdkDecodeIfPresent(.autovacuumVacuumCostDelay)
+        autovacuumVacuumCostLimit = try container.sdkDecodeIfPresent(.autovacuumVacuumCostLimit)
+        backupHour = try container.sdkDecodeIfPresent(.backupHour)
+        backupMinute = try container.sdkDecodeIfPresent(.backupMinute)
+        bgwriterDelay = try container.sdkDecodeIfPresent(.bgwriterDelay)
+        bgwriterFlushAfter = try container.sdkDecodeIfPresent(.bgwriterFlushAfter)
+        bgwriterLruMaxpages = try container.sdkDecodeIfPresent(.bgwriterLruMaxpages)
+        bgwriterLruMultiplier = try container.sdkDecodeIfPresent(.bgwriterLruMultiplier)
+        deadlockTimeout = try container.sdkDecodeIfPresent(.deadlockTimeout)
+        defaultToastCompression = try container.sdkDecodeIfPresent(.defaultToastCompression)
+        idleInTransactionSessionTimeout = try container.sdkDecodeIfPresent(.idleInTransactionSessionTimeout)
+        jit = try container.sdkDecodeIfPresent(.jit)
+        logAutovacuumMinDuration = try container.sdkDecodeIfPresent(.logAutovacuumMinDuration)
+        logErrorVerbosity = try container.sdkDecodeIfPresent(.logErrorVerbosity)
+        logLinePrefix = try container.sdkDecodeIfPresent(.logLinePrefix)
+        logMinDurationStatement = try container.sdkDecodeIfPresent(.logMinDurationStatement)
+        maxFilesPerProcess = try container.sdkDecodeIfPresent(.maxFilesPerProcess)
+        maxPreparedTransactions = try container.sdkDecodeIfPresent(.maxPreparedTransactions)
+        maxPredLocksPerTransaction = try container.sdkDecodeIfPresent(.maxPredLocksPerTransaction)
+        maxLocksPerTransaction = try container.sdkDecodeIfPresent(.maxLocksPerTransaction)
+        maxStackDepth = try container.sdkDecodeIfPresent(.maxStackDepth)
+        maxStandbyArchiveDelay = try container.sdkDecodeIfPresent(.maxStandbyArchiveDelay)
+        maxStandbyStreamingDelay = try container.sdkDecodeIfPresent(.maxStandbyStreamingDelay)
+        maxReplicationSlots = try container.sdkDecodeIfPresent(.maxReplicationSlots)
+        maxLogicalReplicationWorkers = try container.sdkDecodeIfPresent(.maxLogicalReplicationWorkers)
+        maxParallelWorkers = try container.sdkDecodeIfPresent(.maxParallelWorkers)
+        maxParallelWorkersPerGather = try container.sdkDecodeIfPresent(.maxParallelWorkersPerGather)
+        maxWorkerProcesses = try container.sdkDecodeIfPresent(.maxWorkerProcesses)
+        pgPartmanBgwRole = try container.sdkDecodeIfPresent(.pgPartmanBgwRole)
+        pgPartmanBgwInterval = try container.sdkDecodeIfPresent(.pgPartmanBgwInterval)
+        pgStatStatementsTrack = try container.sdkDecodeIfPresent(.pgStatStatementsTrack)
+        tempFileLimit = try container.sdkDecodeIfPresent(.tempFileLimit)
+        timezone = try container.sdkDecodeIfPresent(.timezone)
+        trackActivityQuerySize = try container.sdkDecodeIfPresent(.trackActivityQuerySize)
+        trackCommitTimestamp = try container.sdkDecodeIfPresent(.trackCommitTimestamp)
+        trackFunctions = try container.sdkDecodeIfPresent(.trackFunctions)
+        trackIoTiming = try container.sdkDecodeIfPresent(.trackIoTiming)
+        maxWalSenders = try container.sdkDecodeIfPresent(.maxWalSenders)
+        walSenderTimeout = try container.sdkDecodeIfPresent(.walSenderTimeout)
+        walWriterDelay = try container.sdkDecodeIfPresent(.walWriterDelay)
+        sharedBuffersPercentage = try container.sdkDecodeIfPresent(.sharedBuffersPercentage)
+        pgbouncer = try container.sdkDecodeIfPresent(.pgbouncer)
+        workMem = try container.sdkDecodeIfPresent(.workMem)
+        timescaledb = try container.sdkDecodeIfPresent(.timescaledb)
+        synchronousReplication = try container.sdkDecodeIfPresent(.synchronousReplication)
+        statMonitorEnable = try container.sdkDecodeIfPresent(.statMonitorEnable)
+        maxFailoverReplicationTimeLag = try container.sdkDecodeIfPresent(.maxFailoverReplicationTimeLag)
+        maxConnections = try container.sdkDecodeIfPresent(.maxConnections)
+        maxSlotWalKeepSize = try container.sdkDecodeIfPresent(.maxSlotWalKeepSize)
+        pgaudit = try container.sdkDecodeIfPresent(.pgaudit)
         try sdkValidateConstraintsFromAutovacuumFreezeMaxAge()
         try sdkValidateConstraintsFromBgwriterFlushAfter()
         try sdkValidateConstraintsFromMaxStandbyArchiveDelay()

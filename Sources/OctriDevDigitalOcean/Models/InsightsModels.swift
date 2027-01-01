@@ -18,10 +18,10 @@ public struct EmailNotificationConfig: Codable, Sendable {
     }
 }
 
-extension EmailNotificationConfig {
-    public init(from decoder: Decoder) throws {
+public extension EmailNotificationConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.to = try container.sdkDecodeRequired(.to)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 
@@ -126,27 +126,27 @@ public struct SpanRecord: Codable, Sendable {
     }
 }
 
-extension SpanRecord {
-    public init(from decoder: Decoder) throws {
+public extension SpanRecord {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.traceId = try container.sdkDecodeIfPresent(.traceId)
-        self.spanId = try container.sdkDecodeIfPresent(.spanId)
-        self.parentSpanId = try container.sdkDecodeIfPresent(.parentSpanId)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.durationNs = try container.sdkDecodeIfPresent(.durationNs)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.statusCode = try container.sdkDecodeIfPresent(.statusCode)
-        self.statusMessage = try container.sdkDecodeIfPresent(.statusMessage)
-        self.serviceName = try container.sdkDecodeIfPresent(.serviceName)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
-        self.attributes = try container.sdkDecodeIfPresent(.attributes)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        if let value = self.startTime {
+        traceId = try container.sdkDecodeIfPresent(.traceId)
+        spanId = try container.sdkDecodeIfPresent(.spanId)
+        parentSpanId = try container.sdkDecodeIfPresent(.parentSpanId)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        durationNs = try container.sdkDecodeIfPresent(.durationNs)
+        name = try container.sdkDecodeIfPresent(.name)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        statusCode = try container.sdkDecodeIfPresent(.statusCode)
+        statusMessage = try container.sdkDecodeIfPresent(.statusMessage)
+        serviceName = try container.sdkDecodeIfPresent(.serviceName)
+        resource = try container.sdkDecodeIfPresent(.resource)
+        attributes = try container.sdkDecodeIfPresent(.attributes)
+        region = try container.sdkDecodeIfPresent(.region)
+        if let value = startTime {
             try sdkValidateDateTime("startTime", sdkWireString(value))
         }
-        if let value = self.endTime {
+        if let value = endTime {
             try sdkValidateDateTime("endTime", sdkWireString(value))
         }
     }
@@ -173,19 +173,19 @@ public struct QueryFilter: Codable, Sendable {
         case value
     }
 
-    public init(field: String, `operator`: QueryFilterOperator, value: String) {
+    public init(field: String, operator: QueryFilterOperator, value: String) {
         self.field = field
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.value = value
     }
 }
 
-extension QueryFilter {
-    public init(from decoder: Decoder) throws {
+public extension QueryFilter {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeRequired(.field)
-        self.`operator` = try container.sdkDecodeRequired(.`operator`)
-        self.value = try container.sdkDecodeRequired(.value)
+        field = try container.sdkDecodeRequired(.field)
+        self.operator = try container.sdkDecodeRequired(.operator)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -205,10 +205,10 @@ public struct SecretStatus: Codable, Sendable {
     }
 }
 
-extension SecretStatus {
-    public init(from decoder: Decoder) throws {
+public extension SecretStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configured = try container.sdkDecodeRequired(.configured)
+        configured = try container.sdkDecodeRequired(.configured)
     }
 }
 
@@ -244,13 +244,13 @@ public struct MetricsQuery: Codable, Sendable {
     }
 }
 
-extension MetricsQuery {
-    public init(from decoder: Decoder) throws {
+public extension MetricsQuery {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metric = try container.sdkDecodeRequired(.metric)
-        self.filters = try container.sdkDecodeIfPresent(.filters)
-        self.resourceUrns = try container.sdkDecodeIfPresent(.resourceUrns)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        metric = try container.sdkDecodeRequired(.metric)
+        filters = try container.sdkDecodeIfPresent(.filters)
+        resourceUrns = try container.sdkDecodeIfPresent(.resourceUrns)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 

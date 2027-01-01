@@ -22,11 +22,11 @@ public struct SearchToolbeltsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension SearchToolbeltsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchToolbeltsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolbelts = try container.sdkDecodeIfPresent(.toolbelts)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        toolbelts = try container.sdkDecodeIfPresent(.toolbelts)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -49,11 +49,11 @@ public struct SearchSessionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension SearchSessionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchSessionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessions = try container.sdkDecodeIfPresent(.sessions)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        sessions = try container.sdkDecodeIfPresent(.sessions)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -77,11 +77,11 @@ public struct SearchToolsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension SearchToolsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchToolsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -104,10 +104,10 @@ public struct SearchProvidersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension SearchProvidersResponse {
-    public init(from decoder: Decoder) throws {
+public extension SearchProvidersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providers = try container.sdkDecodeIfPresent(.providers)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        providers = try container.sdkDecodeIfPresent(.providers)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }

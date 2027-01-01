@@ -22,12 +22,12 @@ public struct AllVpcSubnets: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllVpcSubnets {
-    public init(from decoder: Decoder) throws {
+public extension AllVpcSubnets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.vpcSubnet = try container.sdkDecodeIfPresent(.vpcSubnet)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        vpcSubnet = try container.sdkDecodeIfPresent(.vpcSubnet)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -44,10 +44,10 @@ public struct SingleVpcSubnet: Codable, Sendable, SdkResource {
     }
 }
 
-extension SingleVpcSubnet {
-    public init(from decoder: Decoder) throws {
+public extension SingleVpcSubnet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcSubnet = try container.sdkDecodeIfPresent(.vpcSubnet)
+        vpcSubnet = try container.sdkDecodeIfPresent(.vpcSubnet)
     }
 }
 
@@ -62,17 +62,17 @@ public struct VpcSubnetUpdate: Codable, Sendable {
 
     public init(name: String) throws {
         self.name = name
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
-extension VpcSubnetUpdate {
-    public init(from decoder: Decoder) throws {
+public extension VpcSubnetUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        name = try container.sdkDecodeRequired(.name)
+        try validateLength("name", name, min: nil, max: 255)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
@@ -95,12 +95,12 @@ public struct VpcSubnetMembers: Codable, Sendable, SdkResource {
     }
 }
 
-extension VpcSubnetMembers {
-    public init(from decoder: Decoder) throws {
+public extension VpcSubnetMembers {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.members = try container.sdkDecodeIfPresent(.members)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        members = try container.sdkDecodeIfPresent(.members)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -120,18 +120,18 @@ public struct VpcSubnetCreate: Codable, Sendable {
     public init(name: String, ipRange: String? = nil) throws {
         self.name = name
         self.ipRange = ipRange
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
-extension VpcSubnetCreate {
-    public init(from decoder: Decoder) throws {
+public extension VpcSubnetCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ipRange = try container.sdkDecodeIfPresent(.ipRange)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        name = try container.sdkDecodeRequired(.name)
+        ipRange = try container.sdkDecodeIfPresent(.ipRange)
+        try validateLength("name", name, min: nil, max: 255)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
     }
 }
 
@@ -149,10 +149,10 @@ public struct VpcSubnetMeta: Codable, Sendable {
     }
 }
 
-extension VpcSubnetMeta {
-    public init(from decoder: Decoder) throws {
+public extension VpcSubnetMeta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stats = try container.sdkDecodeIfPresent(.stats)
+        stats = try container.sdkDecodeIfPresent(.stats)
     }
 }
 
@@ -204,7 +204,7 @@ public struct VpcSubnet: Codable, Sendable {
         type: VpcSubnetType,
         region: String,
         createdAt: Date,
-        `default`: Bool? = nil,
+        default: Bool? = nil,
         meta: VpcSubnetMeta? = nil
     ) throws {
         self.id = id
@@ -214,27 +214,27 @@ public struct VpcSubnet: Codable, Sendable {
         self.type = type
         self.region = region
         self.createdAt = createdAt
-        self.`default` = `default`
+        self.default = `default`
         self.meta = meta
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension VpcSubnet {
-    public init(from decoder: Decoder) throws {
+public extension VpcSubnet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.urn = try container.sdkDecodeRequired(.urn)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.ipRange = try container.sdkDecodeRequired(.ipRange)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        urn = try container.sdkDecodeRequired(.urn)
+        name = try container.sdkDecodeRequired(.name)
+        ipRange = try container.sdkDecodeRequired(.ipRange)
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeRequired(.region)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        try sdkValidateUuid("id", id)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -269,12 +269,12 @@ public struct VpcSubnetStatistics: Codable, Sendable {
     }
 }
 
-extension VpcSubnetStatistics {
-    public init(from decoder: Decoder) throws {
+public extension VpcSubnetStatistics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.members = try container.sdkDecodeIfPresent(.members)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        if let value = self.members {
+        members = try container.sdkDecodeIfPresent(.members)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        if let value = members {
             try validateRange(
                 "members",
                 Double(value),

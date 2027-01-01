@@ -61,17 +61,17 @@ public struct CreateResponseResponseOutputItem: Codable, Sendable {
     }
 }
 
-extension CreateResponseResponseOutputItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseResponseOutputItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.callId = try container.sdkDecodeIfPresent(.callId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.arguments = try container.sdkDecodeIfPresent(.arguments)
+        type = try container.sdkDecodeRequired(.type)
+        content = try container.sdkDecodeRequired(.content)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        role = try container.sdkDecodeIfPresent(.role)
+        callId = try container.sdkDecodeIfPresent(.callId)
+        name = try container.sdkDecodeIfPresent(.name)
+        arguments = try container.sdkDecodeIfPresent(.arguments)
     }
 }
 
@@ -213,23 +213,23 @@ public struct CreateResponseRequest: Codable, Sendable {
     }
 }
 
-extension CreateResponseRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.stop = try container.sdkDecodeIfPresent(.stop)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        if let value = self.maxOutputTokens {
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        streamOptions = try container.sdkDecodeIfPresent(.streamOptions)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        stop = try container.sdkDecodeIfPresent(.stop)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        user = try container.sdkDecodeIfPresent(.user)
+        if let value = maxOutputTokens {
             try validateRange(
                 "max_output_tokens",
                 Double(value),
@@ -240,7 +240,7 @@ extension CreateResponseRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.temperature {
+        if let value = temperature {
             try validateRange(
                 "temperature",
                 Double(value),
@@ -251,7 +251,7 @@ extension CreateResponseRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.topP {
+        if let value = topP {
             try validateRange(
                 "top_p",
                 Double(value),
@@ -265,8 +265,8 @@ extension CreateResponseRequest {
     }
 }
 
-extension CreateResponseRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateResponseRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(model, forKey: .model)
         try container.encode(input, forKey: .input)
@@ -333,15 +333,15 @@ public struct CreateResponseStreamResponse: Codable, Sendable {
     }
 }
 
-extension CreateResponseStreamResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseStreamResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        choices = try container.sdkDecodeRequired(.choices)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 
@@ -364,11 +364,11 @@ public struct CreateResponseRequestToolChoiceFunction: Codable, Sendable {
     }
 }
 
-extension CreateResponseRequestToolChoiceFunction {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseRequestToolChoiceFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
     }
 }
 

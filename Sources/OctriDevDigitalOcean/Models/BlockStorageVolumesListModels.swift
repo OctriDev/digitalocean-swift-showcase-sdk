@@ -23,11 +23,11 @@ public struct Volumes: Codable, Sendable, SdkResource {
     }
 }
 
-extension Volumes {
-    public init(from decoder: Decoder) throws {
+public extension Volumes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.volumes = try container.sdkDecodeRequired(.volumes)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        volumes = try container.sdkDecodeRequired(.volumes)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

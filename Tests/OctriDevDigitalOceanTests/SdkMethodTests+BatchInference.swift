@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_cancel_batch")
         let actual = try await client.batchInference.inferenceCancelBatch(
-                    batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
-                )
+            batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_cancel_batch", "401")
         await example.expectError(401) {
-        try await client.batchInference.inferenceCancelBatch(
-                    batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
-                )
+            try await client.batchInference.inferenceCancelBatch(
+                batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
+            )
         }
     }
 
@@ -29,13 +29,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_batch")
         let actual = try await client.batchInference.inferenceCreateBatch(
-                    fileId: "a1b2c3d4-e5f6-4789-90ab-cdef12345678",
-                    provider: example.argument("provider"),
-                    completionWindow: example.argument("completionWindow"),
-                    requestId: "c7e3ad1e-20c3-4e47-9bf2-6f2a4d6a2f11",
-                    endpoint: example.argument("endpoint"),
-                    metadata: example.argument("metadata")
-                )
+            fileId: "a1b2c3d4-e5f6-4789-90ab-cdef12345678",
+            provider: example.argument("provider"),
+            completionWindow: example.argument("completionWindow"),
+            requestId: "c7e3ad1e-20c3-4e47-9bf2-6f2a4d6a2f11",
+            endpoint: example.argument("endpoint"),
+            metadata: example.argument("metadata")
+        )
         try example.expect(actual)
     }
 
@@ -43,14 +43,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("inference_create_batch", "400")
         await example.expectError(400) {
-        try await client.batchInference.inferenceCreateBatch(
-                    fileId: "a1b2c3d4-e5f6-4789-90ab-cdef12345678",
-                    provider: example.argument("provider"),
-                    completionWindow: example.argument("completionWindow"),
-                    requestId: "c7e3ad1e-20c3-4e47-9bf2-6f2a4d6a2f11",
-                    endpoint: example.argument("endpoint"),
-                    metadata: example.argument("metadata")
-                )
+            try await client.batchInference.inferenceCreateBatch(
+                fileId: "a1b2c3d4-e5f6-4789-90ab-cdef12345678",
+                provider: example.argument("provider"),
+                completionWindow: example.argument("completionWindow"),
+                requestId: "c7e3ad1e-20c3-4e47-9bf2-6f2a4d6a2f11",
+                endpoint: example.argument("endpoint"),
+                metadata: example.argument("metadata")
+            )
         }
     }
 
@@ -58,8 +58,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_batch_file")
         let actual = try await client.batchInference.inferenceCreateBatchFile(
-                    fileName: "batch_requests.jsonl"
-                )
+            fileName: "batch_requests.jsonl"
+        )
         try example.expect(actual)
     }
 
@@ -67,9 +67,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("inference_create_batch_file", "400")
         await example.expectError(400) {
-        try await client.batchInference.inferenceCreateBatchFile(
-                    fileName: "batch_requests.jsonl"
-                )
+            try await client.batchInference.inferenceCreateBatchFile(
+                fileName: "batch_requests.jsonl"
+            )
         }
     }
 
@@ -77,8 +77,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_get_batch")
         let actual = try await client.batchInference.inferenceGetBatch(
-                    batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
-                )
+            batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
+        )
         try example.expect(actual)
     }
 
@@ -86,9 +86,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_get_batch", "401")
         await example.expectError(401) {
-        try await client.batchInference.inferenceGetBatch(
-                    batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
-                )
+            try await client.batchInference.inferenceGetBatch(
+                batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
+            )
         }
     }
 
@@ -96,8 +96,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_get_batch_results")
         let actual = try await client.batchInference.inferenceGetBatchResults(
-                    batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
-                )
+            batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
+        )
         try example.expect(actual)
     }
 
@@ -105,9 +105,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_get_batch_results", "401")
         await example.expectError(401) {
-        try await client.batchInference.inferenceGetBatchResults(
-                    batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
-                )
+            try await client.batchInference.inferenceGetBatchResults(
+                batchId: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
+            )
         }
     }
 
@@ -115,10 +115,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_list_batches")
         let actual = try await client.batchInference.inferenceListBatches(
-                    after: "7b2e9c1a-6f4d-4d9b-a0f1-5c4b7e2f8a12",
-                    limit: 20,
-                    status: example.argument("status")
-                )
+            after: "7b2e9c1a-6f4d-4d9b-a0f1-5c4b7e2f8a12",
+            limit: 20,
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -126,28 +126,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_list_batches", "401")
         await example.expectError(401) {
-        try await client.batchInference.inferenceListBatches(
-                    after: "7b2e9c1a-6f4d-4d9b-a0f1-5c4b7e2f8a12",
-                    limit: 20,
-                    status: example.argument("status")
-                )
+            try await client.batchInference.inferenceListBatches(
+                after: "7b2e9c1a-6f4d-4d9b-a0f1-5c4b7e2f8a12",
+                limit: 20,
+                status: example.argument("status")
+            )
         }
     }
 
     func testInferenceUploadBatchFile() async throws {
         let client = try mockClient()
         _ = try await client.batchInference.inferenceUploadBatchFile(
-                    body: Data(base64Encoded: "ZXhhbXBsZQ==")!
-                )
+            body: XCTUnwrap(Data(base64Encoded: "ZXhhbXBsZQ=="))
+        )
     }
 
     func testInferenceUploadBatchFile401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_upload_batch_file", "401")
         await example.expectError(401) {
-        try await client.batchInference.inferenceUploadBatchFile(
-                    body: Data(base64Encoded: "ZXhhbXBsZQ==")!
-                )
+            try await client.batchInference.inferenceUploadBatchFile(
+                body: Data(base64Encoded: "ZXhhbXBsZQ==")!
+            )
         }
     }
 }

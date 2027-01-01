@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension LoadBalancersMethods {
+public extension LoadBalancersMethods {
     /// To delete a Global load balancer CDN cache, send a DELETE request to
     /// `/v2/load_balancers/$LOAD_BALANCER_ID/cache`. A successful request will receive a 204 status code with no body
     /// in response. This indicates that the request was processed successfully.
     ///
     /// - Parameters:
     ///   - lbId: A unique identifier for a load balancer.
-    public static func loadBalancersDeleteCache(
+    static func loadBalancersDeleteCache(
         config: ClientConfig,
         lbId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

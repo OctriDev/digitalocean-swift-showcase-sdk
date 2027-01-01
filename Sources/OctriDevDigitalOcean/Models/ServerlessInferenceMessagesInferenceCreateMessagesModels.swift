@@ -13,7 +13,6 @@ public indirect enum MessagesRequestContentBlockParam: Sendable {
 }
 
 extension MessagesRequestContentBlockParam: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,11 +42,11 @@ extension MessagesRequestContentBlockParam: Codable {
 extension MessagesRequestContentBlockParam {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .messagesRequestTextBlockParam(try MessagesRequestTextBlockParam(from: decoder))
-        case "image": return .messagesImageBlockParam(try MessagesImageBlockParam(from: decoder))
-        case "tool_use": return .messagesToolUseBlockParam(try MessagesToolUseBlockParam(from: decoder))
-        case "tool_result": return .messagesToolResultBlockParam(try MessagesToolResultBlockParam(from: decoder))
-        default: return nil
+        case "text": try .messagesRequestTextBlockParam(MessagesRequestTextBlockParam(from: decoder))
+        case "image": try .messagesImageBlockParam(MessagesImageBlockParam(from: decoder))
+        case "tool_use": try .messagesToolUseBlockParam(MessagesToolUseBlockParam(from: decoder))
+        case "tool_result": try .messagesToolResultBlockParam(MessagesToolResultBlockParam(from: decoder))
+        default: nil
         }
     }
 }
@@ -60,7 +59,6 @@ public indirect enum MessagesResponseContentBlock: Sendable {
 }
 
 extension MessagesResponseContentBlock: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,9 +86,9 @@ extension MessagesResponseContentBlock: Codable {
 extension MessagesResponseContentBlock {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "text": return .messagesResponseTextBlock(try MessagesResponseTextBlock(from: decoder))
-        case "tool_use": return .messagesResponseToolUseBlock(try MessagesResponseToolUseBlock(from: decoder))
-        default: return nil
+        case "text": try .messagesResponseTextBlock(MessagesResponseTextBlock(from: decoder))
+        case "tool_use": try .messagesResponseToolUseBlock(MessagesResponseToolUseBlock(from: decoder))
+        default: nil
         }
     }
 }
@@ -101,7 +99,6 @@ public indirect enum MessagesToolChoiceParam: Sendable {
 }
 
 extension MessagesToolChoiceParam: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -170,15 +167,15 @@ public struct MessagesStreamEvent: Codable, Sendable {
     }
 }
 
-extension MessagesStreamEvent {
-    public init(from decoder: Decoder) throws {
+public extension MessagesStreamEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.contentBlock = try container.sdkDecodeIfPresent(.contentBlock)
-        self.delta = try container.sdkDecodeIfPresent(.delta)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        type = try container.sdkDecodeRequired(.type)
+        message = try container.sdkDecodeIfPresent(.message)
+        index = try container.sdkDecodeIfPresent(.index)
+        contentBlock = try container.sdkDecodeIfPresent(.contentBlock)
+        delta = try container.sdkDecodeIfPresent(.delta)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 
@@ -238,17 +235,17 @@ public struct MessagesCreateResponse: Codable, Sendable {
     }
 }
 
-extension MessagesCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension MessagesCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.stopReason = try container.sdkDecodeIfPresent(.stopReason)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
+        model = try container.sdkDecodeRequired(.model)
+        stopReason = try container.sdkDecodeIfPresent(.stopReason)
+        usage = try container.sdkDecodeRequired(.usage)
+        stopSequence = try container.sdkDecodeIfPresent(.stopSequence)
     }
 }
 
@@ -258,7 +255,6 @@ public indirect enum MessagesApiMessageParamContent: Sendable {
 }
 
 extension MessagesApiMessageParamContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -309,12 +305,12 @@ public struct MessagesToolDefinitionParam: Codable, Sendable {
     }
 }
 
-extension MessagesToolDefinitionParam {
-    public init(from decoder: Decoder) throws {
+public extension MessagesToolDefinitionParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.inputSchema = try container.sdkDecodeRequired(.inputSchema)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeRequired(.name)
+        inputSchema = try container.sdkDecodeRequired(.inputSchema)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -324,7 +320,6 @@ public indirect enum MessagesCreateRequestSystem: Sendable {
 }
 
 extension MessagesCreateRequestSystem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -366,10 +361,10 @@ public struct MessagesCreateRequestMetadata: Codable, Sendable {
     }
 }
 
-extension MessagesCreateRequestMetadata {
-    public init(from decoder: Decoder) throws {
+public extension MessagesCreateRequestMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -390,16 +385,16 @@ public struct MessagesRequestTextBlockParam: Codable, Sendable {
     public init(type: MessagesRequestTextBlockParamType, text: String) throws {
         self.type = type
         self.text = text
-            try sdkValidateRawEnum("type", self.type, MessagesRequestTextBlockParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessagesRequestTextBlockParamType.allCases.map(\.rawValue))
     }
 }
 
-extension MessagesRequestTextBlockParam {
-    public init(from decoder: Decoder) throws {
+public extension MessagesRequestTextBlockParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
-            try sdkValidateRawEnum("type", self.type, MessagesRequestTextBlockParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
+        try sdkValidateRawEnum("type", type, MessagesRequestTextBlockParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -422,11 +417,11 @@ public struct MessagesCreateErrorResponseError: Codable, Sendable {
     }
 }
 
-extension MessagesCreateErrorResponseError {
-    public init(from decoder: Decoder) throws {
+public extension MessagesCreateErrorResponseError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.message = try container.sdkDecodeRequired(.message)
+        type = try container.sdkDecodeRequired(.type)
+        message = try container.sdkDecodeRequired(.message)
     }
 }
 
@@ -451,11 +446,11 @@ public struct MessagesApiMessageParam: Codable, Sendable {
     }
 }
 
-extension MessagesApiMessageParam {
-    public init(from decoder: Decoder) throws {
+public extension MessagesApiMessageParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeRequired(.content)
     }
 }
 
@@ -483,17 +478,17 @@ public struct MessagesToolResultBlockParam: Codable, Sendable {
         self.type = type
         self.toolUseId = toolUseId
         self.content = content
-            try sdkValidateRawEnum("type", self.type, MessagesToolResultBlockParamType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, MessagesToolResultBlockParamType.allCases.map(\.rawValue))
     }
 }
 
-extension MessagesToolResultBlockParam {
-    public init(from decoder: Decoder) throws {
+public extension MessagesToolResultBlockParam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.toolUseId = try container.sdkDecodeRequired(.toolUseId)
-        self.content = try container.sdkDecodeRequired(.content)
-            try sdkValidateRawEnum("type", self.type, MessagesToolResultBlockParamType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        toolUseId = try container.sdkDecodeRequired(.toolUseId)
+        content = try container.sdkDecodeRequired(.content)
+        try sdkValidateRawEnum("type", type, MessagesToolResultBlockParamType.allCases.map(\.rawValue))
     }
 }
 
@@ -503,7 +498,6 @@ public indirect enum MessagesToolResultBlockParamContent: Sendable {
 }
 
 extension MessagesToolResultBlockParamContent: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -569,13 +563,13 @@ public struct MessagesUsage: Codable, Sendable {
     }
 }
 
-extension MessagesUsage {
-    public init(from decoder: Decoder) throws {
+public extension MessagesUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
-        self.cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
-        self.speed = try container.sdkDecodeIfPresent(.speed)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        cacheCreationInputTokens = try container.sdkDecodeIfPresent(.cacheCreationInputTokens)
+        cacheReadInputTokens = try container.sdkDecodeIfPresent(.cacheReadInputTokens)
+        speed = try container.sdkDecodeIfPresent(.speed)
     }
 }

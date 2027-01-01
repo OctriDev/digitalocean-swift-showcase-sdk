@@ -28,12 +28,12 @@ public struct KubernetesVersion: Codable, Sendable {
     }
 }
 
-extension KubernetesVersion {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.kubernetesVersion = try container.sdkDecodeIfPresent(.kubernetesVersion)
-        self.supportedFeatures = try container.sdkDecodeIfPresent(.supportedFeatures)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        kubernetesVersion = try container.sdkDecodeIfPresent(.kubernetesVersion)
+        supportedFeatures = try container.sdkDecodeIfPresent(.supportedFeatures)
     }
 }
 

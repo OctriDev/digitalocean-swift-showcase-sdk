@@ -27,12 +27,12 @@ public struct ApiAgentKnowledgeBaseVersion: Codable, Sendable {
     }
 }
 
-extension ApiAgentKnowledgeBaseVersion {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentKnowledgeBaseVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
+        name = try container.sdkDecodeIfPresent(.name)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }
 
@@ -66,13 +66,13 @@ public struct ApiAgentGuardrailVersion: Codable, Sendable {
     }
 }
 
-extension ApiAgentGuardrailVersion {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentGuardrailVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
+        name = try container.sdkDecodeIfPresent(.name)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }
 
@@ -117,14 +117,14 @@ public struct ApiAgentFunctionVersion: Codable, Sendable {
     }
 }
 
-extension ApiAgentFunctionVersion {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentFunctionVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.faasName = try container.sdkDecodeIfPresent(.faasName)
-        self.faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
-        self.isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        faasName = try container.sdkDecodeIfPresent(.faasName)
+        faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
+        isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -278,33 +278,33 @@ public struct ApiAgentVersion: Codable, Sendable {
     }
 }
 
-extension ApiAgentVersion {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentVersion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.attachedChildAgents = try container.sdkDecodeIfPresent(.attachedChildAgents)
-        self.attachedFunctions = try container.sdkDecodeIfPresent(.attachedFunctions)
-        self.attachedGuardrails = try container.sdkDecodeIfPresent(.attachedGuardrails)
-        self.attachedKnowledgebases = try container.sdkDecodeIfPresent(.attachedKnowledgebases)
-        self.canRollback = try container.sdkDecodeIfPresent(.canRollback)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdByEmail = try container.sdkDecodeIfPresent(.createdByEmail)
-        self.currentlyApplied = try container.sdkDecodeIfPresent(.currentlyApplied)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.instruction = try container.sdkDecodeIfPresent(.instruction)
-        self.k = try container.sdkDecodeIfPresent(.k)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.modelName = try container.sdkDecodeIfPresent(.modelName)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
-        self.retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.triggerAction = try container.sdkDecodeIfPresent(.triggerAction)
-        self.versionHash = try container.sdkDecodeIfPresent(.versionHash)
-        if let value = self.createdAt {
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        attachedChildAgents = try container.sdkDecodeIfPresent(.attachedChildAgents)
+        attachedFunctions = try container.sdkDecodeIfPresent(.attachedFunctions)
+        attachedGuardrails = try container.sdkDecodeIfPresent(.attachedGuardrails)
+        attachedKnowledgebases = try container.sdkDecodeIfPresent(.attachedKnowledgebases)
+        canRollback = try container.sdkDecodeIfPresent(.canRollback)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdByEmail = try container.sdkDecodeIfPresent(.createdByEmail)
+        currentlyApplied = try container.sdkDecodeIfPresent(.currentlyApplied)
+        description = try container.sdkDecodeIfPresent(.description)
+        id = try container.sdkDecodeIfPresent(.id)
+        instruction = try container.sdkDecodeIfPresent(.instruction)
+        k = try container.sdkDecodeIfPresent(.k)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        modelName = try container.sdkDecodeIfPresent(.modelName)
+        name = try container.sdkDecodeIfPresent(.name)
+        provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
+        retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        triggerAction = try container.sdkDecodeIfPresent(.triggerAction)
+        versionHash = try container.sdkDecodeIfPresent(.versionHash)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -350,13 +350,13 @@ public struct ApiAgentChildRelationshipVerion: Codable, Sendable {
     }
 }
 
-extension ApiAgentChildRelationshipVerion {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentChildRelationshipVerion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentName = try container.sdkDecodeIfPresent(.agentName)
-        self.childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
-        self.ifCase = try container.sdkDecodeIfPresent(.ifCase)
-        self.isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
-        self.routeName = try container.sdkDecodeIfPresent(.routeName)
+        agentName = try container.sdkDecodeIfPresent(.agentName)
+        childAgentUuid = try container.sdkDecodeIfPresent(.childAgentUuid)
+        ifCase = try container.sdkDecodeIfPresent(.ifCase)
+        isDeleted = try container.sdkDecodeIfPresent(.isDeleted)
+        routeName = try container.sdkDecodeIfPresent(.routeName)
     }
 }

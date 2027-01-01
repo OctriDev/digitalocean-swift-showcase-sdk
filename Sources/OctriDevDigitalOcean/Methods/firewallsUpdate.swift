@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FirewallsMethods {
+public extension FirewallsMethods {
     /// Replaces the configuration of an existing firewall with the representation you provide. Include `name` and at
     /// least one of `inbound_rules` or `outbound_rules`; attributes you omit are reset to their default values. You
     /// also need read access to every resource attached to the firewall, such as the `droplet:read` scope.
@@ -20,7 +20,7 @@ extension FirewallsMethods {
     /// - Parameters:
     ///   - firewallId: A unique ID that can be used to identify and reference a
     ///     firewall.
-    public static func firewallsUpdate(
+    static func firewallsUpdate(
         config: ClientConfig,
         firewallId: String,
         body: FirewallsUpdateRequestBody? = nil,
@@ -32,7 +32,7 @@ extension FirewallsMethods {
             "PUT",
             ["/v2/firewalls/", sdkPathParameter("firewall_id", firewallId)].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "firewalls_update",
             options: requestOptions,
@@ -42,7 +42,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension FirewallsMethods {
     /// - Parameters:
     ///   - firewallId: A unique ID that can be used to identify and reference a
     ///     firewall.
-    public static func firewallsDelete(
+    static func firewallsDelete(
         config: ClientConfig,
         firewallId: String,
         requestOptions: RequestOptions? = nil
@@ -74,7 +74,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

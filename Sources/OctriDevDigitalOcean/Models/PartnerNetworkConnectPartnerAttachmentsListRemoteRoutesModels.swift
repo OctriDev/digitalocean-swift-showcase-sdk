@@ -22,12 +22,12 @@ public struct AllPartnerAttachmentRemoteRoutes: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllPartnerAttachmentRemoteRoutes {
-    public init(from decoder: Decoder) throws {
+public extension AllPartnerAttachmentRemoteRoutes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.remoteRoutes = try container.sdkDecodeIfPresent(.remoteRoutes)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        remoteRoutes = try container.sdkDecodeIfPresent(.remoteRoutes)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -45,9 +45,9 @@ public struct PartnerAttachmentRemoteRoute: Codable, Sendable {
     }
 }
 
-extension PartnerAttachmentRemoteRoute {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentRemoteRoute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cidr = try container.sdkDecodeIfPresent(.cidr)
+        cidr = try container.sdkDecodeIfPresent(.cidr)
     }
 }

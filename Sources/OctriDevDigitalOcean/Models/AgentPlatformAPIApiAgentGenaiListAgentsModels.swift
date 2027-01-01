@@ -226,50 +226,50 @@ public struct ApiAgentPublic: Codable, Sendable {
     }
 }
 
-extension ApiAgentPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.chatbot = try container.sdkDecodeIfPresent(.chatbot)
-        self.chatbotIdentifiers = try container.sdkDecodeIfPresent(.chatbotIdentifiers)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.ifCase = try container.sdkDecodeIfPresent(.ifCase)
-        self.instruction = try container.sdkDecodeIfPresent(.instruction)
-        self.k = try container.sdkDecodeIfPresent(.k)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
-        self.routeCreatedAt = try container.sdkDecodeIfPresent(.routeCreatedAt)
-        self.routeCreatedBy = try container.sdkDecodeIfPresent(.routeCreatedBy)
-        self.routeName = try container.sdkDecodeIfPresent(.routeName)
-        self.routeUuid = try container.sdkDecodeIfPresent(.routeUuid)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.template = try container.sdkDecodeIfPresent(.template)
-        self.thinkingTokenBudget = try container.sdkDecodeIfPresent(.thinkingTokenBudget)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.versionHash = try container.sdkDecodeIfPresent(.versionHash)
-        self.webFetchEnabled = try container.sdkDecodeIfPresent(.webFetchEnabled)
-        self.webSearchEnabled = try container.sdkDecodeIfPresent(.webSearchEnabled)
-        if let value = self.createdAt {
+        chatbot = try container.sdkDecodeIfPresent(.chatbot)
+        chatbotIdentifiers = try container.sdkDecodeIfPresent(.chatbotIdentifiers)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        description = try container.sdkDecodeIfPresent(.description)
+        ifCase = try container.sdkDecodeIfPresent(.ifCase)
+        instruction = try container.sdkDecodeIfPresent(.instruction)
+        k = try container.sdkDecodeIfPresent(.k)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        model = try container.sdkDecodeIfPresent(.model)
+        modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        region = try container.sdkDecodeIfPresent(.region)
+        retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
+        routeCreatedAt = try container.sdkDecodeIfPresent(.routeCreatedAt)
+        routeCreatedBy = try container.sdkDecodeIfPresent(.routeCreatedBy)
+        routeName = try container.sdkDecodeIfPresent(.routeName)
+        routeUuid = try container.sdkDecodeIfPresent(.routeUuid)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        template = try container.sdkDecodeIfPresent(.template)
+        thinkingTokenBudget = try container.sdkDecodeIfPresent(.thinkingTokenBudget)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        versionHash = try container.sdkDecodeIfPresent(.versionHash)
+        webFetchEnabled = try container.sdkDecodeIfPresent(.webFetchEnabled)
+        webSearchEnabled = try container.sdkDecodeIfPresent(.webSearchEnabled)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.routeCreatedAt {
+        if let value = routeCreatedAt {
             try sdkValidateDateTime("route_created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To retrieve a single trace and all of its spans, send a GET request to
     /// `/v2/insights/query/{region}/traces/{trace_id}`. Only spans that started within the lookup window are returned.
     /// The window defaults to the last 7 days and can be narrowed with the `from` and `to` query parameters; it must
@@ -36,7 +36,7 @@ extension InsightsMethods {
     ///     microseconds, or nanoseconds). Defaults to 7 days before now.
     ///   - to: End of the trace lookup window, in the same formats as `from`.
     ///     Defaults to now.
-    public static func insightsGetTrace(
+    static func insightsGetTrace(
         config: ClientConfig,
         region: String,
         traceId: String,
@@ -50,7 +50,7 @@ extension InsightsMethods {
                 "/v2/insights/query/",
                 sdkPathParameter("region", region),
                 "/traces/",
-                sdkPathParameter("trace_id", traceId)
+                sdkPathParameter("trace_id", traceId),
             ].joined(),
             config: config,
             query: [
@@ -66,8 +66,9 @@ extension InsightsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

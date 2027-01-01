@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcRoutesPublicPreviewMethods {
+public extension VpcRoutesPublicPreviewMethods {
     /// To update the next hop for a user-defined VPC subnet route, send a PATCH request to
     /// `/v2/vpcs/$VPC_UUID/subnets/$SUBNET_UUID/routes/$ROUTE_UUID`. The `destination_cidr` cannot be changed. Droplet
     /// targets must use a numeric ID. A Droplet UUID or another invalid `target_urns` value returns a 422 response.
@@ -19,7 +19,7 @@ extension VpcRoutesPublicPreviewMethods {
     ///   - targetUrns: The URNs of supported next-hop resources. Droplet targets must
     ///     use a numeric ID in the format `do:droplet:<id>`. VPC NAT Gateway targets
     ///     use a UUID in the format `do:nat_gateway:<uuid>`.
-    public static func vpcSubnetRoutesUpdate(
+    static func vpcSubnetRoutesUpdate(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -43,7 +43,7 @@ extension VpcRoutesPublicPreviewMethods {
                 "/subnets/",
                 sdkPathParameter("subnet_uuid", subnetUuid),
                 "/routes/",
-                sdkPathParameter("route_uuid", routeUuid)
+                sdkPathParameter("route_uuid", routeUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension VpcRoutesPublicPreviewMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,7 +71,7 @@ extension VpcRoutesPublicPreviewMethods {
     ///   - vpcUuid: The unique identifier of the VPC.
     ///   - subnetUuid: The unique identifier of the VPC subnet.
     ///   - routeUuid: The unique identifier of the route.
-    public static func vpcSubnetRoutesDelete(
+    static func vpcSubnetRoutesDelete(
         config: ClientConfig,
         vpcUuid: String,
         subnetUuid: String,
@@ -92,7 +92,7 @@ extension VpcRoutesPublicPreviewMethods {
                 "/subnets/",
                 sdkPathParameter("subnet_uuid", subnetUuid),
                 "/routes/",
-                sdkPathParameter("route_uuid", routeUuid)
+                sdkPathParameter("route_uuid", routeUuid),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -103,7 +103,7 @@ extension VpcRoutesPublicPreviewMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -115,6 +115,6 @@ struct VpcSubnetRoutesUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.targetUrns, forKey: SdkCodingKey("target_urns"))
+        try keyedContainer.encode(targetUrns, forKey: SdkCodingKey("target_urns"))
     }
 }

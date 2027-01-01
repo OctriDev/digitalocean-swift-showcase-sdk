@@ -33,16 +33,16 @@ public struct VpcNatGatewayGetVpcsItem: Codable, Sendable {
     }
 }
 
-extension VpcNatGatewayGetVpcsItem {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayGetVpcsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.gatewayIp = try container.sdkDecodeIfPresent(.gatewayIp)
-        if let value = self.vpcUuid {
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        gatewayIp = try container.sdkDecodeIfPresent(.gatewayIp)
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.subnetUuid {
+        if let value = subnetUuid {
             try sdkValidateUuid("subnet_uuid", value)
         }
     }
@@ -63,10 +63,10 @@ public struct VpcNatGatewayGetEgressesPublicGatewaysItem: Codable, Sendable {
     }
 }
 
-extension VpcNatGatewayGetEgressesPublicGatewaysItem {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayGetEgressesPublicGatewaysItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ipv4 = try container.sdkDecodeIfPresent(.ipv4)
+        ipv4 = try container.sdkDecodeIfPresent(.ipv4)
     }
 }
 
@@ -164,26 +164,26 @@ public struct VpcNatGatewayGet: Codable, Sendable {
     }
 }
 
-extension VpcNatGatewayGet {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayGet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.vpcs = try container.sdkDecodeIfPresent(.vpcs)
-        self.egresses = try container.sdkDecodeIfPresent(.egresses)
-        self.udpTimeoutSeconds = try container.sdkDecodeIfPresent(.udpTimeoutSeconds)
-        self.icmpTimeoutSeconds = try container.sdkDecodeIfPresent(.icmpTimeoutSeconds)
-        self.tcpTimeoutSeconds = try container.sdkDecodeIfPresent(.tcpTimeoutSeconds)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        state = try container.sdkDecodeIfPresent(.state)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        vpcs = try container.sdkDecodeIfPresent(.vpcs)
+        egresses = try container.sdkDecodeIfPresent(.egresses)
+        udpTimeoutSeconds = try container.sdkDecodeIfPresent(.udpTimeoutSeconds)
+        icmpTimeoutSeconds = try container.sdkDecodeIfPresent(.icmpTimeoutSeconds)
+        tcpTimeoutSeconds = try container.sdkDecodeIfPresent(.tcpTimeoutSeconds)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -203,10 +203,10 @@ public struct VpcNatGatewayGetEgresses: Codable, Sendable {
     }
 }
 
-extension VpcNatGatewayGetEgresses {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayGetEgresses {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.publicGateways = try container.sdkDecodeIfPresent(.publicGateways)
+        publicGateways = try container.sdkDecodeIfPresent(.publicGateways)
     }
 }
 

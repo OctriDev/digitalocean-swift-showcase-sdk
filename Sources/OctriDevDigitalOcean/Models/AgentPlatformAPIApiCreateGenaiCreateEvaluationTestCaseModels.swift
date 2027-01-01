@@ -18,10 +18,10 @@ public struct ApiCreateEvaluationTestCaseOutput: Codable, Sendable, SdkResource 
     }
 }
 
-extension ApiCreateEvaluationTestCaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateEvaluationTestCaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
+        testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
     }
 }
 
@@ -74,15 +74,15 @@ public struct ApiCreateEvaluationTestCaseInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiCreateEvaluationTestCaseInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateEvaluationTestCaseInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentWorkspaceName = try container.sdkDecodeIfPresent(.agentWorkspaceName)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.starMetric = try container.sdkDecodeIfPresent(.starMetric)
-        self.workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
+        agentWorkspaceName = try container.sdkDecodeIfPresent(.agentWorkspaceName)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        name = try container.sdkDecodeIfPresent(.name)
+        starMetric = try container.sdkDecodeIfPresent(.starMetric)
+        workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
     }
 }

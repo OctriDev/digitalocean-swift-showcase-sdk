@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("organizations_create_team")
         let actual = try await client.organizations.createTeam(
-                    name: "production",
-                    invitations: example.argument("invitations")
-                )
+            name: "production",
+            invitations: example.argument("invitations")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("organizations_create_team", "400")
         await example.expectError(400) {
-        try await client.organizations.createTeam(
-                    name: "production",
-                    invitations: example.argument("invitations")
-                )
+            try await client.organizations.createTeam(
+                name: "production",
+                invitations: example.argument("invitations")
+            )
         }
     }
 
@@ -38,7 +38,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("organizations_list_teams", "401")
         await example.expectError(401) {
-        try await client.organizations.listTeams()
+            try await client.organizations.listTeams()
         }
     }
 }

@@ -20,11 +20,11 @@ public struct DedicatedInferenceUpdateRequest: Codable, Sendable {
     }
 }
 
-extension DedicatedInferenceUpdateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceUpdateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-        self.accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
     }
 }
 
@@ -39,15 +39,15 @@ public struct PendingDeploymentSpecVpc: Codable, Sendable {
 
     public init(uuid: String) throws {
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension PendingDeploymentSpecVpc {
-    public init(from decoder: Decoder) throws {
+public extension PendingDeploymentSpecVpc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -77,34 +77,34 @@ public struct AcceleratorConfigSpec: Codable, Sendable {
         self.type = type
         self.acceleratorSlug = acceleratorSlug
         self.status = status
-            try validateRange(
-                "scale",
-                Double(self.scale),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "scale",
+            Double(self.scale),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension AcceleratorConfigSpec {
-    public init(from decoder: Decoder) throws {
+public extension AcceleratorConfigSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scale = try container.sdkDecodeRequired(.scale)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.acceleratorSlug = try container.sdkDecodeRequired(.acceleratorSlug)
-        self.status = try container.sdkDecodeIfPresent(.status)
-            try validateRange(
-                "scale",
-                Double(self.scale),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        scale = try container.sdkDecodeRequired(.scale)
+        type = try container.sdkDecodeRequired(.type)
+        acceleratorSlug = try container.sdkDecodeRequired(.acceleratorSlug)
+        status = try container.sdkDecodeIfPresent(.status)
+        try validateRange(
+            "scale",
+            Double(scale),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -119,15 +119,15 @@ public struct DedicatedInferenceSpecRequestVpc: Codable, Sendable {
 
     public init(uuid: String) throws {
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension DedicatedInferenceSpecRequestVpc {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceSpecRequestVpc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -152,33 +152,33 @@ public struct AcceleratorConfigSpecRequest: Codable, Sendable {
         self.scale = scale
         self.type = type
         self.acceleratorSlug = acceleratorSlug
-            try validateRange(
-                "scale",
-                Double(self.scale),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateRange(
+            "scale",
+            Double(self.scale),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension AcceleratorConfigSpecRequest {
-    public init(from decoder: Decoder) throws {
+public extension AcceleratorConfigSpecRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scale = try container.sdkDecodeRequired(.scale)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.acceleratorSlug = try container.sdkDecodeRequired(.acceleratorSlug)
-            try validateRange(
-                "scale",
-                Double(self.scale),
-                min: 1,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        scale = try container.sdkDecodeRequired(.scale)
+        type = try container.sdkDecodeRequired(.type)
+        acceleratorSlug = try container.sdkDecodeRequired(.acceleratorSlug)
+        try validateRange(
+            "scale",
+            Double(scale),
+            min: 1,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -207,15 +207,15 @@ public struct DedicatedInferenceEndpoints: Codable, Sendable {
     }
 }
 
-extension DedicatedInferenceEndpoints {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceEndpoints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.publicEndpointFqdn = try container.sdkDecodeIfPresent(.publicEndpointFqdn)
-        self.privateEndpointFqdn = try container.sdkDecodeIfPresent(.privateEndpointFqdn)
-        if let value = self.publicEndpointFqdn {
+        publicEndpointFqdn = try container.sdkDecodeIfPresent(.publicEndpointFqdn)
+        privateEndpointFqdn = try container.sdkDecodeIfPresent(.privateEndpointFqdn)
+        if let value = publicEndpointFqdn {
             try sdkValidateUri("public_endpoint_fqdn", value)
         }
-        if let value = self.privateEndpointFqdn {
+        if let value = privateEndpointFqdn {
             try sdkValidateUri("private_endpoint_fqdn", value)
         }
     }
@@ -261,24 +261,24 @@ public struct DedicatedInferenceSpecRequest: Codable, Sendable {
         self.vpc = vpc
         self.enablePublicEndpoint = enablePublicEndpoint
         self.modelDeployments = modelDeployments
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
-            try validateItems("model_deployments", self.modelDeployments, min: 1, max: nil)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        try validateItems("model_deployments", self.modelDeployments, min: 1, max: nil)
     }
 }
 
-extension DedicatedInferenceSpecRequest {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceSpecRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.vpc = try container.sdkDecodeRequired(.vpc)
-        self.enablePublicEndpoint = try container.sdkDecodeRequired(.enablePublicEndpoint)
-        self.modelDeployments = try container.sdkDecodeRequired(.modelDeployments)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
-            try validateItems("model_deployments", self.modelDeployments, min: 1, max: nil)
+        version = try container.sdkDecodeRequired(.version)
+        name = try container.sdkDecodeRequired(.name)
+        region = try container.sdkDecodeRequired(.region)
+        vpc = try container.sdkDecodeRequired(.vpc)
+        enablePublicEndpoint = try container.sdkDecodeRequired(.enablePublicEndpoint)
+        modelDeployments = try container.sdkDecodeRequired(.modelDeployments)
+        try validateLength("name", name, min: nil, max: 255)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
+        try validateItems("model_deployments", modelDeployments, min: 1, max: nil)
     }
 }
 
@@ -355,28 +355,28 @@ public struct DedicatedInference: Codable, Sendable {
     }
 }
 
-extension DedicatedInference {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInference {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-        self.pendingDeploymentSpec = try container.sdkDecodeIfPresent(.pendingDeploymentSpec)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        region = try container.sdkDecodeIfPresent(.region)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        pendingDeploymentSpec = try container.sdkDecodeIfPresent(.pendingDeploymentSpec)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.vpcUuid {
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -397,10 +397,10 @@ public struct DedicatedInferenceUpdateRequestAccessTokens: Codable, Sendable {
     }
 }
 
-extension DedicatedInferenceUpdateRequestAccessTokens {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceUpdateRequestAccessTokens {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.huggingFaceToken = try container.sdkDecodeIfPresent(.huggingFaceToken)
+        huggingFaceToken = try container.sdkDecodeIfPresent(.huggingFaceToken)
     }
 }
 
@@ -415,15 +415,15 @@ public struct DedicatedInferenceSpecVpc: Codable, Sendable {
 
     public init(uuid: String) throws {
         self.uuid = uuid
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension DedicatedInferenceSpecVpc {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceSpecVpc {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-            try sdkValidateUuid("uuid", self.uuid)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -465,14 +465,14 @@ public struct ModelDeploymentSpecRequest: Codable, Sendable {
     }
 }
 
-extension ModelDeploymentSpecRequest {
-    public init(from decoder: Decoder) throws {
+public extension ModelDeploymentSpecRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.modelId = try container.sdkDecodeIfPresent(.modelId)
-        self.modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
-        self.modelProvider = try container.sdkDecodeIfPresent(.modelProvider)
-        self.workloadConfig = try container.sdkDecodeIfPresent(.workloadConfig)
-        self.accelerators = try container.sdkDecodeIfPresent(.accelerators)
+        modelId = try container.sdkDecodeIfPresent(.modelId)
+        modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
+        modelProvider = try container.sdkDecodeIfPresent(.modelProvider)
+        workloadConfig = try container.sdkDecodeIfPresent(.workloadConfig)
+        accelerators = try container.sdkDecodeIfPresent(.accelerators)
     }
 }
 
@@ -522,18 +522,18 @@ public struct DedicatedInferenceAccessToken: Codable, Sendable {
     }
 }
 
-extension DedicatedInferenceAccessToken {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceAccessToken {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.isManaged = try container.sdkDecodeIfPresent(.isManaged)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        value = try container.sdkDecodeIfPresent(.value)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        isManaged = try container.sdkDecodeIfPresent(.isManaged)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -592,19 +592,19 @@ public struct DedicatedInferenceAccelerator: Codable, Sendable, SdkResource {
     }
 }
 
-extension DedicatedInferenceAccelerator {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceAccelerator {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        role = try container.sdkDecodeIfPresent(.role)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

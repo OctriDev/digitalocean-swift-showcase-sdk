@@ -85,7 +85,7 @@ public struct Image: Codable, Sendable {
         type: ImageType? = nil,
         distribution: Distribution? = nil,
         slug: String? = nil,
-        `public`: Bool? = nil,
+        public: Bool? = nil,
         regions: RegionsArray? = nil,
         createdAt: Date? = nil,
         minDiskSize: Int? = nil,
@@ -100,7 +100,7 @@ public struct Image: Codable, Sendable {
         self.type = type
         self.distribution = distribution
         self.slug = slug
-        self.`public` = `public`
+        self.public = `public`
         self.regions = regions
         self.createdAt = createdAt
         self.minDiskSize = minDiskSize
@@ -126,27 +126,27 @@ public struct Image: Codable, Sendable {
     }
 }
 
-extension Image {
-    public init(from decoder: Decoder) throws {
+public extension Image {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.distribution = try container.sdkDecodeIfPresent(.distribution)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.`public` = try container.sdkDecodeIfPresent(.`public`)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.minDiskSize = try container.sdkDecodeIfPresent(.minDiskSize)
-        self.sizeGigabytes = try container.sdkDecodeIfPresent(.sizeGigabytes)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        distribution = try container.sdkDecodeIfPresent(.distribution)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        self.public = try container.sdkDecodeIfPresent(.public)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        minDiskSize = try container.sdkDecodeIfPresent(.minDiskSize)
+        sizeGigabytes = try container.sdkDecodeIfPresent(.sizeGigabytes)
+        description = try container.sdkDecodeIfPresent(.description)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        status = try container.sdkDecodeIfPresent(.status)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.minDiskSize {
+        if let value = minDiskSize {
             try validateRange(
                 "min_disk_size",
                 Double(value),

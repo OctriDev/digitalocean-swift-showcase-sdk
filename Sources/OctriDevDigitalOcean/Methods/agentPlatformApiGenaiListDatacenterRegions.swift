@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
     ///
     /// - Parameters:
     ///   - servesInference: Include datacenters that serve inference.
     ///   - servesBatch: Include datacenters that are capable of running batch jobs.
-    public static func genaiListDatacenterRegions(
+    static func genaiListDatacenterRegions(
         config: ClientConfig,
         servesInference: Bool? = nil,
         servesBatch: Bool? = nil,
@@ -35,8 +35,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -55,7 +56,7 @@ extension AgentPlatformApiMethods {
     ///     (case-insensitive). Default. - SCENARIO_LIBRARY_SORT_FIELD_CREATED_AT: Sort
     ///     by creation date.
     ///   - sortDirection: Sort direction. Defaults to ascending when unspecified.
-    public static func genaiListScenarioLibrary(
+    static func genaiListScenarioLibrary(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -85,8 +86,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

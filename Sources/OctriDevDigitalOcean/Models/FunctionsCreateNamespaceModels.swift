@@ -22,10 +22,10 @@ public struct CreateNamespace: Codable, Sendable {
     }
 }
 
-extension CreateNamespace {
-    public init(from decoder: Decoder) throws {
+public extension CreateNamespace {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.label = try container.sdkDecodeRequired(.label)
+        region = try container.sdkDecodeRequired(.region)
+        label = try container.sdkDecodeRequired(.label)
     }
 }

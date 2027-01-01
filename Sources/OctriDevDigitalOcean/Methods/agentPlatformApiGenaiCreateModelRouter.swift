@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To create a model router, send a POST request to `/v2/gen-ai/models/routers`.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension AgentPlatformApiMethods {
     ///   - regions: DEPRECATED: this field does not affect deployment and model
     ///     routers are always deployed to all regions. Must be omitted or set to
     ///     ["all"].
-    public static func genaiCreateModelRouter(
+    static func genaiCreateModelRouter(
         config: ClientConfig,
         description: String? = nil,
         fallbackModels: [String]? = nil,
@@ -50,7 +50,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListModelRouterPresets(
+    static func genaiListModelRouterPresets(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -83,8 +83,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -98,10 +99,10 @@ struct GenaiCreateModelRouterRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.fallbackModels, forKey: SdkCodingKey("fallback_models"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.policies, forKey: SdkCodingKey("policies"))
-        try keyedContainer.encodeIfPresent(self.regions, forKey: SdkCodingKey("regions"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(fallbackModels, forKey: SdkCodingKey("fallback_models"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(policies, forKey: SdkCodingKey("policies"))
+        try keyedContainer.encodeIfPresent(regions, forKey: SdkCodingKey("regions"))
     }
 }

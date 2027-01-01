@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// To cancel the currently-active garbage collection for a registry, send a PUT request to
     /// `/v2/registries/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below. It
     /// is similar to PUT `/v2/registries/$REGISTRY_NAME/garbage-collection/$GC_UUID`.
@@ -17,7 +17,7 @@ extension ContainerRegistriesMethods {
     ///   - garbageCollectionUuid: The UUID of a garbage collection run.
     ///   - cancel: A boolean value indicating that the garbage collection should be
     ///     cancelled.
-    public static func registriesUpdateGarbageCollection(
+    static func registriesUpdateGarbageCollection(
         config: ClientConfig,
         registryName: String,
         garbageCollectionUuid: String,
@@ -32,7 +32,7 @@ extension ContainerRegistriesMethods {
                 "/v2/registries/",
                 sdkPathParameter("registry_name", registryName),
                 "/garbage-collection/",
-                sdkPathParameter("garbage_collection_uuid", garbageCollectionUuid)
+                sdkPathParameter("garbage_collection_uuid", garbageCollectionUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -44,7 +44,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,6 +56,6 @@ struct RegistriesUpdateGarbageCollectionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.cancel, forKey: SdkCodingKey("cancel"))
+        try keyedContainer.encodeIfPresent(cancel, forKey: SdkCodingKey("cancel"))
     }
 }

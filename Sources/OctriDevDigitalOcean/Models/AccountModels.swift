@@ -16,10 +16,10 @@ public struct AccountResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AccountResponse {
-    public init(from decoder: Decoder) throws {
+public extension AccountResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.account = try container.sdkDecodeIfPresent(.account)
+        account = try container.sdkDecodeIfPresent(.account)
     }
 }
 
@@ -43,11 +43,11 @@ public struct AccountTeam: Codable, Sendable {
     }
 }
 
-extension AccountTeam {
-    public init(from decoder: Decoder) throws {
+public extension AccountTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -115,18 +115,18 @@ public struct Account: Codable, Sendable {
     }
 }
 
-extension Account {
-    public init(from decoder: Decoder) throws {
+public extension Account {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dropletLimit = try container.sdkDecodeRequired(.dropletLimit)
-        self.floatingIpLimit = try container.sdkDecodeRequired(.floatingIpLimit)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.emailVerified = try container.sdkDecodeRequired(.emailVerified)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.statusMessage = try container.sdkDecodeRequired(.statusMessage)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.team = try container.sdkDecodeIfPresent(.team)
+        dropletLimit = try container.sdkDecodeRequired(.dropletLimit)
+        floatingIpLimit = try container.sdkDecodeRequired(.floatingIpLimit)
+        email = try container.sdkDecodeRequired(.email)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        emailVerified = try container.sdkDecodeRequired(.emailVerified)
+        status = try container.sdkDecodeRequired(.status)
+        statusMessage = try container.sdkDecodeRequired(.statusMessage)
+        name = try container.sdkDecodeIfPresent(.name)
+        team = try container.sdkDecodeIfPresent(.team)
     }
 }
 

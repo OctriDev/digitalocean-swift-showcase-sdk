@@ -22,7 +22,7 @@ public final class ProjectResourcesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ResourcesList {
-        return try await ProjectResourcesMethods.projectsListResources(
+        try await ProjectResourcesMethods.projectsListResources(
             config: config,
             projectId: projectId,
             perPage: perPage,
@@ -40,7 +40,7 @@ public final class ProjectResourcesNamespace: Sendable {
         resources: [Urn]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssignedResourcesList {
-        return try await ProjectResourcesMethods.projectsAssignResources(
+        try await ProjectResourcesMethods.projectsAssignResources(
             config: config,
             projectId: projectId,
             resources: resources,
@@ -52,7 +52,7 @@ public final class ProjectResourcesNamespace: Sendable {
     /// resources that you are authorized to see will be returned. For example, to see Droplets in a project, include
     /// the `droplet:read` scope.
     public func projectsListResourcesDefault(requestOptions: RequestOptions? = nil) async throws -> ResourcesList {
-        return try await ProjectResourcesMethods.projectsListResourcesDefault(
+        try await ProjectResourcesMethods.projectsListResourcesDefault(
             config: config,
             requestOptions: requestOptions
         )
@@ -66,7 +66,7 @@ public final class ProjectResourcesNamespace: Sendable {
         resources: [Urn]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssignedResourcesList {
-        return try await ProjectResourcesMethods.projectsAssignResourcesDefault(
+        try await ProjectResourcesMethods.projectsAssignResourcesDefault(
             config: config,
             resources: resources,
             requestOptions: requestOptions

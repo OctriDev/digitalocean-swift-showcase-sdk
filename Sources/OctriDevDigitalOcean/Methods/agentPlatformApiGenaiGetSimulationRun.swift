@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To retrieve a simulation run, send a GET request to `/v2/gen-ai/simulation_runs/{run_uuid}`.
     ///
     /// - Parameters:
     ///   - runUuid: UUID of the simulation run.
-    public static func genaiGetSimulationRun(
+    static func genaiGetSimulationRun(
         config: ClientConfig,
         runUuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,7 +43,7 @@ extension AgentPlatformApiMethods {
     ///     `CreateSimulationRun` and listed via `ListSimulationRuns`.
     ///   - name: The new name of the run.
     ///   - runUuid2: UUID of the run to update.
-    public static func genaiUpdateSimulationRun(
+    static func genaiUpdateSimulationRun(
         config: ClientConfig,
         runUuid: String,
         name: String? = nil,
@@ -65,7 +65,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -78,7 +78,7 @@ struct GenaiUpdateSimulationRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.runUuid2, forKey: SdkCodingKey("run_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(runUuid2, forKey: SdkCodingKey("run_uuid"))
     }
 }

@@ -22,18 +22,16 @@ public indirect enum DomainsCreateRecordRequestBody: Sendable {
 }
 
 extension DomainsCreateRecordRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
 
     public init(from decoder: Decoder) throws {
         if let tagged = try? decoder.container(keyedBy: CodingKeys.self),
-           let discriminator = try? tagged.decode(String.self, forKey: .discriminator) {
-            if let value = try Self.decodeBranches(discriminator, from: decoder) {
-                self = value
-                return
-            }
+           let discriminator = try? tagged.decode(String.self, forKey: .discriminator),
+           let value = try Self.decodeBranches(discriminator, from: decoder) {
+            self = value
+            return
         }
         let container = try decoder.singleValueContainer()
         if let value = Self.decodeUntagged(from: container) {
@@ -68,22 +66,24 @@ extension DomainsCreateRecordRequestBody: Codable {
 extension DomainsCreateRecordRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "AAAA": return .domainRecordAaaa(try DomainRecordAaaa(from: decoder))
-        case "CAA": return .domainRecordCaa(try DomainRecordCaa(from: decoder))
-        case "CNAME": return .domainRecordCname(try DomainRecordCname(from: decoder))
-        case "MX": return .domainRecordMx(try DomainRecordMx(from: decoder))
-        case "NS": return .domainRecordNs(try DomainRecordNs(from: decoder))
-        case "SOA": return .domainRecordSoa(try DomainRecordSoa(from: decoder))
-        case "SRV": return .domainRecordSrv(try DomainRecordSrv(from: decoder))
-        case "TXT": return .domainRecordTxt(try DomainRecordTxt(from: decoder))
-        default: return nil
+        case "AAAA": try .domainRecordAaaa(DomainRecordAaaa(from: decoder))
+        case "CAA": try .domainRecordCaa(DomainRecordCaa(from: decoder))
+        case "CNAME": try .domainRecordCname(DomainRecordCname(from: decoder))
+        case "MX": try .domainRecordMx(DomainRecordMx(from: decoder))
+        case "NS": try .domainRecordNs(DomainRecordNs(from: decoder))
+        case "SOA": try .domainRecordSoa(DomainRecordSoa(from: decoder))
+        case "SRV": try .domainRecordSrv(DomainRecordSrv(from: decoder))
+        case "TXT": try .domainRecordTxt(DomainRecordTxt(from: decoder))
+        default: nil
         }
     }
 }
 
 extension DomainsCreateRecordRequestBody {
     static func decodeUntagged(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(DomainRecordARequest.self) { return .domainRecordARequest(value) }
+        if let value = try? container.decode(DomainRecordARequest.self) {
+            return .domainRecordARequest(value)
+        }
         return nil
     }
 }

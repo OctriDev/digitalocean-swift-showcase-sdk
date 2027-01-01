@@ -16,7 +16,7 @@ public final class FunctionsNamespace: Sendable {
     /// Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
     /// `/v2/functions/namespaces`.
     public func listNamespaces(requestOptions: RequestOptions? = nil) async throws -> ListNamespaces {
-        return try await FunctionsMethods.functionsListNamespaces(config: config, requestOptions: requestOptions)
+        try await FunctionsMethods.functionsListNamespaces(config: config, requestOptions: requestOptions)
     }
 
     /// Creates a new serverless functions namespace in the desired region and associates it with the provided label. A
@@ -27,7 +27,7 @@ public final class FunctionsNamespace: Sendable {
         label: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NamespaceCreated {
-        return try await FunctionsMethods.functionsCreateNamespace(
+        try await FunctionsMethods.functionsCreateNamespace(
             config: config,
             region: region,
             label: label,
@@ -41,7 +41,7 @@ public final class FunctionsNamespace: Sendable {
         namespaceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NamespaceCreated {
-        return try await FunctionsMethods.functionsGetNamespace(
+        try await FunctionsMethods.functionsGetNamespace(
             config: config,
             namespaceId: namespaceId,
             requestOptions: requestOptions
@@ -58,7 +58,7 @@ public final class FunctionsNamespace: Sendable {
         namespaceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FunctionsMethods.functionsDeleteNamespace(
+        try await FunctionsMethods.functionsDeleteNamespace(
             config: config,
             namespaceId: namespaceId,
             requestOptions: requestOptions
@@ -68,7 +68,7 @@ public final class FunctionsNamespace: Sendable {
     /// Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET
     /// request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
     public func listTriggers(namespaceId: String, requestOptions: RequestOptions? = nil) async throws -> ListTriggers {
-        return try await FunctionsMethods.functionsListTriggers(
+        try await FunctionsMethods.functionsListTriggers(
             config: config,
             namespaceId: namespaceId,
             requestOptions: requestOptions
@@ -87,7 +87,7 @@ public final class FunctionsNamespace: Sendable {
         scheduledDetails: ScheduledDetails,
         requestOptions: RequestOptions? = nil
     ) async throws -> TriggerResponse {
-        return try await FunctionsMethods.functionsCreateTrigger(
+        try await FunctionsMethods.functionsCreateTrigger(
             config: config,
             namespaceId: namespaceId,
             name: name,
@@ -106,7 +106,7 @@ public final class FunctionsNamespace: Sendable {
         triggerName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TriggerResponse {
-        return try await FunctionsMethods.functionsGetTrigger(
+        try await FunctionsMethods.functionsGetTrigger(
             config: config,
             namespaceId: namespaceId,
             triggerName: triggerName,
@@ -124,7 +124,7 @@ public final class FunctionsNamespace: Sendable {
         scheduledDetails: ScheduledDetails? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TriggerResponse {
-        return try await FunctionsMethods.functionsUpdateTrigger(
+        try await FunctionsMethods.functionsUpdateTrigger(
             config: config,
             namespaceId: namespaceId,
             triggerName: triggerName,
@@ -135,16 +135,16 @@ public final class FunctionsNamespace: Sendable {
     }
 }
 
-extension FunctionsNamespace {
+public extension FunctionsNamespace {
     /// Deletes the given trigger. To delete trigger, send a DELETE request to
     /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion returns a 204 response.
     @discardableResult
-    public func deleteTrigger(
+    func deleteTrigger(
         namespaceId: String,
         triggerName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FunctionsMethods.functionsDeleteTrigger(
+        try await FunctionsMethods.functionsDeleteTrigger(
             config: config,
             namespaceId: namespaceId,
             triggerName: triggerName,
@@ -154,11 +154,11 @@ extension FunctionsNamespace {
 
     /// Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
     /// `/v2/functions/namespaces/{namespace_id}/keys`.
-    public func accessKeyList(
+    func accessKeyList(
         namespaceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AccessKeyList {
-        return try await FunctionsMethods.functionsAccessKeyList(
+        try await FunctionsMethods.functionsAccessKeyList(
             config: config,
             namespaceId: namespaceId,
             requestOptions: requestOptions
@@ -168,13 +168,13 @@ extension FunctionsNamespace {
     /// Creates a new access key for a serverless functions namespace. The access key can be used to authenticate
     /// requests to the namespace's functions. The secret key is only returned once upon creation. To create an access
     /// key, send a POST request to `/v2/functions/namespaces/{namespace_id}/keys`.
-    public func accessKeyCreate(
+    func accessKeyCreate(
         namespaceId: String,
         name: String,
         expiresIn: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AccessKeyCreate {
-        return try await FunctionsMethods.functionsAccessKeyCreate(
+        try await FunctionsMethods.functionsAccessKeyCreate(
             config: config,
             namespaceId: namespaceId,
             name: name,
@@ -185,13 +185,13 @@ extension FunctionsNamespace {
 
     /// Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT
     /// request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
-    public func accessKeyUpdate(
+    func accessKeyUpdate(
         namespaceId: String,
         keyId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AccessKeyUpdate {
-        return try await FunctionsMethods.functionsAccessKeyUpdate(
+        try await FunctionsMethods.functionsAccessKeyUpdate(
             config: config,
             namespaceId: namespaceId,
             keyId: keyId,
@@ -202,12 +202,12 @@ extension FunctionsNamespace {
 
     /// Deletes an access key for a serverless functions namespace. To delete an access key, send a DELETE request to
     /// `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
-    public func accessKeyDelete(
+    func accessKeyDelete(
         namespaceId: String,
         keyId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await FunctionsMethods.functionsAccessKeyDelete(
+        try await FunctionsMethods.functionsAccessKeyDelete(
             config: config,
             namespaceId: namespaceId,
             keyId: keyId,

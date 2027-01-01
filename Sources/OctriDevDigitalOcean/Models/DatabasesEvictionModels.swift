@@ -22,10 +22,10 @@ public struct EvictionPolicyResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension EvictionPolicyResponse {
-    public init(from decoder: Decoder) throws {
+public extension EvictionPolicyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evictionPolicy = try container.sdkDecodeRequired(.evictionPolicy)
+        evictionPolicy = try container.sdkDecodeRequired(.evictionPolicy)
     }
 }
 

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reservedIPs_create")
         let actual = try await client.reservedIps.create(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,26 +19,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPs_create", "401")
         await example.expectError(401) {
-        try await client.reservedIps.create(
-                    body: example.argument("body")
-                )
+            try await client.reservedIps.create(
+                body: example.argument("body")
+            )
         }
     }
 
     func testReservedIpsDelete() async throws {
         let client = try mockClient()
         _ = try await client.reservedIps.delete(
-                    reservedIp: "45.55.96.47"
-                )
+            reservedIp: "45.55.96.47"
+        )
     }
 
     func testReservedIpsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPs_delete", "401")
         await example.expectError(401) {
-        try await client.reservedIps.delete(
-                    reservedIp: "45.55.96.47"
-                )
+            try await client.reservedIps.delete(
+                reservedIp: "45.55.96.47"
+            )
         }
     }
 
@@ -46,8 +46,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reservedIPs_get")
         let actual = try await client.reservedIps.get(
-                    reservedIp: "45.55.96.47"
-                )
+            reservedIp: "45.55.96.47"
+        )
         try example.expect(actual)
     }
 
@@ -55,9 +55,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPs_get", "401")
         await example.expectError(401) {
-        try await client.reservedIps.get(
-                    reservedIp: "45.55.96.47"
-                )
+            try await client.reservedIps.get(
+                reservedIp: "45.55.96.47"
+            )
         }
     }
 
@@ -65,9 +65,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("reservedIPs_list")
         let actual = try await client.reservedIps.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -75,10 +75,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("reservedIPs_list", "401")
         await example.expectError(401) {
-        try await client.reservedIps.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.reservedIps.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 }

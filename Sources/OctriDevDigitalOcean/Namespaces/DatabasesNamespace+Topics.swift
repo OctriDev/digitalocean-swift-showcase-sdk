@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To list all of a Kafka cluster's topics, send a GET request to `/v2/databases/$DATABASE_ID/topics`. The result
     /// will be a JSON object with a `topics` key.
-    public func listKafkaTopics(
+    func listKafkaTopics(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaTopics {
-        return try await DatabasesMethods.databasesListKafkaTopics(
+        try await DatabasesMethods.databasesListKafkaTopics(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -27,7 +27,7 @@ extension DatabasesNamespace {
     ///
     /// To create a topic attached to a Kafka cluster, send a POST request to `/v2/databases/$DATABASE_ID/topics`. The
     /// result will be a JSON object with a `topic` key.
-    public func createKafkaTopic(
+    func createKafkaTopic(
         databaseClusterUuid: String,
         name: String,
         replicationFactor: Int? = nil,
@@ -35,7 +35,7 @@ extension DatabasesNamespace {
         config: KafkaTopicConfig? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaTopicResponse {
-        return try await DatabasesMethods.databasesCreateKafkaTopic(
+        try await DatabasesMethods.databasesCreateKafkaTopic(
             config: self.config,
             databaseClusterUuid: databaseClusterUuid,
             name: name,
@@ -48,12 +48,12 @@ extension DatabasesNamespace {
 
     /// To retrieve a given topic by name from the set of a Kafka cluster's topics, send a GET request to
     /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
-    public func getKafkaTopic(
+    func getKafkaTopic(
         databaseClusterUuid: String,
         topicName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaTopicResponse {
-        return try await DatabasesMethods.databasesGetKafkaTopic(
+        try await DatabasesMethods.databasesGetKafkaTopic(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             topicName: topicName,
@@ -67,7 +67,7 @@ extension DatabasesNamespace {
     ///
     /// To update a topic attached to a Kafka cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
-    public func updateKafkaTopic(
+    func updateKafkaTopic(
         databaseClusterUuid: String,
         topicName: String,
         replicationFactor: Int? = nil,
@@ -75,7 +75,7 @@ extension DatabasesNamespace {
         config: KafkaTopicConfig? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> KafkaTopicResponse {
-        return try await DatabasesMethods.databasesUpdateKafkaTopic(
+        try await DatabasesMethods.databasesUpdateKafkaTopic(
             config: self.config,
             databaseClusterUuid: databaseClusterUuid,
             topicName: topicName,
@@ -90,12 +90,12 @@ extension DatabasesNamespace {
     /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. A status of 204 will be given. This indicates that the request
     /// was processed successfully, but that no response body is needed.
     @discardableResult
-    public func deleteKafkaTopic(
+    func deleteKafkaTopic(
         databaseClusterUuid: String,
         topicName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDeleteKafkaTopic(
+        try await DatabasesMethods.databasesDeleteKafkaTopic(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             topicName: topicName,

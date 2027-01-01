@@ -22,11 +22,11 @@ public struct KubernetesSize: Codable, Sendable {
     }
 }
 
-extension KubernetesSize {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
+        name = try container.sdkDecodeIfPresent(.name)
+        slug = try container.sdkDecodeIfPresent(.slug)
     }
 }
 
@@ -49,11 +49,11 @@ public struct KubernetesRegion: Codable, Sendable {
     }
 }
 
-extension KubernetesRegion {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
+        name = try container.sdkDecodeIfPresent(.name)
+        slug = try container.sdkDecodeIfPresent(.slug)
     }
 }
 
@@ -70,10 +70,10 @@ public struct KubernetesOptions: Codable, Sendable, SdkResource {
     }
 }
 
-extension KubernetesOptions {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeIfPresent(.options)
+        options = try container.sdkDecodeIfPresent(.options)
     }
 }
 
@@ -99,11 +99,11 @@ public struct KubernetesOptionsOptions: Codable, Sendable {
     }
 }
 
-extension KubernetesOptionsOptions {
-    public init(from decoder: Decoder) throws {
+public extension KubernetesOptionsOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.sizes = try container.sdkDecodeIfPresent(.sizes)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        sizes = try container.sdkDecodeIfPresent(.sizes)
     }
 }

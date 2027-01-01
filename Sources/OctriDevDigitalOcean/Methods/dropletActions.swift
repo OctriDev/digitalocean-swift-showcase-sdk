@@ -9,7 +9,7 @@ import Foundation
 
 public enum DropletActionsMethods {}
 
-extension DropletActionsMethods {
+public extension DropletActionsMethods {
     /// To retrieve a list of all actions that have been executed for a Droplet, send a GET request to
     /// `/v2/droplets/$DROPLET_ID/actions`. The results will be returned as a JSON object with an `actions` key. This
     /// will be set to an array filled with `action` objects containing the standard `action` attributes.
@@ -18,7 +18,7 @@ extension DropletActionsMethods {
     ///   - dropletId: A unique identifier for a Droplet instance.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func dropletActionsList(
+    static func dropletActionsList(
         config: ClientConfig,
         dropletId: Int,
         perPage: Int? = nil,
@@ -27,11 +27,11 @@ extension DropletActionsMethods {
     ) async throws -> AllDropletActions {
         try validateRange("droplet_id", Double(dropletId), min: 1)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -51,8 +51,9 @@ extension DropletActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -82,7 +83,7 @@ extension DropletActionsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletActionsPost(
+    static func dropletActionsPost(
         config: ClientConfig,
         dropletId: Int,
         body: DropletActionsPostRequestBody? = nil,
@@ -94,7 +95,7 @@ extension DropletActionsMethods {
             "POST",
             ["/v2/droplets/", sdkPathParameter("droplet_id", dropletId), "/actions"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "dropletActions_post",
             options: requestOptions,
@@ -103,7 +104,7 @@ extension DropletActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

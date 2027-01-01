@@ -32,12 +32,12 @@ public struct DatabaseKafkaSchemaCreate: Codable, Sendable {
     }
 }
 
-extension DatabaseKafkaSchemaCreate {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseKafkaSchemaCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.subjectName = try container.sdkDecodeIfPresent(.subjectName)
-        self.schemaType = try container.sdkDecodeIfPresent(.schemaType)
-        self.schema = try container.sdkDecodeIfPresent(.schema)
+        subjectName = try container.sdkDecodeIfPresent(.subjectName)
+        schemaType = try container.sdkDecodeIfPresent(.schemaType)
+        schema = try container.sdkDecodeIfPresent(.schema)
     }
 }
 
@@ -130,25 +130,25 @@ public struct DatabaseReplica: Codable, Sendable {
     }
 }
 
-extension DatabaseReplica {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseReplica {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.privateNetworkUuid = try container.sdkDecodeIfPresent(.privateNetworkUuid)
-        self.connection = try container.sdkDecodeIfPresent(.connection)
-        self.privateConnection = try container.sdkDecodeIfPresent(.privateConnection)
-        self.storageSizeMib = try container.sdkDecodeIfPresent(.storageSizeMib)
-        self.doSettings = try container.sdkDecodeIfPresent(.doSettings)
-        if let value = self.id {
+        name = try container.sdkDecodeRequired(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        status = try container.sdkDecodeIfPresent(.status)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        privateNetworkUuid = try container.sdkDecodeIfPresent(.privateNetworkUuid)
+        connection = try container.sdkDecodeIfPresent(.connection)
+        privateConnection = try container.sdkDecodeIfPresent(.privateConnection)
+        storageSizeMib = try container.sdkDecodeIfPresent(.storageSizeMib)
+        doSettings = try container.sdkDecodeIfPresent(.doSettings)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -207,16 +207,16 @@ public struct DatabaseReplicaPrivateConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseReplicaPrivateConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseReplicaPrivateConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -234,10 +234,10 @@ public struct DatabaseVersionOptions: Codable, Sendable {
     }
 }
 
-extension DatabaseVersionOptions {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseVersionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
+        versions = try container.sdkDecodeIfPresent(.versions)
     }
 }
 
@@ -255,10 +255,10 @@ public struct DatabaseRegionOptions: Codable, Sendable {
     }
 }
 
-extension DatabaseRegionOptions {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseRegionOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
+        regions = try container.sdkDecodeIfPresent(.regions)
     }
 }
 
@@ -315,16 +315,16 @@ public struct DatabaseReplicaConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseReplicaConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseReplicaConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -343,10 +343,10 @@ public struct DatabaseLayoutOptions: Codable, Sendable {
     }
 }
 
-extension DatabaseLayoutOptions {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseLayoutOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -370,12 +370,12 @@ public struct DatabaseUserRequest: Codable, Sendable {
     }
 }
 
-extension DatabaseUserRequest {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseUserRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.mysqlSettings = try container.sdkDecodeIfPresent(.mysqlSettings)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
+        name = try container.sdkDecodeRequired(.name)
+        mysqlSettings = try container.sdkDecodeIfPresent(.mysqlSettings)
+        settings = try container.sdkDecodeIfPresent(.settings)
     }
 }
 

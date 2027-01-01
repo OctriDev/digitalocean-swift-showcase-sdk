@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcNatGatewaysMethods {
+public extension VpcNatGatewaysMethods {
     /// To show information about an individual VPC NAT gateway, send a GET request to
     /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
     ///
     /// - Parameters:
     ///   - id: The unique identifier of the VPC NAT gateway.
-    public static func vpcnatgatewaysGet(
+    static func vpcnatgatewaysGet(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension VpcNatGatewaysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension VpcNatGatewaysMethods {
     ///   - udpTimeoutSeconds: The UDP timeout in seconds for the VPC NAT gateway.
     ///   - icmpTimeoutSeconds: The ICMP timeout in seconds for the VPC NAT gateway.
     ///   - tcpTimeoutSeconds: The TCP timeout in seconds for the VPC NAT gateway.
-    public static func vpcnatgatewaysUpdate(
+    static func vpcnatgatewaysUpdate(
         config: ClientConfig,
         id: String,
         name: String,
@@ -81,7 +81,7 @@ extension VpcNatGatewaysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -98,11 +98,11 @@ struct VpcnatgatewaysUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encodeIfPresent(self.vpcs, forKey: SdkCodingKey("vpcs"))
-        try keyedContainer.encodeIfPresent(self.udpTimeoutSeconds, forKey: SdkCodingKey("udp_timeout_seconds"))
-        try keyedContainer.encodeIfPresent(self.icmpTimeoutSeconds, forKey: SdkCodingKey("icmp_timeout_seconds"))
-        try keyedContainer.encodeIfPresent(self.tcpTimeoutSeconds, forKey: SdkCodingKey("tcp_timeout_seconds"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(vpcs, forKey: SdkCodingKey("vpcs"))
+        try keyedContainer.encodeIfPresent(udpTimeoutSeconds, forKey: SdkCodingKey("udp_timeout_seconds"))
+        try keyedContainer.encodeIfPresent(icmpTimeoutSeconds, forKey: SdkCodingKey("icmp_timeout_seconds"))
+        try keyedContainer.encodeIfPresent(tcpTimeoutSeconds, forKey: SdkCodingKey("tcp_timeout_seconds"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// harness-api forwards the decision into the owning microVM via the inbound runtime.v1.OHR.ResolveHITL RPC (dialed
     /// through the guest-fronting proxy), which unblocks the gated agent action. The resolution is also echoed to all
     /// attached clients as a HITLResolved event on StreamSession. Returns 204 No Content on success.
@@ -23,7 +23,7 @@ extension HarnessRuntimeMethods {
     ///     interpreted.
     ///   - source: How a HITL resolution was triggered. Defaults to
     ///     RESOLUTION_SOURCE_OUT_OF_BAND when omitted.
-    public static func harnessPostSessionHitl(
+    static func harnessPostSessionHitl(
         config: ClientConfig,
         sessionId: String,
         requestId: String,
@@ -41,7 +41,7 @@ extension HarnessRuntimeMethods {
                 "/v2/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/hitl/",
-                sdkPathParameter("request_id", requestId)
+                sdkPathParameter("request_id", requestId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -60,8 +60,9 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }
@@ -73,8 +74,8 @@ struct HarnessPostSessionHitlRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.outcome, forKey: SdkCodingKey("outcome"))
-        try keyedContainer.encodeIfPresent(self.reason, forKey: SdkCodingKey("reason"))
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encode(outcome, forKey: SdkCodingKey("outcome"))
+        try keyedContainer.encodeIfPresent(reason, forKey: SdkCodingKey("reason"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
     }
 }

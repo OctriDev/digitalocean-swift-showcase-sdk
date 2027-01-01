@@ -18,10 +18,10 @@ public struct AppsCreateDeploymentRequest: Codable, Sendable {
     }
 }
 
-extension AppsCreateDeploymentRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsCreateDeploymentRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.forceBuild = try container.sdkDecodeIfPresent(.forceBuild)
+        forceBuild = try container.sdkDecodeIfPresent(.forceBuild)
     }
 }
 
@@ -43,11 +43,11 @@ public struct AppsCreateAppRequestRequest: Codable, Sendable {
     }
 }
 
-extension AppsCreateAppRequestRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsCreateAppRequestRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
+        spec = try container.sdkDecodeRequired(.spec)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
     }
 }
 
@@ -69,11 +69,11 @@ public struct AppsCreateAppRequest: Codable, Sendable {
     }
 }
 
-extension AppsCreateAppRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsCreateAppRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
+        spec = try container.sdkDecodeRequired(.spec)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
     }
 }
 

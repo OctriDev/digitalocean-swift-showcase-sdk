@@ -57,9 +57,9 @@ extension ServerlessInferenceMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.modelId, forKey: SdkCodingKey("model_id"))
-            try keyedContainer.encode(self.input, forKey: SdkCodingKey("input"))
-            try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+            try keyedContainer.encode(modelId, forKey: SdkCodingKey("model_id"))
+            try keyedContainer.encode(input, forKey: SdkCodingKey("input"))
+            try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
         }
     }
 }

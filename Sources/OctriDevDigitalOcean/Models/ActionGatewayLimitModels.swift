@@ -22,11 +22,11 @@ public struct LimitOverride: Codable, Sendable {
     }
 }
 
-extension LimitOverride {
-    public init(from decoder: Decoder) throws {
+public extension LimitOverride {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.category = try container.sdkDecodeRequired(.category)
-        self.requestsPerMinute = try container.sdkDecodeRequired(.requestsPerMinute)
+        category = try container.sdkDecodeRequired(.category)
+        requestsPerMinute = try container.sdkDecodeRequired(.requestsPerMinute)
     }
 }
 

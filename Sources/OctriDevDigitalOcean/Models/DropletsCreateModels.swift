@@ -9,7 +9,6 @@ public indirect enum DropletsCreateResponse: Sendable {
 }
 
 extension DropletsCreateResponse: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -39,11 +38,11 @@ extension DropletsCreateResponse {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             DropletsCreateResponseSingleDropletResponse.self,
-            as: Self.dropletsCreateResponseSingleDropletResponse
+            as: dropletsCreateResponseSingleDropletResponse
         )
         closest.offer(
             DropletsCreateResponseMultipleDropletResponse.self,
-            as: Self.dropletsCreateResponseMultipleDropletResponse
+            as: dropletsCreateResponseMultipleDropletResponse
         )
     }
 }
@@ -53,12 +52,12 @@ extension DropletsCreateResponse {
         if let value = try? container.decode(
             DropletsCreateResponseSingleDropletResponse.self
         ) {
-            return             .dropletsCreateResponseSingleDropletResponse(value)
+            return .dropletsCreateResponseSingleDropletResponse(value)
         }
         if let value = try? container.decode(
             DropletsCreateResponseMultipleDropletResponse.self
         ) {
-            return             .dropletsCreateResponseMultipleDropletResponse(value)
+            return .dropletsCreateResponseMultipleDropletResponse(value)
         }
         return nil
     }
@@ -70,7 +69,6 @@ public indirect enum DropletCreateRequestImage: Sendable {
 }
 
 extension DropletCreateRequestImage: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -244,30 +242,30 @@ public struct DropletCreateRequest: Codable, Sendable {
     }
 }
 
-extension DropletCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DropletCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
-        self.backups = try container.sdkDecodeIfPresent(.backups)
-        self.backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
-        self.ipv6 = try container.sdkDecodeIfPresent(.ipv6)
-        self.monitoring = try container.sdkDecodeIfPresent(.monitoring)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.userData = try container.sdkDecodeIfPresent(.userData)
-        self.privateNetworking = try container.sdkDecodeIfPresent(.privateNetworking)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
-        self.publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
+        size = try container.sdkDecodeRequired(.size)
+        image = try container.sdkDecodeRequired(.image)
+        region = try container.sdkDecodeIfPresent(.region)
+        sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
+        backups = try container.sdkDecodeIfPresent(.backups)
+        backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
+        ipv6 = try container.sdkDecodeIfPresent(.ipv6)
+        monitoring = try container.sdkDecodeIfPresent(.monitoring)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        userData = try container.sdkDecodeIfPresent(.userData)
+        privateNetworking = try container.sdkDecodeIfPresent(.privateNetworking)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
+        publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
     }
 }
 
-extension DropletCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension DropletCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(size, forKey: .size)
         try container.encode(image, forKey: .image)
@@ -295,7 +293,6 @@ public indirect enum DropletCreateSshKeysItem: Sendable {
 }
 
 extension DropletCreateSshKeysItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -341,7 +338,6 @@ public indirect enum DropletCreateImage: Sendable {
 }
 
 extension DropletCreateImage: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -396,11 +392,11 @@ public struct DropletsCreateResponseSingleDropletResponse: Codable, Sendable {
     }
 }
 
-extension DropletsCreateResponseSingleDropletResponse {
-    public init(from decoder: Decoder) throws {
+public extension DropletsCreateResponseSingleDropletResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.droplet = try container.sdkDecodeRequired(.droplet)
-        self.links = try container.sdkDecodeRequired(.links)
+        droplet = try container.sdkDecodeRequired(.droplet)
+        links = try container.sdkDecodeRequired(.links)
     }
 }
 
@@ -543,38 +539,38 @@ public struct DropletSingleCreateRequest: Codable, Sendable {
         self.withDropletAgent = withDropletAgent
         self.publicNetworking = publicNetworking
         self.clear = clear
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
     }
 }
 
-extension DropletSingleCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DropletSingleCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
-        self.backups = try container.sdkDecodeIfPresent(.backups)
-        self.backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
-        self.ipv6 = try container.sdkDecodeIfPresent(.ipv6)
-        self.monitoring = try container.sdkDecodeIfPresent(.monitoring)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.userData = try container.sdkDecodeIfPresent(.userData)
-        self.privateNetworking = try container.sdkDecodeIfPresent(.privateNetworking)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
-        self.publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
+        name = try container.sdkDecodeRequired(.name)
+        size = try container.sdkDecodeRequired(.size)
+        image = try container.sdkDecodeRequired(.image)
+        region = try container.sdkDecodeIfPresent(.region)
+        sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
+        backups = try container.sdkDecodeIfPresent(.backups)
+        backupPolicy = try container.sdkDecodeIfPresent(.backupPolicy)
+        ipv6 = try container.sdkDecodeIfPresent(.ipv6)
+        monitoring = try container.sdkDecodeIfPresent(.monitoring)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        userData = try container.sdkDecodeIfPresent(.userData)
+        privateNetworking = try container.sdkDecodeIfPresent(.privateNetworking)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        withDropletAgent = try container.sdkDecodeIfPresent(.withDropletAgent)
+        publicNetworking = try container.sdkDecodeIfPresent(.publicNetworking)
+        try validateLength("name", name, min: nil, max: 255)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9]?[a-z0-9A-Z.\-]*[a-z0-9A-Z]$"#)
     }
 }
 
-extension DropletSingleCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension DropletSingleCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(size, forKey: .size)

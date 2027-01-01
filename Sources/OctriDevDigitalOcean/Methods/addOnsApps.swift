@@ -9,9 +9,9 @@ import Foundation
 
 public enum AddOnsMethods {}
 
-extension AddOnsMethods {
+public extension AddOnsMethods {
     /// To fetch details of all available Add-On Applications, send a GET request to `/v2/add-ons/apps`.
-    public static func addonsGetApp(
+    static func addonsGetApp(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddonsGetApp {
@@ -33,7 +33,7 @@ extension AddOnsMethods {
     /// - Parameters:
     ///   - appSlug: The slug identifier for the application whose metadata is being
     ///     requested.
-    public static func addonsGetAppMetadata(
+    static func addonsGetAppMetadata(
         config: ClientConfig,
         appSlug: String,
         requestOptions: RequestOptions? = nil
@@ -50,7 +50,7 @@ extension AddOnsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

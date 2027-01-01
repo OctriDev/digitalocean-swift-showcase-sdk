@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
-    public struct McpServersCreateOptions: Codable, Sendable {
+public extension ActionGatewayMethods {
+    struct McpServersCreateOptions: Codable, Sendable {
         public var serverRef: String
         public var endpoint: String
         public var transport: McpServerCreateRequestTransport?
@@ -99,7 +99,7 @@ extension ActionGatewayMethods {
     ///     sent back through consent. Set it no longer than the provider's own token
     ///     lifetime, so the prompt arrives before a tool call fails against an expired
     ///     token.
-    public static func mcpServersCreate(
+    static func mcpServersCreate(
         config: ClientConfig,
         options: McpServersCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -126,7 +126,7 @@ extension ActionGatewayMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -150,37 +150,37 @@ struct McpServersCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.serverRef, forKey: SdkCodingKey("serverRef"))
-        try keyedContainer.encode(self.endpoint, forKey: SdkCodingKey("endpoint"))
-        try keyedContainer.encodeIfPresent(self.transport, forKey: SdkCodingKey("transport"))
-        try keyedContainer.encodeIfPresent(self.credentialRefSource, forKey: SdkCodingKey("credentialRefSource"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.credentialRef, forKey: SdkCodingKey("credentialRef"))
-        try keyedContainer.encodeIfPresent(self.apiKey, forKey: SdkCodingKey("api_key"))
-        try keyedContainer.encodeIfPresent(self.oauthClientId, forKey: SdkCodingKey("oauth_client_id"))
-        try keyedContainer.encodeIfPresent(self.oauthClientSecret, forKey: SdkCodingKey("oauth_client_secret"))
-        try keyedContainer.encodeIfPresent(self.oauthAuthorizeUrl, forKey: SdkCodingKey("oauth_authorize_url"))
-        try keyedContainer.encodeIfPresent(self.oauthTokenUrl, forKey: SdkCodingKey("oauth_token_url"))
-        try keyedContainer.encodeIfPresent(self.oauthScopes, forKey: SdkCodingKey("oauth_scopes"))
+        try keyedContainer.encode(serverRef, forKey: SdkCodingKey("serverRef"))
+        try keyedContainer.encode(endpoint, forKey: SdkCodingKey("endpoint"))
+        try keyedContainer.encodeIfPresent(transport, forKey: SdkCodingKey("transport"))
+        try keyedContainer.encodeIfPresent(credentialRefSource, forKey: SdkCodingKey("credentialRefSource"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(credentialRef, forKey: SdkCodingKey("credentialRef"))
+        try keyedContainer.encodeIfPresent(apiKey, forKey: SdkCodingKey("api_key"))
+        try keyedContainer.encodeIfPresent(oauthClientId, forKey: SdkCodingKey("oauth_client_id"))
+        try keyedContainer.encodeIfPresent(oauthClientSecret, forKey: SdkCodingKey("oauth_client_secret"))
+        try keyedContainer.encodeIfPresent(oauthAuthorizeUrl, forKey: SdkCodingKey("oauth_authorize_url"))
+        try keyedContainer.encodeIfPresent(oauthTokenUrl, forKey: SdkCodingKey("oauth_token_url"))
+        try keyedContainer.encodeIfPresent(oauthScopes, forKey: SdkCodingKey("oauth_scopes"))
         try keyedContainer.encodeIfPresent(
-            self.oauthAuthorizationTtlSeconds,
+            oauthAuthorizationTtlSeconds,
             forKey: SdkCodingKey("oauth_authorization_ttl_seconds")
         )
     }
 
     init(options: ActionGatewayMethods.McpServersCreateOptions) {
-        self.serverRef = options.serverRef
-        self.endpoint = options.endpoint
-        self.transport = options.transport
-        self.credentialRefSource = options.credentialRefSource
-        self.description = options.description
-        self.credentialRef = options.credentialRef
-        self.apiKey = options.apiKey
-        self.oauthClientId = options.oauthClientId
-        self.oauthClientSecret = options.oauthClientSecret
-        self.oauthAuthorizeUrl = options.oauthAuthorizeUrl
-        self.oauthTokenUrl = options.oauthTokenUrl
-        self.oauthScopes = options.oauthScopes
-        self.oauthAuthorizationTtlSeconds = options.oauthAuthorizationTtlSeconds
+        serverRef = options.serverRef
+        endpoint = options.endpoint
+        transport = options.transport
+        credentialRefSource = options.credentialRefSource
+        description = options.description
+        credentialRef = options.credentialRef
+        apiKey = options.apiKey
+        oauthClientId = options.oauthClientId
+        oauthClientSecret = options.oauthClientSecret
+        oauthAuthorizeUrl = options.oauthAuthorizeUrl
+        oauthTokenUrl = options.oauthTokenUrl
+        oauthScopes = options.oauthScopes
+        oauthAuthorizationTtlSeconds = options.oauthAuthorizationTtlSeconds
     }
 }

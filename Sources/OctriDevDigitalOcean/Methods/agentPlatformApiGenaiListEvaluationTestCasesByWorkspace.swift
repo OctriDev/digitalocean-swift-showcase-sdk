@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all evaluation test cases by a workspace, send a GET request to
     /// `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
     ///
     /// - Parameters:
     ///   - workspaceUuid: Workspace UUID.
-    public static func genaiListEvaluationTestCasesByWorkspace(
+    static func genaiListEvaluationTestCasesByWorkspace(
         config: ClientConfig,
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -23,7 +23,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/workspaces/",
                 sdkPathParameter("workspace_uuid", workspaceUuid),
-                "/evaluation_test_cases"
+                "/evaluation_test_cases",
             ].joined(),
             config: config,
             decoder: .json,
@@ -34,7 +34,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

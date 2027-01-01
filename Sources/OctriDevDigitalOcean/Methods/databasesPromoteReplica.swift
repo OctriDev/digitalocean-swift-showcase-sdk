@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To promote a specific read-only replica, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME/promote`. **Note**: Read-only replicas are not supported for
     /// Caching or Valkey clusters. A status of 204 will be given. This indicates that the request was processed
@@ -16,7 +16,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - replicaName: The name of the database replica.
-    public static func databasesPromoteReplica(
+    static func databasesPromoteReplica(
         config: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
@@ -31,7 +31,7 @@ extension DatabasesMethods {
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/replicas/",
                 sdkPathParameter("replica_name", replicaName),
-                "/promote"
+                "/promote",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -42,7 +42,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SnapshotsMethods {
+public extension SnapshotsMethods {
     /// Both Droplet and volume snapshots are managed through the `/v2/snapshots/` endpoint. To delete a snapshot, send
     /// a DELETE request to `/v2/snapshots/$SNAPSHOT_ID`. A status of 204 will be given. This indicates that the request
     /// was processed successfully, but that no response body is needed.
@@ -15,7 +15,7 @@ extension SnapshotsMethods {
     /// - Parameters:
     ///   - snapshotId: Either the ID of an existing snapshot. This will be an integer
     ///     for a Droplet snapshot or a string for a volume snapshot.
-    public static func snapshotsDelete(
+    static func snapshotsDelete(
         config: ClientConfig,
         snapshotId: SnapshotsGetSnapshotId,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension SnapshotsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

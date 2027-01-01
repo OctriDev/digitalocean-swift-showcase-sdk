@@ -23,11 +23,11 @@ public struct AppsGetLogsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppsGetLogsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsGetLogsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.historicUrls = try container.sdkDecodeIfPresent(.historicUrls)
-        self.liveUrl = try container.sdkDecodeIfPresent(.liveUrl)
+        historicUrls = try container.sdkDecodeIfPresent(.historicUrls)
+        liveUrl = try container.sdkDecodeIfPresent(.liveUrl)
     }
 }
 
@@ -46,10 +46,10 @@ public struct AppsGetExecResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppsGetExecResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsGetExecResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
+        url = try container.sdkDecodeIfPresent(.url)
     }
 }
 
@@ -66,10 +66,10 @@ public struct AppsGetInstanceSizeResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppsGetInstanceSizeResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsGetInstanceSizeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.instanceSize = try container.sdkDecodeIfPresent(.instanceSize)
+        instanceSize = try container.sdkDecodeIfPresent(.instanceSize)
     }
 }
 

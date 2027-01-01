@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayNamespace {
+public extension ActionGatewayNamespace {
     /// Returns the user IDs known for your team: session `actor_id` values, the `user_id` of connections that are not
     /// revoked, and actors with limit overrides. Only sessions and connections you can see count. Offset-paged with
     /// page and `per_page`.
-    public func usersList(
+    func usersList(
         userId: String? = nil,
         sort: UsersListSort? = nil,
         sortDirection: UsersListSortDirection? = nil,
@@ -19,7 +19,7 @@ extension ActionGatewayNamespace {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListUsersResponse {
-        return try await ActionGatewayMethods.usersList(
+        try await ActionGatewayMethods.usersList(
             config: config,
             userId: userId,
             sort: sort,
@@ -32,7 +32,7 @@ extension ActionGatewayNamespace {
 
     /// Returns the sessions and non-revoked connections of one user ID. Returns 404 when the user has none you can see
     /// and no limit overrides.
-    public func usersGet(userId: String, requestOptions: RequestOptions? = nil) async throws -> GetUserResponse {
-        return try await ActionGatewayMethods.usersGet(config: config, userId: userId, requestOptions: requestOptions)
+    func usersGet(userId: String, requestOptions: RequestOptions? = nil) async throws -> GetUserResponse {
+        try await ActionGatewayMethods.usersGet(config: config, userId: userId, requestOptions: requestOptions)
     }
 }

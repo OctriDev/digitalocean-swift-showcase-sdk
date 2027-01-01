@@ -21,16 +21,16 @@ public struct SpeechResponse: Codable, Sendable, SdkResource {
     public init(data: [SpeechAudioItem], created: Int? = nil) throws {
         self.data = data
         self.created = created
-            try validateItems("data", self.data, min: 1, max: nil)
+        try validateItems("data", self.data, min: 1, max: nil)
     }
 }
 
-extension SpeechResponse {
-    public init(from decoder: Decoder) throws {
+public extension SpeechResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.created = try container.sdkDecodeIfPresent(.created)
-            try validateItems("data", self.data, min: 1, max: nil)
+        data = try container.sdkDecodeRequired(.data)
+        created = try container.sdkDecodeIfPresent(.created)
+        try validateItems("data", data, min: 1, max: nil)
     }
 }
 
@@ -49,9 +49,9 @@ public struct SpeechAudioItem: Codable, Sendable {
     }
 }
 
-extension SpeechAudioItem {
-    public init(from decoder: Decoder) throws {
+public extension SpeechAudioItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.b64Json = try container.sdkDecodeRequired(.b64Json)
+        b64Json = try container.sdkDecodeRequired(.b64Json)
     }
 }

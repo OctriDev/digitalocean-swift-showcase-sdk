@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiNamespace {
+public extension AgentPlatformApiNamespace {
     /// Updates metadata for a custom model identified by its UUID. Supply any metadata fields you want to change;
     /// non-empty `input_modalities` and `output_modalities` lists replace the existing lists and are supported only for
     /// Spaces-imported models. A 200 response returns the updated custom model.
     ///
     /// To update custom model metadata, send a PATCH request to `/v2/gen-ai/custom_models/{uuid}/metadata`.
-    public func genaiUpdateCustomModelMetadata(
+    func genaiUpdateCustomModelMetadata(
         options: AgentPlatformApiMethods.GenaiUpdateCustomModelMetadataOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateCustomModelMetadataOutputPublic {
-        return try await AgentPlatformApiMethods.genaiUpdateCustomModelMetadata(
+        try await AgentPlatformApiMethods.genaiUpdateCustomModelMetadata(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -25,13 +25,13 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`.
-    public func genaiListEvaluationDatasets(
+    func genaiListEvaluationDatasets(
         datasetType: GenaiListEvaluationDatasetsDatasetType? = nil,
         datasetParadigm: ApiEvaluationDatasetParadigm? = nil,
         hasGroundTruth: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListEvaluationDatasetsOutput {
-        return try await AgentPlatformApiMethods.genaiListEvaluationDatasets(
+        try await AgentPlatformApiMethods.genaiListEvaluationDatasets(
             config: config,
             datasetType: datasetType,
             datasetParadigm: datasetParadigm,
@@ -45,14 +45,14 @@ extension AgentPlatformApiNamespace {
     /// to associate an uploaded file with the dataset.
     ///
     /// To create an evaluation dataset, send a POST request to `/v2/gen-ai/evaluation_datasets`.
-    public func genaiCreateEvaluationDataset(
+    func genaiCreateEvaluationDataset(
         datasetParadigm: ApiEvaluationDatasetParadigm? = nil,
         datasetType: ApiEvaluationDatasetType? = nil,
         fileUploadDataset: ApiFileUploadDataSource? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateEvaluationDatasetOutput {
-        return try await AgentPlatformApiMethods.genaiCreateEvaluationDataset(
+        try await AgentPlatformApiMethods.genaiCreateEvaluationDataset(
             config: config,
             datasetParadigm: datasetParadigm,
             datasetType: datasetType,
@@ -64,11 +64,11 @@ extension AgentPlatformApiNamespace {
 
     /// To create presigned URLs for evaluation dataset file upload, send a POST request to
     /// `/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls`.
-    public func genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+    func genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateDataSourceFileUploadPresignedUrlsOutput {
-        return try await AgentPlatformApiMethods.genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+        try await AgentPlatformApiMethods.genaiCreateEvaluationDatasetFileUploadPresignedUrls(
             config: config,
             files: files,
             requestOptions: requestOptions
@@ -77,11 +77,11 @@ extension AgentPlatformApiNamespace {
 
     /// To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This
     /// works for both model and agent evaluation datasets.
-    public func genaiDeleteEvaluationDataset(
+    func genaiDeleteEvaluationDataset(
         datasetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteEvaluationDatasetOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteEvaluationDataset(
+        try await AgentPlatformApiMethods.genaiDeleteEvaluationDataset(
             config: config,
             datasetUuid: datasetUuid,
             requestOptions: requestOptions
@@ -90,11 +90,11 @@ extension AgentPlatformApiNamespace {
 
     /// To get a presigned download URL for an evaluation dataset, send a GET request to
     /// `/v2/genai/evaluation_datasets/{dataset_uuid}/download_url`.
-    public func genaiGetEvaluationDatasetDownloadUrl(
+    func genaiGetEvaluationDatasetDownloadUrl(
         datasetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetEvaluationDatasetDownloadURLOutput {
-        return try await AgentPlatformApiMethods.genaiGetEvaluationDatasetDownloadUrl(
+        try await AgentPlatformApiMethods.genaiGetEvaluationDatasetDownloadUrl(
             config: config,
             datasetUuid: datasetUuid,
             requestOptions: requestOptions
@@ -102,9 +102,9 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
-    public func genaiListEvaluationMetrics(requestOptions: RequestOptions? = nil) async
+    func genaiListEvaluationMetrics(requestOptions: RequestOptions? = nil) async
         throws -> ApiListEvaluationMetricsOutput {
-        return try await AgentPlatformApiMethods.genaiListEvaluationMetrics(
+        try await AgentPlatformApiMethods.genaiListEvaluationMetrics(
             config: config,
             requestOptions: requestOptions
         )
@@ -116,13 +116,13 @@ extension AgentPlatformApiNamespace {
     ///
     /// To create a custom LLM-as-judge metric for model evaluation, send a POST request to
     /// `/v2/gen-ai/custom_evaluation_metrics`.
-    public func genaiCreateCustomEvaluationMetric(
+    func genaiCreateCustomEvaluationMetric(
         config: ApiCustomEvaluationMetricConfig? = nil,
         description: String? = nil,
         metricName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateCustomEvaluationMetricOutput {
-        return try await AgentPlatformApiMethods.genaiCreateCustomEvaluationMetric(
+        try await AgentPlatformApiMethods.genaiCreateCustomEvaluationMetric(
             config: self.config,
             config2: config,
             description: description,
@@ -132,13 +132,13 @@ extension AgentPlatformApiNamespace {
     }
 }
 
-extension AgentPlatformApiNamespace {
+public extension AgentPlatformApiNamespace {
     /// Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid` to identify the
     /// metric and provide the metric fields you want to update. The update issues a new metric UUID.
     ///
     /// To update a custom metric (issuing a new metric UUID), send a PUT request to
     /// `/v2/gen-ai/custom_evaluation_metrics/{metric_uuid}`.
-    public func genaiUpdateCustomEvaluationMetric(
+    func genaiUpdateCustomEvaluationMetric(
         metricUuid: String,
         config: ApiCustomEvaluationMetricConfig? = nil,
         description: String? = nil,
@@ -146,7 +146,7 @@ extension AgentPlatformApiNamespace {
         metricUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateCustomEvaluationMetricOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateCustomEvaluationMetric(
+        try await AgentPlatformApiMethods.genaiUpdateCustomEvaluationMetric(
             config: self.config,
             metricUuid: metricUuid,
             config2: config,
@@ -159,11 +159,11 @@ extension AgentPlatformApiNamespace {
 
     /// To soft-delete a custom model evaluation metric, send a DELETE request to
     /// `/v2/gen-ai/custom_evaluation_metrics/{metric_uuid}`.
-    public func genaiDeleteCustomEvaluationMetric(
+    func genaiDeleteCustomEvaluationMetric(
         metricUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteCustomEvaluationMetricOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteCustomEvaluationMetric(
+        try await AgentPlatformApiMethods.genaiDeleteCustomEvaluationMetric(
             config: config,
             metricUuid: metricUuid,
             requestOptions: requestOptions
@@ -171,14 +171,14 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
-    public func genaiRunEvaluationTestCase(
+    func genaiRunEvaluationTestCase(
         agentDeploymentNames: [String]? = nil,
         agentUuids: [String]? = nil,
         runName: String? = nil,
         testCaseUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiRunEvaluationTestCaseOutput {
-        return try await AgentPlatformApiMethods.genaiRunEvaluationTestCase(
+        try await AgentPlatformApiMethods.genaiRunEvaluationTestCase(
             config: config,
             agentDeploymentNames: agentDeploymentNames,
             agentUuids: agentUuids,
@@ -190,11 +190,11 @@ extension AgentPlatformApiNamespace {
 
     /// To retrive information about an existing evaluation run, send a GET request to
     /// `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}`.
-    public func genaiGetEvaluationRun(
+    func genaiGetEvaluationRun(
         evaluationRunUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetEvaluationRunOutput {
-        return try await AgentPlatformApiMethods.genaiGetEvaluationRun(
+        try await AgentPlatformApiMethods.genaiGetEvaluationRun(
             config: config,
             evaluationRunUuid: evaluationRunUuid,
             requestOptions: requestOptions
@@ -203,13 +203,13 @@ extension AgentPlatformApiNamespace {
 
     /// To retrieve results of an evaluation run, send a GET request to
     /// `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results`.
-    public func genaiGetEvaluationRunResults(
+    func genaiGetEvaluationRunResults(
         evaluationRunUuid: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetEvaluationRunResultsOutput {
-        return try await AgentPlatformApiMethods.genaiGetEvaluationRunResults(
+        try await AgentPlatformApiMethods.genaiGetEvaluationRunResults(
             config: config,
             evaluationRunUuid: evaluationRunUuid,
             page: page,
@@ -220,12 +220,12 @@ extension AgentPlatformApiNamespace {
 
     /// To retrieve results of an evaluation run, send a GET request to
     /// `/v2/gen-ai/evaluation_runs/{evaluation_run_uuid}/results/{prompt_id}`.
-    public func genaiGetEvaluationRunPromptResults(
+    func genaiGetEvaluationRunPromptResults(
         evaluationRunUuid: String,
         promptId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetEvaluationRunPromptResultsOutput {
-        return try await AgentPlatformApiMethods.genaiGetEvaluationRunPromptResults(
+        try await AgentPlatformApiMethods.genaiGetEvaluationRunPromptResults(
             config: config,
             evaluationRunUuid: evaluationRunUuid,
             promptId: promptId,
@@ -234,9 +234,9 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To list all evaluation test cases, send a GET request to `/v2/gen-ai/evaluation_test_cases`.
-    public func genaiListEvaluationTestCases(requestOptions: RequestOptions? = nil) async
+    func genaiListEvaluationTestCases(requestOptions: RequestOptions? = nil) async
         throws -> ApiListEvaluationTestCasesOutput {
-        return try await AgentPlatformApiMethods.genaiListEvaluationTestCases(
+        try await AgentPlatformApiMethods.genaiListEvaluationTestCases(
             config: config,
             requestOptions: requestOptions
         )
@@ -247,7 +247,7 @@ extension AgentPlatformApiNamespace {
     /// case UUID.
     ///
     /// To create an evaluation test-case send a POST request to `/v2/gen-ai/evaluation_test_cases`.
-    public func genaiCreateEvaluationTestCase(
+    func genaiCreateEvaluationTestCase(
         agentWorkspaceName: String? = nil,
         datasetUuid: String? = nil,
         description: String? = nil,
@@ -257,7 +257,7 @@ extension AgentPlatformApiNamespace {
         workspaceUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateEvaluationTestCaseOutput {
-        return try await AgentPlatformApiMethods.genaiCreateEvaluationTestCase(
+        try await AgentPlatformApiMethods.genaiCreateEvaluationTestCase(
             config: config,
             agentWorkspaceName: agentWorkspaceName,
             datasetUuid: datasetUuid,
@@ -271,15 +271,15 @@ extension AgentPlatformApiNamespace {
     }
 }
 
-extension AgentPlatformApiNamespace {
+public extension AgentPlatformApiNamespace {
     /// To list all evaluation runs by test case, send a GET request to
     /// `/v2/gen-ai/evaluation_test_cases/{evaluation_test_case_uuid}/evaluation_runs`.
-    public func genaiListEvaluationRunsByTestCase(
+    func genaiListEvaluationRunsByTestCase(
         evaluationTestCaseUuid: String,
         evaluationTestCaseVersion: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListEvaluationRunsByTestCaseOutput {
-        return try await AgentPlatformApiMethods.genaiListEvaluationRunsByTestCase(
+        try await AgentPlatformApiMethods.genaiListEvaluationRunsByTestCase(
             config: config,
             evaluationTestCaseUuid: evaluationTestCaseUuid,
             evaluationTestCaseVersion: evaluationTestCaseVersion,
@@ -289,12 +289,12 @@ extension AgentPlatformApiNamespace {
 
     /// To retrive information about an existing evaluation test case, send a GET request to
     /// `/v2/gen-ai/evaluation_test_case/{test_case_uuid}`.
-    public func genaiGetEvaluationTestCase(
+    func genaiGetEvaluationTestCase(
         testCaseUuid: String,
         evaluationTestCaseVersion: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetEvaluationTestCaseOutput {
-        return try await AgentPlatformApiMethods.genaiGetEvaluationTestCase(
+        try await AgentPlatformApiMethods.genaiGetEvaluationTestCase(
             config: config,
             testCaseUuid: testCaseUuid,
             evaluationTestCaseVersion: evaluationTestCaseVersion,
@@ -307,7 +307,7 @@ extension AgentPlatformApiNamespace {
     /// 200 response returns the test case UUID and its new version.
     ///
     /// To update an evaluation test-case send a PUT request to `/v2/gen-ai/evaluation_test_cases/{test_case_uuid}`.
-    public func genaiUpdateEvaluationTestCase(
+    func genaiUpdateEvaluationTestCase(
         testCaseUuid: String,
         datasetUuid: String? = nil,
         description: String? = nil,
@@ -317,7 +317,7 @@ extension AgentPlatformApiNamespace {
         testCaseUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateEvaluationTestCaseOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateEvaluationTestCase(
+        try await AgentPlatformApiMethods.genaiUpdateEvaluationTestCase(
             config: config,
             testCaseUuid: testCaseUuid,
             datasetUuid: datasetUuid,
@@ -331,12 +331,12 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
-    public func genaiListIndexingJobs(
+    func genaiListIndexingJobs(
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListKnowledgeBaseIndexingJobsOutput {
-        return try await AgentPlatformApiMethods.genaiListIndexingJobs(
+        try await AgentPlatformApiMethods.genaiListIndexingJobs(
             config: config,
             page: page,
             perPage: perPage,
@@ -345,12 +345,12 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To start an indexing job for a knowledge base, send a POST request to `/v2/gen-ai/indexing_jobs`.
-    public func genaiCreateIndexingJob(
+    func genaiCreateIndexingJob(
         dataSourceUuids: [String]? = nil,
         knowledgeBaseUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiStartKnowledgeBaseIndexingJobOutput {
-        return try await AgentPlatformApiMethods.genaiCreateIndexingJob(
+        try await AgentPlatformApiMethods.genaiCreateIndexingJob(
             config: config,
             dataSourceUuids: dataSourceUuids,
             knowledgeBaseUuid: knowledgeBaseUuid,
@@ -360,11 +360,11 @@ extension AgentPlatformApiNamespace {
 
     /// To list all datasources for an indexing job, send a GET request to
     /// `/v2/gen-ai/indexing_jobs/{indexing_job_uuid}/data_sources`.
-    public func genaiListIndexingJobDataSources(
+    func genaiListIndexingJobDataSources(
         indexingJobUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListIndexingJobDataSourcesOutput {
-        return try await AgentPlatformApiMethods.genaiListIndexingJobDataSources(
+        try await AgentPlatformApiMethods.genaiListIndexingJobDataSources(
             config: config,
             indexingJobUuid: indexingJobUuid,
             requestOptions: requestOptions
@@ -373,11 +373,11 @@ extension AgentPlatformApiNamespace {
 
     /// To get a signed URL for indexing job details, send a GET request to
     /// `/v2/gen-ai/indexing_jobs/{uuid}/details_signed_url`.
-    public func genaiGetIndexingJobDetailsSignedUrl(
+    func genaiGetIndexingJobDetailsSignedUrl(
         indexingJobUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetIndexingJobDetailsSignedURLOutput {
-        return try await AgentPlatformApiMethods.genaiGetIndexingJobDetailsSignedUrl(
+        try await AgentPlatformApiMethods.genaiGetIndexingJobDetailsSignedUrl(
             config: config,
             indexingJobUuid: indexingJobUuid,
             requestOptions: requestOptions
@@ -385,11 +385,11 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
-    public func genaiGetIndexingJob(
+    func genaiGetIndexingJob(
         uuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiGetKnowledgeBaseIndexingJobOutput {
-        return try await AgentPlatformApiMethods.genaiGetIndexingJob(
+        try await AgentPlatformApiMethods.genaiGetIndexingJob(
             config: config,
             uuid: uuid,
             requestOptions: requestOptions
@@ -397,14 +397,14 @@ extension AgentPlatformApiNamespace {
     }
 }
 
-extension AgentPlatformApiNamespace {
+public extension AgentPlatformApiNamespace {
     /// To cancel an indexing job for a knowledge base, send a PUT request to `/v2/gen-ai/indexing_jobs/{uuid}/cancel`.
-    public func genaiCancelIndexingJob(
+    func genaiCancelIndexingJob(
         uuid: String,
         uuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCancelKnowledgeBaseIndexingJobOutput {
-        return try await AgentPlatformApiMethods.genaiCancelIndexingJob(
+        try await AgentPlatformApiMethods.genaiCancelIndexingJob(
             config: config,
             uuid: uuid,
             uuid2: uuid2,
@@ -413,12 +413,12 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
-    public func genaiListKnowledgeBases(
+    func genaiListKnowledgeBases(
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListKnowledgeBasesOutput {
-        return try await AgentPlatformApiMethods.genaiListKnowledgeBases(
+        try await AgentPlatformApiMethods.genaiListKnowledgeBases(
             config: config,
             page: page,
             perPage: perPage,
@@ -431,11 +431,11 @@ extension AgentPlatformApiNamespace {
     /// data sources during creation or add them later.
     ///
     /// To create a knowledge base, send a POST request to `/v2/gen-ai/knowledge_bases`.
-    public func genaiCreateKnowledgeBase(
+    func genaiCreateKnowledgeBase(
         options: AgentPlatformApiMethods.GenaiCreateKnowledgeBaseOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateKnowledgeBaseOutput {
-        return try await AgentPlatformApiMethods.genaiCreateKnowledgeBase(
+        try await AgentPlatformApiMethods.genaiCreateKnowledgeBase(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -444,11 +444,11 @@ extension AgentPlatformApiNamespace {
 
     /// To create presigned URLs for knowledge base data source file upload, send a POST request to
     /// `/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls`.
-    public func genaiCreateDataSourceFileUploadPresignedUrls(
+    func genaiCreateDataSourceFileUploadPresignedUrls(
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateDataSourceFileUploadPresignedUrlsOutput {
-        return try await AgentPlatformApiMethods.genaiCreateDataSourceFileUploadPresignedUrls(
+        try await AgentPlatformApiMethods.genaiCreateDataSourceFileUploadPresignedUrls(
             config: config,
             files: files,
             requestOptions: requestOptions
@@ -457,13 +457,13 @@ extension AgentPlatformApiNamespace {
 
     /// To list all data sources for a knowledge base, send a GET request to
     /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
-    public func genaiListKnowledgeBaseDataSources(
+    func genaiListKnowledgeBaseDataSources(
         knowledgeBaseUuid: String,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListKnowledgeBaseDataSourcesOutput {
-        return try await AgentPlatformApiMethods.genaiListKnowledgeBaseDataSources(
+        try await AgentPlatformApiMethods.genaiListKnowledgeBaseDataSources(
             config: config,
             knowledgeBaseUuid: knowledgeBaseUuid,
             page: page,
@@ -478,7 +478,7 @@ extension AgentPlatformApiNamespace {
     ///
     /// To add a data source to a knowledge base, send a POST request to
     /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources`.
-    public func genaiCreateKnowledgeBaseDataSource(
+    func genaiCreateKnowledgeBaseDataSource(
         knowledgeBaseUuid: String,
         awsDataSource: ApiAWSDataSource? = nil,
         chunkingAlgorithm: ApiChunkingAlgorithm? = nil,
@@ -488,7 +488,7 @@ extension AgentPlatformApiNamespace {
         webCrawlerDataSource: ApiWebCrawlerDataSource? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiCreateKnowledgeBaseDataSourceOutput {
-        return try await AgentPlatformApiMethods.genaiCreateKnowledgeBaseDataSource(
+        try await AgentPlatformApiMethods.genaiCreateKnowledgeBaseDataSource(
             config: config,
             knowledgeBaseUuid: knowledgeBaseUuid,
             awsDataSource: awsDataSource,
@@ -507,7 +507,7 @@ extension AgentPlatformApiNamespace {
     ///
     /// To update a data source (e.g. chunking options), send a PUT request to
     /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
-    public func genaiUpdateKnowledgeBaseDataSource(
+    func genaiUpdateKnowledgeBaseDataSource(
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
         chunkingAlgorithm: ApiChunkingAlgorithm? = nil,
@@ -516,7 +516,7 @@ extension AgentPlatformApiNamespace {
         knowledgeBaseUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiUpdateKnowledgeBaseDataSourceOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateKnowledgeBaseDataSource(
+        try await AgentPlatformApiMethods.genaiUpdateKnowledgeBaseDataSource(
             config: config,
             knowledgeBaseUuid: knowledgeBaseUuid,
             dataSourceUuid: dataSourceUuid,
@@ -530,12 +530,12 @@ extension AgentPlatformApiNamespace {
 
     /// To delete a data source from a knowledge base, send a DELETE request to
     /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
-    public func genaiDeleteKnowledgeBaseDataSource(
+    func genaiDeleteKnowledgeBaseDataSource(
         knowledgeBaseUuid: String,
         dataSourceUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteKnowledgeBaseDataSourceOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteKnowledgeBaseDataSource(
+        try await AgentPlatformApiMethods.genaiDeleteKnowledgeBaseDataSource(
             config: config,
             knowledgeBaseUuid: knowledgeBaseUuid,
             dataSourceUuid: dataSourceUuid,

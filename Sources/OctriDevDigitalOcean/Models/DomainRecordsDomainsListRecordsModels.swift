@@ -22,12 +22,12 @@ public struct AllDomainRecordsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllDomainRecordsResponse {
-    public init(from decoder: Decoder) throws {
+public extension AllDomainRecordsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.domainRecords = try container.sdkDecodeIfPresent(.domainRecords)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        domainRecords = try container.sdkDecodeIfPresent(.domainRecords)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

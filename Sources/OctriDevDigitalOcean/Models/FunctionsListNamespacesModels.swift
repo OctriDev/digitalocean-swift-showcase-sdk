@@ -16,9 +16,9 @@ public struct ListNamespaces: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListNamespaces {
-    public init(from decoder: Decoder) throws {
+public extension ListNamespaces {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.namespaces = try container.sdkDecodeIfPresent(.namespaces)
+        namespaces = try container.sdkDecodeIfPresent(.namespaces)
     }
 }

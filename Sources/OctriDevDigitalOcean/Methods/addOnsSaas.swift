@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AddOnsMethods {
+public extension AddOnsMethods {
     /// To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`.
-    public static func addonsList(
+    static func addonsList(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddonsList {
@@ -40,7 +40,7 @@ extension AddOnsMethods {
     ///   - linkedDropletId: ID of the droplet to be linked to this resource, if
     ///     applicable.
     ///   - fleetUuid: UUID of the fleet/project to which this resource will belong.
-    public static func addonsCreate(
+    static func addonsCreate(
         config: ClientConfig,
         appSlug: String,
         planSlug: String,
@@ -83,11 +83,11 @@ struct AddonsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.appSlug, forKey: SdkCodingKey("app_slug"))
-        try keyedContainer.encode(self.planSlug, forKey: SdkCodingKey("plan_slug"))
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.metadata, forKey: SdkCodingKey("metadata"))
-        try keyedContainer.encodeIfPresent(self.linkedDropletId, forKey: SdkCodingKey("linked_droplet_id"))
-        try keyedContainer.encodeIfPresent(self.fleetUuid, forKey: SdkCodingKey("fleet_uuid"))
+        try keyedContainer.encode(appSlug, forKey: SdkCodingKey("app_slug"))
+        try keyedContainer.encode(planSlug, forKey: SdkCodingKey("plan_slug"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(linkedDropletId, forKey: SdkCodingKey("linked_droplet_id"))
+        try keyedContainer.encodeIfPresent(fleetUuid, forKey: SdkCodingKey("fleet_uuid"))
     }
 }

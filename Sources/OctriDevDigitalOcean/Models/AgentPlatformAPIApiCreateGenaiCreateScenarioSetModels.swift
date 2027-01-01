@@ -18,10 +18,10 @@ public struct ApiCreateScenarioSetOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiCreateScenarioSetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateScenarioSetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
+        scenarioSet = try container.sdkDecodeIfPresent(.scenarioSet)
     }
 }
 
@@ -52,11 +52,11 @@ public struct ApiCreateScenarioSetInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiCreateScenarioSetInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateScenarioSetInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileUploadScenarioSet = try container.sdkDecodeIfPresent(.fileUploadScenarioSet)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scenarios = try container.sdkDecodeIfPresent(.scenarios)
+        fileUploadScenarioSet = try container.sdkDecodeIfPresent(.fileUploadScenarioSet)
+        name = try container.sdkDecodeIfPresent(.name)
+        scenarios = try container.sdkDecodeIfPresent(.scenarios)
     }
 }

@@ -18,9 +18,9 @@ public struct ApiGetKnowledgeBaseIndexingJobOutput: Codable, Sendable, SdkResour
     }
 }
 
-extension ApiGetKnowledgeBaseIndexingJobOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetKnowledgeBaseIndexingJobOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.job = try container.sdkDecodeIfPresent(.job)
+        job = try container.sdkDecodeIfPresent(.job)
     }
 }

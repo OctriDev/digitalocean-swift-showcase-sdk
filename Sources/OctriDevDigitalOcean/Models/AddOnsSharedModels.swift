@@ -9,7 +9,6 @@ public indirect enum AddonsResourceMetadataValue: Sendable {
 }
 
 extension AddonsResourceMetadataValue: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -49,10 +48,10 @@ public struct AddonsUpdate: Codable, Sendable, SdkResource {
     }
 }
 
-extension AddonsUpdate {
-    public init(from decoder: Decoder) throws {
+public extension AddonsUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resource = try container.sdkDecodeIfPresent(.resource)
+        resource = try container.sdkDecodeIfPresent(.resource)
     }
 }
 
@@ -75,11 +74,11 @@ public struct AddonsResourceMetadata: Codable, Sendable {
     }
 }
 
-extension AddonsResourceMetadata {
-    public init(from decoder: Decoder) throws {
+public extension AddonsResourceMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.value = try container.sdkDecodeRequired(.value)
+        name = try container.sdkDecodeRequired(.name)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 
@@ -164,21 +163,21 @@ public struct AddonsResource: Codable, Sendable {
     }
 }
 
-extension AddonsResource {
-    public init(from decoder: Decoder) throws {
+public extension AddonsResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.state = try container.sdkDecodeRequired(.state)
-        self.appSlug = try container.sdkDecodeRequired(.appSlug)
-        self.planSlug = try container.sdkDecodeRequired(.planSlug)
-        self.hasConfig = try container.sdkDecodeRequired(.hasConfig)
-        self.appName = try container.sdkDecodeIfPresent(.appName)
-        self.planName = try container.sdkDecodeIfPresent(.planName)
-        self.planPricePerMonth = try container.sdkDecodeIfPresent(.planPricePerMonth)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.ssoUrl = try container.sdkDecodeIfPresent(.ssoUrl)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        name = try container.sdkDecodeRequired(.name)
+        state = try container.sdkDecodeRequired(.state)
+        appSlug = try container.sdkDecodeRequired(.appSlug)
+        planSlug = try container.sdkDecodeRequired(.planSlug)
+        hasConfig = try container.sdkDecodeRequired(.hasConfig)
+        appName = try container.sdkDecodeIfPresent(.appName)
+        planName = try container.sdkDecodeIfPresent(.planName)
+        planPricePerMonth = try container.sdkDecodeIfPresent(.planPricePerMonth)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        ssoUrl = try container.sdkDecodeIfPresent(.ssoUrl)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 

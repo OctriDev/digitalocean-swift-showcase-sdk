@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To retrieve a given topic by name from the set of a Kafka cluster's topics, send a GET request to
     /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - topicName: The name used to identify the Kafka topic.
-    public static func databasesGetKafkaTopic(
+    static func databasesGetKafkaTopic(
         config: ClientConfig,
         databaseClusterUuid: String,
         topicName: String,
@@ -28,7 +28,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/topics/",
-                sdkPathParameter("topic_name", topicName)
+                sdkPathParameter("topic_name", topicName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -39,7 +39,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -59,7 +59,7 @@ extension DatabasesMethods {
     ///     cluster.
     ///   - partitionCount: The number of partitions available for the topic. On
     ///     update, this value can only be increased.
-    public static func databasesUpdateKafkaTopic(
+    static func databasesUpdateKafkaTopic(
         config: ClientConfig,
         databaseClusterUuid: String,
         topicName: String,
@@ -82,7 +82,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/topics/",
-                sdkPathParameter("topic_name", topicName)
+                sdkPathParameter("topic_name", topicName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -94,7 +94,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -108,8 +108,8 @@ struct DatabasesUpdateKafkaTopicRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.replicationFactor, forKey: SdkCodingKey("replication_factor"))
-        try keyedContainer.encodeIfPresent(self.partitionCount, forKey: SdkCodingKey("partition_count"))
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(replicationFactor, forKey: SdkCodingKey("replication_factor"))
+        try keyedContainer.encodeIfPresent(partitionCount, forKey: SdkCodingKey("partition_count"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
     }
 }

@@ -43,24 +43,24 @@ public struct DedicatedInferenceSpec: Codable, Sendable {
         self.vpc = vpc
         self.enablePublicEndpoint = enablePublicEndpoint
         self.modelDeployments = modelDeployments
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
-            try validateItems("model_deployments", self.modelDeployments, min: 1, max: nil)
+        try validateLength("name", self.name, min: nil, max: 255)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
+        try validateItems("model_deployments", self.modelDeployments, min: 1, max: nil)
     }
 }
 
-extension DedicatedInferenceSpec {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeRequired(.version)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.vpc = try container.sdkDecodeRequired(.vpc)
-        self.enablePublicEndpoint = try container.sdkDecodeRequired(.enablePublicEndpoint)
-        self.modelDeployments = try container.sdkDecodeRequired(.modelDeployments)
-            try validateLength("name", self.name, min: nil, max: 255)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9_-]+$"#)
-            try validateItems("model_deployments", self.modelDeployments, min: 1, max: nil)
+        version = try container.sdkDecodeRequired(.version)
+        name = try container.sdkDecodeRequired(.name)
+        region = try container.sdkDecodeRequired(.region)
+        vpc = try container.sdkDecodeRequired(.vpc)
+        enablePublicEndpoint = try container.sdkDecodeRequired(.enablePublicEndpoint)
+        modelDeployments = try container.sdkDecodeRequired(.modelDeployments)
+        try validateLength("name", name, min: nil, max: 255)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_-]+$"#)
+        try validateItems("model_deployments", modelDeployments, min: 1, max: nil)
     }
 }
 
@@ -138,32 +138,32 @@ public struct PendingDeploymentSpec: Codable, Sendable {
     }
 }
 
-extension PendingDeploymentSpec {
-    public init(from decoder: Decoder) throws {
+public extension PendingDeploymentSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.vpc = try container.sdkDecodeIfPresent(.vpc)
-        self.enablePublicEndpoint = try container.sdkDecodeIfPresent(.enablePublicEndpoint)
-        self.modelDeployments = try container.sdkDecodeIfPresent(.modelDeployments)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        version = try container.sdkDecodeIfPresent(.version)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        vpc = try container.sdkDecodeIfPresent(.vpc)
+        enablePublicEndpoint = try container.sdkDecodeIfPresent(.enablePublicEndpoint)
+        modelDeployments = try container.sdkDecodeIfPresent(.modelDeployments)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.name {
+        if let value = name {
             try validateLength("name", value, min: nil, max: 255)
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9_-]+$"#)
         }
-        if let value = self.modelDeployments {
+        if let value = modelDeployments {
             try validateItems("model_deployments", value, min: 1, max: nil)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -187,11 +187,11 @@ public struct DedicatedInferenceCreateRequest: Codable, Sendable {
     }
 }
 
-extension DedicatedInferenceCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
+        spec = try container.sdkDecodeRequired(.spec)
+        accessTokens = try container.sdkDecodeIfPresent(.accessTokens)
     }
 }
 
@@ -233,14 +233,14 @@ public struct ModelDeploymentSpec: Codable, Sendable {
     }
 }
 
-extension ModelDeploymentSpec {
-    public init(from decoder: Decoder) throws {
+public extension ModelDeploymentSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.modelId = try container.sdkDecodeIfPresent(.modelId)
-        self.modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
-        self.modelProvider = try container.sdkDecodeIfPresent(.modelProvider)
-        self.workloadConfig = try container.sdkDecodeIfPresent(.workloadConfig)
-        self.accelerators = try container.sdkDecodeIfPresent(.accelerators)
+        modelId = try container.sdkDecodeIfPresent(.modelId)
+        modelSlug = try container.sdkDecodeIfPresent(.modelSlug)
+        modelProvider = try container.sdkDecodeIfPresent(.modelProvider)
+        workloadConfig = try container.sdkDecodeIfPresent(.workloadConfig)
+        accelerators = try container.sdkDecodeIfPresent(.accelerators)
     }
 }
 

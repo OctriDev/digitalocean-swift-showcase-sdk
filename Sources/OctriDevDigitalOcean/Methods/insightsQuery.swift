@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To evaluate a PromQL expression at a single point in time, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/query`.
     ///
@@ -19,7 +19,7 @@ extension InsightsMethods {
     ///   - time: Evaluation timestamp for an instant query. Accepts a RFC3339 string
     ///     or a UNIX timestamp. Defaults to now when omitted.
     ///   - timeout: Optional evaluation timeout as a Prometheus duration string.
-    public static func insightsGetPromQuery(
+    static func insightsGetPromQuery(
         config: ClientConfig,
         region: String,
         query: String,
@@ -48,8 +48,9 @@ extension InsightsMethods {
                 "429": ApiError.self,
                 "500": PromError.self,
                 "503": PromError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension InsightsMethods {
     ///   - query: A PromQL expression to evaluate.
     ///   - time: Evaluation timestamp. RFC3339 or UNIX timestamp.
     ///   - timeout: Optional evaluation timeout duration.
-    public static func insightsPostPromQuery(
+    static func insightsPostPromQuery(
         config: ClientConfig,
         region: String,
         query: String,
@@ -89,7 +90,7 @@ extension InsightsMethods {
                 "429": ApiError.self,
                 "500": PromError.self,
                 "503": PromError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -103,8 +104,8 @@ struct InsightsPostPromQueryRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.query, forKey: SdkCodingKey("query"))
-        try keyedContainer.encodeIfPresent(self.time, forKey: SdkCodingKey("time"))
-        try keyedContainer.encodeIfPresent(self.timeout, forKey: SdkCodingKey("timeout"))
+        try keyedContainer.encode(query, forKey: SdkCodingKey("query"))
+        try keyedContainer.encodeIfPresent(time, forKey: SdkCodingKey("time"))
+        try keyedContainer.encodeIfPresent(timeout, forKey: SdkCodingKey("timeout"))
     }
 }

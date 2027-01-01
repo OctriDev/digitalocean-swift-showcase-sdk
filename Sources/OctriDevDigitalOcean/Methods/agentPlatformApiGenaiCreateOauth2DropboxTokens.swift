@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To obtain the refresh token, needed for creation of data sources, send a GET request to
     /// `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
     ///
     /// - Parameters:
     ///   - code: The oauth2 code from google
     ///   - redirectUrl: Redirect url
-    public static func genaiCreateOauth2DropboxTokens(
+    static func genaiCreateOauth2DropboxTokens(
         config: ClientConfig,
         code: String? = nil,
         redirectUrl: String? = nil,
@@ -35,7 +35,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - type: Type "google" / "dropbox".
     ///   - redirectUrl: The redirect url.
-    public static func genaiGetOauth2Url(
+    static func genaiGetOauth2Url(
         config: ClientConfig,
         type: String? = nil,
         redirectUrl: String? = nil,
@@ -69,8 +69,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -79,7 +80,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListOpenaiApiKeys(
+    static func genaiListOpenaiApiKeys(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -101,8 +102,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -113,7 +115,7 @@ struct GenaiCreateOauth2DropboxTokensRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.code, forKey: SdkCodingKey("code"))
-        try keyedContainer.encodeIfPresent(self.redirectUrl, forKey: SdkCodingKey("redirect_url"))
+        try keyedContainer.encodeIfPresent(code, forKey: SdkCodingKey("code"))
+        try keyedContainer.encodeIfPresent(redirectUrl, forKey: SdkCodingKey("redirect_url"))
     }
 }

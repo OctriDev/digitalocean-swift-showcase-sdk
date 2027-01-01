@@ -181,75 +181,75 @@ extension ApiAgent {
     }
 }
 
-extension ApiAgent {
+public extension ApiAgent {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.anthropicApiKey = try container.sdkDecodeIfPresent(.anthropicApiKey)
-        self.apiKeyInfos = try container.sdkDecodeIfPresent(.apiKeyInfos)
-        self.apiKeys = try container.sdkDecodeIfPresent(.apiKeys)
-        self.chatbot = try container.sdkDecodeIfPresent(.chatbot)
-        self.chatbotIdentifiers = try container.sdkDecodeIfPresent(.chatbotIdentifiers)
-        self.childAgents = try container.sdkDecodeIfPresent(.childAgents)
-        self.conversationLogsEnabled = try container.sdkDecodeIfPresent(.conversationLogsEnabled)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.functions = try container.sdkDecodeIfPresent(.functions)
-        self.guardrails = try container.sdkDecodeIfPresent(.guardrails)
-        self.ifCase = try container.sdkDecodeIfPresent(.ifCase)
-        self.instruction = try container.sdkDecodeIfPresent(.instruction)
-        self.k = try container.sdkDecodeIfPresent(.k)
-        self.knowledgeBases = try container.sdkDecodeIfPresent(.knowledgeBases)
-        self.loggingConfig = try container.sdkDecodeIfPresent(.loggingConfig)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.modelProviderKey = try container.sdkDecodeIfPresent(.modelProviderKey)
-        self.modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.openaiApiKey = try container.sdkDecodeIfPresent(.openaiApiKey)
-        self.parentAgents = try container.sdkDecodeIfPresent(.parentAgents)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
-        self.routeCreatedAt = try container.sdkDecodeIfPresent(.routeCreatedAt)
-        self.routeCreatedBy = try container.sdkDecodeIfPresent(.routeCreatedBy)
-        self.routeName = try container.sdkDecodeIfPresent(.routeName)
-        self.routeUuid = try container.sdkDecodeIfPresent(.routeUuid)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.template = try container.sdkDecodeIfPresent(.template)
-        self.thinkingTokenBudget = try container.sdkDecodeIfPresent(.thinkingTokenBudget)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.versionHash = try container.sdkDecodeIfPresent(.versionHash)
-        self.vpcEgressIps = try container.sdkDecodeIfPresent(.vpcEgressIps)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.webFetchEnabled = try container.sdkDecodeIfPresent(.webFetchEnabled)
-        self.webSearchEnabled = try container.sdkDecodeIfPresent(.webSearchEnabled)
-        self.workspace = try container.sdkDecodeIfPresent(.workspace)
-        if let value = self.createdAt {
+        anthropicApiKey = try container.sdkDecodeIfPresent(.anthropicApiKey)
+        apiKeyInfos = try container.sdkDecodeIfPresent(.apiKeyInfos)
+        apiKeys = try container.sdkDecodeIfPresent(.apiKeys)
+        chatbot = try container.sdkDecodeIfPresent(.chatbot)
+        chatbotIdentifiers = try container.sdkDecodeIfPresent(.chatbotIdentifiers)
+        childAgents = try container.sdkDecodeIfPresent(.childAgents)
+        conversationLogsEnabled = try container.sdkDecodeIfPresent(.conversationLogsEnabled)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
+        description = try container.sdkDecodeIfPresent(.description)
+        functions = try container.sdkDecodeIfPresent(.functions)
+        guardrails = try container.sdkDecodeIfPresent(.guardrails)
+        ifCase = try container.sdkDecodeIfPresent(.ifCase)
+        instruction = try container.sdkDecodeIfPresent(.instruction)
+        k = try container.sdkDecodeIfPresent(.k)
+        knowledgeBases = try container.sdkDecodeIfPresent(.knowledgeBases)
+        loggingConfig = try container.sdkDecodeIfPresent(.loggingConfig)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        model = try container.sdkDecodeIfPresent(.model)
+        modelProviderKey = try container.sdkDecodeIfPresent(.modelProviderKey)
+        modelRouter = try container.sdkDecodeIfPresent(.modelRouter)
+        name = try container.sdkDecodeIfPresent(.name)
+        openaiApiKey = try container.sdkDecodeIfPresent(.openaiApiKey)
+        parentAgents = try container.sdkDecodeIfPresent(.parentAgents)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        region = try container.sdkDecodeIfPresent(.region)
+        retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
+        routeCreatedAt = try container.sdkDecodeIfPresent(.routeCreatedAt)
+        routeCreatedBy = try container.sdkDecodeIfPresent(.routeCreatedBy)
+        routeName = try container.sdkDecodeIfPresent(.routeName)
+        routeUuid = try container.sdkDecodeIfPresent(.routeUuid)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        template = try container.sdkDecodeIfPresent(.template)
+        thinkingTokenBudget = try container.sdkDecodeIfPresent(.thinkingTokenBudget)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        versionHash = try container.sdkDecodeIfPresent(.versionHash)
+        vpcEgressIps = try container.sdkDecodeIfPresent(.vpcEgressIps)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        webFetchEnabled = try container.sdkDecodeIfPresent(.webFetchEnabled)
+        webSearchEnabled = try container.sdkDecodeIfPresent(.webSearchEnabled)
+        workspace = try container.sdkDecodeIfPresent(.workspace)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.routeCreatedAt {
+        if let value = routeCreatedAt {
             try sdkValidateDateTime("route_created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
 }
 
-extension ApiAgent {
+public extension ApiAgent {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         anthropicApiKey: ApiAnthropicAPIKeyInfo? = nil,
         apiKeyInfos: [ApiAgentAPIKeyInfo]? = nil,
         apiKeys: [ApiAgentAPIKey]? = nil,
@@ -413,17 +413,17 @@ public struct ApiLLMSpan: Codable, Sendable {
     }
 }
 
-extension ApiLLMSpan {
-    public init(from decoder: Decoder) throws {
+public extension ApiLLMSpan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.common = try container.sdkDecodeIfPresent(.common)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.numInputTokens = try container.sdkDecodeIfPresent(.numInputTokens)
-        self.numOutputTokens = try container.sdkDecodeIfPresent(.numOutputTokens)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.timeToFirstTokenNs = try container.sdkDecodeIfPresent(.timeToFirstTokenNs)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.totalTokens = try container.sdkDecodeIfPresent(.totalTokens)
+        common = try container.sdkDecodeIfPresent(.common)
+        model = try container.sdkDecodeIfPresent(.model)
+        numInputTokens = try container.sdkDecodeIfPresent(.numInputTokens)
+        numOutputTokens = try container.sdkDecodeIfPresent(.numOutputTokens)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        timeToFirstTokenNs = try container.sdkDecodeIfPresent(.timeToFirstTokenNs)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        totalTokens = try container.sdkDecodeIfPresent(.totalTokens)
     }
 }
 
@@ -512,32 +512,32 @@ public struct ApiScheduledIndexingInfo: Codable, Sendable {
     }
 }
 
-extension ApiScheduledIndexingInfo {
-    public init(from decoder: Decoder) throws {
+public extension ApiScheduledIndexingInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.days = try container.sdkDecodeIfPresent(.days)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.isActive = try container.sdkDecodeIfPresent(.isActive)
-        self.knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
-        self.lastRanAt = try container.sdkDecodeIfPresent(.lastRanAt)
-        self.nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
-        self.time = try container.sdkDecodeIfPresent(.time)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        days = try container.sdkDecodeIfPresent(.days)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        isActive = try container.sdkDecodeIfPresent(.isActive)
+        knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
+        lastRanAt = try container.sdkDecodeIfPresent(.lastRanAt)
+        nextRunAt = try container.sdkDecodeIfPresent(.nextRunAt)
+        time = try container.sdkDecodeIfPresent(.time)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
-        if let value = self.lastRanAt {
+        if let value = lastRanAt {
             try sdkValidateDateTime("last_ran_at", sdkWireString(value))
         }
-        if let value = self.nextRunAt {
+        if let value = nextRunAt {
             try sdkValidateDateTime("next_run_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -563,10 +563,10 @@ public struct ApiPresignedUrlFile: Codable, Sendable {
     }
 }
 
-extension ApiPresignedUrlFile {
-    public init(from decoder: Decoder) throws {
+public extension ApiPresignedUrlFile {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileName = try container.sdkDecodeIfPresent(.fileName)
-        self.fileSize = try container.sdkDecodeIfPresent(.fileSize)
+        fileName = try container.sdkDecodeIfPresent(.fileName)
+        fileSize = try container.sdkDecodeIfPresent(.fileSize)
     }
 }

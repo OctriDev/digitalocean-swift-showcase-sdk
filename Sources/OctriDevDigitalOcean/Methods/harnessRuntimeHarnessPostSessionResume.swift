@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Only valid for microvm-substrate sessions; dewdrop/docker sessions return 501 Not Implemented. Implicit resume
     /// also occurs when SendInput or ResolveHITL is called on a paused session. Returns synchronously once the sandbox
     /// is ready.
@@ -16,7 +16,7 @@ extension HarnessRuntimeMethods {
     ///   - sessionId: The session UUID.
     ///   - xDeviceUuid: Optional hardware device id forwarded by doctl. Recorded for
     ///     audit.
-    public static func harnessPostSessionResume(
+    static func harnessPostSessionResume(
         config: ClientConfig,
         sessionId: String,
         xDeviceUuid: String? = nil,
@@ -42,8 +42,9 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 }

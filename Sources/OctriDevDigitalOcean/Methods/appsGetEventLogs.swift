@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Retrieve the logs of an autoscaling event for an app.
     ///
     /// - Parameters:
@@ -20,7 +20,7 @@ extension AppsMethods {
     ///   - follow: Whether the logs should follow live updates.
     ///   - podConnectionTimeout: An optional time duration to wait if the underlying
     ///     component instance is not immediately available. Default: `3m`.
-    public static func appsGetEventLogs(
+    static func appsGetEventLogs(
         config: ClientConfig,
         appId: String,
         eventId: String,
@@ -36,7 +36,7 @@ extension AppsMethods {
                 sdkPathParameter("app_id", appId),
                 "/events/",
                 sdkPathParameter("event_id", eventId),
-                "/logs"
+                "/logs",
             ].joined(),
             config: config,
             query: [
@@ -52,8 +52,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

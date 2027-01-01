@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_list_session_checkpoints")
         let actual = try await client.harnessRuntime.harnessListSessionCheckpoints(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    pageSize: 50,
-                    pageToken: ""
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            pageSize: 50,
+            pageToken: ""
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_list_session_checkpoints", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessListSessionCheckpoints(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    pageSize: 50,
-                    pageToken: ""
-                )
+            try await client.harnessRuntime.harnessListSessionCheckpoints(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                pageSize: 50,
+                pageToken: ""
+            )
         }
     }
 }

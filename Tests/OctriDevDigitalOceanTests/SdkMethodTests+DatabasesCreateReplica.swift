@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_create_replica")
         let actual = try await client.databases.createReplica(
-                    options: DatabasesMethods.DatabasesCreateReplicaOptions(
-                        databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                        name: "read-nyc3-01",
-                        size: "db-s-2vcpu-4gb",
-                        region: "nyc3",
-                        tags: example.argument("tags"),
-                        privateNetworkUuid: example.argument("tags"),
-                        connection: example.argument("tags"),
-                        privateConnection: example.argument("tags"),
-                        storageSizeMib: 61440,
-                        doSettings: example.argument("tags")
-                    )
-                )
+            options: DatabasesMethods.DatabasesCreateReplicaOptions(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                name: "read-nyc3-01",
+                size: "db-s-2vcpu-4gb",
+                region: "nyc3",
+                tags: example.argument("tags"),
+                privateNetworkUuid: example.argument("tags"),
+                connection: example.argument("tags"),
+                privateConnection: example.argument("tags"),
+                storageSizeMib: 61440,
+                doSettings: example.argument("tags")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_create_replica", "401")
         await example.expectError(401) {
-        try await client.databases.createReplica(
-                    options: DatabasesMethods.DatabasesCreateReplicaOptions(
-                        databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                        name: "read-nyc3-01",
-                        size: "db-s-2vcpu-4gb",
-                        region: "nyc3",
-                        tags: example.argument("tags"),
-                        privateNetworkUuid: example.argument("tags"),
-                        connection: example.argument("tags"),
-                        privateConnection: example.argument("tags"),
-                        storageSizeMib: 61440,
-                        doSettings: example.argument("tags")
-                    )
+            try await client.databases.createReplica(
+                options: DatabasesMethods.DatabasesCreateReplicaOptions(
+                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                    name: "read-nyc3-01",
+                    size: "db-s-2vcpu-4gb",
+                    region: "nyc3",
+                    tags: example.argument("tags"),
+                    privateNetworkUuid: example.argument("tags"),
+                    connection: example.argument("tags"),
+                    privateConnection: example.argument("tags"),
+                    storageSizeMib: 61440,
+                    doSettings: example.argument("tags")
                 )
+            )
         }
     }
 }

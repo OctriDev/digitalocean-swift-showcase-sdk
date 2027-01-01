@@ -22,12 +22,12 @@ public struct AllClusters: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllClusters {
-    public init(from decoder: Decoder) throws {
+public extension AllClusters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.kubernetesClusters = try container.sdkDecodeIfPresent(.kubernetesClusters)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        kubernetesClusters = try container.sdkDecodeIfPresent(.kubernetesClusters)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -44,9 +44,9 @@ public struct AllNodePools: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllNodePools {
-    public init(from decoder: Decoder) throws {
+public extension AllNodePools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.nodePools = try container.sdkDecodeIfPresent(.nodePools)
+        nodePools = try container.sdkDecodeIfPresent(.nodePools)
     }
 }

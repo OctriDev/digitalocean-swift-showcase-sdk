@@ -26,11 +26,11 @@ public struct ApiListModelRouterPresetsOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListModelRouterPresetsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListModelRouterPresetsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.presets = try container.sdkDecodeIfPresent(.presets)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        presets = try container.sdkDecodeIfPresent(.presets)
     }
 }

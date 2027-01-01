@@ -19,7 +19,7 @@ public final class CdnEndpointsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllCdnEndpoints {
-        return try await CdnEndpointsMethods.cdnListEndpoints(
+        try await CdnEndpointsMethods.cdnListEndpoints(
             config: config,
             perPage: perPage,
             page: page,
@@ -38,7 +38,7 @@ public final class CdnEndpointsNamespace: Sendable {
         customDomain: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingEndpoint {
-        return try await CdnEndpointsMethods.cdnCreateEndpoint(
+        try await CdnEndpointsMethods.cdnCreateEndpoint(
             config: config,
             origin: origin,
             ttl: ttl,
@@ -50,7 +50,7 @@ public final class CdnEndpointsNamespace: Sendable {
 
     /// To show information about an existing CDN endpoint, send a GET request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
     public func cdnGetEndpoint(cdnId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingEndpoint {
-        return try await CdnEndpointsMethods.cdnGetEndpoint(
+        try await CdnEndpointsMethods.cdnGetEndpoint(
             config: config,
             cdnId: cdnId,
             requestOptions: requestOptions
@@ -66,7 +66,7 @@ public final class CdnEndpointsNamespace: Sendable {
         customDomain: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingEndpoint {
-        return try await CdnEndpointsMethods.cdnUpdateEndpoints(
+        try await CdnEndpointsMethods.cdnUpdateEndpoints(
             config: config,
             cdnId: cdnId,
             ttl: ttl,
@@ -83,7 +83,7 @@ public final class CdnEndpointsNamespace: Sendable {
         cdnId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CdnEndpointsMethods.cdnDeleteEndpoint(
+        try await CdnEndpointsMethods.cdnDeleteEndpoint(
             config: config,
             cdnId: cdnId,
             requestOptions: requestOptions
@@ -103,7 +103,7 @@ public final class CdnEndpointsNamespace: Sendable {
         files: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await CdnEndpointsMethods.cdnPurgeCache(
+        try await CdnEndpointsMethods.cdnPurgeCache(
             config: config,
             cdnId: cdnId,
             files: files,

@@ -23,7 +23,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
         tagName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllMicrovms {
-        return try await MicroVmsPublicPreviewMethods.microvmsList(
+        try await MicroVmsPublicPreviewMethods.microvmsList(
             config: config,
             page: page,
             perPage: perPage,
@@ -44,7 +44,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
         options: MicroVmsPublicPreviewMethods.MicrovmsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> MicrovmCreated {
-        return try await MicroVmsPublicPreviewMethods.microvmsCreate(
+        try await MicroVmsPublicPreviewMethods.microvmsCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
     /// To list the default region, sizes, prices, account limits, and features available to your team, send a GET
     /// request to `/v2/microvms/options`.
     public func microvmsGetOptions(requestOptions: RequestOptions? = nil) async throws -> MicrovmOptions {
-        return try await MicroVmsPublicPreviewMethods.microvmsGetOptions(config: config, requestOptions: requestOptions)
+        try await MicroVmsPublicPreviewMethods.microvmsGetOptions(config: config, requestOptions: requestOptions)
     }
 
     /// To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
@@ -65,7 +65,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
         microvmId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllCheckpoints {
-        return try await MicroVmsPublicPreviewMethods.microvmCheckpointsList(
+        try await MicroVmsPublicPreviewMethods.microvmCheckpointsList(
             config: config,
             page: page,
             perPage: perPage,
@@ -79,7 +79,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
         checkpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckpointResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmCheckpointsGet(
+        try await MicroVmsPublicPreviewMethods.microvmCheckpointsGet(
             config: config,
             checkpointId: checkpointId,
             requestOptions: requestOptions
@@ -94,7 +94,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
         checkpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmCheckpointsDelete(
+        try await MicroVmsPublicPreviewMethods.microvmCheckpointsDelete(
             config: config,
             checkpointId: checkpointId,
             requestOptions: requestOptions
@@ -105,7 +105,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
     /// `urls` entry with `default` set to `true`. Its `hostname` is empty and its `status` is `PENDING` until
     /// provisioning finishes.
     public func microvmsGet(microvmId: String, requestOptions: RequestOptions? = nil) async throws -> MicrovmResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmsGet(
+        try await MicroVmsPublicPreviewMethods.microvmsGet(
             config: config,
             microvmId: microvmId,
             requestOptions: requestOptions
@@ -119,7 +119,7 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
         microvmId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmsDelete(
+        try await MicroVmsPublicPreviewMethods.microvmsDelete(
             config: config,
             microvmId: microvmId,
             requestOptions: requestOptions
@@ -127,16 +127,16 @@ public final class MicroVmsPublicPreviewNamespace: Sendable {
     }
 }
 
-extension MicroVmsPublicPreviewNamespace {
+public extension MicroVmsPublicPreviewNamespace {
     /// To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing suspends the MicroVM's
     /// processes and preserves its memory, files, and processes. A paused MicroVM incurs storage charges only. The
     /// request returns when the change completes. Pausing a MicroVM that is already paused succeeds. The request
     /// returns HTTP 400 when the MicroVM is `creating`, `terminated`, or `failed`.
-    public func microvmsPostPause(
+    func microvmsPostPause(
         microvmId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MicrovmResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmsPostPause(
+        try await MicroVmsPublicPreviewMethods.microvmsPostPause(
             config: config,
             microvmId: microvmId,
             requestOptions: requestOptions
@@ -146,11 +146,11 @@ extension MicroVmsPublicPreviewNamespace {
     /// To resume a paused MicroVM, send a POST request to `/v2/microvms/{microvm_id}/resume`. The request returns when
     /// the change completes. Resuming a MicroVM that is already running succeeds. The request returns HTTP 400 when the
     /// MicroVM is `creating`, `terminated`, or `failed`.
-    public func microvmsPostResume(
+    func microvmsPostResume(
         microvmId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MicrovmResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmsPostResume(
+        try await MicroVmsPublicPreviewMethods.microvmsPostResume(
             config: config,
             microvmId: microvmId,
             requestOptions: requestOptions
@@ -161,13 +161,13 @@ extension MicroVmsPublicPreviewNamespace {
     /// `argv` runs directly, not through a shell, with standard input closed. If the MicroVM is paused and auto-resume
     /// is on, the request resumes it and waits until it is running. A command has 60 seconds to finish. Your team can
     /// run 32 commands at once and 60 commands per minute. Rejected requests count toward the per-minute limit.
-    public func microvmsRunCommand(
+    func microvmsRunCommand(
         microvmId: String,
         argv: [String],
         cwd: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExecResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmsRunCommand(
+        try await MicroVmsPublicPreviewMethods.microvmsRunCommand(
             config: config,
             microvmId: microvmId,
             argv: argv,
@@ -181,13 +181,13 @@ extension MicroVmsPublicPreviewNamespace {
     /// of the handshake. Browsers cannot set this header, so you cannot open the console from browser JavaScript. The
     /// image must include `/bin/sh`. A MicroVM can have four consoles open at a time. If the MicroVM is paused and
     /// auto-resume is on, opening a console resumes it.
-    public func microvmsGetConsole(
+    func microvmsGetConsole(
         microvmId: String,
         rows: Int? = nil,
         cols: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiError {
-        return try await MicroVmsPublicPreviewMethods.microvmsGetConsole(
+        try await MicroVmsPublicPreviewMethods.microvmsGetConsole(
             config: config,
             microvmId: microvmId,
             rows: rows,
@@ -199,12 +199,12 @@ extension MicroVmsPublicPreviewNamespace {
     /// To create a checkpoint of a running or paused MicroVM, send a POST request to
     /// `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not change the MicroVM's
     /// state. Poll `GET /v2/microvms/checkpoints/{checkpoint_id}` until `status` is `CHECKPOINT_AVAILABLE`.
-    public func microvmCheckpointsCreate(
+    func microvmCheckpointsCreate(
         microvmId: String,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CheckpointResponse {
-        return try await MicroVmsPublicPreviewMethods.microvmCheckpointsCreate(
+        try await MicroVmsPublicPreviewMethods.microvmCheckpointsCreate(
             config: config,
             microvmId: microvmId,
             name: name,

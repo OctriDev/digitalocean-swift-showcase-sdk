@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testDatabasesDelete() async throws {
         let client = try mockClient()
         _ = try await client.databases.delete(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    databaseName: "alpha"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            databaseName: "alpha"
+        )
     }
 
     func testDatabasesDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_delete", "401")
         await example.expectError(401) {
-        try await client.databases.delete(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    databaseName: "alpha"
-                )
+            try await client.databases.delete(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                databaseName: "alpha"
+            )
         }
     }
 }

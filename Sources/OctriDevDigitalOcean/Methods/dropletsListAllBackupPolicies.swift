@@ -7,24 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To list information about the backup policies for all Droplets in the account, send a GET request to
     /// `/v2/droplets/backups/policies`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func listAllBackupPolicies(
+    static func listAllBackupPolicies(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDropletBackupPolicies {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -44,14 +44,15 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
     /// To retrieve a list of all supported Droplet backup policies, send a GET request to
     /// `/v2/droplets/backups/supported_policies`.
-    public static func dropletsListSupportedBackupPolicies(
+    static func dropletsListSupportedBackupPolicies(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> DropletsSupportedBackupPolicies {
@@ -67,7 +68,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -154,39 +154,39 @@ public struct ApiEvaluationRun: Codable, Sendable {
     }
 }
 
-extension ApiEvaluationRun {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationRun {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentDeleted = try container.sdkDecodeIfPresent(.agentDeleted)
-        self.agentDeploymentName = try container.sdkDecodeIfPresent(.agentDeploymentName)
-        self.agentName = try container.sdkDecodeIfPresent(.agentName)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.agentVersionHash = try container.sdkDecodeIfPresent(.agentVersionHash)
-        self.agentWorkspaceUuid = try container.sdkDecodeIfPresent(.agentWorkspaceUuid)
-        self.createdByUserEmail = try container.sdkDecodeIfPresent(.createdByUserEmail)
-        self.createdByUserId = try container.sdkDecodeIfPresent(.createdByUserId)
-        self.errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
-        self.evaluationRunUuid = try container.sdkDecodeIfPresent(.evaluationRunUuid)
-        self.evaluationTestCaseWorkspaceUuid = try container.sdkDecodeIfPresent(.evaluationTestCaseWorkspaceUuid)
-        self.finishedAt = try container.sdkDecodeIfPresent(.finishedAt)
-        self.passStatus = try container.sdkDecodeIfPresent(.passStatus)
-        self.queuedAt = try container.sdkDecodeIfPresent(.queuedAt)
-        self.runLevelMetricResults = try container.sdkDecodeIfPresent(.runLevelMetricResults)
-        self.runName = try container.sdkDecodeIfPresent(.runName)
-        self.starMetricResult = try container.sdkDecodeIfPresent(.starMetricResult)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.testCaseDescription = try container.sdkDecodeIfPresent(.testCaseDescription)
-        self.testCaseName = try container.sdkDecodeIfPresent(.testCaseName)
-        self.testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
-        self.testCaseVersion = try container.sdkDecodeIfPresent(.testCaseVersion)
-        if let value = self.finishedAt {
+        agentDeleted = try container.sdkDecodeIfPresent(.agentDeleted)
+        agentDeploymentName = try container.sdkDecodeIfPresent(.agentDeploymentName)
+        agentName = try container.sdkDecodeIfPresent(.agentName)
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        agentVersionHash = try container.sdkDecodeIfPresent(.agentVersionHash)
+        agentWorkspaceUuid = try container.sdkDecodeIfPresent(.agentWorkspaceUuid)
+        createdByUserEmail = try container.sdkDecodeIfPresent(.createdByUserEmail)
+        createdByUserId = try container.sdkDecodeIfPresent(.createdByUserId)
+        errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
+        evaluationRunUuid = try container.sdkDecodeIfPresent(.evaluationRunUuid)
+        evaluationTestCaseWorkspaceUuid = try container.sdkDecodeIfPresent(.evaluationTestCaseWorkspaceUuid)
+        finishedAt = try container.sdkDecodeIfPresent(.finishedAt)
+        passStatus = try container.sdkDecodeIfPresent(.passStatus)
+        queuedAt = try container.sdkDecodeIfPresent(.queuedAt)
+        runLevelMetricResults = try container.sdkDecodeIfPresent(.runLevelMetricResults)
+        runName = try container.sdkDecodeIfPresent(.runName)
+        starMetricResult = try container.sdkDecodeIfPresent(.starMetricResult)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        testCaseDescription = try container.sdkDecodeIfPresent(.testCaseDescription)
+        testCaseName = try container.sdkDecodeIfPresent(.testCaseName)
+        testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
+        testCaseVersion = try container.sdkDecodeIfPresent(.testCaseVersion)
+        if let value = finishedAt {
             try sdkValidateDateTime("finished_at", sdkWireString(value))
         }
-        if let value = self.queuedAt {
+        if let value = queuedAt {
             try sdkValidateDateTime("queued_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }
@@ -286,24 +286,24 @@ public struct ApiEvaluationMetric: Codable, Sendable {
     }
 }
 
-extension ApiEvaluationMetric {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationMetric {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.associatedPresets = try container.sdkDecodeIfPresent(.associatedPresets)
-        self.category = try container.sdkDecodeIfPresent(.category)
-        self.customEvalConfig = try container.sdkDecodeIfPresent(.customEvalConfig)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.evaluationScope = try container.sdkDecodeIfPresent(.evaluationScope)
-        self.inverted = try container.sdkDecodeIfPresent(.inverted)
-        self.isMetricGoal = try container.sdkDecodeIfPresent(.isMetricGoal)
-        self.metricName = try container.sdkDecodeIfPresent(.metricName)
-        self.metricRank = try container.sdkDecodeIfPresent(.metricRank)
-        self.metricType = try container.sdkDecodeIfPresent(.metricType)
-        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
-        self.metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
-        self.rangeMax = try container.sdkDecodeIfPresent(.rangeMax)
-        self.rangeMin = try container.sdkDecodeIfPresent(.rangeMin)
-        self.source = try container.sdkDecodeIfPresent(.source)
+        associatedPresets = try container.sdkDecodeIfPresent(.associatedPresets)
+        category = try container.sdkDecodeIfPresent(.category)
+        customEvalConfig = try container.sdkDecodeIfPresent(.customEvalConfig)
+        description = try container.sdkDecodeIfPresent(.description)
+        evaluationScope = try container.sdkDecodeIfPresent(.evaluationScope)
+        inverted = try container.sdkDecodeIfPresent(.inverted)
+        isMetricGoal = try container.sdkDecodeIfPresent(.isMetricGoal)
+        metricName = try container.sdkDecodeIfPresent(.metricName)
+        metricRank = try container.sdkDecodeIfPresent(.metricRank)
+        metricType = try container.sdkDecodeIfPresent(.metricType)
+        metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
+        metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
+        rangeMax = try container.sdkDecodeIfPresent(.rangeMax)
+        rangeMin = try container.sdkDecodeIfPresent(.rangeMin)
+        source = try container.sdkDecodeIfPresent(.source)
     }
 }
 
@@ -364,18 +364,18 @@ public struct ApiEvaluationTraceSpan: Codable, Sendable {
     }
 }
 
-extension ApiEvaluationTraceSpan {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationTraceSpan {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.retrieverChunks = try container.sdkDecodeIfPresent(.retrieverChunks)
-        self.spanLevelMetricResults = try container.sdkDecodeIfPresent(.spanLevelMetricResults)
-        self.spans = try container.sdkDecodeIfPresent(.spans)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        input = try container.sdkDecodeIfPresent(.input)
+        name = try container.sdkDecodeIfPresent(.name)
+        output = try container.sdkDecodeIfPresent(.output)
+        retrieverChunks = try container.sdkDecodeIfPresent(.retrieverChunks)
+        spanLevelMetricResults = try container.sdkDecodeIfPresent(.spanLevelMetricResults)
+        spans = try container.sdkDecodeIfPresent(.spans)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -487,34 +487,34 @@ public struct ApiEvaluationTestCase: Codable, Sendable {
     }
 }
 
-extension ApiEvaluationTestCase {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationTestCase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdByUserEmail = try container.sdkDecodeIfPresent(.createdByUserEmail)
-        self.createdByUserId = try container.sdkDecodeIfPresent(.createdByUserId)
-        self.dataset = try container.sdkDecodeIfPresent(.dataset)
-        self.datasetName = try container.sdkDecodeIfPresent(.datasetName)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.latestVersionNumberOfRuns = try container.sdkDecodeIfPresent(.latestVersionNumberOfRuns)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.starMetric = try container.sdkDecodeIfPresent(.starMetric)
-        self.testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
-        self.totalRuns = try container.sdkDecodeIfPresent(.totalRuns)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.updatedByUserEmail = try container.sdkDecodeIfPresent(.updatedByUserEmail)
-        self.updatedByUserId = try container.sdkDecodeIfPresent(.updatedByUserId)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        if let value = self.archivedAt {
+        archivedAt = try container.sdkDecodeIfPresent(.archivedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdByUserEmail = try container.sdkDecodeIfPresent(.createdByUserEmail)
+        createdByUserId = try container.sdkDecodeIfPresent(.createdByUserId)
+        dataset = try container.sdkDecodeIfPresent(.dataset)
+        datasetName = try container.sdkDecodeIfPresent(.datasetName)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        latestVersionNumberOfRuns = try container.sdkDecodeIfPresent(.latestVersionNumberOfRuns)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        name = try container.sdkDecodeIfPresent(.name)
+        starMetric = try container.sdkDecodeIfPresent(.starMetric)
+        testCaseUuid = try container.sdkDecodeIfPresent(.testCaseUuid)
+        totalRuns = try container.sdkDecodeIfPresent(.totalRuns)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        updatedByUserEmail = try container.sdkDecodeIfPresent(.updatedByUserEmail)
+        updatedByUserId = try container.sdkDecodeIfPresent(.updatedByUserId)
+        version = try container.sdkDecodeIfPresent(.version)
+        if let value = archivedAt {
             try sdkValidateDateTime("archived_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -577,16 +577,16 @@ public struct ApiEvaluationMetricResult: Codable, Sendable {
     }
 }
 
-extension ApiEvaluationMetricResult {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationMetricResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
-        self.metricName = try container.sdkDecodeIfPresent(.metricName)
-        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
-        self.metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
-        self.numberValue = try container.sdkDecodeIfPresent(.numberValue)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.stringValue = try container.sdkDecodeIfPresent(.stringValue)
+        errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
+        metricName = try container.sdkDecodeIfPresent(.metricName)
+        metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
+        metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
+        numberValue = try container.sdkDecodeIfPresent(.numberValue)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        status = try container.sdkDecodeIfPresent(.status)
+        stringValue = try container.sdkDecodeIfPresent(.stringValue)
     }
 }

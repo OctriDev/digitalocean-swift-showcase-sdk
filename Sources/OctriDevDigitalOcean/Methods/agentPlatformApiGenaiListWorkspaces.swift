@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all workspaces, send a GET request to `/v2/gen-ai/workspaces`.
-    public static func genaiListWorkspaces(
+    static func genaiListWorkspaces(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListWorkspacesOutput {
@@ -25,7 +25,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -38,7 +38,7 @@ extension AgentPlatformApiMethods {
     ///   - agentUuids: Ids of the agents(s) to attach to the workspace
     ///   - description: Description of the workspace
     ///   - name: Name of the workspace
-    public static func genaiCreateWorkspace(
+    static func genaiCreateWorkspace(
         config: ClientConfig,
         agentUuids: [String]? = nil,
         description: String? = nil,
@@ -60,7 +60,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,7 +71,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - workspaceUuid: Workspace UUID.
-    public static func genaiGetWorkspace(
+    static func genaiGetWorkspace(
         config: ClientConfig,
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -88,7 +88,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -102,8 +102,8 @@ struct GenaiCreateWorkspaceRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentUuids, forKey: SdkCodingKey("agent_uuids"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(agentUuids, forKey: SdkCodingKey("agent_uuids"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

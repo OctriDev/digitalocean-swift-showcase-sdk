@@ -51,21 +51,21 @@ public struct ImagesResponse: Codable, Sendable {
         self.quality = quality
         self.size = size
         self.usage = usage
-            try validateItems("data", self.data, min: 1, max: 10)
+        try validateItems("data", self.data, min: 1, max: 10)
     }
 }
 
-extension ImagesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ImagesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
-            try validateItems("data", self.data, min: 1, max: 10)
+        created = try container.sdkDecodeRequired(.created)
+        data = try container.sdkDecodeRequired(.data)
+        background = try container.sdkDecodeIfPresent(.background)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        size = try container.sdkDecodeIfPresent(.size)
+        usage = try container.sdkDecodeIfPresent(.usage)
+        try validateItems("data", data, min: 1, max: 10)
     }
 }
 
@@ -88,11 +88,11 @@ public struct ImagesUsageInputTokensDetails: Codable, Sendable {
     }
 }
 
-extension ImagesUsageInputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension ImagesUsageInputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.textTokens = try container.sdkDecodeRequired(.textTokens)
-        self.imageTokens = try container.sdkDecodeRequired(.imageTokens)
+        textTokens = try container.sdkDecodeRequired(.textTokens)
+        imageTokens = try container.sdkDecodeRequired(.imageTokens)
     }
 }
 
@@ -130,12 +130,12 @@ public struct ImagesUsage: Codable, Sendable {
     }
 }
 
-extension ImagesUsage {
-    public init(from decoder: Decoder) throws {
+public extension ImagesUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
     }
 }

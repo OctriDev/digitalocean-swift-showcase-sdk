@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("imageActions_get")
         let actual = try await client.imageActions.get(
-                    imageId: 62137902,
-                    actionId: 36804636
-                )
+            imageId: 62_137_902,
+            actionId: 36_804_636
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("imageActions_get", "401")
         await example.expectError(401) {
-        try await client.imageActions.get(
-                    imageId: 62137902,
-                    actionId: 36804636
-                )
+            try await client.imageActions.get(
+                imageId: 62_137_902,
+                actionId: 36_804_636
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("imageActions_list")
         let actual = try await client.imageActions.list(
-                    imageId: 62137902
-                )
+            imageId: 62_137_902
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("imageActions_list", "401")
         await example.expectError(401) {
-        try await client.imageActions.list(
-                    imageId: 62137902
-                )
+            try await client.imageActions.list(
+                imageId: 62_137_902
+            )
         }
     }
 
@@ -50,9 +50,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("imageActions_post")
         let actual = try await client.imageActions.post(
-                    imageId: 62137902,
-                    body: example.argument("body")
-                )
+            imageId: 62_137_902,
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -60,10 +60,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("imageActions_post", "401")
         await example.expectError(401) {
-        try await client.imageActions.post(
-                    imageId: 62137902,
-                    body: example.argument("body")
-                )
+            try await client.imageActions.post(
+                imageId: 62_137_902,
+                body: example.argument("body")
+            )
         }
     }
 }

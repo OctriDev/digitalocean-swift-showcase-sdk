@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DedicatedInferenceMethods {
+public extension DedicatedInferenceMethods {
     /// List all access tokens for a Dedicated Inference instance. Token values are not returned; only id, name,
     /// created_at, and is_managed. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
     ///
@@ -16,7 +16,7 @@ extension DedicatedInferenceMethods {
     ///     instance.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func dedicatedInferencesListTokens(
+    static func dedicatedInferencesListTokens(
         config: ClientConfig,
         dedicatedInferenceId: String,
         perPage: Int? = nil,
@@ -25,11 +25,11 @@ extension DedicatedInferenceMethods {
     ) async throws -> TokensList {
         try sdkValidateUuid("dedicated_inference_id", dedicatedInferenceId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -38,7 +38,7 @@ extension DedicatedInferenceMethods {
             [
                 "/v2/dedicated-inferences/",
                 sdkPathParameter("dedicated_inference_id", dedicatedInferenceId),
-                "/tokens"
+                "/tokens",
             ].joined(),
             config: config,
             query: [
@@ -53,8 +53,9 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -66,7 +67,7 @@ extension DedicatedInferenceMethods {
     ///   - dedicatedInferenceId: A unique identifier for a Dedicated Inference
     ///     instance.
     ///   - name: Name for the new token.
-    public static func dedicatedInferencesCreateTokens(
+    static func dedicatedInferencesCreateTokens(
         config: ClientConfig,
         dedicatedInferenceId: String,
         name: String,
@@ -84,7 +85,7 @@ extension DedicatedInferenceMethods {
             [
                 "/v2/dedicated-inferences/",
                 sdkPathParameter("dedicated_inference_id", dedicatedInferenceId),
-                "/tokens"
+                "/tokens",
             ].joined(),
             config: config,
             body: requestBody,
@@ -96,7 +97,7 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -108,6 +109,6 @@ struct DedicatedInferencesCreateTokensRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

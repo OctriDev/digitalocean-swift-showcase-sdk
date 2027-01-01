@@ -7,23 +7,24 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// Streams the workspace payload back as `application/octet-stream` using chunked transfer encoding, followed by a
     /// fixed integrity footer. Response body layout: `<payload>` + `<footer>`, where the footer is exactly 73 bytes:
     /// `DOWSSHA1` (8 bytes) + 64-char lowercase SHA-256 hex + `\n`. The client MUST strip the trailing 73 bytes before
-    /// saving, verify SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape (magic +
+    /// saving, verify SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape (magic
+    /// +
     /// 64 hex + newline) as a failed (truncated/corrupt) transfer. Other metadata: - `X-Workspace-Is-Archive: true`
     /// when the payload is a tar archive. - `X-Workspace-Size-Bytes` is a progress hint (not Content-Length) and
     /// excludes the footer. - The `X-Content-Sha256` trailer also carries the digest but is best-effort: edge proxies
     /// may strip HTTP trailers, so the body footer is authoritative. Concurrent transfers (upload + download) are
     /// capped server-side; over the cap the request blocks and may return 503.
-    public func harnessGetSessionWorkspaceDownload(
+    func harnessGetSessionWorkspaceDownload(
         sessionId: String,
         path: String,
         asArchive: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Data {
-        return try await HarnessRuntimeMethods.harnessGetSessionWorkspaceDownload(
+        try await HarnessRuntimeMethods.harnessGetSessionWorkspaceDownload(
             config: config,
             sessionId: sessionId,
             path: path,
@@ -38,7 +39,7 @@ extension HarnessRuntimeNamespace {
     /// then requests per-part presigned PUT URLs, uploads them to Spaces, and calls `commit`. - `download`: responds
     /// 202 with `transfer_id`; the client polls GET until `completed` and then fetches `download_url` from Spaces.
     /// Upload and cancel currently return 501 until the sandbox backend RPCs ship; download is live.
-    public func harnessCreateSessionWorkspaceTransfer(
+    func harnessCreateSessionWorkspaceTransfer(
         sessionId: String,
         direction: HarnessCreateSessionWorkspaceTransferRequestBodyDirection,
         path: String,
@@ -48,7 +49,7 @@ extension HarnessRuntimeNamespace {
         sha256: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkspaceTransferCreated {
-        return try await HarnessRuntimeMethods.harnessCreateSessionWorkspaceTransfer(
+        try await HarnessRuntimeMethods.harnessCreateSessionWorkspaceTransfer(
             config: config,
             sessionId: sessionId,
             direction: direction,
@@ -64,12 +65,12 @@ extension HarnessRuntimeNamespace {
     /// Returns the current transfer state. For a completed download the response also carries a freshly minted
     /// presigned GET `download_url` (its TTL starts at poll time) and the payload `sha256` for client-side
     /// verification.
-    public func harnessGetSessionWorkspaceTransfer(
+    func harnessGetSessionWorkspaceTransfer(
         sessionId: String,
         transferId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkspaceTransferStatus {
-        return try await HarnessRuntimeMethods.harnessGetSessionWorkspaceTransfer(
+        try await HarnessRuntimeMethods.harnessGetSessionWorkspaceTransfer(
             config: config,
             sessionId: sessionId,
             transferId: transferId,
@@ -79,13 +80,13 @@ extension HarnessRuntimeNamespace {
 
     /// Aborts an in-flight transfer. Idempotent: cancelling an already-terminal transfer returns `aborted: false` with
     /// the current status. The request body is optional.
-    public func harnessCancelSessionWorkspaceTransfer(
+    func harnessCancelSessionWorkspaceTransfer(
         sessionId: String,
         transferId: String,
         reason: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkspaceTransferCancelled {
-        return try await HarnessRuntimeMethods.harnessCancelSessionWorkspaceTransfer(
+        try await HarnessRuntimeMethods.harnessCancelSessionWorkspaceTransfer(
             config: config,
             sessionId: sessionId,
             transferId: transferId,
@@ -96,13 +97,13 @@ extension HarnessRuntimeNamespace {
 
     /// Upload only. Call once, after all parts have been uploaded. Completes the multipart upload and starts the
     /// asynchronous import into the workspace. Responds 202; poll the transfer until `completed` or `failed`.
-    public func harnessCommitSessionWorkspaceTransfer(
+    func harnessCommitSessionWorkspaceTransfer(
         sessionId: String,
         transferId: String,
         sha256: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkspaceUploadCommitted {
-        return try await HarnessRuntimeMethods.harnessCommitSessionWorkspaceTransfer(
+        try await HarnessRuntimeMethods.harnessCommitSessionWorkspaceTransfer(
             config: config,
             sessionId: sessionId,
             transferId: transferId,
@@ -115,13 +116,13 @@ extension HarnessRuntimeNamespace {
     /// (all sharing one `expires_at`), so a client can drive parallel part uploads without a round trip per part. PUT
     /// each part's bytes directly to its URL (bypassing harness-api). If URLs expire before the PUT, request them
     /// again.
-    public func harnessCreateSessionWorkspacePartUploadUrls(
+    func harnessCreateSessionWorkspacePartUploadUrls(
         sessionId: String,
         transferId: String,
         partNumbers: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkspacePartUploadUrls {
-        return try await HarnessRuntimeMethods.harnessCreateSessionWorkspacePartUploadUrls(
+        try await HarnessRuntimeMethods.harnessCreateSessionWorkspacePartUploadUrls(
             config: config,
             sessionId: sessionId,
             transferId: transferId,
@@ -137,7 +138,7 @@ extension HarnessRuntimeNamespace {
     /// Streams the raw request body to a path inside the sandbox workspace. Concurrent transfers (upload + download)
     /// are capped server-side; over the cap the request blocks and may return 503. The optional `X-Content-Sha256`
     /// request header carries a hex digest the guest verifies after the full payload is written.
-    public func harnessCreateSessionWorkspaceUpload(
+    func harnessCreateSessionWorkspaceUpload(
         sessionId: String,
         path: String,
         body: Data,
@@ -145,7 +146,7 @@ extension HarnessRuntimeNamespace {
         xContentSha256: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> WorkspaceUploadResponse {
-        return try await HarnessRuntimeMethods.harnessCreateSessionWorkspaceUpload(
+        try await HarnessRuntimeMethods.harnessCreateSessionWorkspaceUpload(
             config: config,
             sessionId: sessionId,
             path: path,
@@ -168,7 +169,7 @@ extension HarnessRuntimeNamespace {
     /// serves recent history only (bounded by Kafka retention and an event window); it is not an archive. OHP's own
     /// errors (404/429/500/503) use the DO-standard JSON `{id, message, request_id}` envelope (cthulhu#179797 /
     /// MARSOHS-2065); the 401 comes from the edge.
-    public func harnessGetSessionEvents(
+    func harnessGetSessionEvents(
         sessionId: String,
         replayOnly: Bool? = nil,
         replayFrom: String? = nil,
@@ -178,7 +179,7 @@ extension HarnessRuntimeNamespace {
         xDeviceUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<StreamEvent, Swift.Error> {
-        return try await HarnessRuntimeMethods.harnessGetSessionEvents(
+        try await HarnessRuntimeMethods.harnessGetSessionEvents(
             config: config,
             sessionId: sessionId,
             replayOnly: replayOnly,
@@ -192,7 +193,7 @@ extension HarnessRuntimeNamespace {
     }
 }
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// Upgrades the request to a WebSocket and bridges it to one TCP connection on the session sandbox's guest `port`.
     /// Binary frames carry the opaque byte stream in both directions; the server closes with a descriptive WebSocket
     /// close code when the tunnel ends. This is the raw TCP tunnel; browser clients reaching the in-guest OpenHands
@@ -201,12 +202,12 @@ extension HarnessRuntimeNamespace {
     /// handshake (HTTP 101 Switching Protocols). The handler dials the guest before upgrading, so a PAUSED session is
     /// woken and served rather than rejected. `port` must be between 1024 and 65535. A request without the WebSocket
     /// upgrade headers is answered 400 by the handshake layer.
-    public func harnessGetSessionPortForward(
+    func harnessGetSessionPortForward(
         sessionId: String,
         port: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiError {
-        return try await HarnessRuntimeMethods.harnessGetSessionPortForward(
+        try await HarnessRuntimeMethods.harnessGetSessionPortForward(
             config: config,
             sessionId: sessionId,
             port: port,
@@ -221,11 +222,11 @@ extension HarnessRuntimeNamespace {
     /// bridge for browser clients. Requests to the URL carry the caller's DO token as a Bearer header. Poll until
     /// `state` is INGRESS_URL_STATE_READY; there is no failed state. Only OpenHands sessions support ingress, and it is
     /// gated per team.
-    public func harnessGetSessionIngress(
+    func harnessGetSessionIngress(
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetIngressUrlResponse {
-        return try await HarnessRuntimeMethods.harnessGetSessionIngress(
+        try await HarnessRuntimeMethods.harnessGetSessionIngress(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
@@ -233,12 +234,12 @@ extension HarnessRuntimeNamespace {
     }
 
     /// team_id is stamped from the authenticated principal; never accepted from the client.
-    public func harnessListTemplates(
+    func harnessListTemplates(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTemplatesResponse {
-        return try await HarnessRuntimeMethods.harnessListTemplates(
+        try await HarnessRuntimeMethods.harnessListTemplates(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -247,12 +248,12 @@ extension HarnessRuntimeNamespace {
     }
 
     /// team_id is stamped from the authenticated principal; never accepted from the client.
-    public func harnessListTemplatesPaginated(
+    func harnessListTemplatesPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SandboxTemplate, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListTemplatesPaginated(
+        HarnessRuntimeMethods.harnessListTemplatesPaginated(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -266,13 +267,13 @@ extension HarnessRuntimeNamespace {
     ///
     /// Creates a team-owned template from a customer OCI ref rebased onto a base template. team_id is stamped from the
     /// authenticated principal.
-    public func harnessCreateTemplate(
+    func harnessCreateTemplate(
         name: String,
         baseTemplate: String,
         sourceOciRef: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTemplateResponse {
-        return try await HarnessRuntimeMethods.harnessCreateTemplate(
+        try await HarnessRuntimeMethods.harnessCreateTemplate(
             config: config,
             name: name,
             baseTemplate: baseTemplate,
@@ -282,11 +283,11 @@ extension HarnessRuntimeNamespace {
     }
 
     /// GetTemplate returns a team custom template by public id.
-    public func harnessGetTemplate(
+    func harnessGetTemplate(
         templateId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTemplateResponse {
-        return try await HarnessRuntimeMethods.harnessGetTemplate(
+        try await HarnessRuntimeMethods.harnessGetTemplate(
             config: config,
             templateId: templateId,
             requestOptions: requestOptions
@@ -297,13 +298,13 @@ extension HarnessRuntimeNamespace {
     /// `base_template`, or both to update the template; the body fields are optional.
     ///
     /// UpdateTemplate updates a team template's source and kicks a new build.
-    public func harnessUpdateTemplate(
+    func harnessUpdateTemplate(
         templateId: String,
         sourceOciRef: String? = nil,
         baseTemplate: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTemplateResponse {
-        return try await HarnessRuntimeMethods.harnessUpdateTemplate(
+        try await HarnessRuntimeMethods.harnessUpdateTemplate(
             config: config,
             templateId: templateId,
             sourceOciRef: sourceOciRef,
@@ -316,11 +317,11 @@ extension HarnessRuntimeNamespace {
     /// cannot be deleted through this operation.
     ///
     /// Global templates cannot be deleted via this API.
-    public func harnessDeleteTemplate(
+    func harnessDeleteTemplate(
         templateId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteTemplateResponse {
-        return try await HarnessRuntimeMethods.harnessDeleteTemplate(
+        try await HarnessRuntimeMethods.harnessDeleteTemplate(
             config: config,
             templateId: templateId,
             requestOptions: requestOptions
@@ -328,15 +329,15 @@ extension HarnessRuntimeNamespace {
     }
 }
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// ListTemplateBuilds returns build history for a template.
-    public func harnessListTemplateBuilds(
+    func harnessListTemplateBuilds(
         templateId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTemplateBuildsResponse {
-        return try await HarnessRuntimeMethods.harnessListTemplateBuilds(
+        try await HarnessRuntimeMethods.harnessListTemplateBuilds(
             config: config,
             templateId: templateId,
             pageSize: pageSize,
@@ -346,13 +347,13 @@ extension HarnessRuntimeNamespace {
     }
 
     /// ListTemplateBuilds returns build history for a template.
-    public func harnessListTemplateBuildsPaginated(
+    func harnessListTemplateBuildsPaginated(
         templateId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SandboxTemplateBuild, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListTemplateBuildsPaginated(
+        HarnessRuntimeMethods.harnessListTemplateBuildsPaginated(
             config: config,
             templateId: templateId,
             pageSize: pageSize,
@@ -365,12 +366,12 @@ extension HarnessRuntimeNamespace {
     /// status, timestamps, and any reported error.
     ///
     /// GetTemplateBuild returns a single template build.
-    public func harnessGetTemplateBuild(
+    func harnessGetTemplateBuild(
         templateId: String,
         buildId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTemplateBuildResponse {
-        return try await HarnessRuntimeMethods.harnessGetTemplateBuild(
+        try await HarnessRuntimeMethods.harnessGetTemplateBuild(
             config: config,
             templateId: templateId,
             buildId: buildId,
@@ -379,14 +380,14 @@ extension HarnessRuntimeNamespace {
     }
 
     /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
-    public func harnessListTriggers(
+    func harnessListTriggers(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         kind: TriggerKind? = nil,
         status: TriggerStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTriggersResponse {
-        return try await HarnessRuntimeMethods.harnessListTriggers(
+        try await HarnessRuntimeMethods.harnessListTriggers(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -397,14 +398,14 @@ extension HarnessRuntimeNamespace {
     }
 
     /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
-    public func harnessListTriggersPaginated(
+    func harnessListTriggersPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         kind: TriggerKind? = nil,
         status: TriggerStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Trigger, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListTriggersPaginated(
+        HarnessRuntimeMethods.harnessListTriggersPaginated(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -423,11 +424,11 @@ extension HarnessRuntimeNamespace {
     /// triggers. For webhook triggers the response includes `webhook_secret` exactly ONCE - it is never returned again.
     /// Cron triggers return no secret and carry a computed `trigger.cron.next_run_at`. The team and user identity are
     /// taken from the authenticated principal, never the body.
-    public func harnessCreateTrigger(
+    func harnessCreateTrigger(
         options: HarnessRuntimeMethods.HarnessCreateTriggerOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTriggerResponse {
-        return try await HarnessRuntimeMethods.harnessCreateTrigger(
+        try await HarnessRuntimeMethods.harnessCreateTrigger(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -436,11 +437,11 @@ extension HarnessRuntimeNamespace {
 
     /// Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the row even after the
     /// trigger is soft-deleted.
-    public func harnessGetTriggerBySession(
+    func harnessGetTriggerBySession(
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTriggerResponse {
-        return try await HarnessRuntimeMethods.harnessGetTriggerBySession(
+        try await HarnessRuntimeMethods.harnessGetTriggerBySession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
@@ -450,12 +451,12 @@ extension HarnessRuntimeNamespace {
     /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
     /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status`
     /// is always SESSION_STATUS_PAUSED here.
-    public func harnessListReusableSessions(
+    func harnessListReusableSessions(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListReusableSessionsResponse {
-        return try await HarnessRuntimeMethods.harnessListReusableSessions(
+        try await HarnessRuntimeMethods.harnessListReusableSessions(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -464,16 +465,16 @@ extension HarnessRuntimeNamespace {
     }
 }
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
     /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status`
     /// is always SESSION_STATUS_PAUSED here.
-    public func harnessListReusableSessionsPaginated(
+    func harnessListReusableSessionsPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ReusableSession, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListReusableSessionsPaginated(
+        HarnessRuntimeMethods.harnessListReusableSessionsPaginated(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -483,11 +484,11 @@ extension HarnessRuntimeNamespace {
 
     /// GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output destination,
     /// session_template env values) are never included.
-    public func harnessGetTrigger(
+    func harnessGetTrigger(
         triggerId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTriggerResponse {
-        return try await HarnessRuntimeMethods.harnessGetTrigger(
+        try await HarnessRuntimeMethods.harnessGetTrigger(
             config: config,
             triggerId: triggerId,
             requestOptions: requestOptions
@@ -504,11 +505,11 @@ extension HarnessRuntimeNamespace {
     /// (fresh), `bound_session_id` (reuse), `cron.cron_expr` / `cron.timezone` (recomputes next_run_at). Re-enabling
     /// never produces a catch-up run. PATCHing session_template is a full replacement, so every spec.secrets slot value
     /// the new manifest declares must be resupplied (secret values are never echoed back), or the request is a 400.
-    public func harnessUpdateTrigger(
+    func harnessUpdateTrigger(
         options: HarnessRuntimeMethods.HarnessUpdateTriggerOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTriggerResponse {
-        return try await HarnessRuntimeMethods.harnessUpdateTrigger(
+        try await HarnessRuntimeMethods.harnessUpdateTrigger(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -519,11 +520,11 @@ extension HarnessRuntimeNamespace {
     /// trigger owns no session; a reuse trigger only UNBINDS - it never destroys the customer's session. Execution
     /// history and by-session lookups continue to resolve to the deleted row. Returns 204 No Content on success.
     @discardableResult
-    public func harnessDeleteTrigger(
+    func harnessDeleteTrigger(
         triggerId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await HarnessRuntimeMethods.harnessDeleteTrigger(
+        try await HarnessRuntimeMethods.harnessDeleteTrigger(
             config: config,
             triggerId: triggerId,
             requestOptions: requestOptions

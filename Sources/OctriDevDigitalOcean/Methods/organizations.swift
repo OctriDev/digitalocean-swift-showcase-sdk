@@ -40,11 +40,12 @@ public enum OrganizationsMethods {
                 "412": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
+
     /// To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be
     /// called in an organization context.
     public static func organizationsListTeams(
@@ -64,7 +65,7 @@ public enum OrganizationsMethods {
                 "412": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -77,7 +78,7 @@ struct OrganizationsCreateTeamRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.invitations, forKey: SdkCodingKey("invitations"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(invitations, forKey: SdkCodingKey("invitations"))
     }
 }

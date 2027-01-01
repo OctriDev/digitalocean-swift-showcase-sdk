@@ -25,7 +25,7 @@ public final class VpcNatGatewaysNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcNatGateways {
-        return try await VpcNatGatewaysMethods.vpcnatgatewaysList(
+        try await VpcNatGatewaysMethods.vpcnatgatewaysList(
             config: config,
             perPage: perPage,
             page: page,
@@ -44,7 +44,7 @@ public final class VpcNatGatewaysNamespace: Sendable {
         options: VpcNatGatewaysMethods.VpcnatgatewaysCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcNatGatewayCreateResponse {
-        return try await VpcNatGatewaysMethods.vpcnatgatewaysCreate(
+        try await VpcNatGatewaysMethods.vpcnatgatewaysCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class VpcNatGatewaysNamespace: Sendable {
     /// To show information about an individual VPC NAT gateway, send a GET request to
     /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> VpcNatGateway {
-        return try await VpcNatGatewaysMethods.vpcnatgatewaysGet(config: config, id: id, requestOptions: requestOptions)
+        try await VpcNatGatewaysMethods.vpcnatgatewaysGet(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// To update the configuration of an existing VPC NAT Gateway, send a PUT request to
@@ -70,7 +70,7 @@ public final class VpcNatGatewaysNamespace: Sendable {
         tcpTimeoutSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcNatGatewayUpdateResponse {
-        return try await VpcNatGatewaysMethods.vpcnatgatewaysUpdate(
+        try await VpcNatGatewaysMethods.vpcnatgatewaysUpdate(
             config: config,
             id: id,
             name: name,
@@ -87,7 +87,7 @@ public final class VpcNatGatewaysNamespace: Sendable {
     /// A successful response will include a 202 response code and no content.
     @discardableResult
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await VpcNatGatewaysMethods.vpcnatgatewaysDelete(
+        try await VpcNatGatewaysMethods.vpcnatgatewaysDelete(
             config: config,
             id: id,
             requestOptions: requestOptions

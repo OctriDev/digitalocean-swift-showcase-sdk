@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_create_deletion")
         let actual = try await client.signals.createDeletion(
-                    type: example.argument("type"),
-                    teamId: 12345678,
-                    agentId: "01a10d3f-2c09-764f-99f8-458e521627f3"
-                )
+            type: example.argument("type"),
+            teamId: 12_345_678,
+            agentId: "01a10d3f-2c09-764f-99f8-458e521627f3"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("signals_create_deletion", "400")
         await example.expectError(400) {
-        try await client.signals.createDeletion(
-                    type: example.argument("type"),
-                    teamId: 12345678,
-                    agentId: "01a10d3f-2c09-764f-99f8-458e521627f3"
-                )
+            try await client.signals.createDeletion(
+                type: example.argument("type"),
+                teamId: 12_345_678,
+                agentId: "01a10d3f-2c09-764f-99f8-458e521627f3"
+            )
         }
     }
 
@@ -33,13 +33,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_create_export")
         let actual = try await client.signals.createExport(
-                    type: example.argument("type"),
-                    agentId: "01a0f3d5-b58d-7c99-a743-7ca0397b7f5d",
-                    signalType: ["ExecutionFailureToolNotFound"],
-                    sessionIds: example.argument("type"),
-                    startTime: example.argument("type"),
-                    endTime: example.argument("type")
-                )
+            type: example.argument("type"),
+            agentId: "01a0f3d5-b58d-7c99-a743-7ca0397b7f5d",
+            signalType: ["ExecutionFailureToolNotFound"],
+            sessionIds: example.argument("type"),
+            startTime: example.argument("type"),
+            endTime: example.argument("type")
+        )
         try example.expect(actual)
     }
 
@@ -47,14 +47,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("signals_create_export", "400")
         await example.expectError(400) {
-        try await client.signals.createExport(
-                    type: example.argument("type"),
-                    agentId: "01a0f3d5-b58d-7c99-a743-7ca0397b7f5d",
-                    signalType: ["ExecutionFailureToolNotFound"],
-                    sessionIds: example.argument("type"),
-                    startTime: example.argument("type"),
-                    endTime: example.argument("type")
-                )
+            try await client.signals.createExport(
+                type: example.argument("type"),
+                agentId: "01a0f3d5-b58d-7c99-a743-7ca0397b7f5d",
+                signalType: ["ExecutionFailureToolNotFound"],
+                sessionIds: example.argument("type"),
+                startTime: example.argument("type"),
+                endTime: example.argument("type")
+            )
         }
     }
 
@@ -62,8 +62,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_get_consent")
         let actual = try await client.signals.getConsent(
-                    agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99"
-                )
+            agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99"
+        )
         try example.expect(actual)
     }
 
@@ -71,9 +71,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("signals_get_consent", "400")
         await example.expectError(400) {
-        try await client.signals.getConsent(
-                    agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99"
-                )
+            try await client.signals.getConsent(
+                agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99"
+            )
         }
     }
 
@@ -81,8 +81,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_get_deletion")
         let actual = try await client.signals.getDeletion(
-                    deletionId: "01J9ZX0N5Q7M2K3R4S5T6V7W8X"
-                )
+            deletionId: "01J9ZX0N5Q7M2K3R4S5T6V7W8X"
+        )
         try example.expect(actual)
     }
 
@@ -90,9 +90,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("signals_get_deletion", "401")
         await example.expectError(401) {
-        try await client.signals.getDeletion(
-                    deletionId: "01J9ZX0N5Q7M2K3R4S5T6V7W8X"
-                )
+            try await client.signals.getDeletion(
+                deletionId: "01J9ZX0N5Q7M2K3R4S5T6V7W8X"
+            )
         }
     }
 
@@ -100,8 +100,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_get_export")
         let actual = try await client.signals.getExport(
-                    exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
-                )
+            exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
+        )
         try example.expect(actual)
     }
 
@@ -109,9 +109,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("signals_get_export", "401")
         await example.expectError(401) {
-        try await client.signals.getExport(
-                    exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
-                )
+            try await client.signals.getExport(
+                exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
+            )
         }
     }
 
@@ -119,8 +119,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_get_export_download")
         let actual = try await client.signals.getExportDownload(
-                    exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
-                )
+            exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
+        )
         try example.expect(actual)
     }
 
@@ -128,9 +128,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("signals_get_export_download", "401")
         await example.expectError(401) {
-        try await client.signals.getExportDownload(
-                    exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
-                )
+            try await client.signals.getExportDownload(
+                exportId: "9f13c09c-c877-436b-9863-dcc39c9dd737"
+            )
         }
     }
 
@@ -145,7 +145,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("signals_get_export_options", "401")
         await example.expectError(401) {
-        try await client.signals.getExportOptions()
+            try await client.signals.getExportOptions()
         }
     }
 
@@ -153,13 +153,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_list_agent_sessions")
         let actual = try await client.signals.listAgentSessions(
-                    agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
-                    startTime: example.argument("startTime"),
-                    endTime: example.argument("endTime"),
-                    signalType: "DisengagementEscalation"
-                )
+            agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
+            limit: 20,
+            after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
+            startTime: example.argument("startTime"),
+            endTime: example.argument("endTime"),
+            signalType: "DisengagementEscalation"
+        )
         try example.expect(actual)
     }
 
@@ -167,14 +167,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("signals_list_agent_sessions", "401")
         await example.expectError(401) {
-        try await client.signals.listAgentSessions(
-                    agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
-                    startTime: example.argument("startTime"),
-                    endTime: example.argument("endTime"),
-                    signalType: "DisengagementEscalation"
-                )
+            try await client.signals.listAgentSessions(
+                agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
+                limit: 20,
+                after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
+                startTime: example.argument("startTime"),
+                endTime: example.argument("endTime"),
+                signalType: "DisengagementEscalation"
+            )
         }
     }
 
@@ -182,8 +182,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_list_consents")
         let actual = try await client.signals.listConsents(
-                    source: example.argument("source")
-                )
+            source: example.argument("source")
+        )
         try example.expect(actual)
     }
 
@@ -191,9 +191,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("signals_list_consents", "400")
         await example.expectError(400) {
-        try await client.signals.listConsents(
-                    source: example.argument("source")
-                )
+            try await client.signals.listConsents(
+                source: example.argument("source")
+            )
         }
     }
 
@@ -201,9 +201,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_list_deletions")
         let actual = try await client.signals.listDeletions(
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
-                )
+            limit: 20,
+            after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
+        )
         try example.expect(actual)
     }
 
@@ -211,10 +211,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("signals_list_deletions", "400")
         await example.expectError(400) {
-        try await client.signals.listDeletions(
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
-                )
+            try await client.signals.listDeletions(
+                limit: 20,
+                after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
+            )
         }
     }
 
@@ -222,9 +222,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_list_exports")
         let actual = try await client.signals.listExports(
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
-                )
+            limit: 20,
+            after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
+        )
         try example.expect(actual)
     }
 
@@ -232,10 +232,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("signals_list_exports", "401")
         await example.expectError(401) {
-        try await client.signals.listExports(
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
-                )
+            try await client.signals.listExports(
+                limit: 20,
+                after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
+            )
         }
     }
 
@@ -243,13 +243,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_list_session_dialogues")
         let actual = try await client.signals.listSessionDialogues(
-                    sessionId: "01a0f3d5-d5f1-798a-9352-2cd8f8b81e78",
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
-                    startTime: example.argument("startTime"),
-                    endTime: example.argument("endTime"),
-                    signalType: "DisengagementEscalation"
-                )
+            sessionId: "01a0f3d5-d5f1-798a-9352-2cd8f8b81e78",
+            limit: 20,
+            after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
+            startTime: example.argument("startTime"),
+            endTime: example.argument("endTime"),
+            signalType: "DisengagementEscalation"
+        )
         try example.expect(actual)
     }
 
@@ -257,14 +257,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("signals_list_session_dialogues", "401")
         await example.expectError(401) {
-        try await client.signals.listSessionDialogues(
-                    sessionId: "01a0f3d5-d5f1-798a-9352-2cd8f8b81e78",
-                    limit: 20,
-                    after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
-                    startTime: example.argument("startTime"),
-                    endTime: example.argument("endTime"),
-                    signalType: "DisengagementEscalation"
-                )
+            try await client.signals.listSessionDialogues(
+                sessionId: "01a0f3d5-d5f1-798a-9352-2cd8f8b81e78",
+                limit: 20,
+                after: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0=",
+                startTime: example.argument("startTime"),
+                endTime: example.argument("endTime"),
+                signalType: "DisengagementEscalation"
+            )
         }
     }
 
@@ -272,9 +272,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_update_consent")
         let actual = try await client.signals.updateConsent(
-                    agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
-                    enabled: true
-                )
+            agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
+            enabled: true
+        )
         try example.expect(actual)
     }
 
@@ -282,10 +282,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("signals_update_consent", "400")
         await example.expectError(400) {
-        try await client.signals.updateConsent(
-                    agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
-                    enabled: true
-                )
+            try await client.signals.updateConsent(
+                agentId: "019fb3d2-8a56-72cc-8bf9-9d21510b2a99",
+                enabled: true
+            )
         }
     }
 
@@ -293,9 +293,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("signals_update_team_consent")
         let actual = try await client.signals.updateTeamConsent(
-                    source: example.argument("source"),
-                    enabled: true
-                )
+            source: example.argument("source"),
+            enabled: true
+        )
         try example.expect(actual)
     }
 
@@ -303,10 +303,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("signals_update_team_consent", "400")
         await example.expectError(400) {
-        try await client.signals.updateTeamConsent(
-                    source: example.argument("source"),
-                    enabled: true
-                )
+            try await client.signals.updateTeamConsent(
+                source: example.argument("source"),
+                enabled: true
+            )
         }
     }
 }

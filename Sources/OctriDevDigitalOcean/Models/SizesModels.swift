@@ -22,11 +22,11 @@ public struct AllSizes: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllSizes {
-    public init(from decoder: Decoder) throws {
+public extension AllSizes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sizes = try container.sdkDecodeRequired(.sizes)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        sizes = try container.sdkDecodeRequired(.sizes)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

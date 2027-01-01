@@ -15,7 +15,6 @@ public indirect enum VolumeActionsPostRequestBody: Sendable {
 }
 
 extension VolumeActionsPostRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,9 +42,9 @@ extension VolumeActionsPostRequestBody: Codable {
 extension VolumeActionsPostRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "attach": return .volumeActionPostAttach(try VolumeActionPostAttach(from: decoder))
-        case "detach": return .volumeActionPostDetach(try VolumeActionPostDetach(from: decoder))
-        default: return nil
+        case "attach": try .volumeActionPostAttach(VolumeActionPostAttach(from: decoder))
+        case "detach": try .volumeActionPostDetach(VolumeActionPostDetach(from: decoder))
+        default: nil
         }
     }
 }
@@ -59,7 +58,6 @@ public indirect enum VolumeActionsPostByIdRequestBody: Sendable {
 }
 
 extension VolumeActionsPostByIdRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -88,10 +86,10 @@ extension VolumeActionsPostByIdRequestBody: Codable {
 extension VolumeActionsPostByIdRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "attach": return .volumeActionPostAttach(try VolumeActionPostAttach(from: decoder))
-        case "detach": return .volumeActionPostDetach(try VolumeActionPostDetach(from: decoder))
-        case "resize": return .volumeActionPostResize(try VolumeActionPostResize(from: decoder))
-        default: return nil
+        case "attach": try .volumeActionPostAttach(VolumeActionPostAttach(from: decoder))
+        case "detach": try .volumeActionPostDetach(VolumeActionPostDetach(from: decoder))
+        case "resize": try .volumeActionPostResize(VolumeActionPostResize(from: decoder))
+        default: nil
         }
     }
 }

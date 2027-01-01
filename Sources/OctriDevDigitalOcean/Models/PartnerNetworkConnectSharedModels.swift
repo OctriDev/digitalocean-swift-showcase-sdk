@@ -91,30 +91,30 @@ public struct PartnerAttachment: Codable, Sendable {
     }
 }
 
-extension PartnerAttachment {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.connectionBandwidthInMbps = try container.sdkDecodeIfPresent(.connectionBandwidthInMbps)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.naasProvider = try container.sdkDecodeIfPresent(.naasProvider)
-        self.vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
-        self.bgp = try container.sdkDecodeIfPresent(.bgp)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.parentUuid = try container.sdkDecodeIfPresent(.parentUuid)
-        self.children = try container.sdkDecodeIfPresent(.children)
-        if let value = self.name {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        state = try container.sdkDecodeIfPresent(.state)
+        connectionBandwidthInMbps = try container.sdkDecodeIfPresent(.connectionBandwidthInMbps)
+        region = try container.sdkDecodeIfPresent(.region)
+        naasProvider = try container.sdkDecodeIfPresent(.naasProvider)
+        vpcIds = try container.sdkDecodeIfPresent(.vpcIds)
+        bgp = try container.sdkDecodeIfPresent(.bgp)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        parentUuid = try container.sdkDecodeIfPresent(.parentUuid)
+        children = try container.sdkDecodeIfPresent(.children)
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9\-\.]+$"#)
         }
-        if let value = self.vpcIds {
+        if let value = vpcIds {
             try validateItems("vpc_ids", value, min: 1, max: nil)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.children {
+        if let value = children {
             try validateItems("children", value, min: 1, max: nil)
         }
     }
@@ -133,10 +133,10 @@ public struct SinglePartnerAttachment: Codable, Sendable, SdkResource {
     }
 }
 
-extension SinglePartnerAttachment {
-    public init(from decoder: Decoder) throws {
+public extension SinglePartnerAttachment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.partnerAttachment = try container.sdkDecodeIfPresent(.partnerAttachment)
+        partnerAttachment = try container.sdkDecodeIfPresent(.partnerAttachment)
     }
 }
 
@@ -170,12 +170,12 @@ public struct PartnerAttachmentBgp: Codable, Sendable {
     }
 }
 
-extension PartnerAttachmentBgp {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentBgp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.localAsn = try container.sdkDecodeIfPresent(.localAsn)
-        self.peerAsn = try container.sdkDecodeIfPresent(.peerAsn)
-        self.localRouterIp = try container.sdkDecodeIfPresent(.localRouterIp)
-        self.peerRouterIp = try container.sdkDecodeIfPresent(.peerRouterIp)
+        localAsn = try container.sdkDecodeIfPresent(.localAsn)
+        peerAsn = try container.sdkDecodeIfPresent(.peerAsn)
+        localRouterIp = try container.sdkDecodeIfPresent(.localRouterIp)
+        peerRouterIp = try container.sdkDecodeIfPresent(.peerRouterIp)
     }
 }

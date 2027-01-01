@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To show the credentials for all database clusters' metrics endpoints, send a GET request to
     /// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
-    public func getClusterMetricsCredentials(requestOptions: RequestOptions? = nil) async
+    func getClusterMetricsCredentials(requestOptions: RequestOptions? = nil) async
         throws -> DatabaseMetricsAuth {
-        return try await DatabasesMethods.databasesGetClusterMetricsCredentials(
+        try await DatabasesMethods.databasesGetClusterMetricsCredentials(
             config: config,
             requestOptions: requestOptions
         )
@@ -26,11 +26,11 @@ extension DatabasesNamespace {
     /// `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content status code with no body
     /// in response.
     @discardableResult
-    public func updateClusterMetricsCredentials(
+    func updateClusterMetricsCredentials(
         credentials: DatabasesBasicAuthCredentials? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateClusterMetricsCredentials(
+        try await DatabasesMethods.databasesUpdateClusterMetricsCredentials(
             config: config,
             credentials: credentials,
             requestOptions: requestOptions

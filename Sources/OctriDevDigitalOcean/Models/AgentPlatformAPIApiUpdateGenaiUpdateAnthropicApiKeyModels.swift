@@ -18,10 +18,10 @@ public struct ApiUpdateAnthropicAPIKeyOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiUpdateAnthropicAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAnthropicAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }
 
@@ -50,11 +50,11 @@ public struct ApiUpdateAnthropicAPIKeyInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiUpdateAnthropicAPIKeyInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAnthropicAPIKeyInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
-        self.apiKeyUuid = try container.sdkDecodeIfPresent(.apiKeyUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        apiKeyUuid = try container.sdkDecodeIfPresent(.apiKeyUuid)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }

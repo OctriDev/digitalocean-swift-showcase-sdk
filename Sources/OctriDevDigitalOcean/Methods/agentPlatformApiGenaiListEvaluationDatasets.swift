@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list evaluation datasets, send a GET request to `/v2/gen-ai/evaluation_datasets`.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension AgentPlatformApiMethods {
     ///     shape).
     ///   - hasGroundTruth: Filter by whether the dataset includes ground-truth
     ///     values.
-    public static func genaiListEvaluationDatasets(
+    static func genaiListEvaluationDatasets(
         config: ClientConfig,
         datasetType: GenaiListEvaluationDatasetsDatasetType? = nil,
         datasetParadigm: ApiEvaluationDatasetParadigm? = nil,
@@ -40,8 +40,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -57,7 +58,7 @@ extension AgentPlatformApiMethods {
     ///     dataset can be single- or multi-turn).
     ///   - fileUploadDataset: File to upload as data source for knowledge base.
     ///   - name: The name of the agent evaluation dataset.
-    public static func genaiCreateEvaluationDataset(
+    static func genaiCreateEvaluationDataset(
         config: ClientConfig,
         datasetParadigm: ApiEvaluationDatasetParadigm? = nil,
         datasetType: ApiEvaluationDatasetType? = nil,
@@ -85,7 +86,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -100,9 +101,9 @@ struct GenaiCreateEvaluationDatasetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.datasetParadigm, forKey: SdkCodingKey("dataset_paradigm"))
-        try keyedContainer.encodeIfPresent(self.datasetType, forKey: SdkCodingKey("dataset_type"))
-        try keyedContainer.encodeIfPresent(self.fileUploadDataset, forKey: SdkCodingKey("file_upload_dataset"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(datasetParadigm, forKey: SdkCodingKey("dataset_paradigm"))
+        try keyedContainer.encodeIfPresent(datasetType, forKey: SdkCodingKey("dataset_type"))
+        try keyedContainer.encodeIfPresent(fileUploadDataset, forKey: SdkCodingKey("file_upload_dataset"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list logsinks for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink`.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesListLogsink(
+    static func databasesListLogsink(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ extension DatabasesMethods {
     ///     `rsyslog` for general syslog forwarding. - Other supported types include
     ///     `elasticsearch` and `opensearch`. More details about the configuration can
     ///     be found in the `config` property.
-    public static func databasesCreateLogsink(
+    static func databasesCreateLogsink(
         config: ClientConfig,
         databaseClusterUuid: String,
         sinkName: String,
@@ -76,7 +76,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -105,8 +105,8 @@ struct DatabasesCreateLogsinkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.sinkName, forKey: SdkCodingKey("sink_name"))
-        try keyedContainer.encode(self.sinkType, forKey: SdkCodingKey("sink_type"))
-        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encode(sinkName, forKey: SdkCodingKey("sink_name"))
+        try keyedContainer.encode(sinkType, forKey: SdkCodingKey("sink_type"))
+        try keyedContainer.encode(config2, forKey: SdkCodingKey("config"))
     }
 }

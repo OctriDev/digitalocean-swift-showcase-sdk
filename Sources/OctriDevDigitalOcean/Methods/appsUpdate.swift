@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Update an existing app by submitting a new app specification. For documentation on app specifications (`AppSpec`
     /// objects), please refer to the product documentation.
     ///
@@ -19,7 +19,7 @@ extension AppsMethods {
     ///     (when this is false) only newly added sources will be updated to avoid
     ///     changes like updating the scale of a component from also updating the
     ///     respective code.
-    public static func appsUpdate(
+    static func appsUpdate(
         config: ClientConfig,
         id: String,
         spec: AppSpecRequest,
@@ -41,7 +41,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,9 +54,9 @@ struct AppsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.spec, forKey: SdkCodingKey("spec"))
+        try keyedContainer.encode(spec, forKey: SdkCodingKey("spec"))
         try keyedContainer.encodeIfPresent(
-            self.updateAllSourceVersions,
+            updateAllSourceVersions,
             forKey: SdkCodingKey("update_all_source_versions")
         )
     }

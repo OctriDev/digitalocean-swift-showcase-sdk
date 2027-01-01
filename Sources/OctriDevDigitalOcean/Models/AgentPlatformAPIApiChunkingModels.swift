@@ -36,13 +36,13 @@ public struct ApiChunkingOptions: Codable, Sendable {
     }
 }
 
-extension ApiChunkingOptions {
-    public init(from decoder: Decoder) throws {
+public extension ApiChunkingOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.childChunkSize = try container.sdkDecodeIfPresent(.childChunkSize)
-        self.maxChunkSize = try container.sdkDecodeIfPresent(.maxChunkSize)
-        self.parentChunkSize = try container.sdkDecodeIfPresent(.parentChunkSize)
-        self.semanticThreshold = try container.sdkDecodeIfPresent(.semanticThreshold)
+        childChunkSize = try container.sdkDecodeIfPresent(.childChunkSize)
+        maxChunkSize = try container.sdkDecodeIfPresent(.maxChunkSize)
+        parentChunkSize = try container.sdkDecodeIfPresent(.parentChunkSize)
+        semanticThreshold = try container.sdkDecodeIfPresent(.semanticThreshold)
     }
 }
 

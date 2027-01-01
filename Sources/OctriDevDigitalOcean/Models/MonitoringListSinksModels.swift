@@ -17,9 +17,9 @@ public struct ListSinks: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListSinks {
-    public init(from decoder: Decoder) throws {
+public extension ListSinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinks = try container.sdkDecodeIfPresent(.sinks)
+        sinks = try container.sdkDecodeIfPresent(.sinks)
     }
 }

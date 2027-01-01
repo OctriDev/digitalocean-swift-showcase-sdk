@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_create_alert")
         let actual = try await client.uptime.createAlert(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "Landing page degraded performance",
-                    type: example.argument("type"),
-                    notifications: example.argument("notifications"),
-                    period: example.argument("period"),
-                    threshold: 300,
-                    comparison: example.argument("comparison")
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            name: "Landing page degraded performance",
+            type: example.argument("type"),
+            notifications: example.argument("notifications"),
+            period: example.argument("period"),
+            threshold: 300,
+            comparison: example.argument("comparison")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_create_alert", "401")
         await example.expectError(401) {
-        try await client.uptime.createAlert(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "Landing page degraded performance",
-                    type: example.argument("type"),
-                    notifications: example.argument("notifications"),
-                    period: example.argument("period"),
-                    threshold: 300,
-                    comparison: example.argument("comparison")
-                )
+            try await client.uptime.createAlert(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                name: "Landing page degraded performance",
+                type: example.argument("type"),
+                notifications: example.argument("notifications"),
+                period: example.argument("period"),
+                threshold: 300,
+                comparison: example.argument("comparison")
+            )
         }
     }
 
@@ -41,12 +41,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_create_check")
         let actual = try await client.uptime.createCheck(
-                    name: "Landing page check",
-                    type: example.argument("type"),
-                    target: "https://www.landingpage.com",
-                    regions: example.argument("regions"),
-                    enabled: true
-                )
+            name: "Landing page check",
+            type: example.argument("type"),
+            target: "https://www.landingpage.com",
+            regions: example.argument("regions"),
+            enabled: true
+        )
         try example.expect(actual)
     }
 
@@ -54,49 +54,49 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_create_check", "401")
         await example.expectError(401) {
-        try await client.uptime.createCheck(
-                    name: "Landing page check",
-                    type: example.argument("type"),
-                    target: "https://www.landingpage.com",
-                    regions: example.argument("regions"),
-                    enabled: true
-                )
+            try await client.uptime.createCheck(
+                name: "Landing page check",
+                type: example.argument("type"),
+                target: "https://www.landingpage.com",
+                regions: example.argument("regions"),
+                enabled: true
+            )
         }
     }
 
     func testUptimeDeleteAlert() async throws {
         let client = try mockClient()
         _ = try await client.uptime.deleteAlert(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
+        )
     }
 
     func testUptimeDeleteAlert401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_delete_alert", "401")
         await example.expectError(401) {
-        try await client.uptime.deleteAlert(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
-                )
+            try await client.uptime.deleteAlert(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
+            )
         }
     }
 
     func testUptimeDeleteCheck() async throws {
         let client = try mockClient()
         _ = try await client.uptime.deleteCheck(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
     }
 
     func testUptimeDeleteCheck401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_delete_check", "401")
         await example.expectError(401) {
-        try await client.uptime.deleteCheck(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.uptime.deleteCheck(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -104,9 +104,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_get_alert")
         let actual = try await client.uptime.getAlert(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
+        )
         try example.expect(actual)
     }
 
@@ -114,10 +114,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_get_alert", "401")
         await example.expectError(401) {
-        try await client.uptime.getAlert(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
-                )
+            try await client.uptime.getAlert(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284"
+            )
         }
     }
 
@@ -125,8 +125,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_get_check")
         let actual = try await client.uptime.getCheck(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -134,9 +134,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_get_check", "401")
         await example.expectError(401) {
-        try await client.uptime.getCheck(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.uptime.getCheck(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -144,8 +144,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_get_checkState")
         let actual = try await client.uptime.getCheckState(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -153,9 +153,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_get_checkState", "401")
         await example.expectError(401) {
-        try await client.uptime.getCheckState(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.uptime.getCheckState(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -163,10 +163,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_list_alerts")
         let actual = try await client.uptime.listAlerts(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -174,11 +174,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_list_alerts", "401")
         await example.expectError(401) {
-        try await client.uptime.listAlerts(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.uptime.listAlerts(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -186,9 +186,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_list_checks")
         let actual = try await client.uptime.listChecks(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -196,10 +196,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_list_checks", "401")
         await example.expectError(401) {
-        try await client.uptime.listChecks(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.uptime.listChecks(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -207,17 +207,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_update_alert")
         let actual = try await client.uptime.updateAlert(
-                    options: UptimeMethods.UptimeUpdateAlertOptions(
-                        checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                        alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284",
-                        name: "Landing page degraded performance",
-                        type: example.argument("type"),
-                        notifications: example.argument("notifications"),
-                        period: example.argument("period"),
-                        threshold: 300,
-                        comparison: example.argument("comparison")
-                    )
-                )
+            options: UptimeMethods.UptimeUpdateAlertOptions(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284",
+                name: "Landing page degraded performance",
+                type: example.argument("type"),
+                notifications: example.argument("notifications"),
+                period: example.argument("period"),
+                threshold: 300,
+                comparison: example.argument("comparison")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -225,18 +225,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_update_alert", "401")
         await example.expectError(401) {
-        try await client.uptime.updateAlert(
-                    options: UptimeMethods.UptimeUpdateAlertOptions(
-                        checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                        alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284",
-                        name: "Landing page degraded performance",
-                        type: example.argument("type"),
-                        notifications: example.argument("notifications"),
-                        period: example.argument("period"),
-                        threshold: 300,
-                        comparison: example.argument("comparison")
-                    )
+            try await client.uptime.updateAlert(
+                options: UptimeMethods.UptimeUpdateAlertOptions(
+                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                    alertId: "17f0f0ae-b7e5-4ef6-86e3-aa569db58284",
+                    name: "Landing page degraded performance",
+                    type: example.argument("type"),
+                    notifications: example.argument("notifications"),
+                    period: example.argument("period"),
+                    threshold: 300,
+                    comparison: example.argument("comparison")
                 )
+            )
         }
     }
 
@@ -244,13 +244,13 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("uptime_update_check")
         let actual = try await client.uptime.updateCheck(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "Landing page check",
-                    type: example.argument("type"),
-                    target: "https://www.landingpage.com",
-                    regions: example.argument("regions"),
-                    enabled: true
-                )
+            checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            name: "Landing page check",
+            type: example.argument("type"),
+            target: "https://www.landingpage.com",
+            regions: example.argument("regions"),
+            enabled: true
+        )
         try example.expect(actual)
     }
 
@@ -258,14 +258,14 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("uptime_update_check", "401")
         await example.expectError(401) {
-        try await client.uptime.updateCheck(
-                    checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    name: "Landing page check",
-                    type: example.argument("type"),
-                    target: "https://www.landingpage.com",
-                    regions: example.argument("regions"),
-                    enabled: true
-                )
+            try await client.uptime.updateCheck(
+                checkId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                name: "Landing page check",
+                type: example.argument("type"),
+                target: "https://www.landingpage.com",
+                regions: example.argument("regions"),
+                enabled: true
+            )
         }
     }
 }

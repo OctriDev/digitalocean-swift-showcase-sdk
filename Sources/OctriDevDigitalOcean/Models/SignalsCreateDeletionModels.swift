@@ -34,13 +34,13 @@ public struct CreateDeletionRequest: Codable, Sendable {
     }
 }
 
-extension CreateDeletionRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateDeletionRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.teamId = try container.sdkDecodeRequired(.teamId)
-        self.agentId = try container.sdkDecodeIfPresent(.agentId)
-        if let value = self.agentId {
+        type = try container.sdkDecodeRequired(.type)
+        teamId = try container.sdkDecodeRequired(.teamId)
+        agentId = try container.sdkDecodeIfPresent(.agentId)
+        if let value = agentId {
             try sdkValidateUuid("agent_id", value)
         }
     }

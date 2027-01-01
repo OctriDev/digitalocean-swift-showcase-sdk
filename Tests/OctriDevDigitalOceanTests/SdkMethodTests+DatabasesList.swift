@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_list")
         let actual = try await client.databases.list(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_list", "401")
         await example.expectError(401) {
-        try await client.databases.list(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
-                )
+            try await client.databases.list(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
+            )
         }
     }
 }

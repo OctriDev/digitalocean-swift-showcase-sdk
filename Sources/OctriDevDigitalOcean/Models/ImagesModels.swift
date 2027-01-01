@@ -9,7 +9,6 @@ public indirect enum ImagesGetImageId: Sendable {
 }
 
 extension ImagesGetImageId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -55,7 +54,6 @@ public indirect enum ImagesPostAccountTransferCreate: Sendable {
 }
 
 extension ImagesPostAccountTransferCreate: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -85,11 +83,11 @@ extension ImagesPostAccountTransferCreate {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
         closest.offer(
             ImagesPostAccountTransferCreateTransferToEmail.self,
-            as: Self.imagesPostAccountTransferCreateTransferToEmail
+            as: imagesPostAccountTransferCreateTransferToEmail
         )
         closest.offer(
             ImagesPostAccountTransferCreateTransferToTeam.self,
-            as: Self.imagesPostAccountTransferCreateTransferToTeam
+            as: imagesPostAccountTransferCreateTransferToTeam
         )
     }
 }
@@ -99,12 +97,12 @@ extension ImagesPostAccountTransferCreate {
         if let value = try? container.decode(
             ImagesPostAccountTransferCreateTransferToEmail.self
         ) {
-            return             .imagesPostAccountTransferCreateTransferToEmail(value)
+            return .imagesPostAccountTransferCreateTransferToEmail(value)
         }
         if let value = try? container.decode(
             ImagesPostAccountTransferCreateTransferToTeam.self
         ) {
-            return             .imagesPostAccountTransferCreateTransferToTeam(value)
+            return .imagesPostAccountTransferCreateTransferToTeam(value)
         }
         return nil
     }
@@ -174,20 +172,20 @@ public struct ImageNewCustom: Codable, Sendable {
     }
 }
 
-extension ImageNewCustom {
-    public init(from decoder: Decoder) throws {
+public extension ImageNewCustom {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.distribution = try container.sdkDecodeIfPresent(.distribution)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        name = try container.sdkDecodeRequired(.name)
+        url = try container.sdkDecodeRequired(.url)
+        region = try container.sdkDecodeRequired(.region)
+        distribution = try container.sdkDecodeIfPresent(.distribution)
+        description = try container.sdkDecodeIfPresent(.description)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
-extension ImageNewCustom {
-    public func encode(to encoder: Encoder) throws {
+public extension ImageNewCustom {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(url, forKey: .url)
@@ -218,11 +216,11 @@ public struct ImagesPostAccountTransferAccept: Codable, Sendable {
     }
 }
 
-extension ImagesPostAccountTransferAccept {
-    public init(from decoder: Decoder) throws {
+public extension ImagesPostAccountTransferAccept {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeRequired(.transferId)
-        self.recipientUuid = try container.sdkDecodeRequired(.recipientUuid)
+        transferId = try container.sdkDecodeRequired(.transferId)
+        recipientUuid = try container.sdkDecodeRequired(.recipientUuid)
     }
 }
 
@@ -239,10 +237,10 @@ public struct NewCustomImage: Codable, Sendable, SdkResource {
     }
 }
 
-extension NewCustomImage {
-    public init(from decoder: Decoder) throws {
+public extension NewCustomImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.image = try container.sdkDecodeIfPresent(.image)
+        image = try container.sdkDecodeIfPresent(.image)
     }
 }
 
@@ -273,12 +271,12 @@ public struct ImageUpdate: Codable, Sendable {
     }
 }
 
-extension ImageUpdate {
-    public init(from decoder: Decoder) throws {
+public extension ImageUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.distribution = try container.sdkDecodeIfPresent(.distribution)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        name = try container.sdkDecodeIfPresent(.name)
+        distribution = try container.sdkDecodeIfPresent(.distribution)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -301,12 +299,12 @@ public struct AllImages: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllImages {
-    public init(from decoder: Decoder) throws {
+public extension AllImages {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.images = try container.sdkDecodeRequired(.images)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        images = try container.sdkDecodeRequired(.images)
+        meta = try container.sdkDecodeRequired(.meta)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -324,10 +322,10 @@ public struct ImagesPostAccountTransferCancel: Codable, Sendable {
     }
 }
 
-extension ImagesPostAccountTransferCancel {
-    public init(from decoder: Decoder) throws {
+public extension ImagesPostAccountTransferCancel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeRequired(.transferId)
+        transferId = try container.sdkDecodeRequired(.transferId)
     }
 }
 
@@ -345,10 +343,10 @@ public struct ImagesPostAccountTransferCreateTransferToEmail: Codable, Sendable 
     }
 }
 
-extension ImagesPostAccountTransferCreateTransferToEmail {
-    public init(from decoder: Decoder) throws {
+public extension ImagesPostAccountTransferCreateTransferToEmail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.recipientEmail = try container.sdkDecodeRequired(.recipientEmail)
+        recipientEmail = try container.sdkDecodeRequired(.recipientEmail)
     }
 }
 
@@ -367,10 +365,10 @@ public struct ImagesPostAccountTransferCreated: Codable, Sendable, SdkResource {
     }
 }
 
-extension ImagesPostAccountTransferCreated {
-    public init(from decoder: Decoder) throws {
+public extension ImagesPostAccountTransferCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeIfPresent(.transferId)
+        transferId = try container.sdkDecodeIfPresent(.transferId)
     }
 }
 
@@ -388,10 +386,10 @@ public struct ImagesPostAccountTransferCreateTransferToTeam: Codable, Sendable {
     }
 }
 
-extension ImagesPostAccountTransferCreateTransferToTeam {
-    public init(from decoder: Decoder) throws {
+public extension ImagesPostAccountTransferCreateTransferToTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.recipientUuid = try container.sdkDecodeRequired(.recipientUuid)
+        recipientUuid = try container.sdkDecodeRequired(.recipientUuid)
     }
 }
 
@@ -409,10 +407,10 @@ public struct ImagesPostAccountTransferDecline: Codable, Sendable {
     }
 }
 
-extension ImagesPostAccountTransferDecline {
-    public init(from decoder: Decoder) throws {
+public extension ImagesPostAccountTransferDecline {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeRequired(.transferId)
+        transferId = try container.sdkDecodeRequired(.transferId)
     }
 }
 
@@ -429,10 +427,10 @@ public struct UpdatedImage: Codable, Sendable, SdkResource {
     }
 }
 
-extension UpdatedImage {
-    public init(from decoder: Decoder) throws {
+public extension UpdatedImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.image = try container.sdkDecodeRequired(.image)
+        image = try container.sdkDecodeRequired(.image)
     }
 }
 
@@ -449,10 +447,10 @@ public struct ExistingImage: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExistingImage {
-    public init(from decoder: Decoder) throws {
+public extension ExistingImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.image = try container.sdkDecodeRequired(.image)
+        image = try container.sdkDecodeRequired(.image)
     }
 }
 

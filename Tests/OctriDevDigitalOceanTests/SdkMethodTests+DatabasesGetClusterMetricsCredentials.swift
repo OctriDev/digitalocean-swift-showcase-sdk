@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_get_cluster_metrics_credentials", "401")
         await example.expectError(401) {
-        try await client.databases.getClusterMetricsCredentials()
+            try await client.databases.getClusterMetricsCredentials()
         }
     }
 }

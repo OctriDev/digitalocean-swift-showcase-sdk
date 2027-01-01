@@ -39,12 +39,12 @@ public struct AccessPointRequest: Codable, Sendable {
     }
 }
 
-extension AccessPointRequest {
-    public init(from decoder: Decoder) throws {
+public extension AccessPointRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.path = try container.sdkDecodeRequired(.path)
-        self.accessPolicy = try container.sdkDecodeRequired(.accessPolicy)
-        self.vpcId = try container.sdkDecodeRequired(.vpcId)
+        name = try container.sdkDecodeRequired(.name)
+        path = try container.sdkDecodeRequired(.path)
+        accessPolicy = try container.sdkDecodeRequired(.accessPolicy)
+        vpcId = try container.sdkDecodeRequired(.vpcId)
     }
 }

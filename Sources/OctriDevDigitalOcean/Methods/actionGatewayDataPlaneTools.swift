@@ -9,7 +9,7 @@ import Foundation
 
 public enum ActionGatewayDataPlaneMethods {}
 
-extension ActionGatewayDataPlaneMethods {
+public extension ActionGatewayDataPlaneMethods {
     /// Lists the catalog tools that a session can call, ordered by name. The list applies the session's `tools`
     /// selection and omits tools that its policy always denies. Each page includes an `ETag` header. Send it in
     /// `If-None-Match` to receive `304 Not Modified` while the page is unchanged.
@@ -24,7 +24,7 @@ extension ActionGatewayDataPlaneMethods {
     ///     only valid for the session that received it.
     ///   - ifNoneMatch: The `ETag` from a previous response for the same page. If the
     ///     page is unchanged, the response is `304 Not Modified` with no body.
-    public static func gatewayToolsList(
+    static func gatewayToolsList(
         config: ClientConfig,
         xSessionId: String,
         pageSize: Int? = nil,
@@ -34,7 +34,7 @@ extension ActionGatewayDataPlaneMethods {
     ) async throws -> ListSessionToolsResponse {
         try sdkValidateUuid("X-Session-Id", xSessionId)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 100)
         }
 
@@ -57,8 +57,9 @@ extension ActionGatewayDataPlaneMethods {
                 "412": ToolResultError.self,
                 "429": ToolResultError.self,
                 "500": ToolResultError.self,
-                "503": ToolResultError.self
-            ])
+                "503": ToolResultError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -76,7 +77,7 @@ extension ActionGatewayDataPlaneMethods {
     ///     only valid for the session that received it.
     ///   - ifNoneMatch: The `ETag` from a previous response for the same page. If the
     ///     page is unchanged, the response is `304 Not Modified` with no body.
-    public static func gatewayToolsListPaginated(
+    static func gatewayToolsListPaginated(
         config: ClientConfig,
         xSessionId: String,
         pageSize: Int? = nil,
@@ -96,13 +97,13 @@ extension ActionGatewayDataPlaneMethods {
         ) { $0.items }
     }
 
-    public struct GatewayToolsListPage: Sendable {
+    struct GatewayToolsListPage: Sendable {
         public let data: ListSessionToolsResponse
         public let items: [SessionTool]
         public let hasMore: Bool
     }
 
-    public static func gatewayToolsListPages(
+    static func gatewayToolsListPages(
         config: ClientConfig,
         xSessionId: String,
         pageSize: Int? = nil,
@@ -110,7 +111,7 @@ extension ActionGatewayDataPlaneMethods {
         ifNoneMatch: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<GatewayToolsListPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await gatewayToolsList(
@@ -122,11 +123,17 @@ extension ActionGatewayDataPlaneMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.tools ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(GatewayToolsListPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

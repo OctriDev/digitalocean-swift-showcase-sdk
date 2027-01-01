@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testDatabasesDeleteOnlineMigration() async throws {
         let client = try mockClient()
         _ = try await client.databases.deleteOnlineMigration(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    migrationId: "77b28fc8-19ff-11eb-8c9c-c68e24557488"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            migrationId: "77b28fc8-19ff-11eb-8c9c-c68e24557488"
+        )
     }
 
     func testDatabasesDeleteOnlineMigration401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_delete_onlineMigration", "401")
         await example.expectError(401) {
-        try await client.databases.deleteOnlineMigration(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    migrationId: "77b28fc8-19ff-11eb-8c9c-c68e24557488"
-                )
+            try await client.databases.deleteOnlineMigration(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                migrationId: "77b28fc8-19ff-11eb-8c9c-c68e24557488"
+            )
         }
     }
 }

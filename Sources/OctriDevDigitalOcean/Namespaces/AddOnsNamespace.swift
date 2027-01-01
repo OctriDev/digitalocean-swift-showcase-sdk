@@ -15,7 +15,7 @@ public final class AddOnsNamespace: Sendable {
 
     /// To fetch details of all available Add-On Applications, send a GET request to `/v2/add-ons/apps`.
     public func getApp(requestOptions: RequestOptions? = nil) async throws -> AddonsGetApp {
-        return try await AddOnsMethods.addonsGetApp(config: config, requestOptions: requestOptions)
+        try await AddOnsMethods.addonsGetApp(config: config, requestOptions: requestOptions)
     }
 
     /// To find out what metadata is required for a specific add-on, send a GET request to
@@ -24,7 +24,7 @@ public final class AddOnsNamespace: Sendable {
         appSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddonsGetAppMetadata {
-        return try await AddOnsMethods.addonsGetAppMetadata(
+        try await AddOnsMethods.addonsGetAppMetadata(
             config: config,
             appSlug: appSlug,
             requestOptions: requestOptions
@@ -33,7 +33,7 @@ public final class AddOnsNamespace: Sendable {
 
     /// To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`.
     public func list(requestOptions: RequestOptions? = nil) async throws -> AddonsList {
-        return try await AddOnsMethods.addonsList(config: config, requestOptions: requestOptions)
+        try await AddOnsMethods.addonsList(config: config, requestOptions: requestOptions)
     }
 
     /// To create an add-on resource, send a POST request to `/v2/add-ons/saas` with required parameters. Some add-ons
@@ -48,7 +48,7 @@ public final class AddOnsNamespace: Sendable {
         fleetUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddonsCreate {
-        return try await AddOnsMethods.addonsCreate(
+        try await AddOnsMethods.addonsCreate(
             config: config,
             appSlug: appSlug,
             planSlug: planSlug,
@@ -63,7 +63,7 @@ public final class AddOnsNamespace: Sendable {
     /// To fetch details of a specific Add-On Resource, send a GET request to `/v2/add-ons/saas/{resource_uuid}`.
     /// Replace `{resource_uuid}` with the UUID of the resource you want to retrieve.
     public func get(resourceUuid: String, requestOptions: RequestOptions? = nil) async throws -> AddonsGet {
-        return try await AddOnsMethods.addonsGet(
+        try await AddOnsMethods.addonsGet(
             config: config,
             resourceUuid: resourceUuid,
             requestOptions: requestOptions
@@ -76,7 +76,7 @@ public final class AddOnsNamespace: Sendable {
     /// resource.
     @discardableResult
     public func delete(resourceUuid: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await AddOnsMethods.addonsDelete(
+        try await AddOnsMethods.addonsDelete(
             config: config,
             resourceUuid: resourceUuid,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class AddOnsNamespace: Sendable {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddonsUpdate {
-        return try await AddOnsMethods.addonsPatch(
+        try await AddOnsMethods.addonsPatch(
             config: config,
             resourceUuid: resourceUuid,
             name: name,
@@ -106,7 +106,7 @@ public final class AddOnsNamespace: Sendable {
         planSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AddonsUpdate {
-        return try await AddOnsMethods.addonsPatchPlan(
+        try await AddOnsMethods.addonsPatchPlan(
             config: config,
             resourceUuid: resourceUuid,
             planSlug: planSlug,

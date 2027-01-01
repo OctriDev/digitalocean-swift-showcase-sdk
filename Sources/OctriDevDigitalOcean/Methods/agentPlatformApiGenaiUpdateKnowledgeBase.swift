@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
     ///
     /// - Parameters:
@@ -21,7 +21,7 @@ extension AgentPlatformApiMethods {
     ///     retrieval.
     ///   - tags: Tags to organize your knowledge base.
     ///   - uuid2: Knowledge base id
-    public static func genaiUpdateKnowledgeBase(
+    static func genaiUpdateKnowledgeBase(
         config: ClientConfig,
         uuid: String,
         databaseId: String? = nil,
@@ -54,7 +54,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,7 +64,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: Knowledge base id
-    public static func genaiDeleteKnowledgeBase(
+    static func genaiDeleteKnowledgeBase(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -98,11 +98,11 @@ struct GenaiUpdateKnowledgeBaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.databaseId, forKey: SdkCodingKey("database_id"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("project_id"))
-        try keyedContainer.encodeIfPresent(self.rerankingConfig, forKey: SdkCodingKey("reranking_config"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(databaseId, forKey: SdkCodingKey("database_id"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encodeIfPresent(rerankingConfig, forKey: SdkCodingKey("reranking_config"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
     }
 }

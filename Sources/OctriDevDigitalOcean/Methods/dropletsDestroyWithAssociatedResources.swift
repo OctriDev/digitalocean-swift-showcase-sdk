@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To list the associated billable resources that can be destroyed along with a Droplet, send a GET request to the
     /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources` endpoint. This endpoint will only return resources
     /// that you are authorized to see. For example, to see associated Reserved IPs, include the `reserved_ip:read`
@@ -16,7 +16,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletsListAssociatedResources(
+    static func dropletsListAssociatedResources(
         config: ClientConfig,
         dropletId: Int,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -5,7 +5,7 @@ import Foundation
 
 extension MysqlAdvancedConfig {
     func sdkValidateConstraintsFromBackupHour() throws {
-        if let value = self.backupHour {
+        if let value = backupHour {
             try validateRange(
                 "backup_hour",
                 Double(value),
@@ -16,7 +16,7 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.backupMinute {
+        if let value = backupMinute {
             try validateRange(
                 "backup_minute",
                 Double(value),
@@ -27,11 +27,11 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.sqlMode {
+        if let value = sqlMode {
             try validateLength("sql_mode", value, min: nil, max: 1024)
             try sdkValidatePattern("sql_mode", value, #"^[A-Z_]*(,[A-Z_]+)*$"#)
         }
-        if let value = self.connectTimeout {
+        if let value = connectTimeout {
             try validateRange(
                 "connect_timeout",
                 Double(value),
@@ -42,10 +42,10 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.defaultTimeZone {
+        if let value = defaultTimeZone {
             try validateLength("default_time_zone", value, min: 2, max: 100)
         }
-        if let value = self.divPrecisionIncrement {
+        if let value = divPrecisionIncrement {
             try validateRange(
                 "div_precision_increment",
                 Double(value),
@@ -56,40 +56,40 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.eqRangeIndexDiveLimit {
+        if let value = eqRangeIndexDiveLimit {
             try validateRange(
                 "eq_range_index_dive_limit",
                 Double(value),
                 min: 0,
-                max: 4294967295,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.groupConcatMaxLen {
+        if let value = groupConcatMaxLen {
             try validateRange(
                 "group_concat_max_len",
                 Double(value),
                 min: 4,
-                max: 18446744073709551616,
+                max: 18_446_744_073_709_551_616,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.informationSchemaStatsExpiry {
+        if let value = informationSchemaStatsExpiry {
             try validateRange(
                 "information_schema_stats_expiry",
                 Double(value),
                 min: 900,
-                max: 31536000,
+                max: 31_536_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.innodbFtMaxTokenSize {
+        if let value = innodbFtMaxTokenSize {
             try validateRange(
                 "innodb_ft_max_token_size",
                 Double(value),
@@ -100,7 +100,7 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.innodbFtMinTokenSize {
+        if let value = innodbFtMinTokenSize {
             try validateRange(
                 "innodb_ft_min_token_size",
                 Double(value),
@@ -111,7 +111,7 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.innodbFtNumWordOptimize {
+        if let value = innodbFtNumWordOptimize {
             try validateRange(
                 "innodb_ft_num_word_optimize",
                 Double(value),
@@ -127,26 +127,26 @@ extension MysqlAdvancedConfig {
 
 extension MysqlAdvancedConfig {
     func sdkValidateConstraintsFromInnodbFtResultCacheLimit() throws {
-        if let value = self.innodbFtResultCacheLimit {
+        if let value = innodbFtResultCacheLimit {
             try validateRange(
                 "innodb_ft_result_cache_limit",
                 Double(value),
-                min: 1000000,
-                max: 4294967295,
+                min: 1_000_000,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.innodbFtServerStopwordTable {
+        if let value = innodbFtServerStopwordTable {
             try validateLength("innodb_ft_server_stopword_table", value, min: nil, max: 1024)
             try sdkValidatePattern("innodb_ft_server_stopword_table", value, #"^.+/.+$"#)
         }
-        if let value = self.innodbFtUserStopwordTable {
+        if let value = innodbFtUserStopwordTable {
             try validateLength("innodb_ft_user_stopword_table", value, min: nil, max: 1024)
             try sdkValidatePattern("innodb_ft_user_stopword_table", value, #"^.+/.+$"#)
         }
-        if let value = self.innodbLockWaitTimeout {
+        if let value = innodbLockWaitTimeout {
             try validateRange(
                 "innodb_lock_wait_timeout",
                 Double(value),
@@ -157,40 +157,40 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.innodbLogBufferSize {
+        if let value = innodbLogBufferSize {
             try validateRange(
                 "innodb_log_buffer_size",
                 Double(value),
-                min: 1048576,
-                max: 4294967295,
+                min: 1_048_576,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.innodbOnlineAlterLogMaxSize {
+        if let value = innodbOnlineAlterLogMaxSize {
             try validateRange(
                 "innodb_online_alter_log_max_size",
                 Double(value),
                 min: 65536,
-                max: 1099511627776,
+                max: 1_099_511_627_776,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.interactiveTimeout {
+        if let value = interactiveTimeout {
             try validateRange(
                 "interactive_timeout",
                 Double(value),
                 min: 30,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.netReadTimeout {
+        if let value = netReadTimeout {
             try validateRange(
                 "net_read_timeout",
                 Double(value),
@@ -201,7 +201,7 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.netWriteTimeout {
+        if let value = netWriteTimeout {
             try validateRange(
                 "net_write_timeout",
                 Double(value),
@@ -212,34 +212,34 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.waitTimeout {
+        if let value = waitTimeout {
             try validateRange(
                 "wait_timeout",
                 Double(value),
                 min: 1,
-                max: 2147483,
+                max: 2_147_483,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxAllowedPacket {
+        if let value = maxAllowedPacket {
             try validateRange(
                 "max_allowed_packet",
                 Double(value),
-                min: 102400,
-                max: 1073741824,
+                min: 102_400,
+                max: 1_073_741_824,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxExecutionTime {
+        if let value = maxExecutionTime {
             try validateRange(
                 "max_execution_time",
                 Double(value),
                 min: 0,
-                max: 4294967295,
+                max: 4_294_967_295,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -250,29 +250,29 @@ extension MysqlAdvancedConfig {
 
 extension MysqlAdvancedConfig {
     func sdkValidateConstraintsFromMaxHeapTableSize() throws {
-        if let value = self.maxHeapTableSize {
+        if let value = maxHeapTableSize {
             try validateRange(
                 "max_heap_table_size",
                 Double(value),
-                min: 1048576,
-                max: 1073741824,
+                min: 1_048_576,
+                max: 1_073_741_824,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.maxSeeksForKey {
+        if let value = maxSeeksForKey {
             try validateRange(
                 "max_seeks_for_key",
                 Double(value),
                 min: 1,
-                max: 18446744073709551616,
+                max: 18_446_744_073_709_551_616,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.optimizerPruneLevel {
+        if let value = optimizerPruneLevel {
             try validateRange(
                 "optimizer_prune_level",
                 Double(value),
@@ -283,7 +283,7 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.optimizerSearchDepth {
+        if let value = optimizerSearchDepth {
             try validateRange(
                 "optimizer_search_depth",
                 Double(value),
@@ -294,36 +294,36 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.optimizerSwitch {
+        if let value = optimizerSwitch {
             try sdkValidatePattern(
                 "optimizer_switch",
                 value,
                 #"^(default|[a-z_]+=(on|off|default)(,[a-z_]+=(on|off|default))*)$"#
             )
         }
-        if let value = self.sortBufferSize {
+        if let value = sortBufferSize {
             try validateRange(
                 "sort_buffer_size",
                 Double(value),
                 min: 32768,
-                max: 1073741824,
+                max: 1_073_741_824,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.tmpTableSize {
+        if let value = tmpTableSize {
             try validateRange(
                 "tmp_table_size",
                 Double(value),
-                min: 1048576,
-                max: 1073741824,
+                min: 1_048_576,
+                max: 1_073_741_824,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.longQueryTime {
+        if let value = longQueryTime {
             try validateRange(
                 "long_query_time",
                 Double(value),
@@ -334,18 +334,18 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.binlogRetentionPeriod {
+        if let value = binlogRetentionPeriod {
             try validateRange(
                 "binlog_retention_period",
                 Double(value),
                 min: 600,
-                max: 604800,
+                max: 604_800,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.innodbChangeBufferMaxSize {
+        if let value = innodbChangeBufferMaxSize {
             try validateRange(
                 "innodb_change_buffer_max_size",
                 Double(value),
@@ -356,7 +356,7 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.innodbReadIoThreads {
+        if let value = innodbReadIoThreads {
             try validateRange(
                 "innodb_read_io_threads",
                 Double(value),
@@ -367,7 +367,7 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.innodbWriteIoThreads {
+        if let value = innodbWriteIoThreads {
             try validateRange(
                 "innodb_write_io_threads",
                 Double(value),
@@ -383,7 +383,7 @@ extension MysqlAdvancedConfig {
 
 extension MysqlAdvancedConfig {
     func sdkValidateConstraintsFromInnodbThreadConcurrency() throws {
-        if let value = self.innodbThreadConcurrency {
+        if let value = innodbThreadConcurrency {
             try validateRange(
                 "innodb_thread_concurrency",
                 Double(value),
@@ -394,12 +394,12 @@ extension MysqlAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.netBufferLength {
+        if let value = netBufferLength {
             try validateRange(
                 "net_buffer_length",
                 Double(value),
                 min: 1024,
-                max: 1048576,
+                max: 1_048_576,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil

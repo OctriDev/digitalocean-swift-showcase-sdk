@@ -16,10 +16,10 @@ public struct ListDialoguesResponsePageInfo: Codable, Sendable {
     }
 }
 
-extension ListDialoguesResponsePageInfo {
-    public init(from decoder: Decoder) throws {
+public extension ListDialoguesResponsePageInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
+        hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
     }
 }
 
@@ -64,14 +64,14 @@ public struct SessionDialogue: Codable, Sendable {
     }
 }
 
-extension SessionDialogue {
-    public init(from decoder: Decoder) throws {
+public extension SessionDialogue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.sequence = try container.sdkDecodeIfPresent(.sequence)
-        self.runStatus = try container.sdkDecodeIfPresent(.runStatus)
-        self.userMessage = try container.sdkDecodeIfPresent(.userMessage)
-        self.signals = try container.sdkDecodeIfPresent(.signals)
+        id = try container.sdkDecodeRequired(.id)
+        sequence = try container.sdkDecodeIfPresent(.sequence)
+        runStatus = try container.sdkDecodeIfPresent(.runStatus)
+        userMessage = try container.sdkDecodeIfPresent(.userMessage)
+        signals = try container.sdkDecodeIfPresent(.signals)
     }
 }
 
@@ -93,11 +93,11 @@ public struct ListDialoguesResponseEdgesItem: Codable, Sendable {
     }
 }
 
-extension ListDialoguesResponseEdgesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListDialoguesResponseEdgesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cursor = try container.sdkDecodeIfPresent(.cursor)
-        self.node = try container.sdkDecodeIfPresent(.node)
+        cursor = try container.sdkDecodeIfPresent(.cursor)
+        node = try container.sdkDecodeIfPresent(.node)
     }
 }
 
@@ -117,10 +117,10 @@ public struct ListDialoguesResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListDialoguesResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListDialoguesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.edges = try container.sdkDecodeIfPresent(.edges)
-        self.pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
+        edges = try container.sdkDecodeIfPresent(.edges)
+        pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
     }
 }

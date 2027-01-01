@@ -27,12 +27,12 @@ public struct AppsDedicatedEgressIp: Codable, Sendable {
     }
 }
 
-extension AppsDedicatedEgressIp {
-    public init(from decoder: Decoder) throws {
+public extension AppsDedicatedEgressIp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        ip = try container.sdkDecodeIfPresent(.ip)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 

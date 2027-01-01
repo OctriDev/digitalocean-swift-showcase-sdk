@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To delete a Kubernetes cluster and all services deployed to it, send a DELETE request to
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in response to a
     /// successful request.
     ///
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
-    public static func kubernetesDeleteCluster(
+    static func kubernetesDeleteCluster(
         config: ClientConfig,
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -44,7 +44,7 @@ extension KubernetesMethods {
     ///
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
-    public static func kubernetesListAssociatedResources(
+    static func kubernetesListAssociatedResources(
         config: ClientConfig,
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension KubernetesMethods {
             [
                 "/v2/kubernetes/clusters/",
                 sdkPathParameter("cluster_id", clusterId),
-                "/destroy_with_associated_resources"
+                "/destroy_with_associated_resources",
             ].joined(),
             config: config,
             decoder: .json,
@@ -67,7 +67,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

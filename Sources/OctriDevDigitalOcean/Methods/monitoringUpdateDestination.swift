@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// Updates the configuration of an existing logging destination. Identify it with `destination_uuid` and supply the
     /// required `type` and `config` fields, including the cluster `endpoint`; credentials are optional if you provide a
     /// managed cluster's `cluster_uuid`. A 204 response confirms the update and has no response body.
@@ -20,7 +20,7 @@ extension MonitoringMethods {
     ///   - type: The destination type. `opensearch_dbaas` for a DigitalOcean managed
     ///     OpenSearch cluster or `opensearch_ext` for an externally managed one.
     ///   - name: destination name
-    public static func monitoringUpdateDestination(
+    static func monitoringUpdateDestination(
         config: ClientConfig,
         destinationUuid: String,
         type: DestinationRequestType,
@@ -43,7 +43,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -54,7 +54,7 @@ extension MonitoringMethods {
     ///
     /// - Parameters:
     ///   - destinationUuid: A unique identifier for a destination.
-    public static func monitoringDeleteDestination(
+    static func monitoringDeleteDestination(
         config: ClientConfig,
         destinationUuid: String,
         requestOptions: RequestOptions? = nil
@@ -71,7 +71,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -85,8 +85,8 @@ struct MonitoringUpdateDestinationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

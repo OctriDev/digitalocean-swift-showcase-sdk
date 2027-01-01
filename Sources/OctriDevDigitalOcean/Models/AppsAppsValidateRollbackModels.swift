@@ -29,11 +29,11 @@ public struct AppsValidateRollback: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppsValidateRollback {
-    public init(from decoder: Decoder) throws {
+public extension AppsValidateRollback {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.valid = try container.sdkDecodeIfPresent(.valid)
+        valid = try container.sdkDecodeIfPresent(.valid)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.warnings = try container.sdkDecodeIfPresent(.warnings)
+        warnings = try container.sdkDecodeIfPresent(.warnings)
     }
 }

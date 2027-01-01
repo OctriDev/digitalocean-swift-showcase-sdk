@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_list_events")
         let actual = try await client.apps.listEvents(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    page: 1,
-                    perPage: 2,
-                    eventTypes: example.argument("eventTypes")
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            page: 1,
+            perPage: 2,
+            eventTypes: example.argument("eventTypes")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_list_events", "401")
         await example.expectError(401) {
-        try await client.apps.listEvents(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    page: 1,
-                    perPage: 2,
-                    eventTypes: example.argument("eventTypes")
-                )
+            try await client.apps.listEvents(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                page: 1,
+                perPage: 2,
+                eventTypes: example.argument("eventTypes")
+            )
         }
     }
 }

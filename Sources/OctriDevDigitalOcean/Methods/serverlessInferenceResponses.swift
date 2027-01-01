@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
-    public struct InferenceCreateResponseOptions: Codable, Sendable {
+public extension ServerlessInferenceMethods {
+    struct InferenceCreateResponseOptions: Codable, Sendable {
         public var model: String
         public var input: CreateResponseRequestInput
         public var maxOutputTokens: Int?
@@ -80,7 +80,7 @@ extension ServerlessInferenceMethods {
     ///   - stop: Up to 4 sequences where the API will stop generating further tokens.
     ///   - metadata: Set of key-value pairs that can be attached to the request.
     ///   - user: A unique identifier representing your end-user.
-    public static func inferenceCreateResponse(
+    static func inferenceCreateResponse(
         config: ClientConfig,
         options: InferenceCreateResponseOptions,
         requestOptions: RequestOptions? = nil
@@ -142,35 +142,35 @@ extension ServerlessInferenceMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encode(self.input, forKey: SdkCodingKey("input"))
-            try keyedContainer.encodeIfPresent(self.maxOutputTokens, forKey: SdkCodingKey("max_output_tokens"))
-            try keyedContainer.encodeIfPresent(self.temperature, forKey: SdkCodingKey("temperature"))
-            try keyedContainer.encodeIfPresent(self.stream, forKey: SdkCodingKey("stream"))
-            try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
-            try keyedContainer.encodeIfPresent(self.topP, forKey: SdkCodingKey("top_p"))
-            try keyedContainer.encodeIfPresent(self.streamOptions, forKey: SdkCodingKey("stream_options"))
-            try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
-            try keyedContainer.encodeIfPresent(self.toolChoice, forKey: SdkCodingKey("tool_choice"))
-            try keyedContainer.encodeIfPresent(self.stop, forKey: SdkCodingKey("stop"))
-            try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-            try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encode(input, forKey: SdkCodingKey("input"))
+            try keyedContainer.encodeIfPresent(maxOutputTokens, forKey: SdkCodingKey("max_output_tokens"))
+            try keyedContainer.encodeIfPresent(temperature, forKey: SdkCodingKey("temperature"))
+            try keyedContainer.encodeIfPresent(stream, forKey: SdkCodingKey("stream"))
+            try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
+            try keyedContainer.encodeIfPresent(topP, forKey: SdkCodingKey("top_p"))
+            try keyedContainer.encodeIfPresent(streamOptions, forKey: SdkCodingKey("stream_options"))
+            try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
+            try keyedContainer.encodeIfPresent(toolChoice, forKey: SdkCodingKey("tool_choice"))
+            try keyedContainer.encodeIfPresent(stop, forKey: SdkCodingKey("stop"))
+            try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+            try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
         }
 
         init(options: InferenceCreateResponseOptions) {
-            self.model = options.model
-            self.input = options.input
-            self.maxOutputTokens = options.maxOutputTokens
-            self.temperature = options.temperature
-            self.stream = options.stream
-            self.instructions = options.instructions
-            self.topP = options.topP
-            self.streamOptions = options.streamOptions
-            self.tools = options.tools
-            self.toolChoice = options.toolChoice
-            self.stop = options.stop
-            self.metadata = options.metadata
-            self.user = options.user
+            model = options.model
+            input = options.input
+            maxOutputTokens = options.maxOutputTokens
+            temperature = options.temperature
+            stream = options.stream
+            instructions = options.instructions
+            topP = options.topP
+            streamOptions = options.streamOptions
+            tools = options.tools
+            toolChoice = options.toolChoice
+            stop = options.stop
+            metadata = options.metadata
+            user = options.user
         }
     }
 }

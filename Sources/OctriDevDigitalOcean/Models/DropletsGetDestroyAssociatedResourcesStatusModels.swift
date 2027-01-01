@@ -40,14 +40,14 @@ public struct AssociatedResourceStatus: Codable, Sendable, SdkResource {
     }
 }
 
-extension AssociatedResourceStatus {
-    public init(from decoder: Decoder) throws {
+public extension AssociatedResourceStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.droplet = try container.sdkDecodeIfPresent(.droplet)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.failures = try container.sdkDecodeIfPresent(.failures)
-        if let value = self.completedAt {
+        droplet = try container.sdkDecodeIfPresent(.droplet)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        failures = try container.sdkDecodeIfPresent(.failures)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -84,14 +84,14 @@ public struct AssociatedResourceStatusResources: Codable, Sendable {
     }
 }
 
-extension AssociatedResourceStatusResources {
-    public init(from decoder: Decoder) throws {
+public extension AssociatedResourceStatusResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reservedIps = try container.sdkDecodeIfPresent(.reservedIps)
-        self.floatingIps = try container.sdkDecodeIfPresent(.floatingIps)
-        self.snapshots = try container.sdkDecodeIfPresent(.snapshots)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
+        reservedIps = try container.sdkDecodeIfPresent(.reservedIps)
+        floatingIps = try container.sdkDecodeIfPresent(.floatingIps)
+        snapshots = try container.sdkDecodeIfPresent(.snapshots)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
     }
 }
 
@@ -129,14 +129,14 @@ public struct DestroyedAssociatedResource: Codable, Sendable {
     }
 }
 
-extension DestroyedAssociatedResource {
-    public init(from decoder: Decoder) throws {
+public extension DestroyedAssociatedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.destroyedAt = try container.sdkDecodeIfPresent(.destroyedAt)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        if let value = self.destroyedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        destroyedAt = try container.sdkDecodeIfPresent(.destroyedAt)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        if let value = destroyedAt {
             try sdkValidateDateTime("destroyed_at", sdkWireString(value))
         }
     }

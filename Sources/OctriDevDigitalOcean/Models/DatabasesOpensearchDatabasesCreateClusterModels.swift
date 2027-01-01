@@ -4,7 +4,5 @@
 import Foundation
 
 public struct OpensearchConnectionRequest: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }

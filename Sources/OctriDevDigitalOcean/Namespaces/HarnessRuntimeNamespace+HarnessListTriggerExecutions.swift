@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
-    public func harnessListTriggerExecutions(
+    func harnessListTriggerExecutions(
         triggerId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         status: TriggerExecutionStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTriggerExecutionsResponse {
-        return try await HarnessRuntimeMethods.harnessListTriggerExecutions(
+        try await HarnessRuntimeMethods.harnessListTriggerExecutions(
             config: config,
             triggerId: triggerId,
             pageSize: pageSize,
@@ -27,14 +27,14 @@ extension HarnessRuntimeNamespace {
     }
 
     /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
-    public func harnessListTriggerExecutionsPaginated(
+    func harnessListTriggerExecutionsPaginated(
         triggerId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         status: TriggerExecutionStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<TriggerExecution, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListTriggerExecutionsPaginated(
+        HarnessRuntimeMethods.harnessListTriggerExecutionsPaginated(
             config: config,
             triggerId: triggerId,
             pageSize: pageSize,
@@ -46,12 +46,12 @@ extension HarnessRuntimeNamespace {
 
     /// Returns the full execution row, including the `payload`, `output_text`, and `output_truncated` fields omitted
     /// from list items.
-    public func harnessGetTriggerExecution(
+    func harnessGetTriggerExecution(
         triggerId: String,
         executionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTriggerExecutionResponse {
-        return try await HarnessRuntimeMethods.harnessGetTriggerExecution(
+        try await HarnessRuntimeMethods.harnessGetTriggerExecution(
             config: config,
             triggerId: triggerId,
             executionId: executionId,
@@ -63,13 +63,13 @@ extension HarnessRuntimeNamespace {
     /// reuse-mode session is only paused, not stopped - harness has no run-interrupt call, so the agent's turn may
     /// still be in flight server-side; this frees the queue, not necessarily the agent's work. A non-running execution
     /// is a no-op that still returns 200.
-    public func harnessCancelTriggerExecution(
+    func harnessCancelTriggerExecution(
         triggerId: String,
         executionId: String,
         force: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetTriggerExecutionResponse {
-        return try await HarnessRuntimeMethods.harnessCancelTriggerExecution(
+        try await HarnessRuntimeMethods.harnessCancelTriggerExecution(
             config: config,
             triggerId: triggerId,
             executionId: executionId,
@@ -84,12 +84,12 @@ extension HarnessRuntimeNamespace {
     /// the customer updates their external system. After that instant the old value is refused with 401. Pass
     /// grace_period_seconds=0 to retire the old secret on this call (breach response), or a positive value (up to the
     /// server max, default 1 hour) for a custom window; above the max is 400.
-    public func harnessPostTriggerRotateSecret(
+    func harnessPostTriggerRotateSecret(
         triggerId: String,
         gracePeriodSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RotateSecretResponse {
-        return try await HarnessRuntimeMethods.harnessPostTriggerRotateSecret(
+        try await HarnessRuntimeMethods.harnessPostTriggerRotateSecret(
             config: config,
             triggerId: triggerId,
             gracePeriodSeconds: gracePeriodSeconds,
@@ -112,12 +112,12 @@ extension HarnessRuntimeNamespace {
     /// On success (including a provider retry that dedupes to an existing firing) it returns 202 with the execution_id.
     /// A delivery to a paused trigger returns 202 with no body and queues nothing (deliberately not 409, so providers
     /// do not auto-disable the webhook after repeated non-2xx).
-    public func harnessPostTriggerWebhook(
+    func harnessPostTriggerWebhook(
         triggerId: String,
         body: Data,
         requestOptions: RequestOptions? = nil
     ) async throws -> WebhookAcceptedResponse {
-        return try await HarnessRuntimeMethods.harnessPostTriggerWebhook(
+        try await HarnessRuntimeMethods.harnessPostTriggerWebhook(
             config: config,
             triggerId: triggerId,
             body: body,
@@ -128,9 +128,9 @@ extension HarnessRuntimeNamespace {
     /// A static, code-defined registry (not a database table), webhook-only. Cron triggers have no provider and never
     /// call this. Used to populate the provider dropdown with display name, docs link, paste hint, and the signature
     /// scheme.
-    public func harnessListWebhookProviders(requestOptions: RequestOptions? = nil) async
+    func harnessListWebhookProviders(requestOptions: RequestOptions? = nil) async
         throws -> ListWebhookProvidersResponse {
-        return try await HarnessRuntimeMethods.harnessListWebhookProviders(
+        try await HarnessRuntimeMethods.harnessListWebhookProviders(
             config: config,
             requestOptions: requestOptions
         )

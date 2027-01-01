@@ -5,25 +5,24 @@ import Foundation
 @testable import OctriDevDigitalOcean
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testGenaiCreateModelApiKey() async throws {
         let client = try mockClient()
         let example = try MethodExample("genai_create_model_api_key")
         let actual = try await client.agentPlatformApi.genaiCreateModelApiKey(
-                    name: "Production Key"
-                )
+            name: "Production Key"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testGenaiCreateModelApiKey401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_model_api_key", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateModelApiKey(
-                    name: "Production Key"
-                )
+            try await client.agentPlatformApi.genaiCreateModelApiKey(
+                name: "Production Key"
+            )
         }
     }
 }

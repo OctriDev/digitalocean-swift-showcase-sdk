@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To list all of a database cluster's firewall rules (known as "trusted sources" in the control panel), send a GET
     /// request to `/v2/databases/$DATABASE_ID/firewall`. The result will be a JSON object with a `rules` key.
-    public func listFirewallRules(
+    func listFirewallRules(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> FirewallRulesResponse {
-        return try await DatabasesMethods.databasesListFirewallRules(
+        try await DatabasesMethods.databasesListFirewallRules(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -34,12 +34,12 @@ extension DatabasesNamespace {
     /// network](https://docs.digitalocean.com/products/networking/vpc/) to limit access to them instead of using a
     /// firewall. A successful request returns a 204 status code with no content.
     @discardableResult
-    public func updateFirewallRules(
+    func updateFirewallRules(
         databaseClusterUuid: String,
         rules: [FirewallRuleRequest]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateFirewallRules(
+        try await DatabasesMethods.databasesUpdateFirewallRules(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             rules: rules,

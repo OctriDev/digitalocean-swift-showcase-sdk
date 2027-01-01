@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcsMethods {
+public extension VpcsMethods {
     /// To list all of a VPC's peerings, send a GET request to `/v2/vpcs/$VPC_ID/peerings`.
     ///
     /// - Parameters:
     ///   - vpcId: A unique identifier for a VPC.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func vpcsListPeerings(
+    static func vpcsListPeerings(
         config: ClientConfig,
         vpcId: String,
         perPage: Int? = nil,
@@ -23,11 +23,11 @@ extension VpcsMethods {
     ) async throws -> VpcPeerings {
         try sdkValidateUuid("vpc_id", vpcId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -47,8 +47,9 @@ extension VpcsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension VpcsMethods {
     ///   - name: The name of the VPC peering. Must be unique and may only contain
     ///     alphanumeric characters, dashes, and periods.
     ///   - vpcId2: The ID of the VPC to peer with.
-    public static func vpcsCreatePeerings(
+    static func vpcsCreatePeerings(
         config: ClientConfig,
         vpcId: String,
         name: String,
@@ -87,7 +88,7 @@ extension VpcsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -100,7 +101,7 @@ struct VpcsCreatePeeringsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.vpcId2, forKey: SdkCodingKey("vpc_id"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(vpcId2, forKey: SdkCodingKey("vpc_id"))
     }
 }

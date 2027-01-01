@@ -16,9 +16,9 @@ public struct SinglePartnerAttachmentServiceKey: Codable, Sendable, SdkResource 
     }
 }
 
-extension SinglePartnerAttachmentServiceKey {
-    public init(from decoder: Decoder) throws {
+public extension SinglePartnerAttachmentServiceKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serviceKey = try container.sdkDecodeIfPresent(.serviceKey)
+        serviceKey = try container.sdkDecodeIfPresent(.serviceKey)
     }
 }

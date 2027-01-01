@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DomainRecordsMethods {
+public extension DomainRecordsMethods {
     /// To retrieve a specific domain record, send a GET request to `/v2/domains/$DOMAIN_NAME/records/$RECORD_ID`.
     ///
     /// - Parameters:
     ///   - domainName: The name of the domain itself.
     ///   - domainRecordId: The unique identifier of the domain record.
-    public static func domainsGetRecord(
+    static func domainsGetRecord(
         config: ClientConfig,
         domainName: String,
         domainRecordId: Int,
@@ -25,7 +25,7 @@ extension DomainRecordsMethods {
                 "/v2/domains/",
                 sdkPathParameter("domain_name", domainName),
                 "/records/",
-                sdkPathParameter("domain_record_id", domainRecordId)
+                sdkPathParameter("domain_record_id", domainRecordId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -36,7 +36,7 @@ extension DomainRecordsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

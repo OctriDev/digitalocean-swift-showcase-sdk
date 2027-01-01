@@ -80,19 +80,19 @@ public struct RegistryOptionsResponseOptionsSubscriptionTiersItem: Codable, Send
     }
 }
 
-extension RegistryOptionsResponseOptionsSubscriptionTiersItem {
-    public init(from decoder: Decoder) throws {
+public extension RegistryOptionsResponseOptionsSubscriptionTiersItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.includedRepositories = try container.sdkDecodeIfPresent(.includedRepositories)
-        self.includedStorageBytes = try container.sdkDecodeIfPresent(.includedStorageBytes)
-        self.allowStorageOverage = try container.sdkDecodeIfPresent(.allowStorageOverage)
-        self.includedBandwidthBytes = try container.sdkDecodeIfPresent(.includedBandwidthBytes)
-        self.monthlyPriceInCents = try container.sdkDecodeIfPresent(.monthlyPriceInCents)
-        self.storageOveragePriceInCents = try container.sdkDecodeIfPresent(.storageOveragePriceInCents)
-        self.eligible = try container.sdkDecodeIfPresent(.eligible)
-        self.eligibilityReasons = try container.sdkDecodeIfPresent(.eligibilityReasons)
+        name = try container.sdkDecodeIfPresent(.name)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        includedRepositories = try container.sdkDecodeIfPresent(.includedRepositories)
+        includedStorageBytes = try container.sdkDecodeIfPresent(.includedStorageBytes)
+        allowStorageOverage = try container.sdkDecodeIfPresent(.allowStorageOverage)
+        includedBandwidthBytes = try container.sdkDecodeIfPresent(.includedBandwidthBytes)
+        monthlyPriceInCents = try container.sdkDecodeIfPresent(.monthlyPriceInCents)
+        storageOveragePriceInCents = try container.sdkDecodeIfPresent(.storageOveragePriceInCents)
+        eligible = try container.sdkDecodeIfPresent(.eligible)
+        eligibilityReasons = try container.sdkDecodeIfPresent(.eligibilityReasons)
     }
 }
 
@@ -148,22 +148,22 @@ public struct RegistryBase: Codable, Sendable {
     }
 }
 
-extension RegistryBase {
-    public init(from decoder: Decoder) throws {
+public extension RegistryBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.storageUsageBytes = try container.sdkDecodeIfPresent(.storageUsageBytes)
-        self.storageUsageBytesUpdatedAt = try container.sdkDecodeIfPresent(.storageUsageBytesUpdatedAt)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        region = try container.sdkDecodeIfPresent(.region)
+        storageUsageBytes = try container.sdkDecodeIfPresent(.storageUsageBytes)
+        storageUsageBytesUpdatedAt = try container.sdkDecodeIfPresent(.storageUsageBytesUpdatedAt)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 63)
             try sdkValidatePattern("name", value, #"^[a-z0-9-]{1,63}$"#)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.storageUsageBytesUpdatedAt {
+        if let value = storageUsageBytesUpdatedAt {
             try sdkValidateDateTime("storage_usage_bytes_updated_at", sdkWireString(value))
         }
     }
@@ -188,11 +188,11 @@ public struct RegistryOptionsResponseOptions: Codable, Sendable {
     }
 }
 
-extension RegistryOptionsResponseOptions {
-    public init(from decoder: Decoder) throws {
+public extension RegistryOptionsResponseOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableRegions = try container.sdkDecodeIfPresent(.availableRegions)
-        self.subscriptionTiers = try container.sdkDecodeIfPresent(.subscriptionTiers)
+        availableRegions = try container.sdkDecodeIfPresent(.availableRegions)
+        subscriptionTiers = try container.sdkDecodeIfPresent(.subscriptionTiers)
     }
 }
 
@@ -224,16 +224,16 @@ public struct RegistrySubscription: Codable, Sendable {
     }
 }
 
-extension RegistrySubscription {
-    public init(from decoder: Decoder) throws {
+public extension RegistrySubscription {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tier = try container.sdkDecodeIfPresent(.tier)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        tier = try container.sdkDecodeIfPresent(.tier)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -252,10 +252,10 @@ public struct RegistryOptionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension RegistryOptionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension RegistryOptionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeIfPresent(.options)
+        options = try container.sdkDecodeIfPresent(.options)
     }
 }
 
@@ -315,23 +315,23 @@ public struct Registry: Codable, Sendable {
     }
 }
 
-extension Registry {
-    public init(from decoder: Decoder) throws {
+public extension Registry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.storageUsageBytes = try container.sdkDecodeIfPresent(.storageUsageBytes)
-        self.storageUsageBytesUpdatedAt = try container.sdkDecodeIfPresent(.storageUsageBytesUpdatedAt)
-        self.subscription = try container.sdkDecodeIfPresent(.subscription)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        region = try container.sdkDecodeIfPresent(.region)
+        storageUsageBytes = try container.sdkDecodeIfPresent(.storageUsageBytes)
+        storageUsageBytesUpdatedAt = try container.sdkDecodeIfPresent(.storageUsageBytesUpdatedAt)
+        subscription = try container.sdkDecodeIfPresent(.subscription)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 63)
             try sdkValidatePattern("name", value, #"^[a-z0-9-]{1,63}$"#)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.storageUsageBytesUpdatedAt {
+        if let value = storageUsageBytesUpdatedAt {
             try sdkValidateDateTime("storage_usage_bytes_updated_at", sdkWireString(value))
         }
     }

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_get_database_mysql_index_vs_sequential_reads")
         let actual = try await client.monitoring.getDatabaseMysqlIndexVsSequentialReads(
-                    dbId: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            dbId: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            start: "1620683817",
+            end: "1620705417"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_get_database_mysql_index_vs_sequential_reads", "401")
         await example.expectError(401) {
-        try await client.monitoring.getDatabaseMysqlIndexVsSequentialReads(
-                    dbId: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            try await client.monitoring.getDatabaseMysqlIndexVsSequentialReads(
+                dbId: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                start: "1620683817",
+                end: "1620705417"
+            )
         }
     }
 }

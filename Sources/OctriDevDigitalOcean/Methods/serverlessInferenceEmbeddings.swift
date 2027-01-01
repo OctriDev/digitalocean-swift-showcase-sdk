@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
+public extension ServerlessInferenceMethods {
     /// Create vector embeddings for one or more text inputs. OpenAI-compatible request and response. Unknown fields in
     /// the request body are rejected. There is no streaming response for this endpoint.
     ///
@@ -19,7 +19,7 @@ extension ServerlessInferenceMethods {
     ///   - user: Optional end-user identifier to help with abuse monitoring.
     ///   - encodingFormat: How embedding values are returned in each
     ///     `data[].embedding` field.
-    public static func inferenceCreateEmbedding(
+    static func inferenceCreateEmbedding(
         config: ClientConfig,
         model: String,
         input: EmbeddingsRequestInput,
@@ -56,9 +56,9 @@ struct InferenceCreateEmbeddingRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encode(self.input, forKey: SdkCodingKey("input"))
-        try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.encodingFormat, forKey: SdkCodingKey("encoding_format"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encode(input, forKey: SdkCodingKey("input"))
+        try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(encodingFormat, forKey: SdkCodingKey("encoding_format"))
     }
 }

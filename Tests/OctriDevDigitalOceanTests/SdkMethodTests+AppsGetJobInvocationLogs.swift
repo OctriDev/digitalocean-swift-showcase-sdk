@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_get_job_invocation_logs")
         let actual = try await client.apps.getJobInvocationLogs(
-                    options: AppsMethods.AppsGetJobInvocationLogsOptions(
-                        appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                        jobName: "component",
-                        jobInvocationId: "123e4567-e89b-12d3-a456-426",
-                        type: example.argument("type"),
-                        deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
-                        follow: true,
-                        podConnectionTimeout: "3m",
-                        tailLines: "100"
-                    )
-                )
+            options: AppsMethods.AppsGetJobInvocationLogsOptions(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                jobName: "component",
+                jobInvocationId: "123e4567-e89b-12d3-a456-426",
+                type: example.argument("type"),
+                deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
+                follow: true,
+                podConnectionTimeout: "3m",
+                tailLines: "100"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_get_job_invocation_logs", "401")
         await example.expectError(401) {
-        try await client.apps.getJobInvocationLogs(
-                    options: AppsMethods.AppsGetJobInvocationLogsOptions(
-                        appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                        jobName: "component",
-                        jobInvocationId: "123e4567-e89b-12d3-a456-426",
-                        type: example.argument("type"),
-                        deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
-                        follow: true,
-                        podConnectionTimeout: "3m",
-                        tailLines: "100"
-                    )
+            try await client.apps.getJobInvocationLogs(
+                options: AppsMethods.AppsGetJobInvocationLogsOptions(
+                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                    jobName: "component",
+                    jobInvocationId: "123e4567-e89b-12d3-a456-426",
+                    type: example.argument("type"),
+                    deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a",
+                    follow: true,
+                    podConnectionTimeout: "3m",
+                    tailLines: "100"
                 )
+            )
         }
     }
 }

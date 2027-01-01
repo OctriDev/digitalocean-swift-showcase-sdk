@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actorLimits_get")
         let actual = try await client.actionGateway.actorLimitsGet(
-                    actorId: "alice"
-                )
+            actorId: "alice"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("actorLimits_get", "400")
         await example.expectError(400) {
-        try await client.actionGateway.actorLimitsGet(
-                    actorId: "alice"
-                )
+            try await client.actionGateway.actorLimitsGet(
+                actorId: "alice"
+            )
         }
     }
 }

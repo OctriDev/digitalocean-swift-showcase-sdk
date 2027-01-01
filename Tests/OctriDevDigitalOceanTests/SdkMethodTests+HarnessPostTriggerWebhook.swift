@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_post_trigger_webhook")
         let actual = try await client.harnessRuntime.harnessPostTriggerWebhook(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
-                    body: Data(base64Encoded: "ZXhhbXBsZQ==")!
-                )
+            triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
+            body: XCTUnwrap(Data(base64Encoded: "ZXhhbXBsZQ=="))
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_post_trigger_webhook", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessPostTriggerWebhook(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
-                    body: Data(base64Encoded: "ZXhhbXBsZQ==")!
-                )
+            try await client.harnessRuntime.harnessPostTriggerWebhook(
+                triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
+                body: Data(base64Encoded: "ZXhhbXBsZQ==")!
+            )
         }
     }
 }

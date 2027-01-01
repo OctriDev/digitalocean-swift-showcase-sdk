@@ -9,14 +9,14 @@ import Foundation
 
 public enum ActionGatewayMethods {}
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the per-minute limits set for the actor and the limits in effect, each the lower of your team's limit
     /// and the actor's override. Returns 404 when the actor has no sessions, connections, or limit overrides.
     ///
     /// - Parameters:
     ///   - actorId: Actor ID: a session `actor_id` or a connection `user_id`, 1 to 64
     ///     characters from `[A-Za-z0-9._-]`.
-    public static func actorLimitsGet(
+    static func actorLimitsGet(
         config: ClientConfig,
         actorId: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension ActionGatewayMethods {
     ///   - actorId: Actor ID: a session `actor_id` or a connection `user_id`, 1 to 64
     ///     characters from `[A-Za-z0-9._-]`.
     ///   - categories: Required. Categories to clear, each at most once.
-    public static func actorLimitsDelete(
+    static func actorLimitsDelete(
         config: ClientConfig,
         actorId: String,
         categories: [LimitCategory],
@@ -75,7 +75,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -87,6 +87,6 @@ struct ActorLimitsDeleteRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.categories, forKey: SdkCodingKey("categories"))
+        try keyedContainer.encode(categories, forKey: SdkCodingKey("categories"))
     }
 }

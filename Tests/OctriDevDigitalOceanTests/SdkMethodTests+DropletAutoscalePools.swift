@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("autoscalepools_create")
         let actual = try await client.dropletAutoscalePools.autoscalepoolsCreate(
-                    name: "my-autoscale-pool",
-                    config: example.argument("config"),
-                    dropletTemplate: example.argument("dropletTemplate")
-                )
+            name: "my-autoscale-pool",
+            config: example.argument("config"),
+            dropletTemplate: example.argument("dropletTemplate")
+        )
         try example.expect(actual)
     }
 
@@ -21,47 +21,47 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_create", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsCreate(
-                    name: "my-autoscale-pool",
-                    config: example.argument("config"),
-                    dropletTemplate: example.argument("dropletTemplate")
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsCreate(
+                name: "my-autoscale-pool",
+                config: example.argument("config"),
+                dropletTemplate: example.argument("dropletTemplate")
+            )
         }
     }
 
     func testAutoscalepoolsDelete() async throws {
         let client = try mockClient()
         _ = try await client.dropletAutoscalePools.autoscalepoolsDelete(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
-                )
+            autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
+        )
     }
 
     func testAutoscalepoolsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_delete", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsDelete(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsDelete(
+                autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
+            )
         }
     }
 
     func testAutoscalepoolsDeleteDangerous() async throws {
         let client = try mockClient()
         _ = try await client.dropletAutoscalePools.autoscalepoolsDeleteDangerous(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    xDangerous: true
-                )
+            autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+            xDangerous: true
+        )
     }
 
     func testAutoscalepoolsDeleteDangerous401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_delete_dangerous", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsDeleteDangerous(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    xDangerous: true
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsDeleteDangerous(
+                autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+                xDangerous: true
+            )
         }
     }
 
@@ -69,8 +69,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("autoscalepools_get")
         let actual = try await client.dropletAutoscalePools.autoscalepoolsGet(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
-                )
+            autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
+        )
         try example.expect(actual)
     }
 
@@ -78,9 +78,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_get", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsGet(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsGet(
+                autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac"
+            )
         }
     }
 
@@ -88,10 +88,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("autoscalepools_list")
         let actual = try await client.dropletAutoscalePools.autoscalepoolsList(
-                    perPage: 2,
-                    page: 1,
-                    name: "my-autoscale-pool"
-                )
+            perPage: 2,
+            page: 1,
+            name: "my-autoscale-pool"
+        )
         try example.expect(actual)
     }
 
@@ -99,11 +99,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_list", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsList(
-                    perPage: 2,
-                    page: 1,
-                    name: "my-autoscale-pool"
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsList(
+                perPage: 2,
+                page: 1,
+                name: "my-autoscale-pool"
+            )
         }
     }
 
@@ -111,10 +111,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("autoscalepools_list_history")
         let actual = try await client.dropletAutoscalePools.autoscalepoolsListHistory(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    perPage: 2,
-                    page: 1
-                )
+            autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -122,11 +122,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_list_history", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsListHistory(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsListHistory(
+                autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -134,10 +134,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("autoscalepools_list_members")
         let actual = try await client.dropletAutoscalePools.autoscalepoolsListMembers(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    perPage: 2,
-                    page: 1
-                )
+            autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -145,11 +145,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_list_members", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsListMembers(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsListMembers(
+                autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -157,11 +157,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("autoscalepools_update")
         let actual = try await client.dropletAutoscalePools.autoscalepoolsUpdate(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    name: "my-autoscale-pool",
-                    config: example.argument("config"),
-                    dropletTemplate: example.argument("dropletTemplate")
-                )
+            autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+            name: "my-autoscale-pool",
+            config: example.argument("config"),
+            dropletTemplate: example.argument("dropletTemplate")
+        )
         try example.expect(actual)
     }
 
@@ -169,12 +169,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("autoscalepools_update", "401")
         await example.expectError(401) {
-        try await client.dropletAutoscalePools.autoscalepoolsUpdate(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    name: "my-autoscale-pool",
-                    config: example.argument("config"),
-                    dropletTemplate: example.argument("dropletTemplate")
-                )
+            try await client.dropletAutoscalePools.autoscalepoolsUpdate(
+                autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+                name: "my-autoscale-pool",
+                config: example.argument("config"),
+                dropletTemplate: example.argument("dropletTemplate")
+            )
         }
     }
 }

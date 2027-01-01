@@ -31,9 +31,11 @@ public enum Model1ClickApplicationsMethods {
             decoder: .json,
             operationId: "oneClicks_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
+
     /// To install a Kubernetes 1-Click application on a cluster, send a POST request to `/v2/1-clicks/kubernetes`. The
     /// `addon_slugs` and `cluster_uuid` must be provided as body parameter in order to specify which 1-Click
     /// application(s) to install. To list all available 1-Click Kubernetes applications, send a request to
@@ -72,7 +74,7 @@ struct OneClicksInstallKubernetesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.addonSlugs, forKey: SdkCodingKey("addon_slugs"))
-        try keyedContainer.encode(self.clusterUuid, forKey: SdkCodingKey("cluster_uuid"))
+        try keyedContainer.encode(addonSlugs, forKey: SdkCodingKey("addon_slugs"))
+        try keyedContainer.encode(clusterUuid, forKey: SdkCodingKey("cluster_uuid"))
     }
 }

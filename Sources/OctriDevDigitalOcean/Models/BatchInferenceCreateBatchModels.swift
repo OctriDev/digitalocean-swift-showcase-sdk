@@ -62,25 +62,25 @@ public struct BatchCreateRequest: Codable, Sendable {
         self.endpoint = endpoint
         self.metadata = metadata
         self.clear = clear
-            try sdkValidateUuid("file_id", self.fileId)
+        try sdkValidateUuid("file_id", self.fileId)
     }
 }
 
-extension BatchCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension BatchCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.completionWindow = try container.sdkDecodeRequired(.completionWindow)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-            try sdkValidateUuid("file_id", self.fileId)
+        fileId = try container.sdkDecodeRequired(.fileId)
+        provider = try container.sdkDecodeRequired(.provider)
+        completionWindow = try container.sdkDecodeRequired(.completionWindow)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        try sdkValidateUuid("file_id", fileId)
     }
 }
 
-extension BatchCreateRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension BatchCreateRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(fileId, forKey: .fileId)
         try container.encode(provider, forKey: .provider)

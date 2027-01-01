@@ -15,24 +15,24 @@ public final class BillingNamespace: Sendable {
 
     /// To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
     public func balanceGet(requestOptions: RequestOptions? = nil) async throws -> Balance {
-        return try await BillingMethods.balanceGet(config: config, requestOptions: requestOptions)
+        try await BillingMethods.balanceGet(config: config, requestOptions: requestOptions)
     }
 
     /// To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET
     /// request to `/v2/customers/my/prepayment_config`.
     public func prepaymentConfigGet(requestOptions: RequestOptions? = nil) async throws -> PrepaymentConfigResponse {
-        return try await BillingMethods.prepaymentConfigGet(config: config, requestOptions: requestOptions)
+        try await BillingMethods.prepaymentConfigGet(config: config, requestOptions: requestOptions)
     }
 
     /// To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
     /// `/v2/customers/my/prepayment_status`.
     public func prepaymentStatusGet(requestOptions: RequestOptions? = nil) async throws -> PrepaymentStatusResponse {
-        return try await BillingMethods.prepaymentStatusGet(config: config, requestOptions: requestOptions)
+        try await BillingMethods.prepaymentStatusGet(config: config, requestOptions: requestOptions)
     }
 
     /// To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
     public func historyList(requestOptions: RequestOptions? = nil) async throws -> BillingHistoryResponse {
-        return try await BillingMethods.billingHistoryList(config: config, requestOptions: requestOptions)
+        try await BillingMethods.billingHistoryList(config: config, requestOptions: requestOptions)
     }
 
     /// To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
@@ -41,7 +41,7 @@ public final class BillingNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Invoices {
-        return try await BillingMethods.invoicesList(
+        try await BillingMethods.invoicesList(
             config: config,
             perPage: perPage,
             page: page,
@@ -56,7 +56,7 @@ public final class BillingNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Invoice {
-        return try await BillingMethods.invoicesGetByUuid(
+        try await BillingMethods.invoicesGetByUuid(
             config: config,
             invoiceUuid: invoiceUuid,
             perPage: perPage,
@@ -70,7 +70,7 @@ public final class BillingNamespace: Sendable {
         invoiceUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> String {
-        return try await BillingMethods.invoicesGetCsvByUuid(
+        try await BillingMethods.invoicesGetCsvByUuid(
             config: config,
             invoiceUuid: invoiceUuid,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class BillingNamespace: Sendable {
 
     /// To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
     public func invoicesGetPdfByUuid(invoiceUuid: String, requestOptions: RequestOptions? = nil) async throws -> Data {
-        return try await BillingMethods.invoicesGetPdfByUuid(
+        try await BillingMethods.invoicesGetPdfByUuid(
             config: config,
             invoiceUuid: invoiceUuid,
             requestOptions: requestOptions
@@ -87,13 +87,13 @@ public final class BillingNamespace: Sendable {
     }
 }
 
-extension BillingNamespace {
+public extension BillingNamespace {
     /// To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
-    public func invoicesGetSummaryByUuid(
+    func invoicesGetSummaryByUuid(
         invoiceUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> InvoiceSummary {
-        return try await BillingMethods.invoicesGetSummaryByUuid(
+        try await BillingMethods.invoicesGetSummaryByUuid(
             config: config,
             invoiceUuid: invoiceUuid,
             requestOptions: requestOptions
@@ -104,7 +104,7 @@ extension BillingNamespace {
     /// total amount, region, SKU, and description for a specified date range. It is important to note that the daily
     /// resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
     /// estimates do not necessarily encompass all invoicing factors for the entire month.
-    public func insightsList(
+    func insightsList(
         accountUrn: String,
         startDate: String,
         endDate: String,
@@ -112,7 +112,7 @@ extension BillingNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BillingInsights {
-        return try await BillingMethods.billingInsightsList(
+        try await BillingMethods.billingInsightsList(
             config: config,
             accountUrn: accountUrn,
             startDate: startDate,
@@ -127,7 +127,7 @@ extension BillingNamespace {
     /// total amount, region, SKU, and description for a specified date range. It is important to note that the daily
     /// resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
     /// estimates do not necessarily encompass all invoicing factors for the entire month.
-    public func insightsListPaginated(
+    func insightsListPaginated(
         accountUrn: String,
         startDate: String,
         endDate: String,
@@ -135,7 +135,7 @@ extension BillingNamespace {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<BillingDataPoint, Swift.Error> {
-        return BillingMethods.billingInsightsListPaginated(
+        BillingMethods.billingInsightsListPaginated(
             config: config,
             accountUrn: accountUrn,
             startDate: startDate,

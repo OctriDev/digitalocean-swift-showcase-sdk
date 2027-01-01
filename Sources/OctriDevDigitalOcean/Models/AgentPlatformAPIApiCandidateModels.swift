@@ -41,14 +41,14 @@ public struct ApiCandidateInferenceConfig: Codable, Sendable {
     }
 }
 
-extension ApiCandidateInferenceConfig {
-    public init(from decoder: Decoder) throws {
+public extension ApiCandidateInferenceConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.stopToken = try container.sdkDecodeIfPresent(.stopToken)
-        self.systemPrompt = try container.sdkDecodeIfPresent(.systemPrompt)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        stopToken = try container.sdkDecodeIfPresent(.stopToken)
+        systemPrompt = try container.sdkDecodeIfPresent(.systemPrompt)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
     }
 }
 
@@ -77,12 +77,12 @@ public struct ApiCandidateAgentConfig: Codable, Sendable {
     }
 }
 
-extension ApiCandidateAgentConfig {
-    public init(from decoder: Decoder) throws {
+public extension ApiCandidateAgentConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentDeploymentUuid = try container.sdkDecodeIfPresent(.agentDeploymentUuid)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        agentDeploymentUuid = try container.sdkDecodeIfPresent(.agentDeploymentUuid)
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 

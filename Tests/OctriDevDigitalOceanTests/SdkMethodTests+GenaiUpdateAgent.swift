@@ -10,37 +10,37 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_agent")
         let actual = try await client.agentPlatformApi.genaiUpdateAgent(
-                    options: AgentPlatformApiMethods.GenaiUpdateAgentOptions(
-                        uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        agentLogInsightsEnabled: true,
-                        allowedDomains: ["example string"],
-                        anthropicKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        clearMcpServers: true,
-                        conversationLogsEnabled: true,
-                        description: "\"My Agent Description\"",
-                        instruction: "\"You are an agent who thinks deeply about the world\"",
-                        k: 5,
-                        maxTokens: 100,
-                        mcpServers: example.argument("mcpServers"),
-                        modelProviderKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        modelRouterUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        modelUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        name: "\"My New Agent Name\"",
-                        openAiKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        projectId: "\"12345678-1234-1234-1234-123456789012\"",
-                        provideCitations: true,
-                        reasoningEffort: "\"low\"",
-                        retrievalMethod: example.argument("retrievalMethod"),
-                        routerPresetSlug: "\"general\"",
-                        tags: ["example string"],
-                        temperature: 0.7,
-                        thinkingTokenBudget: 123,
-                        topP: 0.9,
-                        uuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                        webFetchEnabled: true,
-                        webSearchEnabled: true
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiUpdateAgentOptions(
+                uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                agentLogInsightsEnabled: true,
+                allowedDomains: ["example string"],
+                anthropicKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                clearMcpServers: true,
+                conversationLogsEnabled: true,
+                description: "\"My Agent Description\"",
+                instruction: "\"You are an agent who thinks deeply about the world\"",
+                k: 5,
+                maxTokens: 100,
+                mcpServers: example.argument("mcpServers"),
+                modelProviderKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                modelRouterUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                modelUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                name: "\"My New Agent Name\"",
+                openAiKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                projectId: "\"12345678-1234-1234-1234-123456789012\"",
+                provideCitations: true,
+                reasoningEffort: "\"low\"",
+                retrievalMethod: example.argument("retrievalMethod"),
+                routerPresetSlug: "\"general\"",
+                tags: ["example string"],
+                temperature: 0.7,
+                thinkingTokenBudget: 123,
+                topP: 0.9,
+                uuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                webFetchEnabled: true,
+                webSearchEnabled: true
+            )
+        )
         try example.expect(actual)
     }
 
@@ -48,38 +48,38 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_agent", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateAgent(
-                    options: AgentPlatformApiMethods.GenaiUpdateAgentOptions(
-                        uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                        agentLogInsightsEnabled: true,
-                        allowedDomains: ["example string"],
-                        anthropicKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        clearMcpServers: true,
-                        conversationLogsEnabled: true,
-                        description: "\"My Agent Description\"",
-                        instruction: "\"You are an agent who thinks deeply about the world\"",
-                        k: 5,
-                        maxTokens: 100,
-                        mcpServers: example.argument("mcpServers"),
-                        modelProviderKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        modelRouterUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        modelUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        name: "\"My New Agent Name\"",
-                        openAiKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        projectId: "\"12345678-1234-1234-1234-123456789012\"",
-                        provideCitations: true,
-                        reasoningEffort: "\"low\"",
-                        retrievalMethod: example.argument("retrievalMethod"),
-                        routerPresetSlug: "\"general\"",
-                        tags: ["example string"],
-                        temperature: 0.7,
-                        thinkingTokenBudget: 123,
-                        topP: 0.9,
-                        uuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                        webFetchEnabled: true,
-                        webSearchEnabled: true
-                    )
+            try await client.agentPlatformApi.genaiUpdateAgent(
+                options: AgentPlatformApiMethods.GenaiUpdateAgentOptions(
+                    uuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                    agentLogInsightsEnabled: true,
+                    allowedDomains: ["example string"],
+                    anthropicKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                    clearMcpServers: true,
+                    conversationLogsEnabled: true,
+                    description: "\"My Agent Description\"",
+                    instruction: "\"You are an agent who thinks deeply about the world\"",
+                    k: 5,
+                    maxTokens: 100,
+                    mcpServers: example.argument("mcpServers"),
+                    modelProviderKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                    modelRouterUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                    modelUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                    name: "\"My New Agent Name\"",
+                    openAiKeyUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                    projectId: "\"12345678-1234-1234-1234-123456789012\"",
+                    provideCitations: true,
+                    reasoningEffort: "\"low\"",
+                    retrievalMethod: example.argument("retrievalMethod"),
+                    routerPresetSlug: "\"general\"",
+                    tags: ["example string"],
+                    temperature: 0.7,
+                    thinkingTokenBudget: 123,
+                    topP: 0.9,
+                    uuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                    webFetchEnabled: true,
+                    webSearchEnabled: true
                 )
+            )
         }
     }
 }

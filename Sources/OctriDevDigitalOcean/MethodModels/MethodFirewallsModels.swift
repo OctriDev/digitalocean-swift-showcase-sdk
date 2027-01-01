@@ -12,7 +12,6 @@ public indirect enum FirewallsDeleteRulesRequestBodyChoice: Sendable {
 }
 
 extension FirewallsDeleteRulesRequestBodyChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -58,16 +57,16 @@ public struct FirewallsDeleteRulesRequestBody: Codable, Sendable {
     }
 }
 
-extension FirewallsDeleteRulesRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension FirewallsDeleteRulesRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
-        self.outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
+        inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
+        outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
     }
 }
 
-extension FirewallsDeleteRulesRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension FirewallsDeleteRulesRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(inboundRules, forKey: .inboundRules)
         try container.encodeIfPresent(outboundRules, forKey: .outboundRules)
@@ -118,24 +117,24 @@ public struct FirewallsUpdateRequestBody: Codable, Sendable {
         self.inboundRules = inboundRules
         self.outboundRules = outboundRules
         self.clear = clear
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
     }
 }
 
-extension FirewallsUpdateRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension FirewallsUpdateRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
-        self.outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
+        name = try container.sdkDecodeRequired(.name)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
+        outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
     }
 }
 
-extension FirewallsUpdateRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension FirewallsUpdateRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(dropletIds, forKey: .dropletIds)
@@ -174,16 +173,16 @@ public struct FirewallsAddRulesRequestBody: Codable, Sendable {
     }
 }
 
-extension FirewallsAddRulesRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension FirewallsAddRulesRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
-        self.outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
+        inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
+        outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
     }
 }
 
-extension FirewallsAddRulesRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension FirewallsAddRulesRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(inboundRules, forKey: .inboundRules)
         try container.encodeIfPresent(outboundRules, forKey: .outboundRules)
@@ -196,7 +195,6 @@ public indirect enum FirewallsAddRulesRequestBodyChoice: Sendable {
 }
 
 extension FirewallsAddRulesRequestBodyChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -219,7 +217,6 @@ public indirect enum FirewallsCreateRequestBodyChoice: Sendable {
 }
 
 extension FirewallsCreateRequestBodyChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -242,7 +239,6 @@ public indirect enum FirewallsUpdateRequestBodyChoice: Sendable {
 }
 
 extension FirewallsUpdateRequestBodyChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(JSONValue.self) {
@@ -303,24 +299,24 @@ public struct FirewallsCreateRequestBody: Codable, Sendable {
         self.inboundRules = inboundRules
         self.outboundRules = outboundRules
         self.clear = clear
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
     }
 }
 
-extension FirewallsCreateRequestBody {
-    public init(from decoder: Decoder) throws {
+public extension FirewallsCreateRequestBody {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
-        self.outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
+        name = try container.sdkDecodeRequired(.name)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
+        outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
     }
 }
 
-extension FirewallsCreateRequestBody {
-    public func encode(to encoder: Encoder) throws {
+public extension FirewallsCreateRequestBody {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(dropletIds, forKey: .dropletIds)

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayDataPlaneMethods {
+public extension ActionGatewayDataPlaneMethods {
     /// Runs Python code in an ephemeral sandbox and returns its `stdout`, `stderr`, and `exit_code`. This is the REST
     /// form of the `action_code` MCP tool. Use it for computation, parsing, and data processing, or to chain several
     /// catalog tools in one request. The sandbox provides `invoke_digitalocean_tool(name, arguments)`, which calls a
@@ -24,7 +24,7 @@ extension ActionGatewayDataPlaneMethods {
     ///   - code: Python source to run. The sandbox provides
     ///     `invoke_digitalocean_tool(name: str, arguments: dict) -> dict`, which calls
     ///     a catalog tool under the session's policy and returns a tool result.
-    public static func gatewayCodeRun(
+    static func gatewayCodeRun(
         config: ClientConfig,
         xSessionId: String,
         code: String,
@@ -54,8 +54,9 @@ extension ActionGatewayDataPlaneMethods {
                 "429": ToolResultError.self,
                 "500": ToolResultError.self,
                 "503": ToolResultError.self,
-                "504": ToolResultError.self
-            ])
+                "504": ToolResultError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -65,6 +66,6 @@ struct GatewayCodeRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.code, forKey: SdkCodingKey("code"))
+        try keyedContainer.encode(code, forKey: SdkCodingKey("code"))
     }
 }

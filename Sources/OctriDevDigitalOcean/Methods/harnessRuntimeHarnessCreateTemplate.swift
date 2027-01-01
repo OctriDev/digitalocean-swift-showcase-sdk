@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Creates a team-owned template by rebasing a customer OCI reference onto a base template, then kicks off a build.
     /// Supply `name`, `base_template`, and `source_oci_ref`; `base_template` must identify one of the supported base
     /// templates. The team ID is taken from the authenticated user.
@@ -18,7 +18,7 @@ extension HarnessRuntimeMethods {
     /// - Parameters:
     ///   - baseTemplate: Base template key. One of: coding-base, coding-claude-code,
     ///     coding-codex, coding-hermes, coding-opencode, langgraph.
-    public static func harnessCreateTemplate(
+    static func harnessCreateTemplate(
         config: ClientConfig,
         name: String,
         baseTemplate: String,
@@ -45,7 +45,7 @@ extension HarnessRuntimeMethods {
                 "402": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - templateId: The template UUID.
-    public static func harnessGetTemplate(
+    static func harnessGetTemplate(
         config: ClientConfig,
         templateId: String,
         requestOptions: RequestOptions? = nil
@@ -74,7 +74,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -88,8 +88,8 @@ struct HarnessCreateTemplateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.baseTemplate, forKey: SdkCodingKey("base_template"))
-        try keyedContainer.encode(self.sourceOciRef, forKey: SdkCodingKey("source_oci_ref"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(baseTemplate, forKey: SdkCodingKey("base_template"))
+        try keyedContainer.encode(sourceOciRef, forKey: SdkCodingKey("source_oci_ref"))
     }
 }

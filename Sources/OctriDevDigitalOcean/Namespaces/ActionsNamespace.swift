@@ -20,7 +20,7 @@ public final class ActionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Actions {
-        return try await ActionsMethods.actionsList(
+        try await ActionsMethods.actionsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -30,6 +30,6 @@ public final class ActionsNamespace: Sendable {
 
     /// To retrieve a specific action object, send a GET request to `/v2/actions/$ACTION_ID`.
     public func get(actionId: Int, requestOptions: RequestOptions? = nil) async throws -> ActionResponse {
-        return try await ActionsMethods.actionsGet(config: config, actionId: actionId, requestOptions: requestOptions)
+        try await ActionsMethods.actionsGet(config: config, actionId: actionId, requestOptions: requestOptions)
     }
 }

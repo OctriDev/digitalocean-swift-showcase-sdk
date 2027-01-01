@@ -67,23 +67,23 @@ public struct CdnEndpoint: Codable, Sendable {
     }
 }
 
-extension CdnEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension CdnEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.certificateId = try container.sdkDecodeIfPresent(.certificateId)
-        self.customDomain = try container.sdkDecodeIfPresent(.customDomain)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        if let value = self.id {
+        origin = try container.sdkDecodeRequired(.origin)
+        id = try container.sdkDecodeIfPresent(.id)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        certificateId = try container.sdkDecodeIfPresent(.certificateId)
+        customDomain = try container.sdkDecodeIfPresent(.customDomain)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.certificateId {
+        if let value = certificateId {
             try sdkValidateUuid("certificate_id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -108,12 +108,12 @@ public struct AllCdnEndpoints: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllCdnEndpoints {
-    public init(from decoder: Decoder) throws {
+public extension AllCdnEndpoints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -131,10 +131,10 @@ public struct PurgeCache: Codable, Sendable {
     }
 }
 
-extension PurgeCache {
-    public init(from decoder: Decoder) throws {
+public extension PurgeCache {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.files = try container.sdkDecodeRequired(.files)
+        files = try container.sdkDecodeRequired(.files)
     }
 }
 
@@ -166,13 +166,13 @@ public struct UpdateEndpoint: Codable, Sendable {
     }
 }
 
-extension UpdateEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension UpdateEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.certificateId = try container.sdkDecodeIfPresent(.certificateId)
-        self.customDomain = try container.sdkDecodeIfPresent(.customDomain)
-        if let value = self.certificateId {
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        certificateId = try container.sdkDecodeIfPresent(.certificateId)
+        customDomain = try container.sdkDecodeIfPresent(.customDomain)
+        if let value = certificateId {
             try sdkValidateUuid("certificate_id", value)
         }
     }
@@ -212,14 +212,14 @@ public struct CdnEndpointRequest: Codable, Sendable {
     }
 }
 
-extension CdnEndpointRequest {
-    public init(from decoder: Decoder) throws {
+public extension CdnEndpointRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.origin = try container.sdkDecodeRequired(.origin)
-        self.ttl = try container.sdkDecodeIfPresent(.ttl)
-        self.certificateId = try container.sdkDecodeIfPresent(.certificateId)
-        self.customDomain = try container.sdkDecodeIfPresent(.customDomain)
-        if let value = self.certificateId {
+        origin = try container.sdkDecodeRequired(.origin)
+        ttl = try container.sdkDecodeIfPresent(.ttl)
+        certificateId = try container.sdkDecodeIfPresent(.certificateId)
+        customDomain = try container.sdkDecodeIfPresent(.customDomain)
+        if let value = certificateId {
             try sdkValidateUuid("certificate_id", value)
         }
     }
@@ -238,9 +238,9 @@ public struct ExistingEndpoint: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExistingEndpoint {
-    public init(from decoder: Decoder) throws {
+public extension ExistingEndpoint {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
     }
 }

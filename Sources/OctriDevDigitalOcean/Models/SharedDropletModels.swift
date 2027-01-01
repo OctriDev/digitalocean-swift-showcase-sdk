@@ -152,56 +152,56 @@ public struct Droplet: Codable, Sendable {
         self.vpcUuid = vpcUuid
         self.subnetUuid = subnetUuid
         self.gpuInfo = gpuInfo
-            try validateRange(
-                "memory",
-                Double(self.memory),
-                min: nil,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: 8
-            )
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try validateRange(
+            "memory",
+            Double(self.memory),
+            min: nil,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: 8
+        )
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension Droplet {
-    public init(from decoder: Decoder) throws {
+public extension Droplet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.memory = try container.sdkDecodeRequired(.memory)
-        self.vcpus = try container.sdkDecodeRequired(.vcpus)
-        self.disk = try container.sdkDecodeRequired(.disk)
-        self.locked = try container.sdkDecodeRequired(.locked)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.features = try container.sdkDecodeRequired(.features)
-        self.backupIds = try container.sdkDecodeRequired(.backupIds)
-        self.nextBackupWindow = try container.sdkDecodeIfPresent(.nextBackupWindow)
-        self.snapshotIds = try container.sdkDecodeRequired(.snapshotIds)
-        self.image = try container.sdkDecodeRequired(.image)
-        self.volumeIds = try container.sdkDecodeRequired(.volumeIds)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.sizeSlug = try container.sdkDecodeRequired(.sizeSlug)
-        self.networks = try container.sdkDecodeRequired(.networks)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.tags = try container.sdkDecodeRequired(.tags)
-        self.diskInfo = try container.sdkDecodeIfPresent(.diskInfo)
-        self.kernel = try container.sdkDecodeIfPresent(.kernel)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.gpuInfo = try container.sdkDecodeIfPresent(.gpuInfo)
-            try validateRange(
-                "memory",
-                Double(self.memory),
-                min: nil,
-                max: nil,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: 8
-            )
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        memory = try container.sdkDecodeRequired(.memory)
+        vcpus = try container.sdkDecodeRequired(.vcpus)
+        disk = try container.sdkDecodeRequired(.disk)
+        locked = try container.sdkDecodeRequired(.locked)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        features = try container.sdkDecodeRequired(.features)
+        backupIds = try container.sdkDecodeRequired(.backupIds)
+        nextBackupWindow = try container.sdkDecodeIfPresent(.nextBackupWindow)
+        snapshotIds = try container.sdkDecodeRequired(.snapshotIds)
+        image = try container.sdkDecodeRequired(.image)
+        volumeIds = try container.sdkDecodeRequired(.volumeIds)
+        size = try container.sdkDecodeRequired(.size)
+        sizeSlug = try container.sdkDecodeRequired(.sizeSlug)
+        networks = try container.sdkDecodeRequired(.networks)
+        region = try container.sdkDecodeRequired(.region)
+        tags = try container.sdkDecodeRequired(.tags)
+        diskInfo = try container.sdkDecodeIfPresent(.diskInfo)
+        kernel = try container.sdkDecodeIfPresent(.kernel)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        gpuInfo = try container.sdkDecodeIfPresent(.gpuInfo)
+        try validateRange(
+            "memory",
+            Double(memory),
+            min: nil,
+            max: nil,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: 8
+        )
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }
 
@@ -244,14 +244,14 @@ public struct DropletBackupPolicy: Codable, Sendable {
     }
 }
 
-extension DropletBackupPolicy {
-    public init(from decoder: Decoder) throws {
+public extension DropletBackupPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.weekday = try container.sdkDecodeIfPresent(.weekday)
-        self.hour = try container.sdkDecodeIfPresent(.hour)
-        self.windowLengthHours = try container.sdkDecodeIfPresent(.windowLengthHours)
-        self.retentionPeriodDays = try container.sdkDecodeIfPresent(.retentionPeriodDays)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        weekday = try container.sdkDecodeIfPresent(.weekday)
+        hour = try container.sdkDecodeIfPresent(.hour)
+        windowLengthHours = try container.sdkDecodeIfPresent(.windowLengthHours)
+        retentionPeriodDays = try container.sdkDecodeIfPresent(.retentionPeriodDays)
     }
 }
 
@@ -284,12 +284,12 @@ public struct DropletBackupPolicyRequest: Codable, Sendable {
     }
 }
 
-extension DropletBackupPolicyRequest {
-    public init(from decoder: Decoder) throws {
+public extension DropletBackupPolicyRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.plan = try container.sdkDecodeIfPresent(.plan)
-        self.weekday = try container.sdkDecodeIfPresent(.weekday)
-        self.hour = try container.sdkDecodeIfPresent(.hour)
+        plan = try container.sdkDecodeIfPresent(.plan)
+        weekday = try container.sdkDecodeIfPresent(.weekday)
+        hour = try container.sdkDecodeIfPresent(.hour)
     }
 }
 
@@ -320,15 +320,15 @@ public struct DropletNextBackupWindow: Codable, Sendable {
     }
 }
 
-extension DropletNextBackupWindow {
-    public init(from decoder: Decoder) throws {
+public extension DropletNextBackupWindow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.end = try container.sdkDecodeIfPresent(.end)
-        if let value = self.start {
+        start = try container.sdkDecodeIfPresent(.start)
+        end = try container.sdkDecodeIfPresent(.end)
+        if let value = start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
-        if let value = self.end {
+        if let value = end {
             try sdkValidateDateTime("end", sdkWireString(value))
         }
     }
@@ -353,11 +353,11 @@ public struct DropletNetworks: Codable, Sendable {
     }
 }
 
-extension DropletNetworks {
-    public init(from decoder: Decoder) throws {
+public extension DropletNetworks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.v4 = try container.sdkDecodeIfPresent(.v4)
-        self.v6 = try container.sdkDecodeIfPresent(.v6)
+        v4 = try container.sdkDecodeIfPresent(.v4)
+        v6 = try container.sdkDecodeIfPresent(.v6)
     }
 }
 

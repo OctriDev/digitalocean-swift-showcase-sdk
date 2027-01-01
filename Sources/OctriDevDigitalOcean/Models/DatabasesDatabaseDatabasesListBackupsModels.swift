@@ -27,12 +27,12 @@ public struct DatabaseBackupsScheduledBackupTime: Codable, Sendable {
     }
 }
 
-extension DatabaseBackupsScheduledBackupTime {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseBackupsScheduledBackupTime {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backupHour = try container.sdkDecodeIfPresent(.backupHour)
-        self.backupMinute = try container.sdkDecodeIfPresent(.backupMinute)
-        self.backupIntervalHours = try container.sdkDecodeIfPresent(.backupIntervalHours)
+        backupHour = try container.sdkDecodeIfPresent(.backupHour)
+        backupMinute = try container.sdkDecodeIfPresent(.backupMinute)
+        backupIntervalHours = try container.sdkDecodeIfPresent(.backupIntervalHours)
     }
 }
 
@@ -62,11 +62,11 @@ public struct DatabaseBackups: Codable, Sendable, SdkResource {
     }
 }
 
-extension DatabaseBackups {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseBackups {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backups = try container.sdkDecodeRequired(.backups)
-        self.scheduledBackupTime = try container.sdkDecodeIfPresent(.scheduledBackupTime)
-        self.backupProgress = try container.sdkDecodeIfPresent(.backupProgress)
+        backups = try container.sdkDecodeRequired(.backups)
+        scheduledBackupTime = try container.sdkDecodeIfPresent(.scheduledBackupTime)
+        backupProgress = try container.sdkDecodeIfPresent(.backupProgress)
     }
 }

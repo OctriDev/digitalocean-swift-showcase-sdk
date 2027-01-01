@@ -103,31 +103,31 @@ public struct AppsDeployment: Codable, Sendable {
     }
 }
 
-extension AppsDeployment {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cause = try container.sdkDecodeIfPresent(.cause)
-        self.clonedFrom = try container.sdkDecodeIfPresent(.clonedFrom)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.jobs = try container.sdkDecodeIfPresent(.jobs)
-        self.functions = try container.sdkDecodeIfPresent(.functions)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-        self.phaseLastUpdatedAt = try container.sdkDecodeIfPresent(.phaseLastUpdatedAt)
-        self.progress = try container.sdkDecodeIfPresent(.progress)
-        self.services = try container.sdkDecodeIfPresent(.services)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-        self.staticSites = try container.sdkDecodeIfPresent(.staticSites)
-        self.tierSlug = try container.sdkDecodeIfPresent(.tierSlug)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.workers = try container.sdkDecodeIfPresent(.workers)
-        if let value = self.createdAt {
+        cause = try container.sdkDecodeIfPresent(.cause)
+        clonedFrom = try container.sdkDecodeIfPresent(.clonedFrom)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        id = try container.sdkDecodeIfPresent(.id)
+        jobs = try container.sdkDecodeIfPresent(.jobs)
+        functions = try container.sdkDecodeIfPresent(.functions)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        phaseLastUpdatedAt = try container.sdkDecodeIfPresent(.phaseLastUpdatedAt)
+        progress = try container.sdkDecodeIfPresent(.progress)
+        services = try container.sdkDecodeIfPresent(.services)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        staticSites = try container.sdkDecodeIfPresent(.staticSites)
+        tierSlug = try container.sdkDecodeIfPresent(.tierSlug)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        workers = try container.sdkDecodeIfPresent(.workers)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.phaseLastUpdatedAt {
+        if let value = phaseLastUpdatedAt {
             try sdkValidateDateTime("phase_last_updated_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -152,11 +152,11 @@ public struct AppsDeploymentStaticSite: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentStaticSite {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentStaticSite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
+        name = try container.sdkDecodeIfPresent(.name)
+        sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
     }
 }
 
@@ -221,21 +221,21 @@ public struct AppsDeploymentProgressStep: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentProgressStep {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentProgressStep {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.componentName = try container.sdkDecodeIfPresent(.componentName)
-        self.endedAt = try container.sdkDecodeIfPresent(.endedAt)
-        self.messageBase = try container.sdkDecodeIfPresent(.messageBase)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
-        if let value = self.endedAt {
+        componentName = try container.sdkDecodeIfPresent(.componentName)
+        endedAt = try container.sdkDecodeIfPresent(.endedAt)
+        messageBase = try container.sdkDecodeIfPresent(.messageBase)
+        name = try container.sdkDecodeIfPresent(.name)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        steps = try container.sdkDecodeIfPresent(.steps)
+        if let value = endedAt {
             try sdkValidateDateTime("ended_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }
@@ -265,12 +265,12 @@ public struct AppsDeploymentFunctions: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentFunctions {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentFunctions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
-        self.namespace = try container.sdkDecodeIfPresent(.namespace)
+        name = try container.sdkDecodeIfPresent(.name)
+        sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
+        namespace = try container.sdkDecodeIfPresent(.namespace)
     }
 }
 
@@ -293,11 +293,11 @@ public struct AppsDeploymentService: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentService {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentService {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
+        name = try container.sdkDecodeIfPresent(.name)
+        sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
     }
 }
 
@@ -351,16 +351,16 @@ public struct AppsDeploymentProgress: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentProgress {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorSteps = try container.sdkDecodeIfPresent(.errorSteps)
-        self.pendingSteps = try container.sdkDecodeIfPresent(.pendingSteps)
-        self.runningSteps = try container.sdkDecodeIfPresent(.runningSteps)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
-        self.successSteps = try container.sdkDecodeIfPresent(.successSteps)
-        self.summarySteps = try container.sdkDecodeIfPresent(.summarySteps)
-        self.totalSteps = try container.sdkDecodeIfPresent(.totalSteps)
+        errorSteps = try container.sdkDecodeIfPresent(.errorSteps)
+        pendingSteps = try container.sdkDecodeIfPresent(.pendingSteps)
+        runningSteps = try container.sdkDecodeIfPresent(.runningSteps)
+        steps = try container.sdkDecodeIfPresent(.steps)
+        successSteps = try container.sdkDecodeIfPresent(.successSteps)
+        summarySteps = try container.sdkDecodeIfPresent(.summarySteps)
+        totalSteps = try container.sdkDecodeIfPresent(.totalSteps)
     }
 }
 
@@ -383,11 +383,11 @@ public struct AppsDeploymentWorker: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentWorker {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentWorker {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
+        name = try container.sdkDecodeIfPresent(.name)
+        sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
     }
 }
 
@@ -410,11 +410,11 @@ public struct AppsDeploymentProgressStepReason: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentProgressStepReason {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentProgressStepReason {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -432,10 +432,10 @@ public struct AppsDeploymentResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppsDeploymentResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deployment = try container.sdkDecodeIfPresent(.deployment)
+        deployment = try container.sdkDecodeIfPresent(.deployment)
     }
 }
 
@@ -458,11 +458,11 @@ public struct AppsDeploymentJob: Codable, Sendable {
     }
 }
 
-extension AppsDeploymentJob {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeploymentJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
+        name = try container.sdkDecodeIfPresent(.name)
+        sourceCommitHash = try container.sdkDecodeIfPresent(.sourceCommitHash)
     }
 }
 

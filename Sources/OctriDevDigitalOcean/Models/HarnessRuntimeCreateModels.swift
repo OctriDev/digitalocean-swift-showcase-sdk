@@ -23,12 +23,12 @@ public struct CreateTemplateRequest: Codable, Sendable {
     }
 }
 
-extension CreateTemplateRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTemplateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.baseTemplate = try container.sdkDecodeRequired(.baseTemplate)
-        self.sourceOciRef = try container.sdkDecodeRequired(.sourceOciRef)
+        name = try container.sdkDecodeRequired(.name)
+        baseTemplate = try container.sdkDecodeRequired(.baseTemplate)
+        sourceOciRef = try container.sdkDecodeRequired(.sourceOciRef)
     }
 }
 
@@ -47,10 +47,10 @@ public struct CreateWebhookConfig: Codable, Sendable {
     }
 }
 
-extension CreateWebhookConfig {
-    public init(from decoder: Decoder) throws {
+public extension CreateWebhookConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
+        provider = try container.sdkDecodeIfPresent(.provider)
     }
 }
 
@@ -67,10 +67,10 @@ public struct CreateCheckpointRequest: Codable, Sendable {
     }
 }
 
-extension CreateCheckpointRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateCheckpointRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.label = try container.sdkDecodeIfPresent(.label)
+        label = try container.sdkDecodeIfPresent(.label)
     }
 }
 
@@ -92,10 +92,10 @@ public struct CreateCheckpointResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateCheckpointResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateCheckpointResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkpoint = try container.sdkDecodeIfPresent(.checkpoint)
+        checkpoint = try container.sdkDecodeIfPresent(.checkpoint)
     }
 }
 
@@ -118,11 +118,11 @@ public struct CreateCronConfig: Codable, Sendable {
     }
 }
 
-extension CreateCronConfig {
-    public init(from decoder: Decoder) throws {
+public extension CreateCronConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cronExpr = try container.sdkDecodeRequired(.cronExpr)
-        self.timezone = try container.sdkDecodeRequired(.timezone)
+        cronExpr = try container.sdkDecodeRequired(.cronExpr)
+        timezone = try container.sdkDecodeRequired(.timezone)
     }
 }
 
@@ -189,29 +189,29 @@ public struct CreateTriggerRequest: Codable, Sendable {
         self.boundSessionId = boundSessionId
         self.webhook = webhook
         self.cron = cron
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
+        try validateLength("name", self.name, min: 1, max: 64)
+        try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
         if let value = self.boundSessionId {
             try sdkValidateUuid("bound_session_id", value)
         }
     }
 }
 
-extension CreateTriggerRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTriggerRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kind = try container.sdkDecodeRequired(.kind)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sessionMode = try container.sdkDecodeRequired(.sessionMode)
-        self.promptTemplate = try container.sdkDecodeRequired(.promptTemplate)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.sessionTemplate = try container.sdkDecodeIfPresent(.sessionTemplate)
-        self.boundSessionId = try container.sdkDecodeIfPresent(.boundSessionId)
-        self.webhook = try container.sdkDecodeIfPresent(.webhook)
-        self.cron = try container.sdkDecodeIfPresent(.cron)
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
-        if let value = self.boundSessionId {
+        kind = try container.sdkDecodeRequired(.kind)
+        name = try container.sdkDecodeRequired(.name)
+        sessionMode = try container.sdkDecodeRequired(.sessionMode)
+        promptTemplate = try container.sdkDecodeRequired(.promptTemplate)
+        output = try container.sdkDecodeRequired(.output)
+        sessionTemplate = try container.sdkDecodeIfPresent(.sessionTemplate)
+        boundSessionId = try container.sdkDecodeIfPresent(.boundSessionId)
+        webhook = try container.sdkDecodeIfPresent(.webhook)
+        cron = try container.sdkDecodeIfPresent(.cron)
+        try validateLength("name", name, min: 1, max: 64)
+        try sdkValidatePattern("name", name, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
+        if let value = boundSessionId {
             try sdkValidateUuid("bound_session_id", value)
         }
     }
@@ -242,19 +242,19 @@ public struct CreateSessionConfigRequest: Codable, Sendable {
         self.name = name
         self.configId = configId
         self.resumeOnTopoff = resumeOnTopoff
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidateUuid("config_id", self.configId)
+        try validateLength("name", self.name, min: 1, max: 64)
+        try sdkValidateUuid("config_id", self.configId)
     }
 }
 
-extension CreateSessionConfigRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateSessionConfigRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.configId = try container.sdkDecodeRequired(.configId)
-        self.resumeOnTopoff = try container.sdkDecodeIfPresent(.resumeOnTopoff)
-            try validateLength("name", self.name, min: 1, max: 64)
-            try sdkValidateUuid("config_id", self.configId)
+        name = try container.sdkDecodeRequired(.name)
+        configId = try container.sdkDecodeRequired(.configId)
+        resumeOnTopoff = try container.sdkDecodeIfPresent(.resumeOnTopoff)
+        try validateLength("name", name, min: 1, max: 64)
+        try sdkValidateUuid("config_id", configId)
     }
 }
 
@@ -281,11 +281,11 @@ public struct CreateTriggerResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateTriggerResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateTriggerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.trigger = try container.sdkDecodeIfPresent(.trigger)
-        self.webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
+        trigger = try container.sdkDecodeIfPresent(.trigger)
+        webhookSecret = try container.sdkDecodeIfPresent(.webhookSecret)
     }
 }
 
@@ -302,9 +302,9 @@ public struct CreateTemplateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateTemplateResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateTemplateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.template = try container.sdkDecodeIfPresent(.template)
+        template = try container.sdkDecodeIfPresent(.template)
     }
 }

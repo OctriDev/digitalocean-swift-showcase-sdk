@@ -22,11 +22,11 @@ public struct ApiUpdateModelAPIKeyInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiUpdateModelAPIKeyInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateModelAPIKeyInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyUuid = try container.sdkDecodeIfPresent(.apiKeyUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        apiKeyUuid = try container.sdkDecodeIfPresent(.apiKeyUuid)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -44,9 +44,9 @@ public struct ApiUpdateModelAPIKeyOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiUpdateModelAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateModelAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }

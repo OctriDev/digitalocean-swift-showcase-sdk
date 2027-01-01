@@ -22,12 +22,12 @@ public struct AllDroplets: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllDroplets {
-    public init(from decoder: Decoder) throws {
+public extension AllDroplets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.droplets = try container.sdkDecodeIfPresent(.droplets)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        droplets = try container.sdkDecodeIfPresent(.droplets)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

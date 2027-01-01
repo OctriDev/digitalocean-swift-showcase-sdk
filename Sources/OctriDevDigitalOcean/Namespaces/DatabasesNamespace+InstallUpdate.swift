@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To start the installation of updates for a database cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/install_update`. A successful request will receive a 204 No Content status code with
     /// no body in response.
     @discardableResult
-    public func installUpdate(
+    func installUpdate(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesInstallUpdate(
+        try await DatabasesMethods.databasesInstallUpdate(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions

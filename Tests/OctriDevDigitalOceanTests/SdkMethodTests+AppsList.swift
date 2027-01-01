@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_list")
         let actual = try await client.apps.list(
-                    page: 1,
-                    perPage: 2,
-                    withProjects: true
-                )
+            page: 1,
+            perPage: 2,
+            withProjects: true
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_list", "401")
         await example.expectError(401) {
-        try await client.apps.list(
-                    page: 1,
-                    perPage: 2,
-                    withProjects: true
-                )
+            try await client.apps.list(
+                page: 1,
+                perPage: 2,
+                withProjects: true
+            )
         }
     }
 }

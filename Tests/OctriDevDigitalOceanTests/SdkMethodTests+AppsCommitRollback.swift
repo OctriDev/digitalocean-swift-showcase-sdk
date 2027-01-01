@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testAppsCommitRollback() async throws {
         let client = try mockClient()
         _ = try await client.apps.commitRollback(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
+        )
     }
 
     func testAppsCommitRollback401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_commit_rollback", "401")
         await example.expectError(401) {
-        try await client.apps.commitRollback(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
-                )
+            try await client.apps.commitRollback(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
+            )
         }
     }
 }

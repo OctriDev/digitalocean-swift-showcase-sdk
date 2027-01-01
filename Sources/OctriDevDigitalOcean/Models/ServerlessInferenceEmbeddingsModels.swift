@@ -9,7 +9,6 @@ public indirect enum EmbeddingsRequestInput: Sendable {
 }
 
 extension EmbeddingsRequestInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -75,13 +74,13 @@ public struct EmbeddingsRequest: Codable, Sendable {
     }
 }
 
-extension EmbeddingsRequest {
-    public init(from decoder: Decoder) throws {
+public extension EmbeddingsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.encodingFormat = try container.sdkDecodeIfPresent(.encodingFormat)
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        user = try container.sdkDecodeIfPresent(.user)
+        encodingFormat = try container.sdkDecodeIfPresent(.encodingFormat)
     }
 }
 
@@ -114,13 +113,13 @@ public struct EmbeddingsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension EmbeddingsResponse {
-    public init(from decoder: Decoder) throws {
+public extension EmbeddingsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.data = try container.sdkDecodeRequired(.data)
-        self.usage = try container.sdkDecodeRequired(.usage)
+        object = try container.sdkDecodeRequired(.object)
+        model = try container.sdkDecodeRequired(.model)
+        data = try container.sdkDecodeRequired(.data)
+        usage = try container.sdkDecodeRequired(.usage)
     }
 }
 
@@ -144,11 +143,11 @@ public struct EmbeddingsUsage: Codable, Sendable {
     }
 }
 
-extension EmbeddingsUsage {
-    public init(from decoder: Decoder) throws {
+public extension EmbeddingsUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.promptTokens = try container.sdkDecodeRequired(.promptTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        promptTokens = try container.sdkDecodeRequired(.promptTokens)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }
 

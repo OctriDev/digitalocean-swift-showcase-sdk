@@ -27,12 +27,12 @@ public struct AllDedicatedInferences: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllDedicatedInferences {
-    public init(from decoder: Decoder) throws {
+public extension AllDedicatedInferences {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dedicatedInferences = try container.sdkDecodeRequired(.dedicatedInferences)
-        self.links = try container.sdkDecodeRequired(.links)
-        self.meta = try container.sdkDecodeRequired(.meta)
+        dedicatedInferences = try container.sdkDecodeRequired(.dedicatedInferences)
+        links = try container.sdkDecodeRequired(.links)
+        meta = try container.sdkDecodeRequired(.meta)
     }
 }
 
@@ -49,10 +49,10 @@ public struct AllDedicatedInferencesLinks: Codable, Sendable {
     }
 }
 
-extension AllDedicatedInferencesLinks {
-    public init(from decoder: Decoder) throws {
+public extension AllDedicatedInferencesLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
+        pages = try container.sdkDecodeIfPresent(.pages)
     }
 }
 
@@ -70,10 +70,10 @@ public struct AllDedicatedInferencesMeta: Codable, Sendable {
     }
 }
 
-extension AllDedicatedInferencesMeta {
-    public init(from decoder: Decoder) throws {
+public extension AllDedicatedInferencesMeta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeRequired(.total)
+        total = try container.sdkDecodeRequired(.total)
     }
 }
 

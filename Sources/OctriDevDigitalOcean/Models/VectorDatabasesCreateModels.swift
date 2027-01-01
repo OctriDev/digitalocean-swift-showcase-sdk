@@ -43,14 +43,14 @@ public struct VectordbCreateVectorDBRequest: Codable, Sendable {
     }
 }
 
-extension VectordbCreateVectorDBRequest {
-    public init(from decoder: Decoder) throws {
+public extension VectordbCreateVectorDBRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -68,9 +68,9 @@ public struct VectordbCreateVectorDBResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension VectordbCreateVectorDBResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbCreateVectorDBResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vectorDb = try container.sdkDecodeIfPresent(.vectorDb)
+        vectorDb = try container.sdkDecodeIfPresent(.vectorDb)
     }
 }

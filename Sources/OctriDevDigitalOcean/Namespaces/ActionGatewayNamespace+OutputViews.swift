@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayNamespace {
+public extension ActionGatewayNamespace {
     /// An output view is a named projection of one tool version's output: tool calls that use it return only the listed
     /// fields, and its `output_schema` describes the result. The view is bound to the tool version your catalog
     /// currently releases. Returns 409 when your team already has a view with this name on the tool version, and 429
     /// when your team already has the maximum of 20 views on it.
-    public func outputViewsCreate(
+    func outputViewsCreate(
         name: String,
         fields: [String],
         tool: String? = nil,
@@ -20,7 +20,7 @@ extension ActionGatewayNamespace {
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OutputViewResponse {
-        return try await ActionGatewayMethods.outputViewsCreate(
+        try await ActionGatewayMethods.outputViewsCreate(
             config: config,
             name: name,
             fields: fields,
@@ -33,14 +33,14 @@ extension ActionGatewayNamespace {
 
     /// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
     /// Cursor-paged with `page_size` and `page_token`; no total is reported.
-    public func outputViewsList(
+    func outputViewsList(
         tool: String? = nil,
         toolId: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListOutputViewsResponse {
-        return try await ActionGatewayMethods.outputViewsList(
+        try await ActionGatewayMethods.outputViewsList(
             config: config,
             tool: tool,
             toolId: toolId,
@@ -52,14 +52,14 @@ extension ActionGatewayNamespace {
 
     /// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
     /// Cursor-paged with `page_size` and `page_token`; no total is reported.
-    public func outputViewsListPaginated(
+    func outputViewsListPaginated(
         tool: String? = nil,
         toolId: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<OutputView, Swift.Error> {
-        return ActionGatewayMethods.outputViewsListPaginated(
+        ActionGatewayMethods.outputViewsListPaginated(
             config: config,
             tool: tool,
             toolId: toolId,
@@ -72,7 +72,7 @@ extension ActionGatewayNamespace {
     /// Validates a projection exactly as create does and returns the view it would produce, including `output_schema`,
     /// without storing anything. name and description are optional here; name uniqueness and the per-tool-version limit
     /// are not checked.
-    public func outputViewsValidate(
+    func outputViewsValidate(
         fields: [String],
         tool: String? = nil,
         toolId: String? = nil,
@@ -80,7 +80,7 @@ extension ActionGatewayNamespace {
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> OutputViewResponse {
-        return try await ActionGatewayMethods.outputViewsValidate(
+        try await ActionGatewayMethods.outputViewsValidate(
             config: config,
             fields: fields,
             tool: tool,
@@ -93,11 +93,11 @@ extension ActionGatewayNamespace {
 
     /// Returns one of your team's views, or a published view on a tool version your catalog exposes. Returns 404 when
     /// the view does not exist, was deleted, or belongs to another team.
-    public func outputViewsGet(
+    func outputViewsGet(
         viewId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OutputViewResponse {
-        return try await ActionGatewayMethods.outputViewsGet(
+        try await ActionGatewayMethods.outputViewsGet(
             config: config,
             viewId: viewId,
             requestOptions: requestOptions
@@ -106,11 +106,11 @@ extension ActionGatewayNamespace {
 
     /// Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer be used. Published
     /// views cannot be deleted. Returns 404 when the view does not exist, is already deleted, or is not your team's.
-    public func outputViewsDelete(
+    func outputViewsDelete(
         viewId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> OutputViewResponse {
-        return try await ActionGatewayMethods.outputViewsDelete(
+        try await ActionGatewayMethods.outputViewsDelete(
             config: config,
             viewId: viewId,
             requestOptions: requestOptions

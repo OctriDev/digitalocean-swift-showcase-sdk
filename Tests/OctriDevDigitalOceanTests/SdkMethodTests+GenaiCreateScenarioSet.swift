@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_scenario_set")
         let actual = try await client.agentPlatformApi.genaiCreateScenarioSet(
-                    fileUploadScenarioSet: example.argument("fileUploadScenarioSet"),
-                    name: "support-agent-scenarios",
-                    scenarios: example.argument("scenarios")
-                )
+            fileUploadScenarioSet: example.argument("fileUploadScenarioSet"),
+            name: "support-agent-scenarios",
+            scenarios: example.argument("scenarios")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_scenario_set", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateScenarioSet(
-                    fileUploadScenarioSet: example.argument("fileUploadScenarioSet"),
-                    name: "support-agent-scenarios",
-                    scenarios: example.argument("scenarios")
-                )
+            try await client.agentPlatformApi.genaiCreateScenarioSet(
+                fileUploadScenarioSet: example.argument("fileUploadScenarioSet"),
+                name: "support-agent-scenarios",
+                scenarios: example.argument("scenarios")
+            )
         }
     }
 }

@@ -25,7 +25,7 @@ public final class DatabasesNamespace: Sendable {
         tagName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseClusters {
-        return try await DatabasesMethods.databasesListClusters(
+        try await DatabasesMethods.databasesListClusters(
             config: config,
             tagName: tagName,
             requestOptions: requestOptions
@@ -58,7 +58,7 @@ public final class DatabasesNamespace: Sendable {
         options: DatabasesMethods.DatabasesCreateClusterOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseClusterResponse {
-        return try await DatabasesMethods.databasesCreateCluster(
+        try await DatabasesMethods.databasesCreateCluster(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -76,7 +76,7 @@ public final class DatabasesNamespace: Sendable {
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseClusterResponse {
-        return try await DatabasesMethods.databasesGetCluster(
+        try await DatabasesMethods.databasesGetCluster(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class DatabasesNamespace: Sendable {
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDestroyCluster(
+        try await DatabasesMethods.databasesDestroyCluster(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions

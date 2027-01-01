@@ -53,21 +53,21 @@ public struct ApiCustomEvaluationMetricConfig: Codable, Sendable {
     }
 }
 
-extension ApiCustomEvaluationMetricConfig {
-    public init(from decoder: Decoder) throws {
+public extension ApiCustomEvaluationMetricConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.requiresGroundTruth = try container.sdkDecodeIfPresent(.requiresGroundTruth)
-        self.scoringPrompt = try container.sdkDecodeIfPresent(.scoringPrompt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        requiresGroundTruth = try container.sdkDecodeIfPresent(.requiresGroundTruth)
+        scoringPrompt = try container.sdkDecodeIfPresent(.scoringPrompt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -224,36 +224,36 @@ public struct ApiCustomModel: Codable, Sendable {
     }
 }
 
-extension ApiCustomModel {
-    public init(from decoder: Decoder) throws {
+public extension ApiCustomModel {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.activeDeployments = try container.sdkDecodeIfPresent(.activeDeployments)
-        self.architecture = try container.sdkDecodeIfPresent(.architecture)
-        self.configJson = try container.sdkDecodeIfPresent(.configJson)
-        self.contextLength = try container.sdkDecodeIfPresent(.contextLength)
-        self.costEstimatePerMonth = try container.sdkDecodeIfPresent(.costEstimatePerMonth)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.fileCount = try container.sdkDecodeIfPresent(.fileCount)
-        self.inputModalities = try container.sdkDecodeIfPresent(.inputModalities)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.sourceRef = try container.sdkDecodeIfPresent(.sourceRef)
-        self.sourceType = try container.sdkDecodeIfPresent(.sourceType)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.storageRegion = try container.sdkDecodeIfPresent(.storageRegion)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.totalSizeBytes = try container.sdkDecodeIfPresent(.totalSizeBytes)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        activeDeployments = try container.sdkDecodeIfPresent(.activeDeployments)
+        architecture = try container.sdkDecodeIfPresent(.architecture)
+        configJson = try container.sdkDecodeIfPresent(.configJson)
+        contextLength = try container.sdkDecodeIfPresent(.contextLength)
+        costEstimatePerMonth = try container.sdkDecodeIfPresent(.costEstimatePerMonth)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        fileCount = try container.sdkDecodeIfPresent(.fileCount)
+        inputModalities = try container.sdkDecodeIfPresent(.inputModalities)
+        license = try container.sdkDecodeIfPresent(.license)
+        name = try container.sdkDecodeIfPresent(.name)
+        outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        sourceRef = try container.sdkDecodeIfPresent(.sourceRef)
+        sourceType = try container.sdkDecodeIfPresent(.sourceType)
+        status = try container.sdkDecodeIfPresent(.status)
+        storageRegion = try container.sdkDecodeIfPresent(.storageRegion)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        totalSizeBytes = try container.sdkDecodeIfPresent(.totalSizeBytes)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -345,27 +345,27 @@ public struct ApiCustomModelImportJob: Codable, Sendable {
     }
 }
 
-extension ApiCustomModelImportJob {
-    public init(from decoder: Decoder) throws {
+public extension ApiCustomModelImportJob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bytesDone = try container.sdkDecodeIfPresent(.bytesDone)
-        self.bytesTotal = try container.sdkDecodeIfPresent(.bytesTotal)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        self.errorStep = try container.sdkDecodeIfPresent(.errorStep)
-        self.filesDone = try container.sdkDecodeIfPresent(.filesDone)
-        self.filesTotal = try container.sdkDecodeIfPresent(.filesTotal)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.completedAt {
+        bytesDone = try container.sdkDecodeIfPresent(.bytesDone)
+        bytesTotal = try container.sdkDecodeIfPresent(.bytesTotal)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        errorStep = try container.sdkDecodeIfPresent(.errorStep)
+        filesDone = try container.sdkDecodeIfPresent(.filesDone)
+        filesTotal = try container.sdkDecodeIfPresent(.filesTotal)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }

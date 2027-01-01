@@ -29,12 +29,12 @@ public struct ApiCodeSnippets: Codable, Sendable {
     }
 }
 
-extension ApiCodeSnippets {
-    public init(from decoder: Decoder) throws {
+public extension ApiCodeSnippets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.curl = try container.sdkDecodeIfPresent(.curl)
-        self.javascript = try container.sdkDecodeIfPresent(.javascript)
-        self.python = try container.sdkDecodeIfPresent(.python)
-        self.sdk = try container.sdkDecodeIfPresent(.sdk)
+        curl = try container.sdkDecodeIfPresent(.curl)
+        javascript = try container.sdkDecodeIfPresent(.javascript)
+        python = try container.sdkDecodeIfPresent(.python)
+        sdk = try container.sdkDecodeIfPresent(.sdk)
     }
 }

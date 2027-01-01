@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To show information about an existing database cluster, send a GET request to `/v2/databases/$DATABASE_ID`. The
     /// response will be a JSON object with a database key. This will be set to an object containing the standard
     /// database cluster attributes. The embedded `connection` and `private_connection` objects will contain the
@@ -18,7 +18,7 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetCluster(
+    static func databasesGetCluster(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -37,7 +37,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesDestroyCluster(
+    static func databasesDestroyCluster(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -67,7 +67,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

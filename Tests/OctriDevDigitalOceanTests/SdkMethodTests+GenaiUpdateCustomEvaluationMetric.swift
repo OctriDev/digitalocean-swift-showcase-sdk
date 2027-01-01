@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_custom_evaluation_metric")
         let actual = try await client.agentPlatformApi.genaiUpdateCustomEvaluationMetric(
-                    metricUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    config: example.argument("config"),
-                    description: "example string",
-                    metricName: "\"My domain tone metric\"",
-                    metricUuid2: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            metricUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            config: example.argument("config"),
+            description: "example string",
+            metricName: "\"My domain tone metric\"",
+            metricUuid2: "\"12345678-1234-1234-1234-123456789012\""
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_custom_evaluation_metric", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateCustomEvaluationMetric(
-                    metricUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    config: example.argument("config"),
-                    description: "example string",
-                    metricName: "\"My domain tone metric\"",
-                    metricUuid2: "\"12345678-1234-1234-1234-123456789012\""
-                )
+            try await client.agentPlatformApi.genaiUpdateCustomEvaluationMetric(
+                metricUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                config: example.argument("config"),
+                description: "example string",
+                metricName: "\"My domain tone metric\"",
+                metricUuid2: "\"12345678-1234-1234-1234-123456789012\""
+            )
         }
     }
 }

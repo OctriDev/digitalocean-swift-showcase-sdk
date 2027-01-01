@@ -23,11 +23,11 @@ public struct ApiMoveAgentsToWorkspaceInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiMoveAgentsToWorkspaceInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiMoveAgentsToWorkspaceInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentUuids = try container.sdkDecodeIfPresent(.agentUuids)
-        self.workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
+        agentUuids = try container.sdkDecodeIfPresent(.agentUuids)
+        workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
     }
 }
 
@@ -44,9 +44,9 @@ public struct ApiMoveAgentsToWorkspaceOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiMoveAgentsToWorkspaceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiMoveAgentsToWorkspaceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspace = try container.sdkDecodeIfPresent(.workspace)
+        workspace = try container.sdkDecodeIfPresent(.workspace)
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To retrieve the status of the most recent online migration, send a GET request to
     /// `/v2/databases/$DATABASE_ID/online-migration`.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetMigrationStatus(
+    static func databasesGetMigrationStatus(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -25,7 +25,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/online-migration"
+                "/online-migration",
             ].joined(),
             config: config,
             decoder: .json,
@@ -36,7 +36,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -57,7 +57,7 @@ extension DatabasesMethods {
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - disableSsl: Enables SSL encryption when connecting to the source database.
     ///   - ignoreDbs: List of databases that should be ignored during migration.
-    public static func databasesUpdateOnlineMigration(
+    static func databasesUpdateOnlineMigration(
         config: ClientConfig,
         databaseClusterUuid: String,
         source: SourceDatabaseSource,
@@ -78,7 +78,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/online-migration"
+                "/online-migration",
             ].joined(),
             config: config,
             body: requestBody,
@@ -90,7 +90,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -104,8 +104,8 @@ struct DatabasesUpdateOnlineMigrationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.source, forKey: SdkCodingKey("source"))
-        try keyedContainer.encodeIfPresent(self.disableSsl, forKey: SdkCodingKey("disable_ssl"))
-        try keyedContainer.encodeIfPresent(self.ignoreDbs, forKey: SdkCodingKey("ignore_dbs"))
+        try keyedContainer.encode(source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(disableSsl, forKey: SdkCodingKey("disable_ssl"))
+        try keyedContainer.encodeIfPresent(ignoreDbs, forKey: SdkCodingKey("ignore_dbs"))
     }
 }

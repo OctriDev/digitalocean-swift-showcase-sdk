@@ -20,7 +20,7 @@ public final class BatchInferenceNamespace: Sendable {
         fileName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchFileCreateResponse {
-        return try await BatchInferenceMethods.inferenceCreateBatchFile(
+        try await BatchInferenceMethods.inferenceCreateBatchFile(
             config: config,
             fileName: fileName,
             requestOptions: requestOptions
@@ -44,7 +44,7 @@ public final class BatchInferenceNamespace: Sendable {
         body: Data,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BatchInferenceMethods.inferenceUploadBatchFile(
+        try await BatchInferenceMethods.inferenceUploadBatchFile(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -64,7 +64,7 @@ public final class BatchInferenceNamespace: Sendable {
         metadata: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Batch {
-        return try await BatchInferenceMethods.inferenceCreateBatch(
+        try await BatchInferenceMethods.inferenceCreateBatch(
             config: config,
             fileId: fileId,
             provider: provider,
@@ -84,7 +84,7 @@ public final class BatchInferenceNamespace: Sendable {
         status: InferenceListBatchesStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchListResponse {
-        return try await BatchInferenceMethods.inferenceListBatches(
+        try await BatchInferenceMethods.inferenceListBatches(
             config: config,
             after: after,
             limit: limit,
@@ -101,7 +101,7 @@ public final class BatchInferenceNamespace: Sendable {
         status: InferenceListBatchesStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Batch, Swift.Error> {
-        return BatchInferenceMethods.inferenceListBatchesPaginated(
+        BatchInferenceMethods.inferenceListBatchesPaginated(
             config: config,
             after: after,
             limit: limit,
@@ -113,7 +113,7 @@ public final class BatchInferenceNamespace: Sendable {
     /// Returns the current state of a batch job. Poll until `status` reaches a terminal value (`completed`, `failed`,
     /// `expired`, or `cancelled`).
     public func inferenceGetBatch(batchId: String, requestOptions: RequestOptions? = nil) async throws -> Batch {
-        return try await BatchInferenceMethods.inferenceGetBatch(
+        try await BatchInferenceMethods.inferenceGetBatch(
             config: config,
             batchId: batchId,
             requestOptions: requestOptions
@@ -129,7 +129,7 @@ public final class BatchInferenceNamespace: Sendable {
         batchId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> BatchResultsResponse {
-        return try await BatchInferenceMethods.inferenceGetBatchResults(
+        try await BatchInferenceMethods.inferenceGetBatchResults(
             config: config,
             batchId: batchId,
             requestOptions: requestOptions
@@ -142,7 +142,7 @@ public final class BatchInferenceNamespace: Sendable {
     /// been submitted to the upstream provider — there is nothing to cancel until the provider batch id is assigned.
     /// Partial results produced before cancellation remain available via `GET /v1/batches/{batch_id}/results`.
     public func inferenceCancelBatch(batchId: String, requestOptions: RequestOptions? = nil) async throws -> Batch {
-        return try await BatchInferenceMethods.inferenceCancelBatch(
+        try await BatchInferenceMethods.inferenceCancelBatch(
             config: config,
             batchId: batchId,
             requestOptions: requestOptions

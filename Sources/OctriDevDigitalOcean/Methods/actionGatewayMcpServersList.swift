@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns every MCP server your team has registered, sorted by `serverRef`.
-    public static func mcpServersList(
+    static func mcpServersList(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListMcpServersResponse {
@@ -30,7 +30,7 @@ extension ActionGatewayMethods {
     /// - Parameters:
     ///   - serverRef: Server identifier (`serverRef`) of one of your team's MCP
     ///     servers.
-    public static func mcpServersGet(
+    static func mcpServersGet(
         config: ClientConfig,
         serverRef: String,
         requestOptions: RequestOptions? = nil
@@ -47,7 +47,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -66,13 +66,13 @@ extension ActionGatewayMethods {
     ///     servers.
     ///   - description: Replaces the stored description; empty clears it. At most
     ///     1024 characters.
-    public static func mcpServersPatch(
+    static func mcpServersPatch(
         config: ClientConfig,
         serverRef: String,
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> McpServerResponse {
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 1024)
         }
 
@@ -92,7 +92,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -104,6 +104,6 @@ struct McpServersPatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
     }
 }

@@ -20,7 +20,7 @@ public final class VpcPeeringsNamespace: Sendable {
         region: RegionSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcPeerings {
-        return try await VpcPeeringsMethods.vpcPeeringsList(
+        try await VpcPeeringsMethods.vpcPeeringsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -37,7 +37,7 @@ public final class VpcPeeringsNamespace: Sendable {
         vpcIds: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> ProvisioningVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsCreate(
+        try await VpcPeeringsMethods.vpcPeeringsCreate(
             config: config,
             name: name,
             vpcIds: vpcIds,
@@ -47,7 +47,7 @@ public final class VpcPeeringsNamespace: Sendable {
 
     /// To show information about an existing VPC Peering, send a GET request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
     public func get(vpcPeeringId: String, requestOptions: RequestOptions? = nil) async throws -> ActiveVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsGet(
+        try await VpcPeeringsMethods.vpcPeeringsGet(
             config: config,
             vpcPeeringId: vpcPeeringId,
             requestOptions: requestOptions
@@ -61,7 +61,7 @@ public final class VpcPeeringsNamespace: Sendable {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ActiveVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsPatch(
+        try await VpcPeeringsMethods.vpcPeeringsPatch(
             config: config,
             vpcPeeringId: vpcPeeringId,
             name: name,
@@ -71,7 +71,7 @@ public final class VpcPeeringsNamespace: Sendable {
 
     /// To delete a VPC peering, send a DELETE request to `/v2/vpc_peerings/$VPC_PEERING_ID`.
     public func delete(vpcPeeringId: String, requestOptions: RequestOptions? = nil) async throws -> DeletingVpcPeering {
-        return try await VpcPeeringsMethods.vpcPeeringsDelete(
+        try await VpcPeeringsMethods.vpcPeeringsDelete(
             config: config,
             vpcPeeringId: vpcPeeringId,
             requestOptions: requestOptions

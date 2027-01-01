@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MicroVmsPublicPreviewMethods {
+public extension MicroVmsPublicPreviewMethods {
     /// To delete a checkpoint, send a DELETE request to `/v2/microvms/checkpoints/{checkpoint_id}`. You can no longer
     /// create MicroVMs from a deleted checkpoint. The request returns HTTP 400 while the checkpoint is still being
     /// captured. A successful request returns a `204 No Content` status code.
     ///
     /// - Parameters:
     ///   - checkpointId: The unique ID of the checkpoint.
-    public static func microvmCheckpointsDelete(
+    static func microvmCheckpointsDelete(
         config: ClientConfig,
         checkpointId: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -46,7 +46,7 @@ extension MicroVmsPublicPreviewMethods {
     ///
     /// - Parameters:
     ///   - microvmId: The unique ID of the MicroVM.
-    public static func microvmsGet(
+    static func microvmsGet(
         config: ClientConfig,
         microvmId: String,
         requestOptions: RequestOptions? = nil
@@ -65,7 +65,7 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,7 +76,7 @@ extension MicroVmsPublicPreviewMethods {
     ///
     /// - Parameters:
     ///   - microvmId: The unique ID of the MicroVM.
-    public static func microvmsDelete(
+    static func microvmsDelete(
         config: ClientConfig,
         microvmId: String,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,7 @@ extension MicroVmsPublicPreviewMethods {
                 "404": MicrovmError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

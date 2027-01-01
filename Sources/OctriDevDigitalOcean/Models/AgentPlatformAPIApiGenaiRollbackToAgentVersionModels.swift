@@ -49,15 +49,15 @@ public struct ApiAuditHeader: Codable, Sendable {
     }
 }
 
-extension ApiAuditHeader {
-    public init(from decoder: Decoder) throws {
+public extension ApiAuditHeader {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.actorId = try container.sdkDecodeIfPresent(.actorId)
-        self.actorIp = try container.sdkDecodeIfPresent(.actorIp)
-        self.actorUuid = try container.sdkDecodeIfPresent(.actorUuid)
-        self.contextUrn = try container.sdkDecodeIfPresent(.contextUrn)
-        self.originApplication = try container.sdkDecodeIfPresent(.originApplication)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.userUuid = try container.sdkDecodeIfPresent(.userUuid)
+        actorId = try container.sdkDecodeIfPresent(.actorId)
+        actorIp = try container.sdkDecodeIfPresent(.actorIp)
+        actorUuid = try container.sdkDecodeIfPresent(.actorUuid)
+        contextUrn = try container.sdkDecodeIfPresent(.contextUrn)
+        originApplication = try container.sdkDecodeIfPresent(.originApplication)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        userUuid = try container.sdkDecodeIfPresent(.userUuid)
     }
 }

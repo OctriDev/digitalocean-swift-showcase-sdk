@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvmCheckpoints_create")
         let actual = try await client.microVmsPublicPreview.microvmCheckpointsCreate(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
-                    name: "example-checkpoint"
-                )
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+            name: "example-checkpoint"
+        )
         try example.expect(actual)
     }
 
@@ -20,27 +20,27 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("microvmCheckpoints_create", "400")
         await example.expectError(400) {
-        try await client.microVmsPublicPreview.microvmCheckpointsCreate(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
-                    name: "example-checkpoint"
-                )
+            try await client.microVmsPublicPreview.microvmCheckpointsCreate(
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+                name: "example-checkpoint"
+            )
         }
     }
 
     func testMicrovmCheckpointsDelete() async throws {
         let client = try mockClient()
         _ = try await client.microVmsPublicPreview.microvmCheckpointsDelete(
-                    checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
-                )
+            checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
+        )
     }
 
     func testMicrovmCheckpointsDelete400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("microvmCheckpoints_delete", "400")
         await example.expectError(400) {
-        try await client.microVmsPublicPreview.microvmCheckpointsDelete(
-                    checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
-                )
+            try await client.microVmsPublicPreview.microvmCheckpointsDelete(
+                checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
+            )
         }
     }
 
@@ -48,8 +48,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvmCheckpoints_get")
         let actual = try await client.microVmsPublicPreview.microvmCheckpointsGet(
-                    checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
-                )
+            checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
+        )
         try example.expect(actual)
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("microvmCheckpoints_get", "401")
         await example.expectError(401) {
-        try await client.microVmsPublicPreview.microvmCheckpointsGet(
-                    checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
-                )
+            try await client.microVmsPublicPreview.microvmCheckpointsGet(
+                checkpointId: "01a0ed98-0a74-75dd-a625-e4856adbc298"
+            )
         }
     }
 
@@ -67,10 +67,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvmCheckpoints_list")
         let actual = try await client.microVmsPublicPreview.microvmCheckpointsList(
-                    page: 1,
-                    perPage: 25,
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            page: 1,
+            perPage: 25,
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+        )
         try example.expect(actual)
     }
 
@@ -78,11 +78,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("microvmCheckpoints_list", "401")
         await example.expectError(401) {
-        try await client.microVmsPublicPreview.microvmCheckpointsList(
-                    page: 1,
-                    perPage: 25,
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            try await client.microVmsPublicPreview.microvmCheckpointsList(
+                page: 1,
+                perPage: 25,
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+            )
         }
     }
 
@@ -90,22 +90,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvms_create")
         let actual = try await client.microVmsPublicPreview.microvmsCreate(
-                    options: MicroVmsPublicPreviewMethods.MicrovmsCreateOptions(
-                        name: "example-microvm",
-                        source: example.argument("source"),
-                        region: "mkc1",
-                        size: example.argument("size"),
-                        networking: example.argument("networking"),
-                        vpcUuid: example.argument("networking"),
-                        autoPause: example.argument("autoPause"),
-                        autoResume: example.argument("networking"),
-                        httpPort: 80,
-                        httpProtocol: example.argument("httpProtocol"),
-                        ports: example.argument("networking"),
-                        environment: example.argument("networking"),
-                        tags: ["example"]
-                    )
-                )
+            options: MicroVmsPublicPreviewMethods.MicrovmsCreateOptions(
+                name: "example-microvm",
+                source: example.argument("source"),
+                region: "mkc1",
+                size: example.argument("size"),
+                networking: example.argument("networking"),
+                vpcUuid: example.argument("networking"),
+                autoPause: example.argument("autoPause"),
+                autoResume: example.argument("networking"),
+                httpPort: 80,
+                httpProtocol: example.argument("httpProtocol"),
+                ports: example.argument("networking"),
+                environment: example.argument("networking"),
+                tags: ["example"]
+            )
+        )
         try example.expect(actual)
     }
 
@@ -113,40 +113,40 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("microvms_create", "400")
         await example.expectError(400) {
-        try await client.microVmsPublicPreview.microvmsCreate(
-                    options: MicroVmsPublicPreviewMethods.MicrovmsCreateOptions(
-                        name: "example-microvm",
-                        source: example.argument("source"),
-                        region: "mkc1",
-                        size: example.argument("size"),
-                        networking: example.argument("networking"),
-                        vpcUuid: example.argument("networking"),
-                        autoPause: example.argument("autoPause"),
-                        autoResume: example.argument("networking"),
-                        httpPort: 80,
-                        httpProtocol: example.argument("httpProtocol"),
-                        ports: example.argument("networking"),
-                        environment: example.argument("networking"),
-                        tags: ["example"]
-                    )
+            try await client.microVmsPublicPreview.microvmsCreate(
+                options: MicroVmsPublicPreviewMethods.MicrovmsCreateOptions(
+                    name: "example-microvm",
+                    source: example.argument("source"),
+                    region: "mkc1",
+                    size: example.argument("size"),
+                    networking: example.argument("networking"),
+                    vpcUuid: example.argument("networking"),
+                    autoPause: example.argument("autoPause"),
+                    autoResume: example.argument("networking"),
+                    httpPort: 80,
+                    httpProtocol: example.argument("httpProtocol"),
+                    ports: example.argument("networking"),
+                    environment: example.argument("networking"),
+                    tags: ["example"]
                 )
+            )
         }
     }
 
     func testMicrovmsDelete() async throws {
         let client = try mockClient()
         _ = try await client.microVmsPublicPreview.microvmsDelete(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+        )
     }
 
     func testMicrovmsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("microvms_delete", "401")
         await example.expectError(401) {
-        try await client.microVmsPublicPreview.microvmsDelete(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            try await client.microVmsPublicPreview.microvmsDelete(
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+            )
         }
     }
 
@@ -154,8 +154,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvms_get")
         let actual = try await client.microVmsPublicPreview.microvmsGet(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+        )
         try example.expect(actual)
     }
 
@@ -163,9 +163,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("microvms_get", "401")
         await example.expectError(401) {
-        try await client.microVmsPublicPreview.microvmsGet(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            try await client.microVmsPublicPreview.microvmsGet(
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+            )
         }
     }
 
@@ -173,10 +173,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvms_get_console")
         let actual = try await client.microVmsPublicPreview.microvmsGetConsole(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
-                    rows: 24,
-                    cols: 80
-                )
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+            rows: 24,
+            cols: 80
+        )
         try example.expect(actual)
     }
 
@@ -184,11 +184,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("microvms_get_console", "401")
         await example.expectError(401) {
-        try await client.microVmsPublicPreview.microvmsGetConsole(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
-                    rows: 24,
-                    cols: 80
-                )
+            try await client.microVmsPublicPreview.microvmsGetConsole(
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+                rows: 24,
+                cols: 80
+            )
         }
     }
 
@@ -203,7 +203,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("microvms_get_options", "401")
         await example.expectError(401) {
-        try await client.microVmsPublicPreview.microvmsGetOptions()
+            try await client.microVmsPublicPreview.microvmsGetOptions()
         }
     }
 
@@ -211,12 +211,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvms_list")
         let actual = try await client.microVmsPublicPreview.microvmsList(
-                    page: 1,
-                    perPage: 25,
-                    region: "mkc1",
-                    name: "example-microvm",
-                    tagName: "example"
-                )
+            page: 1,
+            perPage: 25,
+            region: "mkc1",
+            name: "example-microvm",
+            tagName: "example"
+        )
         try example.expect(actual)
     }
 
@@ -224,13 +224,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("microvms_list", "401")
         await example.expectError(401) {
-        try await client.microVmsPublicPreview.microvmsList(
-                    page: 1,
-                    perPage: 25,
-                    region: "mkc1",
-                    name: "example-microvm",
-                    tagName: "example"
-                )
+            try await client.microVmsPublicPreview.microvmsList(
+                page: 1,
+                perPage: 25,
+                region: "mkc1",
+                name: "example-microvm",
+                tagName: "example"
+            )
         }
     }
 
@@ -238,8 +238,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvms_post_pause")
         let actual = try await client.microVmsPublicPreview.microvmsPostPause(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+        )
         try example.expect(actual)
     }
 
@@ -247,9 +247,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("microvms_post_pause", "400")
         await example.expectError(400) {
-        try await client.microVmsPublicPreview.microvmsPostPause(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            try await client.microVmsPublicPreview.microvmsPostPause(
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+            )
         }
     }
 
@@ -257,8 +257,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvms_post_resume")
         let actual = try await client.microVmsPublicPreview.microvmsPostResume(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+        )
         try example.expect(actual)
     }
 
@@ -266,9 +266,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("microvms_post_resume", "400")
         await example.expectError(400) {
-        try await client.microVmsPublicPreview.microvmsPostResume(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
-                )
+            try await client.microVmsPublicPreview.microvmsPostResume(
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
+            )
         }
     }
 
@@ -276,10 +276,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("microvms_run_command")
         let actual = try await client.microVmsPublicPreview.microvmsRunCommand(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
-                    argv: ["nginx", "-v"],
-                    cwd: example.argument("cwd")
-                )
+            microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+            argv: ["nginx", "-v"],
+            cwd: example.argument("cwd")
+        )
         try example.expect(actual)
     }
 
@@ -287,11 +287,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("microvms_run_command", "400")
         await example.expectError(400) {
-        try await client.microVmsPublicPreview.microvmsRunCommand(
-                    microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
-                    argv: ["nginx", "-v"],
-                    cwd: example.argument("cwd")
-                )
+            try await client.microVmsPublicPreview.microvmsRunCommand(
+                microvmId: "01a0ef1a-d873-793d-ae6a-5dd6239be62a",
+                argv: ["nginx", "-v"],
+                cwd: example.argument("cwd")
+            )
         }
     }
 }

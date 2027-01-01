@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Validates an environment spec's tool-permission policy against the capabilities of the agent selected by its
     /// template, without creating a session. Send the YAML environment spec and review the per-rule verdicts; `ok` is
     /// false when a strict rule is unsupported or unverified. Use this preflight to check whether CreateSession would
@@ -29,7 +29,7 @@ extension HarnessRuntimeMethods {
     ///     version key (the endpoint owns the contract); required, with kind and spec,
     ///     when authoring the legacy format.
     ///   - kind: Must be "Agent".
-    public static func harnessValidateSessionPolicy(
+    static func harnessValidateSessionPolicy(
         config: ClientConfig,
         apiVersion: AgentManifestApiVersion? = nil,
         kind: AgentManifestKind? = nil,
@@ -59,7 +59,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -69,7 +69,7 @@ extension HarnessRuntimeMethods {
     /// is the single source of truth shared with create-time validation and the default-size fallback, so every `slug`
     /// returned here is accepted by CreateSession as spec.sandbox.sizeSlug. Sizes are returned smallest-to-largest.
     /// Static and safe to cache; independent of team/session; no pagination.
-    public static func harnessListSessionSandboxSizes(
+    static func harnessListSessionSandboxSizes(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SandboxSizesResponse {
@@ -85,7 +85,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -100,9 +100,9 @@ struct HarnessValidateSessionPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.apiVersion, forKey: SdkCodingKey("apiVersion"))
-        try keyedContainer.encodeIfPresent(self.kind, forKey: SdkCodingKey("kind"))
-        try keyedContainer.encodeIfPresent(self.metadata, forKey: SdkCodingKey("metadata"))
-        try keyedContainer.encodeIfPresent(self.spec, forKey: SdkCodingKey("spec"))
+        try keyedContainer.encodeIfPresent(apiVersion, forKey: SdkCodingKey("apiVersion"))
+        try keyedContainer.encodeIfPresent(kind, forKey: SdkCodingKey("kind"))
+        try keyedContainer.encodeIfPresent(metadata, forKey: SdkCodingKey("metadata"))
+        try keyedContainer.encodeIfPresent(spec, forKey: SdkCodingKey("spec"))
     }
 }

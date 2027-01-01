@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
-    public struct DatabasesCreateReplicaOptions: Codable, Sendable {
+public extension DatabasesMethods {
+    struct DatabasesCreateReplicaOptions: Codable, Sendable {
         public var databaseClusterUuid: String
         public var name: String
         public var size: String
@@ -78,7 +78,7 @@ extension DatabasesMethods {
     ///     base amount from the 'size' and any previously added additional storage.
     ///   - doSettings: DigitalOcean-specific settings for the read-only replica,
     ///     including custom service CNAMEs.
-    public static func databasesCreateReplica(
+    static func databasesCreateReplica(
         config: ClientConfig,
         options: DatabasesCreateReplicaOptions,
         requestOptions: RequestOptions? = nil
@@ -92,7 +92,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", options.databaseClusterUuid),
-                "/replicas"
+                "/replicas",
             ].joined(),
             config: config,
             body: requestBody,
@@ -104,7 +104,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -124,26 +124,26 @@ struct DatabasesCreateReplicaRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.privateNetworkUuid, forKey: SdkCodingKey("private_network_uuid"))
-        try keyedContainer.encodeIfPresent(self.connection, forKey: SdkCodingKey("connection"))
-        try keyedContainer.encodeIfPresent(self.privateConnection, forKey: SdkCodingKey("private_connection"))
-        try keyedContainer.encodeIfPresent(self.storageSizeMib, forKey: SdkCodingKey("storage_size_mib"))
-        try keyedContainer.encodeIfPresent(self.doSettings, forKey: SdkCodingKey("do_settings"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(privateNetworkUuid, forKey: SdkCodingKey("private_network_uuid"))
+        try keyedContainer.encodeIfPresent(connection, forKey: SdkCodingKey("connection"))
+        try keyedContainer.encodeIfPresent(privateConnection, forKey: SdkCodingKey("private_connection"))
+        try keyedContainer.encodeIfPresent(storageSizeMib, forKey: SdkCodingKey("storage_size_mib"))
+        try keyedContainer.encodeIfPresent(doSettings, forKey: SdkCodingKey("do_settings"))
     }
 
     init(options: DatabasesMethods.DatabasesCreateReplicaOptions) {
-        self.name = options.name
-        self.size = options.size
-        self.region = options.region
-        self.tags = options.tags
-        self.privateNetworkUuid = options.privateNetworkUuid
-        self.connection = options.connection
-        self.privateConnection = options.privateConnection
-        self.storageSizeMib = options.storageSizeMib
-        self.doSettings = options.doSettings
+        name = options.name
+        size = options.size
+        region = options.region
+        tags = options.tags
+        privateNetworkUuid = options.privateNetworkUuid
+        connection = options.connection
+        privateConnection = options.privateConnection
+        storageSizeMib = options.storageSizeMib
+        doSettings = options.doSettings
     }
 }

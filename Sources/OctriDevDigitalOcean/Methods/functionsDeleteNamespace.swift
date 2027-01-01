@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this includes
     /// packages, functions and triggers. Deleting a namespace is a destructive operation and assets in the namespace
     /// are not recoverable after deletion. Some metadata is retained, such as activations, or soft deleted for
@@ -16,7 +16,7 @@ extension FunctionsMethods {
     ///
     /// - Parameters:
     ///   - namespaceId: The ID of the namespace to be managed.
-    public static func functionsDeleteNamespace(
+    static func functionsDeleteNamespace(
         config: ClientConfig,
         namespaceId: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -44,7 +44,7 @@ extension FunctionsMethods {
     ///
     /// - Parameters:
     ///   - namespaceId: The ID of the namespace to be managed.
-    public static func functionsListTriggers(
+    static func functionsListTriggers(
         config: ClientConfig,
         namespaceId: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +61,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

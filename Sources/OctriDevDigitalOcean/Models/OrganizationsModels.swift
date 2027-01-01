@@ -16,10 +16,10 @@ public struct ListTeams: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListTeams {
-    public init(from decoder: Decoder) throws {
+public extension ListTeams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.teams = try container.sdkDecodeRequired(.teams)
+        teams = try container.sdkDecodeRequired(.teams)
     }
 }
 
@@ -38,10 +38,10 @@ public struct TeamInvitationStatus: Codable, Sendable {
     }
 }
 
-extension TeamInvitationStatus {
-    public init(from decoder: Decoder) throws {
+public extension TeamInvitationStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -62,16 +62,16 @@ public struct TeamInvitation: Codable, Sendable {
     public init(email: String, role: TeamInvitationRole) throws {
         self.email = email
         self.role = role
-            try sdkValidateEmail("email", self.email)
+        try sdkValidateEmail("email", self.email)
     }
 }
 
-extension TeamInvitation {
-    public init(from decoder: Decoder) throws {
+public extension TeamInvitation {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.role = try container.sdkDecodeRequired(.role)
-            try sdkValidateEmail("email", self.email)
+        email = try container.sdkDecodeRequired(.email)
+        role = try container.sdkDecodeRequired(.role)
+        try sdkValidateEmail("email", email)
     }
 }
 
@@ -144,24 +144,24 @@ public struct OrganizationTeam: Codable, Sendable {
     }
 }
 
-extension OrganizationTeam {
-    public init(from decoder: Decoder) throws {
+public extension OrganizationTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.memberCount = try container.sdkDecodeIfPresent(.memberCount)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.joinedOrganizationAt = try container.sdkDecodeIfPresent(.joinedOrganizationAt)
-        self.company = try container.sdkDecodeIfPresent(.company)
-        if let value = self.uuid {
+        id = try container.sdkDecodeIfPresent(.id)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        email = try container.sdkDecodeIfPresent(.email)
+        memberCount = try container.sdkDecodeIfPresent(.memberCount)
+        status = try container.sdkDecodeIfPresent(.status)
+        joinedOrganizationAt = try container.sdkDecodeIfPresent(.joinedOrganizationAt)
+        company = try container.sdkDecodeIfPresent(.company)
+        if let value = uuid {
             try sdkValidateUuid("uuid", value)
         }
-        if let value = self.email {
+        if let value = email {
             try sdkValidateEmail("email", value)
         }
-        if let value = self.joinedOrganizationAt {
+        if let value = joinedOrganizationAt {
             try sdkValidateDateTime("joined_organization_at", sdkWireString(value))
         }
     }
@@ -184,16 +184,16 @@ public struct CreateTeam: Codable, Sendable {
     public init(uuid: String, name: String) throws {
         self.uuid = uuid
         self.name = name
-            try sdkValidateUuid("uuid", self.uuid)
+        try sdkValidateUuid("uuid", self.uuid)
     }
 }
 
-extension CreateTeam {
-    public init(from decoder: Decoder) throws {
+public extension CreateTeam {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeRequired(.uuid)
-        self.name = try container.sdkDecodeRequired(.name)
-            try sdkValidateUuid("uuid", self.uuid)
+        uuid = try container.sdkDecodeRequired(.uuid)
+        name = try container.sdkDecodeRequired(.name)
+        try sdkValidateUuid("uuid", uuid)
     }
 }
 
@@ -216,11 +216,11 @@ public struct CreateTeamResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateTeamResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateTeamResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.team = try container.sdkDecodeRequired(.team)
-        self.invitations = try container.sdkDecodeIfPresent(.invitations)
+        team = try container.sdkDecodeRequired(.team)
+        invitations = try container.sdkDecodeIfPresent(.invitations)
     }
 }
 
@@ -244,11 +244,11 @@ public struct CreateTeamRequest: Codable, Sendable {
     }
 }
 
-extension CreateTeamRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateTeamRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.invitations = try container.sdkDecodeIfPresent(.invitations)
+        name = try container.sdkDecodeRequired(.name)
+        invitations = try container.sdkDecodeIfPresent(.invitations)
     }
 }
 

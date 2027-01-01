@@ -51,16 +51,16 @@ public struct AppAlert: Codable, Sendable {
     }
 }
 
-extension AppAlert {
-    public init(from decoder: Decoder) throws {
+public extension AppAlert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.componentName = try container.sdkDecodeIfPresent(.componentName)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-        self.emails = try container.sdkDecodeIfPresent(.emails)
-        self.slackWebhooks = try container.sdkDecodeIfPresent(.slackWebhooks)
-        self.phase = try container.sdkDecodeIfPresent(.phase)
-        self.progress = try container.sdkDecodeIfPresent(.progress)
+        id = try container.sdkDecodeIfPresent(.id)
+        componentName = try container.sdkDecodeIfPresent(.componentName)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        emails = try container.sdkDecodeIfPresent(.emails)
+        slackWebhooks = try container.sdkDecodeIfPresent(.slackWebhooks)
+        phase = try container.sdkDecodeIfPresent(.phase)
+        progress = try container.sdkDecodeIfPresent(.progress)
     }
 }
 
@@ -83,11 +83,11 @@ public struct AppAlertProgressStepReason: Codable, Sendable {
     }
 }
 
-extension AppAlertProgressStepReason {
-    public init(from decoder: Decoder) throws {
+public extension AppAlertProgressStepReason {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -104,10 +104,10 @@ public struct AppAlertProgress: Codable, Sendable {
     }
 }
 
-extension AppAlertProgress {
-    public init(from decoder: Decoder) throws {
+public extension AppAlertProgress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.steps = try container.sdkDecodeIfPresent(.steps)
+        steps = try container.sdkDecodeIfPresent(.steps)
     }
 }
 
@@ -154,18 +154,18 @@ public struct AppAlertProgressStep: Codable, Sendable {
     }
 }
 
-extension AppAlertProgressStep {
-    public init(from decoder: Decoder) throws {
+public extension AppAlertProgressStep {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.endedAt = try container.sdkDecodeIfPresent(.endedAt)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        if let value = self.startedAt {
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        endedAt = try container.sdkDecodeIfPresent(.endedAt)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.endedAt {
+        if let value = endedAt {
             try sdkValidateDateTime("ended_at", sdkWireString(value))
         }
     }
@@ -195,26 +195,26 @@ public struct AppAlertSpec: Codable, Sendable {
     public init(
         rule: AppAlertSpecRule? = nil,
         disabled: Bool? = nil,
-        `operator`: AppAlertSpecOperator? = nil,
+        operator: AppAlertSpecOperator? = nil,
         value: Double? = nil,
         window: AppAlertSpecWindow? = nil
     ) {
         self.rule = rule
         self.disabled = disabled
-        self.`operator` = `operator`
+        self.operator = `operator`
         self.value = value
         self.window = window
     }
 }
 
-extension AppAlertSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppAlertSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rule = try container.sdkDecodeIfPresent(.rule)
-        self.disabled = try container.sdkDecodeIfPresent(.disabled)
-        self.`operator` = try container.sdkDecodeIfPresent(.`operator`)
-        self.value = try container.sdkDecodeIfPresent(.value)
-        self.window = try container.sdkDecodeIfPresent(.window)
+        rule = try container.sdkDecodeIfPresent(.rule)
+        disabled = try container.sdkDecodeIfPresent(.disabled)
+        self.operator = try container.sdkDecodeIfPresent(.operator)
+        value = try container.sdkDecodeIfPresent(.value)
+        window = try container.sdkDecodeIfPresent(.window)
     }
 }
 
@@ -237,11 +237,11 @@ public struct AppAlertSlackWebhook: Codable, Sendable {
     }
 }
 
-extension AppAlertSlackWebhook {
-    public init(from decoder: Decoder) throws {
+public extension AppAlertSlackWebhook {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.channel = try container.sdkDecodeIfPresent(.channel)
+        url = try container.sdkDecodeIfPresent(.url)
+        channel = try container.sdkDecodeIfPresent(.channel)
     }
 }
 

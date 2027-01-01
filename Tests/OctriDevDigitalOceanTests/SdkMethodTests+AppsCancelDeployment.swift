@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_cancel_deployment")
         let actual = try await client.apps.cancelDeployment(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a"
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_cancel_deployment", "401")
         await example.expectError(401) {
-        try await client.apps.cancelDeployment(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a"
-                )
+            try await client.apps.cancelDeployment(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                deploymentId: "3aa4d20e-5527-4c00-b496-601fbd22520a"
+            )
         }
     }
 }

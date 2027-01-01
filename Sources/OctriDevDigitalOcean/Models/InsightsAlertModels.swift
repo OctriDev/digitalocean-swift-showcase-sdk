@@ -46,20 +46,20 @@ public struct AlertRuleCreateRequestSpec: Codable, Sendable {
         self.notificationChannels = notificationChannels
         self.condition = condition
         self.reAlertDuration = reAlertDuration
-            try validateItems("notification_channels", self.notificationChannels, min: 1, max: nil)
+        try validateItems("notification_channels", self.notificationChannels, min: 1, max: nil)
     }
 }
 
-extension AlertRuleCreateRequestSpec {
-    public init(from decoder: Decoder) throws {
+public extension AlertRuleCreateRequestSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.thresholds = try container.sdkDecodeRequired(.thresholds)
-        self.notificationChannels = try container.sdkDecodeRequired(.notificationChannels)
-        self.condition = try container.sdkDecodeIfPresent(.condition)
-        self.reAlertDuration = try container.sdkDecodeIfPresent(.reAlertDuration)
-            try validateItems("notification_channels", self.notificationChannels, min: 1, max: nil)
+        name = try container.sdkDecodeRequired(.name)
+        query = try container.sdkDecodeRequired(.query)
+        thresholds = try container.sdkDecodeRequired(.thresholds)
+        notificationChannels = try container.sdkDecodeRequired(.notificationChannels)
+        condition = try container.sdkDecodeIfPresent(.condition)
+        reAlertDuration = try container.sdkDecodeIfPresent(.reAlertDuration)
+        try validateItems("notification_channels", notificationChannels, min: 1, max: nil)
     }
 }
 
@@ -86,11 +86,11 @@ public struct AlertRuleRequest: Codable, Sendable {
     }
 }
 
-extension AlertRuleRequest {
-    public init(from decoder: Decoder) throws {
+public extension AlertRuleRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        spec = try container.sdkDecodeRequired(.spec)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -111,10 +111,10 @@ public struct AlertCondition: Codable, Sendable {
     }
 }
 
-extension AlertCondition {
-    public init(from decoder: Decoder) throws {
+public extension AlertCondition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.window = try container.sdkDecodeIfPresent(.window)
+        window = try container.sdkDecodeIfPresent(.window)
     }
 }
 
@@ -132,10 +132,10 @@ public struct AlertRuleResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AlertRuleResponse {
-    public init(from decoder: Decoder) throws {
+public extension AlertRuleResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alertRule = try container.sdkDecodeRequired(.alertRule)
+        alertRule = try container.sdkDecodeRequired(.alertRule)
     }
 }
 
@@ -191,16 +191,16 @@ public struct AlertRuleSpec: Codable, Sendable {
     }
 }
 
-extension AlertRuleSpec {
-    public init(from decoder: Decoder) throws {
+public extension AlertRuleSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.query = try container.sdkDecodeRequired(.query)
-        self.thresholds = try container.sdkDecodeRequired(.thresholds)
-        self.condition = try container.sdkDecodeIfPresent(.condition)
-        self.notificationChannels = try container.sdkDecodeIfPresent(.notificationChannels)
-        self.reAlertDuration = try container.sdkDecodeIfPresent(.reAlertDuration)
-        if let value = self.notificationChannels {
+        name = try container.sdkDecodeRequired(.name)
+        query = try container.sdkDecodeRequired(.query)
+        thresholds = try container.sdkDecodeRequired(.thresholds)
+        condition = try container.sdkDecodeIfPresent(.condition)
+        notificationChannels = try container.sdkDecodeIfPresent(.notificationChannels)
+        reAlertDuration = try container.sdkDecodeIfPresent(.reAlertDuration)
+        if let value = notificationChannels {
             try validateItems("notification_channels", value, min: 1, max: nil)
         }
     }
@@ -240,23 +240,23 @@ public struct AlertRule: Codable, Sendable {
         self.status = status
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AlertRule {
-    public init(from decoder: Decoder) throws {
+public extension AlertRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        spec = try container.sdkDecodeRequired(.spec)
+        status = try container.sdkDecodeRequired(.status)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -329,10 +329,10 @@ public struct AlertInstance: Codable, Sendable {
         self.resourceUrn = resourceUrn
         self.resolvedAt = resolvedAt
         self.lastNotifiedAt = lastNotifiedAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("rule_id", self.ruleId)
-            try sdkValidateDateTime("triggered_at", sdkWireString(self.triggeredAt))
-            try sdkValidateDateTime("last_triggered_at", sdkWireString(self.lastTriggeredAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("rule_id", self.ruleId)
+        try sdkValidateDateTime("triggered_at", sdkWireString(self.triggeredAt))
+        try sdkValidateDateTime("last_triggered_at", sdkWireString(self.lastTriggeredAt))
         if let value = self.resolvedAt {
             try sdkValidateDateTime("resolved_at", sdkWireString(value))
         }
@@ -342,27 +342,27 @@ public struct AlertInstance: Codable, Sendable {
     }
 }
 
-extension AlertInstance {
-    public init(from decoder: Decoder) throws {
+public extension AlertInstance {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.ruleId = try container.sdkDecodeRequired(.ruleId)
-        self.severity = try container.sdkDecodeRequired(.severity)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.value = try container.sdkDecodeRequired(.value)
-        self.triggeredAt = try container.sdkDecodeRequired(.triggeredAt)
-        self.lastTriggeredAt = try container.sdkDecodeRequired(.lastTriggeredAt)
-        self.resourceUrn = try container.sdkDecodeIfPresent(.resourceUrn)
-        self.resolvedAt = try container.sdkDecodeIfPresent(.resolvedAt)
-        self.lastNotifiedAt = try container.sdkDecodeIfPresent(.lastNotifiedAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidateUuid("rule_id", self.ruleId)
-            try sdkValidateDateTime("triggered_at", sdkWireString(self.triggeredAt))
-            try sdkValidateDateTime("last_triggered_at", sdkWireString(self.lastTriggeredAt))
-        if let value = self.resolvedAt {
+        id = try container.sdkDecodeRequired(.id)
+        ruleId = try container.sdkDecodeRequired(.ruleId)
+        severity = try container.sdkDecodeRequired(.severity)
+        status = try container.sdkDecodeRequired(.status)
+        value = try container.sdkDecodeRequired(.value)
+        triggeredAt = try container.sdkDecodeRequired(.triggeredAt)
+        lastTriggeredAt = try container.sdkDecodeRequired(.lastTriggeredAt)
+        resourceUrn = try container.sdkDecodeIfPresent(.resourceUrn)
+        resolvedAt = try container.sdkDecodeIfPresent(.resolvedAt)
+        lastNotifiedAt = try container.sdkDecodeIfPresent(.lastNotifiedAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidateUuid("rule_id", ruleId)
+        try sdkValidateDateTime("triggered_at", sdkWireString(triggeredAt))
+        try sdkValidateDateTime("last_triggered_at", sdkWireString(lastTriggeredAt))
+        if let value = resolvedAt {
             try sdkValidateDateTime("resolved_at", sdkWireString(value))
         }
-        if let value = self.lastNotifiedAt {
+        if let value = lastNotifiedAt {
             try sdkValidateDateTime("last_notified_at", sdkWireString(value))
         }
     }
@@ -386,11 +386,11 @@ public struct AlertRuleCreateRequest: Codable, Sendable {
     }
 }
 
-extension AlertRuleCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension AlertRuleCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        spec = try container.sdkDecodeRequired(.spec)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -408,10 +408,10 @@ public struct AlertInstanceResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AlertInstanceResponse {
-    public init(from decoder: Decoder) throws {
+public extension AlertInstanceResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alertInstance = try container.sdkDecodeRequired(.alertInstance)
+        alertInstance = try container.sdkDecodeRequired(.alertInstance)
     }
 }
 
@@ -437,17 +437,17 @@ public struct AlertThresholds: Codable, Sendable {
         case critical
     }
 
-    public init(`operator`: AlertThresholdsOperator, warning: Double? = nil, critical: Double? = nil) {
-        self.`operator` = `operator`
+    public init(operator: AlertThresholdsOperator, warning: Double? = nil, critical: Double? = nil) {
+        self.operator = `operator`
         self.warning = warning
         self.critical = critical
     }
 }
 
-extension AlertThresholds {
-    public init(from decoder: Decoder) throws {
+public extension AlertThresholds {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.`operator` = try container.sdkDecodeRequired(.`operator`)
+        self.operator = try container.sdkDecodeRequired(.operator)
         self.warning = try container.sdkDecodeIfPresent(.warning)
         self.critical = try container.sdkDecodeIfPresent(.critical)
     }

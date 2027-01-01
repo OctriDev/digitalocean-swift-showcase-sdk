@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
     /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and
     /// `scheduled_details` properties.
@@ -21,7 +21,7 @@ extension FunctionsMethods {
     ///   - isEnabled: Indicates weather the trigger is paused or unpaused.
     ///   - scheduledDetails: Trigger details for SCHEDULED type, where body is
     ///     optional.
-    public static func functionsCreateTrigger(
+    static func functionsCreateTrigger(
         config: ClientConfig,
         namespaceId: String,
         name: String,
@@ -54,7 +54,7 @@ extension FunctionsMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -66,7 +66,7 @@ extension FunctionsMethods {
     /// - Parameters:
     ///   - namespaceId: The ID of the namespace to be managed.
     ///   - triggerName: The name of the trigger to be managed.
-    public static func functionsGetTrigger(
+    static func functionsGetTrigger(
         config: ClientConfig,
         namespaceId: String,
         triggerName: String,
@@ -78,7 +78,7 @@ extension FunctionsMethods {
                 "/v2/functions/namespaces/",
                 sdkPathParameter("namespace_id", namespaceId),
                 "/triggers/",
-                sdkPathParameter("trigger_name", triggerName)
+                sdkPathParameter("trigger_name", triggerName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -89,7 +89,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -105,10 +105,10 @@ struct FunctionsCreateTriggerRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.function, forKey: SdkCodingKey("function"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.isEnabled, forKey: SdkCodingKey("is_enabled"))
-        try keyedContainer.encode(self.scheduledDetails, forKey: SdkCodingKey("scheduled_details"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(function, forKey: SdkCodingKey("function"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(isEnabled, forKey: SdkCodingKey("is_enabled"))
+        try keyedContainer.encode(scheduledDetails, forKey: SdkCodingKey("scheduled_details"))
     }
 }

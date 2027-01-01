@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Check whether an app can be rolled back to a specific deployment. This endpoint can also be used to check if
     /// there are any warnings or validation conditions that will cause the rollback to proceed under unideal
     /// circumstances. For example, if a component must be rebuilt as part of the rollback causing it to take longer
@@ -22,7 +22,7 @@ extension AppsMethods {
     ///     committed or reverted via the CommitAppRollback or RevertAppRollback
     ///     endpoints respectively. If true, the rollback will be immediately committed
     ///     and the app will remain unpinned.
-    public static func appsValidateRollback(
+    static func appsValidateRollback(
         config: ClientConfig,
         appId: String,
         deploymentId: String? = nil,
@@ -44,7 +44,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    public static func appsCommitRollback(
+    static func appsCommitRollback(
         config: ClientConfig,
         appId: String,
         requestOptions: RequestOptions? = nil
@@ -72,7 +72,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -85,7 +85,7 @@ struct AppsValidateRollbackRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.deploymentId, forKey: SdkCodingKey("deployment_id"))
-        try keyedContainer.encodeIfPresent(self.skipPin, forKey: SdkCodingKey("skip_pin"))
+        try keyedContainer.encodeIfPresent(deploymentId, forKey: SdkCodingKey("deployment_id"))
+        try keyedContainer.encodeIfPresent(skipPin, forKey: SdkCodingKey("skip_pin"))
     }
 }

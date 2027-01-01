@@ -16,9 +16,9 @@ public struct DatabaseReplicas: Codable, Sendable, SdkResource {
     }
 }
 
-extension DatabaseReplicas {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseReplicas {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.replicas = try container.sdkDecodeIfPresent(.replicas)
+        replicas = try container.sdkDecodeIfPresent(.replicas)
     }
 }

@@ -27,7 +27,7 @@ public final class DomainRecordsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDomainRecordsResponse {
-        return try await DomainRecordsMethods.domainsListRecords(
+        try await DomainRecordsMethods.domainsListRecords(
             config: config,
             domainName: domainName,
             name: name,
@@ -49,7 +49,7 @@ public final class DomainRecordsNamespace: Sendable {
         body: DomainsCreateRecordRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreatedDomainRecord {
-        return try await DomainRecordsMethods.domainsCreateRecord(
+        try await DomainRecordsMethods.domainsCreateRecord(
             config: config,
             domainName: domainName,
             body: body,
@@ -63,7 +63,7 @@ public final class DomainRecordsNamespace: Sendable {
         domainRecordId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainRecordResponse {
-        return try await DomainRecordsMethods.domainsGetRecord(
+        try await DomainRecordsMethods.domainsGetRecord(
             config: config,
             domainName: domainName,
             domainRecordId: domainRecordId,
@@ -78,7 +78,7 @@ public final class DomainRecordsNamespace: Sendable {
         options: DomainRecordsMethods.DomainsPatchRecordOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainRecordResponse {
-        return try await DomainRecordsMethods.domainsPatchRecord(
+        try await DomainRecordsMethods.domainsPatchRecord(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -92,7 +92,7 @@ public final class DomainRecordsNamespace: Sendable {
         options: DomainRecordsMethods.DomainsUpdateRecordOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DomainRecordResponse {
-        return try await DomainRecordsMethods.domainsUpdateRecord(
+        try await DomainRecordsMethods.domainsUpdateRecord(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -108,7 +108,7 @@ public final class DomainRecordsNamespace: Sendable {
         domainRecordId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DomainRecordsMethods.domainsDeleteRecord(
+        try await DomainRecordsMethods.domainsDeleteRecord(
             config: config,
             domainName: domainName,
             domainRecordId: domainRecordId,

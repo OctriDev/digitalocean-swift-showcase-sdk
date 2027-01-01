@@ -9,23 +9,23 @@ import Foundation
 
 public enum CdnEndpointsMethods {}
 
-extension CdnEndpointsMethods {
+public extension CdnEndpointsMethods {
     /// To list all of the CDN endpoints available on your account, send a GET request to `/v2/cdn/endpoints`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func cdnListEndpoints(
+    static func cdnListEndpoints(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllCdnEndpoints {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -40,7 +40,8 @@ extension CdnEndpointsMethods {
             decoder: .json,
             operationId: "cdn_list_endpoints",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension CdnEndpointsMethods {
     ///     SSL when a custom subdomain is provided.
     ///   - customDomain: The fully qualified domain name (FQDN) of the custom
     ///     subdomain used with the CDN endpoint.
-    public static func cdnCreateEndpoint(
+    static func cdnCreateEndpoint(
         config: ClientConfig,
         origin: String,
         ttl: Int? = nil,
@@ -67,7 +68,7 @@ extension CdnEndpointsMethods {
         customDomain: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingEndpoint {
-        if let certificateId = certificateId {
+        if let certificateId {
             try sdkValidateUuid("certificate_id", certificateId)
         }
 
@@ -100,9 +101,9 @@ struct CdnCreateEndpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.origin, forKey: SdkCodingKey("origin"))
-        try keyedContainer.encodeIfPresent(self.ttl, forKey: SdkCodingKey("ttl"))
-        try keyedContainer.encodeIfPresent(self.certificateId, forKey: SdkCodingKey("certificate_id"))
-        try keyedContainer.encodeIfPresent(self.customDomain, forKey: SdkCodingKey("custom_domain"))
+        try keyedContainer.encode(origin, forKey: SdkCodingKey("origin"))
+        try keyedContainer.encodeIfPresent(ttl, forKey: SdkCodingKey("ttl"))
+        try keyedContainer.encodeIfPresent(certificateId, forKey: SdkCodingKey("certificate_id"))
+        try keyedContainer.encodeIfPresent(customDomain, forKey: SdkCodingKey("custom_domain"))
     }
 }

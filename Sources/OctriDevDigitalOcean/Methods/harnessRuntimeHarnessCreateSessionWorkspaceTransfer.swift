@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Creates an asynchronous, object-storage-backed transfer for payloads larger than the streaming path supports (>
     /// ~50 MiB). Bulk bytes never traverse harness-api: the client PUTs/GETs presigned DO Spaces URLs directly. Set
     /// `direction` to `upload` or `download`. - `upload`: responds 201 with `transfer_id` + `part_size`; the client
@@ -27,7 +27,7 @@ extension HarnessRuntimeMethods {
     ///     staged object size (50 GiB); a larger value returns 413.
     ///   - sha256: Optional lowercase hex SHA-256 of the full payload. If set on an
     ///     upload, it must match on commit.
-    public static func harnessCreateSessionWorkspaceTransfer(
+    static func harnessCreateSessionWorkspaceTransfer(
         config: ClientConfig,
         sessionId: String,
         direction: HarnessCreateSessionWorkspaceTransferRequestBodyDirection,
@@ -68,7 +68,7 @@ extension HarnessRuntimeMethods {
                 "500": ApiError.self,
                 "501": ApiError.self,
                 "502": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -95,11 +95,11 @@ struct HarnessCreateSessionWorkspaceTransferRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.direction, forKey: SdkCodingKey("direction"))
-        try keyedContainer.encode(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encodeIfPresent(self.isArchive, forKey: SdkCodingKey("is_archive"))
-        try keyedContainer.encodeIfPresent(self.asArchive, forKey: SdkCodingKey("as_archive"))
-        try keyedContainer.encodeIfPresent(self.sizeBytes, forKey: SdkCodingKey("size_bytes"))
-        try keyedContainer.encodeIfPresent(self.sha256, forKey: SdkCodingKey("sha256"))
+        try keyedContainer.encode(direction, forKey: SdkCodingKey("direction"))
+        try keyedContainer.encode(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encodeIfPresent(isArchive, forKey: SdkCodingKey("is_archive"))
+        try keyedContainer.encodeIfPresent(asArchive, forKey: SdkCodingKey("as_archive"))
+        try keyedContainer.encodeIfPresent(sizeBytes, forKey: SdkCodingKey("size_bytes"))
+        try keyedContainer.encodeIfPresent(sha256, forKey: SdkCodingKey("sha256"))
     }
 }

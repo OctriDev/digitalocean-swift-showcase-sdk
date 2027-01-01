@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AddOnsMethods {
+public extension AddOnsMethods {
     /// To fetch details of a specific Add-On Resource, send a GET request to `/v2/add-ons/saas/{resource_uuid}`.
     /// Replace `{resource_uuid}` with the UUID of the resource you want to retrieve.
     ///
     /// - Parameters:
     ///   - resourceUuid: The UUID of the add-on resource to retrieve.
-    public static func addonsGet(
+    static func addonsGet(
         config: ClientConfig,
         resourceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension AddOnsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -43,7 +43,7 @@ extension AddOnsMethods {
     ///
     /// - Parameters:
     ///   - resourceUuid: A unique identifier for the add-on resource.
-    public static func addonsDelete(
+    static func addonsDelete(
         config: ClientConfig,
         resourceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ extension AddOnsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -74,7 +74,7 @@ extension AddOnsMethods {
     /// - Parameters:
     ///   - resourceUuid: The UUID of the add-on resource to rename.
     ///   - name: The new name for the add-on resource.
-    public static func addonsPatch(
+    static func addonsPatch(
         config: ClientConfig,
         resourceUuid: String,
         name: String,
@@ -95,7 +95,7 @@ extension AddOnsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -107,6 +107,6 @@ struct AddonsPatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

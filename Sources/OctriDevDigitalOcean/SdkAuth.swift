@@ -9,19 +9,23 @@ import Foundation
 
 /// The first set of schemes the operation accepts that is fully configured, or
 /// else every configured one.
-internal func schemesToSend(_ auth: ClientAuthConfig, operationId: String) -> Set<String> {
+func schemesToSend(_ auth: ClientAuthConfig, operationId: String) -> Set<String> {
     var configured: Set<String> = []
-    if auth.bearerAuth != nil { configured.insert("bearer_auth") }
-    if auth.inferenceBearerAuth != nil { configured.insert("inference_bearer_auth") }
+    if auth.bearerAuth != nil {
+        configured.insert("bearer_auth")
+    }
+    if auth.inferenceBearerAuth != nil {
+        configured.insert("inference_bearer_auth")
+    }
     return acceptedSchemes(operationId).first { configured.isSuperset(of: $0) } ?? configured
 }
 
-internal func acceptedSchemes(_ operationId: String) -> [Set<String>] {
+func acceptedSchemes(_ operationId: String) -> [Set<String>] {
     otherCredentials.first { $0.operations.contains(operationId) }?.accepted ?? [["bearer_auth"]]
 }
 
 /// What some operations accept, where it is not what most of them do.
-internal let otherCredentials: [(operations: Set<String>, accepted: [Set<String>])] = [
+let otherCredentials: [(operations: Set<String>, accepted: [Set<String>])] = [
     (
         operations: [
             "inference_create_chat_completion",
@@ -75,17 +79,21 @@ struct AuthResolved {
 }
 
 func resolveAuth(_ config: ClientConfig, operationId: String) async throws -> AuthResolved {
-
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
-    guard let auth = config.auth else { return AuthResolved(headers: headers, query: query) }
+    guard let auth = config.auth else {
+        return AuthResolved(headers: headers, query: query)
+    }
     let sent = schemesToSend(auth, operationId: operationId)
 
-    if let v = auth.bearerAuth, sent.contains("bearer_auth") { headers["Authorization"] = "Bearer " + v }
+    if let v = auth.bearerAuth, sent.contains("bearer_auth") {
+        headers["Authorization"] = "Bearer " + v
+    }
 
     if let v = auth.inferenceBearerAuth,
-        sent.contains("inference_bearer_auth") { headers["Authorization"] = "Bearer " + v }
+       sent.contains("inference_bearer_auth") {
+        headers["Authorization"] = "Bearer " + v
+    }
 
     return AuthResolved(headers: headers, query: query)
-
 }

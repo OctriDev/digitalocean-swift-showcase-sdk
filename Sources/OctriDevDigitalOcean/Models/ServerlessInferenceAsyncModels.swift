@@ -44,17 +44,17 @@ public struct AsyncInvokeRequest: Codable, Sendable {
     }
 }
 
-extension AsyncInvokeRequest {
-    public init(from decoder: Decoder) throws {
+public extension AsyncInvokeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.modelId = try container.sdkDecodeRequired(.modelId)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        modelId = try container.sdkDecodeRequired(.modelId)
+        input = try container.sdkDecodeRequired(.input)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
-extension AsyncInvokeRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension AsyncInvokeRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(modelId, forKey: .modelId)
         try container.encode(input, forKey: .input)
@@ -119,7 +119,7 @@ public struct AsyncInvokeResponse: Codable, Sendable, SdkResource {
         self.completedAt = completedAt
         self.output = output
         self.error = error
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
         if let value = self.startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
@@ -129,22 +129,22 @@ public struct AsyncInvokeResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AsyncInvokeResponse {
-    public init(from decoder: Decoder) throws {
+public extension AsyncInvokeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requestId = try container.sdkDecodeRequired(.requestId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.modelId = try container.sdkDecodeRequired(.modelId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        requestId = try container.sdkDecodeRequired(.requestId)
+        status = try container.sdkDecodeRequired(.status)
+        modelId = try container.sdkDecodeRequired(.modelId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        output = try container.sdkDecodeIfPresent(.output)
         self.error = try container.sdkDecodeIfPresent(.error)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.startedAt {
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -264,19 +264,19 @@ public struct AsyncInvokeRequestInput: Codable, Sendable {
     }
 }
 
-extension AsyncInvokeRequestInput {
-    public init(from decoder: Decoder) throws {
+public extension AsyncInvokeRequestInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prompt = try container.sdkDecodeIfPresent(.prompt)
-        self.text = try container.sdkDecodeIfPresent(.text)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.numInferenceSteps = try container.sdkDecodeIfPresent(.numInferenceSteps)
-        self.guidanceScale = try container.sdkDecodeIfPresent(.guidanceScale)
-        self.numImages = try container.sdkDecodeIfPresent(.numImages)
-        self.enableSafetyChecker = try container.sdkDecodeIfPresent(.enableSafetyChecker)
-        self.secondsTotal = try container.sdkDecodeIfPresent(.secondsTotal)
+        prompt = try container.sdkDecodeIfPresent(.prompt)
+        text = try container.sdkDecodeIfPresent(.text)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        numInferenceSteps = try container.sdkDecodeIfPresent(.numInferenceSteps)
+        guidanceScale = try container.sdkDecodeIfPresent(.guidanceScale)
+        numImages = try container.sdkDecodeIfPresent(.numImages)
+        enableSafetyChecker = try container.sdkDecodeIfPresent(.enableSafetyChecker)
+        secondsTotal = try container.sdkDecodeIfPresent(.secondsTotal)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
-        if let value = self.numInferenceSteps {
+        if let value = numInferenceSteps {
             try validateRange(
                 "num_inference_steps",
                 Double(value),
@@ -287,7 +287,7 @@ extension AsyncInvokeRequestInput {
                 multipleOf: nil
             )
         }
-        if let value = self.numImages {
+        if let value = numImages {
             try validateRange(
                 "num_images",
                 Double(value),
@@ -298,7 +298,7 @@ extension AsyncInvokeRequestInput {
                 multipleOf: nil
             )
         }
-        if let value = self.secondsTotal {
+        if let value = secondsTotal {
             try validateRange(
                 "seconds_total",
                 Double(value),
@@ -312,8 +312,8 @@ extension AsyncInvokeRequestInput {
     }
 }
 
-extension AsyncInvokeRequestInput {
-    public func encode(to encoder: Encoder) throws {
+public extension AsyncInvokeRequestInput {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(prompt, forKey: .prompt)
@@ -347,11 +347,11 @@ public struct AsyncInvokeRequestTagsItem: Codable, Sendable {
     }
 }
 
-extension AsyncInvokeRequestTagsItem {
-    public init(from decoder: Decoder) throws {
+public extension AsyncInvokeRequestTagsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.key = try container.sdkDecodeRequired(.key)
-        self.value = try container.sdkDecodeRequired(.value)
+        key = try container.sdkDecodeRequired(.key)
+        value = try container.sdkDecodeRequired(.value)
     }
 }
 

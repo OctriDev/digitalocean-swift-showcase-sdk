@@ -18,9 +18,9 @@ public struct ApiGetCustomModelOutputPublic: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiGetCustomModelOutputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetCustomModelOutputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }

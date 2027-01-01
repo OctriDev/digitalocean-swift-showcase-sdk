@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To retrieve the autoscale configuration for an existing database cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/autoscale`. The response will be a JSON object with autoscaling configuration
     /// details.
-    public func getAutoscale(
+    func getAutoscale(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Autoscale {
-        return try await DatabasesMethods.databasesGetAutoscale(
+        try await DatabasesMethods.databasesGetAutoscale(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -29,12 +29,12 @@ extension DatabasesNamespace {
     /// `/v2/databases/$DATABASE_ID/autoscale`, specifying the autoscale configuration. A successful request will
     /// receive a 204 No Content status code with no body in response.
     @discardableResult
-    public func updateAutoscale(
+    func updateAutoscale(
         databaseClusterUuid: String,
         storage: DatabaseStorageAutoscaleParams? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateAutoscale(
+        try await DatabasesMethods.databasesUpdateAutoscale(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             storage: storage,

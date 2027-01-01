@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// To delete your container registry, destroying all container image data stored in it, send a DELETE request to
     /// `/v2/registries/{registry_name}`.
     ///
     /// - Parameters:
     ///   - registryName: The name of a container registry.
-    public static func registriesDelete(
+    static func registriesDelete(
         config: ClientConfig,
         registryName: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

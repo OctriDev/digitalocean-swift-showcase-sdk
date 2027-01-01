@@ -167,38 +167,38 @@ public struct DefinitionsSession: Codable, Sendable {
     }
 }
 
-extension DefinitionsSession {
-    public init(from decoder: Decoder) throws {
+public extension DefinitionsSession {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.parentSessionId = try container.sdkDecodeIfPresent(.parentSessionId)
-        self.forkId = try container.sdkDecodeIfPresent(.forkId)
-        self.forkFromCheckpointId = try container.sdkDecodeIfPresent(.forkFromCheckpointId)
-        self.agentKind = try container.sdkDecodeIfPresent(.agentKind)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.sandboxId = try container.sdkDecodeIfPresent(.sandboxId)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.lastEventAt = try container.sdkDecodeIfPresent(.lastEventAt)
-        self.keepWarm = try container.sdkDecodeIfPresent(.keepWarm)
-        self.resumeOnTopoff = try container.sdkDecodeIfPresent(.resumeOnTopoff)
-        self.pauseReason = try container.sdkDecodeIfPresent(.pauseReason)
-        self.idleTimeoutSeconds = try container.sdkDecodeIfPresent(.idleTimeoutSeconds)
-        self.repoHint = try container.sdkDecodeIfPresent(.repoHint)
-        self.warnings = try container.sdkDecodeIfPresent(.warnings)
-        self.configId = try container.sdkDecodeIfPresent(.configId)
-        self.openaiSessionId = try container.sdkDecodeIfPresent(.openaiSessionId)
-        self.openaiEnvironmentId = try container.sdkDecodeIfPresent(.openaiEnvironmentId)
-        if let value = self.forkId {
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        name = try container.sdkDecodeIfPresent(.name)
+        parentSessionId = try container.sdkDecodeIfPresent(.parentSessionId)
+        forkId = try container.sdkDecodeIfPresent(.forkId)
+        forkFromCheckpointId = try container.sdkDecodeIfPresent(.forkFromCheckpointId)
+        agentKind = try container.sdkDecodeIfPresent(.agentKind)
+        status = try container.sdkDecodeIfPresent(.status)
+        sandboxId = try container.sdkDecodeIfPresent(.sandboxId)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        lastEventAt = try container.sdkDecodeIfPresent(.lastEventAt)
+        keepWarm = try container.sdkDecodeIfPresent(.keepWarm)
+        resumeOnTopoff = try container.sdkDecodeIfPresent(.resumeOnTopoff)
+        pauseReason = try container.sdkDecodeIfPresent(.pauseReason)
+        idleTimeoutSeconds = try container.sdkDecodeIfPresent(.idleTimeoutSeconds)
+        repoHint = try container.sdkDecodeIfPresent(.repoHint)
+        warnings = try container.sdkDecodeIfPresent(.warnings)
+        configId = try container.sdkDecodeIfPresent(.configId)
+        openaiSessionId = try container.sdkDecodeIfPresent(.openaiSessionId)
+        openaiEnvironmentId = try container.sdkDecodeIfPresent(.openaiEnvironmentId)
+        if let value = forkId {
             try sdkValidateUuid("fork_id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.lastEventAt {
+        if let value = lastEventAt {
             try sdkValidateDateTime("last_event_at", sdkWireString(value))
         }
-        if let value = self.configId {
+        if let value = configId {
             try sdkValidateUuid("config_id", value)
         }
     }
@@ -222,11 +222,11 @@ public struct DefinitionsListSessionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DefinitionsListSessionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension DefinitionsListSessionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessions = try container.sdkDecodeIfPresent(.sessions)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        sessions = try container.sdkDecodeIfPresent(.sessions)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -244,9 +244,9 @@ public struct DefinitionsCreateSessionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DefinitionsCreateSessionResponse {
-    public init(from decoder: Decoder) throws {
+public extension DefinitionsCreateSessionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeIfPresent(.session)
+        session = try container.sdkDecodeIfPresent(.session)
     }
 }

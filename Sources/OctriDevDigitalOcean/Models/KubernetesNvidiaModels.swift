@@ -19,10 +19,10 @@ public struct NvidiaGpuDraDriver: Codable, Sendable {
     }
 }
 
-extension NvidiaGpuDraDriver {
-    public init(from decoder: Decoder) throws {
+public extension NvidiaGpuDraDriver {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -42,9 +42,9 @@ public struct NvidiaGpuDevicePlugin: Codable, Sendable {
     }
 }
 
-extension NvidiaGpuDevicePlugin {
-    public init(from decoder: Decoder) throws {
+public extension NvidiaGpuDevicePlugin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }

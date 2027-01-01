@@ -16,9 +16,9 @@ public struct DropletBackupPolicyResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DropletBackupPolicyResponse {
-    public init(from decoder: Decoder) throws {
+public extension DropletBackupPolicyResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.policy = try container.sdkDecodeIfPresent(.policy)
+        policy = try container.sdkDecodeIfPresent(.policy)
     }
 }

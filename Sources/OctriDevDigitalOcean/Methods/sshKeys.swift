@@ -9,7 +9,7 @@ import Foundation
 
 public enum SshKeysMethods {}
 
-extension SshKeysMethods {
+public extension SshKeysMethods {
     /// To list all of the keys in your account, send a GET request to `/v2/account/keys`. The response will be a JSON
     /// object with a key set to `ssh_keys`. The value of this will be an array of ssh_key objects, each of which
     /// contains the standard ssh_key attributes.
@@ -17,17 +17,17 @@ extension SshKeysMethods {
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func sshKeysList(
+    static func sshKeysList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SshKeysAll {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -42,7 +42,8 @@ extension SshKeysMethods {
             decoder: .json,
             operationId: "sshKeys_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -56,7 +57,7 @@ extension SshKeysMethods {
     ///     Droplet creation.
     ///   - name: A human-readable display name for this key, used to easily identify
     ///     the SSH keys when they are displayed.
-    public static func sshKeysCreate(
+    static func sshKeysCreate(
         config: ClientConfig,
         publicKey: String,
         name: SshKeyName,
@@ -84,7 +85,7 @@ struct SshKeysCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.publicKey, forKey: SdkCodingKey("public_key"))
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(publicKey, forKey: SdkCodingKey("public_key"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

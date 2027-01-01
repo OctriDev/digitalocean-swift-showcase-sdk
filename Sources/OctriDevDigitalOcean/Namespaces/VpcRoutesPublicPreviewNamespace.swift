@@ -21,7 +21,7 @@ public final class VpcRoutesPublicPreviewNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcRoutes {
-        return try await VpcRoutesPublicPreviewMethods.vpcRoutesList(
+        try await VpcRoutesPublicPreviewMethods.vpcRoutesList(
             config: config,
             vpcUuid: vpcUuid,
             perPage: perPage,
@@ -39,7 +39,7 @@ public final class VpcRoutesPublicPreviewNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcSubnetRoutes {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesList(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesList(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -60,7 +60,7 @@ public final class VpcRoutesPublicPreviewNamespace: Sendable {
         targetUrns: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleRoute {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesCreate(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesCreate(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -80,7 +80,7 @@ public final class VpcRoutesPublicPreviewNamespace: Sendable {
         targetUrns: [String],
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleRoute {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesUpdate(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesUpdate(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -100,7 +100,7 @@ public final class VpcRoutesPublicPreviewNamespace: Sendable {
         routeUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesDelete(
+        try await VpcRoutesPublicPreviewMethods.vpcSubnetRoutesDelete(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,

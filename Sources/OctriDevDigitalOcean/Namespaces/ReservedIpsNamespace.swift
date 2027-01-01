@@ -19,7 +19,7 @@ public final class ReservedIpsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpList {
-        return try await ReservedIpsMethods.reservedIpsList(
+        try await ReservedIpsMethods.reservedIpsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -40,7 +40,7 @@ public final class ReservedIpsNamespace: Sendable {
         body: ReservedIpCreate,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpCreated {
-        return try await ReservedIpsMethods.reservedIpsCreate(
+        try await ReservedIpsMethods.reservedIpsCreate(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -49,7 +49,7 @@ public final class ReservedIpsNamespace: Sendable {
 
     /// To show information about a reserved IP, send a GET request to `/v2/reserved_ips/$RESERVED_IP_ADDR`.
     public func get(reservedIp: String, requestOptions: RequestOptions? = nil) async throws -> ReservedIpResponse {
-        return try await ReservedIpsMethods.reservedIpsGet(
+        try await ReservedIpsMethods.reservedIpsGet(
             config: config,
             reservedIp: reservedIp,
             requestOptions: requestOptions
@@ -61,7 +61,7 @@ public final class ReservedIpsNamespace: Sendable {
     /// response. This indicates that the request was processed successfully.
     @discardableResult
     public func delete(reservedIp: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ReservedIpsMethods.reservedIpsDelete(
+        try await ReservedIpsMethods.reservedIpsDelete(
             config: config,
             reservedIp: reservedIp,
             requestOptions: requestOptions

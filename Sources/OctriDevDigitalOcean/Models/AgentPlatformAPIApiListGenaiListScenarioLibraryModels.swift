@@ -46,14 +46,14 @@ public struct ApiListScenarioLibraryOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListScenarioLibraryOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListScenarioLibraryOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableCategories = try container.sdkDecodeIfPresent(.availableCategories)
-        self.availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
-        self.availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.scenarios = try container.sdkDecodeIfPresent(.scenarios)
+        availableCategories = try container.sdkDecodeIfPresent(.availableCategories)
+        availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
+        availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        scenarios = try container.sdkDecodeIfPresent(.scenarios)
     }
 }

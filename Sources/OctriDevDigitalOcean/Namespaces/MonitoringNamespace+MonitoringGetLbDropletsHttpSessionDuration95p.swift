@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringNamespace {
+public extension MonitoringNamespace {
     /// To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load balancer, send a GET
     /// request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
-    public func getLbDropletsHttpSessionDuration95p(
+    func getLbDropletsHttpSessionDuration95p(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsHttpSessionDuration95p(
+        try await MonitoringMethods.monitoringGetLbDropletsHttpSessionDuration95p(
             config: config,
             lbId: lbId,
             start: start,
@@ -27,13 +27,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
-    public func getLbDropletsHttpResponseTimeAvg(
+    func getLbDropletsHttpResponseTimeAvg(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTimeAvg(
+        try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTimeAvg(
             config: config,
             lbId: lbId,
             start: start,
@@ -44,13 +44,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request
     /// to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
-    public func getLbDropletsHttpResponseTime50p(
+    func getLbDropletsHttpResponseTime50p(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTime50p(
+        try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTime50p(
             config: config,
             lbId: lbId,
             start: start,
@@ -61,13 +61,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer, send a GET request
     /// to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
-    public func getLbDropletsHttpResponseTime95p(
+    func getLbDropletsHttpResponseTime95p(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTime95p(
+        try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTime95p(
             config: config,
             lbId: lbId,
             start: start,
@@ -78,13 +78,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer, send a GET request
     /// to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
-    public func getLbDropletsHttpResponseTime99p(
+    func getLbDropletsHttpResponseTime99p(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTime99p(
+        try await MonitoringMethods.monitoringGetLbDropletsHttpResponseTime99p(
             config: config,
             lbId: lbId,
             start: start,
@@ -95,13 +95,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets queue size for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/droplets_queue_size`.
-    public func getLbDropletsQueueSize(
+    func getLbDropletsQueueSize(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsQueueSize(
+        try await MonitoringMethods.monitoringGetLbDropletsQueueSize(
             config: config,
             lbId: lbId,
             start: start,
@@ -112,13 +112,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
-    public func getLbDropletsHttpResponses(
+    func getLbDropletsHttpResponses(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsHttpResponses(
+        try await MonitoringMethods.monitoringGetLbDropletsHttpResponses(
             config: config,
             lbId: lbId,
             start: start,
@@ -129,13 +129,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets active connections for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/droplets_connections`.
-    public func getLbDropletsConnections(
+    func getLbDropletsConnections(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsConnections(
+        try await MonitoringMethods.monitoringGetLbDropletsConnections(
             config: config,
             lbId: lbId,
             start: start,
@@ -145,16 +145,16 @@ extension MonitoringNamespace {
     }
 }
 
-extension MonitoringNamespace {
+public extension MonitoringNamespace {
     /// To retrieve Droplets health check status for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/droplets_health_checks`.
-    public func getLbDropletsHealthChecks(
+    func getLbDropletsHealthChecks(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsHealthChecks(
+        try await MonitoringMethods.monitoringGetLbDropletsHealthChecks(
             config: config,
             lbId: lbId,
             start: start,
@@ -165,13 +165,13 @@ extension MonitoringNamespace {
 
     /// To retrieve Droplets downtime status for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/droplets_downtime`.
-    public func getLbDropletsDowntime(
+    func getLbDropletsDowntime(
         lbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetLbDropletsDowntime(
+        try await MonitoringMethods.monitoringGetLbDropletsDowntime(
             config: config,
             lbId: lbId,
             start: start,
@@ -182,13 +182,13 @@ extension MonitoringNamespace {
 
     /// To retrieve the current size for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/current_instances`.
-    public func getDropletAutoscaleCurrentInstances(
+    func getDropletAutoscaleCurrentInstances(
         autoscalePoolId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDropletAutoscaleCurrentInstances(
+        try await MonitoringMethods.monitoringGetDropletAutoscaleCurrentInstances(
             config: config,
             autoscalePoolId: autoscalePoolId,
             start: start,
@@ -199,13 +199,13 @@ extension MonitoringNamespace {
 
     /// To retrieve the target size for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/target_instances`.
-    public func getDropletAutoscaleTargetInstances(
+    func getDropletAutoscaleTargetInstances(
         autoscalePoolId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDropletAutoscaleTargetInstances(
+        try await MonitoringMethods.monitoringGetDropletAutoscaleTargetInstances(
             config: config,
             autoscalePoolId: autoscalePoolId,
             start: start,
@@ -216,13 +216,13 @@ extension MonitoringNamespace {
 
     /// To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
-    public func getDropletAutoscaleCurrentCpuUtilizationYml(
+    func getDropletAutoscaleCurrentCpuUtilizationYml(
         autoscalePoolId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
+        try await MonitoringMethods.monitoringGetDropletAutoscaleCurrentCpuUtilizationYml(
             config: config,
             autoscalePoolId: autoscalePoolId,
             start: start,
@@ -233,13 +233,13 @@ extension MonitoringNamespace {
 
     /// To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
-    public func getDropletAutoscaleTargetCpuUtilization(
+    func getDropletAutoscaleTargetCpuUtilization(
         autoscalePoolId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDropletAutoscaleTargetCpuUtilization(
+        try await MonitoringMethods.monitoringGetDropletAutoscaleTargetCpuUtilization(
             config: config,
             autoscalePoolId: autoscalePoolId,
             start: start,
@@ -250,13 +250,13 @@ extension MonitoringNamespace {
 
     /// To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
-    public func getDropletAutoscaleCurrentMemoryUtilization(
+    func getDropletAutoscaleCurrentMemoryUtilization(
         autoscalePoolId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDropletAutoscaleCurrentMemoryUtilization(
+        try await MonitoringMethods.monitoringGetDropletAutoscaleCurrentMemoryUtilization(
             config: config,
             autoscalePoolId: autoscalePoolId,
             start: start,
@@ -267,13 +267,13 @@ extension MonitoringNamespace {
 
     /// To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
-    public func getDropletAutoscaleTargetMemoryUtilization(
+    func getDropletAutoscaleTargetMemoryUtilization(
         autoscalePoolId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDropletAutoscaleTargetMemoryUtilization(
+        try await MonitoringMethods.monitoringGetDropletAutoscaleTargetMemoryUtilization(
             config: config,
             autoscalePoolId: autoscalePoolId,
             start: start,
@@ -283,17 +283,17 @@ extension MonitoringNamespace {
     }
 }
 
-extension MonitoringNamespace {
+public extension MonitoringNamespace {
     /// Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level CPU usage. Use
     /// **aggregate** to get avg, max, or min over the range.
-    public func getDatabaseMysqlCpuUsage(
+    func getDatabaseMysqlCpuUsage(
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlCpuUsage(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlCpuUsage(
             config: config,
             dbId: dbId,
             aggregate: aggregate,
@@ -306,7 +306,7 @@ extension MonitoringNamespace {
     /// Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
     /// (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over
     /// that window over the time range.
-    public func getDatabaseMysqlLoad(
+    func getDatabaseMysqlLoad(
         dbId: String,
         metric: MonitoringGetDatabaseMysqlLoadMetric,
         aggregate: MonitoringGetDatabaseMysqlLoadAggregate,
@@ -314,7 +314,7 @@ extension MonitoringNamespace {
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlLoad(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlLoad(
             config: config,
             dbId: dbId,
             metric: metric,
@@ -326,14 +326,14 @@ extension MonitoringNamespace {
     }
 
     /// Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
-    public func getDatabaseMysqlMemoryUsage(
+    func getDatabaseMysqlMemoryUsage(
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlMemoryUsage(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlMemoryUsage(
             config: config,
             dbId: dbId,
             aggregate: aggregate,
@@ -344,14 +344,14 @@ extension MonitoringNamespace {
     }
 
     /// Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
-    public func getDatabaseMysqlDiskUsage(
+    func getDatabaseMysqlDiskUsage(
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlDiskUsage(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlDiskUsage(
             config: config,
             dbId: dbId,
             aggregate: aggregate,
@@ -362,13 +362,13 @@ extension MonitoringNamespace {
     }
 
     /// Retrieve current threads connected for a MySQL service (gauge).
-    public func getDatabaseMysqlThreadsConnected(
+    func getDatabaseMysqlThreadsConnected(
         dbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlThreadsConnected(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlThreadsConnected(
             config: config,
             dbId: dbId,
             start: start,
@@ -378,13 +378,13 @@ extension MonitoringNamespace {
     }
 
     /// Retrieve threads created rate for a MySQL service (per second).
-    public func getDatabaseMysqlThreadsCreatedRate(
+    func getDatabaseMysqlThreadsCreatedRate(
         dbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlThreadsCreatedRate(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlThreadsCreatedRate(
             config: config,
             dbId: dbId,
             start: start,
@@ -394,13 +394,13 @@ extension MonitoringNamespace {
     }
 
     /// Retrieve active (running) threads for a MySQL service.
-    public func getDatabaseMysqlThreadsActive(
+    func getDatabaseMysqlThreadsActive(
         dbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlThreadsActive(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlThreadsActive(
             config: config,
             dbId: dbId,
             start: start,
@@ -411,13 +411,13 @@ extension MonitoringNamespace {
 
     /// Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an
     /// index.
-    public func getDatabaseMysqlIndexVsSequentialReads(
+    func getDatabaseMysqlIndexVsSequentialReads(
         dbId: String,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlIndexVsSequentialReads(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlIndexVsSequentialReads(
             config: config,
             dbId: dbId,
             start: start,
@@ -427,17 +427,17 @@ extension MonitoringNamespace {
     }
 }
 
-extension MonitoringNamespace {
+public extension MonitoringNamespace {
     /// Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select, insert, update, or
     /// delete.
-    public func getDatabaseMysqlOpRates(
+    func getDatabaseMysqlOpRates(
         dbId: String,
         metric: MonitoringGetDatabaseMysqlOpRatesMetric,
         start: String,
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlOpRates(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlOpRates(
             config: config,
             dbId: dbId,
             metric: metric,
@@ -449,7 +449,7 @@ extension MonitoringNamespace {
 
     /// Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
     /// update, delete).
-    public func getDatabaseMysqlSchemaThroughput(
+    func getDatabaseMysqlSchemaThroughput(
         dbId: String,
         schema: String,
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
@@ -457,7 +457,7 @@ extension MonitoringNamespace {
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlSchemaThroughput(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlSchemaThroughput(
             config: config,
             dbId: dbId,
             schema: schema,
@@ -470,7 +470,7 @@ extension MonitoringNamespace {
 
     /// Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric** (insert, fetch, update,
     /// delete).
-    public func getDatabaseMysqlSchemaLatency(
+    func getDatabaseMysqlSchemaLatency(
         dbId: String,
         schema: String,
         metric: MonitoringGetDatabaseMysqlSchemaThroughputMetric,
@@ -478,7 +478,7 @@ extension MonitoringNamespace {
         end: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> Metrics {
-        return try await MonitoringMethods.monitoringGetDatabaseMysqlSchemaLatency(
+        try await MonitoringMethods.monitoringGetDatabaseMysqlSchemaLatency(
             config: config,
             dbId: dbId,
             schema: schema,

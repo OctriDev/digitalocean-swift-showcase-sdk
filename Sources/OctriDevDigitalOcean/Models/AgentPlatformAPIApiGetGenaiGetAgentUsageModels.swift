@@ -22,10 +22,10 @@ public struct ApiGetAgentUsageOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiGetAgentUsageOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetAgentUsageOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.logInsightsUsage = try container.sdkDecodeIfPresent(.logInsightsUsage)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        logInsightsUsage = try container.sdkDecodeIfPresent(.logInsightsUsage)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }

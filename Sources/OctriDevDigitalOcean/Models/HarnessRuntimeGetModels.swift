@@ -19,10 +19,10 @@ public struct GetIngressUrlResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetIngressUrlResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetIngressUrlResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ingressUrl = try container.sdkDecodeIfPresent(.ingressUrl)
+        ingressUrl = try container.sdkDecodeIfPresent(.ingressUrl)
     }
 }
 
@@ -39,10 +39,10 @@ public struct GetTemplateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetTemplateResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetTemplateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.template = try container.sdkDecodeIfPresent(.template)
+        template = try container.sdkDecodeIfPresent(.template)
     }
 }
 
@@ -59,10 +59,10 @@ public struct GetTemplateBuildResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetTemplateBuildResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetTemplateBuildResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.build = try container.sdkDecodeIfPresent(.build)
+        build = try container.sdkDecodeIfPresent(.build)
     }
 }
 
@@ -83,10 +83,10 @@ public struct GetTriggerResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetTriggerResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetTriggerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.trigger = try container.sdkDecodeIfPresent(.trigger)
+        trigger = try container.sdkDecodeIfPresent(.trigger)
     }
 }
 
@@ -104,10 +104,10 @@ public struct GetTriggerExecutionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetTriggerExecutionResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetTriggerExecutionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.execution = try container.sdkDecodeIfPresent(.execution)
+        execution = try container.sdkDecodeIfPresent(.execution)
     }
 }
 
@@ -127,10 +127,10 @@ public struct GetCheckpointResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetCheckpointResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetCheckpointResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkpoint = try container.sdkDecodeIfPresent(.checkpoint)
+        checkpoint = try container.sdkDecodeIfPresent(.checkpoint)
     }
 }
 
@@ -148,9 +148,9 @@ public struct GetSessionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetSessionResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetSessionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeIfPresent(.session)
+        session = try container.sdkDecodeIfPresent(.session)
     }
 }

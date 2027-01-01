@@ -21,7 +21,7 @@ public final class SizesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllSizes {
-        return try await SizesMethods.sizesList(
+        try await SizesMethods.sizesList(
             config: config,
             perPage: perPage,
             page: page,

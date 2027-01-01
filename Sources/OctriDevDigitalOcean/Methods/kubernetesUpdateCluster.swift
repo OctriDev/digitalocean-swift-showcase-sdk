@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
-    public struct KubernetesUpdateClusterOptions: Codable, Sendable {
+public extension KubernetesMethods {
+    struct KubernetesUpdateClusterOptions: Codable, Sendable {
         public var clusterId: String
         public var name: String
         public var tags: [String]?
@@ -136,7 +136,7 @@ extension KubernetesMethods {
     ///   - corednsAutoscaler: An object specifying whether the Cluster Proportional
     ///     Autoscaler (CPA) add-on for CoreDNS should be enabled for the Kubernetes
     ///     cluster.
-    public static func kubernetesUpdateCluster(
+    static func kubernetesUpdateCluster(
         config: ClientConfig,
         options: KubernetesUpdateClusterOptions,
         requestOptions: RequestOptions? = nil
@@ -158,7 +158,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -205,64 +205,64 @@ extension KubernetesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-            try keyedContainer.encodeIfPresent(self.maintenancePolicy, forKey: SdkCodingKey("maintenance_policy"))
-            try keyedContainer.encodeIfPresent(self.autoUpgrade, forKey: SdkCodingKey("auto_upgrade"))
-            try keyedContainer.encodeIfPresent(self.surgeUpgrade, forKey: SdkCodingKey("surge_upgrade"))
-            try keyedContainer.encodeIfPresent(self.ha, forKey: SdkCodingKey("ha"))
-            try keyedContainer.encodeIfPresent(self.gpuOperatorReady, forKey: SdkCodingKey("gpu_operator_ready"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+            try keyedContainer.encodeIfPresent(maintenancePolicy, forKey: SdkCodingKey("maintenance_policy"))
+            try keyedContainer.encodeIfPresent(autoUpgrade, forKey: SdkCodingKey("auto_upgrade"))
+            try keyedContainer.encodeIfPresent(surgeUpgrade, forKey: SdkCodingKey("surge_upgrade"))
+            try keyedContainer.encodeIfPresent(ha, forKey: SdkCodingKey("ha"))
+            try keyedContainer.encodeIfPresent(gpuOperatorReady, forKey: SdkCodingKey("gpu_operator_ready"))
             try keyedContainer.encodeIfPresent(
-                self.controlPlaneFirewall,
+                controlPlaneFirewall,
                 forKey: SdkCodingKey("control_plane_firewall")
             )
             try keyedContainer.encodeIfPresent(
-                self.clusterAutoscalerConfiguration,
+                clusterAutoscalerConfiguration,
                 forKey: SdkCodingKey("cluster_autoscaler_configuration")
             )
-            try keyedContainer.encodeIfPresent(self.sso, forKey: SdkCodingKey("sso"))
-            try keyedContainer.encodeIfPresent(self.routingAgent, forKey: SdkCodingKey("routing_agent"))
+            try keyedContainer.encodeIfPresent(sso, forKey: SdkCodingKey("sso"))
+            try keyedContainer.encodeIfPresent(routingAgent, forKey: SdkCodingKey("routing_agent"))
             try keyedContainer.encodeIfPresent(
-                self.p2pOciRegistryPlugin,
+                p2pOciRegistryPlugin,
                 forKey: SdkCodingKey("p2p_oci_registry_plugin")
             )
-            try keyedContainer.encodeIfPresent(self.nfsCsiPlugin, forKey: SdkCodingKey("nfs_csi_plugin"))
-            try keyedContainer.encodeIfPresent(self.amdGpuDevicePlugin, forKey: SdkCodingKey("amd_gpu_device_plugin"))
+            try keyedContainer.encodeIfPresent(nfsCsiPlugin, forKey: SdkCodingKey("nfs_csi_plugin"))
+            try keyedContainer.encodeIfPresent(amdGpuDevicePlugin, forKey: SdkCodingKey("amd_gpu_device_plugin"))
             try keyedContainer.encodeIfPresent(
-                self.amdGpuDeviceMetricsExporterPlugin,
+                amdGpuDeviceMetricsExporterPlugin,
                 forKey: SdkCodingKey("amd_gpu_device_metrics_exporter_plugin")
             )
             try keyedContainer.encodeIfPresent(
-                self.nvidiaGpuDevicePlugin,
+                nvidiaGpuDevicePlugin,
                 forKey: SdkCodingKey("nvidia_gpu_device_plugin")
             )
-            try keyedContainer.encodeIfPresent(self.nvidiaGpuDraDriver, forKey: SdkCodingKey("nvidia_gpu_dra_driver"))
-            try keyedContainer.encodeIfPresent(self.amdGpuDraDriver, forKey: SdkCodingKey("amd_gpu_dra_driver"))
-            try keyedContainer.encodeIfPresent(self.rdmaSharedDevPlugin, forKey: SdkCodingKey("rdma_shared_dev_plugin"))
-            try keyedContainer.encodeIfPresent(self.corednsAutoscaler, forKey: SdkCodingKey("coredns_autoscaler"))
+            try keyedContainer.encodeIfPresent(nvidiaGpuDraDriver, forKey: SdkCodingKey("nvidia_gpu_dra_driver"))
+            try keyedContainer.encodeIfPresent(amdGpuDraDriver, forKey: SdkCodingKey("amd_gpu_dra_driver"))
+            try keyedContainer.encodeIfPresent(rdmaSharedDevPlugin, forKey: SdkCodingKey("rdma_shared_dev_plugin"))
+            try keyedContainer.encodeIfPresent(corednsAutoscaler, forKey: SdkCodingKey("coredns_autoscaler"))
         }
 
         init(options: KubernetesUpdateClusterOptions) {
-            self.name = options.name
-            self.tags = options.tags
-            self.maintenancePolicy = options.maintenancePolicy
-            self.autoUpgrade = options.autoUpgrade
-            self.surgeUpgrade = options.surgeUpgrade
-            self.ha = options.ha
-            self.gpuOperatorReady = options.gpuOperatorReady
-            self.controlPlaneFirewall = options.controlPlaneFirewall
-            self.clusterAutoscalerConfiguration = options.clusterAutoscalerConfiguration
-            self.sso = options.sso
-            self.routingAgent = options.routingAgent
-            self.p2pOciRegistryPlugin = options.p2pOciRegistryPlugin
-            self.nfsCsiPlugin = options.nfsCsiPlugin
-            self.amdGpuDevicePlugin = options.amdGpuDevicePlugin
-            self.amdGpuDeviceMetricsExporterPlugin = options.amdGpuDeviceMetricsExporterPlugin
-            self.nvidiaGpuDevicePlugin = options.nvidiaGpuDevicePlugin
-            self.nvidiaGpuDraDriver = options.nvidiaGpuDraDriver
-            self.amdGpuDraDriver = options.amdGpuDraDriver
-            self.rdmaSharedDevPlugin = options.rdmaSharedDevPlugin
-            self.corednsAutoscaler = options.corednsAutoscaler
+            name = options.name
+            tags = options.tags
+            maintenancePolicy = options.maintenancePolicy
+            autoUpgrade = options.autoUpgrade
+            surgeUpgrade = options.surgeUpgrade
+            ha = options.ha
+            gpuOperatorReady = options.gpuOperatorReady
+            controlPlaneFirewall = options.controlPlaneFirewall
+            clusterAutoscalerConfiguration = options.clusterAutoscalerConfiguration
+            sso = options.sso
+            routingAgent = options.routingAgent
+            p2pOciRegistryPlugin = options.p2pOciRegistryPlugin
+            nfsCsiPlugin = options.nfsCsiPlugin
+            amdGpuDevicePlugin = options.amdGpuDevicePlugin
+            amdGpuDeviceMetricsExporterPlugin = options.amdGpuDeviceMetricsExporterPlugin
+            nvidiaGpuDevicePlugin = options.nvidiaGpuDevicePlugin
+            nvidiaGpuDraDriver = options.nvidiaGpuDraDriver
+            amdGpuDraDriver = options.amdGpuDraDriver
+            rdmaSharedDevPlugin = options.rdmaSharedDevPlugin
+            corednsAutoscaler = options.corednsAutoscaler
         }
     }
 }

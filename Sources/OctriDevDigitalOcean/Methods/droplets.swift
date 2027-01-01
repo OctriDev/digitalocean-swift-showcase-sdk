@@ -9,7 +9,7 @@ import Foundation
 
 public enum DropletsMethods {}
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To list all Droplets in your account, send a GET request to `/v2/droplets`. The response body will be a JSON
     /// object with a key of `droplets`. This will be set to an array containing objects each representing a Droplet.
     /// These will contain the standard Droplet attributes. ### Filtering Results by Tag It's possible to request
@@ -28,7 +28,7 @@ extension DropletsMethods {
     ///   - type: When `type` is set to `gpus`, only GPU Droplets will be returned. By
     ///     default, only non-GPU Droplets are returned. Can not be combined with
     ///     `tag_name`.
-    public static func dropletsList(
+    static func dropletsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -37,11 +37,11 @@ extension DropletsMethods {
         type: DropletsListType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDroplets {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -59,7 +59,8 @@ extension DropletsMethods {
             decoder: .json,
             operationId: "droplets_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -81,7 +82,7 @@ extension DropletsMethods {
     /// standard Droplet attributes. The response code, 202 Accepted, does not indicate the success or failure of any
     /// operation, just that the request has been accepted for processing. The array of `actions` returned as part of
     /// the response's `links` object can be used to check the status of each individual Droplet create event.
-    public static func dropletsCreate(
+    static func dropletsCreate(
         config: ClientConfig,
         body: DropletsCreateRequestBody? = nil,
         requestOptions: RequestOptions? = nil
@@ -90,7 +91,7 @@ extension DropletsMethods {
             "POST",
             "/v2/droplets",
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "droplets_create",
             options: requestOptions,

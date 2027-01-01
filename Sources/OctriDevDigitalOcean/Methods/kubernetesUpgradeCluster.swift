@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a POST request to
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request must specify a version attribute.
     /// Available upgrade versions for a cluster can be fetched from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
@@ -16,7 +16,7 @@ extension KubernetesMethods {
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
     ///   - version: The slug identifier for the version of Kubernetes that the
     ///     cluster will be upgraded to.
-    public static func kubernetesUpgradeCluster(
+    static func kubernetesUpgradeCluster(
         config: ClientConfig,
         clusterId: String,
         version: String? = nil,
@@ -39,7 +39,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -50,7 +50,7 @@ extension KubernetesMethods {
     ///
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
-    public static func kubernetesListNodePools(
+    static func kubernetesListNodePools(
         config: ClientConfig,
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -69,7 +69,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -80,7 +80,7 @@ extension KubernetesMethods {
     ///
     /// - Parameters:
     ///   - clusterId: A unique ID that can be used to reference a Kubernetes cluster.
-    public static func kubernetesAddNodePool(
+    static func kubernetesAddNodePool(
         config: ClientConfig,
         clusterId: String,
         body: KubernetesNodePoolRequest,
@@ -92,7 +92,7 @@ extension KubernetesMethods {
             "POST",
             ["/v2/kubernetes/clusters/", sdkPathParameter("cluster_id", clusterId), "/node_pools"].joined(),
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "kubernetes_add_nodePool",
             options: requestOptions,
@@ -101,7 +101,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -113,6 +113,6 @@ struct KubernetesUpgradeClusterRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.version, forKey: SdkCodingKey("version"))
+        try keyedContainer.encodeIfPresent(version, forKey: SdkCodingKey("version"))
     }
 }

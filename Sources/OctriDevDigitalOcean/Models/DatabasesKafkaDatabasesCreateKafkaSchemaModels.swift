@@ -34,13 +34,13 @@ public struct KafkaSchema: Codable, Sendable, SdkResource {
     }
 }
 
-extension KafkaSchema {
-    public init(from decoder: Decoder) throws {
+public extension KafkaSchema {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.schemaId = try container.sdkDecodeRequired(.schemaId)
-        self.subjectName = try container.sdkDecodeRequired(.subjectName)
-        self.schemaType = try container.sdkDecodeRequired(.schemaType)
-        self.schema = try container.sdkDecodeRequired(.schema)
+        schemaId = try container.sdkDecodeRequired(.schemaId)
+        subjectName = try container.sdkDecodeRequired(.subjectName)
+        schemaType = try container.sdkDecodeRequired(.schemaType)
+        schema = try container.sdkDecodeRequired(.schema)
     }
 }
 

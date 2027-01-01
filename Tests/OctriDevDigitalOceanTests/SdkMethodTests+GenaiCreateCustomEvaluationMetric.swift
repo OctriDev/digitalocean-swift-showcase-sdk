@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_custom_evaluation_metric")
         let actual = try await client.agentPlatformApi.genaiCreateCustomEvaluationMetric(
-                    config: example.argument("config"),
-                    description: "\"Scores adherence to our support macros\"",
-                    metricName: "\"My domain tone metric\""
-                )
+            config: example.argument("config"),
+            description: "\"Scores adherence to our support macros\"",
+            metricName: "\"My domain tone metric\""
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_custom_evaluation_metric", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateCustomEvaluationMetric(
-                    config: example.argument("config"),
-                    description: "\"Scores adherence to our support macros\"",
-                    metricName: "\"My domain tone metric\""
-                )
+            try await client.agentPlatformApi.genaiCreateCustomEvaluationMetric(
+                config: example.argument("config"),
+                description: "\"Scores adherence to our support macros\"",
+                metricName: "\"My domain tone metric\""
+            )
         }
     }
 }

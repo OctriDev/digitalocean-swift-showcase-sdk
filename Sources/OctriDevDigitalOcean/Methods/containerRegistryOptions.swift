@@ -7,7 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated and may be removed in a future version. There is no alternative.****Note:
     /// This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** This endpoint serves to provide
     /// additional information as to which option values are available when creating a container registry. There are
@@ -17,8 +18,7 @@ extension ContainerRegistryMethods {
     /// available options, send a GET request to `/v2/registry/options`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryGetOptions(
+    static func registryGetOptions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> RegistryOptionsResponse {

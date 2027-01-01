@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
     ///
     /// - Parameters:
@@ -17,7 +17,7 @@ extension HarnessRuntimeMethods {
     ///     starts from the beginning.
     ///   - kind: Optional filter by trigger kind.
     ///   - status: Optional filter by trigger status.
-    public static func harnessListTriggers(
+    static func harnessListTriggers(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -25,7 +25,7 @@ extension HarnessRuntimeMethods {
         status: TriggerStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListTriggersResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1)
         }
 
@@ -47,8 +47,9 @@ extension HarnessRuntimeMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -61,7 +62,7 @@ extension HarnessRuntimeMethods {
     ///     starts from the beginning.
     ///   - kind: Optional filter by trigger kind.
     ///   - status: Optional filter by trigger status.
-    public static func harnessListTriggersPaginated(
+    static func harnessListTriggersPaginated(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -81,13 +82,13 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListTriggersPage: Sendable {
+    struct HarnessListTriggersPage: Sendable {
         public let data: ListTriggersResponse
         public let items: [Trigger]
         public let hasMore: Bool
     }
 
-    public static func harnessListTriggersPages(
+    static func harnessListTriggersPages(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -95,7 +96,7 @@ extension HarnessRuntimeMethods {
         status: TriggerStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HarnessListTriggersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await harnessListTriggers(
@@ -107,11 +108,17 @@ extension HarnessRuntimeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.triggers ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(HarnessListTriggersPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

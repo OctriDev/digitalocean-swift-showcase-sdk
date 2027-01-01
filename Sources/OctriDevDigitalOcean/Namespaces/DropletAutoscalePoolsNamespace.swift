@@ -22,7 +22,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllAutoscalePools {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsList(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -44,7 +44,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         dropletTemplate: AutoscalePoolDropletTemplate,
         requestOptions: RequestOptions? = nil
     ) async throws -> AutoscalePoolCreateResponse {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsCreate(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsCreate(
             config: self.config,
             name: name,
             config2: config,
@@ -59,7 +59,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         autoscalePoolId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingAutoscalePool {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsGet(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsGet(
             config: config,
             autoscalePoolId: autoscalePoolId,
             requestOptions: requestOptions
@@ -80,7 +80,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         dropletTemplate: AutoscalePoolDropletTemplate,
         requestOptions: RequestOptions? = nil
     ) async throws -> AutoscalePoolCreateResponse {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsUpdate(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsUpdate(
             config: self.config,
             autoscalePoolId: autoscalePoolId,
             name: name,
@@ -97,7 +97,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         autoscalePoolId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsDelete(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsDelete(
             config: config,
             autoscalePoolId: autoscalePoolId,
             requestOptions: requestOptions
@@ -112,7 +112,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         xDangerous: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsDeleteDangerous(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsDeleteDangerous(
             config: config,
             autoscalePoolId: autoscalePoolId,
             xDangerous: xDangerous,
@@ -130,7 +130,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllMembers {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsListMembers(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsListMembers(
             config: config,
             autoscalePoolId: autoscalePoolId,
             perPage: perPage,
@@ -148,7 +148,7 @@ public final class DropletAutoscalePoolsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> HistoryEvents {
-        return try await DropletAutoscalePoolsMethods.autoscalepoolsListHistory(
+        try await DropletAutoscalePoolsMethods.autoscalepoolsListHistory(
             config: config,
             autoscalePoolId: autoscalePoolId,
             perPage: perPage,

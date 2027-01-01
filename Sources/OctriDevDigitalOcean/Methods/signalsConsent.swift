@@ -9,7 +9,7 @@ import Foundation
 
 public enum SignalsMethods {}
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To list all signals consent records for your team, send a GET request to `/v1/consent`. Each record indicates
     /// whether signals collection is enabled for a source: per-environment records (`source: agent`) for Harness
     /// Runtime, and the team-level record (`source: inference`) for Serverless Inference chat completions. Pass
@@ -21,7 +21,7 @@ extension SignalsMethods {
     ///     records (Harness Runtime); `inference` returns the team-level record for
     ///     Serverless Inference chat completions. When omitted, records for all sources
     ///     are returned.
-    public static func signalsListConsents(
+    static func signalsListConsents(
         config: ClientConfig,
         source: SignalsListConsentsSource? = nil,
         requestOptions: RequestOptions? = nil
@@ -41,8 +41,9 @@ extension SignalsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -58,7 +59,7 @@ extension SignalsMethods {
     ///     completions). Per-environment consent (`agent`) is managed with `PUT
     ///     /v1/consent/{agent_id}` instead.
     ///   - enabled: Whether to enable signals collection for this source.
-    public static func signalsUpdateTeamConsent(
+    static func signalsUpdateTeamConsent(
         config: ClientConfig,
         source: SignalsUpdateTeamConsentSource,
         enabled: Bool,
@@ -82,8 +83,9 @@ extension SignalsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -93,6 +95,6 @@ struct SignalsUpdateTeamConsentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
     }
 }

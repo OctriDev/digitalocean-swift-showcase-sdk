@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an
     /// index.
     ///
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - dbId: The DBaaS cluster UUID (database ID).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlIndexVsSequentialReads(
+    static func monitoringGetDatabaseMysqlIndexVsSequentialReads(
         config: ClientConfig,
         dbId: String,
         start: String,
@@ -41,8 +41,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -54,7 +55,7 @@ extension MonitoringMethods {
     ///   - metric: Operation type (select, insert, update, or delete).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlOpRates(
+    static func monitoringGetDatabaseMysqlOpRates(
         config: ClientConfig,
         dbId: String,
         metric: MonitoringGetDatabaseMysqlOpRatesMetric,
@@ -82,8 +83,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

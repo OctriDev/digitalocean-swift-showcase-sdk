@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability to
     /// avoid common problems while operating or upgrading the clusters. To request a clusterlint run on your cluster,
     /// send a POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present
@@ -25,7 +25,7 @@ extension KubernetesMethods {
     ///     clusterlint executes checks.
     ///   - excludeChecks: An array of checks that will be run when clusterlint
     ///     executes checks.
-    public static func kubernetesRunClusterLint(
+    static func kubernetesRunClusterLint(
         config: ClientConfig,
         clusterId: String,
         includeGroups: [String]? = nil,
@@ -56,7 +56,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -71,9 +71,9 @@ struct KubernetesRunClusterLintRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.includeGroups, forKey: SdkCodingKey("include_groups"))
-        try keyedContainer.encodeIfPresent(self.includeChecks, forKey: SdkCodingKey("include_checks"))
-        try keyedContainer.encodeIfPresent(self.excludeGroups, forKey: SdkCodingKey("exclude_groups"))
-        try keyedContainer.encodeIfPresent(self.excludeChecks, forKey: SdkCodingKey("exclude_checks"))
+        try keyedContainer.encodeIfPresent(includeGroups, forKey: SdkCodingKey("include_groups"))
+        try keyedContainer.encodeIfPresent(includeChecks, forKey: SdkCodingKey("include_checks"))
+        try keyedContainer.encodeIfPresent(excludeGroups, forKey: SdkCodingKey("exclude_groups"))
+        try keyedContainer.encodeIfPresent(excludeChecks, forKey: SdkCodingKey("exclude_checks"))
     }
 }

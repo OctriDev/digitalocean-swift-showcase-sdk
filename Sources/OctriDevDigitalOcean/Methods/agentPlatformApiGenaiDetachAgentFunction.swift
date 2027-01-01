@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete a function route from an agent, send a DELETE request to
     /// `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
     ///
@@ -15,7 +15,7 @@ extension AgentPlatformApiMethods {
     ///   - agentUuid: The id of the agent the function route belongs to.
     ///   - functionUuid: The function route to be destroyed. This does not destroy
     ///     the function itself.
-    public static func genaiDetachAgentFunction(
+    static func genaiDetachAgentFunction(
         config: ClientConfig,
         agentUuid: String,
         functionUuid: String,
@@ -27,7 +27,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("agent_uuid", agentUuid),
                 "/functions/",
-                sdkPathParameter("function_uuid", functionUuid)
+                sdkPathParameter("function_uuid", functionUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension AgentPlatformApiMethods {
     ///   - agentUuid: The UUID of the agent.
     ///   - agentUuid2: The UUID of the agent.
     ///   - guardrails: The list of guardrails to attach.
-    public static func genaiAttachAgentGuardrails(
+    static func genaiAttachAgentGuardrails(
         config: ClientConfig,
         agentUuid: String,
         agentUuid2: String? = nil,
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -85,7 +85,7 @@ struct GenaiAttachAgentGuardrailsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentUuid2, forKey: SdkCodingKey("agent_uuid"))
-        try keyedContainer.encodeIfPresent(self.guardrails, forKey: SdkCodingKey("guardrails"))
+        try keyedContainer.encodeIfPresent(agentUuid2, forKey: SdkCodingKey("agent_uuid"))
+        try keyedContainer.encodeIfPresent(guardrails, forKey: SdkCodingKey("guardrails"))
     }
 }

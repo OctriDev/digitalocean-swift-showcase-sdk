@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// List alerts associated to the app and any components. This includes configuration information about the alerts
     /// including emails, slack webhooks, and triggering events or conditions.
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    public static func appsListAlerts(
+    static func appsListAlerts(
         config: ClientConfig,
         appId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -46,7 +46,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - appId: The app ID
     ///   - alertId: The alert ID
-    public static func appsAssignAlertDestinations(
+    static func appsAssignAlertDestinations(
         config: ClientConfig,
         appId: String,
         alertId: String,
@@ -63,7 +63,7 @@ extension AppsMethods {
                 sdkPathParameter("app_id", appId),
                 "/alerts/",
                 sdkPathParameter("alert_id", alertId),
-                "/destinations"
+                "/destinations",
             ].joined(),
             config: config,
             body: requestBody,
@@ -75,7 +75,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -88,7 +88,7 @@ struct AppsAssignAlertDestinationsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.emails, forKey: SdkCodingKey("emails"))
-        try keyedContainer.encodeIfPresent(self.slackWebhooks, forKey: SdkCodingKey("slack_webhooks"))
+        try keyedContainer.encodeIfPresent(emails, forKey: SdkCodingKey("emails"))
+        try keyedContainer.encodeIfPresent(slackWebhooks, forKey: SdkCodingKey("slack_webhooks"))
     }
 }

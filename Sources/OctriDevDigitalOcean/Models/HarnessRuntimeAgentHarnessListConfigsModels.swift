@@ -51,26 +51,26 @@ public struct AgentConfigSummary: Codable, Sendable {
         self.createdBy = createdBy
         self.createdAt = createdAt
         self.updatedAt = updatedAt
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("content_hash", self.contentHash, #"^[0-9a-f]{64}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateUuid("id", self.id)
+        try sdkValidatePattern("content_hash", self.contentHash, #"^[0-9a-f]{64}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension AgentConfigSummary {
-    public init(from decoder: Decoder) throws {
+public extension AgentConfigSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.agentspecSchemaVersion = try container.sdkDecodeRequired(.agentspecSchemaVersion)
-        self.contentHash = try container.sdkDecodeRequired(.contentHash)
-        self.createdBy = try container.sdkDecodeRequired(.createdBy)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-            try sdkValidateUuid("id", self.id)
-            try sdkValidatePattern("content_hash", self.contentHash, #"^[0-9a-f]{64}$"#)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        id = try container.sdkDecodeRequired(.id)
+        name = try container.sdkDecodeRequired(.name)
+        agentspecSchemaVersion = try container.sdkDecodeRequired(.agentspecSchemaVersion)
+        contentHash = try container.sdkDecodeRequired(.contentHash)
+        createdBy = try container.sdkDecodeRequired(.createdBy)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        try sdkValidateUuid("id", id)
+        try sdkValidatePattern("content_hash", contentHash, #"^[0-9a-f]{64}$"#)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }

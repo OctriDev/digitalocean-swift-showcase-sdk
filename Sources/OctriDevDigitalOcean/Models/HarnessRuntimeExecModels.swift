@@ -33,13 +33,13 @@ public struct ExecInSandboxRequest: Codable, Sendable {
     }
 }
 
-extension ExecInSandboxRequest {
-    public init(from decoder: Decoder) throws {
+public extension ExecInSandboxRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.argv = try container.sdkDecodeRequired(.argv)
-        self.workdir = try container.sdkDecodeIfPresent(.workdir)
-        self.stdin = try container.sdkDecodeIfPresent(.stdin)
-        self.timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
+        argv = try container.sdkDecodeRequired(.argv)
+        workdir = try container.sdkDecodeIfPresent(.workdir)
+        stdin = try container.sdkDecodeIfPresent(.stdin)
+        timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
     }
 }
 
@@ -71,12 +71,12 @@ public struct ExecInSandboxResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExecInSandboxResponse {
-    public init(from decoder: Decoder) throws {
+public extension ExecInSandboxResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exitCode = try container.sdkDecodeIfPresent(.exitCode)
-        self.stdout = try container.sdkDecodeIfPresent(.stdout)
-        self.stderr = try container.sdkDecodeIfPresent(.stderr)
-        self.durationMs = try container.sdkDecodeIfPresent(.durationMs)
+        exitCode = try container.sdkDecodeIfPresent(.exitCode)
+        stdout = try container.sdkDecodeIfPresent(.stdout)
+        stderr = try container.sdkDecodeIfPresent(.stderr)
+        durationMs = try container.sdkDecodeIfPresent(.durationMs)
     }
 }

@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CdnEndpointsMethods {
+public extension CdnEndpointsMethods {
     /// To show information about an existing CDN endpoint, send a GET request to `/v2/cdn/endpoints/$ENDPOINT_ID`.
     ///
     /// - Parameters:
     ///   - cdnId: A unique identifier for a CDN endpoint.
-    public static func cdnGetEndpoint(
+    static func cdnGetEndpoint(
         config: ClientConfig,
         cdnId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension CdnEndpointsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension CdnEndpointsMethods {
     ///     SSL when a custom subdomain is provided.
     ///   - customDomain: The fully qualified domain name (FQDN) of the custom
     ///     subdomain used with the CDN endpoint.
-    public static func cdnUpdateEndpoints(
+    static func cdnUpdateEndpoints(
         config: ClientConfig,
         cdnId: String,
         ttl: Int? = nil,
@@ -59,7 +59,7 @@ extension CdnEndpointsMethods {
     ) async throws -> ExistingEndpoint {
         try sdkValidateUuid("cdn_id", cdnId)
 
-        if let certificateId = certificateId {
+        if let certificateId {
             try sdkValidateUuid("certificate_id", certificateId)
         }
 
@@ -82,7 +82,7 @@ extension CdnEndpointsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -96,8 +96,8 @@ struct CdnUpdateEndpointsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.ttl, forKey: SdkCodingKey("ttl"))
-        try keyedContainer.encodeIfPresent(self.certificateId, forKey: SdkCodingKey("certificate_id"))
-        try keyedContainer.encodeIfPresent(self.customDomain, forKey: SdkCodingKey("custom_domain"))
+        try keyedContainer.encodeIfPresent(ttl, forKey: SdkCodingKey("ttl"))
+        try keyedContainer.encodeIfPresent(certificateId, forKey: SdkCodingKey("certificate_id"))
+        try keyedContainer.encodeIfPresent(customDomain, forKey: SdkCodingKey("custom_domain"))
     }
 }

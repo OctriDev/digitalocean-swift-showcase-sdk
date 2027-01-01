@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_create")
         let actual = try await client.nfs.create(
-                    name: "sammy-share-drive",
-                    sizeGib: 1024,
-                    region: "atl1",
-                    vpcIds: ["796c6fe3-2a1d-4da2-9f3e-38239827dc91"],
-                    performanceTier: "standard"
-                )
+            name: "sammy-share-drive",
+            sizeGib: 1024,
+            region: "atl1",
+            vpcIds: ["796c6fe3-2a1d-4da2-9f3e-38239827dc91"],
+            performanceTier: "standard"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("nfs_create", "400")
         await example.expectError(400) {
-        try await client.nfs.create(
-                    name: "sammy-share-drive",
-                    sizeGib: 1024,
-                    region: "atl1",
-                    vpcIds: ["796c6fe3-2a1d-4da2-9f3e-38239827dc91"],
-                    performanceTier: "standard"
-                )
+            try await client.nfs.create(
+                name: "sammy-share-drive",
+                sizeGib: 1024,
+                region: "atl1",
+                vpcIds: ["796c6fe3-2a1d-4da2-9f3e-38239827dc91"],
+                performanceTier: "standard"
+            )
         }
     }
 
@@ -37,12 +37,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_create_access_point")
         let actual = try await client.nfs.createAccessPoint(
-                    shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
-                    name: "other-vpc",
-                    path: "/other-vpc",
-                    accessPolicy: example.argument("accessPolicy"),
-                    vpcId: "3f34cdb2-1e4f-4100-b5c7-f55f2762085f"
-                )
+            shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
+            name: "other-vpc",
+            path: "/other-vpc",
+            accessPolicy: example.argument("accessPolicy"),
+            vpcId: "3f34cdb2-1e4f-4100-b5c7-f55f2762085f"
+        )
         try example.expect(actual)
     }
 
@@ -50,32 +50,32 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("nfs_create_access_point", "400")
         await example.expectError(400) {
-        try await client.nfs.createAccessPoint(
-                    shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
-                    name: "other-vpc",
-                    path: "/other-vpc",
-                    accessPolicy: example.argument("accessPolicy"),
-                    vpcId: "3f34cdb2-1e4f-4100-b5c7-f55f2762085f"
-                )
+            try await client.nfs.createAccessPoint(
+                shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
+                name: "other-vpc",
+                path: "/other-vpc",
+                accessPolicy: example.argument("accessPolicy"),
+                vpcId: "3f34cdb2-1e4f-4100-b5c7-f55f2762085f"
+            )
         }
     }
 
     func testNfsDelete() async throws {
         let client = try mockClient()
         _ = try await client.nfs.delete(
-                    nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+            region: "atl1"
+        )
     }
 
     func testNfsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_delete", "401")
         await example.expectError(401) {
-        try await client.nfs.delete(
-                    nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            try await client.nfs.delete(
+                nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+                region: "atl1"
+            )
         }
     }
 
@@ -83,8 +83,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_delete_access_point")
         let actual = try await client.nfs.deleteAccessPoint(
-                    accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
-                )
+            accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
+        )
         try example.expect(actual)
     }
 
@@ -92,28 +92,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("nfs_delete_access_point", "400")
         await example.expectError(400) {
-        try await client.nfs.deleteAccessPoint(
-                    accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
-                )
+            try await client.nfs.deleteAccessPoint(
+                accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
+            )
         }
     }
 
     func testNfsDeleteSnapshot() async throws {
         let client = try mockClient()
         _ = try await client.nfs.deleteSnapshot(
-                    nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+            region: "atl1"
+        )
     }
 
     func testNfsDeleteSnapshot401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_delete_snapshot", "401")
         await example.expectError(401) {
-        try await client.nfs.deleteSnapshot(
-                    nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            try await client.nfs.deleteSnapshot(
+                nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+                region: "atl1"
+            )
         }
     }
 
@@ -121,9 +121,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_get")
         let actual = try await client.nfs.get(
-                    nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+            region: "atl1"
+        )
         try example.expect(actual)
     }
 
@@ -131,10 +131,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_get", "401")
         await example.expectError(401) {
-        try await client.nfs.get(
-                    nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            try await client.nfs.get(
+                nfsId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+                region: "atl1"
+            )
         }
     }
 
@@ -142,8 +142,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_get_access_point")
         let actual = try await client.nfs.getAccessPoint(
-                    accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
-                )
+            accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
+        )
         try example.expect(actual)
     }
 
@@ -151,9 +151,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_get_access_point", "401")
         await example.expectError(401) {
-        try await client.nfs.getAccessPoint(
-                    accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
-                )
+            try await client.nfs.getAccessPoint(
+                accessPointId: "becd9f04-8afa-4ccd-b03e-9676447df603"
+            )
         }
     }
 
@@ -161,9 +161,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_get_snapshot")
         let actual = try await client.nfs.getSnapshot(
-                    nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+            region: "atl1"
+        )
         try example.expect(actual)
     }
 
@@ -171,10 +171,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_get_snapshot", "401")
         await example.expectError(401) {
-        try await client.nfs.getSnapshot(
-                    nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
-                    region: "atl1"
-                )
+            try await client.nfs.getSnapshot(
+                nfsSnapshotId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+                region: "atl1"
+            )
         }
     }
 
@@ -182,8 +182,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_list")
         let actual = try await client.nfs.list(
-                    region: "atl1"
-                )
+            region: "atl1"
+        )
         try example.expect(actual)
     }
 
@@ -191,9 +191,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_list", "401")
         await example.expectError(401) {
-        try await client.nfs.list(
-                    region: "atl1"
-                )
+            try await client.nfs.list(
+                region: "atl1"
+            )
         }
     }
 
@@ -201,9 +201,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_list_access_points")
         let actual = try await client.nfs.listAccessPoints(
-                    shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
-                    status: example.argument("status")
-                )
+            shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -211,10 +211,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("nfs_list_access_points", "400")
         await example.expectError(400) {
-        try await client.nfs.listAccessPoints(
-                    shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
-                    status: example.argument("status")
-                )
+            try await client.nfs.listAccessPoints(
+                shareId: "baf4827c-6fa9-456f-9dbd-9ddfcacd0720",
+                status: example.argument("status")
+            )
         }
     }
 
@@ -222,9 +222,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("nfs_list_snapshot")
         let actual = try await client.nfs.listSnapshot(
-                    region: "atl1",
-                    shareId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d"
-                )
+            region: "atl1",
+            shareId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d"
+        )
         try example.expect(actual)
     }
 
@@ -232,10 +232,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("nfs_list_snapshot", "401")
         await example.expectError(401) {
-        try await client.nfs.listSnapshot(
-                    region: "atl1",
-                    shareId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d"
-                )
+            try await client.nfs.listSnapshot(
+                region: "atl1",
+                shareId: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d"
+            )
         }
     }
 }

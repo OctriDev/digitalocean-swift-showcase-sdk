@@ -28,12 +28,12 @@ public struct ProductUsageCharges: Codable, Sendable {
     }
 }
 
-extension ProductUsageCharges {
-    public init(from decoder: Decoder) throws {
+public extension ProductUsageCharges {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.items = try container.sdkDecodeIfPresent(.items)
+        name = try container.sdkDecodeIfPresent(.name)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        items = try container.sdkDecodeIfPresent(.items)
     }
 }
 
@@ -116,21 +116,21 @@ public struct InvoiceSummary: Codable, Sendable, SdkResource {
     }
 }
 
-extension InvoiceSummary {
-    public init(from decoder: Decoder) throws {
+public extension InvoiceSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invoiceUuid = try container.sdkDecodeIfPresent(.invoiceUuid)
-        self.invoiceId = try container.sdkDecodeIfPresent(.invoiceId)
-        self.billingPeriod = try container.sdkDecodeIfPresent(.billingPeriod)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.userName = try container.sdkDecodeIfPresent(.userName)
-        self.userBillingAddress = try container.sdkDecodeIfPresent(.userBillingAddress)
-        self.userCompany = try container.sdkDecodeIfPresent(.userCompany)
-        self.userEmail = try container.sdkDecodeIfPresent(.userEmail)
-        self.productCharges = try container.sdkDecodeIfPresent(.productCharges)
-        self.overages = try container.sdkDecodeIfPresent(.overages)
-        self.taxes = try container.sdkDecodeIfPresent(.taxes)
-        self.creditsAndAdjustments = try container.sdkDecodeIfPresent(.creditsAndAdjustments)
+        invoiceUuid = try container.sdkDecodeIfPresent(.invoiceUuid)
+        invoiceId = try container.sdkDecodeIfPresent(.invoiceId)
+        billingPeriod = try container.sdkDecodeIfPresent(.billingPeriod)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        userName = try container.sdkDecodeIfPresent(.userName)
+        userBillingAddress = try container.sdkDecodeIfPresent(.userBillingAddress)
+        userCompany = try container.sdkDecodeIfPresent(.userCompany)
+        userEmail = try container.sdkDecodeIfPresent(.userEmail)
+        productCharges = try container.sdkDecodeIfPresent(.productCharges)
+        overages = try container.sdkDecodeIfPresent(.overages)
+        taxes = try container.sdkDecodeIfPresent(.taxes)
+        creditsAndAdjustments = try container.sdkDecodeIfPresent(.creditsAndAdjustments)
     }
 }
 
@@ -153,11 +153,11 @@ public struct SimpleCharge: Codable, Sendable {
     }
 }
 
-extension SimpleCharge {
-    public init(from decoder: Decoder) throws {
+public extension SimpleCharge {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
+        name = try container.sdkDecodeIfPresent(.name)
+        amount = try container.sdkDecodeIfPresent(.amount)
     }
 }
 
@@ -185,12 +185,12 @@ public struct ProductChargeItem: Codable, Sendable {
     }
 }
 
-extension ProductChargeItem {
-    public init(from decoder: Decoder) throws {
+public extension ProductChargeItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.count = try container.sdkDecodeIfPresent(.count)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        name = try container.sdkDecodeIfPresent(.name)
+        count = try container.sdkDecodeIfPresent(.count)
     }
 }
 
@@ -252,16 +252,16 @@ public struct BillingAddress: Codable, Sendable {
     }
 }
 
-extension BillingAddress {
-    public init(from decoder: Decoder) throws {
+public extension BillingAddress {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addressLine1 = try container.sdkDecodeIfPresent(.addressLine1)
-        self.addressLine2 = try container.sdkDecodeIfPresent(.addressLine2)
-        self.city = try container.sdkDecodeIfPresent(.city)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.postalCode = try container.sdkDecodeIfPresent(.postalCode)
-        self.countryIso2Code = try container.sdkDecodeIfPresent(.countryIso2Code)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        addressLine1 = try container.sdkDecodeIfPresent(.addressLine1)
+        addressLine2 = try container.sdkDecodeIfPresent(.addressLine2)
+        city = try container.sdkDecodeIfPresent(.city)
+        region = try container.sdkDecodeIfPresent(.region)
+        postalCode = try container.sdkDecodeIfPresent(.postalCode)
+        countryIso2Code = try container.sdkDecodeIfPresent(.countryIso2Code)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }

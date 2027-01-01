@@ -23,16 +23,16 @@ public struct Backup: Codable, Sendable {
         self.createdAt = createdAt
         self.sizeGigabytes = sizeGigabytes
         self.incremental = incremental
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
     }
 }
 
-extension Backup {
-    public init(from decoder: Decoder) throws {
+public extension Backup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-        self.incremental = try container.sdkDecodeIfPresent(.incremental)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        incremental = try container.sdkDecodeIfPresent(.incremental)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
     }
 }

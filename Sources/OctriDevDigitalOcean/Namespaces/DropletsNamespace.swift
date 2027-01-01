@@ -28,7 +28,7 @@ public final class DropletsNamespace: Sendable {
         type: DropletsListType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDroplets {
-        return try await DropletsMethods.dropletsList(
+        try await DropletsMethods.dropletsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -61,7 +61,7 @@ public final class DropletsNamespace: Sendable {
         body: DropletsCreateRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DropletsCreateResponse {
-        return try await DropletsMethods.dropletsCreate(config: config, body: body, requestOptions: requestOptions)
+        try await DropletsMethods.dropletsCreate(config: config, body: body, requestOptions: requestOptions)
     }
 
     /// To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name of
@@ -70,7 +70,7 @@ public final class DropletsNamespace: Sendable {
     /// that the request was processed successfully.
     @discardableResult
     public func destroyByTag(tagName: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await DropletsMethods.dropletsDestroyByTag(
+        try await DropletsMethods.dropletsDestroyByTag(
             config: config,
             tagName: tagName,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class DropletsNamespace: Sendable {
 
     /// To show information about an individual Droplet, send a GET request to `/v2/droplets/$DROPLET_ID`.
     public func get(dropletId: Int, requestOptions: RequestOptions? = nil) async throws -> ExistingDroplet {
-        return try await DropletsMethods.dropletsGet(
+        try await DropletsMethods.dropletsGet(
             config: config,
             dropletId: dropletId,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class DropletsNamespace: Sendable {
     /// 204 status code with no body in response. This indicates that the request was processed successfully.
     @discardableResult
     public func destroy(dropletId: Int, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await DropletsMethods.dropletsDestroy(
+        try await DropletsMethods.dropletsDestroy(
             config: config,
             dropletId: dropletId,
             requestOptions: requestOptions
@@ -106,7 +106,7 @@ public final class DropletsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDropletBackups {
-        return try await DropletsMethods.dropletsListBackups(
+        try await DropletsMethods.dropletsListBackups(
             config: config,
             dropletId: dropletId,
             perPage: perPage,
@@ -121,7 +121,7 @@ public final class DropletsNamespace: Sendable {
         dropletId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> DropletBackupPolicyResponse {
-        return try await DropletsMethods.dropletsGetBackupPolicy(
+        try await DropletsMethods.dropletsGetBackupPolicy(
             config: config,
             dropletId: dropletId,
             requestOptions: requestOptions
@@ -135,7 +135,7 @@ public final class DropletsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDropletBackupPolicies {
-        return try await DropletsMethods.listAllBackupPolicies(
+        try await DropletsMethods.listAllBackupPolicies(
             config: config,
             perPage: perPage,
             page: page,
@@ -144,12 +144,12 @@ public final class DropletsNamespace: Sendable {
     }
 }
 
-extension DropletsNamespace {
+public extension DropletsNamespace {
     /// To retrieve a list of all supported Droplet backup policies, send a GET request to
     /// `/v2/droplets/backups/supported_policies`.
-    public func listSupportedBackupPolicies(requestOptions: RequestOptions? = nil) async
+    func listSupportedBackupPolicies(requestOptions: RequestOptions? = nil) async
         throws -> DropletsSupportedBackupPolicies {
-        return try await DropletsMethods.dropletsListSupportedBackupPolicies(
+        try await DropletsMethods.dropletsListSupportedBackupPolicies(
             config: config,
             requestOptions: requestOptions
         )
@@ -158,13 +158,13 @@ extension DropletsNamespace {
     /// To retrieve the snapshots that have been created from a Droplet, send a GET request to
     /// `/v2/droplets/$DROPLET_ID/snapshots`. You will get back a JSON object that has a `snapshots` key. This will be
     /// set to an array of snapshot objects, each of which contain the standard Droplet snapshot attributes.
-    public func listSnapshots(
+    func listSnapshots(
         dropletId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDropletSnapshots {
-        return try await DropletsMethods.dropletsListSnapshots(
+        try await DropletsMethods.dropletsListSnapshots(
             config: config,
             dropletId: dropletId,
             perPage: perPage,
@@ -176,13 +176,13 @@ extension DropletsNamespace {
     /// To retrieve a list of all kernels available to a Droplet, send a GET request to
     /// `/v2/droplets/$DROPLET_ID/kernels` The response will be a JSON object that has a key called `kernels`. This will
     /// be set to an array of `kernel` objects, each of which contain the standard `kernel` attributes.
-    public func listKernels(
+    func listKernels(
         dropletId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllKernels {
-        return try await DropletsMethods.dropletsListKernels(
+        try await DropletsMethods.dropletsListKernels(
             config: config,
             dropletId: dropletId,
             perPage: perPage,
@@ -194,13 +194,13 @@ extension DropletsNamespace {
     /// To retrieve a list of all firewalls available to a Droplet, send a GET request to
     /// `/v2/droplets/$DROPLET_ID/firewalls` The response will be a JSON object that has a key called `firewalls`. This
     /// will be set to an array of `firewall` objects, each of which contain the standard `firewall` attributes.
-    public func listFirewalls(
+    func listFirewalls(
         dropletId: Int,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllFirewalls {
-        return try await DropletsMethods.dropletsListFirewalls(
+        try await DropletsMethods.dropletsListFirewalls(
             config: config,
             dropletId: dropletId,
             perPage: perPage,
@@ -214,8 +214,8 @@ extension DropletsNamespace {
     /// JSON object with a key of `droplets`. This will be set to an array containing objects representing any other
     /// Droplets that share the same physical hardware. An empty array indicates that the Droplet is not co-located any
     /// other Droplets associated with your account.
-    public func listNeighbors(dropletId: Int, requestOptions: RequestOptions? = nil) async throws -> NeighborDroplets {
-        return try await DropletsMethods.dropletsListNeighbors(
+    func listNeighbors(dropletId: Int, requestOptions: RequestOptions? = nil) async throws -> NeighborDroplets {
+        try await DropletsMethods.dropletsListNeighbors(
             config: config,
             dropletId: dropletId,
             requestOptions: requestOptions
@@ -227,11 +227,11 @@ extension DropletsNamespace {
     /// that you are authorized to see. For example, to see associated Reserved IPs, include the `reserved_ip:read`
     /// scope. The response will be a JSON object containing `snapshots`, `volumes`, and `volume_snapshots` keys. Each
     /// will be set to an array of objects containing information about the associated resources.
-    public func listAssociatedResources(
+    func listAssociatedResources(
         dropletId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssociatedResourcesList {
-        return try await DropletsMethods.dropletsListAssociatedResources(
+        try await DropletsMethods.dropletsListAssociatedResources(
             config: config,
             dropletId: dropletId,
             requestOptions: requestOptions
@@ -246,7 +246,7 @@ extension DropletsNamespace {
     /// your account. A successful response will include a 202 response code and no content. Use the status endpoint to
     /// check on the success or failure of the destruction of the individual resources.
     @discardableResult
-    public func destroyWithAssociatedResourcesSelective(
+    func destroyWithAssociatedResourcesSelective(
         dropletId: Int,
         floatingIps: [String]? = nil,
         reservedIps: [String]? = nil,
@@ -255,7 +255,7 @@ extension DropletsNamespace {
         volumeSnapshots: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DropletsMethods.dropletsDestroyWithAssociatedResourcesSelective(
+        try await DropletsMethods.dropletsDestroyWithAssociatedResourcesSelective(
             config: config,
             dropletId: dropletId,
             floatingIps: floatingIps,
@@ -274,12 +274,12 @@ extension DropletsNamespace {
     /// successful response will include a 202 response code and no content. Use the status endpoint to check on the
     /// success or failure of the destruction of the individual resources.
     @discardableResult
-    public func destroyWithAssociatedResourcesDangerous(
+    func destroyWithAssociatedResourcesDangerous(
         dropletId: Int,
         xDangerous: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DropletsMethods.dropletsDestroyWithAssociatedResourcesDangerous(
+        try await DropletsMethods.dropletsDestroyWithAssociatedResourcesDangerous(
             config: config,
             dropletId: dropletId,
             xDangerous: xDangerous,
@@ -288,14 +288,14 @@ extension DropletsNamespace {
     }
 }
 
-extension DropletsNamespace {
+public extension DropletsNamespace {
     /// To check on the status of a request to destroy a Droplet with its associated resources, send a GET request to
     /// the `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/status` endpoint.
-    public func getDestroyAssociatedResourcesStatus(
+    func getDestroyAssociatedResourcesStatus(
         dropletId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> AssociatedResourceStatus {
-        return try await DropletsMethods.dropletsGetDestroyAssociatedResourcesStatus(
+        try await DropletsMethods.dropletsGetDestroyAssociatedResourcesStatus(
             config: config,
             dropletId: dropletId,
             requestOptions: requestOptions
@@ -308,11 +308,11 @@ extension DropletsNamespace {
     /// progress for the Droplet a 409 status code will be returned. A successful response will include a 202 response
     /// code and no content.
     @discardableResult
-    public func destroyRetryWithAssociatedResources(
+    func destroyRetryWithAssociatedResources(
         dropletId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DropletsMethods.dropletsDestroyRetryWithAssociatedResources(
+        try await DropletsMethods.dropletsDestroyRetryWithAssociatedResources(
             config: config,
             dropletId: dropletId,
             requestOptions: requestOptions
@@ -324,7 +324,7 @@ extension DropletsNamespace {
     /// This will be set to an array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a
     /// physical server. An empty array indicates that all Droplets associated with your account are located on separate
     /// physical hardware.
-    public func listNeighborsIds(requestOptions: RequestOptions? = nil) async throws -> NeighborIds {
-        return try await DropletsMethods.dropletsListNeighborsIds(config: config, requestOptions: requestOptions)
+    func listNeighborsIds(requestOptions: RequestOptions? = nil) async throws -> NeighborIds {
+        try await DropletsMethods.dropletsListNeighborsIds(config: config, requestOptions: requestOptions)
     }
 }

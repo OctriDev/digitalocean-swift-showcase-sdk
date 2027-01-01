@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list all of a OpenSearch cluster's indexes, send a GET request to `/v2/databases/$DATABASE_ID/indexes`. The
     /// result will be a JSON object with a `indexes` key.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesListOpeasearchIndexes(
+    static func databasesListOpeasearchIndexes(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -45,7 +45,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - indexName: The name of the OpenSearch index.
-    public static func databasesDeleteOpensearchIndex(
+    static func databasesDeleteOpensearchIndex(
         config: ClientConfig,
         databaseClusterUuid: String,
         indexName: String,
@@ -59,7 +59,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/indexes/",
-                sdkPathParameter("index_name", indexName)
+                sdkPathParameter("index_name", indexName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -70,7 +70,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -96,27 +96,27 @@ public struct RedisAdvancedConfig: Codable, Sendable {
     }
 }
 
-extension RedisAdvancedConfig {
-    public init(from decoder: Decoder) throws {
+public extension RedisAdvancedConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.redisMaxmemoryPolicy = try container.sdkDecodeIfPresent(.redisMaxmemoryPolicy)
-        self.redisPubsubClientOutputBufferLimit = try container.sdkDecodeIfPresent(.redisPubsubClientOutputBufferLimit)
-        self.redisNumberOfDatabases = try container.sdkDecodeIfPresent(.redisNumberOfDatabases)
-        self.redisIoThreads = try container.sdkDecodeIfPresent(.redisIoThreads)
-        self.redisLfuLogFactor = try container.sdkDecodeIfPresent(.redisLfuLogFactor)
-        self.redisLfuDecayTime = try container.sdkDecodeIfPresent(.redisLfuDecayTime)
-        self.redisSsl = try container.sdkDecodeIfPresent(.redisSsl)
-        self.redisTimeout = try container.sdkDecodeIfPresent(.redisTimeout)
-        self.redisNotifyKeyspaceEvents = try container.sdkDecodeIfPresent(.redisNotifyKeyspaceEvents)
-        self.redisPersistence = try container.sdkDecodeIfPresent(.redisPersistence)
-        self.redisAclChannelsDefault = try container.sdkDecodeIfPresent(.redisAclChannelsDefault)
+        redisMaxmemoryPolicy = try container.sdkDecodeIfPresent(.redisMaxmemoryPolicy)
+        redisPubsubClientOutputBufferLimit = try container.sdkDecodeIfPresent(.redisPubsubClientOutputBufferLimit)
+        redisNumberOfDatabases = try container.sdkDecodeIfPresent(.redisNumberOfDatabases)
+        redisIoThreads = try container.sdkDecodeIfPresent(.redisIoThreads)
+        redisLfuLogFactor = try container.sdkDecodeIfPresent(.redisLfuLogFactor)
+        redisLfuDecayTime = try container.sdkDecodeIfPresent(.redisLfuDecayTime)
+        redisSsl = try container.sdkDecodeIfPresent(.redisSsl)
+        redisTimeout = try container.sdkDecodeIfPresent(.redisTimeout)
+        redisNotifyKeyspaceEvents = try container.sdkDecodeIfPresent(.redisNotifyKeyspaceEvents)
+        redisPersistence = try container.sdkDecodeIfPresent(.redisPersistence)
+        redisAclChannelsDefault = try container.sdkDecodeIfPresent(.redisAclChannelsDefault)
         try sdkValidateConstraints()
     }
 }
 
 extension RedisAdvancedConfig {
     func sdkValidateConstraints() throws {
-        if let value = self.redisPubsubClientOutputBufferLimit {
+        if let value = redisPubsubClientOutputBufferLimit {
             try validateRange(
                 "redis_pubsub_client_output_buffer_limit",
                 Double(value),
@@ -127,7 +127,7 @@ extension RedisAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.redisNumberOfDatabases {
+        if let value = redisNumberOfDatabases {
             try validateRange(
                 "redis_number_of_databases",
                 Double(value),
@@ -138,7 +138,7 @@ extension RedisAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.redisIoThreads {
+        if let value = redisIoThreads {
             try validateRange(
                 "redis_io_threads",
                 Double(value),
@@ -149,7 +149,7 @@ extension RedisAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.redisLfuLogFactor {
+        if let value = redisLfuLogFactor {
             try validateRange(
                 "redis_lfu_log_factor",
                 Double(value),
@@ -160,7 +160,7 @@ extension RedisAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.redisLfuDecayTime {
+        if let value = redisLfuDecayTime {
             try validateRange(
                 "redis_lfu_decay_time",
                 Double(value),
@@ -171,18 +171,18 @@ extension RedisAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.redisTimeout {
+        if let value = redisTimeout {
             try validateRange(
                 "redis_timeout",
                 Double(value),
                 min: 0,
-                max: 31536000,
+                max: 31_536_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.redisNotifyKeyspaceEvents {
+        if let value = redisNotifyKeyspaceEvents {
             try validateLength("redis_notify_keyspace_events", value, min: nil, max: 32)
             try sdkValidatePattern("redis_notify_keyspace_events", value, #"^[KEg\$lshzxeA]*$"#)
         }

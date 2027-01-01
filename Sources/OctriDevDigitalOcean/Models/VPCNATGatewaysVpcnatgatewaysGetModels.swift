@@ -16,9 +16,9 @@ public struct VpcNatGateway: Codable, Sendable, SdkResource {
     }
 }
 
-extension VpcNatGateway {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGateway {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcNatGateway = try container.sdkDecodeIfPresent(.vpcNatGateway)
+        vpcNatGateway = try container.sdkDecodeIfPresent(.vpcNatGateway)
     }
 }

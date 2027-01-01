@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_async_invoke")
         let actual = try await client.serverlessInference.inferenceCreateAsyncInvoke(
-                    modelId: "fal-ai/flux/schnell",
-                    input: example.argument("input"),
-                    tags: example.argument("tags")
-                )
+            modelId: "fal-ai/flux/schnell",
+            input: example.argument("input"),
+            tags: example.argument("tags")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_create_async_invoke", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceCreateAsyncInvoke(
-                    modelId: "fal-ai/flux/schnell",
-                    input: example.argument("input"),
-                    tags: example.argument("tags")
-                )
+            try await client.serverlessInference.inferenceCreateAsyncInvoke(
+                modelId: "fal-ai/flux/schnell",
+                input: example.argument("input"),
+                tags: example.argument("tags")
+            )
         }
     }
 
@@ -33,30 +33,30 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_chat_completion")
         let actual = try await client.serverlessInference.inferenceCreateChatCompletion(
-                    options: ServerlessInferenceMethods.InferenceCreateChatCompletionOptions(
-                        messages: example.argument("messages"),
-                        model: "llama3-8b-instruct",
-                        maxTokens: 0,
-                        maxCompletionTokens: 256,
-                        frequencyPenalty: 0,
-                        presencePenalty: 0,
-                        topLogprobs: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stream: false,
-                        stop: example.argument("stop"),
-                        logitBias: example.argument("logitBias"),
-                        logprobs: false,
-                        n: 1,
-                        streamOptions: example.argument("logitBias"),
-                        reasoningEffort: example.argument("toolChoice"),
-                        seed: 1,
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
-                )
+            options: ServerlessInferenceMethods.InferenceCreateChatCompletionOptions(
+                messages: example.argument("messages"),
+                model: "llama3-8b-instruct",
+                maxTokens: 0,
+                maxCompletionTokens: 256,
+                frequencyPenalty: 0,
+                presencePenalty: 0,
+                topLogprobs: 0,
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                stream: false,
+                stop: example.argument("stop"),
+                logitBias: example.argument("logitBias"),
+                logprobs: false,
+                n: 1,
+                streamOptions: example.argument("logitBias"),
+                reasoningEffort: example.argument("toolChoice"),
+                seed: 1,
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                user: "user-1234"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -64,31 +64,31 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_create_chat_completion", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceCreateChatCompletion(
-                    options: ServerlessInferenceMethods.InferenceCreateChatCompletionOptions(
-                        messages: example.argument("messages"),
-                        model: "llama3-8b-instruct",
-                        maxTokens: 0,
-                        maxCompletionTokens: 256,
-                        frequencyPenalty: 0,
-                        presencePenalty: 0,
-                        topLogprobs: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stream: false,
-                        stop: example.argument("stop"),
-                        logitBias: example.argument("logitBias"),
-                        logprobs: false,
-                        n: 1,
-                        streamOptions: example.argument("logitBias"),
-                        reasoningEffort: example.argument("toolChoice"),
-                        seed: 1,
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
+            try await client.serverlessInference.inferenceCreateChatCompletion(
+                options: ServerlessInferenceMethods.InferenceCreateChatCompletionOptions(
+                    messages: example.argument("messages"),
+                    model: "llama3-8b-instruct",
+                    maxTokens: 0,
+                    maxCompletionTokens: 256,
+                    frequencyPenalty: 0,
+                    presencePenalty: 0,
+                    topLogprobs: 0,
+                    tools: example.argument("tools"),
+                    toolChoice: example.argument("toolChoice"),
+                    stream: false,
+                    stop: example.argument("stop"),
+                    logitBias: example.argument("logitBias"),
+                    logprobs: false,
+                    n: 1,
+                    streamOptions: example.argument("logitBias"),
+                    reasoningEffort: example.argument("toolChoice"),
+                    seed: 1,
+                    metadata: example.argument("metadata"),
+                    temperature: 1,
+                    topP: 1,
+                    user: "user-1234"
                 )
+            )
         }
     }
 
@@ -96,29 +96,29 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_chat_completion", "inferenceCreateChatCompletionStream")
         var events = try await client.serverlessInference.inferenceCreateChatCompletionStream(
-                    options: ServerlessInferenceMethods.InferenceCreateChatCompletionStreamOptions(
-                        messages: example.argument("messages"),
-                        model: "llama3-8b-instruct",
-                        maxTokens: 0,
-                        maxCompletionTokens: 256,
-                        frequencyPenalty: 0,
-                        presencePenalty: 0,
-                        topLogprobs: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stop: example.argument("stop"),
-                        logitBias: example.argument("logitBias"),
-                        logprobs: false,
-                        n: 1,
-                        streamOptions: example.argument("logitBias"),
-                        reasoningEffort: example.argument("toolChoice"),
-                        seed: 1,
-                        metadata: example.argument("metadata"),
-                        temperature: 1,
-                        topP: 1,
-                        user: "user-1234"
-                    )
-                ).makeAsyncIterator()
+            options: ServerlessInferenceMethods.InferenceCreateChatCompletionStreamOptions(
+                messages: example.argument("messages"),
+                model: "llama3-8b-instruct",
+                maxTokens: 0,
+                maxCompletionTokens: 256,
+                frequencyPenalty: 0,
+                presencePenalty: 0,
+                topLogprobs: 0,
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                stop: example.argument("stop"),
+                logitBias: example.argument("logitBias"),
+                logprobs: false,
+                n: 1,
+                streamOptions: example.argument("logitBias"),
+                reasoningEffort: example.argument("toolChoice"),
+                seed: 1,
+                metadata: example.argument("metadata"),
+                temperature: 1,
+                topP: 1,
+                user: "user-1234"
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -128,11 +128,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_embedding")
         let actual = try await client.serverlessInference.inferenceCreateEmbedding(
-                    model: "qwen3-embedding-0.6b",
-                    input: example.argument("input"),
-                    user: "user-1234",
-                    encodingFormat: example.argument("encodingFormat")
-                )
+            model: "qwen3-embedding-0.6b",
+            input: example.argument("input"),
+            user: "user-1234",
+            encodingFormat: example.argument("encodingFormat")
+        )
         try example.expect(actual)
     }
 
@@ -140,12 +140,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_create_embedding", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceCreateEmbedding(
-                    model: "qwen3-embedding-0.6b",
-                    input: example.argument("input"),
-                    user: "user-1234",
-                    encodingFormat: example.argument("encodingFormat")
-                )
+            try await client.serverlessInference.inferenceCreateEmbedding(
+                model: "qwen3-embedding-0.6b",
+                input: example.argument("input"),
+                user: "user-1234",
+                encodingFormat: example.argument("encodingFormat")
+            )
         }
     }
 
@@ -153,21 +153,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_image")
         let actual = try await client.serverlessInference.inferenceCreateImage(
-                    options: ServerlessInferenceMethods.InferenceCreateImageOptions(
-                        prompt: "A cute baby sea otter floating on its back in calm blue water",
-                        model: "openai-gpt-image-1",
-                        n: 1,
-                        moderation: "auto",
-                        background: "auto",
-                        outputFormat: "png",
-                        outputCompression: 100,
-                        quality: "auto",
-                        size: example.argument("moderation"),
-                        stream: false,
-                        partialImages: 1,
-                        user: "user-1234"
-                    )
-                )
+            options: ServerlessInferenceMethods.InferenceCreateImageOptions(
+                prompt: "A cute baby sea otter floating on its back in calm blue water",
+                model: "openai-gpt-image-1",
+                n: 1,
+                moderation: "auto",
+                background: "auto",
+                outputFormat: "png",
+                outputCompression: 100,
+                quality: "auto",
+                size: example.argument("moderation"),
+                stream: false,
+                partialImages: 1,
+                user: "user-1234"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -175,22 +175,22 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_create_image", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceCreateImage(
-                    options: ServerlessInferenceMethods.InferenceCreateImageOptions(
-                        prompt: "A cute baby sea otter floating on its back in calm blue water",
-                        model: "openai-gpt-image-1",
-                        n: 1,
-                        moderation: "auto",
-                        background: "auto",
-                        outputFormat: "png",
-                        outputCompression: 100,
-                        quality: "auto",
-                        size: example.argument("moderation"),
-                        stream: false,
-                        partialImages: 1,
-                        user: "user-1234"
-                    )
+            try await client.serverlessInference.inferenceCreateImage(
+                options: ServerlessInferenceMethods.InferenceCreateImageOptions(
+                    prompt: "A cute baby sea otter floating on its back in calm blue water",
+                    model: "openai-gpt-image-1",
+                    n: 1,
+                    moderation: "auto",
+                    background: "auto",
+                    outputFormat: "png",
+                    outputCompression: 100,
+                    quality: "auto",
+                    size: example.argument("moderation"),
+                    stream: false,
+                    partialImages: 1,
+                    user: "user-1234"
                 )
+            )
         }
     }
 
@@ -198,20 +198,20 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_image", "inferenceCreateImageStream")
         var events = try await client.serverlessInference.inferenceCreateImageStream(
-                    options: ServerlessInferenceMethods.InferenceCreateImageStreamOptions(
-                        prompt: "A cute baby sea otter floating on its back in calm blue water",
-                        model: "openai-gpt-image-1",
-                        n: 1,
-                        moderation: "auto",
-                        background: "auto",
-                        outputFormat: "png",
-                        outputCompression: 100,
-                        quality: "auto",
-                        size: example.argument("moderation"),
-                        partialImages: 1,
-                        user: "user-1234"
-                    )
-                ).makeAsyncIterator()
+            options: ServerlessInferenceMethods.InferenceCreateImageStreamOptions(
+                prompt: "A cute baby sea otter floating on its back in calm blue water",
+                model: "openai-gpt-image-1",
+                n: 1,
+                moderation: "auto",
+                background: "auto",
+                outputFormat: "png",
+                outputCompression: 100,
+                quality: "auto",
+                size: example.argument("moderation"),
+                partialImages: 1,
+                user: "user-1234"
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -221,24 +221,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_messages")
         let actual = try await client.serverlessInference.inferenceCreateMessages(
-                    options: ServerlessInferenceMethods.InferenceCreateMessagesOptions(
-                        model: "claude-opus-4-6",
-                        maxTokens: 1,
-                        messages: example.argument("messages"),
-                        system: example.argument("system"),
-                        stopSequences: ["stop_sequences"],
-                        stream: false,
-                        temperature: 0,
-                        topP: 1,
-                        topK: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        metadata: example.argument("metadata"),
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        speed: example.argument("speed"),
-                        thinking: example.argument("thinking")
-                    )
-                )
+            options: ServerlessInferenceMethods.InferenceCreateMessagesOptions(
+                model: "claude-opus-4-6",
+                maxTokens: 1,
+                messages: example.argument("messages"),
+                system: example.argument("system"),
+                stopSequences: ["stop_sequences"],
+                stream: false,
+                temperature: 0,
+                topP: 1,
+                topK: 0,
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                metadata: example.argument("metadata"),
+                reasoningEffort: example.argument("reasoningEffort"),
+                speed: example.argument("speed"),
+                thinking: example.argument("thinking")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -246,25 +246,25 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("inference_create_messages", "400")
         await example.expectError(400) {
-        try await client.serverlessInference.inferenceCreateMessages(
-                    options: ServerlessInferenceMethods.InferenceCreateMessagesOptions(
-                        model: "claude-opus-4-6",
-                        maxTokens: 1,
-                        messages: example.argument("messages"),
-                        system: example.argument("system"),
-                        stopSequences: ["stop_sequences"],
-                        stream: false,
-                        temperature: 0,
-                        topP: 1,
-                        topK: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        metadata: example.argument("metadata"),
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        speed: example.argument("speed"),
-                        thinking: example.argument("thinking")
-                    )
+            try await client.serverlessInference.inferenceCreateMessages(
+                options: ServerlessInferenceMethods.InferenceCreateMessagesOptions(
+                    model: "claude-opus-4-6",
+                    maxTokens: 1,
+                    messages: example.argument("messages"),
+                    system: example.argument("system"),
+                    stopSequences: ["stop_sequences"],
+                    stream: false,
+                    temperature: 0,
+                    topP: 1,
+                    topK: 0,
+                    tools: example.argument("tools"),
+                    toolChoice: example.argument("toolChoice"),
+                    metadata: example.argument("metadata"),
+                    reasoningEffort: example.argument("reasoningEffort"),
+                    speed: example.argument("speed"),
+                    thinking: example.argument("thinking")
                 )
+            )
         }
     }
 
@@ -272,23 +272,23 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_messages", "inferenceCreateMessagesStream")
         var events = try await client.serverlessInference.inferenceCreateMessagesStream(
-                    options: ServerlessInferenceMethods.InferenceCreateMessagesStreamOptions(
-                        model: "claude-opus-4-6",
-                        maxTokens: 1,
-                        messages: example.argument("messages"),
-                        system: example.argument("system"),
-                        stopSequences: ["stop_sequences"],
-                        temperature: 0,
-                        topP: 1,
-                        topK: 0,
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        metadata: example.argument("metadata"),
-                        reasoningEffort: example.argument("reasoningEffort"),
-                        speed: example.argument("speed"),
-                        thinking: example.argument("thinking")
-                    )
-                ).makeAsyncIterator()
+            options: ServerlessInferenceMethods.InferenceCreateMessagesStreamOptions(
+                model: "claude-opus-4-6",
+                maxTokens: 1,
+                messages: example.argument("messages"),
+                system: example.argument("system"),
+                stopSequences: ["stop_sequences"],
+                temperature: 0,
+                topP: 1,
+                topK: 0,
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                metadata: example.argument("metadata"),
+                reasoningEffort: example.argument("reasoningEffort"),
+                speed: example.argument("speed"),
+                thinking: example.argument("thinking")
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -298,22 +298,22 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_response")
         let actual = try await client.serverlessInference.inferenceCreateResponse(
-                    options: ServerlessInferenceMethods.InferenceCreateResponseOptions(
-                        model: "openai-gpt-oss-20b",
-                        input: example.argument("input"),
-                        maxOutputTokens: 50,
-                        temperature: 0.7,
-                        stream: false,
-                        instructions: "You are a helpful assistant.",
-                        topP: 1,
-                        streamOptions: example.argument("streamOptions"),
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stop: example.argument("streamOptions"),
-                        metadata: example.argument("metadata"),
-                        user: "user-1234"
-                    )
-                )
+            options: ServerlessInferenceMethods.InferenceCreateResponseOptions(
+                model: "openai-gpt-oss-20b",
+                input: example.argument("input"),
+                maxOutputTokens: 50,
+                temperature: 0.7,
+                stream: false,
+                instructions: "You are a helpful assistant.",
+                topP: 1,
+                streamOptions: example.argument("streamOptions"),
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                stop: example.argument("streamOptions"),
+                metadata: example.argument("metadata"),
+                user: "user-1234"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -321,23 +321,23 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_create_response", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceCreateResponse(
-                    options: ServerlessInferenceMethods.InferenceCreateResponseOptions(
-                        model: "openai-gpt-oss-20b",
-                        input: example.argument("input"),
-                        maxOutputTokens: 50,
-                        temperature: 0.7,
-                        stream: false,
-                        instructions: "You are a helpful assistant.",
-                        topP: 1,
-                        streamOptions: example.argument("streamOptions"),
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stop: example.argument("streamOptions"),
-                        metadata: example.argument("metadata"),
-                        user: "user-1234"
-                    )
+            try await client.serverlessInference.inferenceCreateResponse(
+                options: ServerlessInferenceMethods.InferenceCreateResponseOptions(
+                    model: "openai-gpt-oss-20b",
+                    input: example.argument("input"),
+                    maxOutputTokens: 50,
+                    temperature: 0.7,
+                    stream: false,
+                    instructions: "You are a helpful assistant.",
+                    topP: 1,
+                    streamOptions: example.argument("streamOptions"),
+                    tools: example.argument("tools"),
+                    toolChoice: example.argument("toolChoice"),
+                    stop: example.argument("streamOptions"),
+                    metadata: example.argument("metadata"),
+                    user: "user-1234"
                 )
+            )
         }
     }
 
@@ -345,21 +345,21 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_response", "inferenceCreateResponseStream")
         var events = try await client.serverlessInference.inferenceCreateResponseStream(
-                    options: ServerlessInferenceMethods.InferenceCreateResponseStreamOptions(
-                        model: "openai-gpt-oss-20b",
-                        input: example.argument("input"),
-                        maxOutputTokens: 50,
-                        temperature: 0.7,
-                        instructions: "You are a helpful assistant.",
-                        topP: 1,
-                        streamOptions: example.argument("streamOptions"),
-                        tools: example.argument("tools"),
-                        toolChoice: example.argument("toolChoice"),
-                        stop: example.argument("streamOptions"),
-                        metadata: example.argument("metadata"),
-                        user: "user-1234"
-                    )
-                ).makeAsyncIterator()
+            options: ServerlessInferenceMethods.InferenceCreateResponseStreamOptions(
+                model: "openai-gpt-oss-20b",
+                input: example.argument("input"),
+                maxOutputTokens: 50,
+                temperature: 0.7,
+                instructions: "You are a helpful assistant.",
+                topP: 1,
+                streamOptions: example.argument("streamOptions"),
+                tools: example.argument("tools"),
+                toolChoice: example.argument("toolChoice"),
+                stop: example.argument("streamOptions"),
+                metadata: example.argument("metadata"),
+                user: "user-1234"
+            )
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)
@@ -369,12 +369,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_speech")
         let actual = try await client.serverlessInference.inferenceCreateSpeech(
-                    model: "qwen3-tts-voicedesign",
-                    input: "Hello, world!",
-                    voice: "alloy",
-                    responseFormat: "mp3",
-                    instructions: "Speak naturally."
-                )
+            model: "qwen3-tts-voicedesign",
+            input: "Hello, world!",
+            voice: "alloy",
+            responseFormat: "mp3",
+            instructions: "Speak naturally."
+        )
         try example.expect(actual)
     }
 
@@ -382,13 +382,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_create_speech", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceCreateSpeech(
-                    model: "qwen3-tts-voicedesign",
-                    input: "Hello, world!",
-                    voice: "alloy",
-                    responseFormat: "mp3",
-                    instructions: "Speak naturally."
-                )
+            try await client.serverlessInference.inferenceCreateSpeech(
+                model: "qwen3-tts-voicedesign",
+                input: "Hello, world!",
+                voice: "alloy",
+                responseFormat: "mp3",
+                instructions: "Speak naturally."
+            )
         }
     }
 
@@ -396,10 +396,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_systemone")
         let actual = try await client.serverlessInference.inferenceCreateSystemone(
-                    state: example.argument("state"),
-                    model: "typesafe-jev-1.13.0",
-                    questions: example.argument("questions")
-                )
+            state: example.argument("state"),
+            model: "typesafe-jev-1.13.0",
+            questions: example.argument("questions")
+        )
         try example.expect(actual)
     }
 
@@ -407,11 +407,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("inference_create_systemone", "400")
         await example.expectError(400) {
-        try await client.serverlessInference.inferenceCreateSystemone(
-                    state: example.argument("state"),
-                    model: "typesafe-jev-1.13.0",
-                    questions: example.argument("questions")
-                )
+            try await client.serverlessInference.inferenceCreateSystemone(
+                state: example.argument("state"),
+                model: "typesafe-jev-1.13.0",
+                questions: example.argument("questions")
+            )
         }
     }
 
@@ -419,11 +419,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_create_video")
         let actual = try await client.serverlessInference.inferenceCreateVideo(
-                    model: "wan2-2-t2v-a14b",
-                    prompt: example.argument("prompt"),
-                    size: "1280x720",
-                    fps: 16
-                )
+            model: "wan2-2-t2v-a14b",
+            prompt: example.argument("prompt"),
+            size: "1280x720",
+            fps: 16
+        )
         try example.expect(actual)
     }
 
@@ -431,12 +431,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_create_video", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceCreateVideo(
-                    model: "wan2-2-t2v-a14b",
-                    prompt: example.argument("prompt"),
-                    size: "1280x720",
-                    fps: 16
-                )
+            try await client.serverlessInference.inferenceCreateVideo(
+                model: "wan2-2-t2v-a14b",
+                prompt: example.argument("prompt"),
+                size: "1280x720",
+                fps: 16
+            )
         }
     }
 
@@ -444,8 +444,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_get_video")
         let actual = try await client.serverlessInference.inferenceGetVideo(
-                    videoId: example.argument("videoId")
-                )
+            videoId: example.argument("videoId")
+        )
         try example.expect(actual)
     }
 
@@ -453,9 +453,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_get_video", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceGetVideo(
-                    videoId: example.argument("videoId")
-                )
+            try await client.serverlessInference.inferenceGetVideo(
+                videoId: example.argument("videoId")
+            )
         }
     }
 
@@ -463,8 +463,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("inference_get_video_content")
         let actual = try await client.serverlessInference.inferenceGetVideoContent(
-                    videoId: example.argument("videoId")
-                )
+            videoId: example.argument("videoId")
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -472,9 +472,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_get_video_content", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceGetVideoContent(
-                    videoId: example.argument("videoId")
-                )
+            try await client.serverlessInference.inferenceGetVideoContent(
+                videoId: example.argument("videoId")
+            )
         }
     }
 
@@ -489,7 +489,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("inference_list_models", "401")
         await example.expectError(401) {
-        try await client.serverlessInference.inferenceListModels()
+            try await client.serverlessInference.inferenceListModels()
         }
     }
 }

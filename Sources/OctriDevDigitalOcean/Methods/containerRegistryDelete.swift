@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistryMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To delete your
     /// container registry, destroying all container image data stored in it, send a DELETE request to `/v2/registry`.
     /// This operation is not compatible with multiple registries in a DO account. You should use
     /// `/v2/registries/{registry_name}` instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryDelete(
+    static func registryDelete(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
@@ -32,7 +32,7 @@ extension ContainerRegistryMethods {
                 "412": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -15,7 +15,7 @@ public final class ContainerRegistriesNamespace: Sendable {
 
     /// To get information about any container registry in your account, send a GET request to `/v2/registries/`.
     public func registriesList(requestOptions: RequestOptions? = nil) async throws -> AllRegistriesInfo {
-        return try await ContainerRegistriesMethods.registriesList(config: config, requestOptions: requestOptions)
+        try await ContainerRegistriesMethods.registriesList(config: config, requestOptions: requestOptions)
     }
 
     /// To create your container registry, send a POST request to `/v2/registries`. The `name` becomes part of the URL
@@ -27,7 +27,7 @@ public final class ContainerRegistriesNamespace: Sendable {
         region: MultiregistryCreateRegion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MultiregistryInfo {
-        return try await ContainerRegistriesMethods.registriesCreate(
+        try await ContainerRegistriesMethods.registriesCreate(
             config: config,
             name: name,
             subscriptionTierSlug: subscriptionTierSlug,
@@ -42,7 +42,7 @@ public final class ContainerRegistriesNamespace: Sendable {
         registryName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> MultiregistryInfo {
-        return try await ContainerRegistriesMethods.registriesGet(
+        try await ContainerRegistriesMethods.registriesGet(
             config: config,
             registryName: registryName,
             requestOptions: requestOptions
@@ -56,7 +56,7 @@ public final class ContainerRegistriesNamespace: Sendable {
         registryName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistriesMethods.registriesDelete(
+        try await ContainerRegistriesMethods.registriesDelete(
             config: config,
             registryName: registryName,
             requestOptions: requestOptions
@@ -79,7 +79,7 @@ public final class ContainerRegistriesNamespace: Sendable {
         registryName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DockerCredentials {
-        return try await ContainerRegistriesMethods.registriesGetDockerCredentials(
+        try await ContainerRegistriesMethods.registriesGetDockerCredentials(
             config: config,
             registryName: registryName,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class ContainerRegistriesNamespace: Sendable {
     /// your subscription, send a GET request to `/v2/registries/subscription`. It is similar to GET
     /// `/v2/registry/subscription`.
     public func registriesGetSubscription(requestOptions: RequestOptions? = nil) async throws -> SubscriptionResponse {
-        return try await ContainerRegistriesMethods.registriesGetSubscription(
+        try await ContainerRegistriesMethods.registriesGetSubscription(
             config: config,
             requestOptions: requestOptions
         )
@@ -102,7 +102,7 @@ public final class ContainerRegistriesNamespace: Sendable {
         tierSlug: RegistriesUpdateSubscriptionRequestBodyTierSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionResponse {
-        return try await ContainerRegistriesMethods.registriesUpdateSubscription(
+        try await ContainerRegistriesMethods.registriesUpdateSubscription(
             config: config,
             tierSlug: tierSlug,
             requestOptions: requestOptions
@@ -116,18 +116,18 @@ public final class ContainerRegistriesNamespace: Sendable {
     /// stored. To list the available options, send a GET request to `/v2/registries/options`. This is similar to GET
     /// `/v2/registry/options`.
     public func registriesGetOptions(requestOptions: RequestOptions? = nil) async throws -> RegistryOptionsResponse {
-        return try await ContainerRegistriesMethods.registriesGetOptions(config: config, requestOptions: requestOptions)
+        try await ContainerRegistriesMethods.registriesGetOptions(config: config, requestOptions: requestOptions)
     }
 }
 
-extension ContainerRegistriesNamespace {
+public extension ContainerRegistriesNamespace {
     /// To get information about the currently-active garbage collection for a registry, send a GET request to
     /// `/v2/registry/$REGISTRY_NAME/garbage-collection`.
-    public func registriesGetGarbageCollection(
+    func registriesGetGarbageCollection(
         registryName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollectionResponse {
-        return try await ContainerRegistriesMethods.registriesGetGarbageCollection(
+        try await ContainerRegistriesMethods.registriesGetGarbageCollection(
             config: config,
             registryName: registryName,
             requestOptions: requestOptions
@@ -145,11 +145,11 @@ extension ContainerRegistriesNamespace {
     /// determine which blobs are unreferenced. * Delete all unreferenced blobs from the registry. * Record the number
     /// of blobs deleted and bytes freed, mark the garbage collection status as `success`. * Remove the read-only mode
     /// restriction from the registry, meaning write-scoped JWTs will once again be issued to registry clients.
-    public func registriesRunGarbageCollection(
+    func registriesRunGarbageCollection(
         registryName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollectionResponse {
-        return try await ContainerRegistriesMethods.registriesRunGarbageCollection(
+        try await ContainerRegistriesMethods.registriesRunGarbageCollection(
             config: config,
             registryName: registryName,
             requestOptions: requestOptions
@@ -158,13 +158,13 @@ extension ContainerRegistriesNamespace {
 
     /// To get information about past garbage collections for a registry, send a GET request to
     /// `/v2/registry/$REGISTRY_NAME/garbage-collections`.
-    public func registriesListGarbageCollections(
+    func registriesListGarbageCollections(
         registryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollections {
-        return try await ContainerRegistriesMethods.registriesListGarbageCollections(
+        try await ContainerRegistriesMethods.registriesListGarbageCollections(
             config: config,
             registryName: registryName,
             perPage: perPage,
@@ -176,13 +176,13 @@ extension ContainerRegistriesNamespace {
     /// To cancel the currently-active garbage collection for a registry, send a PUT request to
     /// `/v2/registries/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below. It
     /// is similar to PUT `/v2/registries/$REGISTRY_NAME/garbage-collection/$GC_UUID`.
-    public func registriesUpdateGarbageCollection(
+    func registriesUpdateGarbageCollection(
         registryName: String,
         garbageCollectionUuid: String,
         cancel: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollectionResponse {
-        return try await ContainerRegistriesMethods.registriesUpdateGarbageCollection(
+        try await ContainerRegistriesMethods.registriesUpdateGarbageCollection(
             config: config,
             registryName: registryName,
             garbageCollectionUuid: garbageCollectionUuid,
@@ -194,14 +194,14 @@ extension ContainerRegistriesNamespace {
     /// To list all repositories in your container registry, send a GET request to
     /// `/v2/registries/$REGISTRY_NAME/repositoriesV2`. It is similar to GET
     /// `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
-    public func registriesListRepositoriesV2(
+    func registriesListRepositoriesV2(
         registryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllRepositoriesV2 {
-        return try await ContainerRegistriesMethods.registriesListRepositoriesV2(
+        try await ContainerRegistriesMethods.registriesListRepositoriesV2(
             config: config,
             registryName: registryName,
             perPage: perPage,
@@ -215,12 +215,12 @@ extension ContainerRegistriesNamespace {
     /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME`. A successful request will receive a 204 status
     /// code with no body in response. This indicates that the request was processed successfully.
     @discardableResult
-    public func registriesDeleteRepository(
+    func registriesDeleteRepository(
         registryName: String,
         repositoryName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistriesMethods.registriesDeleteRepository(
+        try await ContainerRegistriesMethods.registriesDeleteRepository(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -234,14 +234,14 @@ extension ContainerRegistriesNamespace {
     /// `registry.digitalocean.com/example/my/repo`, the path would be
     /// `/v2/registry/example/repositories/my%2Frepo/tags`. It is similar to GET
     /// `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags`.
-    public func registriesListRepositoryTags(
+    func registriesListRepositoryTags(
         registryName: String,
         repositoryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryTags {
-        return try await ContainerRegistriesMethods.registriesListRepositoryTags(
+        try await ContainerRegistriesMethods.registriesListRepositoryTags(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -259,13 +259,13 @@ extension ContainerRegistriesNamespace {
     /// with no body in response. This indicates that the request was processed successfully. It is similar to DELETE
     /// `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/tags/$TAG`.
     @discardableResult
-    public func registriesDeleteRepositoryTag(
+    func registriesDeleteRepositoryTag(
         registryName: String,
         repositoryName: String,
         repositoryTag: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistriesMethods.registriesDeleteRepositoryTag(
+        try await ContainerRegistriesMethods.registriesDeleteRepositoryTag(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -275,21 +275,21 @@ extension ContainerRegistriesNamespace {
     }
 }
 
-extension ContainerRegistriesNamespace {
+public extension ContainerRegistriesNamespace {
     /// To list all manifests in your container registry repository, send a GET request to
     /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`. Note that if your repository name
     /// contains `/` characters, it must be URL-encoded in the request URL. For example, to list manifests for
     /// `registry.digitalocean.com/example/my/repo`, the path would be
     /// `/v2/registry/example/repositories/my%2Frepo/digests`. It is similar to
     /// `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests`.
-    public func registriesListRepositoryManifests(
+    func registriesListRepositoryManifests(
         registryName: String,
         repositoryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryManifests {
-        return try await ContainerRegistriesMethods.registriesListRepositoryManifests(
+        try await ContainerRegistriesMethods.registriesListRepositoryManifests(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -307,13 +307,13 @@ extension ContainerRegistriesNamespace {
     /// status code with no body in response. This indicates that the request was processed successfully. It is similar
     /// to DELETE `/v2/registry/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`.
     @discardableResult
-    public func registriesDeleteRepositoryManifest(
+    func registriesDeleteRepositoryManifest(
         registryName: String,
         repositoryName: String,
         manifestDigest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistriesMethods.registriesDeleteRepositoryManifest(
+        try await ContainerRegistriesMethods.registriesDeleteRepositoryManifest(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -327,11 +327,11 @@ extension ContainerRegistriesNamespace {
     /// 204 and contain no body. If the name is already in use, the response will be a 409 Conflict. It is similar to
     /// `/v2/registry/validate-name`.
     @discardableResult
-    public func registriesValidateName(
+    func registriesValidateName(
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistriesMethods.registriesValidateName(
+        try await ContainerRegistriesMethods.registriesValidateName(
             config: config,
             name: name,
             requestOptions: requestOptions

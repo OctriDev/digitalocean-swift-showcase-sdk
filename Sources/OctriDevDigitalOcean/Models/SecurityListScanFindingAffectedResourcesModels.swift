@@ -27,12 +27,12 @@ public struct AffectedResource: Codable, Sendable {
     }
 }
 
-extension AffectedResource {
-    public init(from decoder: Decoder) throws {
+public extension AffectedResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.urn = try container.sdkDecodeIfPresent(.urn)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        urn = try container.sdkDecodeIfPresent(.urn)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 
@@ -49,9 +49,9 @@ public struct AffectedResources: Codable, Sendable, SdkResource {
     }
 }
 
-extension AffectedResources {
-    public init(from decoder: Decoder) throws {
+public extension AffectedResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.affectedResources = try container.sdkDecodeIfPresent(.affectedResources)
+        affectedResources = try container.sdkDecodeIfPresent(.affectedResources)
     }
 }

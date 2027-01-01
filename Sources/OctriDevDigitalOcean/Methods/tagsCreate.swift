@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TagsMethods {
+public extension TagsMethods {
     /// To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
     ///
     /// - Parameters:
@@ -23,12 +23,12 @@ extension TagsMethods {
     ///     tag named "PROD", you can tag resources in the control panel by entering
     ///     "prod". The tag will still display with its canonical capitalization,
     ///     "PROD".
-    public static func tagsCreate(
+    static func tagsCreate(
         config: ClientConfig,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagsNew {
-        if let name = name {
+        if let name {
             try validateLength("name", name, max: 255)
             try sdkValidatePattern("name", name, #"^[a-zA-Z0-9_\-\:]+$"#)
         }
@@ -48,7 +48,7 @@ extension TagsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,7 +61,7 @@ extension TagsMethods {
     /// - Parameters:
     ///   - tagId: The name of the tag. Tags may contain letters, numbers, colons,
     ///     dashes, and underscores. There is a limit of 255 characters per tag.
-    public static func tagsGet(
+    static func tagsGet(
         config: ClientConfig,
         tagId: String,
         requestOptions: RequestOptions? = nil
@@ -81,7 +81,7 @@ extension TagsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,6 +93,6 @@ struct TagsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list simulation runs, send a GET request to `/v2/gen-ai/simulation_runs`.
     ///
     /// - Parameters:
@@ -35,7 +35,7 @@ extension AgentPlatformApiMethods {
     ///     lifecycle order (pending → running → terminal). -
     ///     SIMULATION_RUN_SORT_FIELD_UPDATED_AT: Sort by last update date.
     ///   - sortDirection: Sort direction. Defaults to descending when unspecified.
-    public static func genaiListSimulationRuns(
+    static func genaiListSimulationRuns(
         config: ClientConfig,
         scenarioSetUuid: String? = nil,
         page: Int? = nil,
@@ -67,8 +67,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

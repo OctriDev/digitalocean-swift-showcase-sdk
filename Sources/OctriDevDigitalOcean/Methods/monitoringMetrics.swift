@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve bandwidth metrics for a given Droplet, send a GET request to
     /// `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if the results should
     /// be for the `private` or `public` interface. Use the `direction` query parameter to specify if the results should
@@ -19,7 +19,7 @@ extension MonitoringMethods {
     ///   - direction: The traffic direction.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDropletBandwidthMetrics(
+    static func monitoringGetDropletBandwidthMetrics(
         config: ClientConfig,
         hostId: String,
         interface: MonitoringGetDropletBandwidthMetricsInterface,
@@ -42,7 +42,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_dropletBandwidthMetrics",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension MonitoringMethods {
     ///   - hostId: The droplet ID.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDropletCpuMetrics(
+    static func monitoringGetDropletCpuMetrics(
         config: ClientConfig,
         hostId: String,
         start: String,
@@ -71,7 +72,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_DropletCpuMetrics",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

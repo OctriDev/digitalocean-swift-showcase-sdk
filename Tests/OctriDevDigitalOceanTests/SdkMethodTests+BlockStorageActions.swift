@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumeActions_get")
         let actual = try await client.blockStorageActions.volumeActionsGet(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    actionId: 36804636,
-                    perPage: 2,
-                    page: 1
-                )
+            volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+            actionId: 36_804_636,
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumeActions_get", "401")
         await example.expectError(401) {
-        try await client.blockStorageActions.volumeActionsGet(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    actionId: 36804636,
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.blockStorageActions.volumeActionsGet(
+                volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+                actionId: 36_804_636,
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -35,10 +35,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumeActions_list")
         let actual = try await client.blockStorageActions.volumeActionsList(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    perPage: 2,
-                    page: 1
-                )
+            volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -46,11 +46,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumeActions_list", "401")
         await example.expectError(401) {
-        try await client.blockStorageActions.volumeActionsList(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.blockStorageActions.volumeActionsList(
+                volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -58,10 +58,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumeActions_post")
         let actual = try await client.blockStorageActions.volumeActionsPost(
-                    body: example.argument("body"),
-                    perPage: 2,
-                    page: 1
-                )
+            body: example.argument("body"),
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -69,11 +69,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumeActions_post", "401")
         await example.expectError(401) {
-        try await client.blockStorageActions.volumeActionsPost(
-                    body: example.argument("body"),
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.blockStorageActions.volumeActionsPost(
+                body: example.argument("body"),
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -81,11 +81,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumeActions_post_byId")
         let actual = try await client.blockStorageActions.volumeActionsPostById(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    body: example.argument("body"),
-                    perPage: 2,
-                    page: 1
-                )
+            volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+            body: example.argument("body"),
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -93,12 +93,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumeActions_post_byId", "401")
         await example.expectError(401) {
-        try await client.blockStorageActions.volumeActionsPostById(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    body: example.argument("body"),
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.blockStorageActions.volumeActionsPostById(
+                volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+                body: example.argument("body"),
+                perPage: 2,
+                page: 1
+            )
         }
     }
 }

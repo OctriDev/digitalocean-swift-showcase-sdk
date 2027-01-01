@@ -18,7 +18,7 @@ public final class ServerlessInferenceNamespace: Sendable {
         options: ServerlessInferenceMethods.InferenceCreateChatCompletionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChatCompletionResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateChatCompletion(
+        try await ServerlessInferenceMethods.inferenceCreateChatCompletion(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -30,7 +30,7 @@ public final class ServerlessInferenceNamespace: Sendable {
         options: ServerlessInferenceMethods.InferenceCreateChatCompletionStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ChatCompletionChunk, Swift.Error> {
-        return try await ServerlessInferenceMethods.inferenceCreateChatCompletionStream(
+        try await ServerlessInferenceMethods.inferenceCreateChatCompletionStream(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -43,7 +43,7 @@ public final class ServerlessInferenceNamespace: Sendable {
         options: ServerlessInferenceMethods.InferenceCreateMessagesOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> MessagesCreateResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateMessages(
+        try await ServerlessInferenceMethods.inferenceCreateMessages(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -56,7 +56,7 @@ public final class ServerlessInferenceNamespace: Sendable {
         options: ServerlessInferenceMethods.InferenceCreateMessagesStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<MessagesStreamEvent, Swift.Error> {
-        return try await ServerlessInferenceMethods.inferenceCreateMessagesStream(
+        try await ServerlessInferenceMethods.inferenceCreateMessagesStream(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -72,7 +72,7 @@ public final class ServerlessInferenceNamespace: Sendable {
         encodingFormat: EmbeddingsRequestEncodingFormat? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmbeddingsResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateEmbedding(
+        try await ServerlessInferenceMethods.inferenceCreateEmbedding(
             config: config,
             model: model,
             input: input,
@@ -88,7 +88,7 @@ public final class ServerlessInferenceNamespace: Sendable {
         options: ServerlessInferenceMethods.InferenceCreateImageOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImagesResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateImage(
+        try await ServerlessInferenceMethods.inferenceCreateImage(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -101,7 +101,7 @@ public final class ServerlessInferenceNamespace: Sendable {
         options: ServerlessInferenceMethods.InferenceCreateImageStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ImageGenPartialImageEvent, Swift.Error> {
-        return try await ServerlessInferenceMethods.inferenceCreateImageStream(
+        try await ServerlessInferenceMethods.inferenceCreateImageStream(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -111,21 +111,21 @@ public final class ServerlessInferenceNamespace: Sendable {
     /// Lists the currently available models, and provides basic information about each one such as the owner and
     /// availability.
     public func inferenceListModels(requestOptions: RequestOptions? = nil) async throws -> ListModelsResponse {
-        return try await ServerlessInferenceMethods.inferenceListModels(config: config, requestOptions: requestOptions)
+        try await ServerlessInferenceMethods.inferenceListModels(config: config, requestOptions: requestOptions)
     }
 }
 
-extension ServerlessInferenceNamespace {
+public extension ServerlessInferenceNamespace {
     /// Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat
     /// completion endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set, or
     /// a numeric score, each paired with a calibrated probability, instead of free-form text.
-    public func inferenceCreateSystemone(
+    func inferenceCreateSystemone(
         state: String,
         model: String,
         questions: [String: SystemoneQuestion],
         requestOptions: RequestOptions? = nil
     ) async throws -> SystemoneResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateSystemone(
+        try await ServerlessInferenceMethods.inferenceCreateSystemone(
             config: config,
             state: state,
             model: model,
@@ -136,11 +136,11 @@ extension ServerlessInferenceNamespace {
 
     /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
     /// supported text models.
-    public func inferenceCreateResponse(
+    func inferenceCreateResponse(
         options: ServerlessInferenceMethods.InferenceCreateResponseOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateResponseResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateResponse(
+        try await ServerlessInferenceMethods.inferenceCreateResponse(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -149,11 +149,11 @@ extension ServerlessInferenceNamespace {
 
     /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
     /// supported text models.
-    public func inferenceCreateResponseStream(
+    func inferenceCreateResponseStream(
         options: ServerlessInferenceMethods.InferenceCreateResponseStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<CreateResponseStreamResponse, Swift.Error> {
-        return try await ServerlessInferenceMethods.inferenceCreateResponseStream(
+        try await ServerlessInferenceMethods.inferenceCreateResponseStream(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -162,13 +162,13 @@ extension ServerlessInferenceNamespace {
 
     /// Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an asynchronous job and returns
     /// a request_id. The job status is QUEUED initially. Use the request_id to poll for the result.
-    public func inferenceCreateAsyncInvoke(
+    func inferenceCreateAsyncInvoke(
         modelId: String,
         input: AsyncInvokeRequestInput,
         tags: [AsyncInvokeRequestTagsItem]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncInvokeResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateAsyncInvoke(
+        try await ServerlessInferenceMethods.inferenceCreateAsyncInvoke(
             config: config,
             modelId: modelId,
             input: input,
@@ -179,7 +179,7 @@ extension ServerlessInferenceNamespace {
 
     /// Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and similar)
     /// or a JSON envelope with base64-encoded audio in `data[].b64_json`.
-    public func inferenceCreateSpeech(
+    func inferenceCreateSpeech(
         model: String,
         input: String,
         voice: String? = nil,
@@ -187,7 +187,7 @@ extension ServerlessInferenceNamespace {
         instructions: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SpeechResponse {
-        return try await ServerlessInferenceMethods.inferenceCreateSpeech(
+        try await ServerlessInferenceMethods.inferenceCreateSpeech(
             config: config,
             model: model,
             input: input,
@@ -201,14 +201,14 @@ extension ServerlessInferenceNamespace {
     /// Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
     /// reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from `output.url`
     /// when present.
-    public func inferenceCreateVideo(
+    func inferenceCreateVideo(
         model: String,
         prompt: String,
         size: String? = nil,
         fps: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoGeneration {
-        return try await ServerlessInferenceMethods.inferenceCreateVideo(
+        try await ServerlessInferenceMethods.inferenceCreateVideo(
             config: config,
             model: model,
             prompt: prompt,
@@ -220,11 +220,11 @@ extension ServerlessInferenceNamespace {
 
     /// Returns the current state of a video generation job. Poll until `status` reaches a terminal value such as
     /// `completed` or `failed`.
-    public func inferenceGetVideo(
+    func inferenceGetVideo(
         videoId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VideoGeneration {
-        return try await ServerlessInferenceMethods.inferenceGetVideo(
+        try await ServerlessInferenceMethods.inferenceGetVideo(
             config: config,
             videoId: videoId,
             requestOptions: requestOptions
@@ -232,8 +232,8 @@ extension ServerlessInferenceNamespace {
     }
 
     /// Downloads the generated MP4 for a completed video generation job.
-    public func inferenceGetVideoContent(videoId: String, requestOptions: RequestOptions? = nil) async throws -> Data {
-        return try await ServerlessInferenceMethods.inferenceGetVideoContent(
+    func inferenceGetVideoContent(videoId: String, requestOptions: RequestOptions? = nil) async throws -> Data {
+        try await ServerlessInferenceMethods.inferenceGetVideoContent(
             config: config,
             videoId: videoId,
             requestOptions: requestOptions

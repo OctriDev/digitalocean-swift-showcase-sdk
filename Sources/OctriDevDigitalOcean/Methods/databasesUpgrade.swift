@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To upgrade the major version of a database, send a PUT request to `/v2/databases/$DATABASE_ID/upgrade`,
     /// specifying the target version. A successful request will receive a 204 No Content status code with no body in
     /// response.
@@ -16,7 +16,7 @@ extension DatabasesMethods {
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - version: A string representing the version of the database engine in use
     ///     for the cluster.
-    public static func databasesUpdateMajorVersion(
+    static func databasesUpdateMajorVersion(
         config: ClientConfig,
         databaseClusterUuid: String,
         version: Version? = nil,
@@ -39,7 +39,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -51,6 +51,6 @@ struct DatabasesUpdateMajorVersionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.version, forKey: SdkCodingKey("version"))
+        try keyedContainer.encodeIfPresent(version, forKey: SdkCodingKey("version"))
     }
 }

@@ -9,17 +9,17 @@ extension SdkMethodTests {
     func testMonitoringDeleteSink() async throws {
         let client = try mockClient()
         _ = try await client.monitoring.deleteSink(
-                    sinkUuid: "78b172b6-52c3-4a4b-96d5-78d3f1a0b18c"
-                )
+            sinkUuid: "78b172b6-52c3-4a4b-96d5-78d3f1a0b18c"
+        )
     }
 
     func testMonitoringDeleteSink401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_delete_sink", "401")
         await example.expectError(401) {
-        try await client.monitoring.deleteSink(
-                    sinkUuid: "78b172b6-52c3-4a4b-96d5-78d3f1a0b18c"
-                )
+            try await client.monitoring.deleteSink(
+                sinkUuid: "78b172b6-52c3-4a4b-96d5-78d3f1a0b18c"
+            )
         }
     }
 }

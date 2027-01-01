@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BlockStorageMethods {
+public extension BlockStorageMethods {
     /// To show information about a block storage volume, send a GET request to `/v2/volumes/$VOLUME_ID`.
     ///
     /// - Parameters:
     ///   - volumeId: The ID of the block storage volume.
-    public static func volumesGet(
+    static func volumesGet(
         config: ClientConfig,
         volumeId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension BlockStorageMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension BlockStorageMethods {
     ///
     /// - Parameters:
     ///   - volumeId: The ID of the block storage volume.
-    public static func volumesDelete(
+    static func volumesDelete(
         config: ClientConfig,
         volumeId: String,
         requestOptions: RequestOptions? = nil
@@ -63,7 +63,7 @@ extension BlockStorageMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -76,7 +76,7 @@ extension BlockStorageMethods {
     ///   - volumeId: The ID of the block storage volume.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func volumeSnapshotsList(
+    static func volumeSnapshotsList(
         config: ClientConfig,
         volumeId: String,
         perPage: Int? = nil,
@@ -85,11 +85,11 @@ extension BlockStorageMethods {
     ) async throws -> VolumeSnapshots {
         try sdkValidateUuid("volume_id", volumeId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -109,8 +109,9 @@ extension BlockStorageMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

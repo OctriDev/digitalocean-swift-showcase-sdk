@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To evaluate a PromQL expression over a time range, send a POST request to
     /// `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
     ///
@@ -18,7 +18,7 @@ extension InsightsMethods {
     ///   - end: End timestamp. RFC3339 or UNIX timestamp.
     ///   - step: Query resolution step width.
     ///   - timeout: Optional evaluation timeout duration.
-    public static func insightsPostPromQueryRange(
+    static func insightsPostPromQueryRange(
         config: ClientConfig,
         region: String,
         query: String,
@@ -54,7 +54,7 @@ extension InsightsMethods {
                 "429": ApiError.self,
                 "500": PromError.self,
                 "503": PromError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -70,10 +70,10 @@ struct InsightsPostPromQueryRangeRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.query, forKey: SdkCodingKey("query"))
-        try keyedContainer.encode(self.start, forKey: SdkCodingKey("start"))
-        try keyedContainer.encode(self.end, forKey: SdkCodingKey("end"))
-        try keyedContainer.encode(self.step, forKey: SdkCodingKey("step"))
-        try keyedContainer.encodeIfPresent(self.timeout, forKey: SdkCodingKey("timeout"))
+        try keyedContainer.encode(query, forKey: SdkCodingKey("query"))
+        try keyedContainer.encode(start, forKey: SdkCodingKey("start"))
+        try keyedContainer.encode(end, forKey: SdkCodingKey("end"))
+        try keyedContainer.encode(step, forKey: SdkCodingKey("step"))
+        try keyedContainer.encodeIfPresent(timeout, forKey: SdkCodingKey("timeout"))
     }
 }

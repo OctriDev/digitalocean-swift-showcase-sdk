@@ -16,10 +16,10 @@ public struct CaResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CaResponse {
-    public init(from decoder: Decoder) throws {
+public extension CaResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ca = try container.sdkDecodeRequired(.ca)
+        ca = try container.sdkDecodeRequired(.ca)
     }
 }
 
@@ -38,9 +38,9 @@ public struct Ca: Codable, Sendable {
     }
 }
 
-extension Ca {
-    public init(from decoder: Decoder) throws {
+public extension Ca {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.certificate = try container.sdkDecodeRequired(.certificate)
+        certificate = try container.sdkDecodeRequired(.certificate)
     }
 }

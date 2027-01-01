@@ -39,17 +39,17 @@ public struct ApiResourceUsage: Codable, Sendable {
     }
 }
 
-extension ApiResourceUsage {
-    public init(from decoder: Decoder) throws {
+public extension ApiResourceUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.measurements = try container.sdkDecodeIfPresent(.measurements)
-        self.resourceUuid = try container.sdkDecodeIfPresent(.resourceUuid)
-        self.start = try container.sdkDecodeIfPresent(.start)
-        self.stop = try container.sdkDecodeIfPresent(.stop)
-        if let value = self.start {
+        measurements = try container.sdkDecodeIfPresent(.measurements)
+        resourceUuid = try container.sdkDecodeIfPresent(.resourceUuid)
+        start = try container.sdkDecodeIfPresent(.start)
+        stop = try container.sdkDecodeIfPresent(.stop)
+        if let value = start {
             try sdkValidateDateTime("start", sdkWireString(value))
         }
-        if let value = self.stop {
+        if let value = stop {
             try sdkValidateDateTime("stop", sdkWireString(value))
         }
     }
@@ -73,10 +73,10 @@ public struct ApiUsageMeasurement: Codable, Sendable {
     }
 }
 
-extension ApiUsageMeasurement {
-    public init(from decoder: Decoder) throws {
+public extension ApiUsageMeasurement {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tokens = try container.sdkDecodeIfPresent(.tokens)
-        self.usageType = try container.sdkDecodeIfPresent(.usageType)
+        tokens = try container.sdkDecodeIfPresent(.tokens)
+        usageType = try container.sdkDecodeIfPresent(.usageType)
     }
 }

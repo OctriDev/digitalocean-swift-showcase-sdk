@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension CdnEndpointsMethods {
+public extension CdnEndpointsMethods {
     /// To delete a specific CDN endpoint, send a DELETE request to `/v2/cdn/endpoints/$ENDPOINT_ID`. A status of 204
     /// will be given. This indicates that the request was processed successfully, but that no response body is needed.
     ///
     /// - Parameters:
     ///   - cdnId: A unique identifier for a CDN endpoint.
-    public static func cdnDeleteEndpoint(
+    static func cdnDeleteEndpoint(
         config: ClientConfig,
         cdnId: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension CdnEndpointsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

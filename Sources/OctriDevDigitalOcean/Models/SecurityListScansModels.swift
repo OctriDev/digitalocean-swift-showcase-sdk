@@ -22,11 +22,11 @@ public struct Scans: Codable, Sendable, SdkResource {
     }
 }
 
-extension Scans {
-    public init(from decoder: Decoder) throws {
+public extension Scans {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.scans = try container.sdkDecodeIfPresent(.scans)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        scans = try container.sdkDecodeIfPresent(.scans)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

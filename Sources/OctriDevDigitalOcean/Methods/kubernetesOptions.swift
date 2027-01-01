@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
+public extension KubernetesMethods {
     /// To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available
     /// node sizes, send a GET request to `/v2/kubernetes/options`.
-    public static func kubernetesListOptions(
+    static func kubernetesListOptions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> KubernetesOptions {
@@ -26,7 +26,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

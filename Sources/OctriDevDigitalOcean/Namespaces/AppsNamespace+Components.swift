@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// Retrieve the logs of the active deployment if one exists. The response will include links to either real-time
     /// logs of an in-progress or active deployment or archived logs of a past deployment. Note log_type=BUILD logs will
     /// return logs associated with the current active deployment (being served). To view build logs associated with
     /// in-progress build, the query must explicitly reference the deployment id.
-    public func getLogsActiveDeployment(
+    func getLogsActiveDeployment(
         appId: String,
         componentName: String,
         type: AppsGetLogsActiveDeploymentType,
@@ -20,7 +20,7 @@ extension AppsNamespace {
         podConnectionTimeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetLogsResponse {
-        return try await AppsMethods.appsGetLogsActiveDeployment(
+        try await AppsMethods.appsGetLogsActiveDeployment(
             config: config,
             appId: appId,
             componentName: componentName,
@@ -33,13 +33,13 @@ extension AppsNamespace {
 
     /// Returns a websocket URL that allows sending/receiving console input and output to a component of the active
     /// deployment if one exists.
-    public func getExecActiveDeployment(
+    func getExecActiveDeployment(
         appId: String,
         componentName: String,
         instanceName: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetExecResponse {
-        return try await AppsMethods.appsGetExecActiveDeployment(
+        try await AppsMethods.appsGetExecActiveDeployment(
             config: config,
             appId: appId,
             componentName: componentName,

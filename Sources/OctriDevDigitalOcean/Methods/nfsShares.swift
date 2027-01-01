@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NfsMethods {
+public extension NfsMethods {
     /// To create a new access point on an NFS share, send a POST request to `/v2/nfs/shares/{share_id}/access_points`.
     /// A successful request will return the newly created access point and an action object. The parent share must be
     /// in `ACTIVE` or `INACTIVE` status. Validation failures and precondition errors (such as an ineligible share
@@ -30,7 +30,7 @@ extension NfsMethods {
     ///     gateway is provisioned (or reused) in this VPC, and the access point becomes
     ///     mountable from this VPC regardless of whether the parent share is currently
     ///     attached to it.
-    public static func nfsCreateAccessPoint(
+    static func nfsCreateAccessPoint(
         config: ClientConfig,
         shareId: String,
         name: String,
@@ -63,7 +63,7 @@ extension NfsMethods {
                 "409": NfsApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -78,9 +78,9 @@ struct NfsCreateAccessPointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.path, forKey: SdkCodingKey("path"))
-        try keyedContainer.encode(self.accessPolicy, forKey: SdkCodingKey("access_policy"))
-        try keyedContainer.encode(self.vpcId, forKey: SdkCodingKey("vpc_id"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(path, forKey: SdkCodingKey("path"))
+        try keyedContainer.encode(accessPolicy, forKey: SdkCodingKey("access_policy"))
+        try keyedContainer.encode(vpcId, forKey: SdkCodingKey("vpc_id"))
     }
 }

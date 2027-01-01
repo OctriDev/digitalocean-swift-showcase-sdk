@@ -31,12 +31,12 @@ public struct TriggerOutputWrite: Codable, Sendable {
     }
 }
 
-extension TriggerOutputWrite {
-    public init(from decoder: Decoder) throws {
+public extension TriggerOutputWrite {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.email = try container.sdkDecodeIfPresent(.email)
-        self.slack = try container.sdkDecodeIfPresent(.slack)
+        mode = try container.sdkDecodeRequired(.mode)
+        email = try container.sdkDecodeIfPresent(.email)
+        slack = try container.sdkDecodeIfPresent(.slack)
     }
 }
 
@@ -67,12 +67,12 @@ public struct TriggerOutputRead: Codable, Sendable {
     }
 }
 
-extension TriggerOutputRead {
-    public init(from decoder: Decoder) throws {
+public extension TriggerOutputRead {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.emailConfigured = try container.sdkDecodeIfPresent(.emailConfigured)
-        self.slackConfigured = try container.sdkDecodeIfPresent(.slackConfigured)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        emailConfigured = try container.sdkDecodeIfPresent(.emailConfigured)
+        slackConfigured = try container.sdkDecodeIfPresent(.slackConfigured)
     }
 }
 
@@ -153,24 +153,24 @@ public struct TriggerExecution: Codable, Sendable {
     }
 }
 
-extension TriggerExecution {
-    public init(from decoder: Decoder) throws {
+public extension TriggerExecution {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.executionId = try container.sdkDecodeIfPresent(.executionId)
-        self.triggerId = try container.sdkDecodeIfPresent(.triggerId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.payload = try container.sdkDecodeIfPresent(.payload)
-        self.outputText = try container.sdkDecodeIfPresent(.outputText)
-        self.outputTruncated = try container.sdkDecodeIfPresent(.outputTruncated)
-        if let value = self.createdAt {
+        executionId = try container.sdkDecodeIfPresent(.executionId)
+        triggerId = try container.sdkDecodeIfPresent(.triggerId)
+        status = try container.sdkDecodeIfPresent(.status)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        runId = try container.sdkDecodeIfPresent(.runId)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        payload = try container.sdkDecodeIfPresent(.payload)
+        outputText = try container.sdkDecodeIfPresent(.outputText)
+        outputTruncated = try container.sdkDecodeIfPresent(.outputTruncated)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -292,34 +292,34 @@ public struct Trigger: Codable, Sendable {
     }
 }
 
-extension Trigger {
-    public init(from decoder: Decoder) throws {
+public extension Trigger {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.triggerId = try container.sdkDecodeIfPresent(.triggerId)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.sessionMode = try container.sdkDecodeIfPresent(.sessionMode)
-        self.agentKind = try container.sdkDecodeIfPresent(.agentKind)
-        self.promptTemplate = try container.sdkDecodeIfPresent(.promptTemplate)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.sessionTemplate = try container.sdkDecodeIfPresent(.sessionTemplate)
-        self.boundSessionId = try container.sdkDecodeIfPresent(.boundSessionId)
-        self.webhook = try container.sdkDecodeIfPresent(.webhook)
-        self.cron = try container.sdkDecodeIfPresent(.cron)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.name {
+        triggerId = try container.sdkDecodeIfPresent(.triggerId)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        name = try container.sdkDecodeIfPresent(.name)
+        status = try container.sdkDecodeIfPresent(.status)
+        sessionMode = try container.sdkDecodeIfPresent(.sessionMode)
+        agentKind = try container.sdkDecodeIfPresent(.agentKind)
+        promptTemplate = try container.sdkDecodeIfPresent(.promptTemplate)
+        output = try container.sdkDecodeIfPresent(.output)
+        sessionTemplate = try container.sdkDecodeIfPresent(.sessionTemplate)
+        boundSessionId = try container.sdkDecodeIfPresent(.boundSessionId)
+        webhook = try container.sdkDecodeIfPresent(.webhook)
+        cron = try container.sdkDecodeIfPresent(.cron)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = name {
             try validateLength("name", value, min: 1, max: 64)
             try sdkValidatePattern("name", value, #"^[A-Za-z0-9]([A-Za-z0-9._-]{0,62}[A-Za-z0-9])?$"#)
         }
-        if let value = self.boundSessionId {
+        if let value = boundSessionId {
             try sdkValidateUuid("bound_session_id", value)
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

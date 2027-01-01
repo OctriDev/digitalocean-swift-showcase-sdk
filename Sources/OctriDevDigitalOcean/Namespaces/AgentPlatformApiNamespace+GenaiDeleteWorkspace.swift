@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiNamespace {
+public extension AgentPlatformApiNamespace {
     /// To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`.
-    public func genaiDeleteWorkspace(
+    func genaiDeleteWorkspace(
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiDeleteWorkspaceOutput {
-        return try await AgentPlatformApiMethods.genaiDeleteWorkspace(
+        try await AgentPlatformApiMethods.genaiDeleteWorkspace(
             config: config,
             workspaceUuid: workspaceUuid,
             requestOptions: requestOptions
@@ -21,14 +21,14 @@ extension AgentPlatformApiNamespace {
     }
 
     /// To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
-    public func genaiListAgentsByWorkspace(
+    func genaiListAgentsByWorkspace(
         workspaceUuid: String,
         onlyDeployed: Bool? = nil,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListAgentsByWorkspaceOutput {
-        return try await AgentPlatformApiMethods.genaiListAgentsByWorkspace(
+        try await AgentPlatformApiMethods.genaiListAgentsByWorkspace(
             config: config,
             workspaceUuid: workspaceUuid,
             onlyDeployed: onlyDeployed,
@@ -40,13 +40,13 @@ extension AgentPlatformApiNamespace {
 
     /// To move all listed agents a given workspace, send a PUT request to
     /// `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
-    public func genaiUpdateAgentsWorkspace(
+    func genaiUpdateAgentsWorkspace(
         workspaceUuid: String,
         agentUuids: [String]? = nil,
         workspaceUuid2: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiMoveAgentsToWorkspaceOutput {
-        return try await AgentPlatformApiMethods.genaiUpdateAgentsWorkspace(
+        try await AgentPlatformApiMethods.genaiUpdateAgentsWorkspace(
             config: config,
             workspaceUuid: workspaceUuid,
             agentUuids: agentUuids,
@@ -57,11 +57,11 @@ extension AgentPlatformApiNamespace {
 
     /// To list all evaluation test cases by a workspace, send a GET request to
     /// `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
-    public func genaiListEvaluationTestCasesByWorkspace(
+    func genaiListEvaluationTestCasesByWorkspace(
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListEvaluationTestCasesByWorkspaceOutput {
-        return try await AgentPlatformApiMethods.genaiListEvaluationTestCasesByWorkspace(
+        try await AgentPlatformApiMethods.genaiListEvaluationTestCasesByWorkspace(
             config: config,
             workspaceUuid: workspaceUuid,
             requestOptions: requestOptions

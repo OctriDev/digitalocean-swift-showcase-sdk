@@ -19,16 +19,16 @@ public struct SinkResource: Codable, Sendable {
     public init(urn: String, name: String? = nil) throws {
         self.urn = urn
         self.name = name
-            try sdkValidatePattern("urn", self.urn, #"^do:kubernetes:.*"#)
+        try sdkValidatePattern("urn", self.urn, #"^do:kubernetes:.*"#)
     }
 }
 
-extension SinkResource {
-    public init(from decoder: Decoder) throws {
+public extension SinkResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.urn = try container.sdkDecodeRequired(.urn)
-        self.name = try container.sdkDecodeIfPresent(.name)
-            try sdkValidatePattern("urn", self.urn, #"^do:kubernetes:.*"#)
+        urn = try container.sdkDecodeRequired(.urn)
+        name = try container.sdkDecodeIfPresent(.name)
+        try sdkValidatePattern("urn", urn, #"^do:kubernetes:.*"#)
     }
 }
 
@@ -66,13 +66,13 @@ public struct DestinationOmitCredentials: Codable, Sendable {
     }
 }
 
-extension DestinationOmitCredentials {
-    public init(from decoder: Decoder) throws {
+public extension DestinationOmitCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -92,11 +92,11 @@ public struct SinksResponse: Codable, Sendable {
     }
 }
 
-extension SinksResponse {
-    public init(from decoder: Decoder) throws {
+public extension SinksResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.destination = try container.sdkDecodeIfPresent(.destination)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
+        destination = try container.sdkDecodeIfPresent(.destination)
+        resources = try container.sdkDecodeIfPresent(.resources)
     }
 }
 
@@ -118,11 +118,11 @@ public struct OpensearchConfigCredentials: Codable, Sendable {
     }
 }
 
-extension OpensearchConfigCredentials {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchConfigCredentials {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.password = try container.sdkDecodeIfPresent(.password)
+        username = try container.sdkDecodeIfPresent(.username)
+        password = try container.sdkDecodeIfPresent(.password)
     }
 }
 
@@ -143,11 +143,11 @@ public struct MetricsData: Codable, Sendable {
     }
 }
 
-extension MetricsData {
-    public init(from decoder: Decoder) throws {
+public extension MetricsData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.result = try container.sdkDecodeRequired(.result)
-        self.resultType = try container.sdkDecodeRequired(.resultType)
+        result = try container.sdkDecodeRequired(.result)
+        resultType = try container.sdkDecodeRequired(.resultType)
     }
 }
 

@@ -27,12 +27,12 @@ public struct AppsGithubSourceSpec: Codable, Sendable {
     }
 }
 
-extension AppsGithubSourceSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppsGithubSourceSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
+        repo = try container.sdkDecodeIfPresent(.repo)
     }
 }
 
@@ -76,7 +76,7 @@ public struct AppsRegion: Codable, Sendable {
     public init(
         continent: String? = nil,
         dataCenters: [String]? = nil,
-        `default`: Bool? = nil,
+        default: Bool? = nil,
         disabled: Bool? = nil,
         flag: String? = nil,
         label: String? = nil,
@@ -85,7 +85,7 @@ public struct AppsRegion: Codable, Sendable {
     ) {
         self.continent = continent
         self.dataCenters = dataCenters
-        self.`default` = `default`
+        self.default = `default`
         self.disabled = disabled
         self.flag = flag
         self.label = label
@@ -94,17 +94,17 @@ public struct AppsRegion: Codable, Sendable {
     }
 }
 
-extension AppsRegion {
-    public init(from decoder: Decoder) throws {
+public extension AppsRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.continent = try container.sdkDecodeIfPresent(.continent)
-        self.dataCenters = try container.sdkDecodeIfPresent(.dataCenters)
-        self.`default` = try container.sdkDecodeIfPresent(.`default`)
-        self.disabled = try container.sdkDecodeIfPresent(.disabled)
-        self.flag = try container.sdkDecodeIfPresent(.flag)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
+        continent = try container.sdkDecodeIfPresent(.continent)
+        dataCenters = try container.sdkDecodeIfPresent(.dataCenters)
+        self.default = try container.sdkDecodeIfPresent(.default)
+        disabled = try container.sdkDecodeIfPresent(.disabled)
+        flag = try container.sdkDecodeIfPresent(.flag)
+        label = try container.sdkDecodeIfPresent(.label)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        slug = try container.sdkDecodeIfPresent(.slug)
     }
 }
 
@@ -162,16 +162,16 @@ public struct AppsImageSourceSpec: Codable, Sendable {
     }
 }
 
-extension AppsImageSourceSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppsImageSourceSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registry = try container.sdkDecodeIfPresent(.registry)
-        self.registryType = try container.sdkDecodeIfPresent(.registryType)
-        self.registryCredentials = try container.sdkDecodeIfPresent(.registryCredentials)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
+        registry = try container.sdkDecodeIfPresent(.registry)
+        registryType = try container.sdkDecodeIfPresent(.registryType)
+        registryCredentials = try container.sdkDecodeIfPresent(.registryCredentials)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        tag = try container.sdkDecodeIfPresent(.tag)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
     }
 }
 
@@ -190,10 +190,10 @@ public struct AppsImageSourceSpecDeployOnPush: Codable, Sendable {
     }
 }
 
-extension AppsImageSourceSpecDeployOnPush {
-    public init(from decoder: Decoder) throws {
+public extension AppsImageSourceSpecDeployOnPush {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -246,26 +246,26 @@ public struct AppsStringMatch: Codable, Sendable {
     }
 }
 
-extension AppsStringMatch {
-    public init(from decoder: Decoder) throws {
+public extension AppsStringMatch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.exact = try container.sdkDecodeIfPresent(.exact)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-        self.regex = try container.sdkDecodeIfPresent(.regex)
-        if let value = self.exact {
+        exact = try container.sdkDecodeIfPresent(.exact)
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        regex = try container.sdkDecodeIfPresent(.regex)
+        if let value = exact {
             try validateLength("exact", value, min: nil, max: 256)
         }
-        if let value = self.prefix {
+        if let value = prefix {
             try validateLength("prefix", value, min: nil, max: 256)
         }
-        if let value = self.regex {
+        if let value = regex {
             try validateLength("regex", value, min: 1, max: 256)
         }
     }
 }
 
-extension AppsStringMatch {
-    public func encode(to encoder: Encoder) throws {
+public extension AppsStringMatch {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(exact, forKey: .exact)
         try container.encodeIfPresent(prefix, forKey: .prefix)
@@ -298,12 +298,12 @@ public struct AppsGitlabSourceSpec: Codable, Sendable {
     }
 }
 
-extension AppsGitlabSourceSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppsGitlabSourceSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
+        repo = try container.sdkDecodeIfPresent(.repo)
     }
 }
 
@@ -355,15 +355,15 @@ public struct AppsCorsPolicy: Codable, Sendable {
     }
 }
 
-extension AppsCorsPolicy {
-    public init(from decoder: Decoder) throws {
+public extension AppsCorsPolicy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.allowOrigins = try container.sdkDecodeIfPresent(.allowOrigins)
-        self.allowMethods = try container.sdkDecodeIfPresent(.allowMethods)
-        self.allowHeaders = try container.sdkDecodeIfPresent(.allowHeaders)
-        self.exposeHeaders = try container.sdkDecodeIfPresent(.exposeHeaders)
-        self.maxAge = try container.sdkDecodeIfPresent(.maxAge)
-        self.allowCredentials = try container.sdkDecodeIfPresent(.allowCredentials)
+        allowOrigins = try container.sdkDecodeIfPresent(.allowOrigins)
+        allowMethods = try container.sdkDecodeIfPresent(.allowMethods)
+        allowHeaders = try container.sdkDecodeIfPresent(.allowHeaders)
+        exposeHeaders = try container.sdkDecodeIfPresent(.exposeHeaders)
+        maxAge = try container.sdkDecodeIfPresent(.maxAge)
+        allowCredentials = try container.sdkDecodeIfPresent(.allowCredentials)
     }
 }
 
@@ -391,12 +391,12 @@ public struct AppsBitbucketSourceSpec: Codable, Sendable {
     }
 }
 
-extension AppsBitbucketSourceSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppsBitbucketSourceSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
-        self.repo = try container.sdkDecodeIfPresent(.repo)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        deployOnPush = try container.sdkDecodeIfPresent(.deployOnPush)
+        repo = try container.sdkDecodeIfPresent(.repo)
     }
 }
 
@@ -493,23 +493,23 @@ public struct AppsInstanceSize: Codable, Sendable {
     }
 }
 
-extension AppsInstanceSize {
-    public init(from decoder: Decoder) throws {
+public extension AppsInstanceSize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bandwidthAllowanceGib = try container.sdkDecodeIfPresent(.bandwidthAllowanceGib)
-        self.cpuType = try container.sdkDecodeIfPresent(.cpuType)
-        self.cpus = try container.sdkDecodeIfPresent(.cpus)
-        self.deprecationIntent = try container.sdkDecodeIfPresent(.deprecationIntent)
-        self.memoryBytes = try container.sdkDecodeIfPresent(.memoryBytes)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.scalable = try container.sdkDecodeIfPresent(.scalable)
-        self.singleInstanceOnly = try container.sdkDecodeIfPresent(.singleInstanceOnly)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
-        self.tierDowngradeTo = try container.sdkDecodeIfPresent(.tierDowngradeTo)
-        self.tierSlug = try container.sdkDecodeIfPresent(.tierSlug)
-        self.tierUpgradeTo = try container.sdkDecodeIfPresent(.tierUpgradeTo)
-        self.usdPerMonth = try container.sdkDecodeIfPresent(.usdPerMonth)
-        self.usdPerSecond = try container.sdkDecodeIfPresent(.usdPerSecond)
+        bandwidthAllowanceGib = try container.sdkDecodeIfPresent(.bandwidthAllowanceGib)
+        cpuType = try container.sdkDecodeIfPresent(.cpuType)
+        cpus = try container.sdkDecodeIfPresent(.cpus)
+        deprecationIntent = try container.sdkDecodeIfPresent(.deprecationIntent)
+        memoryBytes = try container.sdkDecodeIfPresent(.memoryBytes)
+        name = try container.sdkDecodeIfPresent(.name)
+        scalable = try container.sdkDecodeIfPresent(.scalable)
+        singleInstanceOnly = try container.sdkDecodeIfPresent(.singleInstanceOnly)
+        slug = try container.sdkDecodeIfPresent(.slug)
+        tierDowngradeTo = try container.sdkDecodeIfPresent(.tierDowngradeTo)
+        tierSlug = try container.sdkDecodeIfPresent(.tierSlug)
+        tierUpgradeTo = try container.sdkDecodeIfPresent(.tierUpgradeTo)
+        usdPerMonth = try container.sdkDecodeIfPresent(.usdPerMonth)
+        usdPerSecond = try container.sdkDecodeIfPresent(.usdPerSecond)
     }
 }
 
@@ -534,11 +534,11 @@ public struct AppsRollbackAppRequest: Codable, Sendable {
     }
 }
 
-extension AppsRollbackAppRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsRollbackAppRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
-        self.skipPin = try container.sdkDecodeIfPresent(.skipPin)
+        deploymentId = try container.sdkDecodeIfPresent(.deploymentId)
+        skipPin = try container.sdkDecodeIfPresent(.skipPin)
     }
 }
 
@@ -561,11 +561,11 @@ public struct AppsGitSourceSpec: Codable, Sendable {
     }
 }
 
-extension AppsGitSourceSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppsGitSourceSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.branch = try container.sdkDecodeIfPresent(.branch)
-        self.repoCloneUrl = try container.sdkDecodeIfPresent(.repoCloneUrl)
+        branch = try container.sdkDecodeIfPresent(.branch)
+        repoCloneUrl = try container.sdkDecodeIfPresent(.repoCloneUrl)
     }
 }
 

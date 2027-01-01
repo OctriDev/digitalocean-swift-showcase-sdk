@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To retrieve a list of all Droplets that are co-located on the same physical hardware, send a GET request to
     /// `/v2/reports/droplet_neighbors_ids`. The results will be returned as a JSON object with a key of `neighbor_ids`.
     /// This will be set to an array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a
     /// physical server. An empty array indicates that all Droplets associated with your account are located on separate
     /// physical hardware.
-    public static func dropletsListNeighborsIds(
+    static func dropletsListNeighborsIds(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> NeighborIds {
@@ -29,7 +29,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -9,23 +9,23 @@ import Foundation
 
 public enum UptimeMethods {}
 
-extension UptimeMethods {
+public extension UptimeMethods {
     /// To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func uptimeListChecks(
+    static func uptimeListChecks(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllChecks {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -45,8 +45,9 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -60,7 +61,7 @@ extension UptimeMethods {
     ///   - regions: An array containing the selected regions to perform healthchecks
     ///     from.
     ///   - enabled: A boolean value indicating whether the check is enabled/disabled.
-    public static func uptimeCreateCheck(
+    static func uptimeCreateCheck(
         config: ClientConfig,
         name: String,
         type: UptimeCreateCheckRequestBodyType,
@@ -122,10 +123,10 @@ struct UptimeCreateCheckRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.target, forKey: SdkCodingKey("target"))
-        try keyedContainer.encode(self.regions, forKey: SdkCodingKey("regions"))
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encode(regions, forKey: SdkCodingKey("regions"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
     }
 }

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// This endpoint serves to provide additional information as to which option values are available when creating a
     /// container registry. There are multiple subscription tiers available for container registry. Each tier allows a
     /// different number of image repositories to be created in your registry, and has a different amount of storage and
     /// transfer included. There are multiple regions available for container registry and controls where your data is
     /// stored. To list the available options, send a GET request to `/v2/registries/options`. This is similar to GET
     /// `/v2/registry/options`.
-    public static func registriesGetOptions(
+    static func registriesGetOptions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> RegistryOptionsResponse {

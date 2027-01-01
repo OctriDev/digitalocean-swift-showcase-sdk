@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UptimeMethods {
+public extension UptimeMethods {
     /// To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status code with no
     /// body will be returned in response to a successful request. Deleting a check will also delete alerts associated
     /// with the check.
     ///
     /// - Parameters:
     ///   - checkId: A unique identifier for a check.
-    public static func uptimeDeleteCheck(
+    static func uptimeDeleteCheck(
         config: ClientConfig,
         checkId: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -43,7 +43,7 @@ extension UptimeMethods {
     ///
     /// - Parameters:
     ///   - checkId: A unique identifier for a check.
-    public static func uptimeGetCheckState(
+    static func uptimeGetCheckState(
         config: ClientConfig,
         checkId: String,
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -74,7 +74,7 @@ extension UptimeMethods {
     ///   - checkId: A unique identifier for a check.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func uptimeListAlerts(
+    static func uptimeListAlerts(
         config: ClientConfig,
         checkId: String,
         perPage: Int? = nil,
@@ -83,11 +83,11 @@ extension UptimeMethods {
     ) async throws -> AllAlerts {
         try sdkValidateUuid("check_id", checkId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -107,8 +107,9 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

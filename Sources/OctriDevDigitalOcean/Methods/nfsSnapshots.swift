@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension NfsMethods {
+public extension NfsMethods {
     /// To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
     /// successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
     /// Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
@@ -17,7 +17,7 @@ extension NfsMethods {
     ///     share resides.
     ///   - shareId: The unique ID of an NFS share. If provided, only snapshots of
     ///     this specific share will be returned.
-    public static func nfsListSnapshot(
+    static func nfsListSnapshot(
         config: ClientConfig,
         region: String? = nil,
         shareId: String? = nil,
@@ -39,8 +39,9 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension NfsMethods {
     ///   - nfsSnapshotId: The unique ID of the NFS snapshot
     ///   - region: The DigitalOcean region slug (e.g., nyc2, atl1) where the NFS
     ///     share resides.
-    public static func nfsGetSnapshot(
+    static func nfsGetSnapshot(
         config: ClientConfig,
         nfsSnapshotId: String,
         region: String? = nil,
@@ -72,8 +73,9 @@ extension NfsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

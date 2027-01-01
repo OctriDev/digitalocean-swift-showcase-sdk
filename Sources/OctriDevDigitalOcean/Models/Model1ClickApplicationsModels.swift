@@ -22,11 +22,11 @@ public struct OneClicks: Codable, Sendable {
     }
 }
 
-extension OneClicks {
-    public init(from decoder: Decoder) throws {
+public extension OneClicks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.type = try container.sdkDecodeRequired(.type)
+        slug = try container.sdkDecodeRequired(.slug)
+        type = try container.sdkDecodeRequired(.type)
     }
 }
 
@@ -43,10 +43,10 @@ public struct OneClicksAll: Codable, Sendable, SdkResource {
     }
 }
 
-extension OneClicksAll {
-    public init(from decoder: Decoder) throws {
+public extension OneClicksAll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.n1Clicks = try container.sdkDecodeIfPresent(.n1Clicks)
+        n1Clicks = try container.sdkDecodeIfPresent(.n1Clicks)
     }
 }
 
@@ -65,10 +65,10 @@ public struct OneClicksCreateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension OneClicksCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension OneClicksCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.message = try container.sdkDecodeIfPresent(.message)
+        message = try container.sdkDecodeIfPresent(.message)
     }
 }
 
@@ -91,11 +91,11 @@ public struct OneClicksCreate: Codable, Sendable {
     }
 }
 
-extension OneClicksCreate {
-    public init(from decoder: Decoder) throws {
+public extension OneClicksCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addonSlugs = try container.sdkDecodeRequired(.addonSlugs)
-        self.clusterUuid = try container.sdkDecodeRequired(.clusterUuid)
+        addonSlugs = try container.sdkDecodeRequired(.addonSlugs)
+        clusterUuid = try container.sdkDecodeRequired(.clusterUuid)
     }
 }
 

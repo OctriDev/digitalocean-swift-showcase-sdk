@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_anthropic_api_key")
         let actual = try await client.agentPlatformApi.genaiCreateAnthropicApiKey(
-                    apiKey: "\"sk-ant-12345678901234567890123456789012\"",
-                    name: "\"Production Key\""
-                )
+            apiKey: "\"sk-ant-12345678901234567890123456789012\"",
+            name: "\"Production Key\""
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_anthropic_api_key", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateAnthropicApiKey(
-                    apiKey: "\"sk-ant-12345678901234567890123456789012\"",
-                    name: "\"Production Key\""
-                )
+            try await client.agentPlatformApi.genaiCreateAnthropicApiKey(
+                apiKey: "\"sk-ant-12345678901234567890123456789012\"",
+                name: "\"Production Key\""
+            )
         }
     }
 }

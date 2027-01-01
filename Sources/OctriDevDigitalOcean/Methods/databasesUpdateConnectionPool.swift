@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To update a connection pool for a PostgreSQL database cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
     ///
@@ -26,7 +26,7 @@ extension DatabasesMethods {
     ///   - db: The database for use with the connection pool.
     ///   - user: The name of the user for use with the connection pool. When
     ///     excluded, all sessions connect to the database as the inbound user.
-    public static func databasesUpdateConnectionPool(
+    static func databasesUpdateConnectionPool(
         config: ClientConfig,
         databaseClusterUuid: String,
         poolName: String,
@@ -46,7 +46,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/pools/",
-                sdkPathParameter("pool_name", poolName)
+                sdkPathParameter("pool_name", poolName),
             ].joined(),
             config: config,
             body: requestBody,
@@ -58,7 +58,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -73,9 +73,9 @@ struct DatabasesUpdateConnectionPoolRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.mode, forKey: SdkCodingKey("mode"))
-        try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encode(self.db, forKey: SdkCodingKey("db"))
-        try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encode(mode, forKey: SdkCodingKey("mode"))
+        try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encode(db, forKey: SdkCodingKey("db"))
+        try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
     }
 }

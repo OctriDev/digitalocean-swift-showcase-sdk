@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testDatabasesDeleteLogsink() async throws {
         let client = try mockClient()
         _ = try await client.databases.deleteLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
+        )
     }
 
     func testDatabasesDeleteLogsink401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_delete_logsink", "401")
         await example.expectError(401) {
-        try await client.databases.deleteLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
-                )
+            try await client.databases.deleteLogsink(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                logsinkId: "50484ec3-19d6-4cd3-b56f-3b0381c289a6"
+            )
         }
     }
 }

@@ -26,17 +26,17 @@ public struct NfsActionSwitchPerformanceTier: Codable, Sendable {
         self.type = type
         self.region = region
         self.params = params
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension NfsActionSwitchPerformanceTier {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionSwitchPerformanceTier {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.params = try container.sdkDecodeIfPresent(.params)
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        params = try container.sdkDecodeIfPresent(.params)
+        try sdkValidateRawEnum("type", type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -59,17 +59,17 @@ public struct NfsActionReassign: Codable, Sendable {
         self.type = type
         self.region = region
         self.params = params
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension NfsActionReassign {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionReassign {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.params = try container.sdkDecodeIfPresent(.params)
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        params = try container.sdkDecodeIfPresent(.params)
+        try sdkValidateRawEnum("type", type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -87,10 +87,10 @@ public struct NfsActionSwitchPerformanceTierParams: Codable, Sendable {
     }
 }
 
-extension NfsActionSwitchPerformanceTierParams {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionSwitchPerformanceTierParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.performanceTier = try container.sdkDecodeRequired(.performanceTier)
+        performanceTier = try container.sdkDecodeRequired(.performanceTier)
     }
 }
 
@@ -108,10 +108,10 @@ public struct NfsActionSnapshotParams: Codable, Sendable {
     }
 }
 
-extension NfsActionSnapshotParams {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionSnapshotParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -134,17 +134,17 @@ public struct NfsActionDetach: Codable, Sendable {
         self.type = type
         self.region = region
         self.params = params
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension NfsActionDetach {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionDetach {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.params = try container.sdkDecodeIfPresent(.params)
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        params = try container.sdkDecodeIfPresent(.params)
+        try sdkValidateRawEnum("type", type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -165,16 +165,16 @@ public struct NfsAction: Codable, Sendable {
     public init(type: NfsActionType, region: String? = nil) throws {
         self.type = type
         self.region = region
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension NfsAction {
-    public init(from decoder: Decoder) throws {
+public extension NfsAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        try sdkValidateRawEnum("type", type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -197,17 +197,17 @@ public struct NfsActionSnapshot: Codable, Sendable {
         self.type = type
         self.region = region
         self.params = params
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension NfsActionSnapshot {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionSnapshot {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.params = try container.sdkDecodeIfPresent(.params)
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        params = try container.sdkDecodeIfPresent(.params)
+        try sdkValidateRawEnum("type", type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -230,17 +230,17 @@ public struct NfsActionAttach: Codable, Sendable {
         self.type = type
         self.region = region
         self.params = params
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension NfsActionAttach {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionAttach {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.params = try container.sdkDecodeIfPresent(.params)
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        params = try container.sdkDecodeIfPresent(.params)
+        try sdkValidateRawEnum("type", type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -258,10 +258,10 @@ public struct NfsActionResizeParams: Codable, Sendable {
     }
 }
 
-extension NfsActionResizeParams {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionResizeParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sizeGib = try container.sdkDecodeRequired(.sizeGib)
+        sizeGib = try container.sdkDecodeRequired(.sizeGib)
     }
 }
 
@@ -284,17 +284,17 @@ public struct NfsActionResize: Codable, Sendable {
         self.type = type
         self.region = region
         self.params = params
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
-extension NfsActionResize {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionResize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.params = try container.sdkDecodeIfPresent(.params)
-            try sdkValidateRawEnum("type", self.type, NfsActionType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        params = try container.sdkDecodeIfPresent(.params)
+        try sdkValidateRawEnum("type", type, NfsActionType.allCases.map(\.rawValue))
     }
 }
 
@@ -312,10 +312,10 @@ public struct NfsActionDetachParams: Codable, Sendable {
     }
 }
 
-extension NfsActionDetachParams {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionDetachParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcId = try container.sdkDecodeRequired(.vpcId)
+        vpcId = try container.sdkDecodeRequired(.vpcId)
     }
 }
 
@@ -338,11 +338,11 @@ public struct NfsActionReassignParams: Codable, Sendable {
     }
 }
 
-extension NfsActionReassignParams {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionReassignParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.oldVpcId = try container.sdkDecodeRequired(.oldVpcId)
-        self.newVpcId = try container.sdkDecodeRequired(.newVpcId)
+        oldVpcId = try container.sdkDecodeRequired(.oldVpcId)
+        newVpcId = try container.sdkDecodeRequired(.newVpcId)
     }
 }
 
@@ -360,10 +360,10 @@ public struct NfsActionAttachParams: Codable, Sendable {
     }
 }
 
-extension NfsActionAttachParams {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionAttachParams {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcId = try container.sdkDecodeRequired(.vpcId)
+        vpcId = try container.sdkDecodeRequired(.vpcId)
     }
 }
 
@@ -382,10 +382,10 @@ public struct NfsActionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension NfsActionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension NfsActionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeRequired(.action)
+        action = try container.sdkDecodeRequired(.action)
     }
 }
 

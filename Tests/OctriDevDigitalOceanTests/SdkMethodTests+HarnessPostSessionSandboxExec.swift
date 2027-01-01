@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_post_session_sandbox_exec")
         let actual = try await client.harnessRuntime.harnessPostSessionSandboxExec(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    argv: ["uname", "-a"],
-                    workdir: "/workspace",
-                    stdin: Data(base64Encoded: "")!,
-                    timeoutSeconds: 60
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            argv: ["uname", "-a"],
+            workdir: "/workspace",
+            stdin: XCTUnwrap(Data(base64Encoded: "")),
+            timeoutSeconds: 60
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_post_session_sandbox_exec", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessPostSessionSandboxExec(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    argv: ["uname", "-a"],
-                    workdir: "/workspace",
-                    stdin: Data(base64Encoded: "")!,
-                    timeoutSeconds: 60
-                )
+            try await client.harnessRuntime.harnessPostSessionSandboxExec(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                argv: ["uname", "-a"],
+                workdir: "/workspace",
+                stdin: Data(base64Encoded: "")!,
+                timeoutSeconds: 60
+            )
         }
     }
 }

@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumes_create")
         let actual = try await client.blockStorage.volumesCreate(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,26 +19,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("volumes_create", "400")
         await example.expectError(400) {
-        try await client.blockStorage.volumesCreate(
-                    body: example.argument("body")
-                )
+            try await client.blockStorage.volumesCreate(
+                body: example.argument("body")
+            )
         }
     }
 
     func testVolumesDelete() async throws {
         let client = try mockClient()
         _ = try await client.blockStorage.volumesDelete(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
-                )
+            volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
+        )
     }
 
     func testVolumesDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumes_delete", "401")
         await example.expectError(401) {
-        try await client.blockStorage.volumesDelete(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
-                )
+            try await client.blockStorage.volumesDelete(
+                volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
+            )
         }
     }
 
@@ -46,19 +46,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumes_delete_byName")
         _ = try await client.blockStorage.volumesDeleteByName(
-                    name: "example",
-                    region: example.argument("region")
-                )
+            name: "example",
+            region: example.argument("region")
+        )
     }
 
     func testVolumesDeleteByName401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumes_delete_byName", "401")
         await example.expectError(401) {
-        try await client.blockStorage.volumesDeleteByName(
-                    name: "example",
-                    region: example.argument("region")
-                )
+            try await client.blockStorage.volumesDeleteByName(
+                name: "example",
+                region: example.argument("region")
+            )
         }
     }
 
@@ -66,8 +66,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumes_get")
         let actual = try await client.blockStorage.volumesGet(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
-                )
+            volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
+        )
         try example.expect(actual)
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumes_get", "401")
         await example.expectError(401) {
-        try await client.blockStorage.volumesGet(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
-                )
+            try await client.blockStorage.volumesGet(
+                volumeId: "7724db7c-e098-11e5-b522-000f53304e51"
+            )
         }
     }
 
@@ -85,11 +85,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumes_list")
         let actual = try await client.blockStorage.volumesList(
-                    name: "example",
-                    region: example.argument("region"),
-                    perPage: 2,
-                    page: 1
-                )
+            name: "example",
+            region: example.argument("region"),
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -97,12 +97,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumes_list", "401")
         await example.expectError(401) {
-        try await client.blockStorage.volumesList(
-                    name: "example",
-                    region: example.argument("region"),
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.blockStorage.volumesList(
+                name: "example",
+                region: example.argument("region"),
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -110,10 +110,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumeSnapshots_create")
         let actual = try await client.blockStorage.volumeSnapshotsCreate(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    name: "big-data-snapshot1475261774",
-                    tags: example.argument("tags")
-                )
+            volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+            name: "big-data-snapshot1475261774",
+            tags: example.argument("tags")
+        )
         try example.expect(actual)
     }
 
@@ -121,28 +121,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("volumeSnapshots_create", "400")
         await example.expectError(400) {
-        try await client.blockStorage.volumeSnapshotsCreate(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    name: "big-data-snapshot1475261774",
-                    tags: example.argument("tags")
-                )
+            try await client.blockStorage.volumeSnapshotsCreate(
+                volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+                name: "big-data-snapshot1475261774",
+                tags: example.argument("tags")
+            )
         }
     }
 
     func testVolumeSnapshotsDeleteById() async throws {
         let client = try mockClient()
         _ = try await client.blockStorage.volumeSnapshotsDeleteById(
-                    snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
-                )
+            snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
+        )
     }
 
     func testVolumeSnapshotsDeleteById401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumeSnapshots_delete_byId", "401")
         await example.expectError(401) {
-        try await client.blockStorage.volumeSnapshotsDeleteById(
-                    snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
-                )
+            try await client.blockStorage.volumeSnapshotsDeleteById(
+                snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
+            )
         }
     }
 
@@ -150,8 +150,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumeSnapshots_get_byId")
         let actual = try await client.blockStorage.volumeSnapshotsGetById(
-                    snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
-                )
+            snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
+        )
         try example.expect(actual)
     }
 
@@ -159,9 +159,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumeSnapshots_get_byId", "401")
         await example.expectError(401) {
-        try await client.blockStorage.volumeSnapshotsGetById(
-                    snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
-                )
+            try await client.blockStorage.volumeSnapshotsGetById(
+                snapshotId: "fbe805e8-866b-11e6-96bf-000f53315a41"
+            )
         }
     }
 
@@ -169,10 +169,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("volumeSnapshots_list")
         let actual = try await client.blockStorage.volumeSnapshotsList(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    perPage: 2,
-                    page: 1
-                )
+            volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -180,11 +180,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("volumeSnapshots_list", "401")
         await example.expectError(401) {
-        try await client.blockStorage.volumeSnapshotsList(
-                    volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.blockStorage.volumeSnapshotsList(
+                volumeId: "7724db7c-e098-11e5-b522-000f53304e51",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 }

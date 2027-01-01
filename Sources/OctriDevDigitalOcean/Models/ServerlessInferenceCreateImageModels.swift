@@ -103,16 +103,16 @@ public struct CreateImageRequest: Codable, Sendable {
         self.partialImages = partialImages
         self.user = user
         self.clear = clear
-            try validateLength("prompt", self.prompt, min: 1, max: nil)
-            try validateRange(
-                "n",
-                Double(self.n),
-                min: 1,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try validateLength("prompt", self.prompt, min: 1, max: nil)
+        try validateRange(
+            "n",
+            Double(self.n),
+            min: 1,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
         if let value = self.outputCompression {
             try validateRange(
                 "output_compression",
@@ -141,32 +141,32 @@ public struct CreateImageRequest: Codable, Sendable {
     }
 }
 
-extension CreateImageRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateImageRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.prompt = try container.sdkDecodeRequired(.prompt)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.n = try container.sdkDecodeRequired(.n)
-        self.moderation = try container.sdkDecodeIfPresent(.moderation)
-        self.background = try container.sdkDecodeIfPresent(.background)
-        self.outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
-        self.outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
-        self.quality = try container.sdkDecodeIfPresent(.quality)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.stream = try container.sdkDecodeIfPresent(.stream)
-        self.partialImages = try container.sdkDecodeIfPresent(.partialImages)
-        self.user = try container.sdkDecodeIfPresent(.user)
-            try validateLength("prompt", self.prompt, min: 1, max: nil)
-            try validateRange(
-                "n",
-                Double(self.n),
-                min: 1,
-                max: 10,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
-        if let value = self.outputCompression {
+        prompt = try container.sdkDecodeRequired(.prompt)
+        model = try container.sdkDecodeRequired(.model)
+        n = try container.sdkDecodeRequired(.n)
+        moderation = try container.sdkDecodeIfPresent(.moderation)
+        background = try container.sdkDecodeIfPresent(.background)
+        outputFormat = try container.sdkDecodeIfPresent(.outputFormat)
+        outputCompression = try container.sdkDecodeIfPresent(.outputCompression)
+        quality = try container.sdkDecodeIfPresent(.quality)
+        size = try container.sdkDecodeIfPresent(.size)
+        stream = try container.sdkDecodeIfPresent(.stream)
+        partialImages = try container.sdkDecodeIfPresent(.partialImages)
+        user = try container.sdkDecodeIfPresent(.user)
+        try validateLength("prompt", prompt, min: 1, max: nil)
+        try validateRange(
+            "n",
+            Double(n),
+            min: 1,
+            max: 10,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
+        if let value = outputCompression {
             try validateRange(
                 "output_compression",
                 Double(value),
@@ -177,7 +177,7 @@ extension CreateImageRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.partialImages {
+        if let value = partialImages {
             try validateRange(
                 "partial_images",
                 Double(value),
@@ -188,14 +188,14 @@ extension CreateImageRequest {
                 multipleOf: nil
             )
         }
-        if let value = self.user {
+        if let value = user {
             try validateLength("user", value, min: nil, max: 256)
         }
     }
 }
 
-extension CreateImageRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension CreateImageRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(prompt, forKey: .prompt)
         try container.encode(model, forKey: .model)

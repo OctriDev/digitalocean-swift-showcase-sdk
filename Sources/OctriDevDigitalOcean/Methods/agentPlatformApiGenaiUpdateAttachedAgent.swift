@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To update an agent route for an agent, send a PUT request to
     /// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
     ///
@@ -19,7 +19,7 @@ extension AgentPlatformApiMethods {
     ///   - parentAgentUuid2: A unique identifier for the parent agent.
     ///   - routeName: Route name
     ///   - uuid: Unique id of linkage
-    public static func genaiUpdateAttachedAgent(
+    static func genaiUpdateAttachedAgent(
         config: ClientConfig,
         parentAgentUuid: String,
         childAgentUuid: String,
@@ -44,7 +44,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("parent_agent_uuid", parentAgentUuid),
                 "/child_agents/",
-                sdkPathParameter("child_agent_uuid", childAgentUuid)
+                sdkPathParameter("child_agent_uuid", childAgentUuid),
             ].joined(),
             config: config,
             body: requestBody,
@@ -56,7 +56,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -68,7 +68,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - parentAgentUuid: Pagent agent id
     ///   - childAgentUuid: Routed agent id
-    public static func genaiDetachAgent(
+    static func genaiDetachAgent(
         config: ClientConfig,
         parentAgentUuid: String,
         childAgentUuid: String,
@@ -80,7 +80,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("parent_agent_uuid", parentAgentUuid),
                 "/child_agents/",
-                sdkPathParameter("child_agent_uuid", childAgentUuid)
+                sdkPathParameter("child_agent_uuid", childAgentUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -91,7 +91,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -107,10 +107,10 @@ struct GenaiUpdateAttachedAgentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.childAgentUuid2, forKey: SdkCodingKey("child_agent_uuid"))
-        try keyedContainer.encodeIfPresent(self.ifCase, forKey: SdkCodingKey("if_case"))
-        try keyedContainer.encodeIfPresent(self.parentAgentUuid2, forKey: SdkCodingKey("parent_agent_uuid"))
-        try keyedContainer.encodeIfPresent(self.routeName, forKey: SdkCodingKey("route_name"))
-        try keyedContainer.encodeIfPresent(self.uuid, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(childAgentUuid2, forKey: SdkCodingKey("child_agent_uuid"))
+        try keyedContainer.encodeIfPresent(ifCase, forKey: SdkCodingKey("if_case"))
+        try keyedContainer.encodeIfPresent(parentAgentUuid2, forKey: SdkCodingKey("parent_agent_uuid"))
+        try keyedContainer.encodeIfPresent(routeName, forKey: SdkCodingKey("route_name"))
+        try keyedContainer.encodeIfPresent(uuid, forKey: SdkCodingKey("uuid"))
     }
 }

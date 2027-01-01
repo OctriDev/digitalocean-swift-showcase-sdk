@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_evaluation_test_case")
         let actual = try await client.agentPlatformApi.genaiCreateEvaluationTestCase(
-                    agentWorkspaceName: "example name",
-                    datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    description: "example string",
-                    metrics: ["example string"],
-                    name: "example name",
-                    starMetric: example.argument("starMetric"),
-                    workspaceUuid: "123e4567-e89b-12d3-a456-426614174000"
-                )
+            agentWorkspaceName: "example name",
+            datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
+            description: "example string",
+            metrics: ["example string"],
+            name: "example name",
+            starMetric: example.argument("starMetric"),
+            workspaceUuid: "123e4567-e89b-12d3-a456-426614174000"
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_evaluation_test_case", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateEvaluationTestCase(
-                    agentWorkspaceName: "example name",
-                    datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    description: "example string",
-                    metrics: ["example string"],
-                    name: "example name",
-                    starMetric: example.argument("starMetric"),
-                    workspaceUuid: "123e4567-e89b-12d3-a456-426614174000"
-                )
+            try await client.agentPlatformApi.genaiCreateEvaluationTestCase(
+                agentWorkspaceName: "example name",
+                datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                description: "example string",
+                metrics: ["example string"],
+                name: "example name",
+                starMetric: example.argument("starMetric"),
+                workspaceUuid: "123e4567-e89b-12d3-a456-426614174000"
+            )
         }
     }
 }

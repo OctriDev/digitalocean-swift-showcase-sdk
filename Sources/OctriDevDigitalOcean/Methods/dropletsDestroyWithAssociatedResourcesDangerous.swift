@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To destroy a Droplet along with all of its associated resources, send a DELETE request to the
     /// `/v2/droplets/$DROPLET_ID/destroy_with_associated_resources/dangerous` endpoint. The headers of this request
     /// must include an `X-Dangerous` key set to `true`. To preview which resources will be destroyed, first query the
@@ -19,7 +19,7 @@ extension DropletsMethods {
     ///   - dropletId: A unique identifier for a Droplet instance.
     ///   - xDangerous: Acknowledge this action will destroy the Droplet and all
     ///     associated resources and _can not_ be reversed.
-    public static func dropletsDestroyWithAssociatedResourcesDangerous(
+    static func dropletsDestroyWithAssociatedResourcesDangerous(
         config: ClientConfig,
         dropletId: Int,
         xDangerous: Bool,
@@ -32,7 +32,7 @@ extension DropletsMethods {
             [
                 "/v2/droplets/",
                 sdkPathParameter("droplet_id", dropletId),
-                "/destroy_with_associated_resources/dangerous"
+                "/destroy_with_associated_resources/dangerous",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -46,8 +46,9 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -56,7 +57,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletsGetDestroyAssociatedResourcesStatus(
+    static func dropletsGetDestroyAssociatedResourcesStatus(
         config: ClientConfig,
         dropletId: Int,
         requestOptions: RequestOptions? = nil
@@ -68,7 +69,7 @@ extension DropletsMethods {
             [
                 "/v2/droplets/",
                 sdkPathParameter("droplet_id", dropletId),
-                "/destroy_with_associated_resources/status"
+                "/destroy_with_associated_resources/status",
             ].joined(),
             config: config,
             decoder: .json,
@@ -79,7 +80,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -93,7 +94,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletsDestroyRetryWithAssociatedResources(
+    static func dropletsDestroyRetryWithAssociatedResources(
         config: ClientConfig,
         dropletId: Int,
         requestOptions: RequestOptions? = nil
@@ -105,7 +106,7 @@ extension DropletsMethods {
             [
                 "/v2/droplets/",
                 sdkPathParameter("droplet_id", dropletId),
-                "/destroy_with_associated_resources/retry"
+                "/destroy_with_associated_resources/retry",
             ].joined(),
             config: config,
             decoder: .empty,
@@ -117,7 +118,7 @@ extension DropletsMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

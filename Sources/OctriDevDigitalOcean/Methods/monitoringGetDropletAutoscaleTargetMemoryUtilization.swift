@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
     /// `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
     ///
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - autoscalePoolId: A unique identifier for an autoscale pool.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDropletAutoscaleTargetMemoryUtilization(
+    static func monitoringGetDropletAutoscaleTargetMemoryUtilization(
         config: ClientConfig,
         autoscalePoolId: String,
         start: String,
@@ -34,7 +34,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_droplet_autoscale_target_memory_utilization",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension MonitoringMethods {
     ///   - aggregate: Aggregation over the time range (avg, max, or min).
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetDatabaseMysqlCpuUsage(
+    static func monitoringGetDatabaseMysqlCpuUsage(
         config: ClientConfig,
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
@@ -74,8 +75,9 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

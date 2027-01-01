@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all agent API keys, send a GET request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
     ///
     /// - Parameters:
     ///   - agentUuid: Agent id
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAgentApiKeys(
+    static func genaiListAgentApiKeys(
         config: ClientConfig,
         agentUuid: String,
         page: Int? = nil,
@@ -37,8 +37,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -48,7 +49,7 @@ extension AgentPlatformApiMethods {
     ///   - agentUuid: Agent id
     ///   - agentUuid2: Agent id
     ///   - name: A human friendly name to identify the key
-    public static func genaiCreateAgentApiKey(
+    static func genaiCreateAgentApiKey(
         config: ClientConfig,
         agentUuid: String,
         agentUuid2: String? = nil,
@@ -70,7 +71,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -83,7 +84,7 @@ struct GenaiCreateAgentApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentUuid2, forKey: SdkCodingKey("agent_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(agentUuid2, forKey: SdkCodingKey("agent_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

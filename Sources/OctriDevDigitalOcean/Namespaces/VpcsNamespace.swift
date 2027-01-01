@@ -19,7 +19,7 @@ public final class VpcsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcs {
-        return try await VpcsMethods.vpcsList(
+        try await VpcsMethods.vpcsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -38,7 +38,7 @@ public final class VpcsNamespace: Sendable {
         ipRange: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsCreate(
+        try await VpcsMethods.vpcsCreate(
             config: config,
             name: name,
             region: region,
@@ -50,7 +50,7 @@ public final class VpcsNamespace: Sendable {
 
     /// To show information about an existing VPC, send a GET request to `/v2/vpcs/$VPC_ID`.
     public func get(vpcId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsGet(config: config, vpcId: vpcId, requestOptions: requestOptions)
+        try await VpcsMethods.vpcsGet(config: config, vpcId: vpcId, requestOptions: requestOptions)
     }
 
     /// To update information about a VPC, send a PUT request to `/v2/vpcs/$VPC_ID`.
@@ -61,7 +61,7 @@ public final class VpcsNamespace: Sendable {
         default: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsUpdate(
+        try await VpcsMethods.vpcsUpdate(
             config: config,
             vpcId: vpcId,
             name: name,
@@ -79,7 +79,7 @@ public final class VpcsNamespace: Sendable {
         default: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingVpc {
-        return try await VpcsMethods.vpcsPatch(
+        try await VpcsMethods.vpcsPatch(
             config: config,
             vpcId: vpcId,
             name: name,
@@ -95,7 +95,7 @@ public final class VpcsNamespace: Sendable {
     /// that still has members will result in a 403 Forbidden error response.
     @discardableResult
     public func delete(vpcId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await VpcsMethods.vpcsDelete(config: config, vpcId: vpcId, requestOptions: requestOptions)
+        try await VpcsMethods.vpcsDelete(config: config, vpcId: vpcId, requestOptions: requestOptions)
     }
 
     /// To list all of the resources that are members of a VPC, send a GET request to `/v2/vpcs/$VPC_ID/members`. To
@@ -110,7 +110,7 @@ public final class VpcsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcMembers {
-        return try await VpcsMethods.vpcsListMembers(
+        try await VpcsMethods.vpcsListMembers(
             config: config,
             vpcId: vpcId,
             resourceType: resourceType,
@@ -127,7 +127,7 @@ public final class VpcsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcPeerings {
-        return try await VpcsMethods.vpcsListPeerings(
+        try await VpcsMethods.vpcsListPeerings(
             config: config,
             vpcId: vpcId,
             perPage: perPage,
@@ -137,15 +137,15 @@ public final class VpcsNamespace: Sendable {
     }
 }
 
-extension VpcsNamespace {
+public extension VpcsNamespace {
     /// To create a new VPC peering for a given VPC, send a POST request to `/v2/vpcs/$VPC_ID/peerings`.
-    public func createPeerings(
+    func createPeerings(
         vpcId: String,
         name: String,
         vpcId2: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcPeeringResponse {
-        return try await VpcsMethods.vpcsCreatePeerings(
+        try await VpcsMethods.vpcsCreatePeerings(
             config: config,
             vpcId: vpcId,
             name: name,
@@ -156,13 +156,13 @@ extension VpcsNamespace {
 
     /// To update the name of a VPC peering in a particular VPC, send a PATCH request to
     /// `/v2/vpcs/$VPC_ID/peerings/$VPC_PEERING_ID` with the new `name` in the request body.
-    public func patchPeerings(
+    func patchPeerings(
         vpcId: String,
         vpcPeeringId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcPeeringResponse {
-        return try await VpcsMethods.vpcsPatchPeerings(
+        try await VpcsMethods.vpcsPatchPeerings(
             config: config,
             vpcId: vpcId,
             vpcPeeringId: vpcPeeringId,

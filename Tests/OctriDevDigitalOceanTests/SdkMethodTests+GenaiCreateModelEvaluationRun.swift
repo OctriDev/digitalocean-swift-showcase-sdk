@@ -10,24 +10,24 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_model_evaluation_run")
         let actual = try await client.agentPlatformApi.genaiCreateModelEvaluationRun(
-                    options: AgentPlatformApiMethods.GenaiCreateModelEvaluationRunOptions(
-                        candidateInferenceConfig: example.argument("candidateInferenceConfig"),
-                        candidateModelName: "example name",
-                        candidateModelSource: example.argument("candidateModelSource"),
-                        candidateModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        epochs: 1,
-                        evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        metricUuids: ["example string"],
-                        name: "example name",
-                        presetName: "example name",
-                        presetSaveSections: example.argument("presetSaveSections"),
-                        saveAsPreset: true,
-                        source: "example string",
-                        starMetric: example.argument("starMetric")
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiCreateModelEvaluationRunOptions(
+                candidateInferenceConfig: example.argument("candidateInferenceConfig"),
+                candidateModelName: "example name",
+                candidateModelSource: example.argument("candidateModelSource"),
+                candidateModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+                datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                epochs: 1,
+                evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+                metricUuids: ["example string"],
+                name: "example name",
+                presetName: "example name",
+                presetSaveSections: example.argument("presetSaveSections"),
+                saveAsPreset: true,
+                source: "example string",
+                starMetric: example.argument("starMetric")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -35,25 +35,25 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_model_evaluation_run", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateModelEvaluationRun(
-                    options: AgentPlatformApiMethods.GenaiCreateModelEvaluationRunOptions(
-                        candidateInferenceConfig: example.argument("candidateInferenceConfig"),
-                        candidateModelName: "example name",
-                        candidateModelSource: example.argument("candidateModelSource"),
-                        candidateModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        epochs: 1,
-                        evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        metricUuids: ["example string"],
-                        name: "example name",
-                        presetName: "example name",
-                        presetSaveSections: example.argument("presetSaveSections"),
-                        saveAsPreset: true,
-                        source: "example string",
-                        starMetric: example.argument("starMetric")
-                    )
+            try await client.agentPlatformApi.genaiCreateModelEvaluationRun(
+                options: AgentPlatformApiMethods.GenaiCreateModelEvaluationRunOptions(
+                    candidateInferenceConfig: example.argument("candidateInferenceConfig"),
+                    candidateModelName: "example name",
+                    candidateModelSource: example.argument("candidateModelSource"),
+                    candidateModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+                    datasetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                    epochs: 1,
+                    evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                    judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+                    metricUuids: ["example string"],
+                    name: "example name",
+                    presetName: "example name",
+                    presetSaveSections: example.argument("presetSaveSections"),
+                    saveAsPreset: true,
+                    source: "example string",
+                    starMetric: example.argument("starMetric")
                 )
+            )
         }
     }
 }

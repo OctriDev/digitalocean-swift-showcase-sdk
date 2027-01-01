@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BillingMethods {
+public extension BillingMethods {
     /// To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
     ///
     /// - Parameters:
     ///   - invoiceUuid: UUID of the invoice
-    public static func invoicesGetCsvByUuid(
+    static func invoicesGetCsvByUuid(
         config: ClientConfig,
         invoiceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -39,7 +39,7 @@ extension BillingMethods {
     ///
     /// - Parameters:
     ///   - invoiceUuid: UUID of the invoice
-    public static func invoicesGetPdfByUuid(
+    static func invoicesGetPdfByUuid(
         config: ClientConfig,
         invoiceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -56,7 +56,7 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -66,7 +66,7 @@ extension BillingMethods {
     ///
     /// - Parameters:
     ///   - invoiceUuid: UUID of the invoice
-    public static func invoicesGetSummaryByUuid(
+    static func invoicesGetSummaryByUuid(
         config: ClientConfig,
         invoiceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -83,7 +83,7 @@ extension BillingMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

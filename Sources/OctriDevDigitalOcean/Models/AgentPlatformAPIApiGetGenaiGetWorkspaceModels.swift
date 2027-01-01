@@ -16,9 +16,9 @@ public struct ApiGetWorkspaceOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiGetWorkspaceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetWorkspaceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspace = try container.sdkDecodeIfPresent(.workspace)
+        workspace = try container.sdkDecodeIfPresent(.workspace)
     }
 }

@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiAttachAgentFunctionOptions: Codable, Sendable {
+public extension AgentPlatformApiMethods {
+    struct GenaiAttachAgentFunctionOptions: Codable, Sendable {
         public var agentUuid: String
         public var agentUuid2: String?
         public var description: String?
@@ -53,7 +53,7 @@ extension AgentPlatformApiMethods {
     ///     call it
     ///   - outputSchema: Describe the output schema for the function so the agent
     ///     handle its response
-    public static func genaiAttachAgentFunction(
+    static func genaiAttachAgentFunction(
         config: ClientConfig,
         options: GenaiAttachAgentFunctionOptions,
         requestOptions: RequestOptions? = nil
@@ -73,7 +73,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -91,22 +91,22 @@ struct GenaiAttachAgentFunctionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.agentUuid2, forKey: SdkCodingKey("agent_uuid"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.faasName, forKey: SdkCodingKey("faas_name"))
-        try keyedContainer.encodeIfPresent(self.faasNamespace, forKey: SdkCodingKey("faas_namespace"))
-        try keyedContainer.encodeIfPresent(self.functionName, forKey: SdkCodingKey("function_name"))
-        try keyedContainer.encodeIfPresent(self.inputSchema, forKey: SdkCodingKey("input_schema"))
-        try keyedContainer.encodeIfPresent(self.outputSchema, forKey: SdkCodingKey("output_schema"))
+        try keyedContainer.encodeIfPresent(agentUuid2, forKey: SdkCodingKey("agent_uuid"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(faasName, forKey: SdkCodingKey("faas_name"))
+        try keyedContainer.encodeIfPresent(faasNamespace, forKey: SdkCodingKey("faas_namespace"))
+        try keyedContainer.encodeIfPresent(functionName, forKey: SdkCodingKey("function_name"))
+        try keyedContainer.encodeIfPresent(inputSchema, forKey: SdkCodingKey("input_schema"))
+        try keyedContainer.encodeIfPresent(outputSchema, forKey: SdkCodingKey("output_schema"))
     }
 
     init(options: AgentPlatformApiMethods.GenaiAttachAgentFunctionOptions) {
-        self.agentUuid2 = options.agentUuid2
-        self.description = options.description
-        self.faasName = options.faasName
-        self.faasNamespace = options.faasNamespace
-        self.functionName = options.functionName
-        self.inputSchema = options.inputSchema
-        self.outputSchema = options.outputSchema
+        agentUuid2 = options.agentUuid2
+        description = options.description
+        faasName = options.faasName
+        faasNamespace = options.faasNamespace
+        functionName = options.functionName
+        inputSchema = options.inputSchema
+        outputSchema = options.outputSchema
     }
 }

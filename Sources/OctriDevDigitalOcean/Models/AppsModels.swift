@@ -18,10 +18,10 @@ public struct GetEvent: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetEvent {
-    public init(from decoder: Decoder) throws {
+public extension GetEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeIfPresent(.event)
+        event = try container.sdkDecodeIfPresent(.event)
     }
 }
 
@@ -38,10 +38,10 @@ public struct CancelEvent: Codable, Sendable, SdkResource {
     }
 }
 
-extension CancelEvent {
-    public init(from decoder: Decoder) throws {
+public extension CancelEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.event = try container.sdkDecodeIfPresent(.event)
+        event = try container.sdkDecodeIfPresent(.event)
     }
 }
 

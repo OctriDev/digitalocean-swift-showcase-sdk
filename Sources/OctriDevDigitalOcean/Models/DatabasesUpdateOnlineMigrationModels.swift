@@ -24,12 +24,12 @@ public struct SourceDatabase: Codable, Sendable {
     }
 }
 
-extension SourceDatabase {
-    public init(from decoder: Decoder) throws {
+public extension SourceDatabase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.disableSsl = try container.sdkDecodeIfPresent(.disableSsl)
-        self.ignoreDbs = try container.sdkDecodeIfPresent(.ignoreDbs)
+        source = try container.sdkDecodeRequired(.source)
+        disableSsl = try container.sdkDecodeIfPresent(.disableSsl)
+        ignoreDbs = try container.sdkDecodeIfPresent(.ignoreDbs)
     }
 }
 
@@ -73,13 +73,13 @@ public struct SourceDatabaseSource: Codable, Sendable {
     }
 }
 
-extension SourceDatabaseSource {
-    public init(from decoder: Decoder) throws {
+public extension SourceDatabaseSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.dbname = try container.sdkDecodeIfPresent(.dbname)
-        self.username = try container.sdkDecodeIfPresent(.username)
-        self.password = try container.sdkDecodeIfPresent(.password)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        dbname = try container.sdkDecodeIfPresent(.dbname)
+        username = try container.sdkDecodeIfPresent(.username)
+        password = try container.sdkDecodeIfPresent(.password)
     }
 }

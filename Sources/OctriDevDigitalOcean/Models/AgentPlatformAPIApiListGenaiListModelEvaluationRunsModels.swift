@@ -40,13 +40,13 @@ public struct ApiListModelEvaluationRunsOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListModelEvaluationRunsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListModelEvaluationRunsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableCandidateTypes = try container.sdkDecodeIfPresent(.availableCandidateTypes)
-        self.availableStatuses = try container.sdkDecodeIfPresent(.availableStatuses)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.runs = try container.sdkDecodeIfPresent(.runs)
+        availableCandidateTypes = try container.sdkDecodeIfPresent(.availableCandidateTypes)
+        availableStatuses = try container.sdkDecodeIfPresent(.availableStatuses)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        runs = try container.sdkDecodeIfPresent(.runs)
     }
 }

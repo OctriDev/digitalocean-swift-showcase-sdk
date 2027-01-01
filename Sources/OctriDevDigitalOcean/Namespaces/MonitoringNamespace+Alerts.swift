@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringNamespace {
+public extension MonitoringNamespace {
     /// Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
     /// request to `/v2/monitoring/alerts`.
-    public func listAlertPolicy(
+    func listAlertPolicy(
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MonitoringListAlertPolicyResponse {
-        return try await MonitoringMethods.monitoringListAlertPolicy(
+        try await MonitoringMethods.monitoringListAlertPolicy(
             config: config,
             perPage: perPage,
             page: page,
@@ -29,11 +29,11 @@ extension MonitoringNamespace {
     /// policy, including its generated UUID.
     ///
     /// To create a new alert, send a POST request to `/v2/monitoring/alerts`.
-    public func createAlertPolicy(
+    func createAlertPolicy(
         options: MonitoringMethods.MonitoringCreateAlertPolicyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertPolicyResponse {
-        return try await MonitoringMethods.monitoringCreateAlertPolicy(
+        try await MonitoringMethods.monitoringCreateAlertPolicy(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -41,11 +41,11 @@ extension MonitoringNamespace {
     }
 
     /// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
-    public func getAlertPolicy(
+    func getAlertPolicy(
         alertUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertPolicyResponse {
-        return try await MonitoringMethods.monitoringGetAlertPolicy(
+        try await MonitoringMethods.monitoringGetAlertPolicy(
             config: config,
             alertUuid: alertUuid,
             requestOptions: requestOptions
@@ -57,11 +57,11 @@ extension MonitoringNamespace {
     /// and enabled state. A 200 response returns the updated alert policy.
     ///
     /// To update en existing policy, send a PUT request to `v2/monitoring/alerts/{alert_uuid}`.
-    public func updateAlertPolicy(
+    func updateAlertPolicy(
         options: MonitoringMethods.MonitoringUpdateAlertPolicyOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertPolicyResponse {
-        return try await MonitoringMethods.monitoringUpdateAlertPolicy(
+        try await MonitoringMethods.monitoringUpdateAlertPolicy(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -70,11 +70,11 @@ extension MonitoringNamespace {
 
     /// To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
     @discardableResult
-    public func deleteAlertPolicy(
+    func deleteAlertPolicy(
         alertUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await MonitoringMethods.monitoringDeleteAlertPolicy(
+        try await MonitoringMethods.monitoringDeleteAlertPolicy(
             config: config,
             alertUuid: alertUuid,
             requestOptions: requestOptions

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// Resets the password or authentication method for a user in a database cluster. For MySQL users, supply
     /// `mysql_settings.auth_plugin` to choose the authentication method. The response includes the updated user object
     /// and its standard database user attributes.
@@ -21,7 +21,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - username: The name of the database user.
-    public static func databasesResetAuth(
+    static func databasesResetAuth(
         config: ClientConfig,
         databaseClusterUuid: String,
         username: String,
@@ -39,7 +39,7 @@ extension DatabasesMethods {
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/users/",
                 sdkPathParameter("username", username),
-                "/reset_auth"
+                "/reset_auth",
             ].joined(),
             config: config,
             body: requestBody,
@@ -51,7 +51,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -63,6 +63,6 @@ struct DatabasesResetAuthRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.mysqlSettings, forKey: SdkCodingKey("mysql_settings"))
+        try keyedContainer.encodeIfPresent(mysqlSettings, forKey: SdkCodingKey("mysql_settings"))
     }
 }

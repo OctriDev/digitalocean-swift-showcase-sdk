@@ -34,12 +34,12 @@ public struct ApiGetEvaluationRunResultsOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiGetEvaluationRunResultsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetEvaluationRunResultsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evaluationRun = try container.sdkDecodeIfPresent(.evaluationRun)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.prompts = try container.sdkDecodeIfPresent(.prompts)
+        evaluationRun = try container.sdkDecodeIfPresent(.evaluationRun)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        prompts = try container.sdkDecodeIfPresent(.prompts)
     }
 }

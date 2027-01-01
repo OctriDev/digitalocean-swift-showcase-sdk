@@ -27,12 +27,12 @@ public struct ApiAWSDataSourceDisplay: Codable, Sendable {
     }
 }
 
-extension ApiAWSDataSourceDisplay {
-    public init(from decoder: Decoder) throws {
+public extension ApiAWSDataSourceDisplay {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucketName = try container.sdkDecodeIfPresent(.bucketName)
-        self.itemPath = try container.sdkDecodeIfPresent(.itemPath)
-        self.region = try container.sdkDecodeIfPresent(.region)
+        bucketName = try container.sdkDecodeIfPresent(.bucketName)
+        itemPath = try container.sdkDecodeIfPresent(.itemPath)
+        region = try container.sdkDecodeIfPresent(.region)
     }
 }
 
@@ -76,13 +76,13 @@ public struct ApiAWSDataSource: Codable, Sendable {
     }
 }
 
-extension ApiAWSDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiAWSDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucketName = try container.sdkDecodeIfPresent(.bucketName)
-        self.itemPath = try container.sdkDecodeIfPresent(.itemPath)
-        self.keyId = try container.sdkDecodeIfPresent(.keyId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.secretKey = try container.sdkDecodeIfPresent(.secretKey)
+        bucketName = try container.sdkDecodeIfPresent(.bucketName)
+        itemPath = try container.sdkDecodeIfPresent(.itemPath)
+        keyId = try container.sdkDecodeIfPresent(.keyId)
+        region = try container.sdkDecodeIfPresent(.region)
+        secretKey = try container.sdkDecodeIfPresent(.secretKey)
     }
 }

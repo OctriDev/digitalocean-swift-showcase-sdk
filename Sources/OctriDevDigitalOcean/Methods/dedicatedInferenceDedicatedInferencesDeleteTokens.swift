@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DedicatedInferenceMethods {
+public extension DedicatedInferenceMethods {
     /// Revoke (delete) an access token for a Dedicated Inference instance. Send a DELETE request to
     /// `/v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}`.
     ///
@@ -15,7 +15,7 @@ extension DedicatedInferenceMethods {
     ///   - dedicatedInferenceId: A unique identifier for a Dedicated Inference
     ///     instance.
     ///   - tokenId: A unique identifier for a Dedicated Inference access token.
-    public static func dedicatedInferencesDeleteTokens(
+    static func dedicatedInferencesDeleteTokens(
         config: ClientConfig,
         dedicatedInferenceId: String,
         tokenId: String,
@@ -31,7 +31,7 @@ extension DedicatedInferenceMethods {
                 "/v2/dedicated-inferences/",
                 sdkPathParameter("dedicated_inference_id", dedicatedInferenceId),
                 "/tokens/",
-                sdkPathParameter("token_id", tokenId)
+                sdkPathParameter("token_id", tokenId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -42,7 +42,7 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -50,7 +50,7 @@ extension DedicatedInferenceMethods {
 
     /// Get available Dedicated Inference sizes and pricing for supported GPUs. Send a GET request to
     /// `/v2/dedicated-inferences/sizes`.
-    public static func dedicatedInferencesListSizes(
+    static func dedicatedInferencesListSizes(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> DedicatedInferenceSizesResponse {
@@ -68,7 +68,7 @@ extension DedicatedInferenceMethods {
 
     /// Get supported GPU and model configurations for Dedicated Inference. Use this to discover supported GPU slugs and
     /// model slugs (e.g. Hugging Face). Send a GET request to `/v2/dedicated-inferences/gpu-model-config`.
-    public static func dedicatedInferencesGetGpuModelConfig(
+    static func dedicatedInferencesGetGpuModelConfig(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> DedicatedInferenceGpuModelConfigsResponse {

@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("tools_list")
         let actual = try await client.actionGateway.toolsList(
-                    toolkitId: "exa",
-                    page: 1,
-                    perPage: 100
-                )
+            toolkitId: "exa",
+            page: 1,
+            perPage: 100
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("tools_list", "401")
         await example.expectError(401) {
-        try await client.actionGateway.toolsList(
-                    toolkitId: "exa",
-                    page: 1,
-                    perPage: 100
-                )
+            try await client.actionGateway.toolsList(
+                toolkitId: "exa",
+                page: 1,
+                perPage: 100
+            )
         }
     }
 }

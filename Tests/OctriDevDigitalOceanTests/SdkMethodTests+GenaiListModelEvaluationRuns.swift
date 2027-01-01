@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_model_evaluation_runs")
         let actual = try await client.agentPlatformApi.genaiListModelEvaluationRuns(
-                    options: AgentPlatformApiMethods.GenaiListModelEvaluationRunsOptions(
-                        evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        status: example.argument("status"),
-                        page: 1,
-                        perPage: 1,
-                        statuses: example.argument("statuses"),
-                        candidateTypes: example.argument("candidateTypes"),
-                        search: "example string",
-                        sortBy: example.argument("sortBy"),
-                        sortDirection: example.argument("sortDirection")
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiListModelEvaluationRunsOptions(
+                evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                status: example.argument("status"),
+                page: 1,
+                perPage: 1,
+                statuses: example.argument("statuses"),
+                candidateTypes: example.argument("candidateTypes"),
+                search: "example string",
+                sortBy: example.argument("sortBy"),
+                sortDirection: example.argument("sortDirection")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_model_evaluation_runs", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListModelEvaluationRuns(
-                    options: AgentPlatformApiMethods.GenaiListModelEvaluationRunsOptions(
-                        evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        status: example.argument("status"),
-                        page: 1,
-                        perPage: 1,
-                        statuses: example.argument("statuses"),
-                        candidateTypes: example.argument("candidateTypes"),
-                        search: "example string",
-                        sortBy: example.argument("sortBy"),
-                        sortDirection: example.argument("sortDirection")
-                    )
+            try await client.agentPlatformApi.genaiListModelEvaluationRuns(
+                options: AgentPlatformApiMethods.GenaiListModelEvaluationRunsOptions(
+                    evalPresetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                    status: example.argument("status"),
+                    page: 1,
+                    perPage: 1,
+                    statuses: example.argument("statuses"),
+                    candidateTypes: example.argument("candidateTypes"),
+                    search: "example string",
+                    sortBy: example.argument("sortBy"),
+                    sortDirection: example.argument("sortDirection")
                 )
+            )
         }
     }
 }

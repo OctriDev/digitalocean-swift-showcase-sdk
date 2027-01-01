@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_update_openai_api_key")
         let actual = try await client.agentPlatformApi.genaiUpdateOpenaiApiKey(
-                    apiKeyUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    apiKey: "\"sk-ant-12345678901234567890123456789012\"",
-                    apiKeyUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    name: "\"Production Key\""
-                )
+            apiKeyUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            apiKey: "\"sk-ant-12345678901234567890123456789012\"",
+            apiKeyUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+            name: "\"Production Key\""
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_update_openai_api_key", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiUpdateOpenaiApiKey(
-                    apiKeyUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    apiKey: "\"sk-ant-12345678901234567890123456789012\"",
-                    apiKeyUuid2: "\"12345678-1234-1234-1234-123456789012\"",
-                    name: "\"Production Key\""
-                )
+            try await client.agentPlatformApi.genaiUpdateOpenaiApiKey(
+                apiKeyUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                apiKey: "\"sk-ant-12345678901234567890123456789012\"",
+                apiKeyUuid2: "\"12345678-1234-1234-1234-123456789012\"",
+                name: "\"Production Key\""
+            )
         }
     }
 }

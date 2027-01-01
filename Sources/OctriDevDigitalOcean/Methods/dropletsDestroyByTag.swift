@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To delete **all** Droplets assigned to a specific tag, include the `tag_name` query parameter set to the name of
     /// the tag in your DELETE request. For example, `/v2/droplets?tag_name=$TAG_NAME`. This endpoint requires
     /// `tag:read` scope. A successful request will receive a 204 status code with no body in response. This indicates
@@ -15,7 +15,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - tagName: Specifies Droplets to be deleted by tag.
-    public static func dropletsDestroyByTag(
+    static func dropletsDestroyByTag(
         config: ClientConfig,
         tagName: String,
         requestOptions: RequestOptions? = nil
@@ -35,8 +35,9 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.data
     }
 
@@ -44,7 +45,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletsGet(
+    static func dropletsGet(
         config: ClientConfig,
         dropletId: Int,
         requestOptions: RequestOptions? = nil
@@ -63,7 +64,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -74,7 +75,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletsDestroy(
+    static func dropletsDestroy(
         config: ClientConfig,
         dropletId: Int,
         requestOptions: RequestOptions? = nil
@@ -93,7 +94,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

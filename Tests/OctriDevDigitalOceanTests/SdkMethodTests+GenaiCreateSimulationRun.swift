@@ -10,18 +10,18 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_simulation_run")
         let actual = try await client.agentPlatformApi.genaiCreateSimulationRun(
-                    options: AgentPlatformApiMethods.GenaiCreateSimulationRunOptions(
-                        agentConfig: example.argument("agentConfig"),
-                        evaluationConfig: example.argument("evaluationConfig"),
-                        explorationBudget: 123,
-                        judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        maxTurns: 123,
-                        name: "example name",
-                        scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        userSimulatorConfig: example.argument("userSimulatorConfig"),
-                        userSimulatorModelUuid: "123e4567-e89b-12d3-a456-426614174000"
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiCreateSimulationRunOptions(
+                agentConfig: example.argument("agentConfig"),
+                evaluationConfig: example.argument("evaluationConfig"),
+                explorationBudget: 123,
+                judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+                maxTurns: 123,
+                name: "example name",
+                scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                userSimulatorConfig: example.argument("userSimulatorConfig"),
+                userSimulatorModelUuid: "123e4567-e89b-12d3-a456-426614174000"
+            )
+        )
         try example.expect(actual)
     }
 
@@ -29,19 +29,19 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_simulation_run", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateSimulationRun(
-                    options: AgentPlatformApiMethods.GenaiCreateSimulationRunOptions(
-                        agentConfig: example.argument("agentConfig"),
-                        evaluationConfig: example.argument("evaluationConfig"),
-                        explorationBudget: 123,
-                        judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        maxTurns: 123,
-                        name: "example name",
-                        scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                        userSimulatorConfig: example.argument("userSimulatorConfig"),
-                        userSimulatorModelUuid: "123e4567-e89b-12d3-a456-426614174000"
-                    )
+            try await client.agentPlatformApi.genaiCreateSimulationRun(
+                options: AgentPlatformApiMethods.GenaiCreateSimulationRunOptions(
+                    agentConfig: example.argument("agentConfig"),
+                    evaluationConfig: example.argument("evaluationConfig"),
+                    explorationBudget: 123,
+                    judgeModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+                    maxTurns: 123,
+                    name: "example name",
+                    scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                    userSimulatorConfig: example.argument("userSimulatorConfig"),
+                    userSimulatorModelUuid: "123e4567-e89b-12d3-a456-426614174000"
                 )
+            )
         }
     }
 }

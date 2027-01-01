@@ -19,10 +19,10 @@ public struct AmdGpuDraDriver: Codable, Sendable {
     }
 }
 
-extension AmdGpuDraDriver {
-    public init(from decoder: Decoder) throws {
+public extension AmdGpuDraDriver {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -41,10 +41,10 @@ public struct AmdGpuDeviceMetricsExporterPlugin: Codable, Sendable {
     }
 }
 
-extension AmdGpuDeviceMetricsExporterPlugin {
-    public init(from decoder: Decoder) throws {
+public extension AmdGpuDeviceMetricsExporterPlugin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -64,9 +64,9 @@ public struct AmdGpuDevicePlugin: Codable, Sendable {
     }
 }
 
-extension AmdGpuDevicePlugin {
-    public init(from decoder: Decoder) throws {
+public extension AmdGpuDevicePlugin {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }

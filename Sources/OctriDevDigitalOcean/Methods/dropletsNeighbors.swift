@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletsMethods {
+public extension DropletsMethods {
     /// To retrieve a list of any "neighbors" (i.e. Droplets that are co-located on the same physical hardware) for a
     /// specific Droplet, send a GET request to `/v2/droplets/$DROPLET_ID/neighbors`. The results will be returned as a
     /// JSON object with a key of `droplets`. This will be set to an array containing objects representing any other
@@ -16,7 +16,7 @@ extension DropletsMethods {
     ///
     /// - Parameters:
     ///   - dropletId: A unique identifier for a Droplet instance.
-    public static func dropletsListNeighbors(
+    static func dropletsListNeighbors(
         config: ClientConfig,
         dropletId: Int,
         requestOptions: RequestOptions? = nil
@@ -35,7 +35,7 @@ extension DropletsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

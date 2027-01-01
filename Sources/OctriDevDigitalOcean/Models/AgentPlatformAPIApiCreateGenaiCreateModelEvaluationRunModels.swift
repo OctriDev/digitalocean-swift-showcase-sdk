@@ -18,10 +18,10 @@ public struct ApiCreateModelEvaluationRunOutput: Codable, Sendable, SdkResource 
     }
 }
 
-extension ApiCreateModelEvaluationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateModelEvaluationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
+        evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
     }
 }
 
@@ -129,23 +129,23 @@ public struct ApiCreateModelEvaluationRunInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiCreateModelEvaluationRunInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateModelEvaluationRunInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateInferenceConfig = try container.sdkDecodeIfPresent(.candidateInferenceConfig)
-        self.candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
-        self.candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
-        self.candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.epochs = try container.sdkDecodeIfPresent(.epochs)
-        self.evalPresetUuid = try container.sdkDecodeIfPresent(.evalPresetUuid)
-        self.judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
-        self.metricUuids = try container.sdkDecodeIfPresent(.metricUuids)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.presetName = try container.sdkDecodeIfPresent(.presetName)
-        self.presetSaveSections = try container.sdkDecodeIfPresent(.presetSaveSections)
-        self.saveAsPreset = try container.sdkDecodeIfPresent(.saveAsPreset)
-        self.source = try container.sdkDecodeIfPresent(.source)
-        self.starMetric = try container.sdkDecodeIfPresent(.starMetric)
+        candidateInferenceConfig = try container.sdkDecodeIfPresent(.candidateInferenceConfig)
+        candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
+        candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
+        candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        epochs = try container.sdkDecodeIfPresent(.epochs)
+        evalPresetUuid = try container.sdkDecodeIfPresent(.evalPresetUuid)
+        judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
+        metricUuids = try container.sdkDecodeIfPresent(.metricUuids)
+        name = try container.sdkDecodeIfPresent(.name)
+        presetName = try container.sdkDecodeIfPresent(.presetName)
+        presetSaveSections = try container.sdkDecodeIfPresent(.presetSaveSections)
+        saveAsPreset = try container.sdkDecodeIfPresent(.saveAsPreset)
+        source = try container.sdkDecodeIfPresent(.source)
+        starMetric = try container.sdkDecodeIfPresent(.starMetric)
     }
 }

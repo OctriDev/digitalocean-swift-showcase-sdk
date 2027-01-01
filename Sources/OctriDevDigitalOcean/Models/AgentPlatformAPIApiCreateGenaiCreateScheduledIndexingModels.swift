@@ -17,10 +17,10 @@ public struct ApiCreateScheduledIndexingOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiCreateScheduledIndexingOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateScheduledIndexingOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.indexingInfo = try container.sdkDecodeIfPresent(.indexingInfo)
+        indexingInfo = try container.sdkDecodeIfPresent(.indexingInfo)
     }
 }
 
@@ -47,11 +47,11 @@ public struct ApiCreateScheduledIndexingInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiCreateScheduledIndexingInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateScheduledIndexingInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.days = try container.sdkDecodeIfPresent(.days)
-        self.knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
-        self.time = try container.sdkDecodeIfPresent(.time)
+        days = try container.sdkDecodeIfPresent(.days)
+        knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
+        time = try container.sdkDecodeIfPresent(.time)
     }
 }

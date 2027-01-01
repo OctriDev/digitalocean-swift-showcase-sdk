@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_agents_by_workspace")
         let actual = try await client.agentPlatformApi.genaiListAgentsByWorkspace(
-                    workspaceUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    onlyDeployed: true,
-                    page: 1,
-                    perPage: 1
-                )
+            workspaceUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+            onlyDeployed: true,
+            page: 1,
+            perPage: 1
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_agents_by_workspace", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListAgentsByWorkspace(
-                    workspaceUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
-                    onlyDeployed: true,
-                    page: 1,
-                    perPage: 1
-                )
+            try await client.agentPlatformApi.genaiListAgentsByWorkspace(
+                workspaceUuid: "\"123e4567-e89b-12d3-a456-426614174000\"",
+                onlyDeployed: true,
+                page: 1,
+                perPage: 1
+            )
         }
     }
 }

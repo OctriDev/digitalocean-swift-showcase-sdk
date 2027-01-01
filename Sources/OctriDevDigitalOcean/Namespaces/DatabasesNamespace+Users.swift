@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To list all of the users for your database cluster, send a GET request to `/v2/databases/$DATABASE_ID/users`.
     /// Note: User management is not supported for Caching or Valkey clusters. The result will be a JSON object with a
     /// `users` key. This will be set to an array of database user objects, each of which will contain the standard
@@ -16,8 +16,8 @@ extension DatabasesNamespace {
     /// options will be contained in the `settings` object (for example, `pg_allow_replication`). For Kafka clusters,
     /// additional options will be contained in the `settings` object. For MongoDB clusters, additional information will
     /// be contained in the mongo_user_settings object
-    public func listUsers(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> Users {
-        return try await DatabasesMethods.databasesListUsers(
+    func listUsers(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> Users {
+        try await DatabasesMethods.databasesListUsers(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -38,7 +38,7 @@ extension DatabasesNamespace {
     /// can be configured in the `settings.mongo_user_settings` object. The response will be a JSON object with a key
     /// called `user`. The value of this will be an object that contains the standard attributes associated with a
     /// database user including its randomly generated password.
-    public func addUser(
+    func addUser(
         databaseClusterUuid: String,
         name: String,
         mysqlSettings: MysqlSettings? = nil,
@@ -46,7 +46,7 @@ extension DatabasesNamespace {
         readonly: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserResponse {
-        return try await DatabasesMethods.databasesAddUser(
+        try await DatabasesMethods.databasesAddUser(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             name: name,
@@ -65,12 +65,12 @@ extension DatabasesNamespace {
     /// PostgreSQL clusters, additional options will be contained in the `settings` object (for example,
     /// `pg_allow_replication`). For Kafka clusters, additional options will be contained in the `settings` object. For
     /// MongoDB clusters, additional information will be contained in the mongo_user_settings object
-    public func getUser(
+    func getUser(
         databaseClusterUuid: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserResponse {
-        return try await DatabasesMethods.databasesGetUser(
+        try await DatabasesMethods.databasesGetUser(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             username: username,
@@ -82,12 +82,12 @@ extension DatabasesNamespace {
     /// status of 204 will be given. This indicates that the request was processed successfully, but that no response
     /// body is needed. Note: User management is not supported for Caching or Valkey clusters.
     @discardableResult
-    public func deleteUser(
+    func deleteUser(
         databaseClusterUuid: String,
         username: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDeleteUser(
+        try await DatabasesMethods.databasesDeleteUser(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             username: username,
@@ -106,13 +106,13 @@ extension DatabasesNamespace {
     /// apply different roles or databases. The response will be a JSON object with a key called `user`. The value of
     /// this will be an object that contains the name of the updated database user, along with the `settings` object
     /// that has been updated.
-    public func updateUser(
+    func updateUser(
         databaseClusterUuid: String,
         username: String,
         settings: UserSettingsUpdate,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserResponse {
-        return try await DatabasesMethods.databasesUpdateUser(
+        try await DatabasesMethods.databasesUpdateUser(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             username: username,
@@ -130,13 +130,13 @@ extension DatabasesNamespace {
     /// specifying by including a key in the JSON body called `mysql_settings` with the `auth_plugin` value specified.
     /// The response will be a JSON object with a `user` key. This will be set to an object containing the standard
     /// database user attributes.
-    public func resetAuth(
+    func resetAuth(
         databaseClusterUuid: String,
         username: String,
         mysqlSettings: MysqlSettings? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UserResponse {
-        return try await DatabasesMethods.databasesResetAuth(
+        try await DatabasesMethods.databasesResetAuth(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             username: username,

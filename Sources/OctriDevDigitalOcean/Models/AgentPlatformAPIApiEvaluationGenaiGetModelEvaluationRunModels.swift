@@ -36,12 +36,12 @@ public struct ApiEvaluationPricing: Codable, Sendable {
     }
 }
 
-extension ApiEvaluationPricing {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationPricing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
-        self.judgeModelPricing = try container.sdkDecodeIfPresent(.judgeModelPricing)
-        self.perCandidateModelPricing = try container.sdkDecodeIfPresent(.perCandidateModelPricing)
-        self.totalCost = try container.sdkDecodeIfPresent(.totalCost)
+        currency = try container.sdkDecodeIfPresent(.currency)
+        judgeModelPricing = try container.sdkDecodeIfPresent(.judgeModelPricing)
+        perCandidateModelPricing = try container.sdkDecodeIfPresent(.perCandidateModelPricing)
+        totalCost = try container.sdkDecodeIfPresent(.totalCost)
     }
 }

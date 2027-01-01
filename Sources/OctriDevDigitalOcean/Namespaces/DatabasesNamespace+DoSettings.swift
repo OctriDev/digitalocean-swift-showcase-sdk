@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
-    public func getDoSettings(
+    func getDoSettings(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DoSettingsResponse {
-        return try await DatabasesMethods.databasesGetDoSettings(
+        try await DatabasesMethods.databasesGetDoSettings(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -29,12 +29,12 @@ extension DatabasesNamespace {
     /// rolling replacement and does not cause downtime. To clear all custom CNAMEs, send an empty array or omit the
     /// field.
     @discardableResult
-    public func updateDoSettings(
+    func updateDoSettings(
         databaseClusterUuid: String,
         doSettings: DoSettings,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateDoSettings(
+        try await DatabasesMethods.databasesUpdateDoSettings(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             doSettings: doSettings,

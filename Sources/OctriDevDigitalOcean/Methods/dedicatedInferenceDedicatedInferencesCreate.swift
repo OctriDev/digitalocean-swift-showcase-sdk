@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DedicatedInferenceMethods {
+public extension DedicatedInferenceMethods {
     /// Create a new Dedicated Inference for your team. Send a POST request to `/v2/dedicated-inferences` with a `spec`
     /// object (version, name, region, vpc, enable_public_endpoint, model_deployments) and optional `access_tokens`
     /// (e.g. hugging_face_token for gated models). The response code 202 Accepted indicates the request was accepted
@@ -17,7 +17,7 @@ extension DedicatedInferenceMethods {
     /// - Parameters:
     ///   - spec: Structured configuration for a Dedicated Inference deployment.
     ///   - accessTokens: Key-value pairs for provider tokens (e.g. Hugging Face).
-    public static func dedicatedInferencesCreate(
+    static func dedicatedInferencesCreate(
         config: ClientConfig,
         spec: DedicatedInferenceSpecRequest,
         accessTokens: [String: String]? = nil,
@@ -48,7 +48,7 @@ extension DedicatedInferenceMethods {
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
     ///   - slug: Filter accelerators by GPU slug.
-    public static func dedicatedInferencesListAccelerators(
+    static func dedicatedInferencesListAccelerators(
         config: ClientConfig,
         dedicatedInferenceId: String,
         perPage: Int? = nil,
@@ -58,11 +58,11 @@ extension DedicatedInferenceMethods {
     ) async throws -> AcceleratorsList {
         try sdkValidateUuid("dedicated_inference_id", dedicatedInferenceId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -71,7 +71,7 @@ extension DedicatedInferenceMethods {
             [
                 "/v2/dedicated-inferences/",
                 sdkPathParameter("dedicated_inference_id", dedicatedInferenceId),
-                "/accelerators"
+                "/accelerators",
             ].joined(),
             config: config,
             query: [
@@ -87,8 +87,9 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -99,7 +100,7 @@ struct DedicatedInferencesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.spec, forKey: SdkCodingKey("spec"))
-        try keyedContainer.encodeIfPresent(self.accessTokens, forKey: SdkCodingKey("access_tokens"))
+        try keyedContainer.encode(spec, forKey: SdkCodingKey("spec"))
+        try keyedContainer.encodeIfPresent(accessTokens, forKey: SdkCodingKey("access_tokens"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the sessions you can see, newest first. Offset-paged with page and `per_page`; `end_user_id` filters to
     /// one actor.
     ///
@@ -15,18 +15,18 @@ extension ActionGatewayMethods {
     ///   - endUserId: Optional `actor_id`, matched exactly.
     ///   - page: 1-based page number. Values below 1 are treated as 1.
     ///   - perPage: Page size. Defaults to 20; values above 100 are capped at 100.
-    public static func sessionsList(
+    static func sessionsList(
         config: ClientConfig,
         endUserId: String? = nil,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionsResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -42,7 +42,8 @@ extension ActionGatewayMethods {
             decoder: .json,
             operationId: "sessions_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

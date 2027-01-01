@@ -19,7 +19,7 @@ public final class DomainsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDomainsResponse {
-        return try await DomainsMethods.domainsList(
+        try await DomainsMethods.domainsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -35,7 +35,7 @@ public final class DomainsNamespace: Sendable {
         ipAddress: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateDomainResponse {
-        return try await DomainsMethods.domainsCreate(
+        try await DomainsMethods.domainsCreate(
             config: config,
             name: name,
             ipAddress: ipAddress,
@@ -45,7 +45,7 @@ public final class DomainsNamespace: Sendable {
 
     /// To get details about a specific domain, send a GET request to `/v2/domains/$DOMAIN_NAME`.
     public func get(domainName: String, requestOptions: RequestOptions? = nil) async throws -> ExistingDomain {
-        return try await DomainsMethods.domainsGet(
+        try await DomainsMethods.domainsGet(
             config: config,
             domainName: domainName,
             requestOptions: requestOptions
@@ -55,7 +55,7 @@ public final class DomainsNamespace: Sendable {
     /// To delete a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME`.
     @discardableResult
     public func delete(domainName: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await DomainsMethods.domainsDelete(
+        try await DomainsMethods.domainsDelete(
             config: config,
             domainName: domainName,
             requestOptions: requestOptions

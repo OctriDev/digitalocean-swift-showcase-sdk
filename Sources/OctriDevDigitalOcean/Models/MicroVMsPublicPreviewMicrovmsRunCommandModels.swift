@@ -21,16 +21,16 @@ public struct ExecRequest: Codable, Sendable {
     public init(argv: [String], cwd: String? = nil) throws {
         self.argv = argv
         self.cwd = cwd
-            try validateItems("argv", self.argv, min: 1, max: nil)
+        try validateItems("argv", self.argv, min: 1, max: nil)
     }
 }
 
-extension ExecRequest {
-    public init(from decoder: Decoder) throws {
+public extension ExecRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.argv = try container.sdkDecodeRequired(.argv)
-        self.cwd = try container.sdkDecodeIfPresent(.cwd)
-            try validateItems("argv", self.argv, min: 1, max: nil)
+        argv = try container.sdkDecodeRequired(.argv)
+        cwd = try container.sdkDecodeIfPresent(.cwd)
+        try validateItems("argv", argv, min: 1, max: nil)
     }
 }
 
@@ -63,12 +63,12 @@ public struct ExecResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExecResponse {
-    public init(from decoder: Decoder) throws {
+public extension ExecResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.stdout = try container.sdkDecodeIfPresent(.stdout)
-        self.stderr = try container.sdkDecodeIfPresent(.stderr)
-        self.exitCode = try container.sdkDecodeIfPresent(.exitCode)
-        self.truncated = try container.sdkDecodeIfPresent(.truncated)
+        stdout = try container.sdkDecodeIfPresent(.stdout)
+        stderr = try container.sdkDecodeIfPresent(.stderr)
+        exitCode = try container.sdkDecodeIfPresent(.exitCode)
+        truncated = try container.sdkDecodeIfPresent(.truncated)
     }
 }

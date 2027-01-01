@@ -20,10 +20,10 @@ public struct VectordbListVectorDBsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension VectordbListVectorDBsResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbListVectorDBsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeIfPresent(.total)
-        self.vectorDbs = try container.sdkDecodeIfPresent(.vectorDbs)
+        total = try container.sdkDecodeIfPresent(.total)
+        vectorDbs = try container.sdkDecodeIfPresent(.vectorDbs)
     }
 }

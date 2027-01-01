@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// A subscription is automatically created when you configure your container registry. To get information about
     /// your subscription, send a GET request to `/v2/registries/subscription`. It is similar to GET
     /// `/v2/registry/subscription`.
-    public static func registriesGetSubscription(
+    static func registriesGetSubscription(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionResponse {
@@ -32,7 +32,7 @@ extension ContainerRegistriesMethods {
     ///
     /// - Parameters:
     ///   - tierSlug: The slug of the subscription tier to sign up for.
-    public static func registriesUpdateSubscription(
+    static func registriesUpdateSubscription(
         config: ClientConfig,
         tierSlug: RegistriesUpdateSubscriptionRequestBodyTierSlug? = nil,
         requestOptions: RequestOptions? = nil
@@ -69,6 +69,6 @@ struct RegistriesUpdateSubscriptionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.tierSlug, forKey: SdkCodingKey("tier_slug"))
+        try keyedContainer.encodeIfPresent(tierSlug, forKey: SdkCodingKey("tier_slug"))
     }
 }

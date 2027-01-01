@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_delete_template")
         let actual = try await client.harnessRuntime.harnessDeleteTemplate(
-                    templateId: "11111111-2222-3333-4444-555555555555"
-                )
+            templateId: "11111111-2222-3333-4444-555555555555"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_delete_template", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessDeleteTemplate(
-                    templateId: "11111111-2222-3333-4444-555555555555"
-                )
+            try await client.harnessRuntime.harnessDeleteTemplate(
+                templateId: "11111111-2222-3333-4444-555555555555"
+            )
         }
     }
 }

@@ -20,7 +20,7 @@ public final class CertificatesNamespace: Sendable {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllCertificates {
-        return try await CertificatesMethods.certificatesList(
+        try await CertificatesMethods.certificatesList(
             config: config,
             perPage: perPage,
             page: page,
@@ -42,7 +42,7 @@ public final class CertificatesNamespace: Sendable {
         body: CertificatesCreateRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewCertificate {
-        return try await CertificatesMethods.certificatesCreate(
+        try await CertificatesMethods.certificatesCreate(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -51,7 +51,7 @@ public final class CertificatesNamespace: Sendable {
 
     /// To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
     public func get(certificateId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingCertificate {
-        return try await CertificatesMethods.certificatesGet(
+        try await CertificatesMethods.certificatesGet(
             config: config,
             certificateId: certificateId,
             requestOptions: requestOptions
@@ -61,7 +61,7 @@ public final class CertificatesNamespace: Sendable {
     /// To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
     @discardableResult
     public func delete(certificateId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await CertificatesMethods.certificatesDelete(
+        try await CertificatesMethods.certificatesDelete(
             config: config,
             certificateId: certificateId,
             requestOptions: requestOptions

@@ -19,9 +19,9 @@ public struct Version2: Codable, Sendable {
     }
 }
 
-extension Version2 {
-    public init(from decoder: Decoder) throws {
+public extension Version2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }

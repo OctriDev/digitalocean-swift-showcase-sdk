@@ -19,9 +19,9 @@ public struct WebhookBasicAuth: Codable, Sendable {
     }
 }
 
-extension WebhookBasicAuth {
-    public init(from decoder: Decoder) throws {
+public extension WebhookBasicAuth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.username = try container.sdkDecodeRequired(.username)
+        username = try container.sdkDecodeRequired(.username)
     }
 }

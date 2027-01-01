@@ -22,11 +22,11 @@ public struct AppProposeRequest: Codable, Sendable {
     }
 }
 
-extension AppProposeRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppProposeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.spec = try container.sdkDecodeRequired(.spec)
-        self.appId = try container.sdkDecodeIfPresent(.appId)
+        spec = try container.sdkDecodeRequired(.spec)
+        appId = try container.sdkDecodeIfPresent(.appId)
     }
 }
 
@@ -86,15 +86,15 @@ public struct AppProposeResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppProposeResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppProposeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appIsStatic = try container.sdkDecodeIfPresent(.appIsStatic)
-        self.appNameAvailable = try container.sdkDecodeIfPresent(.appNameAvailable)
-        self.appNameSuggestion = try container.sdkDecodeIfPresent(.appNameSuggestion)
-        self.existingStaticApps = try container.sdkDecodeIfPresent(.existingStaticApps)
-        self.spec = try container.sdkDecodeIfPresent(.spec)
-        self.appCost = try container.sdkDecodeIfPresent(.appCost)
-        self.appTierDowngradeCost = try container.sdkDecodeIfPresent(.appTierDowngradeCost)
+        appIsStatic = try container.sdkDecodeIfPresent(.appIsStatic)
+        appNameAvailable = try container.sdkDecodeIfPresent(.appNameAvailable)
+        appNameSuggestion = try container.sdkDecodeIfPresent(.appNameSuggestion)
+        existingStaticApps = try container.sdkDecodeIfPresent(.existingStaticApps)
+        spec = try container.sdkDecodeIfPresent(.spec)
+        appCost = try container.sdkDecodeIfPresent(.appCost)
+        appTierDowngradeCost = try container.sdkDecodeIfPresent(.appTierDowngradeCost)
     }
 }

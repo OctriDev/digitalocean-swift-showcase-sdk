@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Partial update of session-scoped settings (not the agent manifest / config). The body must include at least one
     /// recognized patchable property; an empty object {} is 400. Only properties listed on PatchSessionRequest are
     /// accepted — any other top-level JSON key is rejected with 400. Omitted properties are left unchanged. Today the
@@ -20,7 +20,7 @@ extension HarnessRuntimeMethods {
     ///     automatic resumption when the team's prepayment balance is restored after a
     ///     low-balance pause. Session-scoped consent, not config-scoped. Omitted
     ///     properties are not modified.
-    public static func harnessUpdateSession(
+    static func harnessUpdateSession(
         config: ClientConfig,
         sessionId: String,
         resumeOnTopoff: Bool? = nil,
@@ -45,7 +45,7 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -57,6 +57,6 @@ struct HarnessUpdateSessionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.resumeOnTopoff, forKey: SdkCodingKey("resume_on_topoff"))
+        try keyedContainer.encodeIfPresent(resumeOnTopoff, forKey: SdkCodingKey("resume_on_topoff"))
     }
 }

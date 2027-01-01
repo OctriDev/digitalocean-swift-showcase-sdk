@@ -9,19 +9,19 @@ extension SdkMethodTests {
     func testDatabasesDeleteConnectionPool() async throws {
         let client = try mockClient()
         _ = try await client.databases.deleteConnectionPool(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    poolName: "backend-pool"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            poolName: "backend-pool"
+        )
     }
 
     func testDatabasesDeleteConnectionPool401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_delete_connectionPool", "401")
         await example.expectError(401) {
-        try await client.databases.deleteConnectionPool(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    poolName: "backend-pool"
-                )
+            try await client.databases.deleteConnectionPool(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                poolName: "backend-pool"
+            )
         }
     }
 }

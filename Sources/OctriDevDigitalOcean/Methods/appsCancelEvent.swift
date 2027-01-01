@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event
     /// to cancel. The response includes the event details after the cancellation request.
     ///
@@ -16,7 +16,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - appId: The app ID
     ///   - eventId: The event ID
-    public static func appsCancelEvent(
+    static func appsCancelEvent(
         config: ClientConfig,
         appId: String,
         eventId: String,
@@ -29,7 +29,7 @@ extension AppsMethods {
                 sdkPathParameter("app_id", appId),
                 "/events/",
                 sdkPathParameter("event_id", eventId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

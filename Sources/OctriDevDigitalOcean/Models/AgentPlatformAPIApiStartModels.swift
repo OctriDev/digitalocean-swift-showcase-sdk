@@ -23,11 +23,11 @@ public struct ApiStartKnowledgeBaseIndexingJobInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiStartKnowledgeBaseIndexingJobInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiStartKnowledgeBaseIndexingJobInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataSourceUuids = try container.sdkDecodeIfPresent(.dataSourceUuids)
-        self.knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
+        dataSourceUuids = try container.sdkDecodeIfPresent(.dataSourceUuids)
+        knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
     }
 }
 
@@ -46,9 +46,9 @@ public struct ApiStartKnowledgeBaseIndexingJobOutput: Codable, Sendable, SdkReso
     }
 }
 
-extension ApiStartKnowledgeBaseIndexingJobOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiStartKnowledgeBaseIndexingJobOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.job = try container.sdkDecodeIfPresent(.job)
+        job = try container.sdkDecodeIfPresent(.job)
     }
 }

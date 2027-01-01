@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
-    public struct DatabasesAddConnectionPoolOptions: Codable, Sendable {
+public extension DatabasesMethods {
+    struct DatabasesAddConnectionPoolOptions: Codable, Sendable {
         public var databaseClusterUuid: String
         public var name: String
         public var mode: String
@@ -72,7 +72,7 @@ extension DatabasesMethods {
     ///   - db: The database for use with the connection pool.
     ///   - user: The name of the user for use with the connection pool. When
     ///     excluded, all sessions connect to the database as the inbound user.
-    public static func databasesAddConnectionPool(
+    static func databasesAddConnectionPool(
         config: ClientConfig,
         options: DatabasesAddConnectionPoolOptions,
         requestOptions: RequestOptions? = nil
@@ -86,7 +86,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", options.databaseClusterUuid),
-                "/pools"
+                "/pools",
             ].joined(),
             config: config,
             body: requestBody,
@@ -98,7 +98,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -118,29 +118,29 @@ struct DatabasesAddConnectionPoolRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.mode, forKey: SdkCodingKey("mode"))
-        try keyedContainer.encode(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encode(self.db, forKey: SdkCodingKey("db"))
-        try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
-        try keyedContainer.encodeIfPresent(self.connection, forKey: SdkCodingKey("connection"))
-        try keyedContainer.encodeIfPresent(self.privateConnection, forKey: SdkCodingKey("private_connection"))
-        try keyedContainer.encodeIfPresent(self.standbyConnection, forKey: SdkCodingKey("standby_connection"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(mode, forKey: SdkCodingKey("mode"))
+        try keyedContainer.encode(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encode(db, forKey: SdkCodingKey("db"))
+        try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
+        try keyedContainer.encodeIfPresent(connection, forKey: SdkCodingKey("connection"))
+        try keyedContainer.encodeIfPresent(privateConnection, forKey: SdkCodingKey("private_connection"))
+        try keyedContainer.encodeIfPresent(standbyConnection, forKey: SdkCodingKey("standby_connection"))
         try keyedContainer.encodeIfPresent(
-            self.standbyPrivateConnection,
+            standbyPrivateConnection,
             forKey: SdkCodingKey("standby_private_connection")
         )
     }
 
     init(options: DatabasesMethods.DatabasesAddConnectionPoolOptions) {
-        self.name = options.name
-        self.mode = options.mode
-        self.size = options.size
-        self.db = options.db
-        self.user = options.user
-        self.connection = options.connection
-        self.privateConnection = options.privateConnection
-        self.standbyConnection = options.standbyConnection
-        self.standbyPrivateConnection = options.standbyPrivateConnection
+        name = options.name
+        mode = options.mode
+        size = options.size
+        db = options.db
+        user = options.user
+        connection = options.connection
+        privateConnection = options.privateConnection
+        standbyConnection = options.standbyConnection
+        standbyPrivateConnection = options.standbyPrivateConnection
     }
 }

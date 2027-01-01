@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_get_kafka_schema_version")
         let actual = try await client.databases.getKafkaSchemaVersion(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    subjectName: "customer-schema",
-                    version: "1"
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            subjectName: "customer-schema",
+            version: "1"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_get_kafka_schema_version", "401")
         await example.expectError(401) {
-        try await client.databases.getKafkaSchemaVersion(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    subjectName: "customer-schema",
-                    version: "1"
-                )
+            try await client.databases.getKafkaSchemaVersion(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                subjectName: "customer-schema",
+                version: "1"
+            )
         }
     }
 }

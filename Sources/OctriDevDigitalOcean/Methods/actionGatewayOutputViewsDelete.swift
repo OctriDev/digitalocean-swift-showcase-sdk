@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer be used. Published
     /// views cannot be deleted. Returns 404 when the view does not exist, is already deleted, or is not your team's.
     ///
     /// - Parameters:
     ///   - viewId: Output view ID.
-    public static func outputViewsDelete(
+    static func outputViewsDelete(
         config: ClientConfig,
         viewId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension ActionGatewayMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

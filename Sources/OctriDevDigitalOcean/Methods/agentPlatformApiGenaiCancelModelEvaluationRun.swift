@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To cancel an in-progress model evaluation run, send a PUT request to
     /// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}/cancel`.
     ///
@@ -20,7 +20,7 @@ extension AgentPlatformApiMethods {
     ///     `CreateModelEvaluationRun` and listed via `ListModelEvaluationRuns`. The run
     ///     must be in a non-terminal status (queued, running_dataset, or
     ///     evaluating_results); already-terminal runs return an error.
-    public static func genaiCancelModelEvaluationRun(
+    static func genaiCancelModelEvaluationRun(
         config: ClientConfig,
         evalRunUuid: String,
         evalRunUuid2: String? = nil,
@@ -41,7 +41,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - evalRunUuid: UUID of the evaluation run.
-    public static func genaiGetModelEvaluationRunResultsDownloadUrl(
+    static func genaiGetModelEvaluationRunResultsDownloadUrl(
         config: ClientConfig,
         evalRunUuid: String,
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/model_evaluation_runs/",
                 sdkPathParameter("eval_run_uuid", evalRunUuid),
-                "/results/download_url"
+                "/results/download_url",
             ].joined(),
             config: config,
             decoder: .json,
@@ -73,7 +73,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -85,6 +85,6 @@ struct GenaiCancelModelEvaluationRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.evalRunUuid2, forKey: SdkCodingKey("eval_run_uuid"))
+        try keyedContainer.encodeIfPresent(evalRunUuid2, forKey: SdkCodingKey("eval_run_uuid"))
     }
 }

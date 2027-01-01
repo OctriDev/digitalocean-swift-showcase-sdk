@@ -20,11 +20,11 @@ public struct SettingsTierCoverageValue: Codable, Sendable {
     }
 }
 
-extension SettingsTierCoverageValue {
-    public init(from decoder: Decoder) throws {
+public extension SettingsTierCoverageValue {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -40,10 +40,10 @@ public struct SettingsSettings: Codable, Sendable {
     }
 }
 
-extension SettingsSettings {
-    public init(from decoder: Decoder) throws {
+public extension SettingsSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.suppressions = try container.sdkDecodeIfPresent(.suppressions)
+        suppressions = try container.sdkDecodeIfPresent(.suppressions)
     }
 }
 
@@ -70,12 +70,12 @@ public struct Settings: Codable, Sendable, SdkResource {
     }
 }
 
-extension Settings {
-    public init(from decoder: Decoder) throws {
+public extension Settings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.settings = try container.sdkDecodeIfPresent(.settings)
-        self.tierCoverage = try container.sdkDecodeIfPresent(.tierCoverage)
-        self.planDowngrades = try container.sdkDecodeIfPresent(.planDowngrades)
+        settings = try container.sdkDecodeIfPresent(.settings)
+        tierCoverage = try container.sdkDecodeIfPresent(.tierCoverage)
+        planDowngrades = try container.sdkDecodeIfPresent(.planDowngrades)
     }
 }
 
@@ -102,12 +102,12 @@ public struct PlanDowngrades: Codable, Sendable {
     }
 }
 
-extension PlanDowngrades {
-    public init(from decoder: Decoder) throws {
+public extension PlanDowngrades {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        self.effectiveAt = try container.sdkDecodeIfPresent(.effectiveAt)
-        if let value = self.effectiveAt {
+        resources = try container.sdkDecodeIfPresent(.resources)
+        effectiveAt = try container.sdkDecodeIfPresent(.effectiveAt)
+        if let value = effectiveAt {
             try sdkValidateDateTime("effective_at", sdkWireString(value))
         }
     }

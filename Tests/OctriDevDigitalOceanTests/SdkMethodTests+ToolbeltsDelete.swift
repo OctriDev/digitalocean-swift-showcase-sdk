@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("toolbelts_delete")
         let actual = try await client.actionGateway.toolbeltsDelete(
-                    name: "search-toolbelt"
-                )
+            name: "search-toolbelt"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("toolbelts_delete", "401")
         await example.expectError(401) {
-        try await client.actionGateway.toolbeltsDelete(
-                    name: "search-toolbelt"
-                )
+            try await client.actionGateway.toolbeltsDelete(
+                name: "search-toolbelt"
+            )
         }
     }
 }

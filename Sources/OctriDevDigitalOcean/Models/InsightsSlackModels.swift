@@ -23,11 +23,11 @@ public struct SlackNotificationConfigResponse: Codable, Sendable {
     }
 }
 
-extension SlackNotificationConfigResponse {
-    public init(from decoder: Decoder) throws {
+public extension SlackNotificationConfigResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.channel = try container.sdkDecodeRequired(.channel)
-        self.webhookUrlStatus = try container.sdkDecodeIfPresent(.webhookUrlStatus)
+        channel = try container.sdkDecodeRequired(.channel)
+        webhookUrlStatus = try container.sdkDecodeIfPresent(.webhookUrlStatus)
     }
 }
 
@@ -53,10 +53,10 @@ public struct SlackNotificationConfigRequest: Codable, Sendable {
     }
 }
 
-extension SlackNotificationConfigRequest {
-    public init(from decoder: Decoder) throws {
+public extension SlackNotificationConfigRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.channel = try container.sdkDecodeRequired(.channel)
-        self.webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
+        channel = try container.sdkDecodeRequired(.channel)
+        webhookUrl = try container.sdkDecodeIfPresent(.webhookUrl)
     }
 }

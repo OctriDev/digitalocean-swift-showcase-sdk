@@ -26,11 +26,11 @@ public struct ApiListModelsOutputPublic: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListModelsOutputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiListModelsOutputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.models = try container.sdkDecodeIfPresent(.models)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        models = try container.sdkDecodeIfPresent(.models)
     }
 }

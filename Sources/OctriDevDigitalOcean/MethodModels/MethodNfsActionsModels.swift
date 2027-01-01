@@ -19,7 +19,6 @@ public indirect enum NfsCreateActionRequestBody: Sendable {
 }
 
 extension NfsCreateActionRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -51,15 +50,15 @@ extension NfsCreateActionRequestBody: Codable {
 extension NfsCreateActionRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "resize": return .nfsActionResize(try NfsActionResize(from: decoder))
-        case "snapshot": return .nfsActionSnapshot(try NfsActionSnapshot(from: decoder))
-        case "attach": return .nfsActionAttach(try NfsActionAttach(from: decoder))
-        case "detach": return .nfsActionDetach(try NfsActionDetach(from: decoder))
-        case "reassign": return .nfsActionReassign(try NfsActionReassign(from: decoder))
-        case "switch_performance_tier": return .nfsActionSwitchPerformanceTier(
-            try NfsActionSwitchPerformanceTier(from: decoder)
-        )
-        default: return nil
+        case "resize": try .nfsActionResize(NfsActionResize(from: decoder))
+        case "snapshot": try .nfsActionSnapshot(NfsActionSnapshot(from: decoder))
+        case "attach": try .nfsActionAttach(NfsActionAttach(from: decoder))
+        case "detach": try .nfsActionDetach(NfsActionDetach(from: decoder))
+        case "reassign": try .nfsActionReassign(NfsActionReassign(from: decoder))
+        case "switch_performance_tier": try .nfsActionSwitchPerformanceTier(
+                NfsActionSwitchPerformanceTier(from: decoder)
+            )
+        default: nil
         }
     }
 }

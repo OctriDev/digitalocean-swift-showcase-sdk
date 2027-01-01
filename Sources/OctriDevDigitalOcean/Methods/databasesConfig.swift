@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// Shows configuration parameters for an existing database cluster by sending a GET request to
     /// `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which is set to an
     /// object containing any database configuration parameters.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetConfig(
+    static func databasesGetConfig(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,7 +48,7 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesPatchConfig(
+    static func databasesPatchConfig(
         config: ClientConfig,
         databaseClusterUuid: String,
         config2: DatabaseConfigConfig? = nil,
@@ -71,7 +71,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -83,6 +83,6 @@ struct DatabasesPatchConfigRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
     }
 }

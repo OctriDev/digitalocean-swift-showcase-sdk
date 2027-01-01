@@ -16,10 +16,10 @@ public struct ExistingCheckState: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExistingCheckState {
-    public init(from decoder: Decoder) throws {
+public extension ExistingCheckState {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.state = try container.sdkDecodeIfPresent(.state)
+        state = try container.sdkDecodeIfPresent(.state)
     }
 }
 
@@ -39,11 +39,11 @@ public struct RegionalState: Codable, Sendable {
     }
 }
 
-extension RegionalState {
-    public init(from decoder: Decoder) throws {
+public extension RegionalState {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.usEast = try container.sdkDecodeIfPresent(.usEast)
-        self.euWest = try container.sdkDecodeIfPresent(.euWest)
+        usEast = try container.sdkDecodeIfPresent(.usEast)
+        euWest = try container.sdkDecodeIfPresent(.euWest)
     }
 }
 
@@ -72,13 +72,13 @@ public struct PreviousOutage: Codable, Sendable {
     }
 }
 
-extension PreviousOutage {
-    public init(from decoder: Decoder) throws {
+public extension PreviousOutage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.endedAt = try container.sdkDecodeIfPresent(.endedAt)
-        self.durationSeconds = try container.sdkDecodeIfPresent(.durationSeconds)
+        region = try container.sdkDecodeIfPresent(.region)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        endedAt = try container.sdkDecodeIfPresent(.endedAt)
+        durationSeconds = try container.sdkDecodeIfPresent(.durationSeconds)
     }
 }
 
@@ -98,11 +98,11 @@ public struct State: Codable, Sendable {
     }
 }
 
-extension State {
-    public init(from decoder: Decoder) throws {
+public extension State {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.previousOutage = try container.sdkDecodeIfPresent(.previousOutage)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        previousOutage = try container.sdkDecodeIfPresent(.previousOutage)
     }
 }
 
@@ -131,12 +131,12 @@ public struct RegionState: Codable, Sendable {
     }
 }
 
-extension RegionState {
-    public init(from decoder: Decoder) throws {
+public extension RegionState {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.statusChangedAt = try container.sdkDecodeIfPresent(.statusChangedAt)
-        self.thirtyDayUptimePercentage = try container.sdkDecodeIfPresent(.thirtyDayUptimePercentage)
+        status = try container.sdkDecodeIfPresent(.status)
+        statusChangedAt = try container.sdkDecodeIfPresent(.statusChangedAt)
+        thirtyDayUptimePercentage = try container.sdkDecodeIfPresent(.thirtyDayUptimePercentage)
     }
 }
 

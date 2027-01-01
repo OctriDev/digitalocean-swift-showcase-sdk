@@ -42,18 +42,18 @@ public struct CreateSpeechRequest: Codable, Sendable {
         self.voice = voice
         self.responseFormat = responseFormat
         self.instructions = instructions
-            try validateLength("input", self.input, min: 1, max: nil)
+        try validateLength("input", self.input, min: 1, max: nil)
     }
 }
 
-extension CreateSpeechRequest {
-    public init(from decoder: Decoder) throws {
+public extension CreateSpeechRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.input = try container.sdkDecodeRequired(.input)
-        self.voice = try container.sdkDecodeIfPresent(.voice)
-        self.responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
-        self.instructions = try container.sdkDecodeIfPresent(.instructions)
-            try validateLength("input", self.input, min: 1, max: nil)
+        model = try container.sdkDecodeRequired(.model)
+        input = try container.sdkDecodeRequired(.input)
+        voice = try container.sdkDecodeIfPresent(.voice)
+        responseFormat = try container.sdkDecodeIfPresent(.responseFormat)
+        instructions = try container.sdkDecodeIfPresent(.instructions)
+        try validateLength("input", input, min: 1, max: nil)
     }
 }

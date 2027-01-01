@@ -29,11 +29,11 @@ public struct AppAutoscalingSpecMetricsCpu: Codable, Sendable {
     }
 }
 
-extension AppAutoscalingSpecMetricsCpu {
-    public init(from decoder: Decoder) throws {
+public extension AppAutoscalingSpecMetricsCpu {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.percent = try container.sdkDecodeIfPresent(.percent)
-        if let value = self.percent {
+        percent = try container.sdkDecodeIfPresent(.percent)
+        if let value = percent {
             try validateRange(
                 "percent",
                 Double(value),
@@ -73,11 +73,11 @@ public struct AppAutoscalingSpecServiceMetricsRequestDuration: Codable, Sendable
     }
 }
 
-extension AppAutoscalingSpecServiceMetricsRequestDuration {
-    public init(from decoder: Decoder) throws {
+public extension AppAutoscalingSpecServiceMetricsRequestDuration {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.p95Milliseconds = try container.sdkDecodeIfPresent(.p95Milliseconds)
-        if let value = self.p95Milliseconds {
+        p95Milliseconds = try container.sdkDecodeIfPresent(.p95Milliseconds)
+        if let value = p95Milliseconds {
             try validateRange(
                 "p95_milliseconds",
                 Double(value),
@@ -140,13 +140,13 @@ public struct AppAutoscalingSpecService: Codable, Sendable {
     }
 }
 
-extension AppAutoscalingSpecService {
-    public init(from decoder: Decoder) throws {
+public extension AppAutoscalingSpecService {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.minInstanceCount = try container.sdkDecodeIfPresent(.minInstanceCount)
-        self.maxInstanceCount = try container.sdkDecodeIfPresent(.maxInstanceCount)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        if let value = self.minInstanceCount {
+        minInstanceCount = try container.sdkDecodeIfPresent(.minInstanceCount)
+        maxInstanceCount = try container.sdkDecodeIfPresent(.maxInstanceCount)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        if let value = minInstanceCount {
             try validateRange(
                 "min_instance_count",
                 Double(value),
@@ -157,7 +157,7 @@ extension AppAutoscalingSpecService {
                 multipleOf: nil
             )
         }
-        if let value = self.maxInstanceCount {
+        if let value = maxInstanceCount {
             try validateRange(
                 "max_instance_count",
                 Double(value),
@@ -197,11 +197,11 @@ public struct AppAutoscalingSpecServiceMetricsRequestsPerSecond: Codable, Sendab
     }
 }
 
-extension AppAutoscalingSpecServiceMetricsRequestsPerSecond {
-    public init(from decoder: Decoder) throws {
+public extension AppAutoscalingSpecServiceMetricsRequestsPerSecond {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.perInstance = try container.sdkDecodeIfPresent(.perInstance)
-        if let value = self.perInstance {
+        perInstance = try container.sdkDecodeIfPresent(.perInstance)
+        if let value = perInstance {
             try validateRange(
                 "per_instance",
                 Double(value),
@@ -266,13 +266,13 @@ public struct AppAutoscalingSpec: Codable, Sendable {
     }
 }
 
-extension AppAutoscalingSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppAutoscalingSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.minInstanceCount = try container.sdkDecodeIfPresent(.minInstanceCount)
-        self.maxInstanceCount = try container.sdkDecodeIfPresent(.maxInstanceCount)
-        self.metrics = try container.sdkDecodeIfPresent(.metrics)
-        if let value = self.minInstanceCount {
+        minInstanceCount = try container.sdkDecodeIfPresent(.minInstanceCount)
+        maxInstanceCount = try container.sdkDecodeIfPresent(.maxInstanceCount)
+        metrics = try container.sdkDecodeIfPresent(.metrics)
+        if let value = minInstanceCount {
             try validateRange(
                 "min_instance_count",
                 Double(value),
@@ -283,7 +283,7 @@ extension AppAutoscalingSpec {
                 multipleOf: nil
             )
         }
-        if let value = self.maxInstanceCount {
+        if let value = maxInstanceCount {
             try validateRange(
                 "max_instance_count",
                 Double(value),
@@ -311,10 +311,10 @@ public struct AppAutoscalingSpecMetrics: Codable, Sendable {
     }
 }
 
-extension AppAutoscalingSpecMetrics {
-    public init(from decoder: Decoder) throws {
+public extension AppAutoscalingSpecMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cpu = try container.sdkDecodeIfPresent(.cpu)
+        cpu = try container.sdkDecodeIfPresent(.cpu)
     }
 }
 
@@ -338,10 +338,10 @@ public struct AppAutoscalingSpecServiceMetrics: Codable, Sendable {
     }
 }
 
-extension AppAutoscalingSpecServiceMetrics {
-    public init(from decoder: Decoder) throws {
+public extension AppAutoscalingSpecServiceMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.requestsPerSecond = try container.sdkDecodeIfPresent(.requestsPerSecond)
-        self.requestDuration = try container.sdkDecodeIfPresent(.requestDuration)
+        requestsPerSecond = try container.sdkDecodeIfPresent(.requestsPerSecond)
+        requestDuration = try container.sdkDecodeIfPresent(.requestDuration)
     }
 }

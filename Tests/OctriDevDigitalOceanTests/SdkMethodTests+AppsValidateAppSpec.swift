@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_validate_appSpec")
         let actual = try await client.apps.validateAppSpec(
-                    spec: example.argument("spec"),
-                    appId: "b6bdf840-2854-4f87-a36c-5f231c617c84"
-                )
+            spec: example.argument("spec"),
+            appId: "b6bdf840-2854-4f87-a36c-5f231c617c84"
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_validate_appSpec", "401")
         await example.expectError(401) {
-        try await client.apps.validateAppSpec(
-                    spec: example.argument("spec"),
-                    appId: "b6bdf840-2854-4f87-a36c-5f231c617c84"
-                )
+            try await client.apps.validateAppSpec(
+                spec: example.argument("spec"),
+                appId: "b6bdf840-2854-4f87-a36c-5f231c617c84"
+            )
         }
     }
 }

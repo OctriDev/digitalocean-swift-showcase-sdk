@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve cpu percentage metrics for a given app, send a GET request to
     /// `/v2/monitoring/metrics/apps/cpu_percentage`.
     ///
@@ -16,7 +16,7 @@ extension MonitoringMethods {
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
     ///   - appComponent: The app component name.
-    public static func monitoringGetAppCpuPercentageMetrics(
+    static func monitoringGetAppCpuPercentageMetrics(
         config: ClientConfig,
         appId: String,
         start: String,
@@ -37,7 +37,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_appCPUPercentageMetrics",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -49,7 +50,7 @@ extension MonitoringMethods {
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
     ///   - appComponent: The app component name.
-    public static func monitoringGetAppRestartCountMetricsYml(
+    static func monitoringGetAppRestartCountMetricsYml(
         config: ClientConfig,
         appId: String,
         start: String,
@@ -70,7 +71,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoringGetAppRestartCountMetricsYml",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

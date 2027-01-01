@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
     ///
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetLbFrontendNetworkThroughputUdp(
+    static func monitoringGetLbFrontendNetworkThroughputUdp(
         config: ClientConfig,
         lbId: String,
         start: String,
@@ -34,7 +34,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_lb_frontend_network_throughput_udp",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension MonitoringMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetLbFrontendNetworkThroughputTcp(
+    static func monitoringGetLbFrontendNetworkThroughputTcp(
         config: ClientConfig,
         lbId: String,
         start: String,
@@ -64,7 +65,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_lb_frontend_network_throughput_tcp",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension InsightsMethods {
+public extension InsightsMethods {
     /// To evaluate a PromQL expression over a time range, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/query_range`.
     ///
@@ -23,7 +23,7 @@ extension InsightsMethods {
     ///   - step: Query resolution step width as a Prometheus duration string (for
     ///     example `15s`, `1m`, `1h`).
     ///   - timeout: Optional evaluation timeout as a Prometheus duration string.
-    public static func insightsGetPromQueryRange(
+    static func insightsGetPromQueryRange(
         config: ClientConfig,
         region: String,
         query: String,
@@ -56,8 +56,9 @@ extension InsightsMethods {
                 "429": ApiError.self,
                 "500": PromError.self,
                 "503": PromError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

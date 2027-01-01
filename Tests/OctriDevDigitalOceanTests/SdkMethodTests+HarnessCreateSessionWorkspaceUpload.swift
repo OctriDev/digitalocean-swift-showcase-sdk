@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_create_session_workspace_upload")
         let actual = try await client.harnessRuntime.harnessCreateSessionWorkspaceUpload(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    path: "example",
-                    body: Data("example".utf8),
-                    isArchive: true,
-                    xContentSha256: "example"
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            path: "example",
+            body: Data("example".utf8),
+            isArchive: true,
+            xContentSha256: "example"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_create_session_workspace_upload", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessCreateSessionWorkspaceUpload(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    path: "example",
-                    body: Data("example".utf8),
-                    isArchive: true,
-                    xContentSha256: "example"
-                )
+            try await client.harnessRuntime.harnessCreateSessionWorkspaceUpload(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                path: "example",
+                body: Data("example".utf8),
+                isArchive: true,
+                xContentSha256: "example"
+            )
         }
     }
 }

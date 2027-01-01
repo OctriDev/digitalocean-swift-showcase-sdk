@@ -5,7 +5,7 @@ import Foundation
 
 extension OpensearchAdvancedConfig {
     func sdkValidateConstraintsFromThreadPoolSearchThrottledSize() throws {
-        if let value = self.threadPoolSearchThrottledSize {
+        if let value = threadPoolSearchThrottledSize {
             try validateRange(
                 "thread_pool_search_throttled_size",
                 Double(value),
@@ -16,7 +16,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolGetSize {
+        if let value = threadPoolGetSize {
             try validateRange(
                 "thread_pool_get_size",
                 Double(value),
@@ -27,7 +27,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolAnalyzeSize {
+        if let value = threadPoolAnalyzeSize {
             try validateRange(
                 "thread_pool_analyze_size",
                 Double(value),
@@ -38,7 +38,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolWriteSize {
+        if let value = threadPoolWriteSize {
             try validateRange(
                 "thread_pool_write_size",
                 Double(value),
@@ -49,7 +49,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolForceMergeSize {
+        if let value = threadPoolForceMergeSize {
             try validateRange(
                 "thread_pool_force_merge_size",
                 Double(value),
@@ -60,7 +60,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolSearchQueueSize {
+        if let value = threadPoolSearchQueueSize {
             try validateRange(
                 "thread_pool_search_queue_size",
                 Double(value),
@@ -71,7 +71,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolSearchThrottledQueueSize {
+        if let value = threadPoolSearchThrottledQueueSize {
             try validateRange(
                 "thread_pool_search_throttled_queue_size",
                 Double(value),
@@ -82,7 +82,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolGetQueueSize {
+        if let value = threadPoolGetQueueSize {
             try validateRange(
                 "thread_pool_get_queue_size",
                 Double(value),
@@ -93,7 +93,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolAnalyzeQueueSize {
+        if let value = threadPoolAnalyzeQueueSize {
             try validateRange(
                 "thread_pool_analyze_queue_size",
                 Double(value),
@@ -104,7 +104,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolWriteQueueSize {
+        if let value = threadPoolWriteQueueSize {
             try validateRange(
                 "thread_pool_write_queue_size",
                 Double(value),
@@ -115,23 +115,23 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.ismHistoryMaxAgeHours {
+        if let value = ismHistoryMaxAgeHours {
             try validateRange(
                 "ism_history_max_age_hours",
                 Double(value),
                 min: 1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.ismHistoryMaxDocs {
+        if let value = ismHistoryMaxDocs {
             try validateRange(
                 "ism_history_max_docs",
                 Double(value),
                 min: 1,
-                max: 9223372036854775808,
+                max: 9_223_372_036_854_775_808,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
@@ -142,40 +142,40 @@ extension OpensearchAdvancedConfig {
 
 extension OpensearchAdvancedConfig {
     func sdkValidateConstraintsFromIsmHistoryRolloverCheckPeriodHours() throws {
-        if let value = self.ismHistoryRolloverCheckPeriodHours {
+        if let value = ismHistoryRolloverCheckPeriodHours {
             try validateRange(
                 "ism_history_rollover_check_period_hours",
                 Double(value),
                 min: 1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.ismHistoryRolloverRetentionPeriodDays {
+        if let value = ismHistoryRolloverRetentionPeriodDays {
             try validateRange(
                 "ism_history_rollover_retention_period_days",
                 Double(value),
                 min: 1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.searchMaxBuckets {
+        if let value = searchMaxBuckets {
             try validateRange(
                 "search_max_buckets",
                 Double(value),
                 min: 1,
-                max: 1000000,
+                max: 1_000_000,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.clusterMaxShardsPerNode {
+        if let value = clusterMaxShardsPerNode {
             try validateRange(
                 "cluster_max_shards_per_node",
                 Double(value),
@@ -186,7 +186,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.clusterRoutingAllocationNodeConcurrentRecoveries {
+        if let value = clusterRoutingAllocationNodeConcurrentRecoveries {
             try validateRange(
                 "cluster_routing_allocation_node_concurrent_recoveries",
                 Double(value),
@@ -197,7 +197,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.knnMemoryCircuitBreakerLimit {
+        if let value = knnMemoryCircuitBreakerLimit {
             try validateRange(
                 "knn_memory_circuit_breaker_limit",
                 Double(value),
@@ -257,15 +257,15 @@ public struct OpensearchConnection: Codable, Sendable {
     }
 }
 
-extension OpensearchConnection {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -331,15 +331,15 @@ public struct OpensearchLogsink: Codable, Sendable {
     }
 }
 
-extension OpensearchLogsink {
-    public init(from decoder: Decoder) throws {
+public extension OpensearchLogsink {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.indexPrefix = try container.sdkDecodeRequired(.indexPrefix)
-        self.indexDaysMax = try container.sdkDecodeIfPresent(.indexDaysMax)
-        self.timeout = try container.sdkDecodeIfPresent(.timeout)
-        self.ca = try container.sdkDecodeIfPresent(.ca)
-        if let value = self.indexDaysMax {
+        url = try container.sdkDecodeRequired(.url)
+        indexPrefix = try container.sdkDecodeRequired(.indexPrefix)
+        indexDaysMax = try container.sdkDecodeIfPresent(.indexDaysMax)
+        timeout = try container.sdkDecodeIfPresent(.timeout)
+        ca = try container.sdkDecodeIfPresent(.ca)
+        if let value = indexDaysMax {
             try validateRange(
                 "index_days_max",
                 Double(value),
@@ -350,7 +350,7 @@ extension OpensearchLogsink {
                 multipleOf: nil
             )
         }
-        if let value = self.timeout {
+        if let value = timeout {
             try validateRange(
                 "timeout",
                 Double(value),

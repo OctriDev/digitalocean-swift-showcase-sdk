@@ -22,11 +22,11 @@ public struct AllAutoscalePools: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllAutoscalePools {
-    public init(from decoder: Decoder) throws {
+public extension AllAutoscalePools {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.autoscalePools = try container.sdkDecodeIfPresent(.autoscalePools)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        autoscalePools = try container.sdkDecodeIfPresent(.autoscalePools)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

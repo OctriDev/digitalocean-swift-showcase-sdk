@@ -28,7 +28,7 @@ public final class BlockStorageNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Volumes {
-        return try await BlockStorageMethods.volumesList(
+        try await BlockStorageMethods.volumesList(
             config: config,
             name: name,
             region: region,
@@ -51,7 +51,7 @@ public final class BlockStorageNamespace: Sendable {
         body: VolumesCreateRequestBody,
         requestOptions: RequestOptions? = nil
     ) async throws -> Volume {
-        return try await BlockStorageMethods.volumesCreate(config: config, body: body, requestOptions: requestOptions)
+        try await BlockStorageMethods.volumesCreate(config: config, body: body, requestOptions: requestOptions)
     }
 
     /// Block storage volumes may also be deleted by name by sending a DELETE request with the volume's **name** and the
@@ -65,7 +65,7 @@ public final class BlockStorageNamespace: Sendable {
         region: RegionSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BlockStorageMethods.volumesDeleteByName(
+        try await BlockStorageMethods.volumesDeleteByName(
             config: config,
             name: name,
             region: region,
@@ -79,7 +79,7 @@ public final class BlockStorageNamespace: Sendable {
         snapshotId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeSnapshot {
-        return try await BlockStorageMethods.volumeSnapshotsGetById(
+        try await BlockStorageMethods.volumeSnapshotsGetById(
             config: config,
             snapshotId: snapshotId,
             requestOptions: requestOptions
@@ -94,7 +94,7 @@ public final class BlockStorageNamespace: Sendable {
         snapshotId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BlockStorageMethods.volumeSnapshotsDeleteById(
+        try await BlockStorageMethods.volumeSnapshotsDeleteById(
             config: config,
             snapshotId: snapshotId,
             requestOptions: requestOptions
@@ -103,7 +103,7 @@ public final class BlockStorageNamespace: Sendable {
 
     /// To show information about a block storage volume, send a GET request to `/v2/volumes/$VOLUME_ID`.
     public func volumesGet(volumeId: String, requestOptions: RequestOptions? = nil) async throws -> Volume {
-        return try await BlockStorageMethods.volumesGet(
+        try await BlockStorageMethods.volumesGet(
             config: config,
             volumeId: volumeId,
             requestOptions: requestOptions
@@ -119,7 +119,7 @@ public final class BlockStorageNamespace: Sendable {
         volumeId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await BlockStorageMethods.volumesDelete(
+        try await BlockStorageMethods.volumesDelete(
             config: config,
             volumeId: volumeId,
             requestOptions: requestOptions
@@ -134,7 +134,7 @@ public final class BlockStorageNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeSnapshots {
-        return try await BlockStorageMethods.volumeSnapshotsList(
+        try await BlockStorageMethods.volumeSnapshotsList(
             config: config,
             volumeId: volumeId,
             perPage: perPage,
@@ -144,15 +144,15 @@ public final class BlockStorageNamespace: Sendable {
     }
 }
 
-extension BlockStorageNamespace {
+public extension BlockStorageNamespace {
     /// To create a snapshot from a volume, sent a POST request to `/v2/volumes/$VOLUME_ID/snapshots`.
-    public func volumeSnapshotsCreate(
+    func volumeSnapshotsCreate(
         volumeId: String,
         name: String,
         tags: TagsArray? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeSnapshot {
-        return try await BlockStorageMethods.volumeSnapshotsCreate(
+        try await BlockStorageMethods.volumeSnapshotsCreate(
             config: config,
             volumeId: volumeId,
             name: name,

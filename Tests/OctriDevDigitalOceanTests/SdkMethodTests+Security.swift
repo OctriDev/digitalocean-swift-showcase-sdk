@@ -17,24 +17,24 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("security_create_scan", "400")
         await example.expectError(400) {
-        try await client.security.createScan()
+            try await client.security.createScan()
         }
     }
 
     func testSecurityCreateScanRule() async throws {
         let client = try mockClient()
         _ = try await client.security.createScanRule(
-                    resource: "do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"
-                )
+            resource: "do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"
+        )
     }
 
     func testSecurityCreateScanRule400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("security_create_scan_rule", "400")
         await example.expectError(400) {
-        try await client.security.createScanRule(
-                    resource: "do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"
-                )
+            try await client.security.createScanRule(
+                resource: "do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"
+            )
         }
     }
 
@@ -42,9 +42,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("security_create_suppression")
         let actual = try await client.security.createSuppression(
-                    ruleUuid: "rule_uu-1",
-                    resources: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
-                )
+            ruleUuid: "rule_uu-1",
+            resources: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
+        )
         try example.expect(actual)
     }
 
@@ -52,27 +52,27 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("security_create_suppression", "400")
         await example.expectError(400) {
-        try await client.security.createSuppression(
-                    ruleUuid: "rule_uu-1",
-                    resources: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
-                )
+            try await client.security.createSuppression(
+                ruleUuid: "rule_uu-1",
+                resources: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
+            )
         }
     }
 
     func testSecurityDeleteSuppression() async throws {
         let client = try mockClient()
         _ = try await client.security.deleteSuppression(
-                    suppressionUuid: "5b3b2b2d-5c9c-4a61-9e2f-4d8f80f30a12"
-                )
+            suppressionUuid: "5b3b2b2d-5c9c-4a61-9e2f-4d8f80f30a12"
+        )
     }
 
     func testSecurityDeleteSuppression401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("security_delete_suppression", "401")
         await example.expectError(401) {
-        try await client.security.deleteSuppression(
-                    suppressionUuid: "5b3b2b2d-5c9c-4a61-9e2f-4d8f80f30a12"
-                )
+            try await client.security.deleteSuppression(
+                suppressionUuid: "5b3b2b2d-5c9c-4a61-9e2f-4d8f80f30a12"
+            )
         }
     }
 
@@ -80,11 +80,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("security_get_latest_scan")
         let actual = try await client.security.getLatestScan(
-                    perPage: 2,
-                    page: 1,
-                    severity: example.argument("severity"),
-                    type: "CSPM"
-                )
+            perPage: 2,
+            page: 1,
+            severity: example.argument("severity"),
+            type: "CSPM"
+        )
         try example.expect(actual)
     }
 
@@ -92,12 +92,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("security_get_latest_scan", "401")
         await example.expectError(401) {
-        try await client.security.getLatestScan(
-                    perPage: 2,
-                    page: 1,
-                    severity: example.argument("severity"),
-                    type: "CSPM"
-                )
+            try await client.security.getLatestScan(
+                perPage: 2,
+                page: 1,
+                severity: example.argument("severity"),
+                type: "CSPM"
+            )
         }
     }
 
@@ -105,12 +105,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("security_get_scan")
         let actual = try await client.security.getScan(
-                    scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
-                    severity: example.argument("severity"),
-                    perPage: 2,
-                    page: 1,
-                    type: "CSPM"
-                )
+            scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
+            severity: example.argument("severity"),
+            perPage: 2,
+            page: 1,
+            type: "CSPM"
+        )
         try example.expect(actual)
     }
 
@@ -118,13 +118,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("security_get_scan", "401")
         await example.expectError(401) {
-        try await client.security.getScan(
-                    scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
-                    severity: example.argument("severity"),
-                    perPage: 2,
-                    page: 1,
-                    type: "CSPM"
-                )
+            try await client.security.getScan(
+                scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
+                severity: example.argument("severity"),
+                perPage: 2,
+                page: 1,
+                type: "CSPM"
+            )
         }
     }
 
@@ -132,11 +132,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("security_list_scan_finding_affected_resources")
         let actual = try await client.security.listScanFindingAffectedResources(
-                    scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
-                    findingUuid: "50e14f43-dd4e-412f-864d-78943ea28d91",
-                    perPage: 2,
-                    page: 1
-                )
+            scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
+            findingUuid: "50e14f43-dd4e-412f-864d-78943ea28d91",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -144,12 +144,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("security_list_scan_finding_affected_resources", "401")
         await example.expectError(401) {
-        try await client.security.listScanFindingAffectedResources(
-                    scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
-                    findingUuid: "50e14f43-dd4e-412f-864d-78943ea28d91",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.security.listScanFindingAffectedResources(
+                scanId: "497dcba3-ecbf-4587-a2dd-5eb0665e6880",
+                findingUuid: "50e14f43-dd4e-412f-864d-78943ea28d91",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -157,9 +157,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("security_list_scans")
         let actual = try await client.security.listScans(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -167,10 +167,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("security_list_scans", "401")
         await example.expectError(401) {
-        try await client.security.listScans(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.security.listScans(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -178,9 +178,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("security_list_settings")
         let actual = try await client.security.listSettings(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -188,10 +188,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("security_list_settings", "401")
         await example.expectError(401) {
-        try await client.security.listSettings(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.security.listSettings(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -199,8 +199,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("security_update_settings_plan")
         let actual = try await client.security.updateSettingsPlan(
-                    tierCoverage: example.argument("tierCoverage")
-                )
+            tierCoverage: example.argument("tierCoverage")
+        )
         try example.expect(actual)
     }
 
@@ -208,9 +208,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("security_update_settings_plan", "400")
         await example.expectError(400) {
-        try await client.security.updateSettingsPlan(
-                    tierCoverage: example.argument("tierCoverage")
-                )
+            try await client.security.updateSettingsPlan(
+                tierCoverage: example.argument("tierCoverage")
+            )
         }
     }
 }

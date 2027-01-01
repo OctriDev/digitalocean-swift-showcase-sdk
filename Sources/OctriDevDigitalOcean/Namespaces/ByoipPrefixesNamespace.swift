@@ -22,7 +22,7 @@ public final class ByoipPrefixesNamespace: Sendable {
         signature: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ByoipPrefixCreateResponse {
-        return try await ByoipPrefixesMethods.byoipPrefixesCreate(
+        try await ByoipPrefixesMethods.byoipPrefixesCreate(
             config: config,
             prefix: prefix,
             region: region,
@@ -38,7 +38,7 @@ public final class ByoipPrefixesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ByoipPrefixList {
-        return try await ByoipPrefixesMethods.byoipPrefixesList(
+        try await ByoipPrefixesMethods.byoipPrefixesList(
             config: config,
             perPage: perPage,
             page: page,
@@ -49,7 +49,7 @@ public final class ByoipPrefixesNamespace: Sendable {
     /// To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
     /// return the details of the specified BYOIP prefix.
     public func get(byoipPrefixUuid: String, requestOptions: RequestOptions? = nil) async throws -> ByoipPrefixGet {
-        return try await ByoipPrefixesMethods.byoipPrefixesGet(
+        try await ByoipPrefixesMethods.byoipPrefixesGet(
             config: config,
             byoipPrefixUuid: byoipPrefixUuid,
             requestOptions: requestOptions
@@ -64,7 +64,7 @@ public final class ByoipPrefixesNamespace: Sendable {
         byoipPrefixUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ByoipPrefixesMethods.byoipPrefixesDelete(
+        try await ByoipPrefixesMethods.byoipPrefixesDelete(
             config: config,
             byoipPrefixUuid: byoipPrefixUuid,
             requestOptions: requestOptions
@@ -78,7 +78,7 @@ public final class ByoipPrefixesNamespace: Sendable {
         advertise: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ByoipPrefixUpdateResponse {
-        return try await ByoipPrefixesMethods.byoipPrefixesPatch(
+        try await ByoipPrefixesMethods.byoipPrefixesPatch(
             config: config,
             byoipPrefixUuid: byoipPrefixUuid,
             advertise: advertise,
@@ -95,7 +95,7 @@ public final class ByoipPrefixesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ByoipPrefixListResources {
-        return try await ByoipPrefixesMethods.byoipPrefixesListResources(
+        try await ByoipPrefixesMethods.byoipPrefixesListResources(
             config: config,
             byoipPrefixUuid: byoipPrefixUuid,
             perPage: perPage,

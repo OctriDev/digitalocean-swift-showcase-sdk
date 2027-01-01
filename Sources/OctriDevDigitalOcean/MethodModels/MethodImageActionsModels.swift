@@ -15,7 +15,6 @@ public indirect enum ImageActionsPostRequestBody: Sendable {
 }
 
 extension ImageActionsPostRequestBody: Codable {
-
     private enum CodingKeys: String, CodingKey {
         case discriminator = "type"
     }
@@ -43,9 +42,9 @@ extension ImageActionsPostRequestBody: Codable {
 extension ImageActionsPostRequestBody {
     static func decodeBranches(_ discriminator: String, from decoder: Decoder) throws -> Self? {
         switch discriminator {
-        case "convert": return .imageActionBase(try ImageActionBase(from: decoder))
-        case "transfer": return .imageActionTransfer(try ImageActionTransfer(from: decoder))
-        default: return nil
+        case "convert": try .imageActionBase(ImageActionBase(from: decoder))
+        case "transfer": try .imageActionTransfer(ImageActionTransfer(from: decoder))
+        default: nil
         }
     }
 }

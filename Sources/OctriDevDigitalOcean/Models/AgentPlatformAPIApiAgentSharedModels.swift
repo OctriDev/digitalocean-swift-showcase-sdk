@@ -18,10 +18,10 @@ public struct ApiAgentChatbotIdentifier: Codable, Sendable {
     }
 }
 
-extension ApiAgentChatbotIdentifier {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentChatbotIdentifier {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentChatbotIdentifier = try container.sdkDecodeIfPresent(.agentChatbotIdentifier)
+        agentChatbotIdentifier = try container.sdkDecodeIfPresent(.agentChatbotIdentifier)
     }
 }
 
@@ -77,19 +77,19 @@ public struct ApiAgentAPIKeyInfo: Codable, Sendable {
     }
 }
 
-extension ApiAgentAPIKeyInfo {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentAPIKeyInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.secretKey = try container.sdkDecodeIfPresent(.secretKey)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        name = try container.sdkDecodeIfPresent(.name)
+        secretKey = try container.sdkDecodeIfPresent(.secretKey)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deleted_at", sdkWireString(value))
         }
     }
@@ -110,10 +110,10 @@ public struct ApiAgentAPIKey: Codable, Sendable {
     }
 }
 
-extension ApiAgentAPIKey {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentAPIKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
     }
 }
 
@@ -198,26 +198,26 @@ public struct ApiAgentGuardrail: Codable, Sendable {
     }
 }
 
-extension ApiAgentGuardrail {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentGuardrail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.defaultResponse = try container.sdkDecodeIfPresent(.defaultResponse)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.guardrailUuid = try container.sdkDecodeIfPresent(.guardrailUuid)
-        self.isAttached = try container.sdkDecodeIfPresent(.isAttached)
-        self.isDefault = try container.sdkDecodeIfPresent(.isDefault)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        defaultResponse = try container.sdkDecodeIfPresent(.defaultResponse)
+        description = try container.sdkDecodeIfPresent(.description)
+        guardrailUuid = try container.sdkDecodeIfPresent(.guardrailUuid)
+        isAttached = try container.sdkDecodeIfPresent(.isAttached)
+        isDefault = try container.sdkDecodeIfPresent(.isDefault)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        name = try container.sdkDecodeIfPresent(.name)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        type = try container.sdkDecodeIfPresent(.type)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -306,25 +306,25 @@ public struct ApiAgentFunction: Codable, Sendable {
     }
 }
 
-extension ApiAgentFunction {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.faasName = try container.sdkDecodeIfPresent(.faasName)
-        self.faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
-        self.inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.url = try container.sdkDecodeIfPresent(.url)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        description = try container.sdkDecodeIfPresent(.description)
+        faasName = try container.sdkDecodeIfPresent(.faasName)
+        faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
+        inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
+        name = try container.sdkDecodeIfPresent(.name)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        url = try container.sdkDecodeIfPresent(.url)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -379,16 +379,16 @@ public struct ApiAgentLoggingConfig: Codable, Sendable {
     }
 }
 
-extension ApiAgentLoggingConfig {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentLoggingConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.galileoProjectId = try container.sdkDecodeIfPresent(.galileoProjectId)
-        self.galileoProjectName = try container.sdkDecodeIfPresent(.galileoProjectName)
-        self.insightsEnabled = try container.sdkDecodeIfPresent(.insightsEnabled)
-        self.insightsEnabledAt = try container.sdkDecodeIfPresent(.insightsEnabledAt)
-        self.logStreamId = try container.sdkDecodeIfPresent(.logStreamId)
-        self.logStreamName = try container.sdkDecodeIfPresent(.logStreamName)
-        if let value = self.insightsEnabledAt {
+        galileoProjectId = try container.sdkDecodeIfPresent(.galileoProjectId)
+        galileoProjectName = try container.sdkDecodeIfPresent(.galileoProjectName)
+        insightsEnabled = try container.sdkDecodeIfPresent(.insightsEnabled)
+        insightsEnabledAt = try container.sdkDecodeIfPresent(.insightsEnabledAt)
+        logStreamId = try container.sdkDecodeIfPresent(.logStreamId)
+        logStreamName = try container.sdkDecodeIfPresent(.logStreamName)
+        if let value = insightsEnabledAt {
             try sdkValidateDateTime("insights_enabled_at", sdkWireString(value))
         }
     }
@@ -523,31 +523,31 @@ public struct ApiAgentTemplate: Codable, Sendable {
     }
 }
 
-extension ApiAgentTemplate {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentTemplate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.guardrails = try container.sdkDecodeIfPresent(.guardrails)
-        self.instruction = try container.sdkDecodeIfPresent(.instruction)
-        self.k = try container.sdkDecodeIfPresent(.k)
-        self.knowledgeBases = try container.sdkDecodeIfPresent(.knowledgeBases)
-        self.longDescription = try container.sdkDecodeIfPresent(.longDescription)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.model = try container.sdkDecodeIfPresent(.model)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
-        self.summary = try container.sdkDecodeIfPresent(.summary)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.templateType = try container.sdkDecodeIfPresent(.templateType)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        guardrails = try container.sdkDecodeIfPresent(.guardrails)
+        instruction = try container.sdkDecodeIfPresent(.instruction)
+        k = try container.sdkDecodeIfPresent(.k)
+        knowledgeBases = try container.sdkDecodeIfPresent(.knowledgeBases)
+        longDescription = try container.sdkDecodeIfPresent(.longDescription)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        model = try container.sdkDecodeIfPresent(.model)
+        name = try container.sdkDecodeIfPresent(.name)
+        shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
+        summary = try container.sdkDecodeIfPresent(.summary)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        templateType = try container.sdkDecodeIfPresent(.templateType)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -572,11 +572,11 @@ public struct ApiAgentTemplateGuardrail: Codable, Sendable {
     }
 }
 
-extension ApiAgentTemplateGuardrail {
-    public init(from decoder: Decoder) throws {
+public extension ApiAgentTemplateGuardrail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.priority = try container.sdkDecodeIfPresent(.priority)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        priority = try container.sdkDecodeIfPresent(.priority)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }
 

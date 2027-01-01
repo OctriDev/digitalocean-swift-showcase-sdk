@@ -18,10 +18,10 @@ public struct VpcNatGatewayCreateEgresses: Codable, Sendable {
     }
 }
 
-extension VpcNatGatewayCreateEgresses {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayCreateEgresses {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.publicGateways = try container.sdkDecodeIfPresent(.publicGateways)
+        publicGateways = try container.sdkDecodeIfPresent(.publicGateways)
     }
 }
 
@@ -51,11 +51,11 @@ public struct VpcNatGatewayCreateEgressesPublicGatewaysItem: Codable, Sendable {
     }
 }
 
-extension VpcNatGatewayCreateEgressesPublicGatewaysItem {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayCreateEgressesPublicGatewaysItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
-        self.ipv4 = try container.sdkDecodeIfPresent(.ipv4)
+        ip = try container.sdkDecodeIfPresent(.ip)
+        ipv4 = try container.sdkDecodeIfPresent(.ipv4)
     }
 }
 
@@ -122,18 +122,18 @@ public struct VpcNatGatewayCreate: Codable, Sendable {
     }
 }
 
-extension VpcNatGatewayCreate {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.vpcs = try container.sdkDecodeRequired(.vpcs)
-        self.udpTimeoutSeconds = try container.sdkDecodeIfPresent(.udpTimeoutSeconds)
-        self.icmpTimeoutSeconds = try container.sdkDecodeIfPresent(.icmpTimeoutSeconds)
-        self.tcpTimeoutSeconds = try container.sdkDecodeIfPresent(.tcpTimeoutSeconds)
-        self.egresses = try container.sdkDecodeIfPresent(.egresses)
+        name = try container.sdkDecodeRequired(.name)
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeRequired(.region)
+        size = try container.sdkDecodeRequired(.size)
+        vpcs = try container.sdkDecodeRequired(.vpcs)
+        udpTimeoutSeconds = try container.sdkDecodeIfPresent(.udpTimeoutSeconds)
+        icmpTimeoutSeconds = try container.sdkDecodeIfPresent(.icmpTimeoutSeconds)
+        tcpTimeoutSeconds = try container.sdkDecodeIfPresent(.tcpTimeoutSeconds)
+        egresses = try container.sdkDecodeIfPresent(.egresses)
     }
 }
 
@@ -150,10 +150,10 @@ public struct VpcNatGatewayCreateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension VpcNatGatewayCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcNatGateway = try container.sdkDecodeIfPresent(.vpcNatGateway)
+        vpcNatGateway = try container.sdkDecodeIfPresent(.vpcNatGateway)
     }
 }
 
@@ -178,21 +178,21 @@ public struct VpcNatGatewayCreateVpcsItem: Codable, Sendable {
         self.vpcUuid = vpcUuid
         self.subnetUuid = subnetUuid
         self.defaultGateway = defaultGateway
-            try sdkValidateUuid("vpc_uuid", self.vpcUuid)
+        try sdkValidateUuid("vpc_uuid", self.vpcUuid)
         if let value = self.subnetUuid {
             try sdkValidateUuid("subnet_uuid", value)
         }
     }
 }
 
-extension VpcNatGatewayCreateVpcsItem {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGatewayCreateVpcsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.vpcUuid = try container.sdkDecodeRequired(.vpcUuid)
-        self.subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
-        self.defaultGateway = try container.sdkDecodeIfPresent(.defaultGateway)
-            try sdkValidateUuid("vpc_uuid", self.vpcUuid)
-        if let value = self.subnetUuid {
+        vpcUuid = try container.sdkDecodeRequired(.vpcUuid)
+        subnetUuid = try container.sdkDecodeIfPresent(.subnetUuid)
+        defaultGateway = try container.sdkDecodeIfPresent(.defaultGateway)
+        try sdkValidateUuid("vpc_uuid", vpcUuid)
+        if let value = subnetUuid {
             try sdkValidateUuid("subnet_uuid", value)
         }
     }

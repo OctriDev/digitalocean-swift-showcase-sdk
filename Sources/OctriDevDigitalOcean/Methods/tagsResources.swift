@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TagsMethods {
+public extension TagsMethods {
     /// Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json
     /// objects containing `resource_id` and `resource_type` attributes. Currently only tagging of Droplets, Databases,
     /// Images, Volumes, and Volume Snapshots is supported. `resource_type` is expected to be the string `droplet`,
@@ -22,7 +22,7 @@ extension TagsMethods {
     ///     attributes. This response will only include resources that you are
     ///     authorized to see. For example, to see Droplets, include the `droplet:read`
     ///     scope.
-    public static func tagsAssignResources(
+    static func tagsAssignResources(
         config: ClientConfig,
         tagId: String,
         resources: [TagsResourceResourcesItem],
@@ -46,7 +46,7 @@ extension TagsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -58,6 +58,6 @@ struct TagsAssignResourcesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encode(resources, forKey: SdkCodingKey("resources"))
     }
 }

@@ -21,7 +21,7 @@ public final class OrganizationsNamespace: Sendable {
         invitations: [TeamInvitation]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateTeamResponse {
-        return try await OrganizationsMethods.organizationsCreateTeam(
+        try await OrganizationsMethods.organizationsCreateTeam(
             config: config,
             name: name,
             invitations: invitations,
@@ -32,6 +32,6 @@ public final class OrganizationsNamespace: Sendable {
     /// To list all teams in an organization, send a GET request to `/v2/organizations/teams`. This endpoint must be
     /// called in an organization context.
     public func listTeams(requestOptions: RequestOptions? = nil) async throws -> ListTeams {
-        return try await OrganizationsMethods.organizationsListTeams(config: config, requestOptions: requestOptions)
+        try await OrganizationsMethods.organizationsListTeams(config: config, requestOptions: requestOptions)
     }
 }

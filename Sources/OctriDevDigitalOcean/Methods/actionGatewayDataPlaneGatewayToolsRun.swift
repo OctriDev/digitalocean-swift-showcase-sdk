@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayDataPlaneMethods {
+public extension ActionGatewayDataPlaneMethods {
     /// Runs 1 to 10 tool calls in parallel and returns one result per call, in request order. This is the REST form of
     /// the `action_invoke` MCP tool. Each call is checked against the session's tool selection and policy, uses the
     /// session actor's connections, and applies any output view bound to the tool in the session. A well-formed request
@@ -24,7 +24,7 @@ extension ActionGatewayDataPlaneMethods {
     ///   - tools: The tool calls to run in parallel.
     ///   - rationale: One sentence explaining why the tools are being called. Values
     ///     longer than 512 characters are truncated.
-    public static func gatewayToolsRun(
+    static func gatewayToolsRun(
         config: ClientConfig,
         xSessionId: String,
         tools: [ToolCall],
@@ -57,8 +57,9 @@ extension ActionGatewayDataPlaneMethods {
                 "413": ToolResultError.self,
                 "429": ToolResultError.self,
                 "500": ToolResultError.self,
-                "503": ToolResultError.self
-            ])
+                "503": ToolResultError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -69,7 +70,7 @@ struct GatewayToolsRunRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tools, forKey: SdkCodingKey("tools"))
-        try keyedContainer.encodeIfPresent(self.rationale, forKey: SdkCodingKey("rationale"))
+        try keyedContainer.encode(tools, forKey: SdkCodingKey("tools"))
+        try keyedContainer.encodeIfPresent(rationale, forKey: SdkCodingKey("rationale"))
     }
 }

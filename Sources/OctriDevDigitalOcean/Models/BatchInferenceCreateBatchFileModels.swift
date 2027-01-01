@@ -28,23 +28,23 @@ public struct BatchFileCreateResponse: Codable, Sendable, SdkResource {
         self.fileId = fileId
         self.uploadUrl = uploadUrl
         self.expiresAt = expiresAt
-            try sdkValidateUuid("file_id", self.fileId)
-            try sdkValidateUri("upload_url", self.uploadUrl)
+        try sdkValidateUuid("file_id", self.fileId)
+        try sdkValidateUri("upload_url", self.uploadUrl)
         if let value = self.expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
 }
 
-extension BatchFileCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension BatchFileCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileId = try container.sdkDecodeRequired(.fileId)
-        self.uploadUrl = try container.sdkDecodeRequired(.uploadUrl)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-            try sdkValidateUuid("file_id", self.fileId)
-            try sdkValidateUri("upload_url", self.uploadUrl)
-        if let value = self.expiresAt {
+        fileId = try container.sdkDecodeRequired(.fileId)
+        uploadUrl = try container.sdkDecodeRequired(.uploadUrl)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        try sdkValidateUuid("file_id", fileId)
+        try sdkValidateUri("upload_url", uploadUrl)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -63,16 +63,16 @@ public struct BatchFileCreateRequest: Codable, Sendable {
 
     public init(fileName: String) throws {
         self.fileName = fileName
-            try validateLength("file_name", self.fileName, min: 7, max: nil)
-            try sdkValidatePattern("file_name", self.fileName, #".+\.[Jj][Ss][Oo][Nn][Ll]$"#)
+        try validateLength("file_name", self.fileName, min: 7, max: nil)
+        try sdkValidatePattern("file_name", self.fileName, #".+\.[Jj][Ss][Oo][Nn][Ll]$"#)
     }
 }
 
-extension BatchFileCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension BatchFileCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fileName = try container.sdkDecodeRequired(.fileName)
-            try validateLength("file_name", self.fileName, min: 7, max: nil)
-            try sdkValidatePattern("file_name", self.fileName, #".+\.[Jj][Ss][Oo][Nn][Ll]$"#)
+        fileName = try container.sdkDecodeRequired(.fileName)
+        try validateLength("file_name", fileName, min: 7, max: nil)
+        try sdkValidatePattern("file_name", fileName, #".+\.[Jj][Ss][Oo][Nn][Ll]$"#)
     }
 }

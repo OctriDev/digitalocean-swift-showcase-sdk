@@ -9,7 +9,6 @@ public indirect enum FloatingIpCreate: Sendable {
 }
 
 extension FloatingIpCreate: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -37,8 +36,8 @@ extension FloatingIpCreate: Codable {
 
 extension FloatingIpCreate {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(FloatingIpCreateAssignToDroplet.self, as: Self.floatingIpCreateAssignToDroplet)
-        closest.offer(FloatingIpCreateReserveToRegion.self, as: Self.floatingIpCreateReserveToRegion)
+        closest.offer(FloatingIpCreateAssignToDroplet.self, as: floatingIpCreateAssignToDroplet)
+        closest.offer(FloatingIpCreateReserveToRegion.self, as: floatingIpCreateReserveToRegion)
     }
 }
 
@@ -60,7 +59,6 @@ public indirect enum FloatingIpDroplet: Sendable {
 }
 
 extension FloatingIpDroplet: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([String: JSONValue].self) {
@@ -102,12 +100,12 @@ public struct FloatingIpList: Codable, Sendable, SdkResource {
     }
 }
 
-extension FloatingIpList {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.floatingIps = try container.sdkDecodeIfPresent(.floatingIps)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        floatingIps = try container.sdkDecodeIfPresent(.floatingIps)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -150,20 +148,20 @@ public struct FloatingIpRegion: Codable, Sendable {
     }
 }
 
-extension FloatingIpRegion {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.slug = try container.sdkDecodeRequired(.slug)
-        self.features = try container.sdkDecodeRequired(.features)
-        self.available = try container.sdkDecodeRequired(.available)
-        self.sizes = try container.sdkDecodeRequired(.sizes)
+        name = try container.sdkDecodeRequired(.name)
+        slug = try container.sdkDecodeRequired(.slug)
+        features = try container.sdkDecodeRequired(.features)
+        available = try container.sdkDecodeRequired(.available)
+        sizes = try container.sdkDecodeRequired(.sizes)
         additionalProperties = try decoder.sdkAdditionalProperties(besides: CodingKeys.self)
     }
 }
 
-extension FloatingIpRegion {
-    public func encode(to encoder: Encoder) throws {
+public extension FloatingIpRegion {
+    func encode(to encoder: Encoder) throws {
         try encoder.sdkEncodeAdditionalProperties(additionalProperties)
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
@@ -190,11 +188,11 @@ public struct FloatingIpCreated: Codable, Sendable, SdkResource {
     }
 }
 
-extension FloatingIpCreated {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.floatingIp = try container.sdkDecodeIfPresent(.floatingIp)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        floatingIp = try container.sdkDecodeIfPresent(.floatingIp)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -211,10 +209,10 @@ public struct FloatingIpResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension FloatingIpResponse {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.floatingIp = try container.sdkDecodeIfPresent(.floatingIp)
+        floatingIp = try container.sdkDecodeIfPresent(.floatingIp)
     }
 }
 
@@ -233,11 +231,11 @@ public struct FloatingIpCreatedLinks: Codable, Sendable {
     }
 }
 
-extension FloatingIpCreatedLinks {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpCreatedLinks {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.droplets = try container.sdkDecodeIfPresent(.droplets)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
+        droplets = try container.sdkDecodeIfPresent(.droplets)
+        actions = try container.sdkDecodeIfPresent(.actions)
     }
 }
 
@@ -284,15 +282,15 @@ public struct FloatingIp: Codable, Sendable {
     }
 }
 
-extension FloatingIp {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.ip = try container.sdkDecodeIfPresent(.ip)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.droplet = try container.sdkDecodeIfPresent(.droplet)
-        self.locked = try container.sdkDecodeIfPresent(.locked)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        if let value = self.projectId {
+        ip = try container.sdkDecodeIfPresent(.ip)
+        region = try container.sdkDecodeIfPresent(.region)
+        droplet = try container.sdkDecodeIfPresent(.droplet)
+        locked = try container.sdkDecodeIfPresent(.locked)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        if let value = projectId {
             try sdkValidateUuid("project_id", value)
         }
     }
@@ -320,12 +318,12 @@ public struct FloatingIpCreateReserveToRegion: Codable, Sendable {
     }
 }
 
-extension FloatingIpCreateReserveToRegion {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpCreateReserveToRegion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        if let value = self.projectId {
+        region = try container.sdkDecodeRequired(.region)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        if let value = projectId {
             try sdkValidateUuid("project_id", value)
         }
     }
@@ -345,9 +343,9 @@ public struct FloatingIpCreateAssignToDroplet: Codable, Sendable {
     }
 }
 
-extension FloatingIpCreateAssignToDroplet {
-    public init(from decoder: Decoder) throws {
+public extension FloatingIpCreateAssignToDroplet {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
+        dropletId = try container.sdkDecodeRequired(.dropletId)
     }
 }

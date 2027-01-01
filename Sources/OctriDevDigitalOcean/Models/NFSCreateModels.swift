@@ -37,14 +37,14 @@ public struct NfsRequest: Codable, Sendable {
     }
 }
 
-extension NfsRequest {
-    public init(from decoder: Decoder) throws {
+public extension NfsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sizeGib = try container.sdkDecodeRequired(.sizeGib)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.vpcIds = try container.sdkDecodeRequired(.vpcIds)
-        self.performanceTier = try container.sdkDecodeIfPresent(.performanceTier)
+        name = try container.sdkDecodeRequired(.name)
+        sizeGib = try container.sdkDecodeRequired(.sizeGib)
+        region = try container.sdkDecodeRequired(.region)
+        vpcIds = try container.sdkDecodeRequired(.vpcIds)
+        performanceTier = try container.sdkDecodeIfPresent(.performanceTier)
     }
 }
 
@@ -61,9 +61,9 @@ public struct NfsCreateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension NfsCreateResponse {
-    public init(from decoder: Decoder) throws {
+public extension NfsCreateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.share = try container.sdkDecodeIfPresent(.share)
+        share = try container.sdkDecodeIfPresent(.share)
     }
 }

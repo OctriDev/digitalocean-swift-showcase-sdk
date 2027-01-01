@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
+public extension ServerlessInferenceMethods {
     /// Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and similar)
     /// or a JSON envelope with base64-encoded audio in `data[].b64_json`.
     ///
@@ -19,7 +19,7 @@ extension ServerlessInferenceMethods {
     ///     and `wav`. The API may return raw audio bytes or a JSON envelope with
     ///     base64-encoded audio.
     ///   - instructions: Optional style or delivery instructions for the synthesizer.
-    public static func inferenceCreateSpeech(
+    static func inferenceCreateSpeech(
         config: ClientConfig,
         model: String,
         input: String,
@@ -61,10 +61,10 @@ struct InferenceCreateSpeechRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encode(self.input, forKey: SdkCodingKey("input"))
-        try keyedContainer.encodeIfPresent(self.voice, forKey: SdkCodingKey("voice"))
-        try keyedContainer.encodeIfPresent(self.responseFormat, forKey: SdkCodingKey("response_format"))
-        try keyedContainer.encodeIfPresent(self.instructions, forKey: SdkCodingKey("instructions"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encode(input, forKey: SdkCodingKey("input"))
+        try keyedContainer.encodeIfPresent(voice, forKey: SdkCodingKey("voice"))
+        try keyedContainer.encodeIfPresent(responseFormat, forKey: SdkCodingKey("response_format"))
+        try keyedContainer.encodeIfPresent(instructions, forKey: SdkCodingKey("instructions"))
     }
 }

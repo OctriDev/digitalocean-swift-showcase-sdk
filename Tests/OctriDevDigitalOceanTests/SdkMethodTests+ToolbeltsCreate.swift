@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("toolbelts_create")
         let actual = try await client.actionGateway.toolbeltsCreate(
-                    name: "search-toolbelt",
-                    version: example.argument("version"),
-                    displayName: "Search Tools",
-                    description: "Tools for searching and fetching public web pages.",
-                    tools: ["exa_web_search", "exa_web_fetch"]
-                )
+            name: "search-toolbelt",
+            version: example.argument("version"),
+            displayName: "Search Tools",
+            description: "Tools for searching and fetching public web pages.",
+            tools: ["exa_web_search", "exa_web_fetch"]
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("toolbelts_create", "400")
         await example.expectError(400) {
-        try await client.actionGateway.toolbeltsCreate(
-                    name: "search-toolbelt",
-                    version: example.argument("version"),
-                    displayName: "Search Tools",
-                    description: "Tools for searching and fetching public web pages.",
-                    tools: ["exa_web_search", "exa_web_fetch"]
-                )
+            try await client.actionGateway.toolbeltsCreate(
+                name: "search-toolbelt",
+                version: example.argument("version"),
+                displayName: "Search Tools",
+                description: "Tools for searching and fetching public web pages.",
+                tools: ["exa_web_search", "exa_web_fetch"]
+            )
         }
     }
 }

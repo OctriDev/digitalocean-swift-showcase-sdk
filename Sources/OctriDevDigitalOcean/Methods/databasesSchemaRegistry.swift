@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list all schemas for a Kafka cluster, send a GET request to `/v2/databases/$DATABASE_ID/schema-registry`.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesListKafkaSchemas(
+    static func databasesListKafkaSchemas(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -24,7 +24,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/schema-registry"
+                "/schema-registry",
             ].joined(),
             config: config,
             decoder: .json,
@@ -35,7 +35,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -49,7 +49,7 @@ extension DatabasesMethods {
     ///   - subjectName: The name of the schema subject.
     ///   - schemaType: The type of the schema.
     ///   - schema: The schema definition in the specified format.
-    public static func databasesCreateKafkaSchema(
+    static func databasesCreateKafkaSchema(
         config: ClientConfig,
         databaseClusterUuid: String,
         subjectName: String,
@@ -70,7 +70,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/schema-registry"
+                "/schema-registry",
             ].joined(),
             config: config,
             body: requestBody,
@@ -82,7 +82,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -107,8 +107,8 @@ struct DatabasesCreateKafkaSchemaRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.subjectName, forKey: SdkCodingKey("subject_name"))
-        try keyedContainer.encode(self.schemaType, forKey: SdkCodingKey("schema_type"))
-        try keyedContainer.encode(self.schema, forKey: SdkCodingKey("schema"))
+        try keyedContainer.encode(subjectName, forKey: SdkCodingKey("subject_name"))
+        try keyedContainer.encode(schemaType, forKey: SdkCodingKey("schema_type"))
+        try keyedContainer.encode(schema, forKey: SdkCodingKey("schema"))
     }
 }

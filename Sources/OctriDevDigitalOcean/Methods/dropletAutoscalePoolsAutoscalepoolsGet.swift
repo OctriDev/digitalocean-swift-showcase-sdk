@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletAutoscalePoolsMethods {
+public extension DropletAutoscalePoolsMethods {
     /// To show information about an individual autoscale pool, send a GET request to
     /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`.
     ///
     /// - Parameters:
     ///   - autoscalePoolId: A unique identifier for an autoscale pool.
-    public static func autoscalepoolsGet(
+    static func autoscalepoolsGet(
         config: ClientConfig,
         autoscalePoolId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension DropletAutoscalePoolsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ extension DropletAutoscalePoolsMethods {
     ///   - config2: The scaling configuration for an autoscale pool, which is how the
     ///     pool scales up and down (either by resource utilization or static
     ///     configuration).
-    public static func autoscalepoolsUpdate(
+    static func autoscalepoolsUpdate(
         config: ClientConfig,
         autoscalePoolId: String,
         name: String,
@@ -78,7 +78,7 @@ extension DropletAutoscalePoolsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -92,8 +92,8 @@ struct AutoscalepoolsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encode(self.dropletTemplate, forKey: SdkCodingKey("droplet_template"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encode(dropletTemplate, forKey: SdkCodingKey("droplet_template"))
     }
 }

@@ -9,10 +9,10 @@ extension SdkMethodTests {
     func testHarnessGetSessionWorkspaceDownload() async throws {
         let client = try mockClient()
         let actual = try await client.harnessRuntime.harnessGetSessionWorkspaceDownload(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    path: "example",
-                    asArchive: true
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            path: "example",
+            asArchive: true
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -20,11 +20,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_get_session_workspace_download", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessGetSessionWorkspaceDownload(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    path: "example",
-                    asArchive: true
-                )
+            try await client.harnessRuntime.harnessGetSessionWorkspaceDownload(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                path: "example",
+                asArchive: true
+            )
         }
     }
 }

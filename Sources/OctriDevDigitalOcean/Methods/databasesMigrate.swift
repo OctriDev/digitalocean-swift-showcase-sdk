@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To migrate a database cluster to a new region, send a `PUT` request to `/v2/databases/$DATABASE_ID/migrate`. The
     /// body of the request must specify a `region` attribute. A successful request will receive a 202 Accepted status
     /// code with no body in response. Querying the database cluster will show that its `status` attribute will now be
@@ -17,7 +17,7 @@ extension DatabasesMethods {
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - region: A slug identifier for the region to which the database cluster
     ///     will be migrated.
-    public static func databasesUpdateRegion(
+    static func databasesUpdateRegion(
         config: ClientConfig,
         databaseClusterUuid: String,
         region: String,
@@ -40,7 +40,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -52,6 +52,6 @@ struct DatabasesUpdateRegionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
     }
 }

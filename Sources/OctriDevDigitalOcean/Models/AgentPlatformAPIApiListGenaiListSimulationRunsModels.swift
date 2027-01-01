@@ -45,14 +45,14 @@ public struct ApiListSimulationRunsOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListSimulationRunsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListSimulationRunsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
-        self.availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
-        self.availableStatuses = try container.sdkDecodeIfPresent(.availableStatuses)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.simulationRuns = try container.sdkDecodeIfPresent(.simulationRuns)
+        availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
+        availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
+        availableStatuses = try container.sdkDecodeIfPresent(.availableStatuses)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        simulationRuns = try container.sdkDecodeIfPresent(.simulationRuns)
     }
 }

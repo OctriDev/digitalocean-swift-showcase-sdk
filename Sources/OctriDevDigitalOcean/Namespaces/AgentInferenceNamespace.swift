@@ -18,7 +18,7 @@ public final class AgentInferenceNamespace: Sendable {
         options: AgentInferenceMethods.AgentInferenceCreateChatCompletionOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ChatCompletionResponse {
-        return try await AgentInferenceMethods.agentInferenceCreateChatCompletion(
+        try await AgentInferenceMethods.agentInferenceCreateChatCompletion(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -30,7 +30,7 @@ public final class AgentInferenceNamespace: Sendable {
         options: AgentInferenceMethods.AgentInferenceCreateChatCompletionStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ChatCompletionChunk, Swift.Error> {
-        return try await AgentInferenceMethods.agentInferenceCreateChatCompletionStream(
+        try await AgentInferenceMethods.agentInferenceCreateChatCompletionStream(
             config: config,
             options: options,
             requestOptions: requestOptions

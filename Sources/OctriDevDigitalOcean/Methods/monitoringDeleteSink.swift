@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
     ///
     /// - Parameters:
     ///   - sinkUuid: A unique identifier for a sink.
-    public static func monitoringDeleteSink(
+    static func monitoringDeleteSink(
         config: ClientConfig,
         sinkUuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

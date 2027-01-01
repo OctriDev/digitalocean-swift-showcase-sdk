@@ -29,9 +29,11 @@ public final class DigitalOcean: Sendable {
     public var actionGatewayDataPlane: ActionGatewayDataPlaneNamespace {
         ActionGatewayDataPlaneNamespace(config: config)
     }
+
     public var n1ClickApplications: Model1ClickApplicationsNamespace {
         Model1ClickApplicationsNamespace(config: config)
     }
+
     public var account: AccountNamespace { AccountNamespace(config: config) }
     public var sshKeys: SshKeysNamespace { SshKeysNamespace(config: config) }
     public var actions: ActionsNamespace { ActionsNamespace(config: config) }
@@ -86,9 +88,11 @@ public final class DigitalOcean: Sendable {
     public var vpcRoutesPublicPreview: VpcRoutesPublicPreviewNamespace {
         VpcRoutesPublicPreviewNamespace(config: config)
     }
+
     public var vpcSubnetsPublicPreview: VpcSubnetsPublicPreviewNamespace {
         VpcSubnetsPublicPreviewNamespace(config: config)
     }
+
     public var vpcPeerings: VpcPeeringsNamespace { VpcPeeringsNamespace(config: config) }
     public var vpcNatGateways: VpcNatGatewaysNamespace { VpcNatGatewaysNamespace(config: config) }
     public var uptime: UptimeNamespace { UptimeNamespace(config: config) }

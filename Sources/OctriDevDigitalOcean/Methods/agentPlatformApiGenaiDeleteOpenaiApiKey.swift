@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
     ///
     /// - Parameters:
     ///   - apiKeyUuid: API key ID
-    public static func genaiDeleteOpenaiApiKey(
+    static func genaiDeleteOpenaiApiKey(
         config: ClientConfig,
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension AgentPlatformApiMethods {
     ///   - uuid: Unique ID of OpenAI key
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAgentsByOpenaiKey(
+    static func genaiListAgentsByOpenaiKey(
         config: ClientConfig,
         uuid: String,
         page: Int? = nil,
@@ -67,8 +67,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

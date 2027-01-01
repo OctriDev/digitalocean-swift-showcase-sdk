@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// A toolbelt is a named set of tools, each pinned to a version, that your team can attach to sessions as
     /// `toolbelt:<name>@<version>`. The first version is 1 unless version is set. Returns 409 if an active toolbelt
     /// with the same name exists. The name of a deleted toolbelt can be reused; its versions start again from the
@@ -27,7 +27,7 @@ extension ActionGatewayMethods {
     ///     pinned to that version. Every tool must be an active catalog tool.
     ///     Duplicates are merged; at most 500 tools. Empty creates a toolbelt with no
     ///     tools.
-    public static func toolbeltsCreate(
+    static func toolbeltsCreate(
         config: ClientConfig,
         name: String,
         version: String? = nil,
@@ -38,19 +38,19 @@ extension ActionGatewayMethods {
     ) async throws -> ToolbeltResponse {
         try sdkValidatePattern("name", name, #"^[a-z][a-z0-9_-]{0,63}$"#)
 
-        if let version = version {
+        if let version {
             try sdkValidatePattern("version", version, #"^[0-9]+$"#)
         }
 
-        if let displayName = displayName {
+        if let displayName {
             try validateLength("display_name", displayName, max: 128)
         }
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 255)
         }
 
-        if let tools = tools {
+        if let tools {
             try validateItems("tools", tools, max: 500)
         }
 
@@ -76,7 +76,7 @@ extension ActionGatewayMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -92,10 +92,10 @@ struct ToolbeltsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.version, forKey: SdkCodingKey("version"))
-        try keyedContainer.encodeIfPresent(self.displayName, forKey: SdkCodingKey("display_name"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.tools, forKey: SdkCodingKey("tools"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(version, forKey: SdkCodingKey("version"))
+        try keyedContainer.encodeIfPresent(displayName, forKey: SdkCodingKey("display_name"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(tools, forKey: SdkCodingKey("tools"))
     }
 }

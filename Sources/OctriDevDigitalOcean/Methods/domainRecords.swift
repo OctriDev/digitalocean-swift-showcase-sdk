@@ -9,7 +9,7 @@ import Foundation
 
 public enum DomainRecordsMethods {}
 
-extension DomainRecordsMethods {
+public extension DomainRecordsMethods {
     /// To get a listing of all records configured for a domain, send a GET request to
     /// `/v2/domains/$DOMAIN_NAME/records`. The list of records returned can be filtered by using the `name` and `type`
     /// query parameters. For example, to only include A records for a domain, send a GET request to
@@ -25,7 +25,7 @@ extension DomainRecordsMethods {
     ///   - type: The type of the DNS record. For example: A, CNAME, TXT, ...
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func domainsListRecords(
+    static func domainsListRecords(
         config: ClientConfig,
         domainName: String,
         name: String? = nil,
@@ -34,11 +34,11 @@ extension DomainRecordsMethods {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDomainRecordsResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -60,8 +60,9 @@ extension DomainRecordsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -74,7 +75,7 @@ extension DomainRecordsMethods {
     ///
     /// - Parameters:
     ///   - domainName: The name of the domain itself.
-    public static func domainsCreateRecord(
+    static func domainsCreateRecord(
         config: ClientConfig,
         domainName: String,
         body: DomainsCreateRecordRequestBody? = nil,
@@ -84,7 +85,7 @@ extension DomainRecordsMethods {
             "POST",
             ["/v2/domains/", sdkPathParameter("domain_name", domainName), "/records"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .json,
             operationId: "domains_create_record",
             options: requestOptions,
@@ -93,7 +94,7 @@ extension DomainRecordsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

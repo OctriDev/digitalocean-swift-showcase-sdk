@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the row even after the
     /// trigger is soft-deleted.
     ///
     /// - Parameters:
     ///   - sessionId: The session UUID.
-    public static func harnessGetTriggerBySession(
+    static func harnessGetTriggerBySession(
         config: ClientConfig,
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

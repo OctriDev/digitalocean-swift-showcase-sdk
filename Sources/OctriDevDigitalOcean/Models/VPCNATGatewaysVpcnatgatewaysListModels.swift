@@ -22,12 +22,12 @@ public struct VpcNatGateways: Codable, Sendable, SdkResource {
     }
 }
 
-extension VpcNatGateways {
-    public init(from decoder: Decoder) throws {
+public extension VpcNatGateways {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.vpcNatGateways = try container.sdkDecodeIfPresent(.vpcNatGateways)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        vpcNatGateways = try container.sdkDecodeIfPresent(.vpcNatGateways)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

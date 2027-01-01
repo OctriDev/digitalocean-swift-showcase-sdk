@@ -21,7 +21,7 @@ public final class RegionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllRegions {
-        return try await RegionsMethods.regionsList(
+        try await RegionsMethods.regionsList(
             config: config,
             perPage: perPage,
             page: page,

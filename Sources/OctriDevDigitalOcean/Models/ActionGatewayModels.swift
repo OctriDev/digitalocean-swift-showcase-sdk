@@ -57,16 +57,16 @@ public struct Toolkit: Codable, Sendable {
     }
 }
 
-extension Toolkit {
-    public init(from decoder: Decoder) throws {
+public extension Toolkit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.categories = try container.sdkDecodeIfPresent(.categories)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.providerKind = try container.sdkDecodeIfPresent(.providerKind)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        categories = try container.sdkDecodeIfPresent(.categories)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        providerKind = try container.sdkDecodeIfPresent(.providerKind)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -87,10 +87,10 @@ public struct DeleteConnectionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeleteConnectionResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteConnectionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connection = try container.sdkDecodeIfPresent(.connection)
+        connection = try container.sdkDecodeIfPresent(.connection)
     }
 }
 
@@ -119,12 +119,12 @@ public struct CreateSessionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateSessionResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateSessionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.session = try container.sdkDecodeIfPresent(.session)
-        self.mcpUrl = try container.sdkDecodeIfPresent(.mcpUrl)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
+        session = try container.sdkDecodeIfPresent(.session)
+        mcpUrl = try container.sdkDecodeIfPresent(.mcpUrl)
+        tools = try container.sdkDecodeIfPresent(.tools)
     }
 }
 
@@ -153,12 +153,12 @@ public struct Pagination: Codable, Sendable {
     }
 }
 
-extension Pagination {
-    public init(from decoder: Decoder) throws {
+public extension Pagination {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.page = try container.sdkDecodeIfPresent(.page)
-        self.perPage = try container.sdkDecodeIfPresent(.perPage)
-        self.total = try container.sdkDecodeIfPresent(.total)
+        page = try container.sdkDecodeIfPresent(.page)
+        perPage = try container.sdkDecodeIfPresent(.perPage)
+        total = try container.sdkDecodeIfPresent(.total)
     }
 }
 
@@ -173,15 +173,15 @@ public struct SetActorLimits: Codable, Sendable {
 
     public init(overrides: [LimitOverride]) throws {
         self.overrides = overrides
-            try validateItems("overrides", self.overrides, min: 1, max: nil)
+        try validateItems("overrides", self.overrides, min: 1, max: nil)
     }
 }
 
-extension SetActorLimits {
-    public init(from decoder: Decoder) throws {
+public extension SetActorLimits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.overrides = try container.sdkDecodeRequired(.overrides)
-            try validateItems("overrides", self.overrides, min: 1, max: nil)
+        overrides = try container.sdkDecodeRequired(.overrides)
+        try validateItems("overrides", overrides, min: 1, max: nil)
     }
 }
 
@@ -297,37 +297,37 @@ public struct UserConnectionsItem: Codable, Sendable {
     }
 }
 
-extension UserConnectionsItem {
-    public init(from decoder: Decoder) throws {
+public extension UserConnectionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.providerDisplayName = try container.sdkDecodeIfPresent(.providerDisplayName)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.scopes = try container.sdkDecodeIfPresent(.scopes)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.grantedAt = try container.sdkDecodeIfPresent(.grantedAt)
-        self.revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.connectionParameters = try container.sdkDecodeIfPresent(.connectionParameters)
-        self.credentialKind = try container.sdkDecodeIfPresent(.credentialKind)
-        self.credentialId = try container.sdkDecodeIfPresent(.credentialId)
-        self.network = try container.sdkDecodeIfPresent(.network)
-        self.owningUserId = try container.sdkDecodeIfPresent(.owningUserId)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        providerDisplayName = try container.sdkDecodeIfPresent(.providerDisplayName)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        scopes = try container.sdkDecodeIfPresent(.scopes)
+        status = try container.sdkDecodeIfPresent(.status)
+        grantedAt = try container.sdkDecodeIfPresent(.grantedAt)
+        revokedAt = try container.sdkDecodeIfPresent(.revokedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        connectionParameters = try container.sdkDecodeIfPresent(.connectionParameters)
+        credentialKind = try container.sdkDecodeIfPresent(.credentialKind)
+        credentialId = try container.sdkDecodeIfPresent(.credentialId)
+        network = try container.sdkDecodeIfPresent(.network)
+        owningUserId = try container.sdkDecodeIfPresent(.owningUserId)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
-        if let value = self.grantedAt {
+        if let value = grantedAt {
             try sdkValidateDateTime("granted_at", sdkWireString(value))
         }
-        if let value = self.revokedAt {
+        if let value = revokedAt {
             try sdkValidateDateTime("revoked_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -368,17 +368,17 @@ public struct UserSessionsItem: Codable, Sendable {
     }
 }
 
-extension UserSessionsItem {
-    public init(from decoder: Decoder) throws {
+public extension UserSessionsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionUrn = try container.sdkDecodeIfPresent(.sessionUrn)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.createdAt {
+        sessionUrn = try container.sdkDecodeIfPresent(.sessionUrn)
+        name = try container.sdkDecodeIfPresent(.name)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -396,15 +396,15 @@ public struct ClearActorLimits: Codable, Sendable {
 
     public init(categories: [LimitCategory]) throws {
         self.categories = categories
-            try validateItems("categories", self.categories, min: 1, max: nil)
+        try validateItems("categories", self.categories, min: 1, max: nil)
     }
 }
 
-extension ClearActorLimits {
-    public init(from decoder: Decoder) throws {
+public extension ClearActorLimits {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.categories = try container.sdkDecodeRequired(.categories)
-            try validateItems("categories", self.categories, min: 1, max: nil)
+        categories = try container.sdkDecodeRequired(.categories)
+        try validateItems("categories", categories, min: 1, max: nil)
     }
 }
 
@@ -442,13 +442,13 @@ public struct ResyncMcpServerResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ResyncMcpServerResponse {
-    public init(from decoder: Decoder) throws {
+public extension ResyncMcpServerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mcpServer = try container.sdkDecodeIfPresent(.mcpServer)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.pending = try container.sdkDecodeIfPresent(.pending)
-        self.authorization = try container.sdkDecodeIfPresent(.authorization)
+        mcpServer = try container.sdkDecodeIfPresent(.mcpServer)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        pending = try container.sdkDecodeIfPresent(.pending)
+        authorization = try container.sdkDecodeIfPresent(.authorization)
     }
 }
 
@@ -475,12 +475,12 @@ public struct User: Codable, Sendable {
     }
 }
 
-extension User {
-    public init(from decoder: Decoder) throws {
+public extension User {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.sessions = try container.sdkDecodeIfPresent(.sessions)
-        self.connections = try container.sdkDecodeIfPresent(.connections)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        sessions = try container.sdkDecodeIfPresent(.sessions)
+        connections = try container.sdkDecodeIfPresent(.connections)
     }
 }
 

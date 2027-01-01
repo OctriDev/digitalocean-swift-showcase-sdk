@@ -16,10 +16,10 @@ public struct GetFirewallResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetFirewallResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetFirewallResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.firewall = try container.sdkDecodeIfPresent(.firewall)
+        firewall = try container.sdkDecodeIfPresent(.firewall)
     }
 }
 
@@ -42,12 +42,12 @@ public struct ListFirewallsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListFirewallsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListFirewallsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.firewalls = try container.sdkDecodeIfPresent(.firewalls)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        firewalls = try container.sdkDecodeIfPresent(.firewalls)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -100,22 +100,22 @@ public struct FirewallRequest: Codable, Sendable {
     }
 }
 
-extension FirewallRequest {
-    public init(from decoder: Decoder) throws {
+public extension FirewallRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
-        self.outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        inboundRules = try container.sdkDecodeIfPresent(.inboundRules)
+        outboundRules = try container.sdkDecodeIfPresent(.outboundRules)
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9][a-zA-Z0-9\.-]+$"#)
         }
     }
 }
 
-extension FirewallRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension FirewallRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(dropletIds, forKey: .dropletIds)
@@ -139,10 +139,10 @@ public struct CreateFirewallResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension CreateFirewallResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateFirewallResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.firewall = try container.sdkDecodeIfPresent(.firewall)
+        firewall = try container.sdkDecodeIfPresent(.firewall)
     }
 }
 
@@ -159,9 +159,9 @@ public struct PutFirewallResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension PutFirewallResponse {
-    public init(from decoder: Decoder) throws {
+public extension PutFirewallResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.firewall = try container.sdkDecodeIfPresent(.firewall)
+        firewall = try container.sdkDecodeIfPresent(.firewall)
     }
 }

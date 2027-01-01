@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
     ///
     /// - Parameters:
     ///   - alertUuid: A unique identifier for an alert policy.
-    public static func monitoringGetAlertPolicy(
+    static func monitoringGetAlertPolicy(
         config: ClientConfig,
         alertUuid: String,
         requestOptions: RequestOptions? = nil
@@ -29,13 +29,13 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
-    public struct MonitoringUpdateAlertPolicyOptions: Codable, Sendable {
+    struct MonitoringUpdateAlertPolicyOptions: Codable, Sendable {
         public var alertUuid: String
         public var alerts: Alerts
         public var compare: AlertPolicyRequestCompare
@@ -80,7 +80,7 @@ extension MonitoringMethods {
     ///
     /// - Parameters:
     ///   - alertUuid: A unique identifier for an alert policy.
-    public static func monitoringUpdateAlertPolicy(
+    static func monitoringUpdateAlertPolicy(
         config: ClientConfig,
         options: MonitoringUpdateAlertPolicyOptions,
         requestOptions: RequestOptions? = nil
@@ -100,7 +100,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -120,26 +120,26 @@ struct MonitoringUpdateAlertPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.alerts, forKey: SdkCodingKey("alerts"))
-        try keyedContainer.encode(self.compare, forKey: SdkCodingKey("compare"))
-        try keyedContainer.encode(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encode(self.entities, forKey: SdkCodingKey("entities"))
-        try keyedContainer.encode(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.value, forKey: SdkCodingKey("value"))
-        try keyedContainer.encode(self.window, forKey: SdkCodingKey("window"))
+        try keyedContainer.encode(alerts, forKey: SdkCodingKey("alerts"))
+        try keyedContainer.encode(compare, forKey: SdkCodingKey("compare"))
+        try keyedContainer.encode(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encode(entities, forKey: SdkCodingKey("entities"))
+        try keyedContainer.encode(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encode(window, forKey: SdkCodingKey("window"))
     }
 
     init(options: MonitoringMethods.MonitoringUpdateAlertPolicyOptions) {
-        self.alerts = options.alerts
-        self.compare = options.compare
-        self.description = options.description
-        self.enabled = options.enabled
-        self.entities = options.entities
-        self.tags = options.tags
-        self.type = options.type
-        self.value = options.value
-        self.window = options.window
+        alerts = options.alerts
+        compare = options.compare
+        description = options.description
+        enabled = options.enabled
+        entities = options.entities
+        tags = options.tags
+        type = options.type
+        value = options.value
+        window = options.window
     }
 }

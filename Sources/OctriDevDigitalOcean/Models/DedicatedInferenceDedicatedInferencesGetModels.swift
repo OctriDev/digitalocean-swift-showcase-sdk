@@ -17,9 +17,9 @@ public struct DedicatedInferenceResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DedicatedInferenceResponse {
-    public init(from decoder: Decoder) throws {
+public extension DedicatedInferenceResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dedicatedInference = try container.sdkDecodeIfPresent(.dedicatedInference)
+        dedicatedInference = try container.sdkDecodeIfPresent(.dedicatedInference)
     }
 }

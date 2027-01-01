@@ -16,7 +16,7 @@ public final class ImageActionsNamespace: Sendable {
     /// To retrieve all actions that have been executed on an image, send a GET request to
     /// `/v2/images/$IMAGE_ID/actions`.
     public func list(imageId: Int, requestOptions: RequestOptions? = nil) async throws -> GetImageActionsResponse {
-        return try await ImageActionsMethods.imageActionsList(
+        try await ImageActionsMethods.imageActionsList(
             config: config,
             imageId: imageId,
             requestOptions: requestOptions
@@ -37,7 +37,7 @@ public final class ImageActionsNamespace: Sendable {
         body: ImageActionsPostRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Action {
-        return try await ImageActionsMethods.imageActionsPost(
+        try await ImageActionsMethods.imageActionsPost(
             config: config,
             imageId: imageId,
             body: body,
@@ -48,7 +48,7 @@ public final class ImageActionsNamespace: Sendable {
     /// To retrieve the status of an image action, send a GET request to
     /// `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
     public func get(imageId: Int, actionId: Int, requestOptions: RequestOptions? = nil) async throws -> Action {
-        return try await ImageActionsMethods.imageActionsGet(
+        try await ImageActionsMethods.imageActionsGet(
             config: config,
             imageId: imageId,
             actionId: actionId,

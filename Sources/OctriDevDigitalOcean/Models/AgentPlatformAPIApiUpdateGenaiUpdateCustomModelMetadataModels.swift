@@ -18,10 +18,10 @@ public struct ApiUpdateCustomModelMetadataOutputPublic: Codable, Sendable, SdkRe
     }
 }
 
-extension ApiUpdateCustomModelMetadataOutputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateCustomModelMetadataOutputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.model = try container.sdkDecodeIfPresent(.model)
+        model = try container.sdkDecodeIfPresent(.model)
     }
 }
 
@@ -81,16 +81,16 @@ public struct ApiUpdateCustomModelMetadataInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiUpdateCustomModelMetadataInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateCustomModelMetadataInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.inputModalities = try container.sdkDecodeIfPresent(.inputModalities)
-        self.license = try container.sdkDecodeIfPresent(.license)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        inputModalities = try container.sdkDecodeIfPresent(.inputModalities)
+        license = try container.sdkDecodeIfPresent(.license)
+        name = try container.sdkDecodeIfPresent(.name)
+        outputModalities = try container.sdkDecodeIfPresent(.outputModalities)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }

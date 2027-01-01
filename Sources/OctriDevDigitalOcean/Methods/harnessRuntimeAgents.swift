@@ -9,7 +9,7 @@ import Foundation
 
 public enum HarnessRuntimeMethods {}
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Returns lightweight team-scoped config metadata without loading or returning environment-spec JSON. Soft-deleted
     /// configs are excluded.
     ///
@@ -20,18 +20,18 @@ extension HarnessRuntimeMethods {
     ///   - search: Optional case-insensitive substring filter on config name
     ///     (contains). Empty or omitted returns the unfiltered page. At most 64
     ///     characters.
-    public static func harnessListConfigs(
+    static func harnessListConfigs(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAgentConfigsResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 200)
         }
 
-        if let search = search {
+        if let search {
             try validateLength("search", search, max: 64)
         }
 
@@ -52,8 +52,9 @@ extension HarnessRuntimeMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -67,7 +68,7 @@ extension HarnessRuntimeMethods {
     ///   - search: Optional case-insensitive substring filter on config name
     ///     (contains). Empty or omitted returns the unfiltered page. At most 64
     ///     characters.
-    public static func harnessListConfigsPaginated(
+    static func harnessListConfigsPaginated(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -85,20 +86,20 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListConfigsPage: Sendable {
+    struct HarnessListConfigsPage: Sendable {
         public let data: ListAgentConfigsResponse
         public let items: [AgentConfigSummary]
         public let hasMore: Bool
     }
 
-    public static func harnessListConfigsPages(
+    static func harnessListConfigsPages(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HarnessListConfigsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await harnessListConfigs(
@@ -109,11 +110,17 @@ extension HarnessRuntimeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.configs ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(HarnessListConfigsPage(data: pageResponse, items: pageItems, hasMore: hasMore))
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

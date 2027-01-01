@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_list_trigger_executions")
         let actual = try await client.harnessRuntime.harnessListTriggerExecutions(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
-                    pageSize: 50,
-                    pageToken: "",
-                    status: example.argument("status")
-                )
+            triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
+            pageSize: 50,
+            pageToken: "",
+            status: example.argument("status")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_list_trigger_executions", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessListTriggerExecutions(
-                    triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
-                    pageSize: 50,
-                    pageToken: "",
-                    status: example.argument("status")
-                )
+            try await client.harnessRuntime.harnessListTriggerExecutions(
+                triggerId: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d",
+                pageSize: 50,
+                pageToken: "",
+                status: example.argument("status")
+            )
         }
     }
 }

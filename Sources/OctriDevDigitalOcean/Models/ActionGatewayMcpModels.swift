@@ -49,15 +49,15 @@ public struct McpServerTool: Codable, Sendable {
     }
 }
 
-extension McpServerTool {
-    public init(from decoder: Decoder) throws {
+public extension McpServerTool {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.quarantined = try container.sdkDecodeIfPresent(.quarantined)
-        self.quarantineReason = try container.sdkDecodeIfPresent(.quarantineReason)
+        name = try container.sdkDecodeIfPresent(.name)
+        toolSlug = try container.sdkDecodeIfPresent(.toolSlug)
+        description = try container.sdkDecodeIfPresent(.description)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        quarantined = try container.sdkDecodeIfPresent(.quarantined)
+        quarantineReason = try container.sdkDecodeIfPresent(.quarantineReason)
     }
 }
 
@@ -79,11 +79,11 @@ public struct McpServerUpdate: Codable, Sendable {
     }
 }
 
-extension McpServerUpdate {
-    public init(from decoder: Decoder) throws {
+public extension McpServerUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        if let value = self.description {
+        description = try container.sdkDecodeIfPresent(.description)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
@@ -180,31 +180,31 @@ public struct McpServerCreateRequest: Codable, Sendable {
         self.oauthTokenUrl = oauthTokenUrl
         self.oauthScopes = oauthScopes
         self.oauthAuthorizationTtlSeconds = oauthAuthorizationTtlSeconds
-            try sdkValidatePattern("serverRef", self.serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
+        try sdkValidatePattern("serverRef", self.serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
 }
 
-extension McpServerCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension McpServerCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serverRef = try container.sdkDecodeRequired(.serverRef)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
-        self.transport = try container.sdkDecodeIfPresent(.transport)
-        self.credentialRefSource = try container.sdkDecodeIfPresent(.credentialRefSource)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.credentialRef = try container.sdkDecodeIfPresent(.credentialRef)
-        self.apiKey = try container.sdkDecodeIfPresent(.apiKey)
-        self.oauthClientId = try container.sdkDecodeIfPresent(.oauthClientId)
-        self.oauthClientSecret = try container.sdkDecodeIfPresent(.oauthClientSecret)
-        self.oauthAuthorizeUrl = try container.sdkDecodeIfPresent(.oauthAuthorizeUrl)
-        self.oauthTokenUrl = try container.sdkDecodeIfPresent(.oauthTokenUrl)
-        self.oauthScopes = try container.sdkDecodeIfPresent(.oauthScopes)
-        self.oauthAuthorizationTtlSeconds = try container.sdkDecodeIfPresent(.oauthAuthorizationTtlSeconds)
-            try sdkValidatePattern("serverRef", self.serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
-        if let value = self.description {
+        serverRef = try container.sdkDecodeRequired(.serverRef)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
+        transport = try container.sdkDecodeIfPresent(.transport)
+        credentialRefSource = try container.sdkDecodeIfPresent(.credentialRefSource)
+        description = try container.sdkDecodeIfPresent(.description)
+        credentialRef = try container.sdkDecodeIfPresent(.credentialRef)
+        apiKey = try container.sdkDecodeIfPresent(.apiKey)
+        oauthClientId = try container.sdkDecodeIfPresent(.oauthClientId)
+        oauthClientSecret = try container.sdkDecodeIfPresent(.oauthClientSecret)
+        oauthAuthorizeUrl = try container.sdkDecodeIfPresent(.oauthAuthorizeUrl)
+        oauthTokenUrl = try container.sdkDecodeIfPresent(.oauthTokenUrl)
+        oauthScopes = try container.sdkDecodeIfPresent(.oauthScopes)
+        oauthAuthorizationTtlSeconds = try container.sdkDecodeIfPresent(.oauthAuthorizationTtlSeconds)
+        try sdkValidatePattern("serverRef", serverRef, #"^[a-z][a-z0-9-]{0,63}$"#)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
@@ -324,26 +324,26 @@ public struct McpServer: Codable, Sendable {
     }
 }
 
-extension McpServer {
-    public init(from decoder: Decoder) throws {
+public extension McpServer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.serverRef = try container.sdkDecodeIfPresent(.serverRef)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.transport = try container.sdkDecodeIfPresent(.transport)
-        self.credentialRefSource = try container.sdkDecodeIfPresent(.credentialRefSource)
-        self.credentialRef = try container.sdkDecodeIfPresent(.credentialRef)
-        self.syncStatus = try container.sdkDecodeIfPresent(.syncStatus)
-        self.syncError = try container.sdkDecodeIfPresent(.syncError)
-        self.lastSyncedAt = try container.sdkDecodeIfPresent(.lastSyncedAt)
-        self.protocolVersion = try container.sdkDecodeIfPresent(.protocolVersion)
-        self.toolCount = try container.sdkDecodeIfPresent(.toolCount)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.oauthAuthorizeUrl = try container.sdkDecodeIfPresent(.oauthAuthorizeUrl)
-        self.oauthScopes = try container.sdkDecodeIfPresent(.oauthScopes)
-        self.oauthAuthorizationTtlSeconds = try container.sdkDecodeIfPresent(.oauthAuthorizationTtlSeconds)
-        if let value = self.description {
+        serverRef = try container.sdkDecodeIfPresent(.serverRef)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        transport = try container.sdkDecodeIfPresent(.transport)
+        credentialRefSource = try container.sdkDecodeIfPresent(.credentialRefSource)
+        credentialRef = try container.sdkDecodeIfPresent(.credentialRef)
+        syncStatus = try container.sdkDecodeIfPresent(.syncStatus)
+        syncError = try container.sdkDecodeIfPresent(.syncError)
+        lastSyncedAt = try container.sdkDecodeIfPresent(.lastSyncedAt)
+        protocolVersion = try container.sdkDecodeIfPresent(.protocolVersion)
+        toolCount = try container.sdkDecodeIfPresent(.toolCount)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        description = try container.sdkDecodeIfPresent(.description)
+        oauthAuthorizeUrl = try container.sdkDecodeIfPresent(.oauthAuthorizeUrl)
+        oauthScopes = try container.sdkDecodeIfPresent(.oauthScopes)
+        oauthAuthorizationTtlSeconds = try container.sdkDecodeIfPresent(.oauthAuthorizationTtlSeconds)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 1024)
         }
     }
@@ -364,10 +364,10 @@ public struct McpServerResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension McpServerResponse {
-    public init(from decoder: Decoder) throws {
+public extension McpServerResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mcpServer = try container.sdkDecodeIfPresent(.mcpServer)
+        mcpServer = try container.sdkDecodeIfPresent(.mcpServer)
     }
 }
 
@@ -392,11 +392,11 @@ public struct McpServerToolsUpdate: Codable, Sendable {
     }
 }
 
-extension McpServerToolsUpdate {
-    public init(from decoder: Decoder) throws {
+public extension McpServerToolsUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabledToolSlugs = try container.sdkDecodeRequired(.enabledToolSlugs)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        enabledToolSlugs = try container.sdkDecodeRequired(.enabledToolSlugs)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 
@@ -416,10 +416,10 @@ public struct McpServerResync: Codable, Sendable {
     }
 }
 
-extension McpServerResync {
-    public init(from decoder: Decoder) throws {
+public extension McpServerResync {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
+        userId = try container.sdkDecodeIfPresent(.userId)
     }
 }
 

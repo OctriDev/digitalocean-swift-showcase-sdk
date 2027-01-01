@@ -9,40 +9,45 @@ import Foundation
 
 public enum VpcsMethods {}
 
-extension VpcsMethods {
+public extension VpcsMethods {
     /// To list all of the VPCs on your account, send a GET request to `/v2/vpcs`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func vpcsList(
+    static func vpcsList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcs {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        let responseEnvelope: SdkResponse<AllVpcs> = try await sdkRequest("GET", "/v2/vpcs", config: config, query: [
-            SdkQueryParameter("per_page", value: perPage),
-            SdkQueryParameter("page", value: page),
-        ],
-        decoder: .json,
-        operationId: "vpcs_list",
-        options: requestOptions,
-        errors: [
-            "401": ApiError.self,
-            "404": ApiError.self,
-            "429": ApiError.self,
-            "500": ApiError.self,
-            "default": ApiError.self
-        ])
+        let responseEnvelope: SdkResponse<AllVpcs> = try await sdkRequest(
+            "GET",
+            "/v2/vpcs",
+            config: config,
+            query: [
+                SdkQueryParameter("per_page", value: perPage),
+                SdkQueryParameter("page", value: page),
+            ],
+            decoder: .json,
+            operationId: "vpcs_list",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -63,7 +68,7 @@ extension VpcsMethods {
     ///     `/28` nor larger than `/16`. If no IP range is specified, a `/20` network
     ///     range is generated that won't conflict with other VPC networks in your
     ///     account.
-    public static func vpcsCreate(
+    static func vpcsCreate(
         config: ClientConfig,
         name: String,
         region: String,
@@ -73,7 +78,7 @@ extension VpcsMethods {
     ) async throws -> ExistingVpc {
         try sdkValidatePattern("name", name, #"^[a-zA-Z0-9\-\.]+$"#)
 
-        if let description = description {
+        if let description {
             try validateLength("description", description, max: 255)
         }
 
@@ -101,9 +106,9 @@ struct VpcsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.ipRange, forKey: SdkCodingKey("ip_range"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(ipRange, forKey: SdkCodingKey("ip_range"))
     }
 }

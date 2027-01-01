@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayDataPlaneMethods {
+public extension ActionGatewayDataPlaneMethods {
     /// Approves or denies a tool call that is waiting for approval, identifying the session with the `X-Session-Id`
     /// header. It behaves the same as `POST /approvals/session/{session_id}/{approval_id}`, which is the path returned
     /// in a result's `_meta.decide`.
@@ -19,7 +19,7 @@ extension ActionGatewayDataPlaneMethods {
     ///     `sessionUrn` and `mcpUrl`. The session must belong to the authenticated user
     ///     and team.
     ///   - decision: Whether to let the pending call run.
-    public static func gatewayApprovalsUpdate(
+    static func gatewayApprovalsUpdate(
         config: ClientConfig,
         approvalId: String,
         xSessionId: String,
@@ -52,8 +52,9 @@ extension ActionGatewayDataPlaneMethods {
                 "412": ToolResultError.self,
                 "429": ToolResultError.self,
                 "500": ToolResultError.self,
-                "503": ToolResultError.self
-            ])
+                "503": ToolResultError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -63,6 +64,6 @@ struct GatewayApprovalsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.decision, forKey: SdkCodingKey("decision"))
+        try keyedContainer.encode(decision, forKey: SdkCodingKey("decision"))
     }
 }

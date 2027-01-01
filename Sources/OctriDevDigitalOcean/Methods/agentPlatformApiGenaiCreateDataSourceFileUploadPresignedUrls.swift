@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To create presigned URLs for knowledge base data source file upload, send a POST request to
     /// `/v2/gen-ai/knowledge_bases/data_sources/file_upload_presigned_urls`.
     ///
     /// - Parameters:
     ///   - files: A list of files to generate presigned URLs for.
-    public static func genaiCreateDataSourceFileUploadPresignedUrls(
+    static func genaiCreateDataSourceFileUploadPresignedUrls(
         config: ClientConfig,
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -46,7 +46,7 @@ extension AgentPlatformApiMethods {
     ///   - knowledgeBaseUuid: Knowledge base id
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListKnowledgeBaseDataSources(
+    static func genaiListKnowledgeBaseDataSources(
         config: ClientConfig,
         knowledgeBaseUuid: String,
         page: Int? = nil,
@@ -58,7 +58,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/knowledge_bases/",
                 sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
-                "/data_sources"
+                "/data_sources",
             ].joined(),
             config: config,
             query: [
@@ -73,8 +73,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -84,6 +85,6 @@ struct GenaiCreateDataSourceFileUploadPresignedUrlsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
     }
 }

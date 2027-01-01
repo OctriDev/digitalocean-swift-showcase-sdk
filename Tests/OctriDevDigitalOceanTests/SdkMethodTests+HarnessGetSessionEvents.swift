@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_get_session_events")
         var events = try await client.harnessRuntime.harnessGetSessionEvents(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-                    replayOnly: false,
-                    replayFrom: "",
-                    cursor: "",
-                    deviceId: "",
-                    lastEventId: "01K9YQ0R2M4A7X",
-                    xDeviceUuid: "d1e2f3a4-b5c6-7890-abcd-ef1234567890"
-                ).makeAsyncIterator()
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+            replayOnly: false,
+            replayFrom: "",
+            cursor: "",
+            deviceId: "",
+            lastEventId: "01K9YQ0R2M4A7X",
+            xDeviceUuid: "d1e2f3a4-b5c6-7890-abcd-ef1234567890"
+        ).makeAsyncIterator()
         let event = try await events.next()
         let actual = try XCTUnwrap(event, "the stream had no events")
         try example.expect(actual)

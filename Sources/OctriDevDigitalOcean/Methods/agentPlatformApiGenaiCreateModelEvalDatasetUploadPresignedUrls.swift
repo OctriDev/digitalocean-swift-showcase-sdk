@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To create presigned URLs for model evaluation dataset file upload, send a POST request to
     /// `/v2/genai/model_evaluation/datasets/file_upload_presigned_urls`.
     ///
     /// - Parameters:
     ///   - files: A list of files to generate presigned URLs for.
-    public static func genaiCreateModelEvalDatasetUploadPresignedUrls(
+    static func genaiCreateModelEvalDatasetUploadPresignedUrls(
         config: ClientConfig,
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
@@ -33,14 +33,14 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
     /// To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
-    public static func genaiListModelEvaluationMetrics(
+    static func genaiListModelEvaluationMetrics(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListModelEvaluationMetricsOutput {
@@ -56,14 +56,14 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
     /// To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
-    public static func genaiListModelEvaluationPresets(
+    static func genaiListModelEvaluationPresets(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListModelEvaluationPresetsOutput {
@@ -79,7 +79,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -90,7 +90,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - evalPresetUuid: UUID of the evaluation preset.
-    public static func genaiGetModelEvaluationPreset(
+    static func genaiGetModelEvaluationPreset(
         config: ClientConfig,
         evalPresetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -107,7 +107,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -119,6 +119,6 @@ struct GenaiCreateModelEvalDatasetUploadPresignedUrlsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
     }
 }

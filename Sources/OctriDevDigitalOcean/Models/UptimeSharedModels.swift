@@ -16,10 +16,10 @@ public struct ExistingAlert: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExistingAlert {
-    public init(from decoder: Decoder) throws {
+public extension ExistingAlert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.alert = try container.sdkDecodeIfPresent(.alert)
+        alert = try container.sdkDecodeIfPresent(.alert)
     }
 }
 
@@ -63,14 +63,14 @@ public struct CheckUpdatable: Codable, Sendable {
     }
 }
 
-extension CheckUpdatable {
-    public init(from decoder: Decoder) throws {
+public extension CheckUpdatable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        target = try container.sdkDecodeIfPresent(.target)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
     }
 }
 
@@ -91,11 +91,11 @@ public struct AlertBase: Codable, Sendable {
     }
 }
 
-extension AlertBase {
-    public init(from decoder: Decoder) throws {
+public extension AlertBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -121,11 +121,11 @@ public struct Notification: Codable, Sendable {
     }
 }
 
-extension Notification {
-    public init(from decoder: Decoder) throws {
+public extension Notification {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.email = try container.sdkDecodeRequired(.email)
-        self.slack = try container.sdkDecodeRequired(.slack)
+        email = try container.sdkDecodeRequired(.email)
+        slack = try container.sdkDecodeRequired(.slack)
     }
 }
 
@@ -184,17 +184,17 @@ public struct Alert: Codable, Sendable {
     }
 }
 
-extension Alert {
-    public init(from decoder: Decoder) throws {
+public extension Alert {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
-        self.comparison = try container.sdkDecodeIfPresent(.comparison)
-        self.notifications = try container.sdkDecodeIfPresent(.notifications)
-        self.period = try container.sdkDecodeIfPresent(.period)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
+        comparison = try container.sdkDecodeIfPresent(.comparison)
+        notifications = try container.sdkDecodeIfPresent(.notifications)
+        period = try container.sdkDecodeIfPresent(.period)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -213,10 +213,10 @@ public struct ExistingCheck: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExistingCheck {
-    public init(from decoder: Decoder) throws {
+public extension ExistingCheck {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.check = try container.sdkDecodeIfPresent(.check)
+        check = try container.sdkDecodeIfPresent(.check)
     }
 }
 
@@ -237,11 +237,11 @@ public struct CheckBase: Codable, Sendable {
     }
 }
 
-extension CheckBase {
-    public init(from decoder: Decoder) throws {
+public extension CheckBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -296,16 +296,16 @@ public struct Check: Codable, Sendable {
     }
 }
 
-extension Check {
-    public init(from decoder: Decoder) throws {
+public extension Check {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.target = try container.sdkDecodeIfPresent(.target)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        if let value = self.id {
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        target = try container.sdkDecodeIfPresent(.target)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        if let value = id {
             try sdkValidateUuid("id", value)
         }
     }
@@ -357,15 +357,15 @@ public struct AlertUpdatable: Codable, Sendable {
     }
 }
 
-extension AlertUpdatable {
-    public init(from decoder: Decoder) throws {
+public extension AlertUpdatable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.threshold = try container.sdkDecodeIfPresent(.threshold)
-        self.comparison = try container.sdkDecodeIfPresent(.comparison)
-        self.notifications = try container.sdkDecodeIfPresent(.notifications)
-        self.period = try container.sdkDecodeIfPresent(.period)
+        name = try container.sdkDecodeIfPresent(.name)
+        type = try container.sdkDecodeIfPresent(.type)
+        threshold = try container.sdkDecodeIfPresent(.threshold)
+        comparison = try container.sdkDecodeIfPresent(.comparison)
+        notifications = try container.sdkDecodeIfPresent(.notifications)
+        period = try container.sdkDecodeIfPresent(.period)
     }
 }
 
@@ -388,11 +388,11 @@ public struct NotificationSlackItem: Codable, Sendable {
     }
 }
 
-extension NotificationSlackItem {
-    public init(from decoder: Decoder) throws {
+public extension NotificationSlackItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.channel = try container.sdkDecodeRequired(.channel)
-        self.url = try container.sdkDecodeRequired(.url)
+        channel = try container.sdkDecodeRequired(.channel)
+        url = try container.sdkDecodeRequired(.url)
     }
 }
 

@@ -9,7 +9,7 @@ import Foundation
 
 public enum ByoipPrefixesMethods {}
 
-extension ByoipPrefixesMethods {
+public extension ByoipPrefixesMethods {
     /// To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request will initiate the
     /// process of bringing your BYOIP Prefix into your account. The response will include the details of the created
     /// prefix, including its UUID and status.
@@ -18,7 +18,7 @@ extension ByoipPrefixesMethods {
     ///   - prefix: The IP prefix in CIDR notation to bring
     ///   - region: The region where the prefix will be created
     ///   - signature: The signature hash for the prefix creation request
-    public static func byoipPrefixesCreate(
+    static func byoipPrefixesCreate(
         config: ClientConfig,
         prefix: String,
         region: String,
@@ -40,7 +40,7 @@ extension ByoipPrefixesMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,17 +52,17 @@ extension ByoipPrefixesMethods {
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func byoipPrefixesList(
+    static func byoipPrefixesList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ByoipPrefixList {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -77,7 +77,8 @@ extension ByoipPrefixesMethods {
             decoder: .json,
             operationId: "byoipPrefixes_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -89,8 +90,8 @@ struct ByoipPrefixesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.prefix, forKey: SdkCodingKey("prefix"))
-        try keyedContainer.encode(self.region, forKey: SdkCodingKey("region"))
-        try keyedContainer.encode(self.signature, forKey: SdkCodingKey("signature"))
+        try keyedContainer.encode(prefix, forKey: SdkCodingKey("prefix"))
+        try keyedContainer.encode(region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(signature, forKey: SdkCodingKey("signature"))
     }
 }

@@ -195,69 +195,69 @@ extension OpensearchAdvancedConfig {
     }
 }
 
-extension OpensearchAdvancedConfig {
+public extension OpensearchAdvancedConfig {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.httpMaxContentLengthBytes = try container.sdkDecodeIfPresent(.httpMaxContentLengthBytes)
-        self.httpMaxHeaderSizeBytes = try container.sdkDecodeIfPresent(.httpMaxHeaderSizeBytes)
-        self.httpMaxInitialLineLengthBytes = try container.sdkDecodeIfPresent(.httpMaxInitialLineLengthBytes)
-        self.indicesQueryBoolMaxClauseCount = try container.sdkDecodeIfPresent(.indicesQueryBoolMaxClauseCount)
-        self.indicesFielddataCacheSizePercentage =
+        httpMaxContentLengthBytes = try container.sdkDecodeIfPresent(.httpMaxContentLengthBytes)
+        httpMaxHeaderSizeBytes = try container.sdkDecodeIfPresent(.httpMaxHeaderSizeBytes)
+        httpMaxInitialLineLengthBytes = try container.sdkDecodeIfPresent(.httpMaxInitialLineLengthBytes)
+        indicesQueryBoolMaxClauseCount = try container.sdkDecodeIfPresent(.indicesQueryBoolMaxClauseCount)
+        indicesFielddataCacheSizePercentage =
             try container.sdkDecodeIfPresent(.indicesFielddataCacheSizePercentage)
-        self.indicesMemoryIndexBufferSizePercentage =
+        indicesMemoryIndexBufferSizePercentage =
             try container.sdkDecodeIfPresent(.indicesMemoryIndexBufferSizePercentage)
-        self.indicesMemoryMinIndexBufferSizeMb = try container.sdkDecodeIfPresent(.indicesMemoryMinIndexBufferSizeMb)
-        self.indicesMemoryMaxIndexBufferSizeMb = try container.sdkDecodeIfPresent(.indicesMemoryMaxIndexBufferSizeMb)
-        self.indicesQueriesCacheSizePercentage = try container.sdkDecodeIfPresent(.indicesQueriesCacheSizePercentage)
-        self.indicesRecoveryMaxMbPerSec = try container.sdkDecodeIfPresent(.indicesRecoveryMaxMbPerSec)
-        self.indicesRecoveryMaxConcurrentFileChunks =
+        indicesMemoryMinIndexBufferSizeMb = try container.sdkDecodeIfPresent(.indicesMemoryMinIndexBufferSizeMb)
+        indicesMemoryMaxIndexBufferSizeMb = try container.sdkDecodeIfPresent(.indicesMemoryMaxIndexBufferSizeMb)
+        indicesQueriesCacheSizePercentage = try container.sdkDecodeIfPresent(.indicesQueriesCacheSizePercentage)
+        indicesRecoveryMaxMbPerSec = try container.sdkDecodeIfPresent(.indicesRecoveryMaxMbPerSec)
+        indicesRecoveryMaxConcurrentFileChunks =
             try container.sdkDecodeIfPresent(.indicesRecoveryMaxConcurrentFileChunks)
-        self.threadPoolSearchSize = try container.sdkDecodeIfPresent(.threadPoolSearchSize)
-        self.threadPoolSearchThrottledSize = try container.sdkDecodeIfPresent(.threadPoolSearchThrottledSize)
-        self.threadPoolGetSize = try container.sdkDecodeIfPresent(.threadPoolGetSize)
-        self.threadPoolAnalyzeSize = try container.sdkDecodeIfPresent(.threadPoolAnalyzeSize)
-        self.threadPoolWriteSize = try container.sdkDecodeIfPresent(.threadPoolWriteSize)
-        self.threadPoolForceMergeSize = try container.sdkDecodeIfPresent(.threadPoolForceMergeSize)
-        self.threadPoolSearchQueueSize = try container.sdkDecodeIfPresent(.threadPoolSearchQueueSize)
-        self.threadPoolSearchThrottledQueueSize = try container.sdkDecodeIfPresent(.threadPoolSearchThrottledQueueSize)
-        self.threadPoolGetQueueSize = try container.sdkDecodeIfPresent(.threadPoolGetQueueSize)
-        self.threadPoolAnalyzeQueueSize = try container.sdkDecodeIfPresent(.threadPoolAnalyzeQueueSize)
-        self.threadPoolWriteQueueSize = try container.sdkDecodeIfPresent(.threadPoolWriteQueueSize)
-        self.ismEnabled = try container.sdkDecodeIfPresent(.ismEnabled)
-        self.ismHistoryEnabled = try container.sdkDecodeIfPresent(.ismHistoryEnabled)
-        self.ismHistoryMaxAgeHours = try container.sdkDecodeIfPresent(.ismHistoryMaxAgeHours)
-        self.ismHistoryMaxDocs = try container.sdkDecodeIfPresent(.ismHistoryMaxDocs)
-        self.ismHistoryRolloverCheckPeriodHours = try container.sdkDecodeIfPresent(.ismHistoryRolloverCheckPeriodHours)
-        self.ismHistoryRolloverRetentionPeriodDays =
+        threadPoolSearchSize = try container.sdkDecodeIfPresent(.threadPoolSearchSize)
+        threadPoolSearchThrottledSize = try container.sdkDecodeIfPresent(.threadPoolSearchThrottledSize)
+        threadPoolGetSize = try container.sdkDecodeIfPresent(.threadPoolGetSize)
+        threadPoolAnalyzeSize = try container.sdkDecodeIfPresent(.threadPoolAnalyzeSize)
+        threadPoolWriteSize = try container.sdkDecodeIfPresent(.threadPoolWriteSize)
+        threadPoolForceMergeSize = try container.sdkDecodeIfPresent(.threadPoolForceMergeSize)
+        threadPoolSearchQueueSize = try container.sdkDecodeIfPresent(.threadPoolSearchQueueSize)
+        threadPoolSearchThrottledQueueSize = try container.sdkDecodeIfPresent(.threadPoolSearchThrottledQueueSize)
+        threadPoolGetQueueSize = try container.sdkDecodeIfPresent(.threadPoolGetQueueSize)
+        threadPoolAnalyzeQueueSize = try container.sdkDecodeIfPresent(.threadPoolAnalyzeQueueSize)
+        threadPoolWriteQueueSize = try container.sdkDecodeIfPresent(.threadPoolWriteQueueSize)
+        ismEnabled = try container.sdkDecodeIfPresent(.ismEnabled)
+        ismHistoryEnabled = try container.sdkDecodeIfPresent(.ismHistoryEnabled)
+        ismHistoryMaxAgeHours = try container.sdkDecodeIfPresent(.ismHistoryMaxAgeHours)
+        ismHistoryMaxDocs = try container.sdkDecodeIfPresent(.ismHistoryMaxDocs)
+        ismHistoryRolloverCheckPeriodHours = try container.sdkDecodeIfPresent(.ismHistoryRolloverCheckPeriodHours)
+        ismHistoryRolloverRetentionPeriodDays =
             try container.sdkDecodeIfPresent(.ismHistoryRolloverRetentionPeriodDays)
-        self.searchMaxBuckets = try container.sdkDecodeIfPresent(.searchMaxBuckets)
-        self.actionAutoCreateIndexEnabled = try container.sdkDecodeIfPresent(.actionAutoCreateIndexEnabled)
-        self.enableSecurityAudit = try container.sdkDecodeIfPresent(.enableSecurityAudit)
-        self.actionDestructiveRequiresName = try container.sdkDecodeIfPresent(.actionDestructiveRequiresName)
-        self.clusterMaxShardsPerNode = try container.sdkDecodeIfPresent(.clusterMaxShardsPerNode)
-        self.overrideMainResponseVersion = try container.sdkDecodeIfPresent(.overrideMainResponseVersion)
-        self.scriptMaxCompilationsRate = try container.sdkDecodeIfPresent(.scriptMaxCompilationsRate)
-        self.clusterRoutingAllocationNodeConcurrentRecoveries = try container.sdkDecodeIfPresent(
+        searchMaxBuckets = try container.sdkDecodeIfPresent(.searchMaxBuckets)
+        actionAutoCreateIndexEnabled = try container.sdkDecodeIfPresent(.actionAutoCreateIndexEnabled)
+        enableSecurityAudit = try container.sdkDecodeIfPresent(.enableSecurityAudit)
+        actionDestructiveRequiresName = try container.sdkDecodeIfPresent(.actionDestructiveRequiresName)
+        clusterMaxShardsPerNode = try container.sdkDecodeIfPresent(.clusterMaxShardsPerNode)
+        overrideMainResponseVersion = try container.sdkDecodeIfPresent(.overrideMainResponseVersion)
+        scriptMaxCompilationsRate = try container.sdkDecodeIfPresent(.scriptMaxCompilationsRate)
+        clusterRoutingAllocationNodeConcurrentRecoveries = try container.sdkDecodeIfPresent(
             .clusterRoutingAllocationNodeConcurrentRecoveries
         )
-        self.reindexRemoteAllowlist = try container.sdkDecodeIfPresent(.reindexRemoteAllowlist)
-        self.pluginsAlertingFilterByBackendRolesEnabled = try container.sdkDecodeIfPresent(
+        reindexRemoteAllowlist = try container.sdkDecodeIfPresent(.reindexRemoteAllowlist)
+        pluginsAlertingFilterByBackendRolesEnabled = try container.sdkDecodeIfPresent(
             .pluginsAlertingFilterByBackendRolesEnabled
         )
-        self.knnMemoryCircuitBreakerEnabled = try container.sdkDecodeIfPresent(.knnMemoryCircuitBreakerEnabled)
-        self.knnMemoryCircuitBreakerLimit = try container.sdkDecodeIfPresent(.knnMemoryCircuitBreakerLimit)
-        self.keepIndexRefreshInterval = try container.sdkDecodeIfPresent(.keepIndexRefreshInterval)
+        knnMemoryCircuitBreakerEnabled = try container.sdkDecodeIfPresent(.knnMemoryCircuitBreakerEnabled)
+        knnMemoryCircuitBreakerLimit = try container.sdkDecodeIfPresent(.knnMemoryCircuitBreakerLimit)
+        keepIndexRefreshInterval = try container.sdkDecodeIfPresent(.keepIndexRefreshInterval)
         try sdkValidateConstraintsFromHttpMaxContentLengthBytes()
         try sdkValidateConstraintsFromThreadPoolSearchThrottledSize()
         try sdkValidateConstraintsFromIsmHistoryRolloverCheckPeriodHours()
     }
 }
 
-extension OpensearchAdvancedConfig {
+public extension OpensearchAdvancedConfig {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         httpMaxContentLengthBytes: Int? = nil,
         httpMaxHeaderSizeBytes: Int? = nil,
         httpMaxInitialLineLengthBytes: Int? = nil,
@@ -350,29 +350,29 @@ extension OpensearchAdvancedConfig {
 
 extension OpensearchAdvancedConfig {
     func sdkValidateConstraintsFromHttpMaxContentLengthBytes() throws {
-        if let value = self.httpMaxContentLengthBytes {
+        if let value = httpMaxContentLengthBytes {
             try validateRange(
                 "http_max_content_length_bytes",
                 Double(value),
                 min: 1,
-                max: 2147483647,
+                max: 2_147_483_647,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.httpMaxHeaderSizeBytes {
+        if let value = httpMaxHeaderSizeBytes {
             try validateRange(
                 "http_max_header_size_bytes",
                 Double(value),
                 min: 1024,
-                max: 262144,
+                max: 262_144,
                 exclusiveMin: nil,
                 exclusiveMax: nil,
                 multipleOf: nil
             )
         }
-        if let value = self.httpMaxInitialLineLengthBytes {
+        if let value = httpMaxInitialLineLengthBytes {
             try validateRange(
                 "http_max_initial_line_length_bytes",
                 Double(value),
@@ -383,7 +383,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesQueryBoolMaxClauseCount {
+        if let value = indicesQueryBoolMaxClauseCount {
             try validateRange(
                 "indices_query_bool_max_clause_count",
                 Double(value),
@@ -394,7 +394,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesFielddataCacheSizePercentage {
+        if let value = indicesFielddataCacheSizePercentage {
             try validateRange(
                 "indices_fielddata_cache_size_percentage",
                 Double(value),
@@ -405,7 +405,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesMemoryIndexBufferSizePercentage {
+        if let value = indicesMemoryIndexBufferSizePercentage {
             try validateRange(
                 "indices_memory_index_buffer_size_percentage",
                 Double(value),
@@ -416,7 +416,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesMemoryMinIndexBufferSizeMb {
+        if let value = indicesMemoryMinIndexBufferSizeMb {
             try validateRange(
                 "indices_memory_min_index_buffer_size_mb",
                 Double(value),
@@ -427,7 +427,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesMemoryMaxIndexBufferSizeMb {
+        if let value = indicesMemoryMaxIndexBufferSizeMb {
             try validateRange(
                 "indices_memory_max_index_buffer_size_mb",
                 Double(value),
@@ -438,7 +438,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesQueriesCacheSizePercentage {
+        if let value = indicesQueriesCacheSizePercentage {
             try validateRange(
                 "indices_queries_cache_size_percentage",
                 Double(value),
@@ -449,7 +449,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesRecoveryMaxMbPerSec {
+        if let value = indicesRecoveryMaxMbPerSec {
             try validateRange(
                 "indices_recovery_max_mb_per_sec",
                 Double(value),
@@ -460,7 +460,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.indicesRecoveryMaxConcurrentFileChunks {
+        if let value = indicesRecoveryMaxConcurrentFileChunks {
             try validateRange(
                 "indices_recovery_max_concurrent_file_chunks",
                 Double(value),
@@ -471,7 +471,7 @@ extension OpensearchAdvancedConfig {
                 multipleOf: nil
             )
         }
-        if let value = self.threadPoolSearchSize {
+        if let value = threadPoolSearchSize {
             try validateRange(
                 "thread_pool_search_size",
                 Double(value),

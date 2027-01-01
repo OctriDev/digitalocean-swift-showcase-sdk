@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension UptimeMethods {
+public extension UptimeMethods {
     /// To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
     ///
     /// - Parameters:
     ///   - checkId: A unique identifier for a check.
-    public static func uptimeGetCheck(
+    static func uptimeGetCheck(
         config: ClientConfig,
         checkId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension UptimeMethods {
     ///   - regions: An array containing the selected regions to perform healthchecks
     ///     from.
     ///   - enabled: A boolean value indicating whether the check is enabled/disabled.
-    public static func uptimeUpdateCheck(
+    static func uptimeUpdateCheck(
         config: ClientConfig,
         checkId: String,
         name: String? = nil,
@@ -80,7 +80,7 @@ extension UptimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -118,10 +118,10 @@ struct UptimeUpdateCheckRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encodeIfPresent(self.target, forKey: SdkCodingKey("target"))
-        try keyedContainer.encodeIfPresent(self.regions, forKey: SdkCodingKey("regions"))
-        try keyedContainer.encodeIfPresent(self.enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(target, forKey: SdkCodingKey("target"))
+        try keyedContainer.encodeIfPresent(regions, forKey: SdkCodingKey("regions"))
+        try keyedContainer.encodeIfPresent(enabled, forKey: SdkCodingKey("enabled"))
     }
 }

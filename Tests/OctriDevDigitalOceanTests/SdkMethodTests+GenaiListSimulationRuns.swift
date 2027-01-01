@@ -10,14 +10,14 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_simulation_runs")
         let actual = try await client.agentPlatformApi.genaiListSimulationRuns(
-                    scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    page: 1,
-                    perPage: 1,
-                    statuses: example.argument("statuses"),
-                    search: "example string",
-                    sortBy: example.argument("sortBy"),
-                    sortDirection: example.argument("sortDirection")
-                )
+            scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
+            page: 1,
+            perPage: 1,
+            statuses: example.argument("statuses"),
+            search: "example string",
+            sortBy: example.argument("sortBy"),
+            sortDirection: example.argument("sortDirection")
+        )
         try example.expect(actual)
     }
 
@@ -25,15 +25,15 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_simulation_runs", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListSimulationRuns(
-                    scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    page: 1,
-                    perPage: 1,
-                    statuses: example.argument("statuses"),
-                    search: "example string",
-                    sortBy: example.argument("sortBy"),
-                    sortDirection: example.argument("sortDirection")
-                )
+            try await client.agentPlatformApi.genaiListSimulationRuns(
+                scenarioSetUuid: "123e4567-e89b-12d3-a456-426614174000",
+                page: 1,
+                perPage: 1,
+                statuses: example.argument("statuses"),
+                search: "example string",
+                sortBy: example.argument("sortBy"),
+                sortDirection: example.argument("sortDirection")
+            )
         }
     }
 }

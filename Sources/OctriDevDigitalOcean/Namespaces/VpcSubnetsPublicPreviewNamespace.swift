@@ -20,7 +20,7 @@ public final class VpcSubnetsPublicPreviewNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllVpcSubnets {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsList(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsList(
             config: config,
             vpcUuid: vpcUuid,
             perPage: perPage,
@@ -37,7 +37,7 @@ public final class VpcSubnetsPublicPreviewNamespace: Sendable {
         ipRange: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleVpcSubnet {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsCreate(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsCreate(
             config: config,
             vpcUuid: vpcUuid,
             name: name,
@@ -52,7 +52,7 @@ public final class VpcSubnetsPublicPreviewNamespace: Sendable {
         subnetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleVpcSubnet {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsGet(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsGet(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -68,7 +68,7 @@ public final class VpcSubnetsPublicPreviewNamespace: Sendable {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SingleVpcSubnet {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsUpdate(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsUpdate(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -85,7 +85,7 @@ public final class VpcSubnetsPublicPreviewNamespace: Sendable {
         subnetUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsDelete(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsDelete(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,
@@ -105,7 +105,7 @@ public final class VpcSubnetsPublicPreviewNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcSubnetMembers {
-        return try await VpcSubnetsPublicPreviewMethods.vpcSubnetsListMembers(
+        try await VpcSubnetsPublicPreviewMethods.vpcSubnetsListMembers(
             config: config,
             vpcUuid: vpcUuid,
             subnetUuid: subnetUuid,

@@ -102,30 +102,30 @@ public struct ApiKnowledgeBase: Codable, Sendable {
     }
 }
 
-extension ApiKnowledgeBase {
-    public init(from decoder: Decoder) throws {
+public extension ApiKnowledgeBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.addedToAgentAt = try container.sdkDecodeIfPresent(.addedToAgentAt)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.databaseId = try container.sdkDecodeIfPresent(.databaseId)
-        self.embeddingModelUuid = try container.sdkDecodeIfPresent(.embeddingModelUuid)
-        self.isPublic = try container.sdkDecodeIfPresent(.isPublic)
-        self.lastIndexingJob = try container.sdkDecodeIfPresent(.lastIndexingJob)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.rerankingConfig = try container.sdkDecodeIfPresent(.rerankingConfig)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.userId = try container.sdkDecodeIfPresent(.userId)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        if let value = self.addedToAgentAt {
+        addedToAgentAt = try container.sdkDecodeIfPresent(.addedToAgentAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        databaseId = try container.sdkDecodeIfPresent(.databaseId)
+        embeddingModelUuid = try container.sdkDecodeIfPresent(.embeddingModelUuid)
+        isPublic = try container.sdkDecodeIfPresent(.isPublic)
+        lastIndexingJob = try container.sdkDecodeIfPresent(.lastIndexingJob)
+        name = try container.sdkDecodeIfPresent(.name)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        region = try container.sdkDecodeIfPresent(.region)
+        rerankingConfig = try container.sdkDecodeIfPresent(.rerankingConfig)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        userId = try container.sdkDecodeIfPresent(.userId)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = addedToAgentAt {
             try sdkValidateDateTime("added_to_agent_at", sdkWireString(value))
         }
-        if let value = self.createdAt {
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -227,28 +227,28 @@ public struct ApiKnowledgeBaseDataSource: Codable, Sendable {
     }
 }
 
-extension ApiKnowledgeBaseDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiKnowledgeBaseDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.awsDataSource = try container.sdkDecodeIfPresent(.awsDataSource)
-        self.bucketName = try container.sdkDecodeIfPresent(.bucketName)
-        self.chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
-        self.chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.dropboxDataSource = try container.sdkDecodeIfPresent(.dropboxDataSource)
-        self.fileUploadDataSource = try container.sdkDecodeIfPresent(.fileUploadDataSource)
-        self.googleDriveDataSource = try container.sdkDecodeIfPresent(.googleDriveDataSource)
-        self.itemPath = try container.sdkDecodeIfPresent(.itemPath)
-        self.lastDatasourceIndexingJob = try container.sdkDecodeIfPresent(.lastDatasourceIndexingJob)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.spacesDataSource = try container.sdkDecodeIfPresent(.spacesDataSource)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.webCrawlerDataSource = try container.sdkDecodeIfPresent(.webCrawlerDataSource)
-        if let value = self.createdAt {
+        awsDataSource = try container.sdkDecodeIfPresent(.awsDataSource)
+        bucketName = try container.sdkDecodeIfPresent(.bucketName)
+        chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
+        chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        dropboxDataSource = try container.sdkDecodeIfPresent(.dropboxDataSource)
+        fileUploadDataSource = try container.sdkDecodeIfPresent(.fileUploadDataSource)
+        googleDriveDataSource = try container.sdkDecodeIfPresent(.googleDriveDataSource)
+        itemPath = try container.sdkDecodeIfPresent(.itemPath)
+        lastDatasourceIndexingJob = try container.sdkDecodeIfPresent(.lastDatasourceIndexingJob)
+        region = try container.sdkDecodeIfPresent(.region)
+        spacesDataSource = try container.sdkDecodeIfPresent(.spacesDataSource)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        webCrawlerDataSource = try container.sdkDecodeIfPresent(.webCrawlerDataSource)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }

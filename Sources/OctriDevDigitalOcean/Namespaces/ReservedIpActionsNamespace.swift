@@ -16,7 +16,7 @@ public final class ReservedIpActionsNamespace: Sendable {
     /// To retrieve all actions that have been executed on a reserved IP, send a GET request to
     /// `/v2/reserved_ips/$RESERVED_IP/actions`.
     public func list(reservedIp: String, requestOptions: RequestOptions? = nil) async throws -> ReservedIpActions {
-        return try await ReservedIpActionsMethods.reservedIpsActionsList(
+        try await ReservedIpActionsMethods.reservedIpsActionsList(
             config: config,
             reservedIp: reservedIp,
             requestOptions: requestOptions
@@ -28,14 +28,15 @@ public final class ReservedIpActionsNamespace: Sendable {
     /// operation.
     ///
     /// To initiate an action on a reserved IP send a POST request to `/v2/reserved_ips/$RESERVED_IP/actions`. In the
-    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
+    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details
+    /// |------------|-------- |
     /// `assign` | Assigns a reserved IP to a Droplet | `unassign` | Unassign a reserved IP from a Droplet
     public func post(
         reservedIp: String,
         body: ReservedIPsActionsPostRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpAction {
-        return try await ReservedIpActionsMethods.reservedIpsActionsPost(
+        try await ReservedIpActionsMethods.reservedIpsActionsPost(
             config: config,
             reservedIp: reservedIp,
             body: body,
@@ -50,7 +51,7 @@ public final class ReservedIpActionsNamespace: Sendable {
         actionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpAction {
-        return try await ReservedIpActionsMethods.reservedIpsActionsGet(
+        try await ReservedIpActionsMethods.reservedIpsActionsGet(
             config: config,
             reservedIp: reservedIp,
             actionId: actionId,

@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("balance_get", "401")
         await example.expectError(401) {
-        try await client.billing.balanceGet()
+            try await client.billing.balanceGet()
         }
     }
 
@@ -32,7 +32,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("billingHistory_list", "401")
         await example.expectError(401) {
-        try await client.billing.historyList()
+            try await client.billing.historyList()
         }
     }
 
@@ -40,12 +40,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("billingInsights_list")
         let actual = try await client.billing.insightsList(
-                    accountUrn: "do:team:12345678-1234-1234-1234-123456789012",
-                    startDate: "2025-01-01",
-                    endDate: "2025-01-31",
-                    perPage: 2,
-                    page: 1
-                )
+            accountUrn: "do:team:12345678-1234-1234-1234-123456789012",
+            startDate: "2025-01-01",
+            endDate: "2025-01-31",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -53,13 +53,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("billingInsights_list", "401")
         await example.expectError(401) {
-        try await client.billing.insightsList(
-                    accountUrn: "do:team:12345678-1234-1234-1234-123456789012",
-                    startDate: "2025-01-01",
-                    endDate: "2025-01-31",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.billing.insightsList(
+                accountUrn: "do:team:12345678-1234-1234-1234-123456789012",
+                startDate: "2025-01-01",
+                endDate: "2025-01-31",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -67,10 +67,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("invoices_get_byUUID")
         let actual = try await client.billing.invoicesGetByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681",
-                    perPage: 2,
-                    page: 1
-                )
+            invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -78,11 +78,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("invoices_get_byUUID", "401")
         await example.expectError(401) {
-        try await client.billing.invoicesGetByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.billing.invoicesGetByUuid(
+                invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -90,8 +90,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("invoices_get_csvByUUID")
         let actual = try await client.billing.invoicesGetCsvByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
-                )
+            invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
+        )
         try example.expect(actual)
     }
 
@@ -99,17 +99,17 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("invoices_get_csvByUUID", "401")
         await example.expectError(401) {
-        try await client.billing.invoicesGetCsvByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
-                )
+            try await client.billing.invoicesGetCsvByUuid(
+                invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
+            )
         }
     }
 
     func testInvoicesGetPdfByUuid() async throws {
         let client = try mockClient()
         let actual = try await client.billing.invoicesGetPdfByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
-                )
+            invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
+        )
         XCTAssertEqual(actual.count, 12)
     }
 
@@ -117,9 +117,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("invoices_get_pdfByUUID", "401")
         await example.expectError(401) {
-        try await client.billing.invoicesGetPdfByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
-                )
+            try await client.billing.invoicesGetPdfByUuid(
+                invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
+            )
         }
     }
 
@@ -127,8 +127,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("invoices_get_summaryByUUID")
         let actual = try await client.billing.invoicesGetSummaryByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
-                )
+            invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
+        )
         try example.expect(actual)
     }
 
@@ -136,9 +136,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("invoices_get_summaryByUUID", "401")
         await example.expectError(401) {
-        try await client.billing.invoicesGetSummaryByUuid(
-                    invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
-                )
+            try await client.billing.invoicesGetSummaryByUuid(
+                invoiceUuid: "22737513-0ea7-4206-8ceb-98a575af7681"
+            )
         }
     }
 
@@ -146,9 +146,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("invoices_list")
         let actual = try await client.billing.invoicesList(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -156,10 +156,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("invoices_list", "401")
         await example.expectError(401) {
-        try await client.billing.invoicesList(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.billing.invoicesList(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -174,7 +174,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("prepaymentConfig_get", "401")
         await example.expectError(401) {
-        try await client.billing.prepaymentConfigGet()
+            try await client.billing.prepaymentConfigGet()
         }
     }
 
@@ -189,7 +189,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("prepaymentStatus_get", "401")
         await example.expectError(401) {
-        try await client.billing.prepaymentStatusGet()
+            try await client.billing.prepaymentStatusGet()
         }
     }
 }

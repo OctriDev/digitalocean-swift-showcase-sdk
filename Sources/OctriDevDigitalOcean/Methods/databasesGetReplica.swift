@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To show information about an existing database replica, send a GET request to
     /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching
     /// or Valkey clusters. The response will be a JSON object with a `replica key`. This will be set to an object
@@ -16,7 +16,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - replicaName: The name of the database replica.
-    public static func databasesGetReplica(
+    static func databasesGetReplica(
         config: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
@@ -30,7 +30,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/replicas/",
-                sdkPathParameter("replica_name", replicaName)
+                sdkPathParameter("replica_name", replicaName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -41,7 +41,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -55,7 +55,7 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - replicaName: The name of the database replica.
-    public static func databasesDestroyReplica(
+    static func databasesDestroyReplica(
         config: ClientConfig,
         databaseClusterUuid: String,
         replicaName: String,
@@ -69,7 +69,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/replicas/",
-                sdkPathParameter("replica_name", replicaName)
+                sdkPathParameter("replica_name", replicaName),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -80,7 +80,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

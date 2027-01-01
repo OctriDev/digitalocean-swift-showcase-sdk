@@ -23,11 +23,11 @@ public struct CustomModelActiveDeploymentEndpoints: Codable, Sendable {
     }
 }
 
-extension CustomModelActiveDeploymentEndpoints {
-    public init(from decoder: Decoder) throws {
+public extension CustomModelActiveDeploymentEndpoints {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.privateEndpointFqdn = try container.sdkDecodeIfPresent(.privateEndpointFqdn)
-        self.publicEndpointFqdn = try container.sdkDecodeIfPresent(.publicEndpointFqdn)
+        privateEndpointFqdn = try container.sdkDecodeIfPresent(.privateEndpointFqdn)
+        publicEndpointFqdn = try container.sdkDecodeIfPresent(.publicEndpointFqdn)
     }
 }
 
@@ -83,16 +83,16 @@ public struct CustomModelActiveDeployment: Codable, Sendable {
     }
 }
 
-extension CustomModelActiveDeployment {
-    public init(from decoder: Decoder) throws {
+public extension CustomModelActiveDeployment {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.endpoints = try container.sdkDecodeIfPresent(.endpoints)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        self.state = try container.sdkDecodeIfPresent(.state)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        endpoints = try container.sdkDecodeIfPresent(.endpoints)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        state = try container.sdkDecodeIfPresent(.state)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -111,10 +111,10 @@ public struct CustomModelTags: Codable, Sendable {
     }
 }
 
-extension CustomModelTags {
-    public init(from decoder: Decoder) throws {
+public extension CustomModelTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
@@ -171,16 +171,16 @@ public struct CustomModelSourceRef: Codable, Sendable {
     }
 }
 
-extension CustomModelSourceRef {
-    public init(from decoder: Decoder) throws {
+public extension CustomModelSourceRef {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessType = try container.sdkDecodeIfPresent(.accessType)
-        self.bucket = try container.sdkDecodeIfPresent(.bucket)
-        self.commitSha = try container.sdkDecodeIfPresent(.commitSha)
-        self.hfToken = try container.sdkDecodeIfPresent(.hfToken)
-        self.prefix = try container.sdkDecodeIfPresent(.prefix)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.repoId = try container.sdkDecodeIfPresent(.repoId)
+        accessType = try container.sdkDecodeIfPresent(.accessType)
+        bucket = try container.sdkDecodeIfPresent(.bucket)
+        commitSha = try container.sdkDecodeIfPresent(.commitSha)
+        hfToken = try container.sdkDecodeIfPresent(.hfToken)
+        prefix = try container.sdkDecodeIfPresent(.prefix)
+        region = try container.sdkDecodeIfPresent(.region)
+        repoId = try container.sdkDecodeIfPresent(.repoId)
     }
 }
 

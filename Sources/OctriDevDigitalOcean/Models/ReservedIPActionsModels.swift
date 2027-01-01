@@ -13,15 +13,15 @@ public struct ReservedIpActionUnassign: Codable, Sendable {
 
     public init(type: ReservedIpActionTypeType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
     }
 }
 
-extension ReservedIpActionUnassign {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpActionUnassign {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ReservedIpActionTypeType.allCases.map(\.rawValue))
     }
 }
 
@@ -103,26 +103,26 @@ public struct ReservedIpActionAction: Codable, Sendable {
     }
 }
 
-extension ReservedIpActionAction {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpActionAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        if let value = self.startedAt {
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        type = try container.sdkDecodeIfPresent(.type)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        region = try container.sdkDecodeIfPresent(.region)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.projectId {
+        if let value = projectId {
             try sdkValidateUuid("project_id", value)
         }
     }
@@ -138,15 +138,15 @@ public struct ReservedIpActionType: Codable, Sendable {
 
     public init(type: ReservedIpActionTypeType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
     }
 }
 
-extension ReservedIpActionType {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpActionType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ReservedIpActionTypeType.allCases.map(\.rawValue))
     }
 }
 
@@ -165,16 +165,16 @@ public struct ReservedIpActionAssign: Codable, Sendable {
     public init(type: ReservedIpActionTypeType, dropletId: Int) throws {
         self.type = type
         self.dropletId = dropletId
-            try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
     }
 }
 
-extension ReservedIpActionAssign {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpActionAssign {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
-            try sdkValidateRawEnum("type", self.type, ReservedIpActionTypeType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        dropletId = try container.sdkDecodeRequired(.dropletId)
+        try sdkValidateRawEnum("type", type, ReservedIpActionTypeType.allCases.map(\.rawValue))
     }
 }
 
@@ -191,10 +191,10 @@ public struct ReservedIpAction: Codable, Sendable, SdkResource {
     }
 }
 
-extension ReservedIpAction {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -217,12 +217,12 @@ public struct ReservedIpActions: Codable, Sendable, SdkResource {
     }
 }
 
-extension ReservedIpActions {
-    public init(from decoder: Decoder) throws {
+public extension ReservedIpActions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

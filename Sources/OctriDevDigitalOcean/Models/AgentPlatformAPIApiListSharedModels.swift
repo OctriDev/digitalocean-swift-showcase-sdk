@@ -40,14 +40,14 @@ public struct ApiListScenariosOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListScenariosOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListScenariosOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
-        self.availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
-        self.scenarios = try container.sdkDecodeIfPresent(.scenarios)
+        availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
+        availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
+        scenarios = try container.sdkDecodeIfPresent(.scenarios)
     }
 }
 
@@ -74,11 +74,11 @@ public struct ApiListKnowledgeBaseIndexingJobsOutput: Codable, Sendable, SdkReso
     }
 }
 
-extension ApiListKnowledgeBaseIndexingJobsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListKnowledgeBaseIndexingJobsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.jobs = try container.sdkDecodeIfPresent(.jobs)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        jobs = try container.sdkDecodeIfPresent(.jobs)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

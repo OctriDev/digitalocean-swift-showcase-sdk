@@ -15,7 +15,6 @@ public indirect enum SshKeysGetSshKeyIdentifier: Sendable {
 }
 
 extension SshKeysGetSshKeyIdentifier: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -43,15 +42,19 @@ extension SshKeysGetSshKeyIdentifier: Codable {
 
 extension SshKeysGetSshKeyIdentifier {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(SshKeyId.self, as: Self.sshKeyId)
-        closest.offer(SshKeyFingerprint.self, as: Self.sshKeyFingerprint)
+        closest.offer(SshKeyId.self, as: sshKeyId)
+        closest.offer(SshKeyFingerprint.self, as: sshKeyFingerprint)
     }
 }
 
 extension SshKeysGetSshKeyIdentifier {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(SshKeyId.self) { return .sshKeyId(value) }
-        if let value = try? container.decode(SshKeyFingerprint.self) { return .sshKeyFingerprint(value) }
+        if let value = try? container.decode(SshKeyId.self) {
+            return .sshKeyId(value)
+        }
+        if let value = try? container.decode(SshKeyFingerprint.self) {
+            return .sshKeyFingerprint(value)
+        }
         return nil
     }
 }
@@ -69,10 +72,10 @@ public struct SshKeysExisting: Codable, Sendable, SdkResource {
     }
 }
 
-extension SshKeysExisting {
-    public init(from decoder: Decoder) throws {
+public extension SshKeysExisting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sshKey = try container.sdkDecodeIfPresent(.sshKey)
+        sshKey = try container.sdkDecodeIfPresent(.sshKey)
     }
 }
 
@@ -98,11 +101,11 @@ public struct SshKeysRequest: Codable, Sendable {
     }
 }
 
-extension SshKeysRequest {
-    public init(from decoder: Decoder) throws {
+public extension SshKeysRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.publicKey = try container.sdkDecodeRequired(.publicKey)
-        self.name = try container.sdkDecodeRequired(.name)
+        publicKey = try container.sdkDecodeRequired(.publicKey)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -125,12 +128,12 @@ public struct SshKeysAll: Codable, Sendable, SdkResource {
     }
 }
 
-extension SshKeysAll {
-    public init(from decoder: Decoder) throws {
+public extension SshKeysAll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        sshKeys = try container.sdkDecodeIfPresent(.sshKeys)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -147,10 +150,10 @@ public struct SshKeysNew: Codable, Sendable, SdkResource {
     }
 }
 
-extension SshKeysNew {
-    public init(from decoder: Decoder) throws {
+public extension SshKeysNew {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sshKey = try container.sdkDecodeIfPresent(.sshKey)
+        sshKey = try container.sdkDecodeIfPresent(.sshKey)
     }
 }
 
@@ -187,12 +190,12 @@ public struct SshKeys: Codable, Sendable {
     }
 }
 
-extension SshKeys {
-    public init(from decoder: Decoder) throws {
+public extension SshKeys {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.publicKey = try container.sdkDecodeRequired(.publicKey)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.fingerprint = try container.sdkDecodeIfPresent(.fingerprint)
+        publicKey = try container.sdkDecodeRequired(.publicKey)
+        name = try container.sdkDecodeRequired(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        fingerprint = try container.sdkDecodeIfPresent(.fingerprint)
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list latest 15 indexing jobs for a knowledge base, send a GET request to
     /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs`.
     ///
     /// - Parameters:
     ///   - knowledgeBaseUuid: Knowledge base uuid in string
-    public static func genaiListIndexingJobsByKnowledgeBase(
+    static func genaiListIndexingJobsByKnowledgeBase(
         config: ClientConfig,
         knowledgeBaseUuid: String,
         requestOptions: RequestOptions? = nil
@@ -23,7 +23,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/knowledge_bases/",
                 sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
-                "/indexing_jobs"
+                "/indexing_jobs",
             ].joined(),
             config: config,
             decoder: .json,
@@ -34,7 +34,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -45,7 +45,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: Knowledge base id
-    public static func genaiGetKnowledgeBase(
+    static func genaiGetKnowledgeBase(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -62,7 +62,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

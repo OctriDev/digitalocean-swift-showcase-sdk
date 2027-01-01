@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list all of a Kafka cluster's topics, send a GET request to `/v2/databases/$DATABASE_ID/topics`. The result
     /// will be a JSON object with a `topics` key.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesListKafkaTopics(
+    static func databasesListKafkaTopics(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -32,7 +32,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension DatabasesMethods {
     ///     cluster.
     ///   - partitionCount: The number of partitions available for the topic. On
     ///     update, this value can only be increased.
-    public static func databasesCreateKafkaTopic(
+    static func databasesCreateKafkaTopic(
         config: ClientConfig,
         databaseClusterUuid: String,
         name: String,
@@ -83,7 +83,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -98,9 +98,9 @@ struct DatabasesCreateKafkaTopicRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.replicationFactor, forKey: SdkCodingKey("replication_factor"))
-        try keyedContainer.encodeIfPresent(self.partitionCount, forKey: SdkCodingKey("partition_count"))
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(replicationFactor, forKey: SdkCodingKey("replication_factor"))
+        try keyedContainer.encodeIfPresent(partitionCount, forKey: SdkCodingKey("partition_count"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
     }
 }

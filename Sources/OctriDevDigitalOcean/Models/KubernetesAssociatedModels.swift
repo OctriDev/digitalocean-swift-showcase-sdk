@@ -22,11 +22,11 @@ public struct AssociatedKubernetesResource: Codable, Sendable {
     }
 }
 
-extension AssociatedKubernetesResource {
-    public init(from decoder: Decoder) throws {
+public extension AssociatedKubernetesResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.name = try container.sdkDecodeIfPresent(.name)
+        id = try container.sdkDecodeIfPresent(.id)
+        name = try container.sdkDecodeIfPresent(.name)
     }
 }
 
@@ -60,11 +60,11 @@ public struct AssociatedKubernetesResources: Codable, Sendable, SdkResource {
     }
 }
 
-extension AssociatedKubernetesResources {
-    public init(from decoder: Decoder) throws {
+public extension AssociatedKubernetesResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.loadBalancers = try container.sdkDecodeIfPresent(.loadBalancers)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
+        loadBalancers = try container.sdkDecodeIfPresent(.loadBalancers)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
     }
 }

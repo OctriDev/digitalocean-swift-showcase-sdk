@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description
     /// contains query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is
     /// reported.
@@ -21,14 +21,14 @@ extension ActionGatewayMethods {
     ///     values are rejected with 400.
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same query; otherwise the request is rejected with 400.
-    public static func toolsListSearchProviders(
+    static func toolsListSearchProviders(
         config: ClientConfig,
         query: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchProvidersResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 100)
         }
 
@@ -49,8 +49,9 @@ extension ActionGatewayMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -67,7 +68,7 @@ extension ActionGatewayMethods {
     ///     values are rejected with 400.
     ///   - pageToken: `next_page_token` from the previous response. Valid only with
     ///     the same query; otherwise the request is rejected with 400.
-    public static func toolsListSearchProvidersPaginated(
+    static func toolsListSearchProvidersPaginated(
         config: ClientConfig,
         query: String? = nil,
         pageSize: Int? = nil,
@@ -85,20 +86,20 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ToolsListSearchProvidersPage: Sendable {
+    struct ToolsListSearchProvidersPage: Sendable {
         public let data: SearchProvidersResponse
         public let items: [ProviderSummary]
         public let hasMore: Bool
     }
 
-    public static func toolsListSearchProvidersPages(
+    static func toolsListSearchProvidersPages(
         config: ClientConfig,
         query: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<ToolsListSearchProvidersPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await toolsListSearchProviders(
@@ -109,13 +110,19 @@ extension ActionGatewayMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.providers ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(
                     ToolsListSearchProvidersPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

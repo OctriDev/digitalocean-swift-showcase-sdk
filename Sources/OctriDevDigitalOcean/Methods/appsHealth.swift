@@ -7,12 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Retrieve information like health status, cpu and memory utilization of app components.
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    public static func appsGetHealth(
+    static func appsGetHealth(
         config: ClientConfig,
         appId: String,
         requestOptions: RequestOptions? = nil
@@ -29,7 +29,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

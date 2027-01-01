@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To list all of the read-only replicas associated with a database cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/replicas`. **Note**: Read-only replicas are not supported for Caching or Valkey
     /// clusters. The result will be a JSON object with a `replicas` key. This will be set to an array of database
     /// replica objects, each of which will contain the standard database replica attributes.
-    public func listReplicas(
+    func listReplicas(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseReplicas {
-        return try await DatabasesMethods.databasesListReplicas(
+        try await DatabasesMethods.databasesListReplicas(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -34,11 +34,11 @@ extension DatabasesNamespace {
     /// that contains the standard attributes associated with a database replica. The initial value of the read-only
     /// replica's `status` attribute will be `forking`. When the replica is ready to receive traffic, this will
     /// transition to `active`.
-    public func createReplica(
+    func createReplica(
         options: DatabasesMethods.DatabasesCreateReplicaOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseReplicaResponse {
-        return try await DatabasesMethods.databasesCreateReplica(
+        try await DatabasesMethods.databasesCreateReplica(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -49,12 +49,12 @@ extension DatabasesNamespace {
     /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching
     /// or Valkey clusters. The response will be a JSON object with a `replica key`. This will be set to an object
     /// containing the standard database replica attributes.
-    public func getReplica(
+    func getReplica(
         databaseClusterUuid: String,
         replicaName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseReplicaResponse {
-        return try await DatabasesMethods.databasesGetReplica(
+        try await DatabasesMethods.databasesGetReplica(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             replicaName: replicaName,
@@ -67,12 +67,12 @@ extension DatabasesNamespace {
     /// or Valkey clusters. A status of 204 will be given. This indicates that the request was processed successfully,
     /// but that no response body is needed.
     @discardableResult
-    public func destroyReplica(
+    func destroyReplica(
         databaseClusterUuid: String,
         replicaName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDestroyReplica(
+        try await DatabasesMethods.databasesDestroyReplica(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             replicaName: replicaName,
@@ -85,12 +85,12 @@ extension DatabasesNamespace {
     /// Caching or Valkey clusters. A status of 204 will be given. This indicates that the request was processed
     /// successfully, but that no response body is needed.
     @discardableResult
-    public func promoteReplica(
+    func promoteReplica(
         databaseClusterUuid: String,
         replicaName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesPromoteReplica(
+        try await DatabasesMethods.databasesPromoteReplica(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             replicaName: replicaName,

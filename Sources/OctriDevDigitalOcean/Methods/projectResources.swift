@@ -9,7 +9,7 @@ import Foundation
 
 public enum ProjectResourcesMethods {}
 
-extension ProjectResourcesMethods {
+public extension ProjectResourcesMethods {
     /// To list all your resources in a project, send a GET request to `/v2/projects/$PROJECT_ID/resources`. This
     /// endpoint will only return resources that you are authorized to see. For example, to see Droplets in a project,
     /// include the `droplet:read` scope.
@@ -18,7 +18,7 @@ extension ProjectResourcesMethods {
     ///   - projectId: A unique identifier for a project.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func projectsListResources(
+    static func projectsListResources(
         config: ClientConfig,
         projectId: String,
         perPage: Int? = nil,
@@ -27,11 +27,11 @@ extension ProjectResourcesMethods {
     ) async throws -> ResourcesList {
         try sdkValidateUuid("project_id", projectId)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -51,8 +51,9 @@ extension ProjectResourcesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -65,7 +66,7 @@ extension ProjectResourcesMethods {
     ///   - projectId: A unique identifier for a project.
     ///   - resources: A list of uniform resource names (URNs) to be added to a
     ///     project. Only resources that you are authorized to see will be returned.
-    public static func projectsAssignResources(
+    static func projectsAssignResources(
         config: ClientConfig,
         projectId: String,
         resources: [Urn]? = nil,
@@ -88,7 +89,7 @@ extension ProjectResourcesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -97,7 +98,7 @@ extension ProjectResourcesMethods {
     /// To list all your resources in your default project, send a GET request to `/v2/projects/default/resources`. Only
     /// resources that you are authorized to see will be returned. For example, to see Droplets in a project, include
     /// the `droplet:read` scope.
-    public static func projectsListResourcesDefault(
+    static func projectsListResourcesDefault(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ResourcesList {
@@ -113,7 +114,7 @@ extension ProjectResourcesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -125,6 +126,6 @@ struct ProjectsAssignResourcesRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
     }
 }

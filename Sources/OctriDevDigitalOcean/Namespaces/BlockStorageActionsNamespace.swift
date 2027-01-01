@@ -37,7 +37,7 @@ public final class BlockStorageActionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActionResponse {
-        return try await BlockStorageActionsMethods.volumeActionsPost(
+        try await BlockStorageActionsMethods.volumeActionsPost(
             config: config,
             body: body,
             perPage: perPage,
@@ -54,7 +54,7 @@ public final class BlockStorageActionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActions {
-        return try await BlockStorageActionsMethods.volumeActionsList(
+        try await BlockStorageActionsMethods.volumeActionsList(
             config: config,
             volumeId: volumeId,
             perPage: perPage,
@@ -91,7 +91,7 @@ public final class BlockStorageActionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActionResponse {
-        return try await BlockStorageActionsMethods.volumeActionsPostById(
+        try await BlockStorageActionsMethods.volumeActionsPostById(
             config: config,
             volumeId: volumeId,
             body: body,
@@ -109,7 +109,7 @@ public final class BlockStorageActionsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VolumeActionResponse {
-        return try await BlockStorageActionsMethods.volumeActionsGet(
+        try await BlockStorageActionsMethods.volumeActionsGet(
             config: config,
             volumeId: volumeId,
             actionId: actionId,

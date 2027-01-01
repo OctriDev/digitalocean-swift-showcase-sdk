@@ -18,10 +18,10 @@ public struct ExportOptionsFilters: Codable, Sendable {
     }
 }
 
-extension ExportOptionsFilters {
-    public init(from decoder: Decoder) throws {
+public extension ExportOptionsFilters {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.signalType = try container.sdkDecodeRequired(.signalType)
+        signalType = try container.sdkDecodeRequired(.signalType)
     }
 }
 
@@ -39,9 +39,9 @@ public struct ExportOptions: Codable, Sendable, SdkResource {
     }
 }
 
-extension ExportOptions {
-    public init(from decoder: Decoder) throws {
+public extension ExportOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filters = try container.sdkDecodeRequired(.filters)
+        filters = try container.sdkDecodeRequired(.filters)
     }
 }

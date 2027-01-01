@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To retrieve the consent record for a specific environment, send a GET request to `/v1/consent/{agent_id}`. The
     /// response includes an `enabled` field indicating whether signals collection is on for this environment. This
     /// endpoint only serves per-environment (`source: agent`) records. Team-level inference consent is read from `GET
@@ -16,7 +16,7 @@ extension SignalsMethods {
     /// - Parameters:
     ///   - agentId: A unique identifier for an environment. For Harness Runtime, this
     ///     is the Environment Config ID.
-    public static func signalsGetConsent(
+    static func signalsGetConsent(
         config: ClientConfig,
         agentId: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -51,7 +51,7 @@ extension SignalsMethods {
     ///   - agentId: A unique identifier for an environment. For Harness Runtime, this
     ///     is the Environment Config ID.
     ///   - enabled: Whether to enable signals collection for this environment.
-    public static func signalsUpdateConsent(
+    static func signalsUpdateConsent(
         config: ClientConfig,
         agentId: String,
         enabled: Bool,
@@ -75,7 +75,7 @@ extension SignalsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -87,6 +87,6 @@ struct SignalsUpdateConsentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
     }
 }

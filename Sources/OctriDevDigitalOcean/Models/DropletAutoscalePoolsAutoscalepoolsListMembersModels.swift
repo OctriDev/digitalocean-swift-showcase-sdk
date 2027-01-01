@@ -51,23 +51,23 @@ public struct Member: Codable, Sendable {
         self.status = status
         self.currentUtilization = currentUtilization
         self.unhealthyReason = unhealthyReason
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
     }
 }
 
-extension Member {
-    public init(from decoder: Decoder) throws {
+public extension Member {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.updatedAt = try container.sdkDecodeRequired(.updatedAt)
-        self.healthStatus = try container.sdkDecodeRequired(.healthStatus)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.currentUtilization = try container.sdkDecodeRequired(.currentUtilization)
-        self.unhealthyReason = try container.sdkDecodeIfPresent(.unhealthyReason)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-            try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+        dropletId = try container.sdkDecodeRequired(.dropletId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        updatedAt = try container.sdkDecodeRequired(.updatedAt)
+        healthStatus = try container.sdkDecodeRequired(.healthStatus)
+        status = try container.sdkDecodeRequired(.status)
+        currentUtilization = try container.sdkDecodeRequired(.currentUtilization)
+        unhealthyReason = try container.sdkDecodeIfPresent(.unhealthyReason)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        try sdkValidateDateTime("updated_at", sdkWireString(updatedAt))
     }
 }
 
@@ -90,12 +90,12 @@ public struct AllMembers: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllMembers {
-    public init(from decoder: Decoder) throws {
+public extension AllMembers {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.droplets = try container.sdkDecodeIfPresent(.droplets)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        droplets = try container.sdkDecodeIfPresent(.droplets)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -118,11 +118,11 @@ public struct MemberCurrentUtilization: Codable, Sendable {
     }
 }
 
-extension MemberCurrentUtilization {
-    public init(from decoder: Decoder) throws {
+public extension MemberCurrentUtilization {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.memory = try container.sdkDecodeIfPresent(.memory)
-        self.cpu = try container.sdkDecodeIfPresent(.cpu)
+        memory = try container.sdkDecodeIfPresent(.memory)
+        cpu = try container.sdkDecodeIfPresent(.cpu)
     }
 }
 

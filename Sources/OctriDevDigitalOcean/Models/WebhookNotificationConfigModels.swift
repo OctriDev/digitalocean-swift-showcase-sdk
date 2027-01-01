@@ -46,18 +46,18 @@ public struct WebhookNotificationConfig: Codable, Sendable {
         self.bearerToken = bearerToken
         self.headers = headers
         self.signature = signature
-            try sdkValidateUri("url", self.url)
+        try sdkValidateUri("url", self.url)
     }
 }
 
-extension WebhookNotificationConfig {
-    public init(from decoder: Decoder) throws {
+public extension WebhookNotificationConfig {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.url = try container.sdkDecodeRequired(.url)
-        self.basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
-        self.bearerToken = try container.sdkDecodeIfPresent(.bearerToken)
-        self.headers = try container.sdkDecodeIfPresent(.headers)
-        self.signature = try container.sdkDecodeIfPresent(.signature)
-            try sdkValidateUri("url", self.url)
+        url = try container.sdkDecodeRequired(.url)
+        basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
+        bearerToken = try container.sdkDecodeIfPresent(.bearerToken)
+        headers = try container.sdkDecodeIfPresent(.headers)
+        signature = try container.sdkDecodeIfPresent(.signature)
+        try sdkValidateUri("url", url)
     }
 }

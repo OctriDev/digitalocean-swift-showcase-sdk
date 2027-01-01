@@ -7,16 +7,16 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// Returns lightweight team-scoped config metadata without loading or returning environment-spec JSON. Soft-deleted
     /// configs are excluded.
-    public func harnessListConfigs(
+    func harnessListConfigs(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAgentConfigsResponse {
-        return try await HarnessRuntimeMethods.harnessListConfigs(
+        try await HarnessRuntimeMethods.harnessListConfigs(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -27,13 +27,13 @@ extension HarnessRuntimeNamespace {
 
     /// Returns lightweight team-scoped config metadata without loading or returning environment-spec JSON. Soft-deleted
     /// configs are excluded.
-    public func harnessListConfigsPaginated(
+    func harnessListConfigsPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<AgentConfigSummary, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListConfigsPaginated(
+        HarnessRuntimeMethods.harnessListConfigsPaginated(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -51,13 +51,13 @@ extension HarnessRuntimeNamespace {
     /// inside the environment spec (write-only values), not as sibling request fields. Responses never echo secret
     /// values; GET/create may include credential slot metadata (name/source/provider only). Configs are immutable after
     /// create.
-    public func harnessCreateConfig(
+    func harnessCreateConfig(
         name: String,
         manifestYaml: String,
         insights: InsightsOptIn? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentConfigResponse {
-        return try await HarnessRuntimeMethods.harnessCreateConfig(
+        try await HarnessRuntimeMethods.harnessCreateConfig(
             config: config,
             name: name,
             manifestYaml: manifestYaml,
@@ -68,11 +68,11 @@ extension HarnessRuntimeNamespace {
 
     /// Returns one team-scoped Environment Config including the sanitized environment spec and redacted credential slot
     /// metadata. Secret values are never returned.
-    public func harnessGetConfig(
+    func harnessGetConfig(
         configId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentConfigResponse {
-        return try await HarnessRuntimeMethods.harnessGetConfig(
+        try await HarnessRuntimeMethods.harnessGetConfig(
             config: config,
             configId: configId,
             requestOptions: requestOptions
@@ -82,11 +82,11 @@ extension HarnessRuntimeNamespace {
     /// Releases the active team-scoped name; the config row is retained (soft delete), so sessions created from it keep
     /// a resolvable config_id.
     @discardableResult
-    public func harnessDeleteConfig(
+    func harnessDeleteConfig(
         configId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await HarnessRuntimeMethods.harnessDeleteConfig(
+        try await HarnessRuntimeMethods.harnessDeleteConfig(
             config: config,
             configId: configId,
             requestOptions: requestOptions
@@ -96,14 +96,14 @@ extension HarnessRuntimeNamespace {
     /// Copies the source config's sanitized manifest to a new UUID. Source and clone are independent (no lineage).
     /// Credential bindings are never copied: if the manifest declares secret slots, supply secrets/oauth_assignments
     /// again (write-only). content_hash matches the source when the manifest is unchanged.
-    public func harnessCreateConfigClone(
+    func harnessCreateConfigClone(
         configId: String,
         name: String,
         secrets: [String: String]? = nil,
         oauthAssignments: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AgentConfigResponse {
-        return try await HarnessRuntimeMethods.harnessCreateConfigClone(
+        try await HarnessRuntimeMethods.harnessCreateConfigClone(
             config: config,
             configId: configId,
             name: name,
@@ -115,14 +115,14 @@ extension HarnessRuntimeNamespace {
 
     /// Enumerates the caller's team sessions whose session was created from this durable Environment Config.
     /// Keyset-paginated on an opaque cursor, newest first, same shape and status semantics as GET /v2/agents/sessions.
-    public func harnessListConfigSessions(
+    func harnessListConfigSessions(
         configId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         status: HarnessListConfigSessionsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DefinitionsListSessionsResponse {
-        return try await HarnessRuntimeMethods.harnessListConfigSessions(
+        try await HarnessRuntimeMethods.harnessListConfigSessions(
             config: config,
             configId: configId,
             pageSize: pageSize,
@@ -134,14 +134,14 @@ extension HarnessRuntimeNamespace {
 
     /// Enumerates the caller's team sessions whose session was created from this durable Environment Config.
     /// Keyset-paginated on an opaque cursor, newest first, same shape and status semantics as GET /v2/agents/sessions.
-    public func harnessListConfigSessionsPaginated(
+    func harnessListConfigSessionsPaginated(
         configId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         status: HarnessListConfigSessionsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DefinitionsSession, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListConfigSessionsPaginated(
+        HarnessRuntimeMethods.harnessListConfigSessionsPaginated(
             config: config,
             configId: configId,
             pageSize: pageSize,
@@ -152,12 +152,12 @@ extension HarnessRuntimeNamespace {
     }
 }
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// Keyset-paginated on an opaque cursor. Results are scoped to the authenticated team. Destroyed and failed
     /// sessions are omitted by default (matching the Cloud Console); pass `status=SESSION_STATUS_ALL` to list every
     /// session regardless of status, or an explicit status such as `status=SESSION_STATUS_FAILED` or
     /// `status=SESSION_STATUS_DESTROYED` to list only those.
-    public func harnessListSessions(
+    func harnessListSessions(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         status: SessionStatus? = nil,
@@ -165,7 +165,7 @@ extension HarnessRuntimeNamespace {
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DefinitionsListSessionsResponse {
-        return try await HarnessRuntimeMethods.harnessListSessions(
+        try await HarnessRuntimeMethods.harnessListSessions(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -180,7 +180,7 @@ extension HarnessRuntimeNamespace {
     /// sessions are omitted by default (matching the Cloud Console); pass `status=SESSION_STATUS_ALL` to list every
     /// session regardless of status, or an explicit status such as `status=SESSION_STATUS_FAILED` or
     /// `status=SESSION_STATUS_DESTROYED` to list only those.
-    public func harnessListSessionsPaginated(
+    func harnessListSessionsPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
         status: SessionStatus? = nil,
@@ -188,7 +188,7 @@ extension HarnessRuntimeNamespace {
         search: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<DefinitionsSession, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListSessionsPaginated(
+        HarnessRuntimeMethods.harnessListSessionsPaginated(
             config: config,
             pageSize: pageSize,
             pageToken: pageToken,
@@ -215,7 +215,7 @@ extension HarnessRuntimeNamespace {
     /// the YAML forms listed above. Successful responses may include `config_id` on the session. `X-Device-UUID` (if
     /// present) is persisted on the session row. Query parameters `openai_session_id` and `resume_on_topoff` apply to
     /// both forms; when both the JSON body field and `?resume_on_topoff=` are present, the query parameter wins.
-    public func harnessCreateSession(
+    func harnessCreateSession(
         name: String,
         configId: String,
         openaiSessionId: String? = nil,
@@ -224,7 +224,7 @@ extension HarnessRuntimeNamespace {
         resumeOnTopoff2: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DefinitionsCreateSessionResponse {
-        return try await HarnessRuntimeMethods.harnessCreateSession(
+        try await HarnessRuntimeMethods.harnessCreateSession(
             config: config,
             name: name,
             configId: configId,
@@ -249,14 +249,14 @@ extension HarnessRuntimeNamespace {
     /// unverified — i.e. CreateSession would reject the policy for that agent. An empty `spec.permissions` returns `ok:
     /// true` with no verdicts. Because it shares the create path's descriptor lookup, the verdicts match what
     /// CreateSession would compute.
-    public func harnessValidateSessionPolicy(
+    func harnessValidateSessionPolicy(
         apiVersion: AgentManifestApiVersion? = nil,
         kind: AgentManifestKind? = nil,
         metadata: AgentManifestMetadata? = nil,
         spec: AgentManifestSpec? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ValidationResult {
-        return try await HarnessRuntimeMethods.harnessValidateSessionPolicy(
+        try await HarnessRuntimeMethods.harnessValidateSessionPolicy(
             config: config,
             apiVersion: apiVersion,
             kind: kind,
@@ -270,9 +270,9 @@ extension HarnessRuntimeNamespace {
     /// is the single source of truth shared with create-time validation and the default-size fallback, so every `slug`
     /// returned here is accepted by CreateSession as spec.sandbox.sizeSlug. Sizes are returned smallest-to-largest.
     /// Static and safe to cache; independent of team/session; no pagination.
-    public func harnessListSessionSandboxSizes(requestOptions: RequestOptions? = nil) async
+    func harnessListSessionSandboxSizes(requestOptions: RequestOptions? = nil) async
         throws -> SandboxSizesResponse {
-        return try await HarnessRuntimeMethods.harnessListSessionSandboxSizes(
+        try await HarnessRuntimeMethods.harnessListSessionSandboxSizes(
             config: config,
             requestOptions: requestOptions
         )
@@ -280,12 +280,12 @@ extension HarnessRuntimeNamespace {
 
     /// Persistent workspace contents are retained per tenant policy. Returns 204 No Content on success.
     @discardableResult
-    public func harnessDeleteSession(
+    func harnessDeleteSession(
         sessionId: String,
         xDeviceUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await HarnessRuntimeMethods.harnessDeleteSession(
+        try await HarnessRuntimeMethods.harnessDeleteSession(
             config: config,
             sessionId: sessionId,
             xDeviceUuid: xDeviceUuid,
@@ -294,11 +294,11 @@ extension HarnessRuntimeNamespace {
     }
 
     /// GetSession returns the current snapshot of a session.
-    public func harnessGetSession(
+    func harnessGetSession(
         sessionId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSessionResponse {
-        return try await HarnessRuntimeMethods.harnessGetSession(
+        try await HarnessRuntimeMethods.harnessGetSession(
             config: config,
             sessionId: sessionId,
             requestOptions: requestOptions
@@ -310,12 +310,12 @@ extension HarnessRuntimeNamespace {
     /// accepted — any other top-level JSON key is rejected with 400. Omitted properties are left unchanged. Today the
     /// only patchable field is resume_on_topoff; more session settings may be added over time. Terminal sessions
     /// (DESTROYED, FAILED) cannot be patched.
-    public func harnessUpdateSession(
+    func harnessUpdateSession(
         sessionId: String,
         resumeOnTopoff: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetSessionResponse {
-        return try await HarnessRuntimeMethods.harnessUpdateSession(
+        try await HarnessRuntimeMethods.harnessUpdateSession(
             config: config,
             sessionId: sessionId,
             resumeOnTopoff: resumeOnTopoff,
@@ -324,15 +324,15 @@ extension HarnessRuntimeNamespace {
     }
 }
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// Keyset-paginated on an opaque cursor, like ListSessions.
-    public func harnessListSessionCheckpoints(
+    func harnessListSessionCheckpoints(
         sessionId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListCheckpointsResponse {
-        return try await HarnessRuntimeMethods.harnessListSessionCheckpoints(
+        try await HarnessRuntimeMethods.harnessListSessionCheckpoints(
             config: config,
             sessionId: sessionId,
             pageSize: pageSize,
@@ -342,13 +342,13 @@ extension HarnessRuntimeNamespace {
     }
 
     /// Keyset-paginated on an opaque cursor, like ListSessions.
-    public func harnessListSessionCheckpointsPaginated(
+    func harnessListSessionCheckpointsPaginated(
         sessionId: String,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Checkpoint, Swift.Error> {
-        return HarnessRuntimeMethods.harnessListSessionCheckpointsPaginated(
+        HarnessRuntimeMethods.harnessListSessionCheckpointsPaginated(
             config: config,
             sessionId: sessionId,
             pageSize: pageSize,
@@ -361,12 +361,12 @@ extension HarnessRuntimeNamespace {
     /// PENDING on this endpoint and need no poll loop. The checkpoint binds the machine-state capture to the event-log
     /// cursor at the cut, so it can later seed forks (POST .../fork) and rollback. Checkpoints are taken between turns;
     /// a session with an active turn in flight returns 409.
-    public func harnessCreateSessionCheckpoint(
+    func harnessCreateSessionCheckpoint(
         sessionId: String,
         label: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateCheckpointResponse {
-        return try await HarnessRuntimeMethods.harnessCreateSessionCheckpoint(
+        try await HarnessRuntimeMethods.harnessCreateSessionCheckpoint(
             config: config,
             sessionId: sessionId,
             label: label,
@@ -375,12 +375,12 @@ extension HarnessRuntimeNamespace {
     }
 
     /// GetCheckpoint returns the current snapshot of a checkpoint.
-    public func harnessGetSessionCheckpoint(
+    func harnessGetSessionCheckpoint(
         sessionId: String,
         checkpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GetCheckpointResponse {
-        return try await HarnessRuntimeMethods.harnessGetSessionCheckpoint(
+        try await HarnessRuntimeMethods.harnessGetSessionCheckpoint(
             config: config,
             sessionId: sessionId,
             checkpointId: checkpointId,
@@ -390,12 +390,12 @@ extension HarnessRuntimeNamespace {
 
     /// Idempotent: deleting an already-gone checkpoint still returns 200. Removes the DB row and the substrate
     /// checkpoint.
-    public func harnessDeleteSessionCheckpoint(
+    func harnessDeleteSessionCheckpoint(
         sessionId: String,
         checkpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeleteCheckpointResponse {
-        return try await HarnessRuntimeMethods.harnessDeleteSessionCheckpoint(
+        try await HarnessRuntimeMethods.harnessDeleteSessionCheckpoint(
             config: config,
             sessionId: sessionId,
             checkpointId: checkpointId,
@@ -405,12 +405,12 @@ extension HarnessRuntimeNamespace {
 
     /// In-place restore: boots a fresh sandbox from the checkpoint and atomically swaps the session's sandbox pointer
     /// to it, so the session keeps its same session_id; the old sandbox is then torn down.
-    public func harnessRevertSessionCheckpoint(
+    func harnessRevertSessionCheckpoint(
         sessionId: String,
         checkpointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> RollbackToCheckpointResponse {
-        return try await HarnessRuntimeMethods.harnessRevertSessionCheckpoint(
+        try await HarnessRuntimeMethods.harnessRevertSessionCheckpoint(
             config: config,
             sessionId: sessionId,
             checkpointId: checkpointId,
@@ -422,13 +422,13 @@ extension HarnessRuntimeNamespace {
     /// other session (input, HITL), with parent_session_id and fork_id set for lineage. When from_checkpoint_id is
     /// omitted, an implicit checkpoint of the session "now" is captured first and the children fork from that.
     /// All-or-nothing: on failure nothing is left running.
-    public func harnessCreateSessionFork(
+    func harnessCreateSessionFork(
         sessionId: String,
         fromCheckpointId: String? = nil,
         count: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ForkSessionResponse {
-        return try await HarnessRuntimeMethods.harnessCreateSessionFork(
+        try await HarnessRuntimeMethods.harnessCreateSessionFork(
             config: config,
             sessionId: sessionId,
             fromCheckpointId: fromCheckpointId,
@@ -441,7 +441,7 @@ extension HarnessRuntimeNamespace {
     /// through the guest-fronting proxy), which unblocks the gated agent action. The resolution is also echoed to all
     /// attached clients as a HITLResolved event on StreamSession. Returns 204 No Content on success.
     @discardableResult
-    public func harnessPostSessionHitl(
+    func harnessPostSessionHitl(
         sessionId: String,
         requestId: String,
         outcome: HitlOutcome,
@@ -450,7 +450,7 @@ extension HarnessRuntimeNamespace {
         source: ResolutionSource? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await HarnessRuntimeMethods.harnessPostSessionHitl(
+        try await HarnessRuntimeMethods.harnessPostSessionHitl(
             config: config,
             sessionId: sessionId,
             requestId: requestId,
@@ -463,15 +463,15 @@ extension HarnessRuntimeNamespace {
     }
 }
 
-extension HarnessRuntimeNamespace {
+public extension HarnessRuntimeNamespace {
     /// The agent observes it on its next turn and emits subsequent events via StreamSession. The input is forwarded to
     /// the owning microVM's OHR inbound surface, which attributes it to a run and returns the run id.
-    public func harnessCreateSessionInput(
+    func harnessCreateSessionInput(
         sessionId: String,
         text: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SendInputResponse {
-        return try await HarnessRuntimeMethods.harnessCreateSessionInput(
+        try await HarnessRuntimeMethods.harnessCreateSessionInput(
             config: config,
             sessionId: sessionId,
             text: text,
@@ -483,12 +483,12 @@ extension HarnessRuntimeNamespace {
     /// sessions count against quota. Clients learn state via GetSession/ListSessions; no live session.updated event is
     /// emitted.
     @discardableResult
-    public func harnessPostSessionPause(
+    func harnessPostSessionPause(
         sessionId: String,
         xDeviceUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await HarnessRuntimeMethods.harnessPostSessionPause(
+        try await HarnessRuntimeMethods.harnessPostSessionPause(
             config: config,
             sessionId: sessionId,
             xDeviceUuid: xDeviceUuid,
@@ -500,12 +500,12 @@ extension HarnessRuntimeNamespace {
     /// also occurs when SendInput or ResolveHITL is called on a paused session. Returns synchronously once the sandbox
     /// is ready.
     @discardableResult
-    public func harnessPostSessionResume(
+    func harnessPostSessionResume(
         sessionId: String,
         xDeviceUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await HarnessRuntimeMethods.harnessPostSessionResume(
+        try await HarnessRuntimeMethods.harnessPostSessionResume(
             config: config,
             sessionId: sessionId,
             xDeviceUuid: xDeviceUuid,
@@ -515,7 +515,7 @@ extension HarnessRuntimeNamespace {
 
     /// Runs `argv` directly in the guest (no shell). Stdout/stderr are buffered and capped at 1 MiB each; truncation is
     /// indicated via response headers when present. A non-zero exit code is still HTTP 200.
-    public func harnessPostSessionSandboxExec(
+    func harnessPostSessionSandboxExec(
         sessionId: String,
         argv: [String],
         workdir: String? = nil,
@@ -523,7 +523,7 @@ extension HarnessRuntimeNamespace {
         timeoutSeconds: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExecInSandboxResponse {
-        return try await HarnessRuntimeMethods.harnessPostSessionSandboxExec(
+        try await HarnessRuntimeMethods.harnessPostSessionSandboxExec(
             config: config,
             sessionId: sessionId,
             argv: argv,

@@ -117,59 +117,59 @@ public struct Batch: Codable, Sendable, SdkResource {
     }
 }
 
-extension Batch {
-    public init(from decoder: Decoder) throws {
+public extension Batch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.batchId = try container.sdkDecodeRequired(.batchId)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.provider = try container.sdkDecodeRequired(.provider)
-        self.completionWindow = try container.sdkDecodeRequired(.completionWindow)
-        self.inputFileId = try container.sdkDecodeRequired(.inputFileId)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.outputFileId = try container.sdkDecodeIfPresent(.outputFileId)
-        self.errorFileId = try container.sdkDecodeIfPresent(.errorFileId)
-        self.requestCounts = try container.sdkDecodeIfPresent(.requestCounts)
-        self.requestId = try container.sdkDecodeIfPresent(.requestId)
-        self.metadata = try container.sdkDecodeIfPresent(.metadata)
-        self.errors = try container.sdkDecodeIfPresent(.errors)
-        self.inProgressAt = try container.sdkDecodeIfPresent(.inProgressAt)
-        self.finalizingAt = try container.sdkDecodeIfPresent(.finalizingAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.cancelledAt = try container.sdkDecodeIfPresent(.cancelledAt)
-        self.failedAt = try container.sdkDecodeIfPresent(.failedAt)
+        batchId = try container.sdkDecodeRequired(.batchId)
+        status = try container.sdkDecodeRequired(.status)
+        provider = try container.sdkDecodeRequired(.provider)
+        completionWindow = try container.sdkDecodeRequired(.completionWindow)
+        inputFileId = try container.sdkDecodeRequired(.inputFileId)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        outputFileId = try container.sdkDecodeIfPresent(.outputFileId)
+        errorFileId = try container.sdkDecodeIfPresent(.errorFileId)
+        requestCounts = try container.sdkDecodeIfPresent(.requestCounts)
+        requestId = try container.sdkDecodeIfPresent(.requestId)
+        metadata = try container.sdkDecodeIfPresent(.metadata)
+        errors = try container.sdkDecodeIfPresent(.errors)
+        inProgressAt = try container.sdkDecodeIfPresent(.inProgressAt)
+        finalizingAt = try container.sdkDecodeIfPresent(.finalizingAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        cancelledAt = try container.sdkDecodeIfPresent(.cancelledAt)
+        failedAt = try container.sdkDecodeIfPresent(.failedAt)
         try sdkValidateConstraints()
     }
 }
 
 extension Batch {
     func sdkValidateConstraints() throws {
-            try sdkValidateUuid("batch_id", self.batchId)
-            try sdkValidateUuid("input_file_id", self.inputFileId)
-            try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
-        if let value = self.outputFileId {
+        try sdkValidateUuid("batch_id", batchId)
+        try sdkValidateUuid("input_file_id", inputFileId)
+        try sdkValidateDateTime("created_at", sdkWireString(createdAt))
+        if let value = outputFileId {
             try sdkValidateUuid("output_file_id", value)
         }
-        if let value = self.errorFileId {
+        if let value = errorFileId {
             try sdkValidateUuid("error_file_id", value)
         }
-        if let value = self.inProgressAt {
+        if let value = inProgressAt {
             try sdkValidateDateTime("in_progress_at", sdkWireString(value))
         }
-        if let value = self.finalizingAt {
+        if let value = finalizingAt {
             try sdkValidateDateTime("finalizing_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.expiresAt {
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
-        if let value = self.cancelledAt {
+        if let value = cancelledAt {
             try sdkValidateDateTime("cancelled_at", sdkWireString(value))
         }
-        if let value = self.failedAt {
+        if let value = failedAt {
             try sdkValidateDateTime("failed_at", sdkWireString(value))
         }
     }
@@ -197,12 +197,12 @@ public struct BatchErrorsItem: Codable, Sendable {
     }
 }
 
-extension BatchErrorsItem {
-    public init(from decoder: Decoder) throws {
+public extension BatchErrorsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.message = try container.sdkDecodeIfPresent(.message)
-        self.line = try container.sdkDecodeIfPresent(.line)
+        code = try container.sdkDecodeIfPresent(.code)
+        message = try container.sdkDecodeIfPresent(.message)
+        line = try container.sdkDecodeIfPresent(.line)
     }
 }
 
@@ -226,12 +226,12 @@ public struct BatchRequestCounts: Codable, Sendable {
     }
 }
 
-extension BatchRequestCounts {
-    public init(from decoder: Decoder) throws {
+public extension BatchRequestCounts {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.total = try container.sdkDecodeIfPresent(.total)
-        self.completed = try container.sdkDecodeIfPresent(.completed)
-        self.failed = try container.sdkDecodeIfPresent(.failed)
+        total = try container.sdkDecodeIfPresent(.total)
+        completed = try container.sdkDecodeIfPresent(.completed)
+        failed = try container.sdkDecodeIfPresent(.failed)
     }
 }
 

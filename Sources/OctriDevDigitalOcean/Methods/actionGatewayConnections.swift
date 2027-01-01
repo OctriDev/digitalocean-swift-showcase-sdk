@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Connects one of your users, identified by `user_id`, to a provider so tools can act on their account. An OAuth
     /// connection starts pending, and authorization carries the URL to send the user to; read the connection until it
     /// is active or expired. A connection through a team API-key credential is active immediately. There is one
@@ -30,7 +30,7 @@ extension ActionGatewayMethods {
     ///     DigitalOcean's shared OAuth application.
     ///   - network: Optional private network for the connection's calls. Requires VPC
     ///     networking to be enabled for your account (403 otherwise).
-    public static func connectionsCreate(
+    static func connectionsCreate(
         config: ClientConfig,
         provider: String,
         userId: String,
@@ -65,7 +65,7 @@ extension ActionGatewayMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -82,11 +82,11 @@ struct ConnectionsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.provider, forKey: SdkCodingKey("provider"))
-        try keyedContainer.encode(self.userId, forKey: SdkCodingKey("user_id"))
-        try keyedContainer.encodeIfPresent(self.scopes, forKey: SdkCodingKey("scopes"))
-        try keyedContainer.encodeIfPresent(self.connectionParameters, forKey: SdkCodingKey("connection_parameters"))
-        try keyedContainer.encodeIfPresent(self.credential, forKey: SdkCodingKey("credential"))
-        try keyedContainer.encodeIfPresent(self.network, forKey: SdkCodingKey("network"))
+        try keyedContainer.encode(provider, forKey: SdkCodingKey("provider"))
+        try keyedContainer.encode(userId, forKey: SdkCodingKey("user_id"))
+        try keyedContainer.encodeIfPresent(scopes, forKey: SdkCodingKey("scopes"))
+        try keyedContainer.encodeIfPresent(connectionParameters, forKey: SdkCodingKey("connection_parameters"))
+        try keyedContainer.encodeIfPresent(credential, forKey: SdkCodingKey("credential"))
+        try keyedContainer.encodeIfPresent(network, forKey: SdkCodingKey("network"))
     }
 }

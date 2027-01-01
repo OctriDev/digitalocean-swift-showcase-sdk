@@ -13,7 +13,6 @@ public indirect enum CertificatesCreateRequestBody: Sendable {
 }
 
 extension CertificatesCreateRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,8 +40,8 @@ extension CertificatesCreateRequestBody: Codable {
 
 extension CertificatesCreateRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(CertificateRequestLetsEncrypt.self, as: Self.certificateRequestLetsEncrypt)
-        closest.offer(CertificateRequestCustom.self, as: Self.certificateRequestCustom)
+        closest.offer(CertificateRequestLetsEncrypt.self, as: certificateRequestLetsEncrypt)
+        closest.offer(CertificateRequestCustom.self, as: certificateRequestCustom)
     }
 }
 
@@ -51,7 +50,9 @@ extension CertificatesCreateRequestBody {
         if let value = try? container.decode(CertificateRequestLetsEncrypt.self) {
             return .certificateRequestLetsEncrypt(value)
         }
-        if let value = try? container.decode(CertificateRequestCustom.self) { return .certificateRequestCustom(value) }
+        if let value = try? container.decode(CertificateRequestCustom.self) {
+            return .certificateRequestCustom(value)
+        }
         return nil
     }
 }

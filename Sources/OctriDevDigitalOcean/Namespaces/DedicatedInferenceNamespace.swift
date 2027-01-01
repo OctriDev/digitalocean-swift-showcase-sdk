@@ -20,7 +20,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         dedicatedInferenceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DedicatedInferenceResponse {
-        return try await DedicatedInferenceMethods.dedicatedInferencesGet(
+        try await DedicatedInferenceMethods.dedicatedInferencesGet(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             requestOptions: requestOptions
@@ -36,7 +36,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         accessTokens: DedicatedInferenceUpdateRequestRequestAccessTokens? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DedicatedInferenceUpdateAccepted {
-        return try await DedicatedInferenceMethods.dedicatedInferencesPatch(
+        try await DedicatedInferenceMethods.dedicatedInferencesPatch(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             spec: spec,
@@ -53,7 +53,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         dedicatedInferenceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DedicatedInferenceMethods.dedicatedInferencesDelete(
+        try await DedicatedInferenceMethods.dedicatedInferencesDelete(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             requestOptions: requestOptions
@@ -68,7 +68,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         region: DedicatedInferencesListRegion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllDedicatedInferences {
-        return try await DedicatedInferenceMethods.dedicatedInferencesList(
+        try await DedicatedInferenceMethods.dedicatedInferencesList(
             config: config,
             perPage: perPage,
             page: page,
@@ -87,7 +87,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         accessTokens: [String: String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DedicatedInferenceProvisioning {
-        return try await DedicatedInferenceMethods.dedicatedInferencesCreate(
+        try await DedicatedInferenceMethods.dedicatedInferencesCreate(
             config: config,
             spec: spec,
             accessTokens: accessTokens,
@@ -105,7 +105,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         slug: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AcceleratorsList {
-        return try await DedicatedInferenceMethods.dedicatedInferencesListAccelerators(
+        try await DedicatedInferenceMethods.dedicatedInferencesListAccelerators(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             perPage: perPage,
@@ -122,7 +122,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         acceleratorId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DedicatedInferenceAccelerator {
-        return try await DedicatedInferenceMethods.dedicatedInferencesGetAccelerator(
+        try await DedicatedInferenceMethods.dedicatedInferencesGetAccelerator(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             acceleratorId: acceleratorId,
@@ -136,7 +136,7 @@ public final class DedicatedInferenceNamespace: Sendable {
         dedicatedInferenceId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> CaCertificate {
-        return try await DedicatedInferenceMethods.dedicatedInferencesGetCa(
+        try await DedicatedInferenceMethods.dedicatedInferencesGetCa(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             requestOptions: requestOptions
@@ -144,16 +144,16 @@ public final class DedicatedInferenceNamespace: Sendable {
     }
 }
 
-extension DedicatedInferenceNamespace {
+public extension DedicatedInferenceNamespace {
     /// List all access tokens for a Dedicated Inference instance. Token values are not returned; only id, name,
     /// created_at, and is_managed. Send a GET request to `/v2/dedicated-inferences/{dedicated_inference_id}/tokens`.
-    public func listTokens(
+    func listTokens(
         dedicatedInferenceId: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TokensList {
-        return try await DedicatedInferenceMethods.dedicatedInferencesListTokens(
+        try await DedicatedInferenceMethods.dedicatedInferencesListTokens(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             perPage: perPage,
@@ -165,12 +165,12 @@ extension DedicatedInferenceNamespace {
     /// Create a new access token for a Dedicated Inference instance. Send a POST request to
     /// `/v2/dedicated-inferences/{dedicated_inference_id}/tokens` with a `name`. The token value is returned only once
     /// in the response; store it securely.
-    public func createTokens(
+    func createTokens(
         dedicatedInferenceId: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> TokenCreated {
-        return try await DedicatedInferenceMethods.dedicatedInferencesCreateTokens(
+        try await DedicatedInferenceMethods.dedicatedInferencesCreateTokens(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             name: name,
@@ -181,12 +181,12 @@ extension DedicatedInferenceNamespace {
     /// Revoke (delete) an access token for a Dedicated Inference instance. Send a DELETE request to
     /// `/v2/dedicated-inferences/{dedicated_inference_id}/tokens/{token_id}`.
     @discardableResult
-    public func deleteTokens(
+    func deleteTokens(
         dedicatedInferenceId: String,
         tokenId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DedicatedInferenceMethods.dedicatedInferencesDeleteTokens(
+        try await DedicatedInferenceMethods.dedicatedInferencesDeleteTokens(
             config: config,
             dedicatedInferenceId: dedicatedInferenceId,
             tokenId: tokenId,
@@ -196,8 +196,8 @@ extension DedicatedInferenceNamespace {
 
     /// Get available Dedicated Inference sizes and pricing for supported GPUs. Send a GET request to
     /// `/v2/dedicated-inferences/sizes`.
-    public func listSizes(requestOptions: RequestOptions? = nil) async throws -> DedicatedInferenceSizesResponse {
-        return try await DedicatedInferenceMethods.dedicatedInferencesListSizes(
+    func listSizes(requestOptions: RequestOptions? = nil) async throws -> DedicatedInferenceSizesResponse {
+        try await DedicatedInferenceMethods.dedicatedInferencesListSizes(
             config: config,
             requestOptions: requestOptions
         )
@@ -205,9 +205,9 @@ extension DedicatedInferenceNamespace {
 
     /// Get supported GPU and model configurations for Dedicated Inference. Use this to discover supported GPU slugs and
     /// model slugs (e.g. Hugging Face). Send a GET request to `/v2/dedicated-inferences/gpu-model-config`.
-    public func getGpuModelConfig(requestOptions: RequestOptions? = nil) async
+    func getGpuModelConfig(requestOptions: RequestOptions? = nil) async
         throws -> DedicatedInferenceGpuModelConfigsResponse {
-        return try await DedicatedInferenceMethods.dedicatedInferencesGetGpuModelConfig(
+        try await DedicatedInferenceMethods.dedicatedInferencesGetGpuModelConfig(
             config: config,
             requestOptions: requestOptions
         )

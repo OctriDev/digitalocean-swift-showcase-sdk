@@ -9,7 +9,7 @@ import Foundation
 
 public enum LoadBalancersMethods {}
 
-extension LoadBalancersMethods {
+public extension LoadBalancersMethods {
     /// Creates a load balancer in the specified region and assigns Droplets to it. Provide either `droplet_ids` to
     /// select Droplets individually or `tag` to select Droplets by tag; these methods are mutually exclusive. A 202
     /// response confirms acceptance and returns the load balancer object.
@@ -19,7 +19,7 @@ extension LoadBalancersMethods {
     /// specific Droplet IDs. * Set `tag` to the name of a tag. All Droplets with this tag applied will be assigned to
     /// the load balancer. Additional Droplets will be automatically assigned as they are tagged. These methods are
     /// mutually exclusive.
-    public static func loadBalancersCreate(
+    static func loadBalancersCreate(
         config: ClientConfig,
         body: LoadBalancerCreateRequest,
         requestOptions: RequestOptions? = nil
@@ -28,7 +28,7 @@ extension LoadBalancersMethods {
             "POST",
             "/v2/load_balancers",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "loadBalancers_create",
             options: requestOptions,
@@ -42,17 +42,17 @@ extension LoadBalancersMethods {
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func loadBalancersList(
+    static func loadBalancersList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllLoadBalancers {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -67,7 +67,8 @@ extension LoadBalancersMethods {
             decoder: .json,
             operationId: "loadBalancers_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -76,7 +77,7 @@ extension LoadBalancersMethods {
     ///
     /// - Parameters:
     ///   - lbId: A unique identifier for a load balancer.
-    public static func loadBalancersGet(
+    static func loadBalancersGet(
         config: ClientConfig,
         lbId: String,
         requestOptions: RequestOptions? = nil
@@ -93,7 +94,7 @@ extension LoadBalancersMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

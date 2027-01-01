@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone` response.** Creating
     /// model API keys through this endpoint is no longer supported. To create a model access key, visit the manage page
     /// in the control panel. Previously, you could create a model API key by sending a POST request to
@@ -18,7 +18,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func genaiCreateModelApiKey(
+    static func genaiCreateModelApiKey(
         config: ClientConfig,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension AgentPlatformApiMethods {
                 "410": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,7 +53,7 @@ extension AgentPlatformApiMethods {
     ///   - apiKeyUuid: API key ID
     ///   - apiKeyUuid2: API key ID
     ///   - name: Name
-    public static func genaiUpdateModelApiKey(
+    static func genaiUpdateModelApiKey(
         config: ClientConfig,
         apiKeyUuid: String,
         apiKeyUuid2: String? = nil,
@@ -75,7 +75,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -87,7 +87,7 @@ struct GenaiCreateModelApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }
 
@@ -97,7 +97,7 @@ struct GenaiUpdateModelApiKeyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.apiKeyUuid2, forKey: SdkCodingKey("api_key_uuid"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(apiKeyUuid2, forKey: SdkCodingKey("api_key_uuid"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

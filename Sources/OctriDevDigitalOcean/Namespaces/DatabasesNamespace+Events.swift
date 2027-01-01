@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To list all of the cluster events, send a GET request to `/v2/databases/$DATABASE_ID/events`. The result will be
     /// a JSON object with a `events` key.
-    public func listEventsLogs(
+    func listEventsLogs(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EventsLogsResponse {
-        return try await DatabasesMethods.databasesListEventsLogs(
+        try await DatabasesMethods.databasesListEventsLogs(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions

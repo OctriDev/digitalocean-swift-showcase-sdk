@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To get a signed URL for indexing job details, send a GET request to
     /// `/v2/gen-ai/indexing_jobs/{uuid}/details_signed_url`.
     ///
     /// - Parameters:
     ///   - indexingJobUuid: The uuid of the indexing job
-    public static func genaiGetIndexingJobDetailsSignedUrl(
+    static func genaiGetIndexingJobDetailsSignedUrl(
         config: ClientConfig,
         indexingJobUuid: String,
         requestOptions: RequestOptions? = nil
@@ -23,7 +23,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/indexing_jobs/",
                 sdkPathParameter("indexing_job_uuid", indexingJobUuid),
-                "/details_signed_url"
+                "/details_signed_url",
             ].joined(),
             config: config,
             decoder: .json,
@@ -34,7 +34,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: Indexing job id
-    public static func genaiGetIndexingJob(
+    static func genaiGetIndexingJob(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - uuid: A unique identifier for an indexing job.
     ///   - uuid2: A unique identifier for an indexing job.
-    public static func genaiCancelIndexingJob(
+    static func genaiCancelIndexingJob(
         config: ClientConfig,
         uuid: String,
         uuid2: String? = nil,
@@ -93,7 +93,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -105,6 +105,6 @@ struct GenaiCancelIndexingJobRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
     }
 }

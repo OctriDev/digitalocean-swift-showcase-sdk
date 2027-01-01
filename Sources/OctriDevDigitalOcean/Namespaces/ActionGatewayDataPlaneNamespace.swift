@@ -23,7 +23,7 @@ public final class ActionGatewayDataPlaneNamespace: Sendable {
         ifNoneMatch: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionToolsResponse {
-        return try await ActionGatewayDataPlaneMethods.gatewayToolsList(
+        try await ActionGatewayDataPlaneMethods.gatewayToolsList(
             config: config,
             xSessionId: xSessionId,
             pageSize: pageSize,
@@ -43,7 +43,7 @@ public final class ActionGatewayDataPlaneNamespace: Sendable {
         ifNoneMatch: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<SessionTool, Swift.Error> {
-        return ActionGatewayDataPlaneMethods.gatewayToolsListPaginated(
+        ActionGatewayDataPlaneMethods.gatewayToolsListPaginated(
             config: config,
             xSessionId: xSessionId,
             pageSize: pageSize,
@@ -66,7 +66,7 @@ public final class ActionGatewayDataPlaneNamespace: Sendable {
         limit: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DataPlaneSearchToolsResponse {
-        return try await ActionGatewayDataPlaneMethods.gatewayToolsListSearch(
+        try await ActionGatewayDataPlaneMethods.gatewayToolsListSearch(
             config: config,
             xSessionId: xSessionId,
             queries: queries,
@@ -91,7 +91,7 @@ public final class ActionGatewayDataPlaneNamespace: Sendable {
         rationale: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InvokeToolsResponse {
-        return try await ActionGatewayDataPlaneMethods.gatewayToolsRun(
+        try await ActionGatewayDataPlaneMethods.gatewayToolsRun(
             config: config,
             xSessionId: xSessionId,
             tools: tools,
@@ -113,7 +113,7 @@ public final class ActionGatewayDataPlaneNamespace: Sendable {
         code: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExecuteCodeResponse {
-        return try await ActionGatewayDataPlaneMethods.gatewayCodeRun(
+        try await ActionGatewayDataPlaneMethods.gatewayCodeRun(
             config: config,
             xSessionId: xSessionId,
             code: code,
@@ -133,7 +133,7 @@ public final class ActionGatewayDataPlaneNamespace: Sendable {
         decision: ApprovalDecisionDecision,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApprovalDecisionResponse {
-        return try await ActionGatewayDataPlaneMethods.gatewaySessionApprovalsUpdate(
+        try await ActionGatewayDataPlaneMethods.gatewaySessionApprovalsUpdate(
             config: config,
             sessionId: sessionId,
             approvalId: approvalId,
@@ -151,7 +151,7 @@ public final class ActionGatewayDataPlaneNamespace: Sendable {
         decision: ApprovalDecisionDecision,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApprovalDecisionResponse {
-        return try await ActionGatewayDataPlaneMethods.gatewayApprovalsUpdate(
+        try await ActionGatewayDataPlaneMethods.gatewayApprovalsUpdate(
             config: config,
             approvalId: approvalId,
             xSessionId: xSessionId,

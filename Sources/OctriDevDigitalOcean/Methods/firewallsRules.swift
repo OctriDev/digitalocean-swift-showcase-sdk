@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FirewallsMethods {
+public extension FirewallsMethods {
     /// Adds inbound or outbound access rules to a firewall. Provide at least one of `inbound_rules` or
     /// `outbound_rules`; you can include both arrays in the same request.
     ///
@@ -19,7 +19,7 @@ extension FirewallsMethods {
     /// - Parameters:
     ///   - firewallId: A unique ID that can be used to identify and reference a
     ///     firewall.
-    public static func firewallsAddRules(
+    static func firewallsAddRules(
         config: ClientConfig,
         firewallId: String,
         body: FirewallsAddRulesRequestBody? = nil,
@@ -31,7 +31,7 @@ extension FirewallsMethods {
             "POST",
             ["/v2/firewalls/", sdkPathParameter("firewall_id", firewallId), "/rules"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .empty,
             operationId: "firewalls_add_rules",
             options: requestOptions,
@@ -41,7 +41,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -58,7 +58,7 @@ extension FirewallsMethods {
     /// - Parameters:
     ///   - firewallId: A unique ID that can be used to identify and reference a
     ///     firewall.
-    public static func firewallsDeleteRules(
+    static func firewallsDeleteRules(
         config: ClientConfig,
         firewallId: String,
         body: FirewallsDeleteRulesRequestBody? = nil,
@@ -70,7 +70,7 @@ extension FirewallsMethods {
             "DELETE",
             ["/v2/firewalls/", sdkPathParameter("firewall_id", firewallId), "/rules"].joined(),
             config: config,
-            rawBody: (try body.map { try sdkEncodeBody($0, contentType: "application/json") }),
+            rawBody: (body.map { try sdkEncodeBody($0, contentType: "application/json") }),
             decoder: .empty,
             operationId: "firewalls_delete_rules",
             options: requestOptions,
@@ -80,7 +80,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

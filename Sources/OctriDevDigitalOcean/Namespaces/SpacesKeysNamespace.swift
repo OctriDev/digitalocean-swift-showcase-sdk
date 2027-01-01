@@ -25,7 +25,7 @@ public final class SpacesKeysNamespace: Sendable {
         permission: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> KeyList {
-        return try await SpacesKeysMethods.spacesKeyList(
+        try await SpacesKeysMethods.spacesKeyList(
             config: config,
             perPage: perPage,
             page: page,
@@ -46,7 +46,7 @@ public final class SpacesKeysNamespace: Sendable {
         grants: [Grant]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> KeyCreate {
-        return try await SpacesKeysMethods.spacesKeyCreate(
+        try await SpacesKeysMethods.spacesKeyCreate(
             config: config,
             name: name,
             grants: grants,
@@ -57,7 +57,7 @@ public final class SpacesKeysNamespace: Sendable {
     /// To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
     /// return the Access Key.
     public func get(accessKey: String, requestOptions: RequestOptions? = nil) async throws -> KeyGet {
-        return try await SpacesKeysMethods.spacesKeyGet(
+        try await SpacesKeysMethods.spacesKeyGet(
             config: config,
             accessKey: accessKey,
             requestOptions: requestOptions
@@ -68,7 +68,7 @@ public final class SpacesKeysNamespace: Sendable {
     /// return a `204 No Content` status code.
     @discardableResult
     public func delete(accessKey: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await SpacesKeysMethods.spacesKeyDelete(
+        try await SpacesKeysMethods.spacesKeyDelete(
             config: config,
             accessKey: accessKey,
             requestOptions: requestOptions
@@ -83,7 +83,7 @@ public final class SpacesKeysNamespace: Sendable {
         grants: [Grant]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> KeyUpdate {
-        return try await SpacesKeysMethods.spacesKeyUpdate(
+        try await SpacesKeysMethods.spacesKeyUpdate(
             config: config,
             accessKey: accessKey,
             name: name,
@@ -100,7 +100,7 @@ public final class SpacesKeysNamespace: Sendable {
         grants: [Grant]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> KeyUpdate {
-        return try await SpacesKeysMethods.spacesKeyPatch(
+        try await SpacesKeysMethods.spacesKeyPatch(
             config: config,
             accessKey: accessKey,
             name: name,

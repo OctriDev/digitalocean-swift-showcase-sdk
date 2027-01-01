@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_assign_resources")
         let actual = try await client.projectResources.projectsAssignResources(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    resources: example.argument("resources")
-                )
+            projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            resources: example.argument("resources")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_assign_resources", "401")
         await example.expectError(401) {
-        try await client.projectResources.projectsAssignResources(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    resources: example.argument("resources")
-                )
+            try await client.projectResources.projectsAssignResources(
+                projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                resources: example.argument("resources")
+            )
         }
     }
 
@@ -31,8 +31,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_assign_resources_default")
         let actual = try await client.projectResources.projectsAssignResourcesDefault(
-                    resources: example.argument("resources")
-                )
+            resources: example.argument("resources")
+        )
         try example.expect(actual)
     }
 
@@ -40,9 +40,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_assign_resources_default", "401")
         await example.expectError(401) {
-        try await client.projectResources.projectsAssignResourcesDefault(
-                    resources: example.argument("resources")
-                )
+            try await client.projectResources.projectsAssignResourcesDefault(
+                resources: example.argument("resources")
+            )
         }
     }
 
@@ -50,10 +50,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("projects_list_resources")
         let actual = try await client.projectResources.projectsListResources(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -61,11 +61,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_list_resources", "401")
         await example.expectError(401) {
-        try await client.projectResources.projectsListResources(
-                    projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.projectResources.projectsListResources(
+                projectId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -80,7 +80,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("projects_list_resources_default", "401")
         await example.expectError(401) {
-        try await client.projectResources.projectsListResourcesDefault()
+            try await client.projectResources.projectsListResourcesDefault()
         }
     }
 }

@@ -16,7 +16,7 @@ public final class FloatingIpActionsNamespace: Sendable {
     /// To retrieve all actions that have been executed on a floating IP, send a GET request to
     /// `/v2/floating_ips/$FLOATING_IP/actions`.
     public func list(floatingIp: String, requestOptions: RequestOptions? = nil) async throws -> FloatingIpActions {
-        return try await FloatingIpActionsMethods.floatingIpsActionList(
+        try await FloatingIpActionsMethods.floatingIpsActionList(
             config: config,
             floatingIp: floatingIp,
             requestOptions: requestOptions
@@ -28,14 +28,15 @@ public final class FloatingIpActionsNamespace: Sendable {
     /// the operation.
     ///
     /// To initiate an action on a floating IP send a POST request to `/v2/floating_ips/$FLOATING_IP/actions`. In the
-    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
+    /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details
+    /// |------------|-------- |
     /// `assign` | Assigns a floating IP to a Droplet | `unassign` | Unassign a floating IP from a Droplet
     public func post(
         floatingIp: String,
         body: FloatingIPsActionPostRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpAction {
-        return try await FloatingIpActionsMethods.floatingIpsActionPost(
+        try await FloatingIpActionsMethods.floatingIpsActionPost(
             config: config,
             floatingIp: floatingIp,
             body: body,
@@ -50,7 +51,7 @@ public final class FloatingIpActionsNamespace: Sendable {
         actionId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> FloatingIpAction {
-        return try await FloatingIpActionsMethods.floatingIpsActionGet(
+        try await FloatingIpActionsMethods.floatingIpsActionGet(
             config: config,
             floatingIp: floatingIp,
             actionId: actionId,

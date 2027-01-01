@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ImagesMethods {
+public extension ImagesMethods {
     /// To cancel an account transfer for an image, send a POST request to
     /// `/v2/images/$IMAGE_ID/account_transfer/cancel`. Only the sender of an image account transfer can cancel the
     /// transfer. If the transfer is canceled, the image will remain in the sender's account and will not be transferred
@@ -18,7 +18,7 @@ extension ImagesMethods {
     ///     specific image.
     ///   - transferId: A unique number that used to identify and reference an image
     ///     account transfer.
-    public static func imagesPostAccountTransferCancel(
+    static func imagesPostAccountTransferCancel(
         config: ClientConfig,
         imageId: Int,
         transferId: Int,
@@ -40,7 +40,7 @@ extension ImagesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -56,7 +56,7 @@ extension ImagesMethods {
     ///     specific image.
     ///   - transferId: A unique number that used to identify and reference an image
     ///     account transfer.
-    public static func imagesPostAccountTransferDecline(
+    static func imagesPostAccountTransferDecline(
         config: ClientConfig,
         imageId: Int,
         transferId: Int,
@@ -78,7 +78,7 @@ extension ImagesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -90,7 +90,7 @@ struct ImagesPostAccountTransferCancelRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.transferId, forKey: SdkCodingKey("transfer_id"))
+        try keyedContainer.encode(transferId, forKey: SdkCodingKey("transfer_id"))
     }
 }
 
@@ -99,6 +99,6 @@ struct ImagesPostAccountTransferDeclineRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.transferId, forKey: SdkCodingKey("transfer_id"))
+        try keyedContainer.encode(transferId, forKey: SdkCodingKey("transfer_id"))
     }
 }

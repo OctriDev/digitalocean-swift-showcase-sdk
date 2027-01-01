@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
     ///
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListIndexingJobs(
+    static func genaiListIndexingJobs(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -35,8 +35,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -46,7 +47,7 @@ extension AgentPlatformApiMethods {
     ///   - dataSourceUuids: List of data source ids to index, if none are provided,
     ///     all data sources will be indexed
     ///   - knowledgeBaseUuid: Knowledge base id
-    public static func genaiCreateIndexingJob(
+    static func genaiCreateIndexingJob(
         config: ClientConfig,
         dataSourceUuids: [String]? = nil,
         knowledgeBaseUuid: String? = nil,
@@ -70,7 +71,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -81,7 +82,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - indexingJobUuid: Uuid of the indexing job
-    public static func genaiListIndexingJobDataSources(
+    static func genaiListIndexingJobDataSources(
         config: ClientConfig,
         indexingJobUuid: String,
         requestOptions: RequestOptions? = nil
@@ -91,7 +92,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/indexing_jobs/",
                 sdkPathParameter("indexing_job_uuid", indexingJobUuid),
-                "/data_sources"
+                "/data_sources",
             ].joined(),
             config: config,
             decoder: .json,
@@ -102,7 +103,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -115,7 +116,7 @@ struct GenaiCreateIndexingJobRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.dataSourceUuids, forKey: SdkCodingKey("data_source_uuids"))
-        try keyedContainer.encodeIfPresent(self.knowledgeBaseUuid, forKey: SdkCodingKey("knowledge_base_uuid"))
+        try keyedContainer.encodeIfPresent(dataSourceUuids, forKey: SdkCodingKey("data_source_uuids"))
+        try keyedContainer.encodeIfPresent(knowledgeBaseUuid, forKey: SdkCodingKey("knowledge_base_uuid"))
     }
 }

@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayNamespace {
+public extension ActionGatewayNamespace {
     /// Registers a remote MCP server for your team, using the streamable HTTP transport. The server starts with
     /// `syncStatus` pending and no tools: discover its tools with `POST .../mcp-servers/{server_ref}/resync`, then
     /// choose which to enable with `PUT .../mcp-servers/{server_ref}/tools`. The endpoint must be HTTPS and resolve
     /// only to public IP addresses. The number of servers per team is limited (10 by default); registering beyond it
     /// returns 429. Returns 409 when `serverRef` is already in use.
-    public func mcpServersCreate(
+    func mcpServersCreate(
         options: ActionGatewayMethods.McpServersCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> McpServerResponse {
-        return try await ActionGatewayMethods.mcpServersCreate(
+        try await ActionGatewayMethods.mcpServersCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -25,16 +25,16 @@ extension ActionGatewayNamespace {
     }
 
     /// Returns every MCP server your team has registered, sorted by `serverRef`.
-    public func mcpServersList(requestOptions: RequestOptions? = nil) async throws -> ListMcpServersResponse {
-        return try await ActionGatewayMethods.mcpServersList(config: config, requestOptions: requestOptions)
+    func mcpServersList(requestOptions: RequestOptions? = nil) async throws -> ListMcpServersResponse {
+        try await ActionGatewayMethods.mcpServersList(config: config, requestOptions: requestOptions)
     }
 
     /// Returns one of your team's MCP servers, or 404 when your team has none with this `serverRef`.
-    public func mcpServersGet(
+    func mcpServersGet(
         serverRef: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> McpServerResponse {
-        return try await ActionGatewayMethods.mcpServersGet(
+        try await ActionGatewayMethods.mcpServersGet(
             config: config,
             serverRef: serverRef,
             requestOptions: requestOptions
@@ -48,12 +48,12 @@ extension ActionGatewayNamespace {
     ///
     /// Changes the server's description, which is shown on its catalog card immediately. The endpoint and credentials
     /// cannot be changed; to change them, delete the server and register it again.
-    public func mcpServersPatch(
+    func mcpServersPatch(
         serverRef: String,
         description: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> McpServerResponse {
-        return try await ActionGatewayMethods.mcpServersPatch(
+        try await ActionGatewayMethods.mcpServersPatch(
             config: config,
             serverRef: serverRef,
             description: description,
@@ -65,11 +65,11 @@ extension ActionGatewayNamespace {
     /// supplied at registration is deleted; a `credentialRef` you supplied is left untouched. For a server registered
     /// with `credentialRefSource` connection, every user connection made through its OAuth client is revoked. Returns
     /// the deleted server, or 404 when it does not exist.
-    public func mcpServersDelete(
+    func mcpServersDelete(
         serverRef: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> McpServerResponse {
-        return try await ActionGatewayMethods.mcpServersDelete(
+        try await ActionGatewayMethods.mcpServersDelete(
             config: config,
             serverRef: serverRef,
             requestOptions: requestOptions
@@ -84,12 +84,12 @@ extension ActionGatewayNamespace {
     /// `user_id` is required; if that user has not authorized the server yet, the response carries authorization with
     /// the URL to send them to. Resyncs are rate limited per team, and a team can run only a few discoveries at once;
     /// either limit returns 429.
-    public func mcpServersRunResync(
+    func mcpServersRunResync(
         serverRef: String,
         userId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ResyncMcpServerResponse {
-        return try await ActionGatewayMethods.mcpServersRunResync(
+        try await ActionGatewayMethods.mcpServersRunResync(
             config: config,
             serverRef: serverRef,
             userId: userId,
@@ -99,11 +99,11 @@ extension ActionGatewayNamespace {
 
     /// Returns every tool discovered on the server, sorted by name, with whether each is enabled. Tools that have since
     /// disappeared from the server stay listed.
-    public func mcpServersListTools(
+    func mcpServersListTools(
         serverRef: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListMcpServerToolsResponse {
-        return try await ActionGatewayMethods.mcpServersListTools(
+        try await ActionGatewayMethods.mcpServersListTools(
             config: config,
             serverRef: serverRef,
             requestOptions: requestOptions
@@ -117,13 +117,13 @@ extension ActionGatewayNamespace {
     /// schema as when it was discovered. If any check fails or the server cannot be reached, the request fails with 400
     /// and nothing changes; resync and try again. An unknown tool slug is also rejected with 400. A request that needs
     /// verification counts against the resync rate limit (429). Returns the server's full tool list.
-    public func mcpServersUpdateTools(
+    func mcpServersUpdateTools(
         serverRef: String,
         enabledToolSlugs: [String],
         userId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListMcpServerToolsResponse {
-        return try await ActionGatewayMethods.mcpServersUpdateTools(
+        try await ActionGatewayMethods.mcpServersUpdateTools(
             config: config,
             serverRef: serverRef,
             enabledToolSlugs: enabledToolSlugs,

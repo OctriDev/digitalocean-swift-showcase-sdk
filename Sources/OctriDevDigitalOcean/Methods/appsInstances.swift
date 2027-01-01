@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Retrieve the list of running instances for a given application, including instance names and component types.
     /// Please note that these instances are ephemeral and may change over time. It is recommended not to make
     /// persistent changes or develop scripts that rely on their persistence.
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    public static func appsGetInstances(
+    static func appsGetInstances(
         config: ClientConfig,
         appId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Replaces the source configuration of a team template and kicks off a new build. Supply `source_oci_ref`,
     /// `base_template`, or both to update the template; the body fields are optional.
     ///
@@ -15,7 +15,7 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - templateId: The template UUID.
-    public static func harnessUpdateTemplate(
+    static func harnessUpdateTemplate(
         config: ClientConfig,
         templateId: String,
         sourceOciRef: String? = nil,
@@ -40,7 +40,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,7 +53,7 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - templateId: The template UUID.
-    public static func harnessDeleteTemplate(
+    static func harnessDeleteTemplate(
         config: ClientConfig,
         templateId: String,
         requestOptions: RequestOptions? = nil
@@ -72,7 +72,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -85,7 +85,7 @@ struct HarnessUpdateTemplateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.sourceOciRef, forKey: SdkCodingKey("source_oci_ref"))
-        try keyedContainer.encodeIfPresent(self.baseTemplate, forKey: SdkCodingKey("base_template"))
+        try keyedContainer.encodeIfPresent(sourceOciRef, forKey: SdkCodingKey("source_oci_ref"))
+        try keyedContainer.encodeIfPresent(baseTemplate, forKey: SdkCodingKey("base_template"))
     }
 }

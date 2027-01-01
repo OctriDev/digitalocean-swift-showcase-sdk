@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("sessions_delete")
         let actual = try await client.actionGateway.sessionsDelete(
-                    sessionUrn: "do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b"
-                )
+            sessionUrn: "do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("sessions_delete", "400")
         await example.expectError(400) {
-        try await client.actionGateway.sessionsDelete(
-                    sessionUrn: "do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b"
-                )
+            try await client.actionGateway.sessionsDelete(
+                sessionUrn: "do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b"
+            )
         }
     }
 }

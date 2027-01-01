@@ -9,25 +9,25 @@ import Foundation
 
 public enum CertificatesMethods {}
 
-extension CertificatesMethods {
+public extension CertificatesMethods {
     /// To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
     ///   - name: Name of expected certificate
-    public static func certificatesList(
+    static func certificatesList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllCertificates {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -43,7 +43,8 @@ extension CertificatesMethods {
             decoder: .json,
             operationId: "certificates_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -56,7 +57,7 @@ extension CertificatesMethods {
     /// When uploading a user-generated certificate, the `private_key`, `leaf_certificate`, and optionally the
     /// `certificate_chain` attributes should be provided. The type must be set to `custom`. When using Let's Encrypt to
     /// create a certificate, the `dns_names` attribute must be provided, and the type must be set to `lets_encrypt`.
-    public static func certificatesCreate(
+    static func certificatesCreate(
         config: ClientConfig,
         body: CertificatesCreateRequestBody,
         requestOptions: RequestOptions? = nil
@@ -65,7 +66,7 @@ extension CertificatesMethods {
             "POST",
             "/v2/certificates",
             config: config,
-            rawBody: (sdkEncodeBody(body, contentType: "application/json")),
+            rawBody: sdkEncodeBody(body, contentType: "application/json"),
             decoder: .json,
             operationId: "certificates_create",
             options: requestOptions,
@@ -78,7 +79,7 @@ extension CertificatesMethods {
     ///
     /// - Parameters:
     ///   - certificateId: A unique identifier for a certificate.
-    public static func certificatesGet(
+    static func certificatesGet(
         config: ClientConfig,
         certificateId: String,
         requestOptions: RequestOptions? = nil
@@ -97,7 +98,7 @@ extension CertificatesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

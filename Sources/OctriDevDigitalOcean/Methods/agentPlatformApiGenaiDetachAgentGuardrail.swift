@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To detach a guardrail from an agent, send a DELETE request to
     /// `/v2/gen-ai/agents/{agent_uuid}/guardrails/{guardrail_uuid}`.
     ///
     /// - Parameters:
     ///   - agentUuid: The UUID of the agent.
     ///   - guardrailUuid: The UUID of the guardrail to detach.
-    public static func genaiDetachAgentGuardrail(
+    static func genaiDetachAgentGuardrail(
         config: ClientConfig,
         agentUuid: String,
         guardrailUuid: String,
@@ -26,7 +26,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("agent_uuid", agentUuid),
                 "/guardrails/",
-                sdkPathParameter("guardrail_uuid", guardrailUuid)
+                sdkPathParameter("guardrail_uuid", guardrailUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -37,7 +37,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -47,7 +47,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - agentUuid: A unique identifier for an agent.
-    public static func genaiAttachKnowledgeBases(
+    static func genaiAttachKnowledgeBases(
         config: ClientConfig,
         agentUuid: String,
         requestOptions: RequestOptions? = nil
@@ -64,7 +64,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -76,7 +76,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - agentUuid: A unique identifier for an agent.
     ///   - knowledgeBaseUuid: A unique identifier for a knowledge base.
-    public static func genaiAttachKnowledgeBase(
+    static func genaiAttachKnowledgeBase(
         config: ClientConfig,
         agentUuid: String,
         knowledgeBaseUuid: String,
@@ -88,7 +88,7 @@ extension AgentPlatformApiMethods {
                 "/v2/gen-ai/agents/",
                 sdkPathParameter("agent_uuid", agentUuid),
                 "/knowledge_bases/",
-                sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid)
+                sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -99,7 +99,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

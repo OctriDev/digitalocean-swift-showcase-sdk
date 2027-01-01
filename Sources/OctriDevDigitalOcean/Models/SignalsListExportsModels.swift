@@ -21,11 +21,11 @@ public struct ListExportsResponseEdgesItem: Codable, Sendable {
     }
 }
 
-extension ListExportsResponseEdgesItem {
-    public init(from decoder: Decoder) throws {
+public extension ListExportsResponseEdgesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cursor = try container.sdkDecodeIfPresent(.cursor)
-        self.node = try container.sdkDecodeIfPresent(.node)
+        cursor = try container.sdkDecodeIfPresent(.cursor)
+        node = try container.sdkDecodeIfPresent(.node)
     }
 }
 
@@ -45,11 +45,11 @@ public struct ListExportsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListExportsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListExportsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.edges = try container.sdkDecodeIfPresent(.edges)
-        self.pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
+        edges = try container.sdkDecodeIfPresent(.edges)
+        pageInfo = try container.sdkDecodeIfPresent(.pageInfo)
     }
 }
 
@@ -66,9 +66,9 @@ public struct ListExportsResponsePageInfo: Codable, Sendable {
     }
 }
 
-extension ListExportsResponsePageInfo {
-    public init(from decoder: Decoder) throws {
+public extension ListExportsResponsePageInfo {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
+        hasNextPage = try container.sdkDecodeIfPresent(.hasNextPage)
     }
 }

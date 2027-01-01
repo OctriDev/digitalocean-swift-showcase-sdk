@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To show information about an existing connection pool for a PostgreSQL database cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. The response will be a JSON object with a `pool` key.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - poolName: The name used to identify the connection pool.
-    public static func databasesGetConnectionPool(
+    static func databasesGetConnectionPool(
         config: ClientConfig,
         databaseClusterUuid: String,
         poolName: String,
@@ -28,7 +28,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/pools/",
-                sdkPathParameter("pool_name", poolName)
+                sdkPathParameter("pool_name", poolName),
             ].joined(),
             config: config,
             decoder: .json,
@@ -39,7 +39,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

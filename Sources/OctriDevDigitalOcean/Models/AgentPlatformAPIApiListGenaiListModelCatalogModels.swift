@@ -57,16 +57,16 @@ public struct ApiListModelCatalogOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListModelCatalogOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListModelCatalogOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availableAvailability = try container.sdkDecodeIfPresent(.availableAvailability)
-        self.availableBadges = try container.sdkDecodeIfPresent(.availableBadges)
-        self.availableModelTypes = try container.sdkDecodeIfPresent(.availableModelTypes)
-        self.availableProviders = try container.sdkDecodeIfPresent(.availableProviders)
-        self.availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
-        self.availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        availableAvailability = try container.sdkDecodeIfPresent(.availableAvailability)
+        availableBadges = try container.sdkDecodeIfPresent(.availableBadges)
+        availableModelTypes = try container.sdkDecodeIfPresent(.availableModelTypes)
+        availableProviders = try container.sdkDecodeIfPresent(.availableProviders)
+        availableSortBy = try container.sdkDecodeIfPresent(.availableSortBy)
+        availableSortDirections = try container.sdkDecodeIfPresent(.availableSortDirections)
+        data = try container.sdkDecodeIfPresent(.data)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

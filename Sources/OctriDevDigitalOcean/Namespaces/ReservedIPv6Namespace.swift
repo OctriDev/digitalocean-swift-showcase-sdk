@@ -19,7 +19,7 @@ public final class ReservedIPv6Namespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIPv6ListResponse {
-        return try await ReservedIPv6Methods.reservedIPv6List(
+        try await ReservedIPv6Methods.reservedIPv6List(
             config: config,
             perPage: perPage,
             page: page,
@@ -33,7 +33,7 @@ public final class ReservedIPv6Namespace: Sendable {
         regionSlug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpv6CreateResponse {
-        return try await ReservedIPv6Methods.reservedIPv6Create(
+        try await ReservedIPv6Methods.reservedIPv6Create(
             config: config,
             regionSlug: regionSlug,
             requestOptions: requestOptions
@@ -42,7 +42,7 @@ public final class ReservedIPv6Namespace: Sendable {
 
     /// To show information about a reserved IPv6, send a GET request to `/v2/reserved_ipv6/$RESERVED_IPV6`.
     public func get(reservedIpv6: String, requestOptions: RequestOptions? = nil) async throws -> ReservedIpv6Response {
-        return try await ReservedIPv6Methods.reservedIPv6Get(
+        try await ReservedIPv6Methods.reservedIPv6Get(
             config: config,
             reservedIpv6: reservedIpv6,
             requestOptions: requestOptions
@@ -54,7 +54,7 @@ public final class ReservedIPv6Namespace: Sendable {
     /// response. This indicates that the request was processed successfully.
     @discardableResult
     public func delete(reservedIpv6: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ReservedIPv6Methods.reservedIPv6Delete(
+        try await ReservedIPv6Methods.reservedIPv6Delete(
             config: config,
             reservedIpv6: reservedIpv6,
             requestOptions: requestOptions

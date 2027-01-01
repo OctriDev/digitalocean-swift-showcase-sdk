@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// To retrieve Droplets active connections for a given load balancer, send a GET request to
     /// `/v2/monitoring/metrics/load_balancer/droplets_connections`.
     ///
@@ -15,7 +15,7 @@ extension MonitoringMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetLbDropletsConnections(
+    static func monitoringGetLbDropletsConnections(
         config: ClientConfig,
         lbId: String,
         start: String,
@@ -34,7 +34,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_lb_droplets_connections",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -45,7 +46,7 @@ extension MonitoringMethods {
     ///   - lbId: A unique identifier for a load balancer.
     ///   - start: UNIX timestamp to start metric window.
     ///   - end: UNIX timestamp to end metric window.
-    public static func monitoringGetLbDropletsHealthChecks(
+    static func monitoringGetLbDropletsHealthChecks(
         config: ClientConfig,
         lbId: String,
         start: String,
@@ -64,7 +65,8 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_get_lb_droplets_health_checks",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

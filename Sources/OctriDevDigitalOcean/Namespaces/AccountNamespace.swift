@@ -15,6 +15,6 @@ public final class AccountNamespace: Sendable {
 
     /// To show information about the current user account, send a GET request to `/v2/account`.
     public func get(requestOptions: RequestOptions? = nil) async throws -> AccountResponse {
-        return try await AccountMethods.accountGet(config: config, requestOptions: requestOptions)
+        try await AccountMethods.accountGet(config: config, requestOptions: requestOptions)
     }
 }

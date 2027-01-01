@@ -5,9 +5,7 @@ import Foundation
 
 /// The connection details for Schema Registry.
 public struct DatabaseClusterRequestSchemaRegistryConnection: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct DatabaseClusterRequestStandbyPrivateConnection: Codable, Sendable {
@@ -63,16 +61,16 @@ public struct DatabaseClusterRequestStandbyPrivateConnection: Codable, Sendable 
     }
 }
 
-extension DatabaseClusterRequestStandbyPrivateConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterRequestStandbyPrivateConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -105,21 +103,19 @@ public struct DatabaseClusterMaintenanceWindow: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterMaintenanceWindow {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterMaintenanceWindow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.day = try container.sdkDecodeRequired(.day)
-        self.hour = try container.sdkDecodeRequired(.hour)
-        self.pending = try container.sdkDecodeIfPresent(.pending)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        day = try container.sdkDecodeRequired(.day)
+        hour = try container.sdkDecodeRequired(.hour)
+        pending = try container.sdkDecodeIfPresent(.pending)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
 /// The connection details for OpenSearch dashboard.
 public struct DatabaseClusterRequestUiConnection: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct DatabaseClusterPrivateConnection: Codable, Sendable {
@@ -175,16 +171,16 @@ public struct DatabaseClusterPrivateConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterPrivateConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterPrivateConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -207,11 +203,11 @@ public struct DatabaseClusterRequestMaintenanceWindow: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterRequestMaintenanceWindow {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterRequestMaintenanceWindow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.day = try container.sdkDecodeRequired(.day)
-        self.hour = try container.sdkDecodeRequired(.hour)
+        day = try container.sdkDecodeRequired(.day)
+        hour = try container.sdkDecodeRequired(.hour)
     }
 }
 
@@ -268,16 +264,16 @@ public struct DatabaseClusterRequestStandbyConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterRequestStandbyConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterRequestStandbyConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -334,16 +330,16 @@ public struct DatabaseClusterConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -400,16 +396,16 @@ public struct DatabaseClusterRequestPrivateConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterRequestPrivateConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterRequestPrivateConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -460,15 +456,15 @@ public struct DatabaseClusterUiConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterUiConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterUiConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -525,16 +521,16 @@ public struct DatabaseClusterStandbyConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterStandbyConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterStandbyConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -585,20 +581,18 @@ public struct DatabaseClusterSchemaRegistryConnection: Codable, Sendable {
     }
 }
 
-extension DatabaseClusterSchemaRegistryConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseClusterSchemaRegistryConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
 public struct DatabaseClusterRequestConnection: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }

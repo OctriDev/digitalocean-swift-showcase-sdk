@@ -18,10 +18,10 @@ public struct ApiUpdateAgentFunctionOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiUpdateAgentFunctionOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAgentFunctionOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }
 
@@ -82,16 +82,16 @@ public struct ApiUpdateAgentFunctionInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiUpdateAgentFunctionInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAgentFunctionInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.faasName = try container.sdkDecodeIfPresent(.faasName)
-        self.faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
-        self.functionName = try container.sdkDecodeIfPresent(.functionName)
-        self.functionUuid = try container.sdkDecodeIfPresent(.functionUuid)
-        self.inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        agentUuid = try container.sdkDecodeIfPresent(.agentUuid)
+        description = try container.sdkDecodeIfPresent(.description)
+        faasName = try container.sdkDecodeIfPresent(.faasName)
+        faasNamespace = try container.sdkDecodeIfPresent(.faasNamespace)
+        functionName = try container.sdkDecodeIfPresent(.functionName)
+        functionUuid = try container.sdkDecodeIfPresent(.functionUuid)
+        inputSchema = try container.sdkDecodeIfPresent(.inputSchema)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
     }
 }

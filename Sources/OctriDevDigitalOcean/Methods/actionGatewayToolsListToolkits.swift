@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns the providers (toolkits) whose tools your team can use: catalog providers with at least one released
     /// tool, plus your team's registered MCP servers.
-    public static func toolsListToolkits(
+    static func toolsListToolkits(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListToolkitsResponse {

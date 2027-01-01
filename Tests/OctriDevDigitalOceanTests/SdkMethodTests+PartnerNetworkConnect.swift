@@ -10,17 +10,17 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_create")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsCreate(
-                    options: PartnerNetworkConnectMethods.PartnerAttachmentsCreateOptions(
-                        name: "env.prod-partner-network-connect",
-                        connectionBandwidthInMbps: 1000,
-                        region: example.argument("region"),
-                        naasProvider: "megaport",
-                        vpcIds: example.argument("vpcIds"),
-                        parentUuid: "d594cf8d-8c79-4bc5-aec1-6f9b211506b3",
-                        bgp: example.argument("bgp"),
-                        redundancyZone: example.argument("redundancyZone")
-                    )
-                )
+            options: PartnerNetworkConnectMethods.PartnerAttachmentsCreateOptions(
+                name: "env.prod-partner-network-connect",
+                connectionBandwidthInMbps: 1000,
+                region: example.argument("region"),
+                naasProvider: "megaport",
+                vpcIds: example.argument("vpcIds"),
+                parentUuid: "d594cf8d-8c79-4bc5-aec1-6f9b211506b3",
+                bgp: example.argument("bgp"),
+                redundancyZone: example.argument("redundancyZone")
+            )
+        )
         try example.expect(actual)
     }
 
@@ -28,18 +28,18 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_create", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsCreate(
-                    options: PartnerNetworkConnectMethods.PartnerAttachmentsCreateOptions(
-                        name: "env.prod-partner-network-connect",
-                        connectionBandwidthInMbps: 1000,
-                        region: example.argument("region"),
-                        naasProvider: "megaport",
-                        vpcIds: example.argument("vpcIds"),
-                        parentUuid: "d594cf8d-8c79-4bc5-aec1-6f9b211506b3",
-                        bgp: example.argument("bgp"),
-                        redundancyZone: example.argument("redundancyZone")
-                    )
+            try await client.partnerNetworkConnect.partnerAttachmentsCreate(
+                options: PartnerNetworkConnectMethods.PartnerAttachmentsCreateOptions(
+                    name: "env.prod-partner-network-connect",
+                    connectionBandwidthInMbps: 1000,
+                    region: example.argument("region"),
+                    naasProvider: "megaport",
+                    vpcIds: example.argument("vpcIds"),
+                    parentUuid: "d594cf8d-8c79-4bc5-aec1-6f9b211506b3",
+                    bgp: example.argument("bgp"),
+                    redundancyZone: example.argument("redundancyZone")
                 )
+            )
         }
     }
 
@@ -47,8 +47,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_create_service_key")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsCreateServiceKey(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -56,9 +56,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_create_service_key", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsCreateServiceKey(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsCreateServiceKey(
+                paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -66,8 +66,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_delete")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsDelete(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -75,9 +75,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_delete", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsDelete(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsDelete(
+                paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -85,8 +85,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_get")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsGet(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -94,9 +94,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_get", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsGet(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsGet(
+                paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -104,8 +104,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_get_bgp_auth_key")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsGetBgpAuthKey(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -113,9 +113,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_get_bgp_auth_key", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsGetBgpAuthKey(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsGetBgpAuthKey(
+                paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -123,8 +123,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_get_service_key")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsGetServiceKey(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+        )
         try example.expect(actual)
     }
 
@@ -132,9 +132,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_get_service_key", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsGetServiceKey(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsGetServiceKey(
+                paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
+            )
         }
     }
 
@@ -142,9 +142,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_list")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsList(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -152,10 +152,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_list", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsList(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsList(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -163,10 +163,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_list_remote_routes")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsListRemoteRoutes(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -174,11 +174,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_list_remote_routes", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsListRemoteRoutes(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsListRemoteRoutes(
+                paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -186,9 +186,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("partnerAttachments_patch")
         let actual = try await client.partnerNetworkConnect.partnerAttachmentsPatch(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    body: example.argument("body")
-                )
+            paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -196,10 +196,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("partnerAttachments_patch", "401")
         await example.expectError(401) {
-        try await client.partnerNetworkConnect.partnerAttachmentsPatch(
-                    paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
-                    body: example.argument("body")
-                )
+            try await client.partnerNetworkConnect.partnerAttachmentsPatch(
+                paId: "4de7ac8b-495b-4884-9a69-1050c6793cd6",
+                body: example.argument("body")
+            )
         }
     }
 }

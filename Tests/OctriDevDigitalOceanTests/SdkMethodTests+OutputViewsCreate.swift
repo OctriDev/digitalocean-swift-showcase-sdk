@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("outputViews_create")
         let actual = try await client.actionGateway.outputViewsCreate(
-                    name: "titles-and-urls",
-                    fields: ["results.title", "results.url"],
-                    tool: "exa_web_search",
-                    toolId: example.argument("toolId"),
-                    description: "Keep only result titles and URLs."
-                )
+            name: "titles-and-urls",
+            fields: ["results.title", "results.url"],
+            tool: "exa_web_search",
+            toolId: example.argument("toolId"),
+            description: "Keep only result titles and URLs."
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("outputViews_create", "400")
         await example.expectError(400) {
-        try await client.actionGateway.outputViewsCreate(
-                    name: "titles-and-urls",
-                    fields: ["results.title", "results.url"],
-                    tool: "exa_web_search",
-                    toolId: example.argument("toolId"),
-                    description: "Keep only result titles and URLs."
-                )
+            try await client.actionGateway.outputViewsCreate(
+                name: "titles-and-urls",
+                fields: ["results.title", "results.url"],
+                tool: "exa_web_search",
+                toolId: example.argument("toolId"),
+                description: "Keep only result titles and URLs."
+            )
         }
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DropletAutoscalePoolsMethods {
+public extension DropletAutoscalePoolsMethods {
     /// To destroy an autoscale pool, send a DELETE request to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint.
     /// A successful response will include a 202 response code and no content.
     ///
     /// - Parameters:
     ///   - autoscalePoolId: A unique identifier for an autoscale pool.
-    public static func autoscalepoolsDelete(
+    static func autoscalepoolsDelete(
         config: ClientConfig,
         autoscalePoolId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension DropletAutoscalePoolsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

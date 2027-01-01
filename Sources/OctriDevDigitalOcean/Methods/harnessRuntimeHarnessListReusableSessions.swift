@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
     /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status`
     /// is always SESSION_STATUS_PAUSED here.
@@ -17,13 +17,13 @@ extension HarnessRuntimeMethods {
     ///     server-clamped.
     ///   - pageToken: Opaque keyset cursor returned by the previous page. Empty
     ///     starts from the beginning.
-    public static func harnessListReusableSessions(
+    static func harnessListReusableSessions(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListReusableSessionsResponse {
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1)
         }
 
@@ -38,7 +38,8 @@ extension HarnessRuntimeMethods {
             decoder: .json,
             operationId: "harness_list_reusable_sessions",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -51,7 +52,7 @@ extension HarnessRuntimeMethods {
     ///     server-clamped.
     ///   - pageToken: Opaque keyset cursor returned by the previous page. Empty
     ///     starts from the beginning.
-    public static func harnessListReusableSessionsPaginated(
+    static func harnessListReusableSessionsPaginated(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -67,19 +68,19 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListReusableSessionsPage: Sendable {
+    struct HarnessListReusableSessionsPage: Sendable {
         public let data: ListReusableSessionsResponse
         public let items: [ReusableSession]
         public let hasMore: Bool
     }
 
-    public static func harnessListReusableSessionsPages(
+    static func harnessListReusableSessionsPages(
         config: ClientConfig,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HarnessListReusableSessionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await harnessListReusableSessions(
@@ -89,13 +90,19 @@ extension HarnessRuntimeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.sessions ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(
                     HarnessListReusableSessionsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

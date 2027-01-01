@@ -18,16 +18,16 @@ public struct InvokeToolsRequest: Codable, Sendable {
     public init(tools: [ToolCall], rationale: String? = nil) throws {
         self.tools = tools
         self.rationale = rationale
-            try validateItems("tools", self.tools, min: 1, max: 10)
+        try validateItems("tools", self.tools, min: 1, max: 10)
     }
 }
 
-extension InvokeToolsRequest {
-    public init(from decoder: Decoder) throws {
+public extension InvokeToolsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tools = try container.sdkDecodeRequired(.tools)
-        self.rationale = try container.sdkDecodeIfPresent(.rationale)
-            try validateItems("tools", self.tools, min: 1, max: 10)
+        tools = try container.sdkDecodeRequired(.tools)
+        rationale = try container.sdkDecodeIfPresent(.rationale)
+        try validateItems("tools", tools, min: 1, max: 10)
     }
 }
 
@@ -55,12 +55,12 @@ public struct ToolCall: Codable, Sendable {
     }
 }
 
-extension ToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tool = try container.sdkDecodeRequired(.tool)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.arguments = try container.sdkDecodeIfPresent(.arguments)
+        tool = try container.sdkDecodeRequired(.tool)
+        version = try container.sdkDecodeIfPresent(.version)
+        arguments = try container.sdkDecodeIfPresent(.arguments)
     }
 }
 
@@ -92,13 +92,13 @@ public struct InvokeToolsItem: Codable, Sendable {
     }
 }
 
-extension InvokeToolsItem {
-    public init(from decoder: Decoder) throws {
+public extension InvokeToolsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.result = try container.sdkDecodeIfPresent(.result)
+        index = try container.sdkDecodeIfPresent(.index)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        version = try container.sdkDecodeIfPresent(.version)
+        result = try container.sdkDecodeIfPresent(.result)
     }
 }
 
@@ -132,12 +132,12 @@ public struct InvokeToolsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension InvokeToolsResponse {
-    public init(from decoder: Decoder) throws {
+public extension InvokeToolsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCount = try container.sdkDecodeIfPresent(.totalCount)
-        self.successCount = try container.sdkDecodeIfPresent(.successCount)
-        self.errorCount = try container.sdkDecodeIfPresent(.errorCount)
-        self.results = try container.sdkDecodeIfPresent(.results)
+        totalCount = try container.sdkDecodeIfPresent(.totalCount)
+        successCount = try container.sdkDecodeIfPresent(.successCount)
+        errorCount = try container.sdkDecodeIfPresent(.errorCount)
+        results = try container.sdkDecodeIfPresent(.results)
     }
 }

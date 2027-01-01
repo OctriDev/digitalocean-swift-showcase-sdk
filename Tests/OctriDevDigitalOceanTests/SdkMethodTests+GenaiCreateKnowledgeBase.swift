@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_knowledge_base")
         let actual = try await client.agentPlatformApi.genaiCreateKnowledgeBase(
-                    options: AgentPlatformApiMethods.GenaiCreateKnowledgeBaseOptions(
-                        databaseId: "\"12345678-1234-1234-1234-123456789012\"",
-                        datasources: example.argument("datasources"),
-                        embeddingModelUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        name: "\"My Knowledge Base\"",
-                        projectId: "\"12345678-1234-1234-1234-123456789012\"",
-                        region: "\"tor1\"",
-                        rerankingConfig: example.argument("rerankingConfig"),
-                        size: example.argument("size"),
-                        tags: ["example string"],
-                        vpcUuid: "\"12345678-1234-1234-1234-123456789012\""
-                    )
-                )
+            options: AgentPlatformApiMethods.GenaiCreateKnowledgeBaseOptions(
+                databaseId: "\"12345678-1234-1234-1234-123456789012\"",
+                datasources: example.argument("datasources"),
+                embeddingModelUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                name: "\"My Knowledge Base\"",
+                projectId: "\"12345678-1234-1234-1234-123456789012\"",
+                region: "\"tor1\"",
+                rerankingConfig: example.argument("rerankingConfig"),
+                size: example.argument("size"),
+                tags: ["example string"],
+                vpcUuid: "\"12345678-1234-1234-1234-123456789012\""
+            )
+        )
         try example.expect(actual)
     }
 
@@ -30,20 +30,20 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_knowledge_base", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateKnowledgeBase(
-                    options: AgentPlatformApiMethods.GenaiCreateKnowledgeBaseOptions(
-                        databaseId: "\"12345678-1234-1234-1234-123456789012\"",
-                        datasources: example.argument("datasources"),
-                        embeddingModelUuid: "\"12345678-1234-1234-1234-123456789012\"",
-                        name: "\"My Knowledge Base\"",
-                        projectId: "\"12345678-1234-1234-1234-123456789012\"",
-                        region: "\"tor1\"",
-                        rerankingConfig: example.argument("rerankingConfig"),
-                        size: example.argument("size"),
-                        tags: ["example string"],
-                        vpcUuid: "\"12345678-1234-1234-1234-123456789012\""
-                    )
+            try await client.agentPlatformApi.genaiCreateKnowledgeBase(
+                options: AgentPlatformApiMethods.GenaiCreateKnowledgeBaseOptions(
+                    databaseId: "\"12345678-1234-1234-1234-123456789012\"",
+                    datasources: example.argument("datasources"),
+                    embeddingModelUuid: "\"12345678-1234-1234-1234-123456789012\"",
+                    name: "\"My Knowledge Base\"",
+                    projectId: "\"12345678-1234-1234-1234-123456789012\"",
+                    region: "\"tor1\"",
+                    rerankingConfig: example.argument("rerankingConfig"),
+                    size: example.argument("size"),
+                    tags: ["example string"],
+                    vpcUuid: "\"12345678-1234-1234-1234-123456789012\""
                 )
+            )
         }
     }
 }

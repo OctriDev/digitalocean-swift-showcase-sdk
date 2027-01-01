@@ -59,19 +59,19 @@ public struct ReusableSession: Codable, Sendable {
     }
 }
 
-extension ReusableSession {
-    public init(from decoder: Decoder) throws {
+public extension ReusableSession {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.agentKind = try container.sdkDecodeIfPresent(.agentKind)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.lastEventAt = try container.sdkDecodeIfPresent(.lastEventAt)
-        if let value = self.createdAt {
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        name = try container.sdkDecodeIfPresent(.name)
+        agentKind = try container.sdkDecodeIfPresent(.agentKind)
+        status = try container.sdkDecodeIfPresent(.status)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        lastEventAt = try container.sdkDecodeIfPresent(.lastEventAt)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
-        if let value = self.lastEventAt {
+        if let value = lastEventAt {
             try sdkValidateDateTime("last_event_at", sdkWireString(value))
         }
     }

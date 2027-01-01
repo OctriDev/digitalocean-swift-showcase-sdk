@@ -42,13 +42,13 @@ public struct ApiModelRouterPreset: Codable, Sendable {
     }
 }
 
-extension ApiModelRouterPreset {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelRouterPreset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.displayName = try container.sdkDecodeIfPresent(.displayName)
-        self.longDescription = try container.sdkDecodeIfPresent(.longDescription)
-        self.shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
-        self.slug = try container.sdkDecodeIfPresent(.slug)
+        config = try container.sdkDecodeIfPresent(.config)
+        displayName = try container.sdkDecodeIfPresent(.displayName)
+        longDescription = try container.sdkDecodeIfPresent(.longDescription)
+        shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
+        slug = try container.sdkDecodeIfPresent(.slug)
     }
 }

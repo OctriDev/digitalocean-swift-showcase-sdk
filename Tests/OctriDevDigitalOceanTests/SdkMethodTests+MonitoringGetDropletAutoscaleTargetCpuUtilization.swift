@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_get_droplet_autoscale_target_cpu_utilization")
         let actual = try await client.monitoring.getDropletAutoscaleTargetCpuUtilization(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+            start: "1620683817",
+            end: "1620705417"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_get_droplet_autoscale_target_cpu_utilization", "401")
         await example.expectError(401) {
-        try await client.monitoring.getDropletAutoscaleTargetCpuUtilization(
-                    autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
-                    start: "1620683817",
-                    end: "1620705417"
-                )
+            try await client.monitoring.getDropletAutoscaleTargetCpuUtilization(
+                autoscalePoolId: "0d3db13e-a604-4944-9827-7ec2642d32ac",
+                start: "1620683817",
+                end: "1620705417"
+            )
         }
     }
 }

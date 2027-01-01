@@ -102,27 +102,27 @@ public struct ApiIndexedDataSource: Codable, Sendable {
     }
 }
 
-extension ApiIndexedDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiIndexedDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.dataSourceUuid = try container.sdkDecodeIfPresent(.dataSourceUuid)
-        self.errorDetails = try container.sdkDecodeIfPresent(.errorDetails)
-        self.errorMsg = try container.sdkDecodeIfPresent(.errorMsg)
-        self.failedItemCount = try container.sdkDecodeIfPresent(.failedItemCount)
-        self.indexedFileCount = try container.sdkDecodeIfPresent(.indexedFileCount)
-        self.indexedItemCount = try container.sdkDecodeIfPresent(.indexedItemCount)
-        self.removedItemCount = try container.sdkDecodeIfPresent(.removedItemCount)
-        self.skippedItemCount = try container.sdkDecodeIfPresent(.skippedItemCount)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.totalBytes = try container.sdkDecodeIfPresent(.totalBytes)
-        self.totalBytesIndexed = try container.sdkDecodeIfPresent(.totalBytesIndexed)
-        self.totalFileCount = try container.sdkDecodeIfPresent(.totalFileCount)
-        if let value = self.completedAt {
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        dataSourceUuid = try container.sdkDecodeIfPresent(.dataSourceUuid)
+        errorDetails = try container.sdkDecodeIfPresent(.errorDetails)
+        errorMsg = try container.sdkDecodeIfPresent(.errorMsg)
+        failedItemCount = try container.sdkDecodeIfPresent(.failedItemCount)
+        indexedFileCount = try container.sdkDecodeIfPresent(.indexedFileCount)
+        indexedItemCount = try container.sdkDecodeIfPresent(.indexedItemCount)
+        removedItemCount = try container.sdkDecodeIfPresent(.removedItemCount)
+        skippedItemCount = try container.sdkDecodeIfPresent(.skippedItemCount)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        totalBytes = try container.sdkDecodeIfPresent(.totalBytes)
+        totalBytesIndexed = try container.sdkDecodeIfPresent(.totalBytesIndexed)
+        totalFileCount = try container.sdkDecodeIfPresent(.totalFileCount)
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
-        if let value = self.startedAt {
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
     }

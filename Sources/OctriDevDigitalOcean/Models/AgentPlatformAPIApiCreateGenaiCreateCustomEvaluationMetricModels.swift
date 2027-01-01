@@ -25,12 +25,12 @@ public struct ApiCreateCustomEvaluationMetricInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiCreateCustomEvaluationMetricInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateCustomEvaluationMetricInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.config = try container.sdkDecodeIfPresent(.config)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.metricName = try container.sdkDecodeIfPresent(.metricName)
+        config = try container.sdkDecodeIfPresent(.config)
+        description = try container.sdkDecodeIfPresent(.description)
+        metricName = try container.sdkDecodeIfPresent(.metricName)
     }
 }
 
@@ -47,9 +47,9 @@ public struct ApiCreateCustomEvaluationMetricOutput: Codable, Sendable, SdkResou
     }
 }
 
-extension ApiCreateCustomEvaluationMetricOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateCustomEvaluationMetricOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metric = try container.sdkDecodeIfPresent(.metric)
+        metric = try container.sdkDecodeIfPresent(.metric)
     }
 }

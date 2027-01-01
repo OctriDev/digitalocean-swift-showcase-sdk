@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReservedIpsMethods {
+public extension ReservedIpsMethods {
     /// To delete a reserved IP and remove it from your account, send a DELETE request to
     /// `/v2/reserved_ips/$RESERVED_IP_ADDR`. A successful request will receive a 204 status code with no body in
     /// response. This indicates that the request was processed successfully.
     ///
     /// - Parameters:
     ///   - reservedIp: A reserved IP address.
-    public static func reservedIpsDelete(
+    static func reservedIpsDelete(
         config: ClientConfig,
         reservedIp: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension ReservedIpsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To create a new signals data export, send a POST request to `/v1/signals/exports`. To export one Harness Runtime
     /// environment, include its `agent_id` (`type` defaults to `agent`). To export the team's Serverless Inference
     /// Signals conversations, set `type` to `inference` and omit `agent_id`. You may optionally filter the export by
@@ -30,7 +30,7 @@ extension SignalsMethods {
     ///     export.
     ///   - startTime: Include only sessions that started at or after this timestamp.
     ///   - endTime: Include only sessions that started at or before this timestamp.
-    public static func signalsCreateExport(
+    static func signalsCreateExport(
         config: ClientConfig,
         type: CreateExportRequestType? = nil,
         agentId: String? = nil,
@@ -40,15 +40,15 @@ extension SignalsMethods {
         endTime: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExportJob {
-        if let agentId = agentId {
+        if let agentId {
             try sdkValidateUuid("agent_id", agentId)
         }
 
-        if let startTime = startTime {
+        if let startTime {
             try sdkValidateDateTime("start_time", startTime)
         }
 
-        if let endTime = endTime {
+        if let endTime {
             try sdkValidateDateTime("end_time", endTime)
         }
 
@@ -75,7 +75,7 @@ extension SignalsMethods {
                 "422": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -92,11 +92,11 @@ struct SignalsCreateExportRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encodeIfPresent(self.agentId, forKey: SdkCodingKey("agent_id"))
-        try keyedContainer.encodeIfPresent(self.signalType, forKey: SdkCodingKey("signal_type"))
-        try keyedContainer.encodeIfPresent(self.sessionIds, forKey: SdkCodingKey("session_ids"))
-        try keyedContainer.encodeIfPresent(self.startTime, forKey: SdkCodingKey("start_time"))
-        try keyedContainer.encodeIfPresent(self.endTime, forKey: SdkCodingKey("end_time"))
+        try keyedContainer.encodeIfPresent(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encodeIfPresent(agentId, forKey: SdkCodingKey("agent_id"))
+        try keyedContainer.encodeIfPresent(signalType, forKey: SdkCodingKey("signal_type"))
+        try keyedContainer.encodeIfPresent(sessionIds, forKey: SdkCodingKey("session_ids"))
+        try keyedContainer.encodeIfPresent(startTime, forKey: SdkCodingKey("start_time"))
+        try keyedContainer.encodeIfPresent(endTime, forKey: SdkCodingKey("end_time"))
     }
 }

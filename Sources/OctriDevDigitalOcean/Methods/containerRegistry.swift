@@ -9,14 +9,14 @@ import Foundation
 
 public enum ContainerRegistryMethods {}
 
-extension ContainerRegistryMethods {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryMethods {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To get information
     /// about your container registry, send a GET request to `/v2/registry`. This operation is not compatible with
     /// multiple registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryGet(
+    static func registryGet(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> RegistryInfo {
@@ -32,7 +32,7 @@ extension ContainerRegistryMethods {
                 "412": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -53,8 +53,7 @@ extension ContainerRegistryMethods {
     ///     provided, a region will be selected.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public static func registryCreate(
+    static func registryCreate(
         config: ClientConfig,
         name: String,
         subscriptionTierSlug: RegistryCreateSubscriptionTierSlug,
@@ -91,8 +90,8 @@ struct RegistryCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encode(self.subscriptionTierSlug, forKey: SdkCodingKey("subscription_tier_slug"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(subscriptionTierSlug, forKey: SdkCodingKey("subscription_tier_slug"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
     }
 }

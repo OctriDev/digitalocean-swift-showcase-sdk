@@ -16,9 +16,9 @@ public struct Users: Codable, Sendable, SdkResource {
     }
 }
 
-extension Users {
-    public init(from decoder: Decoder) throws {
+public extension Users {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.users = try container.sdkDecodeIfPresent(.users)
+        users = try container.sdkDecodeIfPresent(.users)
     }
 }

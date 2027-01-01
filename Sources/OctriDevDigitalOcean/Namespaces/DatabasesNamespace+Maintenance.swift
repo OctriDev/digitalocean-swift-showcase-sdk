@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To configure the window when automatic maintenance should be performed for a database cluster, send a PUT
     /// request to `/v2/databases/$DATABASE_ID/maintenance`. A successful request will receive a 204 No Content status
     /// code with no body in response.
     @discardableResult
-    public func updateMaintenanceWindow(
+    func updateMaintenanceWindow(
         databaseClusterUuid: String,
         day: String,
         hour: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesUpdateMaintenanceWindow(
+        try await DatabasesMethods.databasesUpdateMaintenanceWindow(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             day: day,

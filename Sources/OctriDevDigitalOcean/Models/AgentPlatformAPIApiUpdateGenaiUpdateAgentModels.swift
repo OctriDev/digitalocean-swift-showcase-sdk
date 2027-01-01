@@ -178,36 +178,36 @@ public struct ApiUpdateAgentInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiUpdateAgentInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAgentInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentLogInsightsEnabled = try container.sdkDecodeIfPresent(.agentLogInsightsEnabled)
-        self.allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
-        self.anthropicKeyUuid = try container.sdkDecodeIfPresent(.anthropicKeyUuid)
-        self.clearMcpServers = try container.sdkDecodeIfPresent(.clearMcpServers)
-        self.conversationLogsEnabled = try container.sdkDecodeIfPresent(.conversationLogsEnabled)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.instruction = try container.sdkDecodeIfPresent(.instruction)
-        self.k = try container.sdkDecodeIfPresent(.k)
-        self.maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
-        self.modelProviderKeyUuid = try container.sdkDecodeIfPresent(.modelProviderKeyUuid)
-        self.modelRouterUuid = try container.sdkDecodeIfPresent(.modelRouterUuid)
-        self.modelUuid = try container.sdkDecodeIfPresent(.modelUuid)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.openAiKeyUuid = try container.sdkDecodeIfPresent(.openAiKeyUuid)
-        self.projectId = try container.sdkDecodeIfPresent(.projectId)
-        self.provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
-        self.reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
-        self.retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
-        self.routerPresetSlug = try container.sdkDecodeIfPresent(.routerPresetSlug)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.thinkingTokenBudget = try container.sdkDecodeIfPresent(.thinkingTokenBudget)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.webFetchEnabled = try container.sdkDecodeIfPresent(.webFetchEnabled)
-        self.webSearchEnabled = try container.sdkDecodeIfPresent(.webSearchEnabled)
+        agentLogInsightsEnabled = try container.sdkDecodeIfPresent(.agentLogInsightsEnabled)
+        allowedDomains = try container.sdkDecodeIfPresent(.allowedDomains)
+        anthropicKeyUuid = try container.sdkDecodeIfPresent(.anthropicKeyUuid)
+        clearMcpServers = try container.sdkDecodeIfPresent(.clearMcpServers)
+        conversationLogsEnabled = try container.sdkDecodeIfPresent(.conversationLogsEnabled)
+        description = try container.sdkDecodeIfPresent(.description)
+        instruction = try container.sdkDecodeIfPresent(.instruction)
+        k = try container.sdkDecodeIfPresent(.k)
+        maxTokens = try container.sdkDecodeIfPresent(.maxTokens)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        modelProviderKeyUuid = try container.sdkDecodeIfPresent(.modelProviderKeyUuid)
+        modelRouterUuid = try container.sdkDecodeIfPresent(.modelRouterUuid)
+        modelUuid = try container.sdkDecodeIfPresent(.modelUuid)
+        name = try container.sdkDecodeIfPresent(.name)
+        openAiKeyUuid = try container.sdkDecodeIfPresent(.openAiKeyUuid)
+        projectId = try container.sdkDecodeIfPresent(.projectId)
+        provideCitations = try container.sdkDecodeIfPresent(.provideCitations)
+        reasoningEffort = try container.sdkDecodeIfPresent(.reasoningEffort)
+        retrievalMethod = try container.sdkDecodeIfPresent(.retrievalMethod)
+        routerPresetSlug = try container.sdkDecodeIfPresent(.routerPresetSlug)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        thinkingTokenBudget = try container.sdkDecodeIfPresent(.thinkingTokenBudget)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        webFetchEnabled = try container.sdkDecodeIfPresent(.webFetchEnabled)
+        webSearchEnabled = try container.sdkDecodeIfPresent(.webSearchEnabled)
     }
 }
 
@@ -226,9 +226,9 @@ public struct ApiUpdateAgentOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiUpdateAgentOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAgentOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }

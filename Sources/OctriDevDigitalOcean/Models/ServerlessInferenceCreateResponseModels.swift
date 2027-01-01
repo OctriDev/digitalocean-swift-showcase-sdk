@@ -9,7 +9,6 @@ public indirect enum CreateResponseRequestToolChoice: Sendable {
 }
 
 extension CreateResponseRequestToolChoice: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -42,7 +41,6 @@ public indirect enum CreateResponseRequestInput: Sendable {
 }
 
 extension CreateResponseRequestInput: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -83,10 +81,10 @@ public struct CreateResponseStreamResponseChoicesItemLogprobs: Codable, Sendable
     }
 }
 
-extension CreateResponseStreamResponseChoicesItemLogprobs {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseStreamResponseChoicesItemLogprobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
+        content = try container.sdkDecodeIfPresent(.content)
     }
 }
 
@@ -104,10 +102,10 @@ public struct CreateResponseRequestToolChoiceFunctionFunction: Codable, Sendable
     }
 }
 
-extension CreateResponseRequestToolChoiceFunctionFunction {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseRequestToolChoiceFunctionFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -144,13 +142,13 @@ public struct CreateResponseResponseToolsItem: Codable, Sendable {
     }
 }
 
-extension CreateResponseResponseToolsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseResponseToolsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
     }
 }
 
@@ -170,10 +168,10 @@ public struct CreateResponseRequestStreamOptions: Codable, Sendable {
     }
 }
 
-extension CreateResponseRequestStreamOptions {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseRequestStreamOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.includeUsage = try container.sdkDecodeIfPresent(.includeUsage)
+        includeUsage = try container.sdkDecodeIfPresent(.includeUsage)
     }
 }
 
@@ -183,7 +181,6 @@ public indirect enum CreateResponseRequestStop: Sendable {
 }
 
 extension CreateResponseRequestStop: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -307,23 +304,23 @@ public struct CreateResponseResponse: Codable, Sendable {
     }
 }
 
-extension CreateResponseResponse {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.output = try container.sdkDecodeRequired(.output)
-        self.usage = try container.sdkDecodeRequired(.usage)
-        self.parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
-        self.temperature = try container.sdkDecodeIfPresent(.temperature)
-        self.toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.topP = try container.sdkDecodeIfPresent(.topP)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        id = try container.sdkDecodeRequired(.id)
+        object = try container.sdkDecodeRequired(.object)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        output = try container.sdkDecodeRequired(.output)
+        usage = try container.sdkDecodeRequired(.usage)
+        parallelToolCalls = try container.sdkDecodeIfPresent(.parallelToolCalls)
+        temperature = try container.sdkDecodeIfPresent(.temperature)
+        toolChoice = try container.sdkDecodeIfPresent(.toolChoice)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        topP = try container.sdkDecodeIfPresent(.topP)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        status = try container.sdkDecodeIfPresent(.status)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -353,12 +350,12 @@ public struct CreateResponseStreamResponseChoicesItemDeltaToolCallsItem: Codable
     }
 }
 
-extension CreateResponseStreamResponseChoicesItemDeltaToolCallsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseStreamResponseChoicesItemDeltaToolCallsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
     }
 }
 
@@ -381,11 +378,11 @@ public struct CreateResponseResponseOutputItemContentItem: Codable, Sendable {
     }
 }
 
-extension CreateResponseResponseOutputItemContentItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseResponseOutputItemContentItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.text = try container.sdkDecodeRequired(.text)
+        type = try container.sdkDecodeRequired(.type)
+        text = try container.sdkDecodeRequired(.text)
     }
 }
 
@@ -408,11 +405,11 @@ public struct CreateResponseRequestInputItem: Codable, Sendable {
     }
 }
 
-extension CreateResponseRequestInputItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseRequestInputItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeRequired(.content)
-        self.role = try container.sdkDecodeIfPresent(.role)
+        content = try container.sdkDecodeRequired(.content)
+        role = try container.sdkDecodeIfPresent(.role)
     }
 }
 
@@ -447,13 +444,13 @@ public struct CreateResponseStreamResponseChoicesItem: Codable, Sendable {
     }
 }
 
-extension CreateResponseStreamResponseChoicesItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseStreamResponseChoicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.delta = try container.sdkDecodeRequired(.delta)
-        self.finishReason = try container.sdkDecodeIfPresent(.finishReason)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        index = try container.sdkDecodeRequired(.index)
+        delta = try container.sdkDecodeRequired(.delta)
+        finishReason = try container.sdkDecodeIfPresent(.finishReason)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
     }
 }
 
@@ -476,11 +473,11 @@ public struct CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction:
     }
 }
 
-extension CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
     }
 }
 
@@ -517,13 +514,13 @@ public struct CreateResponseRequestToolsItem: Codable, Sendable {
     }
 }
 
-extension CreateResponseRequestToolsItem {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseRequestToolsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.parameters = try container.sdkDecodeIfPresent(.parameters)
+        type = try container.sdkDecodeRequired(.type)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        parameters = try container.sdkDecodeIfPresent(.parameters)
     }
 }
 
@@ -562,12 +559,12 @@ public struct CreateResponseStreamResponseChoicesItemDelta: Codable, Sendable {
     }
 }
 
-extension CreateResponseStreamResponseChoicesItemDelta {
-    public init(from decoder: Decoder) throws {
+public extension CreateResponseStreamResponseChoicesItemDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        role = try container.sdkDecodeIfPresent(.role)
+        content = try container.sdkDecodeIfPresent(.content)
+        reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
     }
 }

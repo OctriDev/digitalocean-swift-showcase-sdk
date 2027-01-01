@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// To get the latest CSPM scan, send a GET request to `/v2/security/scans/latest`.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension SecurityMethods {
     ///   - page: Which 'page' of paginated results to return.
     ///   - severity: The finding severity level to include.
     ///   - type: The finding type to include.
-    public static func securityGetLatestScan(
+    static func securityGetLatestScan(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -23,11 +23,11 @@ extension SecurityMethods {
         type: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ScanResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -49,8 +49,9 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension SecurityMethods {
     ///
     /// - Parameters:
     ///   - resource: The URN of a resource to exclude from future scans.
-    public static func securityCreateScanRule(
+    static func securityCreateScanRule(
         config: ClientConfig,
         resource: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -80,7 +81,7 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -92,6 +93,6 @@ struct SecurityCreateScanRuleRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.resource, forKey: SdkCodingKey("resource"))
+        try keyedContainer.encodeIfPresent(resource, forKey: SdkCodingKey("resource"))
     }
 }

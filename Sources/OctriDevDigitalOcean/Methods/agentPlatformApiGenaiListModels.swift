@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all models, send a GET request to `/v2/gen-ai/models`.
     ///
     /// - Parameters:
@@ -22,7 +22,7 @@ extension AgentPlatformApiMethods {
     ///   - publicOnly: Only include models that are publicly available.
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListModels(
+    static func genaiListModels(
         config: ClientConfig,
         usecases: [GenaiListModelsUsecase]? = nil,
         publicOnly: Bool? = nil,
@@ -48,8 +48,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -58,7 +59,7 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListModelApiKeys(
+    static func genaiListModelApiKeys(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -80,8 +81,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

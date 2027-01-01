@@ -7,9 +7,9 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// List all instance sizes for `service`, `worker`, and `job` components.
-    public static func appsListInstanceSizes(
+    static func appsListInstanceSizes(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsListInstanceSizesResponse {
@@ -29,7 +29,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - slug: The slug of the instance size
-    public static func appsGetInstanceSize(
+    static func appsGetInstanceSize(
         config: ClientConfig,
         slug: String,
         requestOptions: RequestOptions? = nil
@@ -46,7 +46,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

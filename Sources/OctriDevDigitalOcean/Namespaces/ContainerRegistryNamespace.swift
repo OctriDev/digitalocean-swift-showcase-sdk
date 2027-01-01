@@ -20,7 +20,7 @@ public final class ContainerRegistryNamespace: Sendable {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func registryGet(requestOptions: RequestOptions? = nil) async throws -> RegistryInfo {
-        return try await ContainerRegistryMethods.registryGet(config: config, requestOptions: requestOptions)
+        try await ContainerRegistryMethods.registryGet(config: config, requestOptions: requestOptions)
     }
 
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To create your
@@ -36,7 +36,7 @@ public final class ContainerRegistryNamespace: Sendable {
         region: RegistryCreateRegion? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RegistryInfo {
-        return try await ContainerRegistryMethods.registryCreate(
+        try await ContainerRegistryMethods.registryCreate(
             config: config,
             name: name,
             subscriptionTierSlug: subscriptionTierSlug,
@@ -54,7 +54,7 @@ public final class ContainerRegistryNamespace: Sendable {
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func registryDelete(requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistryMethods.registryDelete(config: config, requestOptions: requestOptions)
+        try await ContainerRegistryMethods.registryDelete(config: config, requestOptions: requestOptions)
     }
 
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** A subscription is
@@ -64,7 +64,7 @@ public final class ContainerRegistryNamespace: Sendable {
     /// - Warning: This operation is deprecated and may be removed in a future release.
     @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func registryGetSubscription(requestOptions: RequestOptions? = nil) async throws -> SubscriptionResponse {
-        return try await ContainerRegistryMethods.registryGetSubscription(
+        try await ContainerRegistryMethods.registryGetSubscription(
             config: config,
             requestOptions: requestOptions
         )
@@ -80,7 +80,7 @@ public final class ContainerRegistryNamespace: Sendable {
         tierSlug: RegistryUpdateSubscriptionRequestBodyTierSlug? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SubscriptionResponse {
-        return try await ContainerRegistryMethods.registryUpdateSubscription(
+        try await ContainerRegistryMethods.registryUpdateSubscription(
             config: config,
             tierSlug: tierSlug,
             requestOptions: requestOptions
@@ -107,7 +107,7 @@ public final class ContainerRegistryNamespace: Sendable {
         readWrite: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DockerCredentials {
-        return try await ContainerRegistryMethods.registryGetDockerCredentials(
+        try await ContainerRegistryMethods.registryGetDockerCredentials(
             config: config,
             expirySeconds: expirySeconds,
             readWrite: readWrite,
@@ -127,7 +127,7 @@ public final class ContainerRegistryNamespace: Sendable {
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistryMethods.registryValidateName(
+        try await ContainerRegistryMethods.registryValidateName(
             config: config,
             name: name,
             requestOptions: requestOptions
@@ -146,7 +146,7 @@ public final class ContainerRegistryNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllRepositories {
-        return try await ContainerRegistryMethods.registryListRepositories(
+        try await ContainerRegistryMethods.registryListRepositories(
             config: config,
             registryName: registryName,
             perPage: perPage,
@@ -156,20 +156,20 @@ public final class ContainerRegistryNamespace: Sendable {
     }
 }
 
-extension ContainerRegistryNamespace {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryNamespace {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To list all
     /// repositories in your container registry, send a GET request to `/v2/registry/$REGISTRY_NAME/repositoriesV2`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryListRepositoriesV2(
+    func registryListRepositoriesV2(
         registryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllRepositoriesV2 {
-        return try await ContainerRegistryMethods.registryListRepositoriesV2(
+        try await ContainerRegistryMethods.registryListRepositoriesV2(
             config: config,
             registryName: registryName,
             perPage: perPage,
@@ -187,15 +187,14 @@ extension ContainerRegistryNamespace {
     /// `/v2/registry/example/repositories/my%2Frepo/tags`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryListRepositoryTags(
+    func registryListRepositoryTags(
         registryName: String,
         repositoryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryTags {
-        return try await ContainerRegistryMethods.registryListRepositoryTags(
+        try await ContainerRegistryMethods.registryListRepositoryTags(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -213,15 +212,14 @@ extension ContainerRegistryNamespace {
     /// with no body in response. This indicates that the request was processed successfully.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func registryDeleteRepositoryTag(
+    func registryDeleteRepositoryTag(
         registryName: String,
         repositoryName: String,
         repositoryTag: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistryMethods.registryDeleteRepositoryTag(
+        try await ContainerRegistryMethods.registryDeleteRepositoryTag(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -238,15 +236,14 @@ extension ContainerRegistryNamespace {
     /// `/v2/registry/example/repositories/my%2Frepo/digests`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryListRepositoryManifests(
+    func registryListRepositoryManifests(
         registryName: String,
         repositoryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> RepositoryManifests {
-        return try await ContainerRegistryMethods.registryListRepositoryManifests(
+        try await ContainerRegistryMethods.registryListRepositoryManifests(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -265,15 +262,14 @@ extension ContainerRegistryNamespace {
     /// status code with no body in response. This indicates that the request was processed successfully.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
-    public func registryDeleteRepositoryManifest(
+    func registryDeleteRepositoryManifest(
         registryName: String,
         repositoryName: String,
         manifestDigest: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ContainerRegistryMethods.registryDeleteRepositoryManifest(
+        try await ContainerRegistryMethods.registryDeleteRepositoryManifest(
             config: config,
             registryName: registryName,
             repositoryName: repositoryName,
@@ -296,13 +292,12 @@ extension ContainerRegistryNamespace {
     /// registry, meaning write-scoped JWTs will once again be issued to registry clients.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryRunGarbageCollection(
+    func registryRunGarbageCollection(
         registryName: String,
         type: RegistryRunGcType? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollectionResponse {
-        return try await ContainerRegistryMethods.registryRunGarbageCollection(
+        try await ContainerRegistryMethods.registryRunGarbageCollection(
             config: config,
             registryName: registryName,
             type: type,
@@ -315,12 +310,11 @@ extension ContainerRegistryNamespace {
     /// `/v2/registry/$REGISTRY_NAME/garbage-collection`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryGetGarbageCollection(
+    func registryGetGarbageCollection(
         registryName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollectionResponse {
-        return try await ContainerRegistryMethods.registryGetGarbageCollection(
+        try await ContainerRegistryMethods.registryGetGarbageCollection(
             config: config,
             registryName: registryName,
             requestOptions: requestOptions
@@ -332,14 +326,13 @@ extension ContainerRegistryNamespace {
     /// `/v2/registry/$REGISTRY_NAME/garbage-collections`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryListGarbageCollections(
+    func registryListGarbageCollections(
         registryName: String,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollections {
-        return try await ContainerRegistryMethods.registryListGarbageCollections(
+        try await ContainerRegistryMethods.registryListGarbageCollections(
             config: config,
             registryName: registryName,
             perPage: perPage,
@@ -349,20 +342,20 @@ extension ContainerRegistryNamespace {
     }
 }
 
-extension ContainerRegistryNamespace {
+@available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
+public extension ContainerRegistryNamespace {
     /// **Note: This endpoint is deprecated. Please use the `/v2/registries` endpoint instead.** To cancel the
     /// currently-active garbage collection for a registry, send a PUT request to
     /// `/v2/registry/$REGISTRY_NAME/garbage-collection/$GC_UUID` and specify one or more of the attributes below.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryUpdateGarbageCollection(
+    func registryUpdateGarbageCollection(
         registryName: String,
         garbageCollectionUuid: String,
         cancel: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> GarbageCollectionResponse {
-        return try await ContainerRegistryMethods.registryUpdateGarbageCollection(
+        try await ContainerRegistryMethods.registryUpdateGarbageCollection(
             config: config,
             registryName: registryName,
             garbageCollectionUuid: garbageCollectionUuid,
@@ -380,8 +373,7 @@ extension ContainerRegistryNamespace {
     /// available options, send a GET request to `/v2/registry/options`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
-    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
-    public func registryGetOptions(requestOptions: RequestOptions? = nil) async throws -> RegistryOptionsResponse {
-        return try await ContainerRegistryMethods.registryGetOptions(config: config, requestOptions: requestOptions)
+    func registryGetOptions(requestOptions: RequestOptions? = nil) async throws -> RegistryOptionsResponse {
+        try await ContainerRegistryMethods.registryGetOptions(config: config, requestOptions: requestOptions)
     }
 }

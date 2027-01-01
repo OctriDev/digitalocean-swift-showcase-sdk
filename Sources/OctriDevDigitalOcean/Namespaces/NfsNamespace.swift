@@ -22,7 +22,7 @@ public final class NfsNamespace: Sendable {
         performanceTier: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NfsCreateResponse {
-        return try await NfsMethods.nfsCreate(
+        try await NfsMethods.nfsCreate(
             config: config,
             name: name,
             sizeGib: sizeGib,
@@ -36,7 +36,7 @@ public final class NfsNamespace: Sendable {
     /// To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request will return all NFS
     /// shares belonging to the authenticated user.
     public func list(region: String? = nil, requestOptions: RequestOptions? = nil) async throws -> NfsListResponse {
-        return try await NfsMethods.nfsList(config: config, region: region, requestOptions: requestOptions)
+        try await NfsMethods.nfsList(config: config, region: region, requestOptions: requestOptions)
     }
 
     /// To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return
@@ -46,7 +46,7 @@ public final class NfsNamespace: Sendable {
         region: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NfsGetResponse {
-        return try await NfsMethods.nfsGet(config: config, nfsId: nfsId, region: region, requestOptions: requestOptions)
+        try await NfsMethods.nfsGet(config: config, nfsId: nfsId, region: region, requestOptions: requestOptions)
     }
 
     /// To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
@@ -57,7 +57,7 @@ public final class NfsNamespace: Sendable {
         region: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await NfsMethods.nfsDelete(
+        try await NfsMethods.nfsDelete(
             config: config,
             nfsId: nfsId,
             region: region,
@@ -73,7 +73,7 @@ public final class NfsNamespace: Sendable {
         shareId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NfsSnapshotListResponse {
-        return try await NfsMethods.nfsListSnapshot(
+        try await NfsMethods.nfsListSnapshot(
             config: config,
             region: region,
             shareId: shareId,
@@ -88,7 +88,7 @@ public final class NfsNamespace: Sendable {
         region: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NfsSnapshotGetResponse {
-        return try await NfsMethods.nfsGetSnapshot(
+        try await NfsMethods.nfsGetSnapshot(
             config: config,
             nfsSnapshotId: nfsSnapshotId,
             region: region,
@@ -104,7 +104,7 @@ public final class NfsNamespace: Sendable {
         region: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await NfsMethods.nfsDeleteSnapshot(
+        try await NfsMethods.nfsDeleteSnapshot(
             config: config,
             nfsSnapshotId: nfsSnapshotId,
             region: region,
@@ -124,7 +124,7 @@ public final class NfsNamespace: Sendable {
         vpcId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AccessPointActionResponse {
-        return try await NfsMethods.nfsCreateAccessPoint(
+        try await NfsMethods.nfsCreateAccessPoint(
             config: config,
             shareId: shareId,
             name: name,
@@ -136,16 +136,16 @@ public final class NfsNamespace: Sendable {
     }
 }
 
-extension NfsNamespace {
+public extension NfsNamespace {
     /// To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You may
     /// use query parameters to filter by status. A successful request will return a list of NFS access points ordered
     /// with the default access point first, then by `created_at` ascending.
-    public func listAccessPoints(
+    func listAccessPoints(
         shareId: String,
         status: NfsListAccessPointsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AccessPointListResponse {
-        return try await NfsMethods.nfsListAccessPoints(
+        try await NfsMethods.nfsListAccessPoints(
             config: config,
             shareId: shareId,
             status: status,
@@ -155,11 +155,11 @@ extension NfsNamespace {
 
     /// To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful
     /// request will return the NFS access point.
-    public func getAccessPoint(
+    func getAccessPoint(
         accessPointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AccessPointGetResponse {
-        return try await NfsMethods.nfsGetAccessPoint(
+        try await NfsMethods.nfsGetAccessPoint(
             config: config,
             accessPointId: accessPointId,
             requestOptions: requestOptions
@@ -171,11 +171,11 @@ extension NfsNamespace {
     /// and an action object indicating the delete operation. The default access point (`is_default: true`) cannot be
     /// deleted. Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status return `400 Bad
     /// Request`.
-    public func deleteAccessPoint(
+    func deleteAccessPoint(
         accessPointId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AccessPointActionResponse {
-        return try await NfsMethods.nfsDeleteAccessPoint(
+        try await NfsMethods.nfsDeleteAccessPoint(
             config: config,
             accessPointId: accessPointId,
             requestOptions: requestOptions

@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To retrieve the configured eviction policy for an existing Caching or Valkey cluster, send a GET request to
     /// `/v2/databases/$DATABASE_ID/eviction_policy`. The response will be a JSON object with an `eviction_policy` key.
     /// This will be set to a string representing the eviction policy.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesGetEvictionPolicy(
+    static func databasesGetEvictionPolicy(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -26,7 +26,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/eviction_policy"
+                "/eviction_policy",
             ].joined(),
             config: config,
             decoder: .json,
@@ -37,7 +37,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension DatabasesMethods {
     ///     first. - `volatile_random`: Evict keys with expiration only in a random
     ///     order. - `volatile_ttl`: Evict keys with expiration only, shortest
     ///     time-to-live (TTL) first.
-    public static func databasesUpdateEvictionPolicy(
+    static func databasesUpdateEvictionPolicy(
         config: ClientConfig,
         databaseClusterUuid: String,
         evictionPolicy: EvictionPolicyModel,
@@ -71,7 +71,7 @@ extension DatabasesMethods {
             [
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
-                "/eviction_policy"
+                "/eviction_policy",
             ].joined(),
             config: config,
             body: requestBody,
@@ -83,7 +83,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -95,6 +95,6 @@ struct DatabasesUpdateEvictionPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.evictionPolicy, forKey: SdkCodingKey("eviction_policy"))
+        try keyedContainer.encode(evictionPolicy, forKey: SdkCodingKey("eviction_policy"))
     }
 }

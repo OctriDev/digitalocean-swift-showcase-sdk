@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_create")
         let actual = try await client.dedicatedInference.create(
-                    spec: example.argument("spec"),
-                    accessTokens: example.argument("accessTokens")
-                )
+            spec: example.argument("spec"),
+            accessTokens: example.argument("accessTokens")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_create", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.create(
-                    spec: example.argument("spec"),
-                    accessTokens: example.argument("accessTokens")
-                )
+            try await client.dedicatedInference.create(
+                spec: example.argument("spec"),
+                accessTokens: example.argument("accessTokens")
+            )
         }
     }
 
@@ -31,9 +31,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_create_tokens")
         let actual = try await client.dedicatedInference.createTokens(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    name: "new-inference-token"
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+            name: "new-inference-token"
+        )
         try example.expect(actual)
     }
 
@@ -41,46 +41,46 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_create_tokens", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.createTokens(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    name: "new-inference-token"
-                )
+            try await client.dedicatedInference.createTokens(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+                name: "new-inference-token"
+            )
         }
     }
 
     func testDedicatedInferencesDelete() async throws {
         let client = try mockClient()
         _ = try await client.dedicatedInference.delete(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
+        )
     }
 
     func testDedicatedInferencesDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_delete", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.delete(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
-                )
+            try await client.dedicatedInference.delete(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
+            )
         }
     }
 
     func testDedicatedInferencesDeleteTokens() async throws {
         let client = try mockClient()
         _ = try await client.dedicatedInference.deleteTokens(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    tokenId: "f11d4795-c1db-4ac3-9aa6-a0ea3c58877e"
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+            tokenId: "f11d4795-c1db-4ac3-9aa6-a0ea3c58877e"
+        )
     }
 
     func testDedicatedInferencesDeleteTokens401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_delete_tokens", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.deleteTokens(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    tokenId: "f11d4795-c1db-4ac3-9aa6-a0ea3c58877e"
-                )
+            try await client.dedicatedInference.deleteTokens(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+                tokenId: "f11d4795-c1db-4ac3-9aa6-a0ea3c58877e"
+            )
         }
     }
 
@@ -88,8 +88,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_get")
         let actual = try await client.dedicatedInference.get(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
+        )
         try example.expect(actual)
     }
 
@@ -97,9 +97,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_get", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.get(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
-                )
+            try await client.dedicatedInference.get(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
+            )
         }
     }
 
@@ -107,9 +107,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_get_accelerator")
         let actual = try await client.dedicatedInference.getAccelerator(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    acceleratorId: "5b5c619c-359c-44ca-87e2-47e98170c02f"
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+            acceleratorId: "5b5c619c-359c-44ca-87e2-47e98170c02f"
+        )
         try example.expect(actual)
     }
 
@@ -117,10 +117,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_get_accelerator", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.getAccelerator(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    acceleratorId: "5b5c619c-359c-44ca-87e2-47e98170c02f"
-                )
+            try await client.dedicatedInference.getAccelerator(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+                acceleratorId: "5b5c619c-359c-44ca-87e2-47e98170c02f"
+            )
         }
     }
 
@@ -128,8 +128,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_get_ca")
         let actual = try await client.dedicatedInference.getCa(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
+        )
         try example.expect(actual)
     }
 
@@ -137,9 +137,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_get_ca", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.getCa(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
-                )
+            try await client.dedicatedInference.getCa(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d"
+            )
         }
     }
 
@@ -154,7 +154,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_get_gpu_model_config", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.getGpuModelConfig()
+            try await client.dedicatedInference.getGpuModelConfig()
         }
     }
 
@@ -162,10 +162,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_list")
         let actual = try await client.dedicatedInference.list(
-                    perPage: 2,
-                    page: 1,
-                    region: example.argument("region")
-                )
+            perPage: 2,
+            page: 1,
+            region: example.argument("region")
+        )
         try example.expect(actual)
     }
 
@@ -173,11 +173,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_list", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.list(
-                    perPage: 2,
-                    page: 1,
-                    region: example.argument("region")
-                )
+            try await client.dedicatedInference.list(
+                perPage: 2,
+                page: 1,
+                region: example.argument("region")
+            )
         }
     }
 
@@ -185,11 +185,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_list_accelerators")
         let actual = try await client.dedicatedInference.listAccelerators(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    perPage: 20,
-                    page: 1,
-                    slug: "gpu-mi300x1-192gb"
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+            perPage: 20,
+            page: 1,
+            slug: "gpu-mi300x1-192gb"
+        )
         try example.expect(actual)
     }
 
@@ -197,12 +197,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_list_accelerators", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.listAccelerators(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    perPage: 20,
-                    page: 1,
-                    slug: "gpu-mi300x1-192gb"
-                )
+            try await client.dedicatedInference.listAccelerators(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+                perPage: 20,
+                page: 1,
+                slug: "gpu-mi300x1-192gb"
+            )
         }
     }
 
@@ -217,7 +217,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_list_sizes", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.listSizes()
+            try await client.dedicatedInference.listSizes()
         }
     }
 
@@ -225,10 +225,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_list_tokens")
         let actual = try await client.dedicatedInference.listTokens(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    perPage: 2,
-                    page: 1
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -236,11 +236,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_list_tokens", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.listTokens(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.dedicatedInference.listTokens(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -248,10 +248,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("dedicatedInferences_patch")
         let actual = try await client.dedicatedInference.patch(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    spec: example.argument("spec"),
-                    accessTokens: example.argument("accessTokens")
-                )
+            dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+            spec: example.argument("spec"),
+            accessTokens: example.argument("accessTokens")
+        )
         try example.expect(actual)
     }
 
@@ -259,11 +259,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("dedicatedInferences_patch", "401")
         await example.expectError(401) {
-        try await client.dedicatedInference.patch(
-                    dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
-                    spec: example.argument("spec"),
-                    accessTokens: example.argument("accessTokens")
-                )
+            try await client.dedicatedInference.patch(
+                dedicatedInferenceId: "6b5c619c-359c-44ca-87e2-47e98170c01d",
+                spec: example.argument("spec"),
+                accessTokens: example.argument("accessTokens")
+            )
         }
     }
 }

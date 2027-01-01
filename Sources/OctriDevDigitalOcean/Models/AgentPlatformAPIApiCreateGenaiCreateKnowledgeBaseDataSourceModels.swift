@@ -44,15 +44,15 @@ public struct ApiCreateKnowledgeBaseDataSourceInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiCreateKnowledgeBaseDataSourceInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateKnowledgeBaseDataSourceInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.awsDataSource = try container.sdkDecodeIfPresent(.awsDataSource)
-        self.chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
-        self.chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
-        self.knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
-        self.spacesDataSource = try container.sdkDecodeIfPresent(.spacesDataSource)
-        self.webCrawlerDataSource = try container.sdkDecodeIfPresent(.webCrawlerDataSource)
+        awsDataSource = try container.sdkDecodeIfPresent(.awsDataSource)
+        chunkingAlgorithm = try container.sdkDecodeIfPresent(.chunkingAlgorithm)
+        chunkingOptions = try container.sdkDecodeIfPresent(.chunkingOptions)
+        knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
+        spacesDataSource = try container.sdkDecodeIfPresent(.spacesDataSource)
+        webCrawlerDataSource = try container.sdkDecodeIfPresent(.webCrawlerDataSource)
     }
 }
 
@@ -71,9 +71,9 @@ public struct ApiCreateKnowledgeBaseDataSourceOutput: Codable, Sendable, SdkReso
     }
 }
 
-extension ApiCreateKnowledgeBaseDataSourceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiCreateKnowledgeBaseDataSourceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.knowledgeBaseDataSource = try container.sdkDecodeIfPresent(.knowledgeBaseDataSource)
+        knowledgeBaseDataSource = try container.sdkDecodeIfPresent(.knowledgeBaseDataSource)
     }
 }

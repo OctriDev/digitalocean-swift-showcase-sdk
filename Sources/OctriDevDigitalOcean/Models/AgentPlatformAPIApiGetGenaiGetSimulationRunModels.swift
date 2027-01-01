@@ -22,10 +22,10 @@ public struct ApiGetSimulationRunOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiGetSimulationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetSimulationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioResults = try container.sdkDecodeIfPresent(.scenarioResults)
-        self.simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
+        scenarioResults = try container.sdkDecodeIfPresent(.scenarioResults)
+        simulationRun = try container.sdkDecodeIfPresent(.simulationRun)
     }
 }

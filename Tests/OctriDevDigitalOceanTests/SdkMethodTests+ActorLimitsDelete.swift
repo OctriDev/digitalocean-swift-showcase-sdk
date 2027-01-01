@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("actorLimits_delete")
         let actual = try await client.actionGateway.actorLimitsDelete(
-                    actorId: "alice",
-                    categories: example.argument("categories")
-                )
+            actorId: "alice",
+            categories: example.argument("categories")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("actorLimits_delete", "400")
         await example.expectError(400) {
-        try await client.actionGateway.actorLimitsDelete(
-                    actorId: "alice",
-                    categories: example.argument("categories")
-                )
+            try await client.actionGateway.actorLimitsDelete(
+                actorId: "alice",
+                categories: example.argument("categories")
+            )
         }
     }
 }

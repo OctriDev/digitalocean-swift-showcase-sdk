@@ -33,13 +33,13 @@ public struct Model: Codable, Sendable {
     }
 }
 
-extension Model {
-    public init(from decoder: Decoder) throws {
+public extension Model {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.ownedBy = try container.sdkDecodeRequired(.ownedBy)
+        id = try container.sdkDecodeRequired(.id)
+        created = try container.sdkDecodeRequired(.created)
+        object = try container.sdkDecodeRequired(.object)
+        ownedBy = try container.sdkDecodeRequired(.ownedBy)
     }
 }
 
@@ -64,11 +64,11 @@ public struct GeneratedImage: Codable, Sendable {
     }
 }
 
-extension GeneratedImage {
-    public init(from decoder: Decoder) throws {
+public extension GeneratedImage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.b64Json = try container.sdkDecodeRequired(.b64Json)
-        self.revisedPrompt = try container.sdkDecodeIfPresent(.revisedPrompt)
+        b64Json = try container.sdkDecodeRequired(.b64Json)
+        revisedPrompt = try container.sdkDecodeIfPresent(.revisedPrompt)
     }
 }
 
@@ -130,17 +130,17 @@ public struct ImageGenPartialImageEvent: Codable, Sendable {
     }
 }
 
-extension ImageGenPartialImageEvent {
-    public init(from decoder: Decoder) throws {
+public extension ImageGenPartialImageEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.b64Json = try container.sdkDecodeRequired(.b64Json)
-        self.createdAt = try container.sdkDecodeRequired(.createdAt)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.quality = try container.sdkDecodeRequired(.quality)
-        self.background = try container.sdkDecodeRequired(.background)
-        self.outputFormat = try container.sdkDecodeRequired(.outputFormat)
-        self.partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
+        type = try container.sdkDecodeRequired(.type)
+        b64Json = try container.sdkDecodeRequired(.b64Json)
+        createdAt = try container.sdkDecodeRequired(.createdAt)
+        size = try container.sdkDecodeRequired(.size)
+        quality = try container.sdkDecodeRequired(.quality)
+        background = try container.sdkDecodeRequired(.background)
+        outputFormat = try container.sdkDecodeRequired(.outputFormat)
+        partialImageIndex = try container.sdkDecodeRequired(.partialImageIndex)
     }
 }
 
@@ -184,14 +184,14 @@ public struct ResponseUsage: Codable, Sendable {
     }
 }
 
-extension ResponseUsage {
-    public init(from decoder: Decoder) throws {
+public extension ResponseUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputTokens = try container.sdkDecodeRequired(.inputTokens)
-        self.inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
-        self.outputTokens = try container.sdkDecodeRequired(.outputTokens)
-        self.outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
+        inputTokens = try container.sdkDecodeRequired(.inputTokens)
+        inputTokensDetails = try container.sdkDecodeRequired(.inputTokensDetails)
+        outputTokens = try container.sdkDecodeRequired(.outputTokens)
+        outputTokensDetails = try container.sdkDecodeRequired(.outputTokensDetails)
+        totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }
 
@@ -219,12 +219,12 @@ public struct EmbeddingDataItem: Codable, Sendable {
     }
 }
 
-extension EmbeddingDataItem {
-    public init(from decoder: Decoder) throws {
+public extension EmbeddingDataItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.embedding = try container.sdkDecodeRequired(.embedding)
+        index = try container.sdkDecodeRequired(.index)
+        object = try container.sdkDecodeRequired(.object)
+        embedding = try container.sdkDecodeRequired(.embedding)
     }
 }
 
@@ -234,7 +234,6 @@ public indirect enum EmbeddingDataItemEmbedding: Sendable {
 }
 
 extension EmbeddingDataItemEmbedding: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([Double].self) {
@@ -276,10 +275,10 @@ public struct ResponseUsageInputTokensDetails: Codable, Sendable {
     }
 }
 
-extension ResponseUsageInputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension ResponseUsageInputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
+        cachedTokens = try container.sdkDecodeRequired(.cachedTokens)
     }
 }
 
@@ -302,11 +301,11 @@ public struct ResponseUsageOutputTokensDetails: Codable, Sendable {
     }
 }
 
-extension ResponseUsageOutputTokensDetails {
-    public init(from decoder: Decoder) throws {
+public extension ResponseUsageOutputTokensDetails {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
-        self.toolOutputTokens = try container.sdkDecodeRequired(.toolOutputTokens)
+        reasoningTokens = try container.sdkDecodeRequired(.reasoningTokens)
+        toolOutputTokens = try container.sdkDecodeRequired(.toolOutputTokens)
     }
 }
 
@@ -330,11 +329,11 @@ public struct ListModelsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListModelsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListModelsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.data = try container.sdkDecodeRequired(.data)
+        object = try container.sdkDecodeRequired(.object)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 

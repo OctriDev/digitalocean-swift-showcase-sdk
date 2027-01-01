@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// To get information about the currently-active garbage collection for a registry, send a GET request to
     /// `/v2/registry/$REGISTRY_NAME/garbage-collection`.
     ///
     /// - Parameters:
     ///   - registryName: The name of a container registry.
-    public static func registriesGetGarbageCollection(
+    static func registriesGetGarbageCollection(
         config: ClientConfig,
         registryName: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -50,7 +50,7 @@ extension ContainerRegistriesMethods {
     ///
     /// - Parameters:
     ///   - registryName: The name of a container registry.
-    public static func registriesRunGarbageCollection(
+    static func registriesRunGarbageCollection(
         config: ClientConfig,
         registryName: String,
         requestOptions: RequestOptions? = nil
@@ -67,7 +67,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

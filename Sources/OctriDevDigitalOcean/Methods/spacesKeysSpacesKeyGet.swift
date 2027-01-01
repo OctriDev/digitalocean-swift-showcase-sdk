@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SpacesKeysMethods {
+public extension SpacesKeysMethods {
     /// To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
     /// return the Access Key.
     ///
     /// - Parameters:
     ///   - accessKey: The access key's ID.
-    public static func spacesKeyGet(
+    static func spacesKeyGet(
         config: ClientConfig,
         accessKey: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension SpacesKeysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -41,7 +41,7 @@ extension SpacesKeysMethods {
     ///
     /// - Parameters:
     ///   - accessKey: The access key's ID.
-    public static func spacesKeyDelete(
+    static func spacesKeyDelete(
         config: ClientConfig,
         accessKey: String,
         requestOptions: RequestOptions? = nil
@@ -58,7 +58,7 @@ extension SpacesKeysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -71,7 +71,7 @@ extension SpacesKeysMethods {
     ///   - accessKey: The access key's ID.
     ///   - name: The access key's name.
     ///   - grants: The list of permissions for the access key.
-    public static func spacesKeyUpdate(
+    static func spacesKeyUpdate(
         config: ClientConfig,
         accessKey: String,
         name: String? = nil,
@@ -94,7 +94,7 @@ extension SpacesKeysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -107,7 +107,7 @@ struct SpacesKeyUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.grants, forKey: SdkCodingKey("grants"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(grants, forKey: SdkCodingKey("grants"))
     }
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To create presigned URLs for evaluation dataset file upload, send a POST request to
     /// `/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls`.
     ///
     /// - Parameters:
     ///   - files: A list of files to generate presigned URLs for.
-    public static func genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+    static func genaiCreateEvaluationDatasetFileUploadPresignedUrls(
         config: ClientConfig,
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
@@ -33,7 +33,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -44,7 +44,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - datasetUuid: UUID of the evaluation dataset to delete.
-    public static func genaiDeleteEvaluationDataset(
+    static func genaiDeleteEvaluationDataset(
         config: ClientConfig,
         datasetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - datasetUuid: UUID of the evaluation dataset.
-    public static func genaiGetEvaluationDatasetDownloadUrl(
+    static func genaiGetEvaluationDatasetDownloadUrl(
         config: ClientConfig,
         datasetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -82,7 +82,7 @@ extension AgentPlatformApiMethods {
             [
                 "/v2/gen-ai/evaluation_datasets/",
                 sdkPathParameter("dataset_uuid", datasetUuid),
-                "/download_url"
+                "/download_url",
             ].joined(),
             config: config,
             decoder: .json,
@@ -93,14 +93,14 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
     /// To list all evaluation metrics, send a GET request to `/v2/gen-ai/evaluation_metrics`.
-    public static func genaiListEvaluationMetrics(
+    static func genaiListEvaluationMetrics(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ApiListEvaluationMetricsOutput {
@@ -116,7 +116,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -128,6 +128,6 @@ struct GenaiCreateEvaluationDatasetFileUploadPresignedUrlsRequestBody: Encodable
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
+        try keyedContainer.encodeIfPresent(files, forKey: SdkCodingKey("files"))
     }
 }

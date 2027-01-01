@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_get_session_ingress")
         let actual = try await client.harnessRuntime.harnessGetSessionIngress(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_get_session_ingress", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessGetSessionIngress(
-                    sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-                )
+            try await client.harnessRuntime.harnessGetSessionIngress(
+                sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            )
         }
     }
 }

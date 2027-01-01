@@ -25,10 +25,10 @@ public struct ApiDeleteSimulationRunOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteSimulationRunOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteSimulationRunOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.runUuid = try container.sdkDecodeIfPresent(.runUuid)
+        runUuid = try container.sdkDecodeIfPresent(.runUuid)
     }
 }
 
@@ -46,10 +46,10 @@ public struct ApiDeleteModelAPIKeyOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteModelAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteModelAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }
 
@@ -68,10 +68,10 @@ public struct ApiDeleteOpenAIAPIKeyOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteOpenAIAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteOpenAIAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }
 
@@ -89,10 +89,10 @@ public struct ApiDeleteScheduledIndexingOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteScheduledIndexingOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteScheduledIndexingOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.indexingInfo = try container.sdkDecodeIfPresent(.indexingInfo)
+        indexingInfo = try container.sdkDecodeIfPresent(.indexingInfo)
     }
 }
 
@@ -112,10 +112,10 @@ public struct ApiDeleteModelRouterOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteModelRouterOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteModelRouterOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }
 
@@ -135,10 +135,10 @@ public struct ApiDeleteKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteKnowledgeBaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteKnowledgeBaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
     }
 }
 
@@ -163,11 +163,11 @@ public struct ApiDeleteKnowledgeBaseDataSourceOutput: Codable, Sendable, SdkReso
     }
 }
 
-extension ApiDeleteKnowledgeBaseDataSourceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteKnowledgeBaseDataSourceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.dataSourceUuid = try container.sdkDecodeIfPresent(.dataSourceUuid)
-        self.knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
+        dataSourceUuid = try container.sdkDecodeIfPresent(.dataSourceUuid)
+        knowledgeBaseUuid = try container.sdkDecodeIfPresent(.knowledgeBaseUuid)
     }
 }
 
@@ -191,11 +191,11 @@ public struct ApiDeleteModelEvaluationRunOutputPublic: Codable, Sendable, SdkRes
     }
 }
 
-extension ApiDeleteModelEvaluationRunOutputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteModelEvaluationRunOutputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -214,10 +214,10 @@ public struct ApiDeleteAnthropicAPIKeyOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteAnthropicAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteAnthropicAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }
 
@@ -236,10 +236,10 @@ public struct ApiDeleteWorkspaceOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteWorkspaceOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteWorkspaceOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
+        workspaceUuid = try container.sdkDecodeIfPresent(.workspaceUuid)
     }
 }
 
@@ -259,10 +259,10 @@ public struct ApiDeleteScenarioSetOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteScenarioSetOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteScenarioSetOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
+        scenarioSetUuid = try container.sdkDecodeIfPresent(.scenarioSetUuid)
     }
 }
 
@@ -280,10 +280,10 @@ public struct ApiDeleteAgentAPIKeyOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteAgentAPIKeyOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteAgentAPIKeyOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
+        apiKeyInfo = try container.sdkDecodeIfPresent(.apiKeyInfo)
     }
 }
 
@@ -308,11 +308,11 @@ public struct ApiDeleteCustomModelOutputPublic: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteCustomModelOutputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteCustomModelOutputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeIfPresent(.error)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -331,10 +331,10 @@ public struct ApiDeleteAgentOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDeleteAgentOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDeleteAgentOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }
 

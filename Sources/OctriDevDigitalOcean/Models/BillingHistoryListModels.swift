@@ -16,10 +16,10 @@ public struct MetaOptionalTotal: Codable, Sendable {
     }
 }
 
-extension MetaOptionalTotal {
-    public init(from decoder: Decoder) throws {
+public extension MetaOptionalTotal {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
+        meta = try container.sdkDecodeRequired(.meta)
     }
 }
 
@@ -72,16 +72,16 @@ public struct BillingHistory: Codable, Sendable {
     }
 }
 
-extension BillingHistory {
-    public init(from decoder: Decoder) throws {
+public extension BillingHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.invoiceId = try container.sdkDecodeIfPresent(.invoiceId)
-        self.invoiceUuid = try container.sdkDecodeIfPresent(.invoiceUuid)
-        self.date = try container.sdkDecodeIfPresent(.date)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.date {
+        description = try container.sdkDecodeIfPresent(.description)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        invoiceId = try container.sdkDecodeIfPresent(.invoiceId)
+        invoiceUuid = try container.sdkDecodeIfPresent(.invoiceUuid)
+        date = try container.sdkDecodeIfPresent(.date)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = date {
             try sdkValidateDateTime("date", sdkWireString(value))
         }
     }
@@ -107,12 +107,12 @@ public struct BillingHistoryResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension BillingHistoryResponse {
-    public init(from decoder: Decoder) throws {
+public extension BillingHistoryResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.billingHistory = try container.sdkDecodeIfPresent(.billingHistory)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        billingHistory = try container.sdkDecodeIfPresent(.billingHistory)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

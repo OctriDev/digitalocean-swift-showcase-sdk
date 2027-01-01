@@ -18,10 +18,10 @@ public struct ApiUpdateAgentDeploymentVisbilityOutput: Codable, Sendable, SdkRes
     }
 }
 
-extension ApiUpdateAgentDeploymentVisbilityOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAgentDeploymentVisbilityOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
+        agent = try container.sdkDecodeIfPresent(.agent)
     }
 }
 
@@ -49,10 +49,10 @@ public struct ApiUpdateAgentDeploymentVisibilityInputPublic: Codable, Sendable {
     }
 }
 
-extension ApiUpdateAgentDeploymentVisibilityInputPublic {
-    public init(from decoder: Decoder) throws {
+public extension ApiUpdateAgentDeploymentVisibilityInputPublic {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uuid = try container.sdkDecodeIfPresent(.uuid)
-        self.visibility = try container.sdkDecodeIfPresent(.visibility)
+        uuid = try container.sdkDecodeIfPresent(.uuid)
+        visibility = try container.sdkDecodeIfPresent(.visibility)
     }
 }

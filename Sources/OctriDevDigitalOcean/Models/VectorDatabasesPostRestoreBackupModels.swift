@@ -23,11 +23,11 @@ public struct VectordbRestoreBackupResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension VectordbRestoreBackupResponse {
-    public init(from decoder: Decoder) throws {
+public extension VectordbRestoreBackupResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backupId = try container.sdkDecodeIfPresent(.backupId)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        backupId = try container.sdkDecodeIfPresent(.backupId)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -50,10 +50,10 @@ public struct VectordbRestoreBackupRequest: Codable, Sendable {
     }
 }
 
-extension VectordbRestoreBackupRequest {
-    public init(from decoder: Decoder) throws {
+public extension VectordbRestoreBackupRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.backupId = try container.sdkDecodeIfPresent(.backupId)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        backupId = try container.sdkDecodeIfPresent(.backupId)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

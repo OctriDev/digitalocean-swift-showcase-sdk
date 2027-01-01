@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ProjectResourcesMethods {
+public extension ProjectResourcesMethods {
     /// To assign resources to your default project, send a POST request to `/v2/projects/default/resources`. You must
     /// have both `project:assign_resource` and `<resource>:read` scopes to assign new resources. For example, to assign
     /// a Droplet to the default project, include both the `project:assign_resource` and `droplet:read` scopes. The
@@ -16,7 +16,7 @@ extension ProjectResourcesMethods {
     /// - Parameters:
     ///   - resources: A list of uniform resource names (URNs) to be added to a
     ///     project. Only resources that you are authorized to see will be returned.
-    public static func projectsAssignResourcesDefault(
+    static func projectsAssignResourcesDefault(
         config: ClientConfig,
         resources: [Urn]? = nil,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension ProjectResourcesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -48,6 +48,6 @@ struct ProjectsAssignResourcesDefaultRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
     }
 }

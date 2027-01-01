@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To retrive information about an existing evaluation test case, send a GET request to
     /// `/v2/gen-ai/evaluation_test_case/{test_case_uuid}`.
     ///
     /// - Parameters:
     ///   - testCaseUuid: The test case uuid to retrieve.
     ///   - evaluationTestCaseVersion: Version of the test case.
-    public static func genaiGetEvaluationTestCase(
+    static func genaiGetEvaluationTestCase(
         config: ClientConfig,
         testCaseUuid: String,
         evaluationTestCaseVersion: Int? = nil,
@@ -35,8 +35,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension AgentPlatformApiMethods {
     ///   - description: Description of the test case.
     ///   - name: Name of the test case.
     ///   - testCaseUuid2: Test-case UUID to update
-    public static func genaiUpdateEvaluationTestCase(
+    static func genaiUpdateEvaluationTestCase(
         config: ClientConfig,
         testCaseUuid: String,
         datasetUuid: String? = nil,
@@ -85,7 +86,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -102,11 +103,11 @@ struct GenaiUpdateEvaluationTestCaseRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.datasetUuid, forKey: SdkCodingKey("dataset_uuid"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.metrics, forKey: SdkCodingKey("metrics"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.starMetric, forKey: SdkCodingKey("star_metric"))
-        try keyedContainer.encodeIfPresent(self.testCaseUuid2, forKey: SdkCodingKey("test_case_uuid"))
+        try keyedContainer.encodeIfPresent(datasetUuid, forKey: SdkCodingKey("dataset_uuid"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(metrics, forKey: SdkCodingKey("metrics"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(starMetric, forKey: SdkCodingKey("star_metric"))
+        try keyedContainer.encodeIfPresent(testCaseUuid2, forKey: SdkCodingKey("test_case_uuid"))
     }
 }

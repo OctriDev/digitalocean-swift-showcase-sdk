@@ -23,11 +23,11 @@ public struct DatabaseLayoutOption: Codable, Sendable {
     }
 }
 
-extension DatabaseLayoutOption {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseLayoutOption {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.numNodes = try container.sdkDecodeIfPresent(.numNodes)
-        self.sizes = try container.sdkDecodeIfPresent(.sizes)
+        numNodes = try container.sdkDecodeIfPresent(.numNodes)
+        sizes = try container.sdkDecodeIfPresent(.sizes)
     }
 }
 
@@ -57,11 +57,11 @@ public struct DatabaseVersionAvailability: Codable, Sendable {
     }
 }
 
-extension DatabaseVersionAvailability {
-    public init(from decoder: Decoder) throws {
+public extension DatabaseVersionAvailability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endOfLife = try container.sdkDecodeIfPresent(.endOfLife)
-        self.endOfAvailability = try container.sdkDecodeIfPresent(.endOfAvailability)
-        self.version = try container.sdkDecodeIfPresent(.version)
+        endOfLife = try container.sdkDecodeIfPresent(.endOfLife)
+        endOfAvailability = try container.sdkDecodeIfPresent(.endOfAvailability)
+        version = try container.sdkDecodeIfPresent(.version)
     }
 }

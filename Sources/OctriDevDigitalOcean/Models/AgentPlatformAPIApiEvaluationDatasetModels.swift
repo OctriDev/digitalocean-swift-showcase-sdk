@@ -64,18 +64,18 @@ public struct ApiEvaluationDataset: Codable, Sendable {
     }
 }
 
-extension ApiEvaluationDataset {
-    public init(from decoder: Decoder) throws {
+public extension ApiEvaluationDataset {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.datasetName = try container.sdkDecodeIfPresent(.datasetName)
-        self.datasetParadigm = try container.sdkDecodeIfPresent(.datasetParadigm)
-        self.datasetType = try container.sdkDecodeIfPresent(.datasetType)
-        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
-        self.fileSize = try container.sdkDecodeIfPresent(.fileSize)
-        self.hasGroundTruth = try container.sdkDecodeIfPresent(.hasGroundTruth)
-        self.rowCount = try container.sdkDecodeIfPresent(.rowCount)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        datasetName = try container.sdkDecodeIfPresent(.datasetName)
+        datasetParadigm = try container.sdkDecodeIfPresent(.datasetParadigm)
+        datasetType = try container.sdkDecodeIfPresent(.datasetType)
+        datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        fileSize = try container.sdkDecodeIfPresent(.fileSize)
+        hasGroundTruth = try container.sdkDecodeIfPresent(.hasGroundTruth)
+        rowCount = try container.sdkDecodeIfPresent(.rowCount)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

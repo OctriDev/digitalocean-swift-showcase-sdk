@@ -20,10 +20,10 @@ public struct AppEvents: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppEvents {
-    public init(from decoder: Decoder) throws {
+public extension AppEvents {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.events = try container.sdkDecodeIfPresent(.events)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        events = try container.sdkDecodeIfPresent(.events)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

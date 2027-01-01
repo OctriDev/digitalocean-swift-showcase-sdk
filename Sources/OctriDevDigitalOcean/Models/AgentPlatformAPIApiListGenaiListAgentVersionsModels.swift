@@ -26,11 +26,11 @@ public struct ApiListAgentVersionsOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiListAgentVersionsOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListAgentVersionsOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentVersions = try container.sdkDecodeIfPresent(.agentVersions)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        agentVersions = try container.sdkDecodeIfPresent(.agentVersions)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

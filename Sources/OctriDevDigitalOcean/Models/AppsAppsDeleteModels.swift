@@ -18,9 +18,9 @@ public struct AppsDeleteAppResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppsDeleteAppResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppsDeleteAppResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
+        id = try container.sdkDecodeIfPresent(.id)
     }
 }

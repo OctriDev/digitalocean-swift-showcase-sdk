@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
     ///
     /// List Agents by Anthropic Key.
@@ -16,7 +16,7 @@ extension AgentPlatformApiMethods {
     ///   - uuid: Unique ID of Anthropic key
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListAgentsByAnthropicKey(
+    static func genaiListAgentsByAnthropicKey(
         config: ClientConfig,
         uuid: String,
         page: Int? = nil,
@@ -39,8 +39,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -50,7 +51,7 @@ extension AgentPlatformApiMethods {
     ///   - page: Page number for pagination.
     ///   - perPage: Number of items per page.
     ///   - status: Filter by model status.
-    public static func genaiListCustomModels(
+    static func genaiListCustomModels(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -74,8 +75,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SignalsMethods {
+public extension SignalsMethods {
     /// To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
     /// Results are paginated using cursor-based pagination with `limit` and `after` parameters.
     ///
@@ -15,13 +15,13 @@ extension SignalsMethods {
     ///   - limit: Maximum number of items to return per page.
     ///   - after: An opaque cursor string returned from a previous page. Pass this
     ///     value to retrieve the next page of results.
-    public static func signalsListDeletions(
+    static func signalsListDeletions(
         config: ClientConfig,
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDeletionsResponse {
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1, max: 100)
         }
 
@@ -41,8 +41,9 @@ extension SignalsMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

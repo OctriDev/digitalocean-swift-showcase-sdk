@@ -16,9 +16,9 @@ public struct NeighborDroplets: Codable, Sendable, SdkResource {
     }
 }
 
-extension NeighborDroplets {
-    public init(from decoder: Decoder) throws {
+public extension NeighborDroplets {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.droplets = try container.sdkDecodeIfPresent(.droplets)
+        droplets = try container.sdkDecodeIfPresent(.droplets)
     }
 }

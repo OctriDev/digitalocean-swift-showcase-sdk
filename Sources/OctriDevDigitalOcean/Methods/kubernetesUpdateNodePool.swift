@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension KubernetesMethods {
-    public struct KubernetesUpdateNodePoolOptions: Codable, Sendable {
+public extension KubernetesMethods {
+    struct KubernetesUpdateNodePoolOptions: Codable, Sendable {
         public var clusterId: String
         public var nodePoolId: String
         public var name: String
@@ -71,7 +71,7 @@ extension KubernetesMethods {
     ///     auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
     ///   - maxNodes: The maximum number of nodes that this node pool can be
     ///     auto-scaled to. The value will be `0` if `auto_scale` is set to `false`.
-    public static func kubernetesUpdateNodePool(
+    static func kubernetesUpdateNodePool(
         config: ClientConfig,
         options: KubernetesUpdateNodePoolOptions,
         requestOptions: RequestOptions? = nil
@@ -88,7 +88,7 @@ extension KubernetesMethods {
                 "/v2/kubernetes/clusters/",
                 sdkPathParameter("cluster_id", options.clusterId),
                 "/node_pools/",
-                sdkPathParameter("node_pool_id", options.nodePoolId)
+                sdkPathParameter("node_pool_id", options.nodePoolId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -100,7 +100,7 @@ extension KubernetesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -122,25 +122,25 @@ extension KubernetesMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-            try keyedContainer.encode(self.count, forKey: SdkCodingKey("count"))
-            try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-            try keyedContainer.encodeIfPresent(self.labels, forKey: SdkCodingKey("labels"))
-            try keyedContainer.encodeIfPresent(self.taints, forKey: SdkCodingKey("taints"))
-            try keyedContainer.encodeIfPresent(self.autoScale, forKey: SdkCodingKey("auto_scale"))
-            try keyedContainer.encodeIfPresent(self.minNodes, forKey: SdkCodingKey("min_nodes"))
-            try keyedContainer.encodeIfPresent(self.maxNodes, forKey: SdkCodingKey("max_nodes"))
+            try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+            try keyedContainer.encode(count, forKey: SdkCodingKey("count"))
+            try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+            try keyedContainer.encodeIfPresent(labels, forKey: SdkCodingKey("labels"))
+            try keyedContainer.encodeIfPresent(taints, forKey: SdkCodingKey("taints"))
+            try keyedContainer.encodeIfPresent(autoScale, forKey: SdkCodingKey("auto_scale"))
+            try keyedContainer.encodeIfPresent(minNodes, forKey: SdkCodingKey("min_nodes"))
+            try keyedContainer.encodeIfPresent(maxNodes, forKey: SdkCodingKey("max_nodes"))
         }
 
         init(options: KubernetesUpdateNodePoolOptions) {
-            self.name = options.name
-            self.count = options.count
-            self.tags = options.tags
-            self.labels = options.labels
-            self.taints = options.taints
-            self.autoScale = options.autoScale
-            self.minNodes = options.minNodes
-            self.maxNodes = options.maxNodes
+            name = options.name
+            count = options.count
+            tags = options.tags
+            labels = options.labels
+            taints = options.taints
+            autoScale = options.autoScale
+            minNodes = options.minNodes
+            maxNodes = options.maxNodes
         }
     }
 }

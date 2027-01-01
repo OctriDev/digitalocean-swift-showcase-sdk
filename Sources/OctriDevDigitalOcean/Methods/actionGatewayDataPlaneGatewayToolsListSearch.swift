@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayDataPlaneMethods {
+public extension ActionGatewayDataPlaneMethods {
     /// Finds the catalog tools that fit one or more use cases. This is the REST form of the `action_search` MCP tool.
     /// Each query is searched independently and returns its own result group, so you can see which tools serve which
     /// goal. Results include each tool's `inputSchema`, so you can call a tool with `POST /tools/invoke` without
@@ -24,7 +24,7 @@ extension ActionGatewayDataPlaneMethods {
     ///   - tags: Restricts every query to tools with these tags.
     ///   - limit: The maximum number of tools returned per query. Values above 50 are
     ///     capped at 50.
-    public static func gatewayToolsListSearch(
+    static func gatewayToolsListSearch(
         config: ClientConfig,
         xSessionId: String,
         queries: [SearchQuery],
@@ -37,7 +37,7 @@ extension ActionGatewayDataPlaneMethods {
 
         try validateItems("queries", queries, min: 1, max: 5)
 
-        if let limit = limit {
+        if let limit {
             try validateRange("limit", Double(limit), min: 1)
         }
 
@@ -67,8 +67,9 @@ extension ActionGatewayDataPlaneMethods {
                 "413": ToolResultError.self,
                 "429": ToolResultError.self,
                 "500": ToolResultError.self,
-                "503": ToolResultError.self
-            ])
+                "503": ToolResultError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -81,9 +82,9 @@ struct GatewayToolsListSearchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.queries, forKey: SdkCodingKey("queries"))
-        try keyedContainer.encodeIfPresent(self.providers, forKey: SdkCodingKey("providers"))
-        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encodeIfPresent(self.limit, forKey: SdkCodingKey("limit"))
+        try keyedContainer.encode(queries, forKey: SdkCodingKey("queries"))
+        try keyedContainer.encodeIfPresent(providers, forKey: SdkCodingKey("providers"))
+        try keyedContainer.encodeIfPresent(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(limit, forKey: SdkCodingKey("limit"))
     }
 }

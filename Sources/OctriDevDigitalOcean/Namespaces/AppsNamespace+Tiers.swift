@@ -7,17 +7,17 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsNamespace {
+public extension AppsNamespace {
     /// List all instance sizes for `service`, `worker`, and `job` components.
-    public func listInstanceSizes(requestOptions: RequestOptions? = nil) async throws -> AppsListInstanceSizesResponse {
-        return try await AppsMethods.appsListInstanceSizes(config: config, requestOptions: requestOptions)
+    func listInstanceSizes(requestOptions: RequestOptions? = nil) async throws -> AppsListInstanceSizesResponse {
+        try await AppsMethods.appsListInstanceSizes(config: config, requestOptions: requestOptions)
     }
 
     /// Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
-    public func getInstanceSize(
+    func getInstanceSize(
         slug: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsGetInstanceSizeResponse {
-        return try await AppsMethods.appsGetInstanceSize(config: config, slug: slug, requestOptions: requestOptions)
+        try await AppsMethods.appsGetInstanceSize(config: config, slug: slug, requestOptions: requestOptions)
     }
 }

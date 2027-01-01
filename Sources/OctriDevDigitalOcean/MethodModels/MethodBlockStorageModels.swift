@@ -13,7 +13,6 @@ public indirect enum VolumesCreateRequestBody: Sendable {
 }
 
 extension VolumesCreateRequestBody: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -41,15 +40,19 @@ extension VolumesCreateRequestBody: Codable {
 
 extension VolumesCreateRequestBody {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(VolumesExt4Request.self, as: Self.volumesExt4Request)
-        closest.offer(VolumesXfs.self, as: Self.volumesXfs)
+        closest.offer(VolumesExt4Request.self, as: volumesExt4Request)
+        closest.offer(VolumesXfs.self, as: volumesXfs)
     }
 }
 
 extension VolumesCreateRequestBody {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(VolumesExt4Request.self) { return .volumesExt4Request(value) }
-        if let value = try? container.decode(VolumesXfs.self) { return .volumesXfs(value) }
+        if let value = try? container.decode(VolumesExt4Request.self) {
+            return .volumesExt4Request(value)
+        }
+        if let value = try? container.decode(VolumesXfs.self) {
+            return .volumesXfs(value)
+        }
         return nil
     }
 }

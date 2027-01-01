@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
     ///
     /// - Parameters:
     ///   - page: Page number.
     ///   - perPage: Items per page.
-    public static func genaiListKnowledgeBases(
+    static func genaiListKnowledgeBases(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
@@ -35,8 +35,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

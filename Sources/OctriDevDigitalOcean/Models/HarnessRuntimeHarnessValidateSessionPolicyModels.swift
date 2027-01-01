@@ -39,14 +39,14 @@ public struct ResolvedRule: Codable, Sendable {
     }
 }
 
-extension ResolvedRule {
-    public init(from decoder: Decoder) throws {
+public extension ResolvedRule {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.match = try container.sdkDecodeIfPresent(.match)
-        self.action = try container.sdkDecodeIfPresent(.action)
-        self.enforcement = try container.sdkDecodeIfPresent(.enforcement)
+        id = try container.sdkDecodeIfPresent(.id)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        match = try container.sdkDecodeIfPresent(.match)
+        action = try container.sdkDecodeIfPresent(.action)
+        enforcement = try container.sdkDecodeIfPresent(.enforcement)
     }
 }
 
@@ -113,17 +113,17 @@ public struct ValidationResult: Codable, Sendable, SdkResource {
     }
 }
 
-extension ValidationResult {
-    public init(from decoder: Decoder) throws {
+public extension ValidationResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agent = try container.sdkDecodeIfPresent(.agent)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.ok = try container.sdkDecodeIfPresent(.ok)
-        self.defaultAction = try container.sdkDecodeIfPresent(.defaultAction)
-        self.defaultActionVerdict = try container.sdkDecodeIfPresent(.defaultActionVerdict)
-        self.defaultActionRendered = try container.sdkDecodeIfPresent(.defaultActionRendered)
-        self.defaultActionReason = try container.sdkDecodeIfPresent(.defaultActionReason)
-        self.verdicts = try container.sdkDecodeIfPresent(.verdicts)
+        agent = try container.sdkDecodeIfPresent(.agent)
+        version = try container.sdkDecodeIfPresent(.version)
+        ok = try container.sdkDecodeIfPresent(.ok)
+        defaultAction = try container.sdkDecodeIfPresent(.defaultAction)
+        defaultActionVerdict = try container.sdkDecodeIfPresent(.defaultActionVerdict)
+        defaultActionRendered = try container.sdkDecodeIfPresent(.defaultActionRendered)
+        defaultActionReason = try container.sdkDecodeIfPresent(.defaultActionReason)
+        verdicts = try container.sdkDecodeIfPresent(.verdicts)
     }
 }
 
@@ -170,14 +170,14 @@ public struct RuleVerdict: Codable, Sendable {
     }
 }
 
-extension RuleVerdict {
-    public init(from decoder: Decoder) throws {
+public extension RuleVerdict {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.rule = try container.sdkDecodeIfPresent(.rule)
-        self.verdict = try container.sdkDecodeIfPresent(.verdict)
-        self.rendered = try container.sdkDecodeIfPresent(.rendered)
-        self.reason = try container.sdkDecodeIfPresent(.reason)
-        self.suggestion = try container.sdkDecodeIfPresent(.suggestion)
+        rule = try container.sdkDecodeIfPresent(.rule)
+        verdict = try container.sdkDecodeIfPresent(.verdict)
+        rendered = try container.sdkDecodeIfPresent(.rendered)
+        reason = try container.sdkDecodeIfPresent(.reason)
+        suggestion = try container.sdkDecodeIfPresent(.suggestion)
     }
 }
 

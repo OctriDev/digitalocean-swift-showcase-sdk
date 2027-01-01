@@ -16,10 +16,10 @@ public struct AppHealthResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension AppHealthResponse {
-    public init(from decoder: Decoder) throws {
+public extension AppHealthResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.appHealth = try container.sdkDecodeIfPresent(.appHealth)
+        appHealth = try container.sdkDecodeIfPresent(.appHealth)
     }
 }
 
@@ -38,11 +38,11 @@ public struct AppHealth: Codable, Sendable {
     }
 }
 
-extension AppHealth {
-    public init(from decoder: Decoder) throws {
+public extension AppHealth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.components = try container.sdkDecodeIfPresent(.components)
-        self.functionsComponents = try container.sdkDecodeIfPresent(.functionsComponents)
+        components = try container.sdkDecodeIfPresent(.components)
+        functionsComponents = try container.sdkDecodeIfPresent(.functionsComponents)
     }
 }
 
@@ -165,17 +165,17 @@ public struct AppHealthCheckSpec: Codable, Sendable {
     }
 }
 
-extension AppHealthCheckSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppHealthCheckSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.failureThreshold = try container.sdkDecodeIfPresent(.failureThreshold)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.httpPath = try container.sdkDecodeIfPresent(.httpPath)
-        self.initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
-        self.periodSeconds = try container.sdkDecodeIfPresent(.periodSeconds)
-        self.successThreshold = try container.sdkDecodeIfPresent(.successThreshold)
-        self.timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
-        if let value = self.failureThreshold {
+        failureThreshold = try container.sdkDecodeIfPresent(.failureThreshold)
+        port = try container.sdkDecodeIfPresent(.port)
+        httpPath = try container.sdkDecodeIfPresent(.httpPath)
+        initialDelaySeconds = try container.sdkDecodeIfPresent(.initialDelaySeconds)
+        periodSeconds = try container.sdkDecodeIfPresent(.periodSeconds)
+        successThreshold = try container.sdkDecodeIfPresent(.successThreshold)
+        timeoutSeconds = try container.sdkDecodeIfPresent(.timeoutSeconds)
+        if let value = failureThreshold {
             try validateRange(
                 "failure_threshold",
                 Double(value),
@@ -186,7 +186,7 @@ extension AppHealthCheckSpec {
                 multipleOf: nil
             )
         }
-        if let value = self.port {
+        if let value = port {
             try validateRange(
                 "port",
                 Double(value),
@@ -197,7 +197,7 @@ extension AppHealthCheckSpec {
                 multipleOf: nil
             )
         }
-        if let value = self.initialDelaySeconds {
+        if let value = initialDelaySeconds {
             try validateRange(
                 "initial_delay_seconds",
                 Double(value),
@@ -208,7 +208,7 @@ extension AppHealthCheckSpec {
                 multipleOf: nil
             )
         }
-        if let value = self.periodSeconds {
+        if let value = periodSeconds {
             try validateRange(
                 "period_seconds",
                 Double(value),
@@ -219,7 +219,7 @@ extension AppHealthCheckSpec {
                 multipleOf: nil
             )
         }
-        if let value = self.successThreshold {
+        if let value = successThreshold {
             try validateRange(
                 "success_threshold",
                 Double(value),
@@ -230,7 +230,7 @@ extension AppHealthCheckSpec {
                 multipleOf: nil
             )
         }
-        if let value = self.timeoutSeconds {
+        if let value = timeoutSeconds {
             try validateRange(
                 "timeout_seconds",
                 Double(value),

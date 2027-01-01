@@ -20,7 +20,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllPartnerAttachments {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsList(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -39,7 +39,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         options: PartnerNetworkConnectMethods.PartnerAttachmentsCreateOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> SinglePartnerAttachment {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsCreate(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsCreate(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -52,7 +52,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         paId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SinglePartnerAttachment {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsGet(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsGet(
             config: config,
             paId: paId,
             requestOptions: requestOptions
@@ -71,7 +71,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         body: PartnerAttachmentUpdatable? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SinglePartnerAttachment {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsPatch(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsPatch(
             config: config,
             paId: paId,
             body: body,
@@ -85,7 +85,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         paId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SinglePartnerAttachmentDeleting {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsDelete(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsDelete(
             config: config,
             paId: paId,
             requestOptions: requestOptions
@@ -98,7 +98,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         paId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SinglePartnerAttachmentBgpAuthKey {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsGetBgpAuthKey(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsGetBgpAuthKey(
             config: config,
             paId: paId,
             requestOptions: requestOptions
@@ -113,7 +113,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllPartnerAttachmentRemoteRoutes {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsListRemoteRoutes(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsListRemoteRoutes(
             config: config,
             paId: paId,
             perPage: perPage,
@@ -128,7 +128,7 @@ public final class PartnerNetworkConnectNamespace: Sendable {
         paId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SinglePartnerAttachmentServiceKey {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsGetServiceKey(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsGetServiceKey(
             config: config,
             paId: paId,
             requestOptions: requestOptions
@@ -136,15 +136,15 @@ public final class PartnerNetworkConnectNamespace: Sendable {
     }
 }
 
-extension PartnerNetworkConnectNamespace {
+public extension PartnerNetworkConnectNamespace {
     /// This operation generates a new service key for the specified partner attachment. The operation is asynchronous,
     /// and the response is an empty JSON object returned with a 202 status code. To poll for the new service key, send
     /// a `GET` request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
-    public func partnerAttachmentsCreateServiceKey(
+    func partnerAttachmentsCreateServiceKey(
         paId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> [String: JSONValue] {
-        return try await PartnerNetworkConnectMethods.partnerAttachmentsCreateServiceKey(
+        try await PartnerNetworkConnectMethods.partnerAttachmentsCreateServiceKey(
             config: config,
             paId: paId,
             requestOptions: requestOptions

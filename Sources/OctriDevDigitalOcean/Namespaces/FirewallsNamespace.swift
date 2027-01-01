@@ -19,7 +19,7 @@ public final class FirewallsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListFirewallsResponse {
-        return try await FirewallsMethods.firewallsList(
+        try await FirewallsMethods.firewallsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -37,12 +37,12 @@ public final class FirewallsNamespace: Sendable {
         body: FirewallsCreateRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateFirewallResponse {
-        return try await FirewallsMethods.firewallsCreate(config: config, body: body, requestOptions: requestOptions)
+        try await FirewallsMethods.firewallsCreate(config: config, body: body, requestOptions: requestOptions)
     }
 
     /// To show information about an existing firewall, send a GET request to `/v2/firewalls/$FIREWALL_ID`.
     public func get(firewallId: String, requestOptions: RequestOptions? = nil) async throws -> GetFirewallResponse {
-        return try await FirewallsMethods.firewallsGet(
+        try await FirewallsMethods.firewallsGet(
             config: config,
             firewallId: firewallId,
             requestOptions: requestOptions
@@ -62,7 +62,7 @@ public final class FirewallsNamespace: Sendable {
         body: FirewallsUpdateRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PutFirewallResponse {
-        return try await FirewallsMethods.firewallsUpdate(
+        try await FirewallsMethods.firewallsUpdate(
             config: config,
             firewallId: firewallId,
             body: body,
@@ -75,7 +75,7 @@ public final class FirewallsNamespace: Sendable {
     /// action was successful with no returned body data.
     @discardableResult
     public func delete(firewallId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await FirewallsMethods.firewallsDelete(
+        try await FirewallsMethods.firewallsDelete(
             config: config,
             firewallId: firewallId,
             requestOptions: requestOptions
@@ -92,7 +92,7 @@ public final class FirewallsNamespace: Sendable {
         dropletIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FirewallsMethods.firewallsAssignDroplets(
+        try await FirewallsMethods.firewallsAssignDroplets(
             config: config,
             firewallId: firewallId,
             dropletIds: dropletIds,
@@ -110,7 +110,7 @@ public final class FirewallsNamespace: Sendable {
         dropletIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FirewallsMethods.firewallsDeleteDroplets(
+        try await FirewallsMethods.firewallsDeleteDroplets(
             config: config,
             firewallId: firewallId,
             dropletIds: dropletIds,
@@ -132,7 +132,7 @@ public final class FirewallsNamespace: Sendable {
         tags: ExistingTagsArray,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FirewallsMethods.firewallsAddTags(
+        try await FirewallsMethods.firewallsAddTags(
             config: config,
             firewallId: firewallId,
             tags: tags,
@@ -141,7 +141,7 @@ public final class FirewallsNamespace: Sendable {
     }
 }
 
-extension FirewallsNamespace {
+public extension FirewallsNamespace {
     /// Removes tags representing groups of Droplets from a firewall. Supply `tags` as an array of existing tag names to
     /// remove from the firewall.
     ///
@@ -151,12 +151,12 @@ extension FirewallsNamespace {
     /// Specifically, the response code will be a 204, which means that the action was successful with no returned body
     /// data.
     @discardableResult
-    public func deleteTags(
+    func deleteTags(
         firewallId: String,
         tags: ExistingTagsArray,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FirewallsMethods.firewallsDeleteTags(
+        try await FirewallsMethods.firewallsDeleteTags(
             config: config,
             firewallId: firewallId,
             tags: tags,
@@ -172,12 +172,12 @@ extension FirewallsNamespace {
     /// be added. No response body will be sent back, but the response code will indicate success. Specifically, the
     /// response code will be a 204, which means that the action was successful with no returned body data.
     @discardableResult
-    public func addRules(
+    func addRules(
         firewallId: String,
         body: FirewallsAddRulesRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FirewallsMethods.firewallsAddRules(
+        try await FirewallsMethods.firewallsAddRules(
             config: config,
             firewallId: firewallId,
             body: body,
@@ -193,12 +193,12 @@ extension FirewallsNamespace {
     /// removed. No response body will be sent back, but the response code will indicate success. Specifically, the
     /// response code will be a 204, which means that the action was successful with no returned body data.
     @discardableResult
-    public func deleteRules(
+    func deleteRules(
         firewallId: String,
         body: FirewallsDeleteRulesRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await FirewallsMethods.firewallsDeleteRules(
+        try await FirewallsMethods.firewallsDeleteRules(
             config: config,
             firewallId: firewallId,
             body: body,

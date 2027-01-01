@@ -57,24 +57,24 @@ public struct PartnerAttachmentWritable: Codable, Sendable {
         self.parentUuid = parentUuid
         self.bgp = bgp
         self.redundancyZone = redundancyZone
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
-            try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
+        try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
+        try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
     }
 }
 
-extension PartnerAttachmentWritable {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentWritable {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.connectionBandwidthInMbps = try container.sdkDecodeRequired(.connectionBandwidthInMbps)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.naasProvider = try container.sdkDecodeRequired(.naasProvider)
-        self.vpcIds = try container.sdkDecodeRequired(.vpcIds)
-        self.parentUuid = try container.sdkDecodeIfPresent(.parentUuid)
-        self.bgp = try container.sdkDecodeIfPresent(.bgp)
-        self.redundancyZone = try container.sdkDecodeIfPresent(.redundancyZone)
-            try sdkValidatePattern("name", self.name, #"^[a-zA-Z0-9\-\.]+$"#)
-            try validateItems("vpc_ids", self.vpcIds, min: 1, max: nil)
+        name = try container.sdkDecodeRequired(.name)
+        connectionBandwidthInMbps = try container.sdkDecodeRequired(.connectionBandwidthInMbps)
+        region = try container.sdkDecodeRequired(.region)
+        naasProvider = try container.sdkDecodeRequired(.naasProvider)
+        vpcIds = try container.sdkDecodeRequired(.vpcIds)
+        parentUuid = try container.sdkDecodeIfPresent(.parentUuid)
+        bgp = try container.sdkDecodeIfPresent(.bgp)
+        redundancyZone = try container.sdkDecodeIfPresent(.redundancyZone)
+        try sdkValidatePattern("name", name, #"^[a-zA-Z0-9\-\.]+$"#)
+        try validateItems("vpc_ids", vpcIds, min: 1, max: nil)
     }
 }
 
@@ -108,13 +108,13 @@ public struct PartnerAttachmentWritableBgp: Codable, Sendable {
     }
 }
 
-extension PartnerAttachmentWritableBgp {
-    public init(from decoder: Decoder) throws {
+public extension PartnerAttachmentWritableBgp {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.localRouterIp = try container.sdkDecodeRequired(.localRouterIp)
-        self.peerRouterIp = try container.sdkDecodeRequired(.peerRouterIp)
-        self.peerRouterAsn = try container.sdkDecodeRequired(.peerRouterAsn)
-        self.authKey = try container.sdkDecodeRequired(.authKey)
+        localRouterIp = try container.sdkDecodeRequired(.localRouterIp)
+        peerRouterIp = try container.sdkDecodeRequired(.peerRouterIp)
+        peerRouterAsn = try container.sdkDecodeRequired(.peerRouterAsn)
+        authKey = try container.sdkDecodeRequired(.authKey)
     }
 }
 

@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_create")
         let actual = try await client.domains.create(
-                    name: "example.com",
-                    ipAddress: example.argument("ipAddress")
-                )
+            name: "example.com",
+            ipAddress: example.argument("ipAddress")
+        )
         try example.expect(actual)
     }
 
@@ -20,27 +20,27 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_create", "401")
         await example.expectError(401) {
-        try await client.domains.create(
-                    name: "example.com",
-                    ipAddress: example.argument("ipAddress")
-                )
+            try await client.domains.create(
+                name: "example.com",
+                ipAddress: example.argument("ipAddress")
+            )
         }
     }
 
     func testDomainsDelete() async throws {
         let client = try mockClient()
         _ = try await client.domains.delete(
-                    domainName: "example.com"
-                )
+            domainName: "example.com"
+        )
     }
 
     func testDomainsDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_delete", "401")
         await example.expectError(401) {
-        try await client.domains.delete(
-                    domainName: "example.com"
-                )
+            try await client.domains.delete(
+                domainName: "example.com"
+            )
         }
     }
 
@@ -48,8 +48,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_get")
         let actual = try await client.domains.get(
-                    domainName: "example.com"
-                )
+            domainName: "example.com"
+        )
         try example.expect(actual)
     }
 
@@ -57,9 +57,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_get", "401")
         await example.expectError(401) {
-        try await client.domains.get(
-                    domainName: "example.com"
-                )
+            try await client.domains.get(
+                domainName: "example.com"
+            )
         }
     }
 
@@ -67,9 +67,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("domains_list")
         let actual = try await client.domains.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -77,10 +77,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("domains_list", "401")
         await example.expectError(401) {
-        try await client.domains.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.domains.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 }

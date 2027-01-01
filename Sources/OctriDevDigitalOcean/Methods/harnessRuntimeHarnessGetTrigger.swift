@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output destination,
     /// session_template env values) are never included.
     ///
     /// - Parameters:
     ///   - triggerId: The trigger UUID.
-    public static func harnessGetTrigger(
+    static func harnessGetTrigger(
         config: ClientConfig,
         triggerId: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

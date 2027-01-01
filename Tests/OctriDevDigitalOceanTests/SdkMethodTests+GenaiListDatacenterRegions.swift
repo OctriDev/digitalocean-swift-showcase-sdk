@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_datacenter_regions")
         let actual = try await client.agentPlatformApi.genaiListDatacenterRegions(
-                    servesInference: true,
-                    servesBatch: true
-                )
+            servesInference: true,
+            servesBatch: true
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_datacenter_regions", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListDatacenterRegions(
-                    servesInference: true,
-                    servesBatch: true
-                )
+            try await client.agentPlatformApi.genaiListDatacenterRegions(
+                servesInference: true,
+                servesBatch: true
+            )
         }
     }
 }

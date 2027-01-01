@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ReservedIpActionsMethods {
+public extension ReservedIpActionsMethods {
     /// To retrieve the status of a reserved IP action, send a GET request to
     /// `/v2/reserved_ips/$RESERVED_IP/actions/$ACTION_ID`.
     ///
@@ -15,7 +15,7 @@ extension ReservedIpActionsMethods {
     ///   - reservedIp: A reserved IP address.
     ///   - actionId: A unique numeric ID that can be used to identify and reference
     ///     an action.
-    public static func reservedIpsActionsGet(
+    static func reservedIpsActionsGet(
         config: ClientConfig,
         reservedIp: String,
         actionId: Int,
@@ -29,7 +29,7 @@ extension ReservedIpActionsMethods {
                 "/v2/reserved_ips/",
                 sdkPathParameter("reserved_ip", reservedIp),
                 "/actions/",
-                sdkPathParameter("action_id", actionId)
+                sdkPathParameter("action_id", actionId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -40,7 +40,7 @@ extension ReservedIpActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

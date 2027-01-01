@@ -7,23 +7,23 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension SecurityMethods {
+public extension SecurityMethods {
     /// To list CSPM scan settings, send a GET request to `/v2/security/settings`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func securityListSettings(
+    static func securityListSettings(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> Settings {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -43,8 +43,9 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -52,7 +53,7 @@ extension SecurityMethods {
     ///
     /// - Parameters:
     ///   - tierCoverage: Scan coverage for each available plan tier.
-    public static func securityUpdateSettingsPlan(
+    static func securityUpdateSettingsPlan(
         config: ClientConfig,
         tierCoverage: [String: SecurityUpdateSettingsPlanRequestBodyTierCoverageValue]? = nil,
         requestOptions: RequestOptions? = nil
@@ -73,7 +74,7 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -84,7 +85,7 @@ extension SecurityMethods {
     /// - Parameters:
     ///   - ruleUuid: The rule UUID to suppress for the listed resources.
     ///   - resources: The URNs of resources to suppress for the rule.
-    public static func securityCreateSuppression(
+    static func securityCreateSuppression(
         config: ClientConfig,
         ruleUuid: String? = nil,
         resources: [String]? = nil,
@@ -106,7 +107,7 @@ extension SecurityMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -118,7 +119,7 @@ struct SecurityUpdateSettingsPlanRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.tierCoverage, forKey: SdkCodingKey("tier_coverage"))
+        try keyedContainer.encodeIfPresent(tierCoverage, forKey: SdkCodingKey("tier_coverage"))
     }
 }
 
@@ -128,7 +129,7 @@ struct SecurityCreateSuppressionRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.ruleUuid, forKey: SdkCodingKey("rule_uuid"))
-        try keyedContainer.encodeIfPresent(self.resources, forKey: SdkCodingKey("resources"))
+        try keyedContainer.encodeIfPresent(ruleUuid, forKey: SdkCodingKey("rule_uuid"))
+        try keyedContainer.encodeIfPresent(resources, forKey: SdkCodingKey("resources"))
     }
 }

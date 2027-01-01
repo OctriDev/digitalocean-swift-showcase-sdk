@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To regenerate an agent API key, send a PUT request to
     /// `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate`.
     ///
     /// - Parameters:
     ///   - agentUuid: Agent id
     ///   - apiKeyUuid: API key ID
-    public static func genaiRegenerateAgentApiKey(
+    static func genaiRegenerateAgentApiKey(
         config: ClientConfig,
         agentUuid: String,
         apiKeyUuid: String,
@@ -27,7 +27,7 @@ extension AgentPlatformApiMethods {
                 sdkPathParameter("agent_uuid", agentUuid),
                 "/api_keys/",
                 sdkPathParameter("api_key_uuid", apiKeyUuid),
-                "/regenerate"
+                "/regenerate",
             ].joined(),
             config: config,
             decoder: .json,
@@ -38,7 +38,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

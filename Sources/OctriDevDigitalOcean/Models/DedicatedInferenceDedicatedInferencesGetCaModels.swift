@@ -17,9 +17,9 @@ public struct CaCertificate: Codable, Sendable, SdkResource {
     }
 }
 
-extension CaCertificate {
-    public init(from decoder: Decoder) throws {
+public extension CaCertificate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cert = try container.sdkDecodeRequired(.cert)
+        cert = try container.sdkDecodeRequired(.cert)
     }
 }

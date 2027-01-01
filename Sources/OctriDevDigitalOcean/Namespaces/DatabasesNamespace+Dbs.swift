@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesNamespace {
+public extension DatabasesNamespace {
     /// To list all of the databases in a clusters, send a GET request to `/v2/databases/$DATABASE_ID/dbs`. The result
     /// will be a JSON object with a `dbs` key. This will be set to an array of database objects, each of which will
     /// contain the standard database attributes. Note: Database management is not supported for Caching or Valkey
     /// clusters.
-    public func list(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> Databases {
-        return try await DatabasesMethods.databasesList(
+    func list(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> Databases {
+        try await DatabasesMethods.databasesList(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             requestOptions: requestOptions
@@ -24,12 +24,12 @@ extension DatabasesNamespace {
     /// Database management is not supported for Caching or Valkey clusters. The response will be a JSON object with a
     /// key called `db`. The value of this will be an object that contains the standard attributes associated with a
     /// database.
-    public func add(
+    func add(
         databaseClusterUuid: String,
         name: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseResponse {
-        return try await DatabasesMethods.databasesAdd(
+        try await DatabasesMethods.databasesAdd(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             name: name,
@@ -41,12 +41,12 @@ extension DatabasesNamespace {
     /// `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. Note: Database management is not supported for Caching or Valkey
     /// clusters. The response will be a JSON object with a `db` key. This will be set to an object containing the
     /// standard database attributes.
-    public func get(
+    func get(
         databaseClusterUuid: String,
         databaseName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> DatabaseResponse {
-        return try await DatabasesMethods.databasesGet(
+        try await DatabasesMethods.databasesGet(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             databaseName: databaseName,
@@ -58,12 +58,12 @@ extension DatabasesNamespace {
     /// 204 will be given. This indicates that the request was processed successfully, but that no response body is
     /// needed. Note: Database management is not supported for Caching or Valkey clusters.
     @discardableResult
-    public func delete(
+    func delete(
         databaseClusterUuid: String,
         databaseName: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await DatabasesMethods.databasesDelete(
+        try await DatabasesMethods.databasesDelete(
             config: config,
             databaseClusterUuid: databaseClusterUuid,
             databaseName: databaseName,

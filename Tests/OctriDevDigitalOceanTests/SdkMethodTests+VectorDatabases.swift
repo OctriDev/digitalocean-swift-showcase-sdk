@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_create")
         let actual = try await client.vectorDatabases.create(
-                    name: "example name",
-                    projectId: "123e4567-e89b-12d3-a456-426614174000",
-                    region: "tor1",
-                    size: "example string",
-                    tags: ["example string"]
-                )
+            name: "example name",
+            projectId: "123e4567-e89b-12d3-a456-426614174000",
+            region: "tor1",
+            size: "example string",
+            tags: ["example string"]
+        )
         try example.expect(actual)
     }
 
@@ -23,30 +23,30 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_create", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.create(
-                    name: "example name",
-                    projectId: "123e4567-e89b-12d3-a456-426614174000",
-                    region: "tor1",
-                    size: "example string",
-                    tags: ["example string"]
-                )
+            try await client.vectorDatabases.create(
+                name: "example name",
+                projectId: "123e4567-e89b-12d3-a456-426614174000",
+                region: "tor1",
+                size: "example string",
+                tags: ["example string"]
+            )
         }
     }
 
     func testVectorDatabasesDelete() async throws {
         let client = try mockClient()
         _ = try await client.vectorDatabases.delete(
-                    id: "\"example string\""
-                )
+            id: "\"example string\""
+        )
     }
 
     func testVectorDatabasesDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_delete", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.delete(
-                    id: "\"example string\""
-                )
+            try await client.vectorDatabases.delete(
+                id: "\"example string\""
+            )
         }
     }
 
@@ -54,8 +54,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_get")
         let actual = try await client.vectorDatabases.get(
-                    id: "\"example string\""
-                )
+            id: "\"example string\""
+        )
         try example.expect(actual)
     }
 
@@ -63,9 +63,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_get", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.get(
-                    id: "\"example string\""
-                )
+            try await client.vectorDatabases.get(
+                id: "\"example string\""
+            )
         }
     }
 
@@ -73,8 +73,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_get_credentials")
         let actual = try await client.vectorDatabases.getCredentials(
-                    id: "\"example string\""
-                )
+            id: "\"example string\""
+        )
         try example.expect(actual)
     }
 
@@ -82,9 +82,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_get_credentials", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.getCredentials(
-                    id: "\"example string\""
-                )
+            try await client.vectorDatabases.getCredentials(
+                id: "\"example string\""
+            )
         }
     }
 
@@ -92,9 +92,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_get_restore_status")
         let actual = try await client.vectorDatabases.getRestoreStatus(
-                    id: "\"example string\"",
-                    backupId: "\"example string\""
-                )
+            id: "\"example string\"",
+            backupId: "\"example string\""
+        )
         try example.expect(actual)
     }
 
@@ -102,10 +102,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_get_restore_status", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.getRestoreStatus(
-                    id: "\"example string\"",
-                    backupId: "\"example string\""
-                )
+            try await client.vectorDatabases.getRestoreStatus(
+                id: "\"example string\"",
+                backupId: "\"example string\""
+            )
         }
     }
 
@@ -113,9 +113,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_list")
         let actual = try await client.vectorDatabases.list(
-                    page: 1,
-                    perPage: 1
-                )
+            page: 1,
+            perPage: 1
+        )
         try example.expect(actual)
     }
 
@@ -123,10 +123,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_list", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.list(
-                    page: 1,
-                    perPage: 1
-                )
+            try await client.vectorDatabases.list(
+                page: 1,
+                perPage: 1
+            )
         }
     }
 
@@ -134,8 +134,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_list_backups")
         let actual = try await client.vectorDatabases.listBackups(
-                    id: "\"example string\""
-                )
+            id: "\"example string\""
+        )
         try example.expect(actual)
     }
 
@@ -143,9 +143,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_list_backups", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.listBackups(
-                    id: "\"example string\""
-                )
+            try await client.vectorDatabases.listBackups(
+                id: "\"example string\""
+            )
         }
     }
 
@@ -153,10 +153,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_post_resize")
         let actual = try await client.vectorDatabases.postResize(
-                    id: "\"example string\"",
-                    id2: "example string",
-                    size: "example string"
-                )
+            id: "\"example string\"",
+            id2: "example string",
+            size: "example string"
+        )
         try example.expect(actual)
     }
 
@@ -164,11 +164,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_post_resize", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.postResize(
-                    id: "\"example string\"",
-                    id2: "example string",
-                    size: "example string"
-                )
+            try await client.vectorDatabases.postResize(
+                id: "\"example string\"",
+                id2: "example string",
+                size: "example string"
+            )
         }
     }
 
@@ -176,11 +176,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_post_restore_backup")
         let actual = try await client.vectorDatabases.postRestoreBackup(
-                    id: "\"example string\"",
-                    backupId: "\"example string\"",
-                    backupId2: "123e4567-e89b-12d3-a456-426614174000",
-                    id2: "example string"
-                )
+            id: "\"example string\"",
+            backupId: "\"example string\"",
+            backupId2: "123e4567-e89b-12d3-a456-426614174000",
+            id2: "example string"
+        )
         try example.expect(actual)
     }
 
@@ -188,12 +188,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_post_restore_backup", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.postRestoreBackup(
-                    id: "\"example string\"",
-                    backupId: "\"example string\"",
-                    backupId2: "123e4567-e89b-12d3-a456-426614174000",
-                    id2: "example string"
-                )
+            try await client.vectorDatabases.postRestoreBackup(
+                id: "\"example string\"",
+                backupId: "\"example string\"",
+                backupId2: "123e4567-e89b-12d3-a456-426614174000",
+                id2: "example string"
+            )
         }
     }
 
@@ -201,11 +201,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_update")
         let actual = try await client.vectorDatabases.update(
-                    id: "\"example string\"",
-                    config: example.argument("config"),
-                    id2: "example string",
-                    projectId: "123e4567-e89b-12d3-a456-426614174000"
-                )
+            id: "\"example string\"",
+            config: example.argument("config"),
+            id2: "example string",
+            projectId: "123e4567-e89b-12d3-a456-426614174000"
+        )
         try example.expect(actual)
     }
 
@@ -213,12 +213,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_update", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.update(
-                    id: "\"example string\"",
-                    config: example.argument("config"),
-                    id2: "example string",
-                    projectId: "123e4567-e89b-12d3-a456-426614174000"
-                )
+            try await client.vectorDatabases.update(
+                id: "\"example string\"",
+                config: example.argument("config"),
+                id2: "example string",
+                projectId: "123e4567-e89b-12d3-a456-426614174000"
+            )
         }
     }
 
@@ -226,10 +226,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("vectorDatabases_update_tags")
         let actual = try await client.vectorDatabases.updateTags(
-                    id: "\"example string\"",
-                    id2: "example string",
-                    tags: ["example string"]
-                )
+            id: "\"example string\"",
+            id2: "example string",
+            tags: ["example string"]
+        )
         try example.expect(actual)
     }
 
@@ -237,11 +237,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("vectorDatabases_update_tags", "401")
         await example.expectError(401) {
-        try await client.vectorDatabases.updateTags(
-                    id: "\"example string\"",
-                    id2: "example string",
-                    tags: ["example string"]
-                )
+            try await client.vectorDatabases.updateTags(
+                id: "\"example string\"",
+                id2: "example string",
+                tags: ["example string"]
+            )
         }
     }
 }

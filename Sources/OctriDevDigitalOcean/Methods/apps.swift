@@ -9,7 +9,7 @@ import Foundation
 
 public enum AppsMethods {}
 
-extension AppsMethods {
+public extension AppsMethods {
     /// List all apps on your account. Information about the current active deployment as well as any in progress ones
     /// will also be included for each app.
     ///
@@ -18,18 +18,18 @@ extension AppsMethods {
     ///   - perPage: Number of items returned per page
     ///   - withProjects: Whether the project_id of listed apps should be fetched and
     ///     included.
-    public static func appsList(
+    static func appsList(
         config: ClientConfig,
         page: Int? = nil,
         perPage: Int? = nil,
         withProjects: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AppsResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
@@ -45,7 +45,8 @@ extension AppsMethods {
             decoder: .json,
             operationId: "apps_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -60,7 +61,7 @@ extension AppsMethods {
     ///   - projectId: The ID of the project the app should be assigned to. If
     ///     omitted, it will be assigned to your default project. Requires
     ///     `project:assign_resource` and `project:update` scopes.
-    public static func appsCreate(
+    static func appsCreate(
         config: ClientConfig,
         spec: AppSpecRequest,
         accept: AppsCreateAccept? = nil,
@@ -80,7 +81,8 @@ extension AppsMethods {
                 ("Accept", sdkHeaderValue(accept)),
             ]),
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -91,7 +93,7 @@ struct AppsCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.spec, forKey: SdkCodingKey("spec"))
-        try keyedContainer.encodeIfPresent(self.projectId, forKey: SdkCodingKey("project_id"))
+        try keyedContainer.encode(spec, forKey: SdkCodingKey("spec"))
+        try keyedContainer.encodeIfPresent(projectId, forKey: SdkCodingKey("project_id"))
     }
 }

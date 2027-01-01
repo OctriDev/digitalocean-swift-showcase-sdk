@@ -20,10 +20,10 @@ public struct MysqlSettings: Codable, Sendable {
     }
 }
 
-extension MysqlSettings {
-    public init(from decoder: Decoder) throws {
+public extension MysqlSettings {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.authPlugin = try container.sdkDecodeRequired(.authPlugin)
+        authPlugin = try container.sdkDecodeRequired(.authPlugin)
     }
 }
 
@@ -50,11 +50,11 @@ public struct MysqlIncrementalBackup: Codable, Sendable {
     }
 }
 
-extension MysqlIncrementalBackup {
-    public init(from decoder: Decoder) throws {
+public extension MysqlIncrementalBackup {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.enabled = try container.sdkDecodeIfPresent(.enabled)
-        self.fullBackupWeekSchedule = try container.sdkDecodeIfPresent(.fullBackupWeekSchedule)
+        enabled = try container.sdkDecodeIfPresent(.enabled)
+        fullBackupWeekSchedule = try container.sdkDecodeIfPresent(.fullBackupWeekSchedule)
     }
 }
 
@@ -307,62 +307,62 @@ extension MysqlAdvancedConfig {
     }
 }
 
-extension MysqlAdvancedConfig {
+public extension MysqlAdvancedConfig {
     // swiftlint:disable:next function_body_length
-    public init(from decoder: Decoder) throws {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.init(sdkDefaults: ())
-        self.backupHour = try container.sdkDecodeIfPresent(.backupHour)
-        self.backupMinute = try container.sdkDecodeIfPresent(.backupMinute)
-        self.automaticSpPrivileges = try container.sdkDecodeIfPresent(.automaticSpPrivileges)
-        self.sqlMode = try container.sdkDecodeIfPresent(.sqlMode)
-        self.connectTimeout = try container.sdkDecodeIfPresent(.connectTimeout)
-        self.defaultTimeZone = try container.sdkDecodeIfPresent(.defaultTimeZone)
-        self.divPrecisionIncrement = try container.sdkDecodeIfPresent(.divPrecisionIncrement)
-        self.endMarkersInJson = try container.sdkDecodeIfPresent(.endMarkersInJson)
-        self.eqRangeIndexDiveLimit = try container.sdkDecodeIfPresent(.eqRangeIndexDiveLimit)
-        self.groupConcatMaxLen = try container.sdkDecodeIfPresent(.groupConcatMaxLen)
-        self.informationSchemaStatsExpiry = try container.sdkDecodeIfPresent(.informationSchemaStatsExpiry)
-        self.innodbFtEnableStopword = try container.sdkDecodeIfPresent(.innodbFtEnableStopword)
-        self.innodbFtMaxTokenSize = try container.sdkDecodeIfPresent(.innodbFtMaxTokenSize)
-        self.innodbFtMinTokenSize = try container.sdkDecodeIfPresent(.innodbFtMinTokenSize)
-        self.innodbFtNumWordOptimize = try container.sdkDecodeIfPresent(.innodbFtNumWordOptimize)
-        self.innodbFtResultCacheLimit = try container.sdkDecodeIfPresent(.innodbFtResultCacheLimit)
-        self.innodbFtServerStopwordTable = try container.sdkDecodeIfPresent(.innodbFtServerStopwordTable)
-        self.innodbFtUserStopwordTable = try container.sdkDecodeIfPresent(.innodbFtUserStopwordTable)
-        self.innodbLockWaitTimeout = try container.sdkDecodeIfPresent(.innodbLockWaitTimeout)
-        self.innodbLogBufferSize = try container.sdkDecodeIfPresent(.innodbLogBufferSize)
-        self.innodbOnlineAlterLogMaxSize = try container.sdkDecodeIfPresent(.innodbOnlineAlterLogMaxSize)
-        self.innodbOptimizeFulltextOnly = try container.sdkDecodeIfPresent(.innodbOptimizeFulltextOnly)
-        self.innodbPrintAllDeadlocks = try container.sdkDecodeIfPresent(.innodbPrintAllDeadlocks)
-        self.innodbRollbackOnTimeout = try container.sdkDecodeIfPresent(.innodbRollbackOnTimeout)
-        self.interactiveTimeout = try container.sdkDecodeIfPresent(.interactiveTimeout)
-        self.internalTmpMemStorageEngine = try container.sdkDecodeIfPresent(.internalTmpMemStorageEngine)
-        self.netReadTimeout = try container.sdkDecodeIfPresent(.netReadTimeout)
-        self.netWriteTimeout = try container.sdkDecodeIfPresent(.netWriteTimeout)
-        self.sqlRequirePrimaryKey = try container.sdkDecodeIfPresent(.sqlRequirePrimaryKey)
-        self.waitTimeout = try container.sdkDecodeIfPresent(.waitTimeout)
-        self.windowingUseHighPrecision = try container.sdkDecodeIfPresent(.windowingUseHighPrecision)
-        self.maxAllowedPacket = try container.sdkDecodeIfPresent(.maxAllowedPacket)
-        self.maxExecutionTime = try container.sdkDecodeIfPresent(.maxExecutionTime)
-        self.maxHeapTableSize = try container.sdkDecodeIfPresent(.maxHeapTableSize)
-        self.maxSeeksForKey = try container.sdkDecodeIfPresent(.maxSeeksForKey)
-        self.optimizerPruneLevel = try container.sdkDecodeIfPresent(.optimizerPruneLevel)
-        self.optimizerSearchDepth = try container.sdkDecodeIfPresent(.optimizerSearchDepth)
-        self.optimizerSwitch = try container.sdkDecodeIfPresent(.optimizerSwitch)
-        self.sortBufferSize = try container.sdkDecodeIfPresent(.sortBufferSize)
-        self.tmpTableSize = try container.sdkDecodeIfPresent(.tmpTableSize)
-        self.slowQueryLog = try container.sdkDecodeIfPresent(.slowQueryLog)
-        self.longQueryTime = try container.sdkDecodeIfPresent(.longQueryTime)
-        self.binlogRetentionPeriod = try container.sdkDecodeIfPresent(.binlogRetentionPeriod)
-        self.innodbChangeBufferMaxSize = try container.sdkDecodeIfPresent(.innodbChangeBufferMaxSize)
-        self.innodbFlushNeighbors = try container.sdkDecodeIfPresent(.innodbFlushNeighbors)
-        self.innodbReadIoThreads = try container.sdkDecodeIfPresent(.innodbReadIoThreads)
-        self.innodbWriteIoThreads = try container.sdkDecodeIfPresent(.innodbWriteIoThreads)
-        self.innodbThreadConcurrency = try container.sdkDecodeIfPresent(.innodbThreadConcurrency)
-        self.netBufferLength = try container.sdkDecodeIfPresent(.netBufferLength)
-        self.logOutput = try container.sdkDecodeIfPresent(.logOutput)
-        self.mysqlIncrementalBackup = try container.sdkDecodeIfPresent(.mysqlIncrementalBackup)
+        backupHour = try container.sdkDecodeIfPresent(.backupHour)
+        backupMinute = try container.sdkDecodeIfPresent(.backupMinute)
+        automaticSpPrivileges = try container.sdkDecodeIfPresent(.automaticSpPrivileges)
+        sqlMode = try container.sdkDecodeIfPresent(.sqlMode)
+        connectTimeout = try container.sdkDecodeIfPresent(.connectTimeout)
+        defaultTimeZone = try container.sdkDecodeIfPresent(.defaultTimeZone)
+        divPrecisionIncrement = try container.sdkDecodeIfPresent(.divPrecisionIncrement)
+        endMarkersInJson = try container.sdkDecodeIfPresent(.endMarkersInJson)
+        eqRangeIndexDiveLimit = try container.sdkDecodeIfPresent(.eqRangeIndexDiveLimit)
+        groupConcatMaxLen = try container.sdkDecodeIfPresent(.groupConcatMaxLen)
+        informationSchemaStatsExpiry = try container.sdkDecodeIfPresent(.informationSchemaStatsExpiry)
+        innodbFtEnableStopword = try container.sdkDecodeIfPresent(.innodbFtEnableStopword)
+        innodbFtMaxTokenSize = try container.sdkDecodeIfPresent(.innodbFtMaxTokenSize)
+        innodbFtMinTokenSize = try container.sdkDecodeIfPresent(.innodbFtMinTokenSize)
+        innodbFtNumWordOptimize = try container.sdkDecodeIfPresent(.innodbFtNumWordOptimize)
+        innodbFtResultCacheLimit = try container.sdkDecodeIfPresent(.innodbFtResultCacheLimit)
+        innodbFtServerStopwordTable = try container.sdkDecodeIfPresent(.innodbFtServerStopwordTable)
+        innodbFtUserStopwordTable = try container.sdkDecodeIfPresent(.innodbFtUserStopwordTable)
+        innodbLockWaitTimeout = try container.sdkDecodeIfPresent(.innodbLockWaitTimeout)
+        innodbLogBufferSize = try container.sdkDecodeIfPresent(.innodbLogBufferSize)
+        innodbOnlineAlterLogMaxSize = try container.sdkDecodeIfPresent(.innodbOnlineAlterLogMaxSize)
+        innodbOptimizeFulltextOnly = try container.sdkDecodeIfPresent(.innodbOptimizeFulltextOnly)
+        innodbPrintAllDeadlocks = try container.sdkDecodeIfPresent(.innodbPrintAllDeadlocks)
+        innodbRollbackOnTimeout = try container.sdkDecodeIfPresent(.innodbRollbackOnTimeout)
+        interactiveTimeout = try container.sdkDecodeIfPresent(.interactiveTimeout)
+        internalTmpMemStorageEngine = try container.sdkDecodeIfPresent(.internalTmpMemStorageEngine)
+        netReadTimeout = try container.sdkDecodeIfPresent(.netReadTimeout)
+        netWriteTimeout = try container.sdkDecodeIfPresent(.netWriteTimeout)
+        sqlRequirePrimaryKey = try container.sdkDecodeIfPresent(.sqlRequirePrimaryKey)
+        waitTimeout = try container.sdkDecodeIfPresent(.waitTimeout)
+        windowingUseHighPrecision = try container.sdkDecodeIfPresent(.windowingUseHighPrecision)
+        maxAllowedPacket = try container.sdkDecodeIfPresent(.maxAllowedPacket)
+        maxExecutionTime = try container.sdkDecodeIfPresent(.maxExecutionTime)
+        maxHeapTableSize = try container.sdkDecodeIfPresent(.maxHeapTableSize)
+        maxSeeksForKey = try container.sdkDecodeIfPresent(.maxSeeksForKey)
+        optimizerPruneLevel = try container.sdkDecodeIfPresent(.optimizerPruneLevel)
+        optimizerSearchDepth = try container.sdkDecodeIfPresent(.optimizerSearchDepth)
+        optimizerSwitch = try container.sdkDecodeIfPresent(.optimizerSwitch)
+        sortBufferSize = try container.sdkDecodeIfPresent(.sortBufferSize)
+        tmpTableSize = try container.sdkDecodeIfPresent(.tmpTableSize)
+        slowQueryLog = try container.sdkDecodeIfPresent(.slowQueryLog)
+        longQueryTime = try container.sdkDecodeIfPresent(.longQueryTime)
+        binlogRetentionPeriod = try container.sdkDecodeIfPresent(.binlogRetentionPeriod)
+        innodbChangeBufferMaxSize = try container.sdkDecodeIfPresent(.innodbChangeBufferMaxSize)
+        innodbFlushNeighbors = try container.sdkDecodeIfPresent(.innodbFlushNeighbors)
+        innodbReadIoThreads = try container.sdkDecodeIfPresent(.innodbReadIoThreads)
+        innodbWriteIoThreads = try container.sdkDecodeIfPresent(.innodbWriteIoThreads)
+        innodbThreadConcurrency = try container.sdkDecodeIfPresent(.innodbThreadConcurrency)
+        netBufferLength = try container.sdkDecodeIfPresent(.netBufferLength)
+        logOutput = try container.sdkDecodeIfPresent(.logOutput)
+        mysqlIncrementalBackup = try container.sdkDecodeIfPresent(.mysqlIncrementalBackup)
         try sdkValidateConstraintsFromBackupHour()
         try sdkValidateConstraintsFromInnodbFtResultCacheLimit()
         try sdkValidateConstraintsFromMaxHeapTableSize()
@@ -370,9 +370,9 @@ extension MysqlAdvancedConfig {
     }
 }
 
-extension MysqlAdvancedConfig {
+public extension MysqlAdvancedConfig {
     // swiftlint:disable:next function_body_length
-    public init(
+    init(
         backupHour: Int? = nil,
         backupMinute: Int? = nil,
         automaticSpPrivileges: Bool? = nil,
@@ -486,8 +486,8 @@ extension MysqlAdvancedConfig {
     }
 }
 
-extension MysqlAdvancedConfig {
-    public func encode(to encoder: Encoder) throws {
+public extension MysqlAdvancedConfig {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(backupHour, forKey: .backupHour)
         try container.encodeIfPresent(backupMinute, forKey: .backupMinute)

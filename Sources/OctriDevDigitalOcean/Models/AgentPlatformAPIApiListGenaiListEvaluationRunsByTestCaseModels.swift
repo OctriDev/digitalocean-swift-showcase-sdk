@@ -17,9 +17,9 @@ public struct ApiListEvaluationRunsByTestCaseOutput: Codable, Sendable, SdkResou
     }
 }
 
-extension ApiListEvaluationRunsByTestCaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListEvaluationRunsByTestCaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.evaluationRuns = try container.sdkDecodeIfPresent(.evaluationRuns)
+        evaluationRuns = try container.sdkDecodeIfPresent(.evaluationRuns)
     }
 }

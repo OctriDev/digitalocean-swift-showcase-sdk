@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To list all of the users for your database cluster, send a GET request to `/v2/databases/$DATABASE_ID/users`.
     /// Note: User management is not supported for Caching or Valkey clusters. The result will be a JSON object with a
     /// `users` key. This will be set to an array of database user objects, each of which will contain the standard
@@ -19,7 +19,7 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    public static func databasesListUsers(
+    static func databasesListUsers(
         config: ClientConfig,
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -38,7 +38,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -66,7 +66,7 @@ extension DatabasesMethods {
     ///     for access controls to MongoDB databases). For MongoDB clusters, set to
     ///     `true` to create a read-only user. This option is not currently supported
     ///     for other database engines.
-    public static func databasesAddUser(
+    static func databasesAddUser(
         config: ClientConfig,
         databaseClusterUuid: String,
         name: String,
@@ -97,7 +97,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -112,9 +112,9 @@ struct DatabasesAddUserRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.mysqlSettings, forKey: SdkCodingKey("mysql_settings"))
-        try keyedContainer.encodeIfPresent(self.settings, forKey: SdkCodingKey("settings"))
-        try keyedContainer.encodeIfPresent(self.readonly, forKey: SdkCodingKey("readonly"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(mysqlSettings, forKey: SdkCodingKey("mysql_settings"))
+        try keyedContainer.encodeIfPresent(settings, forKey: SdkCodingKey("settings"))
+        try keyedContainer.encodeIfPresent(readonly, forKey: SdkCodingKey("readonly"))
     }
 }

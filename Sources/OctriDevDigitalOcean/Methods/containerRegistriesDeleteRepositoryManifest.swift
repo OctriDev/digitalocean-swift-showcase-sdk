@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// To delete a container repository manifest by digest in one of your registries, send a DELETE request to
     /// `/v2/registries/$REGISTRY_NAME/repositories/$REPOSITORY_NAME/digests/$MANIFEST_DIGEST`. Note that if your
     /// repository name contains `/` characters, it must be URL-encoded in the request URL. For example, to delete
@@ -22,7 +22,7 @@ extension ContainerRegistriesMethods {
     ///     contains `/` characters, they must be URL-encoded, e.g. `%2F`.
     ///   - manifestDigest: The manifest digest of a container registry repository
     ///     tag.
-    public static func registriesDeleteRepositoryManifest(
+    static func registriesDeleteRepositoryManifest(
         config: ClientConfig,
         registryName: String,
         repositoryName: String,
@@ -37,7 +37,7 @@ extension ContainerRegistriesMethods {
                 "/repositories/",
                 sdkPathParameter("repository_name", repositoryName),
                 "/digests/",
-                sdkPathParameter("manifest_digest", manifestDigest)
+                sdkPathParameter("manifest_digest", manifestDigest),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -48,7 +48,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

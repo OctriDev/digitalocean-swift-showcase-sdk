@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension DatabasesMethods {
+public extension DatabasesMethods {
     /// To delete a logsink for a database cluster, send a DELETE request to
     /// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - logsinkId: A unique identifier for a logsink of a database cluster
-    public static func databasesDeleteLogsink(
+    static func databasesDeleteLogsink(
         config: ClientConfig,
         databaseClusterUuid: String,
         logsinkId: String,
@@ -28,7 +28,7 @@ extension DatabasesMethods {
                 "/v2/databases/",
                 sdkPathParameter("database_cluster_uuid", databaseClusterUuid),
                 "/logsink/",
-                sdkPathParameter("logsink_id", logsinkId)
+                sdkPathParameter("logsink_id", logsinkId),
             ].joined(),
             config: config,
             decoder: .empty,
@@ -39,7 +39,7 @@ extension DatabasesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

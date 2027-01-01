@@ -67,18 +67,18 @@ public struct OptionsVersionAvailability: Codable, Sendable {
     }
 }
 
-extension OptionsVersionAvailability {
-    public init(from decoder: Decoder) throws {
+public extension OptionsVersionAvailability {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kafka = try container.sdkDecodeIfPresent(.kafka)
-        self.pg = try container.sdkDecodeIfPresent(.pg)
-        self.mysql = try container.sdkDecodeIfPresent(.mysql)
-        self.redis = try container.sdkDecodeIfPresent(.redis)
-        self.valkey = try container.sdkDecodeIfPresent(.valkey)
-        self.mongodb = try container.sdkDecodeIfPresent(.mongodb)
-        self.opensearch = try container.sdkDecodeIfPresent(.opensearch)
-        self.advancedPg = try container.sdkDecodeIfPresent(.advancedPg)
-        self.advancedMysql = try container.sdkDecodeIfPresent(.advancedMysql)
+        kafka = try container.sdkDecodeIfPresent(.kafka)
+        pg = try container.sdkDecodeIfPresent(.pg)
+        mysql = try container.sdkDecodeIfPresent(.mysql)
+        redis = try container.sdkDecodeIfPresent(.redis)
+        valkey = try container.sdkDecodeIfPresent(.valkey)
+        mongodb = try container.sdkDecodeIfPresent(.mongodb)
+        opensearch = try container.sdkDecodeIfPresent(.opensearch)
+        advancedPg = try container.sdkDecodeIfPresent(.advancedPg)
+        advancedMysql = try container.sdkDecodeIfPresent(.advancedMysql)
     }
 }
 
@@ -107,12 +107,12 @@ public struct OptionsOptionsAdvancedPg: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsAdvancedPg {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsAdvancedPg {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -141,12 +141,12 @@ public struct OptionsOptionsValkey: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsValkey {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsValkey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -175,12 +175,12 @@ public struct OptionsOptionsMysql: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsMysql {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsMysql {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -230,18 +230,18 @@ public struct OptionsOptions: Codable, Sendable {
     }
 }
 
-extension OptionsOptions {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.kafka = try container.sdkDecodeIfPresent(.kafka)
-        self.mongodb = try container.sdkDecodeIfPresent(.mongodb)
-        self.pg = try container.sdkDecodeIfPresent(.pg)
-        self.mysql = try container.sdkDecodeIfPresent(.mysql)
-        self.redis = try container.sdkDecodeIfPresent(.redis)
-        self.valkey = try container.sdkDecodeIfPresent(.valkey)
-        self.opensearch = try container.sdkDecodeIfPresent(.opensearch)
-        self.advancedPg = try container.sdkDecodeIfPresent(.advancedPg)
-        self.advancedMysql = try container.sdkDecodeIfPresent(.advancedMysql)
+        kafka = try container.sdkDecodeIfPresent(.kafka)
+        mongodb = try container.sdkDecodeIfPresent(.mongodb)
+        pg = try container.sdkDecodeIfPresent(.pg)
+        mysql = try container.sdkDecodeIfPresent(.mysql)
+        redis = try container.sdkDecodeIfPresent(.redis)
+        valkey = try container.sdkDecodeIfPresent(.valkey)
+        opensearch = try container.sdkDecodeIfPresent(.opensearch)
+        advancedPg = try container.sdkDecodeIfPresent(.advancedPg)
+        advancedMysql = try container.sdkDecodeIfPresent(.advancedMysql)
     }
 }
 
@@ -270,12 +270,12 @@ public struct OptionsOptionsOpensearch: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsOpensearch {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsOpensearch {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -304,12 +304,12 @@ public struct OptionsOptionsKafka: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsKafka {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsKafka {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -338,12 +338,12 @@ public struct OptionsOptionsPg: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsPg {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsPg {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -372,12 +372,12 @@ public struct OptionsOptionsAdvancedMysql: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsAdvancedMysql {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsAdvancedMysql {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -406,12 +406,12 @@ public struct OptionsOptionsRedis: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsRedis {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsRedis {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }
 
@@ -431,11 +431,11 @@ public struct Options: Codable, Sendable, SdkResource {
     }
 }
 
-extension Options {
-    public init(from decoder: Decoder) throws {
+public extension Options {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.options = try container.sdkDecodeIfPresent(.options)
-        self.versionAvailability = try container.sdkDecodeIfPresent(.versionAvailability)
+        options = try container.sdkDecodeIfPresent(.options)
+        versionAvailability = try container.sdkDecodeIfPresent(.versionAvailability)
     }
 }
 
@@ -464,11 +464,11 @@ public struct OptionsOptionsMongodb: Codable, Sendable {
     }
 }
 
-extension OptionsOptionsMongodb {
-    public init(from decoder: Decoder) throws {
+public extension OptionsOptionsMongodb {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.regions = try container.sdkDecodeIfPresent(.regions)
-        self.versions = try container.sdkDecodeIfPresent(.versions)
-        self.layouts = try container.sdkDecodeIfPresent(.layouts)
+        regions = try container.sdkDecodeIfPresent(.regions)
+        versions = try container.sdkDecodeIfPresent(.versions)
+        layouts = try container.sdkDecodeIfPresent(.layouts)
     }
 }

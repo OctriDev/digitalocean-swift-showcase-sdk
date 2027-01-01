@@ -41,14 +41,14 @@ public struct ApiFilePresignedUrlResponse: Codable, Sendable {
     }
 }
 
-extension ApiFilePresignedUrlResponse {
-    public init(from decoder: Decoder) throws {
+public extension ApiFilePresignedUrlResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.objectKey = try container.sdkDecodeIfPresent(.objectKey)
-        self.originalFileName = try container.sdkDecodeIfPresent(.originalFileName)
-        self.presignedUrl = try container.sdkDecodeIfPresent(.presignedUrl)
-        if let value = self.expiresAt {
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        objectKey = try container.sdkDecodeIfPresent(.objectKey)
+        originalFileName = try container.sdkDecodeIfPresent(.originalFileName)
+        presignedUrl = try container.sdkDecodeIfPresent(.presignedUrl)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -79,11 +79,11 @@ public struct ApiFileUploadDataSource: Codable, Sendable {
     }
 }
 
-extension ApiFileUploadDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiFileUploadDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.originalFileName = try container.sdkDecodeIfPresent(.originalFileName)
-        self.sizeInBytes = try container.sdkDecodeIfPresent(.sizeInBytes)
-        self.storedObjectKey = try container.sdkDecodeIfPresent(.storedObjectKey)
+        originalFileName = try container.sdkDecodeIfPresent(.originalFileName)
+        sizeInBytes = try container.sdkDecodeIfPresent(.sizeInBytes)
+        storedObjectKey = try container.sdkDecodeIfPresent(.storedObjectKey)
     }
 }

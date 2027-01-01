@@ -17,9 +17,9 @@ public struct AppsRestartRequest: Codable, Sendable {
     }
 }
 
-extension AppsRestartRequest {
-    public init(from decoder: Decoder) throws {
+public extension AppsRestartRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.components = try container.sdkDecodeIfPresent(.components)
+        components = try container.sdkDecodeIfPresent(.components)
     }
 }

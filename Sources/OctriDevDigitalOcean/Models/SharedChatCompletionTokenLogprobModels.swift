@@ -32,13 +32,13 @@ public struct ChatCompletionTokenLogprob: Codable, Sendable {
     }
 }
 
-extension ChatCompletionTokenLogprob {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionTokenLogprob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.bytes = try container.sdkDecodeIfPresent(.bytes)
-        self.topLogprobs = try container.sdkDecodeRequired(.topLogprobs)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        bytes = try container.sdkDecodeIfPresent(.bytes)
+        topLogprobs = try container.sdkDecodeRequired(.topLogprobs)
     }
 }
 
@@ -97,20 +97,20 @@ public struct ChatMessage: Codable, Sendable {
     }
 }
 
-extension ChatMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-        self.toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
-        self.reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
+        role = try container.sdkDecodeRequired(.role)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
+        reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
     }
 }
 
-extension ChatMessage {
-    public func encode(to encoder: Encoder) throws {
+public extension ChatMessage {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(role, forKey: .role)
         try container.encodeIfPresent(content, forKey: .content)
@@ -148,12 +148,12 @@ public struct ChatCompletionResponseChoicesItemMessageToolCallsItem: Codable, Se
     }
 }
 
-extension ChatCompletionResponseChoicesItemMessageToolCallsItem {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseChoicesItemMessageToolCallsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
     }
 }
 
@@ -175,11 +175,11 @@ public struct ChatCompletionResponseChoicesItemLogprobs: Codable, Sendable {
     }
 }
 
-extension ChatCompletionResponseChoicesItemLogprobs {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseChoicesItemLogprobs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
     }
 }
 
@@ -221,14 +221,14 @@ public struct ChatCompletionResponseChoicesItemMessage: Codable, Sendable {
     }
 }
 
-extension ChatCompletionResponseChoicesItemMessage {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseChoicesItemMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
-        self.reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
-        self.role = try container.sdkDecodeRequired(.role)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        content = try container.sdkDecodeIfPresent(.content)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
+        reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
+        role = try container.sdkDecodeRequired(.role)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
     }
 }
 
@@ -254,12 +254,12 @@ public struct ChatCompletionTopLogprobItem: Codable, Sendable {
     }
 }
 
-extension ChatCompletionTopLogprobItem {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionTopLogprobItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeRequired(.token)
-        self.logprob = try container.sdkDecodeRequired(.logprob)
-        self.bytes = try container.sdkDecodeIfPresent(.bytes)
+        token = try container.sdkDecodeRequired(.token)
+        logprob = try container.sdkDecodeRequired(.logprob)
+        bytes = try container.sdkDecodeIfPresent(.bytes)
     }
 }
 
@@ -292,13 +292,13 @@ public struct ChatCompletionToolCallChunk: Codable, Sendable {
     }
 }
 
-extension ChatCompletionToolCallChunk {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionToolCallChunk {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.index = try container.sdkDecodeIfPresent(.index)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.function = try container.sdkDecodeIfPresent(.function)
+        index = try container.sdkDecodeIfPresent(.index)
+        id = try container.sdkDecodeIfPresent(.id)
+        type = try container.sdkDecodeIfPresent(.type)
+        function = try container.sdkDecodeIfPresent(.function)
     }
 }
 
@@ -339,14 +339,14 @@ public struct ChatCompletionStreamResponseDelta: Codable, Sendable {
     }
 }
 
-extension ChatCompletionStreamResponseDelta {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionStreamResponseDelta {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-        self.reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.refusal = try container.sdkDecodeIfPresent(.refusal)
+        content = try container.sdkDecodeIfPresent(.content)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        reasoningContent = try container.sdkDecodeIfPresent(.reasoningContent)
+        role = try container.sdkDecodeIfPresent(.role)
+        refusal = try container.sdkDecodeIfPresent(.refusal)
     }
 }
 
@@ -370,11 +370,11 @@ public struct ChatCompletionRequestToolChoiceFunction: Codable, Sendable {
     }
 }
 
-extension ChatCompletionRequestToolChoiceFunction {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestToolChoiceFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.function = try container.sdkDecodeRequired(.function)
+        type = try container.sdkDecodeRequired(.type)
+        function = try container.sdkDecodeRequired(.function)
     }
 }
 
@@ -392,10 +392,10 @@ public struct ChatCompletionRequestToolChoiceFunctionFunction: Codable, Sendable
     }
 }
 
-extension ChatCompletionRequestToolChoiceFunctionFunction {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionRequestToolChoiceFunctionFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
+        name = try container.sdkDecodeRequired(.name)
     }
 }
 
@@ -418,11 +418,11 @@ public struct ChatCompletionResponseChoicesItemMessageToolCallsItemFunction: Cod
     }
 }
 
-extension ChatCompletionResponseChoicesItemMessageToolCallsItemFunction {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseChoicesItemMessageToolCallsItemFunction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.arguments = try container.sdkDecodeRequired(.arguments)
+        name = try container.sdkDecodeRequired(.name)
+        arguments = try container.sdkDecodeRequired(.arguments)
     }
 }
 
@@ -459,13 +459,13 @@ public struct ChatCompletionResponseChoicesItem: Codable, Sendable {
     }
 }
 
-extension ChatCompletionResponseChoicesItem {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponseChoicesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.finishReason = try container.sdkDecodeRequired(.finishReason)
-        self.index = try container.sdkDecodeRequired(.index)
-        self.message = try container.sdkDecodeRequired(.message)
-        self.logprobs = try container.sdkDecodeIfPresent(.logprobs)
+        finishReason = try container.sdkDecodeRequired(.finishReason)
+        index = try container.sdkDecodeRequired(.index)
+        message = try container.sdkDecodeRequired(.message)
+        logprobs = try container.sdkDecodeIfPresent(.logprobs)
     }
 }
 
@@ -475,7 +475,6 @@ public indirect enum ChatCompletionRequestStop: Sendable {
 }
 
 extension ChatCompletionRequestStop: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(String.self) {
@@ -551,15 +550,15 @@ public struct ChatCompletionResponse: Codable, Sendable {
     }
 }
 
-extension ChatCompletionResponse {
-    public init(from decoder: Decoder) throws {
+public extension ChatCompletionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.choices = try container.sdkDecodeRequired(.choices)
-        self.created = try container.sdkDecodeRequired(.created)
-        self.model = try container.sdkDecodeRequired(.model)
-        self.object = try container.sdkDecodeRequired(.object)
-        self.usage = try container.sdkDecodeIfPresent(.usage)
+        id = try container.sdkDecodeRequired(.id)
+        choices = try container.sdkDecodeRequired(.choices)
+        created = try container.sdkDecodeRequired(.created)
+        model = try container.sdkDecodeRequired(.model)
+        object = try container.sdkDecodeRequired(.object)
+        usage = try container.sdkDecodeIfPresent(.usage)
     }
 }
 

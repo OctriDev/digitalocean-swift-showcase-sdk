@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_major_version")
         _ = try await client.databases.updateMajorVersion(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    version: example.argument("version")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            version: example.argument("version")
+        )
     }
 
     func testDatabasesUpdateMajorVersion401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_major_version", "401")
         await example.expectError(401) {
-        try await client.databases.updateMajorVersion(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    version: example.argument("version")
-                )
+            try await client.databases.updateMajorVersion(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                version: example.argument("version")
+            )
         }
     }
 }

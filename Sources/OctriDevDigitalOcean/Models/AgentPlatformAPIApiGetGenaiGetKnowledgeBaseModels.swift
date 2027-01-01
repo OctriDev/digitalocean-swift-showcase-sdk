@@ -22,10 +22,10 @@ public struct ApiGetKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiGetKnowledgeBaseOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetKnowledgeBaseOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.databaseStatus = try container.sdkDecodeIfPresent(.databaseStatus)
-        self.knowledgeBase = try container.sdkDecodeIfPresent(.knowledgeBase)
+        databaseStatus = try container.sdkDecodeIfPresent(.databaseStatus)
+        knowledgeBase = try container.sdkDecodeIfPresent(.knowledgeBase)
     }
 }

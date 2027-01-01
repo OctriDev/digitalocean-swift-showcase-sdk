@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Enumerates the caller's team sessions whose session was created from this durable Environment Config.
     /// Keyset-paginated on an opaque cursor, newest first, same shape and status semantics as GET /v2/agents/sessions.
     ///
@@ -21,7 +21,7 @@ extension HarnessRuntimeMethods {
     ///     SESSION_STATUS_UNSPECIFIED still hides destroyed and failed sessions by
     ///     default; SESSION_STATUS_ALL opts out and returns every session regardless of
     ///     status.
-    public static func harnessListConfigSessions(
+    static func harnessListConfigSessions(
         config: ClientConfig,
         configId: String,
         pageSize: Int? = nil,
@@ -31,7 +31,7 @@ extension HarnessRuntimeMethods {
     ) async throws -> DefinitionsListSessionsResponse {
         try sdkValidateUuid("config_id", configId)
 
-        if let pageSize = pageSize {
+        if let pageSize {
             try validateRange("page_size", Double(pageSize), min: 1, max: 200)
         }
 
@@ -53,8 +53,9 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -71,7 +72,7 @@ extension HarnessRuntimeMethods {
     ///     SESSION_STATUS_UNSPECIFIED still hides destroyed and failed sessions by
     ///     default; SESSION_STATUS_ALL opts out and returns every session regardless of
     ///     status.
-    public static func harnessListConfigSessionsPaginated(
+    static func harnessListConfigSessionsPaginated(
         config: ClientConfig,
         configId: String,
         pageSize: Int? = nil,
@@ -91,13 +92,13 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListConfigSessionsPage: Sendable {
+    struct HarnessListConfigSessionsPage: Sendable {
         public let data: DefinitionsListSessionsResponse
         public let items: [DefinitionsSession]
         public let hasMore: Bool
     }
 
-    public static func harnessListConfigSessionsPages(
+    static func harnessListConfigSessionsPages(
         config: ClientConfig,
         configId: String,
         pageSize: Int? = nil,
@@ -105,7 +106,7 @@ extension HarnessRuntimeMethods {
         status: HarnessListConfigSessionsStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<HarnessListConfigSessionsPage, Swift.Error> {
-        return sdkProduce { pageContinuation in
+        sdkProduce { pageContinuation in
             var pageCursor = pageToken
             while true {
                 let pageResponse = try await harnessListConfigSessions(
@@ -117,13 +118,19 @@ extension HarnessRuntimeMethods {
                     requestOptions: requestOptions
                 )
                 let pageItems = (pageResponse.sessions ?? [])
-                if pageItems.isEmpty { break }
+                if pageItems.isEmpty {
+                    break
+                }
                 let hasMore = !(pageResponse.nextPageToken ?? "").isEmpty
                 pageContinuation.yield(
                     HarnessListConfigSessionsPage(data: pageResponse, items: pageItems, hasMore: hasMore)
                 )
-                if !hasMore { break }
-                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else { break }
+                if !hasMore {
+                    break
+                }
+                guard let nextCursor = pageResponse.nextPageToken, !nextCursor.isEmpty else {
+                    break
+                }
                 pageCursor = nextCursor
             }
         }

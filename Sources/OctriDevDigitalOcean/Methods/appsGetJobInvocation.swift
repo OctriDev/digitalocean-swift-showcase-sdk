@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and optionally
     /// provide `job_name` to specify the job associated with it.
     ///
@@ -17,7 +17,7 @@ extension AppsMethods {
     ///   - appId: The app ID
     ///   - jobInvocationId: The ID of the job invocation to retrieve.
     ///   - jobName: The job name to list job invocations for.
-    public static func appsGetJobInvocation(
+    static func appsGetJobInvocation(
         config: ClientConfig,
         appId: String,
         jobInvocationId: String,
@@ -30,7 +30,7 @@ extension AppsMethods {
                 "/v2/apps/",
                 sdkPathParameter("app_id", appId),
                 "/job-invocations/",
-                sdkPathParameter("job_invocation_id", jobInvocationId)
+                sdkPathParameter("job_invocation_id", jobInvocationId),
             ].joined(),
             config: config,
             query: [
@@ -44,8 +44,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 
@@ -59,7 +60,7 @@ extension AppsMethods {
     ///   - appId: The app ID
     ///   - jobInvocationId: The ID of the job invocation to retrieve.
     ///   - jobName: The job name to list job invocations for.
-    public static func appsCancelJobInvocation(
+    static func appsCancelJobInvocation(
         config: ClientConfig,
         appId: String,
         jobInvocationId: String,
@@ -73,7 +74,7 @@ extension AppsMethods {
                 sdkPathParameter("app_id", appId),
                 "/job-invocations/",
                 sdkPathParameter("job_invocation_id", jobInvocationId),
-                "/cancel"
+                "/cancel",
             ].joined(),
             config: config,
             query: [
@@ -87,8 +88,9 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

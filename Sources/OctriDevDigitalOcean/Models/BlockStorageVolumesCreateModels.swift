@@ -72,21 +72,21 @@ public struct VolumeBase: Codable, Sendable {
     }
 }
 
-extension VolumeBase {
-    public init(from decoder: Decoder) throws {
+public extension VolumeBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.sizeGigabytes = try container.sdkDecodeIfPresent(.sizeGigabytes)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        id = try container.sdkDecodeIfPresent(.id)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        sizeGigabytes = try container.sdkDecodeIfPresent(.sizeGigabytes)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
-extension VolumeBase {
-    public func encode(to encoder: Encoder) throws {
+public extension VolumeBase {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encodeIfPresent(dropletIds, forKey: .dropletIds)
@@ -117,10 +117,10 @@ public struct VolumeWriteFileSystemType: Codable, Sendable {
     }
 }
 
-extension VolumeWriteFileSystemType {
-    public init(from decoder: Decoder) throws {
+public extension VolumeWriteFileSystemType {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
+        filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
     }
 }
 
@@ -217,25 +217,25 @@ public struct VolumesXfs: Codable, Sendable {
     }
 }
 
-extension VolumesXfs {
-    public init(from decoder: Decoder) throws {
+public extension VolumesXfs {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
-        self.filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
-        self.filesystemLabel = try container.sdkDecodeIfPresent(.filesystemLabel)
+        name = try container.sdkDecodeRequired(.name)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        region = try container.sdkDecodeRequired(.region)
+        id = try container.sdkDecodeIfPresent(.id)
+        dropletIds = try container.sdkDecodeIfPresent(.dropletIds)
+        description = try container.sdkDecodeIfPresent(.description)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
+        filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
+        filesystemLabel = try container.sdkDecodeIfPresent(.filesystemLabel)
     }
 }
 
-extension VolumesXfs {
-    public func encode(to encoder: Encoder) throws {
+public extension VolumesXfs {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(sizeGigabytes, forKey: .sizeGigabytes)
@@ -324,22 +324,22 @@ public struct VolumesExt4Request: Codable, Sendable {
     }
 }
 
-extension VolumesExt4Request {
-    public init(from decoder: Decoder) throws {
+public extension VolumesExt4Request {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-        self.region = try container.sdkDecodeRequired(.region)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
-        self.filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
-        self.filesystemLabel = try container.sdkDecodeIfPresent(.filesystemLabel)
+        name = try container.sdkDecodeRequired(.name)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        region = try container.sdkDecodeRequired(.region)
+        description = try container.sdkDecodeIfPresent(.description)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
+        filesystemType = try container.sdkDecodeIfPresent(.filesystemType)
+        filesystemLabel = try container.sdkDecodeIfPresent(.filesystemLabel)
     }
 }
 
-extension VolumesExt4Request {
-    public func encode(to encoder: Encoder) throws {
+public extension VolumesExt4Request {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(sizeGigabytes, forKey: .sizeGigabytes)
@@ -399,18 +399,18 @@ public struct VolumeBaseRequest: Codable, Sendable {
     }
 }
 
-extension VolumeBaseRequest {
-    public init(from decoder: Decoder) throws {
+public extension VolumeBaseRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.sizeGigabytes = try container.sdkDecodeIfPresent(.sizeGigabytes)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        sizeGigabytes = try container.sdkDecodeIfPresent(.sizeGigabytes)
+        tags = try container.sdkDecodeIfPresent(.tags)
     }
 }
 
-extension VolumeBaseRequest {
-    public func encode(to encoder: Encoder) throws {
+public extension VolumeBaseRequest {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(name, forKey: .name)
         try container.encodeIfPresent(description, forKey: .description)
@@ -434,9 +434,9 @@ public struct VolumeSnapshotId: Codable, Sendable {
     }
 }
 
-extension VolumeSnapshotId {
-    public init(from decoder: Decoder) throws {
+public extension VolumeSnapshotId {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
+        snapshotId = try container.sdkDecodeIfPresent(.snapshotId)
     }
 }

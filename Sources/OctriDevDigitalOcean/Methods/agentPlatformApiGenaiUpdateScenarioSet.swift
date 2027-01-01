@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To update a scenario set in place, send a PUT request to `/v2/gen-ai/scenario_sets/{scenario_set_uuid}`. Provide
     /// a new `name` and/or replacement `scenarios`. At least one is required. Replacing contents keeps the same
     /// scenario set UUID, remints scenario UUIDs, and is rejected unless the set is ready and no simulation run
@@ -21,7 +21,7 @@ extension AgentPlatformApiMethods {
     ///   - scenarioSetUuid2: UUID of the scenario set to update.
     ///   - scenarios: Optional inline scenarios to replace the set contents. At least
     ///     one of name or scenarios is required.
-    public static func genaiUpdateScenarioSet(
+    static func genaiUpdateScenarioSet(
         config: ClientConfig,
         scenarioSetUuid: String,
         name: String? = nil,
@@ -48,7 +48,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
     ///   - scenarioSetUuid: UUID of the scenario set to delete. Returned by
     ///     `CreateScenarioSet` and listed via `ListScenarioSets`. A set still
     ///     referenced by a simulation run cannot be deleted.
-    public static func genaiDeleteScenarioSet(
+    static func genaiDeleteScenarioSet(
         config: ClientConfig,
         scenarioSetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -78,7 +78,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -92,8 +92,8 @@ struct GenaiUpdateScenarioSetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.scenarioSetUuid2, forKey: SdkCodingKey("scenario_set_uuid"))
-        try keyedContainer.encodeIfPresent(self.scenarios, forKey: SdkCodingKey("scenarios"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(scenarioSetUuid2, forKey: SdkCodingKey("scenario_set_uuid"))
+        try keyedContainer.encodeIfPresent(scenarios, forKey: SdkCodingKey("scenarios"))
     }
 }

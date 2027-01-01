@@ -60,16 +60,16 @@ public struct DatabasesCreateReplicaRequestBodyPrivateConnection: Codable, Senda
     }
 }
 
-extension DatabasesCreateReplicaRequestBodyPrivateConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabasesCreateReplicaRequestBodyPrivateConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
@@ -126,23 +126,21 @@ public struct DatabasesCreateClusterRequestBodyStandbyConnection: Codable, Senda
     }
 }
 
-extension DatabasesCreateClusterRequestBodyStandbyConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabasesCreateClusterRequestBodyStandbyConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
 public struct DatabasesCreateReplicaRequestBodyConnection: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct DatabasesCreateClusterRequestBodyStandbyPrivateConnection: Codable, Sendable {
@@ -198,30 +196,26 @@ public struct DatabasesCreateClusterRequestBodyStandbyPrivateConnection: Codable
     }
 }
 
-extension DatabasesCreateClusterRequestBodyStandbyPrivateConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabasesCreateClusterRequestBodyStandbyPrivateConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
 /// The connection details for OpenSearch dashboard.
 public struct DatabasesCreateClusterRequestBodyUiConnection: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct DatabasesCreateClusterRequestBodyConnection: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct DatabasesCreateClusterRequestBodyPrivateConnection: Codable, Sendable {
@@ -277,24 +271,22 @@ public struct DatabasesCreateClusterRequestBodyPrivateConnection: Codable, Senda
     }
 }
 
-extension DatabasesCreateClusterRequestBodyPrivateConnection {
-    public init(from decoder: Decoder) throws {
+public extension DatabasesCreateClusterRequestBodyPrivateConnection {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+        uri = try container.sdkDecodeIfPresent(.uri)
+        database = try container.sdkDecodeIfPresent(.database)
+        host = try container.sdkDecodeIfPresent(.host)
+        port = try container.sdkDecodeIfPresent(.port)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
+        ssl = try container.sdkDecodeIfPresent(.ssl)
     }
 }
 
 /// The connection details for Schema Registry.
 public struct DatabasesCreateClusterRequestBodySchemaRegistryConnection: Codable, Sendable {
-
-    public init() {
-    }
+    public init() {}
 }
 
 public struct DatabasesCreateClusterRequestBodyMaintenanceWindow: Codable, Sendable {
@@ -316,11 +308,11 @@ public struct DatabasesCreateClusterRequestBodyMaintenanceWindow: Codable, Senda
     }
 }
 
-extension DatabasesCreateClusterRequestBodyMaintenanceWindow {
-    public init(from decoder: Decoder) throws {
+public extension DatabasesCreateClusterRequestBodyMaintenanceWindow {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.day = try container.sdkDecodeRequired(.day)
-        self.hour = try container.sdkDecodeRequired(.hour)
+        day = try container.sdkDecodeRequired(.day)
+        hour = try container.sdkDecodeRequired(.hour)
     }
 }
 
@@ -332,7 +324,6 @@ public indirect enum DatabasesCreateLogsinkRequestBodyConfig: Sendable {
 }
 
 extension DatabasesCreateLogsinkRequestBodyConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -362,19 +353,27 @@ extension DatabasesCreateLogsinkRequestBodyConfig: Codable {
 
 extension DatabasesCreateLogsinkRequestBodyConfig {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(RsyslogLogsink.self, as: Self.rsyslogLogsink)
-        closest.offer(ElasticsearchLogsink.self, as: Self.elasticsearchLogsink)
-        closest.offer(OpensearchLogsink.self, as: Self.opensearchLogsink)
-        closest.offer(DatadogLogsink.self, as: Self.datadogLogsink)
+        closest.offer(RsyslogLogsink.self, as: rsyslogLogsink)
+        closest.offer(ElasticsearchLogsink.self, as: elasticsearchLogsink)
+        closest.offer(OpensearchLogsink.self, as: opensearchLogsink)
+        closest.offer(DatadogLogsink.self, as: datadogLogsink)
     }
 }
 
 extension DatabasesCreateLogsinkRequestBodyConfig {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self) { return .rsyslogLogsink(value) }
-        if let value = try? container.decode(ElasticsearchLogsink.self) { return .elasticsearchLogsink(value) }
-        if let value = try? container.decode(OpensearchLogsink.self) { return .opensearchLogsink(value) }
-        if let value = try? container.decode(DatadogLogsink.self) { return .datadogLogsink(value) }
+        if let value = try? container.decode(RsyslogLogsink.self) {
+            return .rsyslogLogsink(value)
+        }
+        if let value = try? container.decode(ElasticsearchLogsink.self) {
+            return .elasticsearchLogsink(value)
+        }
+        if let value = try? container.decode(OpensearchLogsink.self) {
+            return .opensearchLogsink(value)
+        }
+        if let value = try? container.decode(DatadogLogsink.self) {
+            return .datadogLogsink(value)
+        }
         return nil
     }
 }

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_assign_alertDestinations")
         let actual = try await client.apps.assignAlertDestinations(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    alertId: "5a624ab5-dd58-4b39-b7dd-8b7c36e8a91d",
-                    emails: example.argument("emails"),
-                    slackWebhooks: example.argument("slackWebhooks")
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            alertId: "5a624ab5-dd58-4b39-b7dd-8b7c36e8a91d",
+            emails: example.argument("emails"),
+            slackWebhooks: example.argument("slackWebhooks")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_assign_alertDestinations", "401")
         await example.expectError(401) {
-        try await client.apps.assignAlertDestinations(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    alertId: "5a624ab5-dd58-4b39-b7dd-8b7c36e8a91d",
-                    emails: example.argument("emails"),
-                    slackWebhooks: example.argument("slackWebhooks")
-                )
+            try await client.apps.assignAlertDestinations(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                alertId: "5a624ab5-dd58-4b39-b7dd-8b7c36e8a91d",
+                emails: example.argument("emails"),
+                slackWebhooks: example.argument("slackWebhooks")
+            )
         }
     }
 }

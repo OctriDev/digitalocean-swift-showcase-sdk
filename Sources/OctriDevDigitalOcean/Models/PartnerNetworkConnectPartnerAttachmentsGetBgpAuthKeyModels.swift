@@ -16,9 +16,9 @@ public struct SinglePartnerAttachmentBgpAuthKey: Codable, Sendable, SdkResource 
     }
 }
 
-extension SinglePartnerAttachmentBgpAuthKey {
-    public init(from decoder: Decoder) throws {
+public extension SinglePartnerAttachmentBgpAuthKey {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bgpAuthKey = try container.sdkDecodeIfPresent(.bgpAuthKey)
+        bgpAuthKey = try container.sdkDecodeIfPresent(.bgpAuthKey)
     }
 }

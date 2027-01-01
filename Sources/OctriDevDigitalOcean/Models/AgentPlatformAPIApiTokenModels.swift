@@ -43,15 +43,15 @@ public struct ApiTokenUsage: Codable, Sendable {
     }
 }
 
-extension ApiTokenUsage {
-    public init(from decoder: Decoder) throws {
+public extension ApiTokenUsage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.totalCandidateInputTokens = try container.sdkDecodeIfPresent(.totalCandidateInputTokens)
-        self.totalCandidateOutputTokens = try container.sdkDecodeIfPresent(.totalCandidateOutputTokens)
-        self.totalCandidateTokens = try container.sdkDecodeIfPresent(.totalCandidateTokens)
-        self.totalJudgeInputTokens = try container.sdkDecodeIfPresent(.totalJudgeInputTokens)
-        self.totalJudgeOutputTokens = try container.sdkDecodeIfPresent(.totalJudgeOutputTokens)
-        self.totalJudgeTokens = try container.sdkDecodeIfPresent(.totalJudgeTokens)
+        totalCandidateInputTokens = try container.sdkDecodeIfPresent(.totalCandidateInputTokens)
+        totalCandidateOutputTokens = try container.sdkDecodeIfPresent(.totalCandidateOutputTokens)
+        totalCandidateTokens = try container.sdkDecodeIfPresent(.totalCandidateTokens)
+        totalJudgeInputTokens = try container.sdkDecodeIfPresent(.totalJudgeInputTokens)
+        totalJudgeOutputTokens = try container.sdkDecodeIfPresent(.totalJudgeOutputTokens)
+        totalJudgeTokens = try container.sdkDecodeIfPresent(.totalJudgeTokens)
     }
 }
 
@@ -80,11 +80,11 @@ public struct ApiTokenPricing: Codable, Sendable {
     }
 }
 
-extension ApiTokenPricing {
-    public init(from decoder: Decoder) throws {
+public extension ApiTokenPricing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.inputCost = try container.sdkDecodeIfPresent(.inputCost)
-        self.outputCost = try container.sdkDecodeIfPresent(.outputCost)
-        self.totalCost = try container.sdkDecodeIfPresent(.totalCost)
+        inputCost = try container.sdkDecodeIfPresent(.inputCost)
+        outputCost = try container.sdkDecodeIfPresent(.outputCost)
+        totalCost = try container.sdkDecodeIfPresent(.totalCost)
     }
 }

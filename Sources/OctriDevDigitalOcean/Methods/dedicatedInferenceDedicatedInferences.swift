@@ -9,7 +9,7 @@ import Foundation
 
 public enum DedicatedInferenceMethods {}
 
-extension DedicatedInferenceMethods {
+public extension DedicatedInferenceMethods {
     /// Retrieve an existing Dedicated Inference by ID. Send a GET request to
     /// `/v2/dedicated-inferences/{dedicated_inference_id}`. The status in the response is one of active, new,
     /// provisioning, updating, deleting, or error.
@@ -17,7 +17,7 @@ extension DedicatedInferenceMethods {
     /// - Parameters:
     ///   - dedicatedInferenceId: A unique identifier for a Dedicated Inference
     ///     instance.
-    public static func dedicatedInferencesGet(
+    static func dedicatedInferencesGet(
         config: ClientConfig,
         dedicatedInferenceId: String,
         requestOptions: RequestOptions? = nil
@@ -36,7 +36,7 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension DedicatedInferenceMethods {
     ///   - spec: Structured configuration for a Dedicated Inference deployment.
     ///   - accessTokens: Provider tokens for model access (e.g. gated Hugging Face
     ///     models).
-    public static func dedicatedInferencesPatch(
+    static func dedicatedInferencesPatch(
         config: ClientConfig,
         dedicatedInferenceId: String,
         spec: DedicatedInferenceSpecRequest? = nil,
@@ -76,7 +76,7 @@ extension DedicatedInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -89,7 +89,7 @@ struct DedicatedInferencesPatchRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.spec, forKey: SdkCodingKey("spec"))
-        try keyedContainer.encodeIfPresent(self.accessTokens, forKey: SdkCodingKey("access_tokens"))
+        try keyedContainer.encodeIfPresent(spec, forKey: SdkCodingKey("spec"))
+        try keyedContainer.encodeIfPresent(accessTokens, forKey: SdkCodingKey("access_tokens"))
     }
 }

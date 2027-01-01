@@ -17,7 +17,7 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_list_instanceSizes", "401")
         await example.expectError(401) {
-        try await client.apps.listInstanceSizes()
+            try await client.apps.listInstanceSizes()
         }
     }
 }

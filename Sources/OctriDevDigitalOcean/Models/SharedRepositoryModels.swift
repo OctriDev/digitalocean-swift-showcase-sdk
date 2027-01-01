@@ -64,18 +64,18 @@ public struct RepositoryManifest: Codable, Sendable {
     }
 }
 
-extension RepositoryManifest {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryManifest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registryName = try container.sdkDecodeIfPresent(.registryName)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.compressedSizeBytes = try container.sdkDecodeIfPresent(.compressedSizeBytes)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.blobs = try container.sdkDecodeIfPresent(.blobs)
-        if let value = self.updatedAt {
+        registryName = try container.sdkDecodeIfPresent(.registryName)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        compressedSizeBytes = try container.sdkDecodeIfPresent(.compressedSizeBytes)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        blobs = try container.sdkDecodeIfPresent(.blobs)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -119,14 +119,14 @@ public struct RepositoryV2: Codable, Sendable {
     }
 }
 
-extension RepositoryV2 {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryV2 {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registryName = try container.sdkDecodeIfPresent(.registryName)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.latestManifest = try container.sdkDecodeIfPresent(.latestManifest)
-        self.tagCount = try container.sdkDecodeIfPresent(.tagCount)
-        self.manifestCount = try container.sdkDecodeIfPresent(.manifestCount)
+        registryName = try container.sdkDecodeIfPresent(.registryName)
+        name = try container.sdkDecodeIfPresent(.name)
+        latestManifest = try container.sdkDecodeIfPresent(.latestManifest)
+        tagCount = try container.sdkDecodeIfPresent(.tagCount)
+        manifestCount = try container.sdkDecodeIfPresent(.manifestCount)
     }
 }
 
@@ -149,12 +149,12 @@ public struct RepositoryManifests: Codable, Sendable, SdkResource {
     }
 }
 
-extension RepositoryManifests {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryManifests {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.manifests = try container.sdkDecodeIfPresent(.manifests)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        manifests = try container.sdkDecodeIfPresent(.manifests)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -214,17 +214,17 @@ public struct RepositoryTag: Codable, Sendable {
     }
 }
 
-extension RepositoryTag {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryTag {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.registryName = try container.sdkDecodeIfPresent(.registryName)
-        self.repository = try container.sdkDecodeIfPresent(.repository)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
-        self.manifestDigest = try container.sdkDecodeIfPresent(.manifestDigest)
-        self.compressedSizeBytes = try container.sdkDecodeIfPresent(.compressedSizeBytes)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        if let value = self.updatedAt {
+        registryName = try container.sdkDecodeIfPresent(.registryName)
+        repository = try container.sdkDecodeIfPresent(.repository)
+        tag = try container.sdkDecodeIfPresent(.tag)
+        manifestDigest = try container.sdkDecodeIfPresent(.manifestDigest)
+        compressedSizeBytes = try container.sdkDecodeIfPresent(.compressedSizeBytes)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
     }
@@ -249,12 +249,12 @@ public struct RepositoryTags: Codable, Sendable, SdkResource {
     }
 }
 
-extension RepositoryTags {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryTags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -277,10 +277,10 @@ public struct RepositoryBlob: Codable, Sendable {
     }
 }
 
-extension RepositoryBlob {
-    public init(from decoder: Decoder) throws {
+public extension RepositoryBlob {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.digest = try container.sdkDecodeIfPresent(.digest)
-        self.compressedSizeBytes = try container.sdkDecodeIfPresent(.compressedSizeBytes)
+        digest = try container.sdkDecodeIfPresent(.digest)
+        compressedSizeBytes = try container.sdkDecodeIfPresent(.compressedSizeBytes)
     }
 }

@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_create_logsink")
         let actual = try await client.databases.createLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    sinkName: "logs-sink",
-                    sinkType: example.argument("sinkType"),
-                    config: example.argument("config")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            sinkName: "logs-sink",
+            sinkType: example.argument("sinkType"),
+            config: example.argument("config")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_create_logsink", "401")
         await example.expectError(401) {
-        try await client.databases.createLogsink(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    sinkName: "logs-sink",
-                    sinkType: example.argument("sinkType"),
-                    config: example.argument("config")
-                )
+            try await client.databases.createLogsink(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                sinkName: "logs-sink",
+                sinkType: example.argument("sinkType"),
+                config: example.argument("config")
+            )
         }
     }
 }

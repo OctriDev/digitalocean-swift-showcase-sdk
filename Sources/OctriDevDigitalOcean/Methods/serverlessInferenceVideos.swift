@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
+public extension ServerlessInferenceMethods {
     /// Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
     /// reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from `output.url`
     /// when present.
@@ -17,7 +17,7 @@ extension ServerlessInferenceMethods {
     ///   - prompt: A text description of the desired video.
     ///   - size: The output resolution, for example `1280x720`.
     ///   - fps: Frames per second for the generated video.
-    public static func inferenceCreateVideo(
+    static func inferenceCreateVideo(
         config: ClientConfig,
         model: String,
         prompt: String,
@@ -27,7 +27,7 @@ extension ServerlessInferenceMethods {
     ) async throws -> VideoGeneration {
         try validateLength("prompt", prompt, min: 1)
 
-        if let fps = fps {
+        if let fps {
             try validateRange("fps", Double(fps), min: 1)
         }
 
@@ -51,7 +51,7 @@ extension ServerlessInferenceMethods {
     ///
     /// - Parameters:
     ///   - videoId: The video generation job identifier.
-    public static func inferenceGetVideo(
+    static func inferenceGetVideo(
         config: ClientConfig,
         videoId: String,
         requestOptions: RequestOptions? = nil
@@ -68,7 +68,7 @@ extension ServerlessInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -78,7 +78,7 @@ extension ServerlessInferenceMethods {
     ///
     /// - Parameters:
     ///   - videoId: The video generation job identifier.
-    public static func inferenceGetVideoContent(
+    static func inferenceGetVideoContent(
         config: ClientConfig,
         videoId: String,
         requestOptions: RequestOptions? = nil
@@ -95,7 +95,7 @@ extension ServerlessInferenceMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -110,9 +110,9 @@ struct InferenceCreateVideoRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-        try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
-        try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-        try keyedContainer.encodeIfPresent(self.fps, forKey: SdkCodingKey("fps"))
+        try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+        try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
+        try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+        try keyedContainer.encodeIfPresent(fps, forKey: SdkCodingKey("fps"))
     }
 }

@@ -42,13 +42,13 @@ public struct TracesSearchRequest: Codable, Sendable {
     }
 }
 
-extension TracesSearchRequest {
-    public init(from decoder: Decoder) throws {
+public extension TracesSearchRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.timeRange = try container.sdkDecodeRequired(.timeRange)
-        self.filter = try container.sdkDecodeIfPresent(.filter)
-        self.orderBy = try container.sdkDecodeIfPresent(.orderBy)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        timeRange = try container.sdkDecodeRequired(.timeRange)
+        filter = try container.sdkDecodeIfPresent(.filter)
+        orderBy = try container.sdkDecodeIfPresent(.orderBy)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -75,11 +75,11 @@ public struct TracesOrderBy: Codable, Sendable {
     }
 }
 
-extension TracesOrderBy {
-    public init(from decoder: Decoder) throws {
+public extension TracesOrderBy {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.field = try container.sdkDecodeRequired(.field)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
+        field = try container.sdkDecodeRequired(.field)
+        direction = try container.sdkDecodeIfPresent(.direction)
     }
 }
 
@@ -102,11 +102,11 @@ public struct TracesTimeRange: Codable, Sendable {
     }
 }
 
-extension TracesTimeRange {
-    public init(from decoder: Decoder) throws {
+public extension TracesTimeRange {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.from = try container.sdkDecodeRequired(.from)
-        self.to = try container.sdkDecodeRequired(.to)
+        from = try container.sdkDecodeRequired(.from)
+        to = try container.sdkDecodeRequired(.to)
     }
 }
 

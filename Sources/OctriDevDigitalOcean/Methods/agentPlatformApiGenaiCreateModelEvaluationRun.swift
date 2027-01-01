@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiCreateModelEvaluationRunOptions: Codable, Sendable {
+public extension AgentPlatformApiMethods {
+    struct GenaiCreateModelEvaluationRunOptions: Codable, Sendable {
         public var candidateInferenceConfig: ApiCandidateInferenceConfig?
         public var candidateModelName: String?
         public var candidateModelSource: ApiCandidateModelSource?
@@ -98,7 +98,7 @@ extension AgentPlatformApiMethods {
     ///     configuration are saved as a reusable preset (legacy behavior). Ignored when
     ///     `eval_preset_uuid` is set.
     ///   - source: Source of the run creation (api, sdk, cli).
-    public static func genaiCreateModelEvaluationRun(
+    static func genaiCreateModelEvaluationRun(
         config: ClientConfig,
         options: GenaiCreateModelEvaluationRunOptions,
         requestOptions: RequestOptions? = nil
@@ -118,7 +118,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -145,40 +145,40 @@ struct GenaiCreateModelEvaluationRunRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(
-            self.candidateInferenceConfig,
+            candidateInferenceConfig,
             forKey: SdkCodingKey("candidate_inference_config")
         )
-        try keyedContainer.encodeIfPresent(self.candidateModelName, forKey: SdkCodingKey("candidate_model_name"))
-        try keyedContainer.encodeIfPresent(self.candidateModelSource, forKey: SdkCodingKey("candidate_model_source"))
-        try keyedContainer.encodeIfPresent(self.candidateModelUuid, forKey: SdkCodingKey("candidate_model_uuid"))
-        try keyedContainer.encodeIfPresent(self.datasetUuid, forKey: SdkCodingKey("dataset_uuid"))
-        try keyedContainer.encodeIfPresent(self.epochs, forKey: SdkCodingKey("epochs"))
-        try keyedContainer.encodeIfPresent(self.evalPresetUuid, forKey: SdkCodingKey("eval_preset_uuid"))
-        try keyedContainer.encodeIfPresent(self.judgeModelUuid, forKey: SdkCodingKey("judge_model_uuid"))
-        try keyedContainer.encodeIfPresent(self.metricUuids, forKey: SdkCodingKey("metric_uuids"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.presetName, forKey: SdkCodingKey("preset_name"))
-        try keyedContainer.encodeIfPresent(self.presetSaveSections, forKey: SdkCodingKey("preset_save_sections"))
-        try keyedContainer.encodeIfPresent(self.saveAsPreset, forKey: SdkCodingKey("save_as_preset"))
-        try keyedContainer.encodeIfPresent(self.source, forKey: SdkCodingKey("source"))
-        try keyedContainer.encodeIfPresent(self.starMetric, forKey: SdkCodingKey("star_metric"))
+        try keyedContainer.encodeIfPresent(candidateModelName, forKey: SdkCodingKey("candidate_model_name"))
+        try keyedContainer.encodeIfPresent(candidateModelSource, forKey: SdkCodingKey("candidate_model_source"))
+        try keyedContainer.encodeIfPresent(candidateModelUuid, forKey: SdkCodingKey("candidate_model_uuid"))
+        try keyedContainer.encodeIfPresent(datasetUuid, forKey: SdkCodingKey("dataset_uuid"))
+        try keyedContainer.encodeIfPresent(epochs, forKey: SdkCodingKey("epochs"))
+        try keyedContainer.encodeIfPresent(evalPresetUuid, forKey: SdkCodingKey("eval_preset_uuid"))
+        try keyedContainer.encodeIfPresent(judgeModelUuid, forKey: SdkCodingKey("judge_model_uuid"))
+        try keyedContainer.encodeIfPresent(metricUuids, forKey: SdkCodingKey("metric_uuids"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(presetName, forKey: SdkCodingKey("preset_name"))
+        try keyedContainer.encodeIfPresent(presetSaveSections, forKey: SdkCodingKey("preset_save_sections"))
+        try keyedContainer.encodeIfPresent(saveAsPreset, forKey: SdkCodingKey("save_as_preset"))
+        try keyedContainer.encodeIfPresent(source, forKey: SdkCodingKey("source"))
+        try keyedContainer.encodeIfPresent(starMetric, forKey: SdkCodingKey("star_metric"))
     }
 
     init(options: AgentPlatformApiMethods.GenaiCreateModelEvaluationRunOptions) {
-        self.candidateInferenceConfig = options.candidateInferenceConfig
-        self.candidateModelName = options.candidateModelName
-        self.candidateModelSource = options.candidateModelSource
-        self.candidateModelUuid = options.candidateModelUuid
-        self.datasetUuid = options.datasetUuid
-        self.epochs = options.epochs
-        self.evalPresetUuid = options.evalPresetUuid
-        self.judgeModelUuid = options.judgeModelUuid
-        self.metricUuids = options.metricUuids
-        self.name = options.name
-        self.presetName = options.presetName
-        self.presetSaveSections = options.presetSaveSections
-        self.saveAsPreset = options.saveAsPreset
-        self.source = options.source
-        self.starMetric = options.starMetric
+        candidateInferenceConfig = options.candidateInferenceConfig
+        candidateModelName = options.candidateModelName
+        candidateModelSource = options.candidateModelSource
+        candidateModelUuid = options.candidateModelUuid
+        datasetUuid = options.datasetUuid
+        epochs = options.epochs
+        evalPresetUuid = options.evalPresetUuid
+        judgeModelUuid = options.judgeModelUuid
+        metricUuids = options.metricUuids
+        name = options.name
+        presetName = options.presetName
+        presetSaveSections = options.presetSaveSections
+        saveAsPreset = options.saveAsPreset
+        source = options.source
+        starMetric = options.starMetric
     }
 }

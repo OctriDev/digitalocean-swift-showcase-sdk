@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_get_job_invocation")
         let actual = try await client.apps.getJobInvocation(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    jobInvocationId: "123e4567-e89b-12d3-a456-426",
-                    jobName: "component"
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            jobInvocationId: "123e4567-e89b-12d3-a456-426",
+            jobName: "component"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_get_job_invocation", "401")
         await example.expectError(401) {
-        try await client.apps.getJobInvocation(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    jobInvocationId: "123e4567-e89b-12d3-a456-426",
-                    jobName: "component"
-                )
+            try await client.apps.getJobInvocation(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                jobInvocationId: "123e4567-e89b-12d3-a456-426",
+                jobName: "component"
+            )
         }
     }
 }

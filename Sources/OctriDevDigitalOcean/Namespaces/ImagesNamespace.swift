@@ -30,7 +30,7 @@ public final class ImagesNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllImages {
-        return try await ImagesMethods.imagesList(
+        try await ImagesMethods.imagesList(
             config: config,
             type: type,
             private: `private`,
@@ -49,12 +49,12 @@ public final class ImagesNamespace: Sendable {
         body: ImageNewCustom,
         requestOptions: RequestOptions? = nil
     ) async throws -> NewCustomImage {
-        return try await ImagesMethods.imagesCreateCustom(config: config, body: body, requestOptions: requestOptions)
+        try await ImagesMethods.imagesCreateCustom(config: config, body: body, requestOptions: requestOptions)
     }
 
     /// To retrieve information about an image, send a `GET` request to `/v2/images/$IDENTIFIER`.
     public func get(imageId: ImagesGetImageId, requestOptions: RequestOptions? = nil) async throws -> ExistingImage {
-        return try await ImagesMethods.imagesGet(config: config, imageId: imageId, requestOptions: requestOptions)
+        try await ImagesMethods.imagesGet(config: config, imageId: imageId, requestOptions: requestOptions)
     }
 
     /// To update an image, send a `PUT` request to `/v2/images/$IMAGE_ID`. Set the `name` attribute to the new value
@@ -66,7 +66,7 @@ public final class ImagesNamespace: Sendable {
         description: ImageDescription? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdatedImage {
-        return try await ImagesMethods.imagesUpdate(
+        try await ImagesMethods.imagesUpdate(
             config: config,
             imageId: imageId,
             name: name,
@@ -79,7 +79,7 @@ public final class ImagesNamespace: Sendable {
     /// To delete a snapshot or custom image, send a `DELETE` request to `/v2/images/$IMAGE_ID`.
     @discardableResult
     public func delete(imageId: Int, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesDelete(config: config, imageId: imageId, requestOptions: requestOptions)
+        try await ImagesMethods.imagesDelete(config: config, imageId: imageId, requestOptions: requestOptions)
     }
 
     /// Creates an account transfer for a snapshot image to a DigitalOcean account or team. Supply either
@@ -101,7 +101,7 @@ public final class ImagesNamespace: Sendable {
         body: ImagesPostAccountTransferCreate,
         requestOptions: RequestOptions? = nil
     ) async throws -> ImagesPostAccountTransferCreated {
-        return try await ImagesMethods.imagesPostAccountTransferCreate(
+        try await ImagesMethods.imagesPostAccountTransferCreate(
             config: config,
             imageId: imageId,
             body: body,
@@ -117,7 +117,7 @@ public final class ImagesNamespace: Sendable {
         body: ImagesPostAccountTransferAccept,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesPostAccountTransferAccept(
+        try await ImagesMethods.imagesPostAccountTransferAccept(
             config: config,
             imageId: imageId,
             body: body,
@@ -135,7 +135,7 @@ public final class ImagesNamespace: Sendable {
         transferId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesPostAccountTransferCancel(
+        try await ImagesMethods.imagesPostAccountTransferCancel(
             config: config,
             imageId: imageId,
             transferId: transferId,
@@ -144,18 +144,18 @@ public final class ImagesNamespace: Sendable {
     }
 }
 
-extension ImagesNamespace {
+public extension ImagesNamespace {
     /// To decline an account transfer for an image, send a POST request to
     /// `/v2/images/$IMAGE_ID/account_transfer/decline`. Only the recipient of an image account transfer can decline the
     /// transfer. If the transfer is declined, the image will remain in the sender's account and will not be transferred
     /// to the recipient.
     @discardableResult
-    public func postAccountTransferDecline(
+    func postAccountTransferDecline(
         imageId: Int,
         transferId: Int,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await ImagesMethods.imagesPostAccountTransferDecline(
+        try await ImagesMethods.imagesPostAccountTransferDecline(
             config: config,
             imageId: imageId,
             transferId: transferId,

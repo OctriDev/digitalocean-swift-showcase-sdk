@@ -19,16 +19,16 @@ public struct ImageActionTransfer: Codable, Sendable {
     public init(type: ImageActionBaseType, region: RegionSlug) throws {
         self.type = type
         self.region = region
-            try sdkValidateRawEnum("type", self.type, ImageActionBaseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageActionBaseType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageActionTransfer {
-    public init(from decoder: Decoder) throws {
+public extension ImageActionTransfer {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeRequired(.region)
-            try sdkValidateRawEnum("type", self.type, ImageActionBaseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeRequired(.region)
+        try sdkValidateRawEnum("type", type, ImageActionBaseType.allCases.map(\.rawValue))
     }
 }
 
@@ -51,12 +51,12 @@ public struct GetImageActionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetImageActionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetImageActionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -71,15 +71,15 @@ public struct ImageActionBase: Codable, Sendable {
 
     public init(type: ImageActionBaseType) throws {
         self.type = type
-            try sdkValidateRawEnum("type", self.type, ImageActionBaseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, ImageActionBaseType.allCases.map(\.rawValue))
     }
 }
 
-extension ImageActionBase {
-    public init(from decoder: Decoder) throws {
+public extension ImageActionBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-            try sdkValidateRawEnum("type", self.type, ImageActionBaseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        try sdkValidateRawEnum("type", type, ImageActionBaseType.allCases.map(\.rawValue))
     }
 }
 

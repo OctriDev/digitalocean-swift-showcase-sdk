@@ -18,14 +18,15 @@ public final class ReservedIPv6ActionsNamespace: Sendable {
     /// object.
     ///
     /// To initiate an action on a reserved IPv6 send a POST request to `/v2/reserved_ipv6/$RESERVED_IPV6/actions`. In
-    /// the JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
+    /// the JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details
+    /// |------------|-------- |
     /// `assign` | Assigns a reserved IPv6 to a Droplet | `unassign` | Unassign a reserved IPv6 from a Droplet
     public func post(
         reservedIpv6: String,
         body: ReservedIPv6ActionsPostRequestBody? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ReservedIpv6Action {
-        return try await ReservedIPv6ActionsMethods.reservedIPv6ActionsPost(
+        try await ReservedIPv6ActionsMethods.reservedIPv6ActionsPost(
             config: config,
             reservedIpv6: reservedIpv6,
             body: body,

@@ -10,12 +10,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("toolbelts_list_providers")
         let actual = try await client.actionGateway.toolbeltsListProviders(
-                    name: "search-toolbelt",
-                    version: "1",
-                    page: 1,
-                    perPage: 20,
-                    search: "search"
-                )
+            name: "search-toolbelt",
+            version: "1",
+            page: 1,
+            perPage: 20,
+            search: "search"
+        )
         try example.expect(actual)
     }
 
@@ -23,13 +23,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("toolbelts_list_providers", "400")
         await example.expectError(400) {
-        try await client.actionGateway.toolbeltsListProviders(
-                    name: "search-toolbelt",
-                    version: "1",
-                    page: 1,
-                    perPage: 20,
-                    search: "search"
-                )
+            try await client.actionGateway.toolbeltsListProviders(
+                name: "search-toolbelt",
+                version: "1",
+                page: 1,
+                perPage: 20,
+                search: "search"
+            )
         }
     }
 }

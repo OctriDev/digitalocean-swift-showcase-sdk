@@ -19,9 +19,9 @@ public struct ApiGetSimulationEpisodeTrajectoryOutput: Codable, Sendable, SdkRes
     }
 }
 
-extension ApiGetSimulationEpisodeTrajectoryOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiGetSimulationEpisodeTrajectoryOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.trajectory = try container.sdkDecodeIfPresent(.trajectory)
+        trajectory = try container.sdkDecodeIfPresent(.trajectory)
     }
 }

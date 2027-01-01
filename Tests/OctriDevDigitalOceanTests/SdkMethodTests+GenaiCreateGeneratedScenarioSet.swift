@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_create_generated_scenario_set")
         let actual = try await client.agentPlatformApi.genaiCreateGeneratedScenarioSet(
-                    generatorModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    goalDescription: "Test how the agent handles refund requests",
-                    name: "billing-support-generated",
-                    numScenarios: 123
-                )
+            generatorModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+            goalDescription: "Test how the agent handles refund requests",
+            name: "billing-support-generated",
+            numScenarios: 123
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_generated_scenario_set", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiCreateGeneratedScenarioSet(
-                    generatorModelUuid: "123e4567-e89b-12d3-a456-426614174000",
-                    goalDescription: "Test how the agent handles refund requests",
-                    name: "billing-support-generated",
-                    numScenarios: 123
-                )
+            try await client.agentPlatformApi.genaiCreateGeneratedScenarioSet(
+                generatorModelUuid: "123e4567-e89b-12d3-a456-426614174000",
+                goalDescription: "Test how the agent handles refund requests",
+                name: "billing-support-generated",
+                numScenarios: 123
+            )
         }
     }
 }

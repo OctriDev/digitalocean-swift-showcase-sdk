@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To dispatch goal-driven scenario generation, send a POST request to `/v2/gen-ai/scenario_sets/generate`. The
     /// scenario set is returned in the generating state. Poll the retrieve scenario set endpoint until the set reaches
     /// a ready, failed, or cancelled status.
@@ -18,7 +18,7 @@ extension AgentPlatformApiMethods {
     ///   - goalDescription: The goal that drives scenario generation.
     ///   - name: The name of the scenario set to create.
     ///   - numScenarios: Number of scenarios to generate. Defaults to 1 if unset.
-    public static func genaiCreateGeneratedScenarioSet(
+    static func genaiCreateGeneratedScenarioSet(
         config: ClientConfig,
         generatorModelUuid: String? = nil,
         goalDescription: String? = nil,
@@ -46,7 +46,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - scenarioSetUuid: UUID of the scenario set.
-    public static func genaiGetScenarioSet(
+    static func genaiGetScenarioSet(
         config: ClientConfig,
         scenarioSetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -73,7 +73,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -88,9 +88,9 @@ struct GenaiCreateGeneratedScenarioSetRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.generatorModelUuid, forKey: SdkCodingKey("generator_model_uuid"))
-        try keyedContainer.encodeIfPresent(self.goalDescription, forKey: SdkCodingKey("goal_description"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.numScenarios, forKey: SdkCodingKey("num_scenarios"))
+        try keyedContainer.encodeIfPresent(generatorModelUuid, forKey: SdkCodingKey("generator_model_uuid"))
+        try keyedContainer.encodeIfPresent(goalDescription, forKey: SdkCodingKey("goal_description"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(numScenarios, forKey: SdkCodingKey("num_scenarios"))
     }
 }

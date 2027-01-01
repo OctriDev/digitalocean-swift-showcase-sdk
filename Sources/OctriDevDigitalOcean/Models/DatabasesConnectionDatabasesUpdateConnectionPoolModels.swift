@@ -38,12 +38,12 @@ public struct ConnectionPoolUpdate: Codable, Sendable {
     }
 }
 
-extension ConnectionPoolUpdate {
-    public init(from decoder: Decoder) throws {
+public extension ConnectionPoolUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mode = try container.sdkDecodeRequired(.mode)
-        self.size = try container.sdkDecodeRequired(.size)
-        self.db = try container.sdkDecodeRequired(.db)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        mode = try container.sdkDecodeRequired(.mode)
+        size = try container.sdkDecodeRequired(.size)
+        db = try container.sdkDecodeRequired(.db)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }

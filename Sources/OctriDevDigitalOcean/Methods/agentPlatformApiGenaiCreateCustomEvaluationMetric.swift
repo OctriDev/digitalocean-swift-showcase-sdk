@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Creates a custom LLM-as-judge metric for model evaluation. Use `metric_name`, `description`, and `config` to
     /// define the metric and the judge instructions; prompt and model response are included in the judge context. Set
     /// `requires_ground_truth` in `config` when each evaluation row must provide ground truth.
@@ -19,7 +19,7 @@ extension AgentPlatformApiMethods {
     ///   - config2: Configuration for a custom model-evaluation metric scored by an
     ///     LLM judge. Prompt and model response are always included in the judge
     ///     context.
-    public static func genaiCreateCustomEvaluationMetric(
+    static func genaiCreateCustomEvaluationMetric(
         config: ClientConfig,
         config2: ApiCustomEvaluationMetricConfig? = nil,
         description: String? = nil,
@@ -45,7 +45,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -62,7 +62,7 @@ extension AgentPlatformApiMethods {
     ///   - config2: Configuration for a custom model-evaluation metric scored by an
     ///     LLM judge. Prompt and model response are always included in the judge
     ///     context.
-    public static func genaiUpdateCustomEvaluationMetric(
+    static func genaiUpdateCustomEvaluationMetric(
         config: ClientConfig,
         metricUuid: String,
         config2: ApiCustomEvaluationMetricConfig? = nil,
@@ -91,7 +91,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -105,9 +105,9 @@ struct GenaiCreateCustomEvaluationMetricRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.metricName, forKey: SdkCodingKey("metric_name"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(metricName, forKey: SdkCodingKey("metric_name"))
     }
 }
 
@@ -119,9 +119,9 @@ struct GenaiUpdateCustomEvaluationMetricRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encodeIfPresent(self.metricName, forKey: SdkCodingKey("metric_name"))
-        try keyedContainer.encodeIfPresent(self.metricUuid2, forKey: SdkCodingKey("metric_uuid"))
+        try keyedContainer.encodeIfPresent(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(metricName, forKey: SdkCodingKey("metric_name"))
+        try keyedContainer.encodeIfPresent(metricUuid2, forKey: SdkCodingKey("metric_uuid"))
     }
 }

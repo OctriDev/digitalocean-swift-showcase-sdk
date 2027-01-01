@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("users_get")
         let actual = try await client.actionGateway.usersGet(
-                    userId: "alice"
-                )
+            userId: "alice"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("users_get", "401")
         await example.expectError(401) {
-        try await client.actionGateway.usersGet(
-                    userId: "alice"
-                )
+            try await client.actionGateway.usersGet(
+                userId: "alice"
+            )
         }
     }
 }

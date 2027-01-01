@@ -22,11 +22,11 @@ public struct AllDropletBackups: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllDropletBackups {
-    public init(from decoder: Decoder) throws {
+public extension AllDropletBackups {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.backups = try container.sdkDecodeIfPresent(.backups)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        backups = try container.sdkDecodeIfPresent(.backups)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

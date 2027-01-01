@@ -9,24 +9,24 @@ import Foundation
 
 public enum MonitoringMethods {}
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
     /// request to `/v2/monitoring/alerts`.
     ///
     /// - Parameters:
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func monitoringListAlertPolicy(
+    static func monitoringListAlertPolicy(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> MonitoringListAlertPolicyResponse {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -41,11 +41,12 @@ extension MonitoringMethods {
             decoder: .json,
             operationId: "monitoring_list_alertPolicy",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 
-    public struct MonitoringCreateAlertPolicyOptions: Codable, Sendable {
+    struct MonitoringCreateAlertPolicyOptions: Codable, Sendable {
         public var alerts: Alerts
         public var compare: AlertPolicyRequestCompare
         public var description: String
@@ -85,7 +86,7 @@ extension MonitoringMethods {
     /// policy, including its generated UUID.
     ///
     /// To create a new alert, send a POST request to `/v2/monitoring/alerts`.
-    public static func monitoringCreateAlertPolicy(
+    static func monitoringCreateAlertPolicy(
         config: ClientConfig,
         options: MonitoringCreateAlertPolicyOptions,
         requestOptions: RequestOptions? = nil
@@ -119,26 +120,26 @@ struct MonitoringCreateAlertPolicyRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.alerts, forKey: SdkCodingKey("alerts"))
-        try keyedContainer.encode(self.compare, forKey: SdkCodingKey("compare"))
-        try keyedContainer.encode(self.description, forKey: SdkCodingKey("description"))
-        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
-        try keyedContainer.encode(self.entities, forKey: SdkCodingKey("entities"))
-        try keyedContainer.encode(self.tags, forKey: SdkCodingKey("tags"))
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.value, forKey: SdkCodingKey("value"))
-        try keyedContainer.encode(self.window, forKey: SdkCodingKey("window"))
+        try keyedContainer.encode(alerts, forKey: SdkCodingKey("alerts"))
+        try keyedContainer.encode(compare, forKey: SdkCodingKey("compare"))
+        try keyedContainer.encode(description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encode(entities, forKey: SdkCodingKey("entities"))
+        try keyedContainer.encode(tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encode(window, forKey: SdkCodingKey("window"))
     }
 
     init(options: MonitoringMethods.MonitoringCreateAlertPolicyOptions) {
-        self.alerts = options.alerts
-        self.compare = options.compare
-        self.description = options.description
-        self.enabled = options.enabled
-        self.entities = options.entities
-        self.tags = options.tags
-        self.type = options.type
-        self.value = options.value
-        self.window = options.window
+        alerts = options.alerts
+        compare = options.compare
+        description = options.description
+        enabled = options.enabled
+        entities = options.entities
+        tags = options.tags
+        type = options.type
+        value = options.value
+        window = options.window
     }
 }

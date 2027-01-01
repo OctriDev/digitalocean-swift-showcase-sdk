@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FloatingIpsMethods {
+public extension FloatingIpsMethods {
     /// To delete a floating IP and remove it from your account, send a DELETE request to
     /// `/v2/floating_ips/$FLOATING_IP_ADDR`. A successful request will receive a 204 status code with no body in
     /// response. This indicates that the request was processed successfully.
     ///
     /// - Parameters:
     ///   - floatingIp: A floating IP address.
-    public static func floatingIpsDelete(
+    static func floatingIpsDelete(
         config: ClientConfig,
         floatingIp: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension FloatingIpsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

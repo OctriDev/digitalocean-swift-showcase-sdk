@@ -16,9 +16,9 @@ public struct AccessKeyUpdate: Codable, Sendable, SdkResource {
     }
 }
 
-extension AccessKeyUpdate {
-    public init(from decoder: Decoder) throws {
+public extension AccessKeyUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.accessKey = try container.sdkDecodeIfPresent(.accessKey)
+        accessKey = try container.sdkDecodeIfPresent(.accessKey)
     }
 }

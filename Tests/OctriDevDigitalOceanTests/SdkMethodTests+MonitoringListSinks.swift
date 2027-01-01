@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_list_sinks")
         let actual = try await client.monitoring.listSinks(
-                    resourceId: example.argument("resourceId")
-                )
+            resourceId: example.argument("resourceId")
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_list_sinks", "401")
         await example.expectError(401) {
-        try await client.monitoring.listSinks(
-                    resourceId: example.argument("resourceId")
-                )
+            try await client.monitoring.listSinks(
+                resourceId: example.argument("resourceId")
+            )
         }
     }
 }

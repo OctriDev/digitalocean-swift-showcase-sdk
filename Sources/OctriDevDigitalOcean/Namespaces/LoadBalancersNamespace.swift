@@ -26,7 +26,7 @@ public final class LoadBalancersNamespace: Sendable {
         body: LoadBalancerCreateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> LoadBalancerCreateResponse {
-        return try await LoadBalancersMethods.loadBalancersCreate(
+        try await LoadBalancersMethods.loadBalancersCreate(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -39,7 +39,7 @@ public final class LoadBalancersNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllLoadBalancers {
-        return try await LoadBalancersMethods.loadBalancersList(
+        try await LoadBalancersMethods.loadBalancersList(
             config: config,
             perPage: perPage,
             page: page,
@@ -50,7 +50,7 @@ public final class LoadBalancersNamespace: Sendable {
     /// To show information about a load balancer instance, send a GET request to
     /// `/v2/load_balancers/$LOAD_BALANCER_ID`.
     public func get(lbId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingLoadBalancer {
-        return try await LoadBalancersMethods.loadBalancersGet(
+        try await LoadBalancersMethods.loadBalancersGet(
             config: config,
             lbId: lbId,
             requestOptions: requestOptions
@@ -70,7 +70,7 @@ public final class LoadBalancersNamespace: Sendable {
         body: LoadBalancerUpdateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdatedLoadBalancer {
-        return try await LoadBalancersMethods.loadBalancersUpdate(
+        try await LoadBalancersMethods.loadBalancersUpdate(
             config: config,
             lbId: lbId,
             body: body,
@@ -83,7 +83,7 @@ public final class LoadBalancersNamespace: Sendable {
     /// 204 status code with no body in response. This indicates that the request was processed successfully.
     @discardableResult
     public func delete(lbId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersDelete(
+        try await LoadBalancersMethods.loadBalancersDelete(
             config: config,
             lbId: lbId,
             requestOptions: requestOptions
@@ -95,7 +95,7 @@ public final class LoadBalancersNamespace: Sendable {
     /// in response. This indicates that the request was processed successfully.
     @discardableResult
     public func deleteCache(lbId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersDeleteCache(
+        try await LoadBalancersMethods.loadBalancersDeleteCache(
             config: config,
             lbId: lbId,
             requestOptions: requestOptions
@@ -114,7 +114,7 @@ public final class LoadBalancersNamespace: Sendable {
         dropletIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersAddDroplets(
+        try await LoadBalancersMethods.loadBalancersAddDroplets(
             config: config,
             lbId: lbId,
             dropletIds: dropletIds,
@@ -133,7 +133,7 @@ public final class LoadBalancersNamespace: Sendable {
         dropletIds: [Int],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersRemoveDroplets(
+        try await LoadBalancersMethods.loadBalancersRemoveDroplets(
             config: config,
             lbId: lbId,
             dropletIds: dropletIds,
@@ -142,7 +142,7 @@ public final class LoadBalancersNamespace: Sendable {
     }
 }
 
-extension LoadBalancersNamespace {
+public extension LoadBalancersNamespace {
     /// Adds one or more forwarding rules to a load balancer. Provide at least one rule in `forwarding_rules`, with the
     /// required entry and target protocols and ports. A 204 response confirms the rules were added and returns no body.
     ///
@@ -152,12 +152,12 @@ extension LoadBalancersNamespace {
     /// the response code will indicate success. Specifically, the response code will be a 204, which means that the
     /// action was successful with no returned body data.
     @discardableResult
-    public func addForwardingRules(
+    func addForwardingRules(
         lbId: String,
         forwardingRules: [ForwardingRule],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersAddForwardingRules(
+        try await LoadBalancersMethods.loadBalancersAddForwardingRules(
             config: config,
             lbId: lbId,
             forwardingRules: forwardingRules,
@@ -175,12 +175,12 @@ extension LoadBalancersNamespace {
     /// the response code will indicate success. Specifically, the response code will be a 204, which means that the
     /// action was successful with no returned body data.
     @discardableResult
-    public func removeForwardingRules(
+    func removeForwardingRules(
         lbId: String,
         forwardingRules: [ForwardingRule],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await LoadBalancersMethods.loadBalancersRemoveForwardingRules(
+        try await LoadBalancersMethods.loadBalancersRemoveForwardingRules(
             config: config,
             lbId: lbId,
             forwardingRules: forwardingRules,

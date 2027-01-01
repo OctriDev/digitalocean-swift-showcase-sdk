@@ -7,10 +7,10 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
+public extension ServerlessInferenceMethods {
     /// Lists the currently available models, and provides basic information about each one such as the owner and
     /// availability.
-    public static func inferenceListModels(
+    static func inferenceListModels(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListModelsResponse {

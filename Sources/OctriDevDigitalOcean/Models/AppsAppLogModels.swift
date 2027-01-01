@@ -35,21 +35,25 @@ public struct AppLogDestinationDefinition: Codable, Sendable {
         self.datadog = datadog
         self.logtail = logtail
         self.openSearch = openSearch
-            try validateLength("name", self.name, min: 2, max: 42)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9()\[\]'"][-A-Za-z0-9_. \/()\[\]]{0,40}[A-Za-z0-9()\[\]'"]$"#)
+        try validateLength("name", self.name, min: 2, max: 42)
+        try sdkValidatePattern(
+            "name",
+            self.name,
+            #"^[A-Za-z0-9()\[\]'"][-A-Za-z0-9_. \/()\[\]]{0,40}[A-Za-z0-9()\[\]'"]$"#
+        )
     }
 }
 
-extension AppLogDestinationDefinition {
-    public init(from decoder: Decoder) throws {
+public extension AppLogDestinationDefinition {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.papertrail = try container.sdkDecodeIfPresent(.papertrail)
-        self.datadog = try container.sdkDecodeIfPresent(.datadog)
-        self.logtail = try container.sdkDecodeIfPresent(.logtail)
-        self.openSearch = try container.sdkDecodeIfPresent(.openSearch)
-            try validateLength("name", self.name, min: 2, max: 42)
-            try sdkValidatePattern("name", self.name, #"^[A-Za-z0-9()\[\]'"][-A-Za-z0-9_. \/()\[\]]{0,40}[A-Za-z0-9()\[\]'"]$"#)
+        name = try container.sdkDecodeRequired(.name)
+        papertrail = try container.sdkDecodeIfPresent(.papertrail)
+        datadog = try container.sdkDecodeIfPresent(.datadog)
+        logtail = try container.sdkDecodeIfPresent(.logtail)
+        openSearch = try container.sdkDecodeIfPresent(.openSearch)
+        try validateLength("name", name, min: 2, max: 42)
+        try sdkValidatePattern("name", name, #"^[A-Za-z0-9()\[\]'"][-A-Za-z0-9_. \/()\[\]]{0,40}[A-Za-z0-9()\[\]'"]$"#)
     }
 }
 
@@ -73,11 +77,11 @@ public struct AppLogDestinationDatadogSpec: Codable, Sendable {
     }
 }
 
-extension AppLogDestinationDatadogSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppLogDestinationDatadogSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.apiKey = try container.sdkDecodeRequired(.apiKey)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        apiKey = try container.sdkDecodeRequired(.apiKey)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
     }
 }
 
@@ -117,13 +121,13 @@ public struct AppLogDestinationOpenSearchSpec: Codable, Sendable {
     }
 }
 
-extension AppLogDestinationOpenSearchSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppLogDestinationOpenSearchSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeIfPresent(.endpoint)
-        self.basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
-        self.indexName = try container.sdkDecodeIfPresent(.indexName)
-        self.clusterName = try container.sdkDecodeIfPresent(.clusterName)
+        endpoint = try container.sdkDecodeIfPresent(.endpoint)
+        basicAuth = try container.sdkDecodeIfPresent(.basicAuth)
+        indexName = try container.sdkDecodeIfPresent(.indexName)
+        clusterName = try container.sdkDecodeIfPresent(.clusterName)
     }
 }
 
@@ -142,10 +146,10 @@ public struct AppLogDestinationLogtailSpec: Codable, Sendable {
     }
 }
 
-extension AppLogDestinationLogtailSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppLogDestinationLogtailSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }
 
@@ -171,11 +175,11 @@ public struct AppLogDestinationOpenSearchSpecBasicAuth: Codable, Sendable {
     }
 }
 
-extension AppLogDestinationOpenSearchSpecBasicAuth {
-    public init(from decoder: Decoder) throws {
+public extension AppLogDestinationOpenSearchSpecBasicAuth {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
+        user = try container.sdkDecodeIfPresent(.user)
+        password = try container.sdkDecodeIfPresent(.password)
     }
 }
 
@@ -194,9 +198,9 @@ public struct AppLogDestinationPapertrailSpec: Codable, Sendable {
     }
 }
 
-extension AppLogDestinationPapertrailSpec {
-    public init(from decoder: Decoder) throws {
+public extension AppLogDestinationPapertrailSpec {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endpoint = try container.sdkDecodeRequired(.endpoint)
+        endpoint = try container.sdkDecodeRequired(.endpoint)
     }
 }

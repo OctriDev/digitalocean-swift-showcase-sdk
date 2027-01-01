@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_get_metrics_bandwidth_daily")
         let actual = try await client.apps.getMetricsBandwidthDaily(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    date: example.argument("date")
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+            date: example.argument("date")
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_get_metrics_bandwidth_daily", "401")
         await example.expectError(401) {
-        try await client.apps.getMetricsBandwidthDaily(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
-                    date: example.argument("date")
-                )
+            try await client.apps.getMetricsBandwidthDaily(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf",
+                date: example.argument("date")
+            )
         }
     }
 }

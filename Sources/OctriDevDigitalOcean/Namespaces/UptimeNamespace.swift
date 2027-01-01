@@ -19,7 +19,7 @@ public final class UptimeNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllChecks {
-        return try await UptimeMethods.uptimeListChecks(
+        try await UptimeMethods.uptimeListChecks(
             config: config,
             perPage: perPage,
             page: page,
@@ -37,7 +37,7 @@ public final class UptimeNamespace: Sendable {
         enabled: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingCheck {
-        return try await UptimeMethods.uptimeCreateCheck(
+        try await UptimeMethods.uptimeCreateCheck(
             config: config,
             name: name,
             type: type,
@@ -50,7 +50,7 @@ public final class UptimeNamespace: Sendable {
 
     /// To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
     public func getCheck(checkId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingCheck {
-        return try await UptimeMethods.uptimeGetCheck(config: config, checkId: checkId, requestOptions: requestOptions)
+        try await UptimeMethods.uptimeGetCheck(config: config, checkId: checkId, requestOptions: requestOptions)
     }
 
     /// To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
@@ -63,7 +63,7 @@ public final class UptimeNamespace: Sendable {
         enabled: Bool? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingCheck {
-        return try await UptimeMethods.uptimeUpdateCheck(
+        try await UptimeMethods.uptimeUpdateCheck(
             config: config,
             checkId: checkId,
             name: name,
@@ -80,7 +80,7 @@ public final class UptimeNamespace: Sendable {
     /// with the check.
     @discardableResult
     public func deleteCheck(checkId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await UptimeMethods.uptimeDeleteCheck(
+        try await UptimeMethods.uptimeDeleteCheck(
             config: config,
             checkId: checkId,
             requestOptions: requestOptions
@@ -92,7 +92,7 @@ public final class UptimeNamespace: Sendable {
         checkId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingCheckState {
-        return try await UptimeMethods.uptimeGetCheckState(
+        try await UptimeMethods.uptimeGetCheckState(
             config: config,
             checkId: checkId,
             requestOptions: requestOptions
@@ -106,7 +106,7 @@ public final class UptimeNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllAlerts {
-        return try await UptimeMethods.uptimeListAlerts(
+        try await UptimeMethods.uptimeListAlerts(
             config: config,
             checkId: checkId,
             perPage: perPage,
@@ -127,7 +127,7 @@ public final class UptimeNamespace: Sendable {
         comparison: UptimeCreateAlertRequestBodyComparison? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingAlert {
-        return try await UptimeMethods.uptimeCreateAlert(
+        try await UptimeMethods.uptimeCreateAlert(
             config: config,
             checkId: checkId,
             name: name,
@@ -141,15 +141,15 @@ public final class UptimeNamespace: Sendable {
     }
 }
 
-extension UptimeNamespace {
+public extension UptimeNamespace {
     /// To show information about an existing alert, send a GET request to
     /// `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
-    public func getAlert(
+    func getAlert(
         checkId: String,
         alertId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingAlert {
-        return try await UptimeMethods.uptimeGetAlert(
+        try await UptimeMethods.uptimeGetAlert(
             config: config,
             checkId: checkId,
             alertId: alertId,
@@ -158,11 +158,11 @@ extension UptimeNamespace {
     }
 
     /// To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
-    public func updateAlert(
+    func updateAlert(
         options: UptimeMethods.UptimeUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExistingAlert {
-        return try await UptimeMethods.uptimeUpdateAlert(
+        try await UptimeMethods.uptimeUpdateAlert(
             config: config,
             options: options,
             requestOptions: requestOptions
@@ -172,12 +172,12 @@ extension UptimeNamespace {
     /// To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status
     /// code with no body will be returned in response to a successful request.
     @discardableResult
-    public func deleteAlert(
+    func deleteAlert(
         checkId: String,
         alertId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await UptimeMethods.uptimeDeleteAlert(
+        try await UptimeMethods.uptimeDeleteAlert(
             config: config,
             checkId: checkId,
             alertId: alertId,

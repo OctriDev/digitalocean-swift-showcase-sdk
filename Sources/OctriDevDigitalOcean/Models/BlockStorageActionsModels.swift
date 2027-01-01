@@ -74,22 +74,22 @@ public struct VolumeAction: Codable, Sendable {
     }
 }
 
-extension VolumeAction {
-    public init(from decoder: Decoder) throws {
+public extension VolumeAction {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
-        if let value = self.startedAt {
+        type = try container.sdkDecodeIfPresent(.type)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        id = try container.sdkDecodeIfPresent(.id)
+        status = try container.sdkDecodeIfPresent(.status)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        region = try container.sdkDecodeIfPresent(.region)
+        regionSlug = try container.sdkDecodeIfPresent(.regionSlug)
+        if let value = startedAt {
             try sdkValidateDateTime("started_at", sdkWireString(value))
         }
-        if let value = self.completedAt {
+        if let value = completedAt {
             try sdkValidateDateTime("completed_at", sdkWireString(value))
         }
     }
@@ -136,23 +136,23 @@ public struct VolumeActionPostAttach: Codable, Sendable {
         self.region = region
         self.tags = tags
         self.clear = clear
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
     }
 }
 
-extension VolumeActionPostAttach {
-    public init(from decoder: Decoder) throws {
+public extension VolumeActionPostAttach {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        dropletId = try container.sdkDecodeRequired(.dropletId)
+        region = try container.sdkDecodeIfPresent(.region)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        try sdkValidateRawEnum("type", type, VolumeActionPostBaseType.allCases.map(\.rawValue))
     }
 }
 
-extension VolumeActionPostAttach {
-    public func encode(to encoder: Encoder) throws {
+public extension VolumeActionPostAttach {
+    func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(type, forKey: .type)
         try container.encode(dropletId, forKey: .dropletId)
@@ -182,35 +182,35 @@ public struct VolumeActionPostResize: Codable, Sendable {
         self.type = type
         self.sizeGigabytes = sizeGigabytes
         self.region = region
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
-            try validateRange(
-                "size_gigabytes",
-                Double(self.sizeGigabytes),
-                min: nil,
-                max: 16384,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        try validateRange(
+            "size_gigabytes",
+            Double(self.sizeGigabytes),
+            min: nil,
+            max: 16384,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
-extension VolumeActionPostResize {
-    public init(from decoder: Decoder) throws {
+public extension VolumeActionPostResize {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
-        self.region = try container.sdkDecodeIfPresent(.region)
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
-            try validateRange(
-                "size_gigabytes",
-                Double(self.sizeGigabytes),
-                min: nil,
-                max: 16384,
-                exclusiveMin: nil,
-                exclusiveMax: nil,
-                multipleOf: nil
-            )
+        type = try container.sdkDecodeRequired(.type)
+        sizeGigabytes = try container.sdkDecodeRequired(.sizeGigabytes)
+        region = try container.sdkDecodeIfPresent(.region)
+        try sdkValidateRawEnum("type", type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        try validateRange(
+            "size_gigabytes",
+            Double(sizeGigabytes),
+            min: nil,
+            max: 16384,
+            exclusiveMin: nil,
+            exclusiveMax: nil,
+            multipleOf: nil
+        )
     }
 }
 
@@ -227,10 +227,10 @@ public struct VolumeActionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension VolumeActionResponse {
-    public init(from decoder: Decoder) throws {
+public extension VolumeActionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.action = try container.sdkDecodeIfPresent(.action)
+        action = try container.sdkDecodeIfPresent(.action)
     }
 }
 
@@ -253,12 +253,12 @@ public struct VolumeActions: Codable, Sendable, SdkResource {
     }
 }
 
-extension VolumeActions {
-    public init(from decoder: Decoder) throws {
+public extension VolumeActions {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.actions = try container.sdkDecodeIfPresent(.actions)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        actions = try container.sdkDecodeIfPresent(.actions)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -283,17 +283,17 @@ public struct VolumeActionPostDetach: Codable, Sendable {
         self.type = type
         self.dropletId = dropletId
         self.region = region
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
     }
 }
 
-extension VolumeActionPostDetach {
-    public init(from decoder: Decoder) throws {
+public extension VolumeActionPostDetach {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.dropletId = try container.sdkDecodeRequired(.dropletId)
-        self.region = try container.sdkDecodeIfPresent(.region)
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        dropletId = try container.sdkDecodeRequired(.dropletId)
+        region = try container.sdkDecodeIfPresent(.region)
+        try sdkValidateRawEnum("type", type, VolumeActionPostBaseType.allCases.map(\.rawValue))
     }
 }
 
@@ -313,16 +313,16 @@ public struct VolumeActionPostBase: Codable, Sendable {
     public init(type: VolumeActionPostBaseType, region: RegionSlug? = nil) throws {
         self.type = type
         self.region = region
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
     }
 }
 
-extension VolumeActionPostBase {
-    public init(from decoder: Decoder) throws {
+public extension VolumeActionPostBase {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.region = try container.sdkDecodeIfPresent(.region)
-            try sdkValidateRawEnum("type", self.type, VolumeActionPostBaseType.allCases.map(\.rawValue))
+        type = try container.sdkDecodeRequired(.type)
+        region = try container.sdkDecodeIfPresent(.region)
+        try sdkValidateRawEnum("type", type, VolumeActionPostBaseType.allCases.map(\.rawValue))
     }
 }
 

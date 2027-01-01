@@ -45,25 +45,25 @@ public struct OutputViewCreate: Codable, Sendable {
         self.tool = tool
         self.toolId = toolId
         self.description = description
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9_-]{0,63}$"#)
-            try validateItems("fields", self.fields, min: 1, max: 64)
+        try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9_-]{0,63}$"#)
+        try validateItems("fields", self.fields, min: 1, max: 64)
         if let value = self.description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
 }
 
-extension OutputViewCreate {
-    public init(from decoder: Decoder) throws {
+public extension OutputViewCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.fields = try container.sdkDecodeRequired(.fields)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.toolId = try container.sdkDecodeIfPresent(.toolId)
-        self.description = try container.sdkDecodeIfPresent(.description)
-            try sdkValidatePattern("name", self.name, #"^[a-z][a-z0-9_-]{0,63}$"#)
-            try validateItems("fields", self.fields, min: 1, max: 64)
-        if let value = self.description {
+        name = try container.sdkDecodeRequired(.name)
+        fields = try container.sdkDecodeRequired(.fields)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        toolId = try container.sdkDecodeIfPresent(.toolId)
+        description = try container.sdkDecodeIfPresent(.description)
+        try sdkValidatePattern("name", name, #"^[a-z][a-z0-9_-]{0,63}$"#)
+        try validateItems("fields", fields, min: 1, max: 64)
+        if let value = description {
             try validateLength("description", value, min: nil, max: 512)
         }
     }
@@ -102,19 +102,19 @@ public struct OutputViewAudit: Codable, Sendable {
     }
 }
 
-extension OutputViewAudit {
-    public init(from decoder: Decoder) throws {
+public extension OutputViewAudit {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
-        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
-        if let value = self.createdAt {
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        if let value = createdAt {
             try sdkValidateDateTime("createdAt", sdkWireString(value))
         }
-        if let value = self.updatedAt {
+        if let value = updatedAt {
             try sdkValidateDateTime("updatedAt", sdkWireString(value))
         }
-        if let value = self.deletedAt {
+        if let value = deletedAt {
             try sdkValidateDateTime("deletedAt", sdkWireString(value))
         }
     }
@@ -135,10 +135,10 @@ public struct OutputViewResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension OutputViewResponse {
-    public init(from decoder: Decoder) throws {
+public extension OutputViewResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.view = try container.sdkDecodeIfPresent(.view)
+        view = try container.sdkDecodeIfPresent(.view)
     }
 }
 
@@ -183,14 +183,14 @@ public struct OutputViewPreview: Codable, Sendable {
     }
 }
 
-extension OutputViewPreview {
-    public init(from decoder: Decoder) throws {
+public extension OutputViewPreview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.fields = try container.sdkDecodeRequired(.fields)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.toolId = try container.sdkDecodeIfPresent(.toolId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
+        fields = try container.sdkDecodeRequired(.fields)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        toolId = try container.sdkDecodeIfPresent(.toolId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
     }
 }
 
@@ -275,21 +275,21 @@ public struct OutputView: Codable, Sendable {
     }
 }
 
-extension OutputView {
-    public init(from decoder: Decoder) throws {
+public extension OutputView {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.viewId = try container.sdkDecodeIfPresent(.viewId)
-        self.toolId = try container.sdkDecodeIfPresent(.toolId)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.teamId = try container.sdkDecodeIfPresent(.teamId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.kind = try container.sdkDecodeIfPresent(.kind)
-        self.fields = try container.sdkDecodeIfPresent(.fields)
-        self.outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
-        self.audit = try container.sdkDecodeIfPresent(.audit)
-        if let value = self.name {
+        viewId = try container.sdkDecodeIfPresent(.viewId)
+        toolId = try container.sdkDecodeIfPresent(.toolId)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        version = try container.sdkDecodeIfPresent(.version)
+        teamId = try container.sdkDecodeIfPresent(.teamId)
+        name = try container.sdkDecodeIfPresent(.name)
+        description = try container.sdkDecodeIfPresent(.description)
+        kind = try container.sdkDecodeIfPresent(.kind)
+        fields = try container.sdkDecodeIfPresent(.fields)
+        outputSchema = try container.sdkDecodeIfPresent(.outputSchema)
+        audit = try container.sdkDecodeIfPresent(.audit)
+        if let value = name {
             try sdkValidatePattern("name", value, #"^[a-z][a-z0-9_-]{0,63}$"#)
         }
     }

@@ -9,7 +9,6 @@ public indirect enum SnapshotsGetSnapshotId: Sendable {
 }
 
 extension SnapshotsGetSnapshotId: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Int.self) {
@@ -68,12 +67,12 @@ public struct SnapshotsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension SnapshotsResponse {
-    public init(from decoder: Decoder) throws {
+public extension SnapshotsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.snapshots = try container.sdkDecodeIfPresent(.snapshots)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        snapshots = try container.sdkDecodeIfPresent(.snapshots)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -90,10 +89,10 @@ public struct SnapshotsExisting: Codable, Sendable, SdkResource {
     }
 }
 
-extension SnapshotsExisting {
-    public init(from decoder: Decoder) throws {
+public extension SnapshotsExisting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeIfPresent(.snapshot)
+        snapshot = try container.sdkDecodeIfPresent(.snapshot)
     }
 }
 

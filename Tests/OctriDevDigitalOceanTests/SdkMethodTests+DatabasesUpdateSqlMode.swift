@@ -10,19 +10,19 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("databases_update_sql_mode")
         _ = try await client.databases.updateSqlMode(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    sqlMode: example.argument("sqlMode")
-                )
+            databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+            sqlMode: example.argument("sqlMode")
+        )
     }
 
     func testDatabasesUpdateSqlMode401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("databases_update_sql_mode", "401")
         await example.expectError(401) {
-        try await client.databases.updateSqlMode(
-                    databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
-                    sqlMode: example.argument("sqlMode")
-                )
+            try await client.databases.updateSqlMode(
+                databaseClusterUuid: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30",
+                sqlMode: example.argument("sqlMode")
+            )
         }
     }
 }

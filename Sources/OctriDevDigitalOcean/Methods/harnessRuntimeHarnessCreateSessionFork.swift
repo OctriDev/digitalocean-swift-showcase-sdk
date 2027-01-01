@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Each child boots a fresh sandbox from the checkpoint's machine-state capture and is drivable exactly like any
     /// other session (input, HITL), with parent_session_id and fork_id set for lineage. When from_checkpoint_id is
     /// omitted, an implicit checkpoint of the session "now" is captured first and the children fork from that.
@@ -20,14 +20,14 @@ extension HarnessRuntimeMethods {
     ///     from that.
     ///   - count: Number of child sessions to create, 1-4. Defaults to 1 when
     ///     omitted; a value outside 1-4 is rejected with 400.
-    public static func harnessCreateSessionFork(
+    static func harnessCreateSessionFork(
         config: ClientConfig,
         sessionId: String,
         fromCheckpointId: String? = nil,
         count: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ForkSessionResponse {
-        if let count = count {
+        if let count {
             try validateRange("count", Double(count), min: 1, max: 4)
         }
 
@@ -51,7 +51,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -64,7 +64,7 @@ struct HarnessCreateSessionForkRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.fromCheckpointId, forKey: SdkCodingKey("from_checkpoint_id"))
-        try keyedContainer.encodeIfPresent(self.count, forKey: SdkCodingKey("count"))
+        try keyedContainer.encodeIfPresent(fromCheckpointId, forKey: SdkCodingKey("from_checkpoint_id"))
+        try keyedContainer.encodeIfPresent(count, forKey: SdkCodingKey("count"))
     }
 }

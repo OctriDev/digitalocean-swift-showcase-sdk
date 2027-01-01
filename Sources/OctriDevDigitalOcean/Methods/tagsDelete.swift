@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension TagsMethods {
+public extension TagsMethods {
     /// A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
     /// resources that have previously been tagged by the Tag
     ///
     /// - Parameters:
     ///   - tagId: The name of the tag. Tags may contain letters, numbers, colons,
     ///     dashes, and underscores. There is a limit of 255 characters per tag.
-    public static func tagsDelete(
+    static func tagsDelete(
         config: ClientConfig,
         tagId: String,
         requestOptions: RequestOptions? = nil
@@ -34,7 +34,7 @@ extension TagsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

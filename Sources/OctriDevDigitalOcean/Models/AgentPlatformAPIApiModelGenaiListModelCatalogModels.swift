@@ -118,28 +118,28 @@ public struct ApiModelCatalogEntry: Codable, Sendable {
     }
 }
 
-extension ApiModelCatalogEntry {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelCatalogEntry {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availability = try container.sdkDecodeIfPresent(.availability)
-        self.badges = try container.sdkDecodeIfPresent(.badges)
-        self.benchmarkScore = try container.sdkDecodeIfPresent(.benchmarkScore)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.huggingFaceId = try container.sdkDecodeIfPresent(.huggingFaceId)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.modelId = try container.sdkDecodeIfPresent(.modelId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.parameterCount = try container.sdkDecodeIfPresent(.parameterCount)
-        self.pricing = try container.sdkDecodeIfPresent(.pricing)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.scaledPricingEnabled = try container.sdkDecodeIfPresent(.scaledPricingEnabled)
-        self.shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        if let value = self.createdAt {
+        availability = try container.sdkDecodeIfPresent(.availability)
+        badges = try container.sdkDecodeIfPresent(.badges)
+        benchmarkScore = try container.sdkDecodeIfPresent(.benchmarkScore)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        huggingFaceId = try container.sdkDecodeIfPresent(.huggingFaceId)
+        id = try container.sdkDecodeIfPresent(.id)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        modelId = try container.sdkDecodeIfPresent(.modelId)
+        name = try container.sdkDecodeIfPresent(.name)
+        parameterCount = try container.sdkDecodeIfPresent(.parameterCount)
+        pricing = try container.sdkDecodeIfPresent(.pricing)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        scaledPricingEnabled = try container.sdkDecodeIfPresent(.scaledPricingEnabled)
+        shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
+        type = try container.sdkDecodeIfPresent(.type)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }

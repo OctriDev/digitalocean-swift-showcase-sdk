@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("apps_revert_rollback")
         let actual = try await client.apps.revertRollback(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
-                )
+            appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("apps_revert_rollback", "401")
         await example.expectError(401) {
-        try await client.apps.revertRollback(
-                    appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
-                )
+            try await client.apps.revertRollback(
+                appId: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
+            )
         }
     }
 }

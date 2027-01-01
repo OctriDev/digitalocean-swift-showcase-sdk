@@ -82,21 +82,21 @@ public struct ApiMetricResultSummary: Codable, Sendable {
     }
 }
 
-extension ApiMetricResultSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiMetricResultSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avgAtKPercent = try container.sdkDecodeIfPresent(.avgAtKPercent)
-        self.consAtKPercent = try container.sdkDecodeIfPresent(.consAtKPercent)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.failCount = try container.sdkDecodeIfPresent(.failCount)
-        self.failPercent = try container.sdkDecodeIfPresent(.failPercent)
-        self.metricName = try container.sdkDecodeIfPresent(.metricName)
-        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
-        self.passAtKPercent = try container.sdkDecodeIfPresent(.passAtKPercent)
-        self.passCount = try container.sdkDecodeIfPresent(.passCount)
-        self.passPercent = try container.sdkDecodeIfPresent(.passPercent)
-        self.skipPercent = try container.sdkDecodeIfPresent(.skipPercent)
-        self.skippedCount = try container.sdkDecodeIfPresent(.skippedCount)
+        avgAtKPercent = try container.sdkDecodeIfPresent(.avgAtKPercent)
+        consAtKPercent = try container.sdkDecodeIfPresent(.consAtKPercent)
+        description = try container.sdkDecodeIfPresent(.description)
+        failCount = try container.sdkDecodeIfPresent(.failCount)
+        failPercent = try container.sdkDecodeIfPresent(.failPercent)
+        metricName = try container.sdkDecodeIfPresent(.metricName)
+        metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
+        passAtKPercent = try container.sdkDecodeIfPresent(.passAtKPercent)
+        passCount = try container.sdkDecodeIfPresent(.passCount)
+        passPercent = try container.sdkDecodeIfPresent(.passPercent)
+        skipPercent = try container.sdkDecodeIfPresent(.skipPercent)
+        skippedCount = try container.sdkDecodeIfPresent(.skippedCount)
     }
 }
 
@@ -165,17 +165,17 @@ public struct ApiEpochResultSummary: Codable, Sendable {
     }
 }
 
-extension ApiEpochResultSummary {
-    public init(from decoder: Decoder) throws {
+public extension ApiEpochResultSummary {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avgAtKPercent = try container.sdkDecodeIfPresent(.avgAtKPercent)
-        self.consAtKPercent = try container.sdkDecodeIfPresent(.consAtKPercent)
-        self.epochs = try container.sdkDecodeIfPresent(.epochs)
-        self.passAtKPercent = try container.sdkDecodeIfPresent(.passAtKPercent)
-        self.perEpoch = try container.sdkDecodeIfPresent(.perEpoch)
-        self.rowsExcluded = try container.sdkDecodeIfPresent(.rowsExcluded)
-        self.rowsScored = try container.sdkDecodeIfPresent(.rowsScored)
-        self.scoreStddevPercent = try container.sdkDecodeIfPresent(.scoreStddevPercent)
+        avgAtKPercent = try container.sdkDecodeIfPresent(.avgAtKPercent)
+        consAtKPercent = try container.sdkDecodeIfPresent(.consAtKPercent)
+        epochs = try container.sdkDecodeIfPresent(.epochs)
+        passAtKPercent = try container.sdkDecodeIfPresent(.passAtKPercent)
+        perEpoch = try container.sdkDecodeIfPresent(.perEpoch)
+        rowsExcluded = try container.sdkDecodeIfPresent(.rowsExcluded)
+        rowsScored = try container.sdkDecodeIfPresent(.rowsScored)
+        scoreStddevPercent = try container.sdkDecodeIfPresent(.scoreStddevPercent)
     }
 }
 
@@ -226,15 +226,15 @@ public struct ApiLatencyMetrics: Codable, Sendable {
     }
 }
 
-extension ApiLatencyMetrics {
-    public init(from decoder: Decoder) throws {
+public extension ApiLatencyMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.avgE2eLatencyMs = try container.sdkDecodeIfPresent(.avgE2eLatencyMs)
-        self.maxE2eLatencyMs = try container.sdkDecodeIfPresent(.maxE2eLatencyMs)
-        self.minE2eLatencyMs = try container.sdkDecodeIfPresent(.minE2eLatencyMs)
-        self.p50LatencyMs = try container.sdkDecodeIfPresent(.p50LatencyMs)
-        self.p90LatencyMs = try container.sdkDecodeIfPresent(.p90LatencyMs)
-        self.p95LatencyMs = try container.sdkDecodeIfPresent(.p95LatencyMs)
+        avgE2eLatencyMs = try container.sdkDecodeIfPresent(.avgE2eLatencyMs)
+        maxE2eLatencyMs = try container.sdkDecodeIfPresent(.maxE2eLatencyMs)
+        minE2eLatencyMs = try container.sdkDecodeIfPresent(.minE2eLatencyMs)
+        p50LatencyMs = try container.sdkDecodeIfPresent(.p50LatencyMs)
+        p90LatencyMs = try container.sdkDecodeIfPresent(.p90LatencyMs)
+        p95LatencyMs = try container.sdkDecodeIfPresent(.p95LatencyMs)
     }
 }
 
@@ -255,10 +255,10 @@ public struct ApiPerformanceMetrics: Codable, Sendable {
     }
 }
 
-extension ApiPerformanceMetrics {
-    public init(from decoder: Decoder) throws {
+public extension ApiPerformanceMetrics {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.candidateLatency = try container.sdkDecodeIfPresent(.candidateLatency)
-        self.tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
+        candidateLatency = try container.sdkDecodeIfPresent(.candidateLatency)
+        tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
     }
 }

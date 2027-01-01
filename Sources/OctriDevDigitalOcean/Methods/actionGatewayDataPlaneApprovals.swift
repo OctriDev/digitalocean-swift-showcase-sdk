@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayDataPlaneMethods {
+public extension ActionGatewayDataPlaneMethods {
     /// Approves or denies a tool call that is waiting for approval. A tool result returns `_meta.status` set to
     /// `requires_approval` when the session policy sets `ask` for the call, and its `_meta.decide` gives this request's
     /// path. Send the decision with the session owner's token. Approval is a separate control request, not a tool, so
@@ -22,7 +22,7 @@ extension ActionGatewayDataPlaneMethods {
     ///   - approvalId: The `approval_id` from a tool result whose `_meta.status` is
     ///     `requires_approval`.
     ///   - decision: Whether to let the pending call run.
-    public static func gatewaySessionApprovalsUpdate(
+    static func gatewaySessionApprovalsUpdate(
         config: ClientConfig,
         sessionId: String,
         approvalId: String,
@@ -41,7 +41,7 @@ extension ActionGatewayDataPlaneMethods {
                 "/approvals/session/",
                 sdkPathParameter("session_id", sessionId),
                 "/",
-                sdkPathParameter("approval_id", approvalId)
+                sdkPathParameter("approval_id", approvalId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -57,7 +57,7 @@ extension ActionGatewayDataPlaneMethods {
                 "412": ToolResultError.self,
                 "429": ToolResultError.self,
                 "500": ToolResultError.self,
-                "503": ToolResultError.self
+                "503": ToolResultError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -69,6 +69,6 @@ struct GatewaySessionApprovalsUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.decision, forKey: SdkCodingKey("decision"))
+        try keyedContainer.encode(decision, forKey: SdkCodingKey("decision"))
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Synchronous: blocks until the capture reaches READY and returns the terminal Checkpoint — clients never see
     /// PENDING on this endpoint and need no poll loop. The checkpoint binds the machine-state capture to the event-log
     /// cursor at the cut, so it can later seed forks (POST .../fork) and rollback. Checkpoints are taken between turns;
@@ -17,7 +17,7 @@ extension HarnessRuntimeMethods {
     ///   - sessionId: The session UUID.
     ///   - label: Optional human-readable label stored on the checkpoint; "" if
     ///     omitted.
-    public static func harnessCreateSessionCheckpoint(
+    static func harnessCreateSessionCheckpoint(
         config: ClientConfig,
         sessionId: String,
         label: String? = nil,
@@ -43,7 +43,7 @@ extension HarnessRuntimeMethods {
                 "429": ApiError.self,
                 "500": ApiError.self,
                 "501": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -54,7 +54,7 @@ extension HarnessRuntimeMethods {
     /// - Parameters:
     ///   - sessionId: The session UUID.
     ///   - checkpointId: The checkpoint id.
-    public static func harnessGetSessionCheckpoint(
+    static func harnessGetSessionCheckpoint(
         config: ClientConfig,
         sessionId: String,
         checkpointId: String,
@@ -66,7 +66,7 @@ extension HarnessRuntimeMethods {
                 "/v2/agents/sessions/",
                 sdkPathParameter("session_id", sessionId),
                 "/checkpoints/",
-                sdkPathParameter("checkpoint_id", checkpointId)
+                sdkPathParameter("checkpoint_id", checkpointId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -79,7 +79,7 @@ extension HarnessRuntimeMethods {
                 "423": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -91,6 +91,6 @@ struct HarnessCreateSessionCheckpointRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.label, forKey: SdkCodingKey("label"))
+        try keyedContainer.encodeIfPresent(label, forKey: SdkCodingKey("label"))
     }
 }

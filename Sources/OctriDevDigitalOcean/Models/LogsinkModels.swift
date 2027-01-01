@@ -35,13 +35,13 @@ public struct LogsinkVerbose: Codable, Sendable {
     }
 }
 
-extension LogsinkVerbose {
-    public init(from decoder: Decoder) throws {
+public extension LogsinkVerbose {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinkId = try container.sdkDecodeIfPresent(.sinkId)
-        self.sinkName = try container.sdkDecodeIfPresent(.sinkName)
-        self.sinkType = try container.sdkDecodeIfPresent(.sinkType)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        sinkId = try container.sdkDecodeIfPresent(.sinkId)
+        sinkName = try container.sdkDecodeIfPresent(.sinkName)
+        sinkType = try container.sdkDecodeIfPresent(.sinkType)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -70,12 +70,12 @@ public struct LogsinkCreate: Codable, Sendable {
     }
 }
 
-extension LogsinkCreate {
-    public init(from decoder: Decoder) throws {
+public extension LogsinkCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sinkName = try container.sdkDecodeIfPresent(.sinkName)
-        self.sinkType = try container.sdkDecodeIfPresent(.sinkType)
-        self.config = try container.sdkDecodeIfPresent(.config)
+        sinkName = try container.sdkDecodeIfPresent(.sinkName)
+        sinkType = try container.sdkDecodeIfPresent(.sinkType)
+        config = try container.sdkDecodeIfPresent(.config)
     }
 }
 
@@ -87,7 +87,6 @@ public indirect enum LogsinkCreateConfig: Sendable {
 }
 
 extension LogsinkCreateConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -117,19 +116,27 @@ extension LogsinkCreateConfig: Codable {
 
 extension LogsinkCreateConfig {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(RsyslogLogsink.self, as: Self.rsyslogLogsink)
-        closest.offer(ElasticsearchLogsink.self, as: Self.elasticsearchLogsink)
-        closest.offer(OpensearchLogsink.self, as: Self.opensearchLogsink)
-        closest.offer(DatadogLogsink.self, as: Self.datadogLogsink)
+        closest.offer(RsyslogLogsink.self, as: rsyslogLogsink)
+        closest.offer(ElasticsearchLogsink.self, as: elasticsearchLogsink)
+        closest.offer(OpensearchLogsink.self, as: opensearchLogsink)
+        closest.offer(DatadogLogsink.self, as: datadogLogsink)
     }
 }
 
 extension LogsinkCreateConfig {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self) { return .rsyslogLogsink(value) }
-        if let value = try? container.decode(ElasticsearchLogsink.self) { return .elasticsearchLogsink(value) }
-        if let value = try? container.decode(OpensearchLogsink.self) { return .opensearchLogsink(value) }
-        if let value = try? container.decode(DatadogLogsink.self) { return .datadogLogsink(value) }
+        if let value = try? container.decode(RsyslogLogsink.self) {
+            return .rsyslogLogsink(value)
+        }
+        if let value = try? container.decode(ElasticsearchLogsink.self) {
+            return .elasticsearchLogsink(value)
+        }
+        if let value = try? container.decode(OpensearchLogsink.self) {
+            return .opensearchLogsink(value)
+        }
+        if let value = try? container.decode(DatadogLogsink.self) {
+            return .datadogLogsink(value)
+        }
         return nil
     }
 }
@@ -142,7 +149,6 @@ public indirect enum LogsinkVerboseConfig: Sendable {
 }
 
 extension LogsinkVerboseConfig: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if var closest = SdkClosestMember<Self>(in: container) {
@@ -172,19 +178,27 @@ extension LogsinkVerboseConfig: Codable {
 
 extension LogsinkVerboseConfig {
     static func offerMembers(to closest: inout SdkClosestMember<Self>) {
-        closest.offer(RsyslogLogsink.self, as: Self.rsyslogLogsink)
-        closest.offer(ElasticsearchLogsink.self, as: Self.elasticsearchLogsink)
-        closest.offer(OpensearchLogsink.self, as: Self.opensearchLogsink)
-        closest.offer(DatadogLogsink.self, as: Self.datadogLogsink)
+        closest.offer(RsyslogLogsink.self, as: rsyslogLogsink)
+        closest.offer(ElasticsearchLogsink.self, as: elasticsearchLogsink)
+        closest.offer(OpensearchLogsink.self, as: opensearchLogsink)
+        closest.offer(DatadogLogsink.self, as: datadogLogsink)
     }
 }
 
 extension LogsinkVerboseConfig {
     static func decodeBranches(from container: SingleValueDecodingContainer) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self) { return .rsyslogLogsink(value) }
-        if let value = try? container.decode(ElasticsearchLogsink.self) { return .elasticsearchLogsink(value) }
-        if let value = try? container.decode(OpensearchLogsink.self) { return .opensearchLogsink(value) }
-        if let value = try? container.decode(DatadogLogsink.self) { return .datadogLogsink(value) }
+        if let value = try? container.decode(RsyslogLogsink.self) {
+            return .rsyslogLogsink(value)
+        }
+        if let value = try? container.decode(ElasticsearchLogsink.self) {
+            return .elasticsearchLogsink(value)
+        }
+        if let value = try? container.decode(OpensearchLogsink.self) {
+            return .opensearchLogsink(value)
+        }
+        if let value = try? container.decode(DatadogLogsink.self) {
+            return .datadogLogsink(value)
+        }
         return nil
     }
 }

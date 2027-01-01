@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension VpcNatGatewaysMethods {
+public extension VpcNatGatewaysMethods {
     /// To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint.
     /// A successful response will include a 202 response code and no content.
     ///
     /// - Parameters:
     ///   - id: The unique identifier of the VPC NAT gateway.
-    public static func vpcnatgatewaysDelete(
+    static func vpcnatgatewaysDelete(
         config: ClientConfig,
         id: String,
         requestOptions: RequestOptions? = nil
@@ -30,7 +30,7 @@ extension VpcNatGatewaysMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

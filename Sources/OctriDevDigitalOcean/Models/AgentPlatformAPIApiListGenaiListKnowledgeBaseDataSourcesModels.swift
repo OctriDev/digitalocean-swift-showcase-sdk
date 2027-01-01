@@ -30,11 +30,11 @@ public struct ApiListKnowledgeBaseDataSourcesOutput: Codable, Sendable, SdkResou
     }
 }
 
-extension ApiListKnowledgeBaseDataSourcesOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiListKnowledgeBaseDataSourcesOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.knowledgeBaseDataSources = try container.sdkDecodeIfPresent(.knowledgeBaseDataSources)
-        self.links = try container.sdkDecodeIfPresent(.links)
-        self.meta = try container.sdkDecodeIfPresent(.meta)
+        knowledgeBaseDataSources = try container.sdkDecodeIfPresent(.knowledgeBaseDataSources)
+        links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeIfPresent(.meta)
     }
 }

@@ -107,26 +107,26 @@ public struct StreamEvent: Codable, Sendable {
     }
 }
 
-extension StreamEvent {
-    public init(from decoder: Decoder) throws {
+public extension StreamEvent {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.eventId = try container.sdkDecodeIfPresent(.eventId)
-        self.runId = try container.sdkDecodeIfPresent(.runId)
-        self.tenantId = try container.sdkDecodeIfPresent(.tenantId)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.traceParent = try container.sdkDecodeIfPresent(.traceParent)
-        self.timestamp = try container.sdkDecodeIfPresent(.timestamp)
-        self.seq = try container.sdkDecodeIfPresent(.seq)
-        self.sourceEventId = try container.sdkDecodeIfPresent(.sourceEventId)
-        self.sourceEventType = try container.sdkDecodeIfPresent(.sourceEventType)
-        self.sourceTenantId = try container.sdkDecodeIfPresent(.sourceTenantId)
-        self.producer = try container.sdkDecodeIfPresent(.producer)
-        self.definitionId = try container.sdkDecodeIfPresent(.definitionId)
-        self.revisionId = try container.sdkDecodeIfPresent(.revisionId)
-        self.credentialBindingSetId = try container.sdkDecodeIfPresent(.credentialBindingSetId)
-        self.type = try container.sdkDecodeIfPresent(.type)
-        self.data = try container.sdkDecodeIfPresent(.data)
-        if let value = self.timestamp {
+        eventId = try container.sdkDecodeIfPresent(.eventId)
+        runId = try container.sdkDecodeIfPresent(.runId)
+        tenantId = try container.sdkDecodeIfPresent(.tenantId)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        traceParent = try container.sdkDecodeIfPresent(.traceParent)
+        timestamp = try container.sdkDecodeIfPresent(.timestamp)
+        seq = try container.sdkDecodeIfPresent(.seq)
+        sourceEventId = try container.sdkDecodeIfPresent(.sourceEventId)
+        sourceEventType = try container.sdkDecodeIfPresent(.sourceEventType)
+        sourceTenantId = try container.sdkDecodeIfPresent(.sourceTenantId)
+        producer = try container.sdkDecodeIfPresent(.producer)
+        definitionId = try container.sdkDecodeIfPresent(.definitionId)
+        revisionId = try container.sdkDecodeIfPresent(.revisionId)
+        credentialBindingSetId = try container.sdkDecodeIfPresent(.credentialBindingSetId)
+        type = try container.sdkDecodeIfPresent(.type)
+        data = try container.sdkDecodeIfPresent(.data)
+        if let value = timestamp {
             try sdkValidateDateTime("timestamp", sdkWireString(value))
         }
     }

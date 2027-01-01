@@ -23,11 +23,11 @@ public struct ApiDropboxDataSource: Codable, Sendable {
     }
 }
 
-extension ApiDropboxDataSource {
-    public init(from decoder: Decoder) throws {
+public extension ApiDropboxDataSource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.folder = try container.sdkDecodeIfPresent(.folder)
-        self.refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
+        folder = try container.sdkDecodeIfPresent(.folder)
+        refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
     }
 }
 
@@ -51,11 +51,11 @@ public struct ApiDropboxOauth2GetTokensInput: Codable, Sendable {
     }
 }
 
-extension ApiDropboxOauth2GetTokensInput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDropboxOauth2GetTokensInput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.code = try container.sdkDecodeIfPresent(.code)
-        self.redirectUrl = try container.sdkDecodeIfPresent(.redirectUrl)
+        code = try container.sdkDecodeIfPresent(.code)
+        redirectUrl = try container.sdkDecodeIfPresent(.redirectUrl)
     }
 }
 
@@ -73,10 +73,10 @@ public struct ApiDropboxDataSourceDisplay: Codable, Sendable {
     }
 }
 
-extension ApiDropboxDataSourceDisplay {
-    public init(from decoder: Decoder) throws {
+public extension ApiDropboxDataSourceDisplay {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.folder = try container.sdkDecodeIfPresent(.folder)
+        folder = try container.sdkDecodeIfPresent(.folder)
     }
 }
 
@@ -101,10 +101,10 @@ public struct ApiDropboxOauth2GetTokensOutput: Codable, Sendable, SdkResource {
     }
 }
 
-extension ApiDropboxOauth2GetTokensOutput {
-    public init(from decoder: Decoder) throws {
+public extension ApiDropboxOauth2GetTokensOutput {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
-        self.token = try container.sdkDecodeIfPresent(.token)
+        refreshToken = try container.sdkDecodeIfPresent(.refreshToken)
+        token = try container.sdkDecodeIfPresent(.token)
     }
 }

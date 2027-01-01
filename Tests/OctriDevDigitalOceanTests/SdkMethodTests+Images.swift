@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("images_create_custom")
         let actual = try await client.images.createCustom(
-                    body: example.argument("body")
-                )
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -19,26 +19,26 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("images_create_custom", "401")
         await example.expectError(401) {
-        try await client.images.createCustom(
-                    body: example.argument("body")
-                )
+            try await client.images.createCustom(
+                body: example.argument("body")
+            )
         }
     }
 
     func testImagesDelete() async throws {
         let client = try mockClient()
         _ = try await client.images.delete(
-                    imageId: 62137902
-                )
+            imageId: 62_137_902
+        )
     }
 
     func testImagesDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("images_delete", "401")
         await example.expectError(401) {
-        try await client.images.delete(
-                    imageId: 62137902
-                )
+            try await client.images.delete(
+                imageId: 62_137_902
+            )
         }
     }
 
@@ -46,8 +46,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("images_get")
         let actual = try await client.images.get(
-                    imageId: example.argument("imageId")
-                )
+            imageId: example.argument("imageId")
+        )
         try example.expect(actual)
     }
 
@@ -55,9 +55,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("images_get", "401")
         await example.expectError(401) {
-        try await client.images.get(
-                    imageId: example.argument("imageId")
-                )
+            try await client.images.get(
+                imageId: example.argument("imageId")
+            )
         }
     }
 
@@ -65,12 +65,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("images_list")
         let actual = try await client.images.list(
-                    type: example.argument("type"),
-                    private: true,
-                    tagName: "base-image",
-                    perPage: 2,
-                    page: 1
-                )
+            type: example.argument("type"),
+            private: true,
+            tagName: "base-image",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -78,13 +78,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("images_list", "401")
         await example.expectError(401) {
-        try await client.images.list(
-                    type: example.argument("type"),
-                    private: true,
-                    tagName: "base-image",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.images.list(
+                type: example.argument("type"),
+                private: true,
+                tagName: "base-image",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -92,38 +92,38 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("images_post_account_transfer_accept")
         _ = try await client.images.postAccountTransferAccept(
-                    imageId: 62137902,
-                    body: example.argument("body")
-                )
+            imageId: 62_137_902,
+            body: example.argument("body")
+        )
     }
 
     func testImagesPostAccountTransferAccept400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("images_post_account_transfer_accept", "400")
         await example.expectError(400) {
-        try await client.images.postAccountTransferAccept(
-                    imageId: 62137902,
-                    body: example.argument("body")
-                )
+            try await client.images.postAccountTransferAccept(
+                imageId: 62_137_902,
+                body: example.argument("body")
+            )
         }
     }
 
     func testImagesPostAccountTransferCancel() async throws {
         let client = try mockClient()
         _ = try await client.images.postAccountTransferCancel(
-                    imageId: 62137902,
-                    transferId: 3164444
-                )
+            imageId: 62_137_902,
+            transferId: 3_164_444
+        )
     }
 
     func testImagesPostAccountTransferCancel400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("images_post_account_transfer_cancel", "400")
         await example.expectError(400) {
-        try await client.images.postAccountTransferCancel(
-                    imageId: 62137902,
-                    transferId: 3164444
-                )
+            try await client.images.postAccountTransferCancel(
+                imageId: 62_137_902,
+                transferId: 3_164_444
+            )
         }
     }
 
@@ -131,9 +131,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("images_post_account_transfer_create")
         let actual = try await client.images.postAccountTransferCreate(
-                    imageId: 62137902,
-                    body: example.argument("body")
-                )
+            imageId: 62_137_902,
+            body: example.argument("body")
+        )
         try example.expect(actual)
     }
 
@@ -141,29 +141,29 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("images_post_account_transfer_create", "400")
         await example.expectError(400) {
-        try await client.images.postAccountTransferCreate(
-                    imageId: 62137902,
-                    body: example.argument("body")
-                )
+            try await client.images.postAccountTransferCreate(
+                imageId: 62_137_902,
+                body: example.argument("body")
+            )
         }
     }
 
     func testImagesPostAccountTransferDecline() async throws {
         let client = try mockClient()
         _ = try await client.images.postAccountTransferDecline(
-                    imageId: 62137902,
-                    transferId: 3164444
-                )
+            imageId: 62_137_902,
+            transferId: 3_164_444
+        )
     }
 
     func testImagesPostAccountTransferDecline400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("images_post_account_transfer_decline", "400")
         await example.expectError(400) {
-        try await client.images.postAccountTransferDecline(
-                    imageId: 62137902,
-                    transferId: 3164444
-                )
+            try await client.images.postAccountTransferDecline(
+                imageId: 62_137_902,
+                transferId: 3_164_444
+            )
         }
     }
 
@@ -171,11 +171,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("images_update")
         let actual = try await client.images.update(
-                    imageId: 62137902,
-                    name: example.argument("name"),
-                    distribution: example.argument("distribution"),
-                    description: example.argument("description")
-                )
+            imageId: 62_137_902,
+            name: example.argument("name"),
+            distribution: example.argument("distribution"),
+            description: example.argument("description")
+        )
         try example.expect(actual)
     }
 
@@ -183,12 +183,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("images_update", "401")
         await example.expectError(401) {
-        try await client.images.update(
-                    imageId: 62137902,
-                    name: example.argument("name"),
-                    distribution: example.argument("distribution"),
-                    description: example.argument("description")
-                )
+            try await client.images.update(
+                imageId: 62_137_902,
+                name: example.argument("name"),
+                distribution: example.argument("distribution"),
+                description: example.argument("description")
+            )
         }
     }
 }

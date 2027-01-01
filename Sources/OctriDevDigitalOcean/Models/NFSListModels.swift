@@ -16,9 +16,9 @@ public struct NfsListResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension NfsListResponse {
-    public init(from decoder: Decoder) throws {
+public extension NfsListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.shares = try container.sdkDecodeIfPresent(.shares)
+        shares = try container.sdkDecodeIfPresent(.shares)
     }
 }

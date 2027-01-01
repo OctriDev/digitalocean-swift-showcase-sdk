@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_list_template_builds")
         let actual = try await client.harnessRuntime.harnessListTemplateBuilds(
-                    templateId: "11111111-2222-3333-4444-555555555555",
-                    pageSize: 50,
-                    pageToken: ""
-                )
+            templateId: "11111111-2222-3333-4444-555555555555",
+            pageSize: 50,
+            pageToken: ""
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("harness_list_template_builds", "401")
         await example.expectError(401) {
-        try await client.harnessRuntime.harnessListTemplateBuilds(
-                    templateId: "11111111-2222-3333-4444-555555555555",
-                    pageSize: 50,
-                    pageToken: ""
-                )
+            try await client.harnessRuntime.harnessListTemplateBuilds(
+                templateId: "11111111-2222-3333-4444-555555555555",
+                pageSize: 50,
+                pageToken: ""
+            )
         }
     }
 }

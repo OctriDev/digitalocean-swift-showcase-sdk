@@ -20,7 +20,7 @@ public final class TagsNamespace: Sendable {
         page: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TagsAll {
-        return try await TagsMethods.tagsList(
+        try await TagsMethods.tagsList(
             config: config,
             perPage: perPage,
             page: page,
@@ -30,21 +30,21 @@ public final class TagsNamespace: Sendable {
 
     /// To create a tag you can send a POST request to `/v2/tags` with a `name` attribute.
     public func create(name: String? = nil, requestOptions: RequestOptions? = nil) async throws -> TagsNew {
-        return try await TagsMethods.tagsCreate(config: config, name: name, requestOptions: requestOptions)
+        try await TagsMethods.tagsCreate(config: config, name: name, requestOptions: requestOptions)
     }
 
     /// To retrieve an individual tag, you can send a `GET` request to `/v2/tags/$TAG_NAME`. This endpoint will only
     /// return tagged resources that you are authorized to see. For example, to see tagged Droplets, include the
     /// `droplet:read` scope.
     public func get(tagId: String, requestOptions: RequestOptions? = nil) async throws -> TagsExisting {
-        return try await TagsMethods.tagsGet(config: config, tagId: tagId, requestOptions: requestOptions)
+        try await TagsMethods.tagsGet(config: config, tagId: tagId, requestOptions: requestOptions)
     }
 
     /// A tag can be deleted by sending a `DELETE` request to `/v2/tags/$TAG_NAME`. Deleting a tag also untags all the
     /// resources that have previously been tagged by the Tag
     @discardableResult
     public func delete(tagId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.tagsDelete(config: config, tagId: tagId, requestOptions: requestOptions)
+        try await TagsMethods.tagsDelete(config: config, tagId: tagId, requestOptions: requestOptions)
     }
 
     /// Resources can be tagged by sending a POST request to `/v2/tags/$TAG_NAME/resources` with an array of json
@@ -59,7 +59,7 @@ public final class TagsNamespace: Sendable {
         resources: [TagsResourceResourcesItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.tagsAssignResources(
+        try await TagsMethods.tagsAssignResources(
             config: config,
             tagId: tagId,
             resources: resources,
@@ -79,7 +79,7 @@ public final class TagsNamespace: Sendable {
         resources: [TagsResourceResourcesItem],
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await TagsMethods.tagsUnassignResources(
+        try await TagsMethods.tagsUnassignResources(
             config: config,
             tagId: tagId,
             resources: resources,

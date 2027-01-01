@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FirewallsMethods {
+public extension FirewallsMethods {
     /// Adds tags representing groups of Droplets to a firewall. Supply `tags` as an array of existing tag names, and
     /// ensure the caller has the required tag scopes.
     ///
@@ -20,7 +20,7 @@ extension FirewallsMethods {
     /// - Parameters:
     ///   - firewallId: A unique ID that can be used to identify and reference a
     ///     firewall.
-    public static func firewallsAddTags(
+    static func firewallsAddTags(
         config: ClientConfig,
         firewallId: String,
         tags: ExistingTagsArray,
@@ -44,7 +44,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -62,7 +62,7 @@ extension FirewallsMethods {
     /// - Parameters:
     ///   - firewallId: A unique ID that can be used to identify and reference a
     ///     firewall.
-    public static func firewallsDeleteTags(
+    static func firewallsDeleteTags(
         config: ClientConfig,
         firewallId: String,
         tags: ExistingTagsArray,
@@ -86,7 +86,7 @@ extension FirewallsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -98,7 +98,7 @@ struct FirewallsAddTagsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(tags, forKey: SdkCodingKey("tags"))
     }
 }
 
@@ -107,6 +107,6 @@ struct FirewallsDeleteTagsRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(tags, forKey: SdkCodingKey("tags"))
     }
 }

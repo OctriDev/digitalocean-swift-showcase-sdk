@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("byoipPrefixes_create")
         let actual = try await client.byoipPrefixes.create(
-                    prefix: "203.11.13.0/24",
-                    region: "nyc3",
-                    signature: "<sample-signature>"
-                )
+            prefix: "203.11.13.0/24",
+            region: "nyc3",
+            signature: "<sample-signature>"
+        )
         try example.expect(actual)
     }
 
@@ -21,28 +21,28 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("byoipPrefixes_create", "401")
         await example.expectError(401) {
-        try await client.byoipPrefixes.create(
-                    prefix: "203.11.13.0/24",
-                    region: "nyc3",
-                    signature: "<sample-signature>"
-                )
+            try await client.byoipPrefixes.create(
+                prefix: "203.11.13.0/24",
+                region: "nyc3",
+                signature: "<sample-signature>"
+            )
         }
     }
 
     func testByoipPrefixesDelete() async throws {
         let client = try mockClient()
         _ = try await client.byoipPrefixes.delete(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-                )
+            byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        )
     }
 
     func testByoipPrefixesDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("byoipPrefixes_delete", "401")
         await example.expectError(401) {
-        try await client.byoipPrefixes.delete(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-                )
+            try await client.byoipPrefixes.delete(
+                byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+            )
         }
     }
 
@@ -50,8 +50,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("byoipPrefixes_get")
         let actual = try await client.byoipPrefixes.get(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-                )
+            byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+        )
         try example.expect(actual)
     }
 
@@ -59,9 +59,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("byoipPrefixes_get", "401")
         await example.expectError(401) {
-        try await client.byoipPrefixes.get(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
-                )
+            try await client.byoipPrefixes.get(
+                byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
+            )
         }
     }
 
@@ -69,9 +69,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("byoipPrefixes_list")
         let actual = try await client.byoipPrefixes.list(
-                    perPage: 2,
-                    page: 1
-                )
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -79,10 +79,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("byoipPrefixes_list", "401")
         await example.expectError(401) {
-        try await client.byoipPrefixes.list(
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.byoipPrefixes.list(
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -90,10 +90,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("byoipPrefixes_list_resources")
         let actual = try await client.byoipPrefixes.listResources(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-                    perPage: 2,
-                    page: 1
-                )
+            byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
@@ -101,11 +101,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("byoipPrefixes_list_resources", "401")
         await example.expectError(401) {
-        try await client.byoipPrefixes.listResources(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.byoipPrefixes.listResources(
+                byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
@@ -113,9 +113,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("byoipPrefixes_patch")
         let actual = try await client.byoipPrefixes.patch(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-                    advertise: true
-                )
+            byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+            advertise: true
+        )
         try example.expect(actual)
     }
 
@@ -123,10 +123,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("byoipPrefixes_patch", "401")
         await example.expectError(401) {
-        try await client.byoipPrefixes.patch(
-                    byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-                    advertise: true
-                )
+            try await client.byoipPrefixes.patch(
+                byoipPrefixUuid: "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+                advertise: true
+            )
         }
     }
 }

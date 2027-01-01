@@ -10,9 +10,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("genai_list_indexing_jobs")
         let actual = try await client.agentPlatformApi.genaiListIndexingJobs(
-                    page: 1,
-                    perPage: 1
-                )
+            page: 1,
+            perPage: 1
+        )
         try example.expect(actual)
     }
 
@@ -20,10 +20,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_list_indexing_jobs", "401")
         await example.expectError(401) {
-        try await client.agentPlatformApi.genaiListIndexingJobs(
-                    page: 1,
-                    perPage: 1
-                )
+            try await client.agentPlatformApi.genaiListIndexingJobs(
+                page: 1,
+                perPage: 1
+            )
         }
     }
 }

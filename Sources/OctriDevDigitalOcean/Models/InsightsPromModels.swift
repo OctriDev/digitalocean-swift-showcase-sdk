@@ -30,11 +30,11 @@ public struct PromError: Codable, Sendable {
     }
 }
 
-extension PromError {
-    public init(from decoder: Decoder) throws {
+public extension PromError {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.errorType = try container.sdkDecodeRequired(.errorType)
+        status = try container.sdkDecodeRequired(.status)
+        errorType = try container.sdkDecodeRequired(.errorType)
         self.error = try container.sdkDecodeRequired(.error)
     }
 }
@@ -57,11 +57,11 @@ public struct PromMatrixData: Codable, Sendable {
     }
 }
 
-extension PromMatrixData {
-    public init(from decoder: Decoder) throws {
+public extension PromMatrixData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resultType = try container.sdkDecodeRequired(.resultType)
-        self.result = try container.sdkDecodeRequired(.result)
+        resultType = try container.sdkDecodeRequired(.resultType)
+        result = try container.sdkDecodeRequired(.result)
     }
 }
 
@@ -84,16 +84,16 @@ public struct PromVectorSample: Codable, Sendable {
     public init(metric: PromMetricLabels, value: PromSample) throws {
         self.metric = metric
         self.value = value
-            try validateItems("value", self.value, min: 2, max: 2)
+        try validateItems("value", self.value, min: 2, max: 2)
     }
 }
 
-extension PromVectorSample {
-    public init(from decoder: Decoder) throws {
+public extension PromVectorSample {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metric = try container.sdkDecodeRequired(.metric)
-        self.value = try container.sdkDecodeRequired(.value)
-            try validateItems("value", self.value, min: 2, max: 2)
+        metric = try container.sdkDecodeRequired(.metric)
+        value = try container.sdkDecodeRequired(.value)
+        try validateItems("value", value, min: 2, max: 2)
     }
 }
 
@@ -114,11 +114,11 @@ public struct PromSeriesResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension PromSeriesResponse {
-    public init(from decoder: Decoder) throws {
+public extension PromSeriesResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.data = try container.sdkDecodeRequired(.data)
+        status = try container.sdkDecodeRequired(.status)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -128,7 +128,6 @@ public indirect enum PromSampleItem: Sendable {
 }
 
 extension PromSampleItem: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode(Double.self) {
@@ -183,11 +182,11 @@ public struct PromQueryData: Codable, Sendable {
     }
 }
 
-extension PromQueryData {
-    public init(from decoder: Decoder) throws {
+public extension PromQueryData {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resultType = try container.sdkDecodeRequired(.resultType)
-        self.result = try container.sdkDecodeRequired(.result)
+        resultType = try container.sdkDecodeRequired(.resultType)
+        result = try container.sdkDecodeRequired(.result)
     }
 }
 
@@ -208,11 +207,11 @@ public struct PromQueryRangeResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension PromQueryRangeResponse {
-    public init(from decoder: Decoder) throws {
+public extension PromQueryRangeResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.data = try container.sdkDecodeRequired(.data)
+        status = try container.sdkDecodeRequired(.status)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -223,7 +222,6 @@ public indirect enum PromQueryDataResult: Sendable {
 }
 
 extension PromQueryDataResult: Codable {
-
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
         if let value = try? container.decode([PromVectorSample].self) {
@@ -269,11 +267,11 @@ public struct PromStringListResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension PromStringListResponse {
-    public init(from decoder: Decoder) throws {
+public extension PromStringListResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.data = try container.sdkDecodeRequired(.data)
+        status = try container.sdkDecodeRequired(.status)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 
@@ -296,11 +294,11 @@ public struct PromMatrixSample: Codable, Sendable {
     }
 }
 
-extension PromMatrixSample {
-    public init(from decoder: Decoder) throws {
+public extension PromMatrixSample {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.metric = try container.sdkDecodeRequired(.metric)
-        self.values = try container.sdkDecodeRequired(.values)
+        metric = try container.sdkDecodeRequired(.metric)
+        values = try container.sdkDecodeRequired(.values)
     }
 }
 
@@ -321,11 +319,11 @@ public struct PromQueryResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension PromQueryResponse {
-    public init(from decoder: Decoder) throws {
+public extension PromQueryResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.status = try container.sdkDecodeRequired(.status)
-        self.data = try container.sdkDecodeRequired(.data)
+        status = try container.sdkDecodeRequired(.status)
+        data = try container.sdkDecodeRequired(.data)
     }
 }
 

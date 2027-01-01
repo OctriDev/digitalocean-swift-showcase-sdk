@@ -29,13 +29,13 @@ public struct WorkspacePartUploadUrls: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkspacePartUploadUrls {
-    public init(from decoder: Decoder) throws {
+public extension WorkspacePartUploadUrls {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeIfPresent(.transferId)
-        self.partUrls = try container.sdkDecodeIfPresent(.partUrls)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        transferId = try container.sdkDecodeIfPresent(.transferId)
+        partUrls = try container.sdkDecodeIfPresent(.partUrls)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -64,12 +64,12 @@ public struct WorkspaceTransferCancelled: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkspaceTransferCancelled {
-    public init(from decoder: Decoder) throws {
+public extension WorkspaceTransferCancelled {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeIfPresent(.transferId)
-        self.aborted = try container.sdkDecodeIfPresent(.aborted)
-        self.status = try container.sdkDecodeIfPresent(.status)
+        transferId = try container.sdkDecodeIfPresent(.transferId)
+        aborted = try container.sdkDecodeIfPresent(.aborted)
+        status = try container.sdkDecodeIfPresent(.status)
     }
 }
 
@@ -93,11 +93,11 @@ public struct WorkspaceUploadResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkspaceUploadResponse {
-    public init(from decoder: Decoder) throws {
+public extension WorkspaceUploadResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.path = try container.sdkDecodeIfPresent(.path)
-        self.bytesWritten = try container.sdkDecodeIfPresent(.bytesWritten)
+        path = try container.sdkDecodeIfPresent(.path)
+        bytesWritten = try container.sdkDecodeIfPresent(.bytesWritten)
     }
 }
 
@@ -151,16 +151,16 @@ public struct WorkspaceTransferCreated: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkspaceTransferCreated {
-    public init(from decoder: Decoder) throws {
+public extension WorkspaceTransferCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeIfPresent(.transferId)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.uploadId = try container.sdkDecodeIfPresent(.uploadId)
-        self.partSize = try container.sdkDecodeIfPresent(.partSize)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        if let value = self.expiresAt {
+        transferId = try container.sdkDecodeIfPresent(.transferId)
+        direction = try container.sdkDecodeIfPresent(.direction)
+        status = try container.sdkDecodeIfPresent(.status)
+        uploadId = try container.sdkDecodeIfPresent(.uploadId)
+        partSize = try container.sdkDecodeIfPresent(.partSize)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -224,18 +224,18 @@ public struct WorkspaceTransferStatus: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkspaceTransferStatus {
-    public init(from decoder: Decoder) throws {
+public extension WorkspaceTransferStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeIfPresent(.transferId)
-        self.direction = try container.sdkDecodeIfPresent(.direction)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.bytesWritten = try container.sdkDecodeIfPresent(.bytesWritten)
-        self.sha256 = try container.sdkDecodeIfPresent(.sha256)
-        self.downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
-        self.expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
-        self.errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
-        if let value = self.expiresAt {
+        transferId = try container.sdkDecodeIfPresent(.transferId)
+        direction = try container.sdkDecodeIfPresent(.direction)
+        status = try container.sdkDecodeIfPresent(.status)
+        bytesWritten = try container.sdkDecodeIfPresent(.bytesWritten)
+        sha256 = try container.sdkDecodeIfPresent(.sha256)
+        downloadUrl = try container.sdkDecodeIfPresent(.downloadUrl)
+        expiresAt = try container.sdkDecodeIfPresent(.expiresAt)
+        errorMessage = try container.sdkDecodeIfPresent(.errorMessage)
+        if let value = expiresAt {
             try sdkValidateDateTime("expires_at", sdkWireString(value))
         }
     }
@@ -264,12 +264,12 @@ public struct WorkspaceUploadCommitted: Codable, Sendable, SdkResource {
     }
 }
 
-extension WorkspaceUploadCommitted {
-    public init(from decoder: Decoder) throws {
+public extension WorkspaceUploadCommitted {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.transferId = try container.sdkDecodeIfPresent(.transferId)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
+        transferId = try container.sdkDecodeIfPresent(.transferId)
+        status = try container.sdkDecodeIfPresent(.status)
+        sizeBytes = try container.sdkDecodeIfPresent(.sizeBytes)
     }
 }
 
@@ -291,11 +291,11 @@ public struct WorkspacePartUploadUrl: Codable, Sendable {
     }
 }
 
-extension WorkspacePartUploadUrl {
-    public init(from decoder: Decoder) throws {
+public extension WorkspacePartUploadUrl {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.partNumber = try container.sdkDecodeIfPresent(.partNumber)
-        self.uploadUrl = try container.sdkDecodeIfPresent(.uploadUrl)
+        partNumber = try container.sdkDecodeIfPresent(.partNumber)
+        uploadUrl = try container.sdkDecodeIfPresent(.uploadUrl)
     }
 }
 

@@ -44,14 +44,14 @@ public struct InvoicePreview: Codable, Sendable {
     }
 }
 
-extension InvoicePreview {
-    public init(from decoder: Decoder) throws {
+public extension InvoicePreview {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.invoiceUuid = try container.sdkDecodeIfPresent(.invoiceUuid)
-        self.invoiceId = try container.sdkDecodeIfPresent(.invoiceId)
-        self.amount = try container.sdkDecodeIfPresent(.amount)
-        self.invoicePeriod = try container.sdkDecodeIfPresent(.invoicePeriod)
-        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        invoiceUuid = try container.sdkDecodeIfPresent(.invoiceUuid)
+        invoiceId = try container.sdkDecodeIfPresent(.invoiceId)
+        amount = try container.sdkDecodeIfPresent(.amount)
+        invoicePeriod = try container.sdkDecodeIfPresent(.invoicePeriod)
+        updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
     }
 }
 
@@ -83,12 +83,12 @@ public struct Invoices: Codable, Sendable, SdkResource {
     }
 }
 
-extension Invoices {
-    public init(from decoder: Decoder) throws {
+public extension Invoices {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.invoices = try container.sdkDecodeIfPresent(.invoices)
-        self.invoicePreview = try container.sdkDecodeIfPresent(.invoicePreview)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        invoices = try container.sdkDecodeIfPresent(.invoices)
+        invoicePreview = try container.sdkDecodeIfPresent(.invoicePreview)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

@@ -7,11 +7,11 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayNamespace {
+public extension ActionGatewayNamespace {
     /// Creates a session owned by your team, with a new session URN, and returns the MCP URL an agent connects to.
     /// tools selects the tools and toolbelts the session exposes, and policy decides which calls run, need approval, or
     /// are refused.
-    public func sessionsCreate(
+    func sessionsCreate(
         name: String,
         actorId: String? = nil,
         policy: SessionPolicy? = nil,
@@ -21,7 +21,7 @@ extension ActionGatewayNamespace {
         insights: SessionInsights? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> CreateSessionResponse {
-        return try await ActionGatewayMethods.sessionsCreate(
+        try await ActionGatewayMethods.sessionsCreate(
             config: self.config,
             name: name,
             actorId: actorId,
@@ -36,13 +36,13 @@ extension ActionGatewayNamespace {
 
     /// Returns the sessions you can see, newest first. Offset-paged with page and `per_page`; `end_user_id` filters to
     /// one actor.
-    public func sessionsList(
+    func sessionsList(
         endUserId: String? = nil,
         page: Int? = nil,
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionsResponse {
-        return try await ActionGatewayMethods.sessionsList(
+        try await ActionGatewayMethods.sessionsList(
             config: config,
             endUserId: endUserId,
             page: page,
@@ -54,14 +54,14 @@ extension ActionGatewayNamespace {
     /// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
     /// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total
     /// is reported.
-    public func sessionsListSearch(
+    func sessionsListSearch(
         query: String? = nil,
         endUserId: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SearchSessionsResponse {
-        return try await ActionGatewayMethods.sessionsListSearch(
+        try await ActionGatewayMethods.sessionsListSearch(
             config: config,
             query: query,
             endUserId: endUserId,
@@ -74,14 +74,14 @@ extension ActionGatewayNamespace {
     /// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
     /// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total
     /// is reported.
-    public func sessionsListSearchPaginated(
+    func sessionsListSearchPaginated(
         query: String? = nil,
         endUserId: String? = nil,
         pageSize: Int? = nil,
         pageToken: String? = nil,
         requestOptions: RequestOptions? = nil
     ) -> AsyncThrowingStream<Session, Swift.Error> {
-        return ActionGatewayMethods.sessionsListSearchPaginated(
+        ActionGatewayMethods.sessionsListSearchPaginated(
             config: config,
             query: query,
             endUserId: endUserId,
@@ -93,11 +93,11 @@ extension ActionGatewayNamespace {
 
     /// Deletes the session and its policy. Succeeds without deleting anything when the session does not exist or you
     /// cannot delete it, so repeating a delete also succeeds. A malformed `session_urn` is rejected with 400.
-    public func sessionsDelete(
+    func sessionsDelete(
         sessionUrn: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> EmptyResponse {
-        return try await ActionGatewayMethods.sessionsDelete(
+        try await ActionGatewayMethods.sessionsDelete(
             config: config,
             sessionUrn: sessionUrn,
             requestOptions: requestOptions

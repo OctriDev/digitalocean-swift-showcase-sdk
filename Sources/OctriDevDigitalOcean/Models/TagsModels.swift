@@ -65,17 +65,17 @@ public struct TagsResources: Codable, Sendable {
     }
 }
 
-extension TagsResources {
-    public init(from decoder: Decoder) throws {
+public extension TagsResources {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.lastTaggedUri = try container.sdkDecodeIfPresent(.lastTaggedUri)
-        self.droplets = try container.sdkDecodeIfPresent(.droplets)
-        self.imgages = try container.sdkDecodeIfPresent(.imgages)
-        self.volumes = try container.sdkDecodeIfPresent(.volumes)
-        self.volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
-        self.databases = try container.sdkDecodeIfPresent(.databases)
-        if let value = self.count {
+        count = try container.sdkDecodeIfPresent(.count)
+        lastTaggedUri = try container.sdkDecodeIfPresent(.lastTaggedUri)
+        droplets = try container.sdkDecodeIfPresent(.droplets)
+        imgages = try container.sdkDecodeIfPresent(.imgages)
+        volumes = try container.sdkDecodeIfPresent(.volumes)
+        volumeSnapshots = try container.sdkDecodeIfPresent(.volumeSnapshots)
+        databases = try container.sdkDecodeIfPresent(.databases)
+        if let value = count {
             try validateRange(
                 "count",
                 Double(value),
@@ -112,12 +112,12 @@ public struct ErrorWithRootCauses: Codable, Sendable {
     }
 }
 
-extension ErrorWithRootCauses {
-    public init(from decoder: Decoder) throws {
+public extension ErrorWithRootCauses {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.error = try container.sdkDecodeRequired(.error)
-        self.rootCauses = try container.sdkDecodeRequired(.rootCauses)
-        self.messages = try container.sdkDecodeIfPresent(.messages)
+        rootCauses = try container.sdkDecodeRequired(.rootCauses)
+        messages = try container.sdkDecodeIfPresent(.messages)
     }
 }
 
@@ -152,12 +152,12 @@ public struct TagsMetadata: Codable, Sendable {
     }
 }
 
-extension TagsMetadata {
-    public init(from decoder: Decoder) throws {
+public extension TagsMetadata {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.count = try container.sdkDecodeIfPresent(.count)
-        self.lastTaggedUri = try container.sdkDecodeIfPresent(.lastTaggedUri)
-        if let value = self.count {
+        count = try container.sdkDecodeIfPresent(.count)
+        lastTaggedUri = try container.sdkDecodeIfPresent(.lastTaggedUri)
+        if let value = count {
             try validateRange(
                 "count",
                 Double(value),
@@ -190,11 +190,11 @@ public struct TagsResourceResourcesItem: Codable, Sendable {
     }
 }
 
-extension TagsResourceResourcesItem {
-    public init(from decoder: Decoder) throws {
+public extension TagsResourceResourcesItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resourceId = try container.sdkDecodeIfPresent(.resourceId)
-        self.resourceType = try container.sdkDecodeIfPresent(.resourceType)
+        resourceId = try container.sdkDecodeIfPresent(.resourceId)
+        resourceType = try container.sdkDecodeIfPresent(.resourceType)
     }
 }
 
@@ -214,10 +214,10 @@ public struct TagsResource: Codable, Sendable {
     }
 }
 
-extension TagsResource {
-    public init(from decoder: Decoder) throws {
+public extension TagsResource {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resources = try container.sdkDecodeRequired(.resources)
+        resources = try container.sdkDecodeRequired(.resources)
     }
 }
 
@@ -256,12 +256,12 @@ public struct Tags: Codable, Sendable {
     }
 }
 
-extension Tags {
-    public init(from decoder: Decoder) throws {
+public extension Tags {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.resources = try container.sdkDecodeIfPresent(.resources)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        resources = try container.sdkDecodeIfPresent(.resources)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 255)
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9_\-\:]+$"#)
         }
@@ -285,10 +285,10 @@ public struct TagsExisting: Codable, Sendable, SdkResource {
     }
 }
 
-extension TagsExisting {
-    public init(from decoder: Decoder) throws {
+public extension TagsExisting {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
@@ -318,11 +318,11 @@ public struct TagsRequest: Codable, Sendable {
     }
 }
 
-extension TagsRequest {
-    public init(from decoder: Decoder) throws {
+public extension TagsRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        if let value = self.name {
+        name = try container.sdkDecodeIfPresent(.name)
+        if let value = name {
             try validateLength("name", value, min: nil, max: 255)
             try sdkValidatePattern("name", value, #"^[a-zA-Z0-9_\-\:]+$"#)
         }
@@ -346,10 +346,10 @@ public struct TagsNew: Codable, Sendable, SdkResource {
     }
 }
 
-extension TagsNew {
-    public init(from decoder: Decoder) throws {
+public extension TagsNew {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tag = try container.sdkDecodeIfPresent(.tag)
+        tag = try container.sdkDecodeIfPresent(.tag)
     }
 }
 
@@ -372,12 +372,12 @@ public struct TagsAll: Codable, Sendable, SdkResource {
     }
 }
 
-extension TagsAll {
-    public init(from decoder: Decoder) throws {
+public extension TagsAll {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 

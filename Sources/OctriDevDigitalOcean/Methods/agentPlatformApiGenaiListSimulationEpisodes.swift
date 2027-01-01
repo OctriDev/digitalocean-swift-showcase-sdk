@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
-    public struct GenaiListSimulationEpisodesOptions: Codable, Sendable {
+public extension AgentPlatformApiMethods {
+    struct GenaiListSimulationEpisodesOptions: Codable, Sendable {
         public var runUuid: String
         public var scenarioUuid: String?
         public var page: Int?
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
     ///     status using lifecycle order. - SIMULATION_EPISODE_SORT_FIELD_VERDICT: Sort
     ///     by verdict (nulls last).
     ///   - sortDirection: Sort direction. Defaults to ascending when unspecified.
-    public static func genaiListSimulationEpisodes(
+    static func genaiListSimulationEpisodes(
         config: ClientConfig,
         options: GenaiListSimulationEpisodesOptions,
         requestOptions: RequestOptions? = nil
@@ -99,8 +99,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

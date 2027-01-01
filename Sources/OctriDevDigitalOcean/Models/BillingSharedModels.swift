@@ -43,13 +43,13 @@ public struct PrepaymentStatus: Codable, Sendable {
     }
 }
 
-extension PrepaymentStatus {
-    public init(from decoder: Decoder) throws {
+public extension PrepaymentStatus {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.balance = try container.sdkDecodeIfPresent(.balance)
-        self.isAutoPrepayEnabled = try container.sdkDecodeIfPresent(.isAutoPrepayEnabled)
-        self.blocked = try container.sdkDecodeIfPresent(.blocked)
-        self.eligible = try container.sdkDecodeIfPresent(.eligible)
-        self.monthToDateBalance = try container.sdkDecodeIfPresent(.monthToDateBalance)
+        balance = try container.sdkDecodeIfPresent(.balance)
+        isAutoPrepayEnabled = try container.sdkDecodeIfPresent(.isAutoPrepayEnabled)
+        blocked = try container.sdkDecodeIfPresent(.blocked)
+        eligible = try container.sdkDecodeIfPresent(.eligible)
+        monthToDateBalance = try container.sdkDecodeIfPresent(.monthToDateBalance)
     }
 }

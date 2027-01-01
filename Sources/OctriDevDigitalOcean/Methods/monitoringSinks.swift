@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension MonitoringMethods {
+public extension MonitoringMethods {
     /// Creates a logging destination for sending logs to a managed or externally managed OpenSearch cluster. Supply
     /// `type` and `config`, including the cluster `endpoint`; include credentials unless you provide a managed
     /// cluster's `cluster_uuid`. A 200 response returns the created destination.
@@ -18,7 +18,7 @@ extension MonitoringMethods {
     ///   - type: The destination type. `opensearch_dbaas` for a DigitalOcean managed
     ///     OpenSearch cluster or `opensearch_ext` for an externally managed one.
     ///   - name: destination name
-    public static func monitoringCreateDestination(
+    static func monitoringCreateDestination(
         config: ClientConfig,
         type: DestinationRequestType,
         config2: OpensearchConfigRequest,
@@ -40,14 +40,14 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
     }
 
     /// To list all logging destinations, send a GET request to `/v2/monitoring/sinks/destinations`.
-    public static func monitoringListDestinations(
+    static func monitoringListDestinations(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> MonitoringListDestinations {
@@ -63,7 +63,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -74,7 +74,7 @@ extension MonitoringMethods {
     ///
     /// - Parameters:
     ///   - destinationUuid: A unique identifier for a destination.
-    public static func monitoringGetDestination(
+    static func monitoringGetDestination(
         config: ClientConfig,
         destinationUuid: String,
         requestOptions: RequestOptions? = nil
@@ -91,7 +91,7 @@ extension MonitoringMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -105,8 +105,8 @@ struct MonitoringCreateDestinationRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
-        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
-        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(name, forKey: SdkCodingKey("name"))
     }
 }

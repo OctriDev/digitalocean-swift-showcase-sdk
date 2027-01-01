@@ -31,12 +31,12 @@ public struct GetToolHealthResponseHistory: Codable, Sendable {
     }
 }
 
-extension GetToolHealthResponseHistory {
-    public init(from decoder: Decoder) throws {
+public extension GetToolHealthResponseHistory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.resolution = try container.sdkDecodeIfPresent(.resolution)
-        self.stale = try container.sdkDecodeIfPresent(.stale)
-        self.points = try container.sdkDecodeIfPresent(.points)
+        resolution = try container.sdkDecodeIfPresent(.resolution)
+        stale = try container.sdkDecodeIfPresent(.stale)
+        points = try container.sdkDecodeIfPresent(.points)
     }
 }
 
@@ -61,12 +61,12 @@ public struct GetToolHealthResponseHistoryPointsItem: Codable, Sendable {
     }
 }
 
-extension GetToolHealthResponseHistoryPointsItem {
-    public init(from decoder: Decoder) throws {
+public extension GetToolHealthResponseHistoryPointsItem {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.bucketStart = try container.sdkDecodeIfPresent(.bucketStart)
-        self.health = try container.sdkDecodeIfPresent(.health)
-        if let value = self.bucketStart {
+        bucketStart = try container.sdkDecodeIfPresent(.bucketStart)
+        health = try container.sdkDecodeIfPresent(.health)
+        if let value = bucketStart {
             try sdkValidateDateTime("bucket_start", sdkWireString(value))
         }
     }
@@ -91,11 +91,11 @@ public struct GetConnectionResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetConnectionResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetConnectionResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connection = try container.sdkDecodeIfPresent(.connection)
-        self.authorization = try container.sdkDecodeIfPresent(.authorization)
+        connection = try container.sdkDecodeIfPresent(.connection)
+        authorization = try container.sdkDecodeIfPresent(.authorization)
     }
 }
 
@@ -128,12 +128,12 @@ public struct GetToolbeltResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetToolbeltResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetToolbeltResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
-        self.toolDetails = try container.sdkDecodeIfPresent(.toolDetails)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
+        toolDetails = try container.sdkDecodeIfPresent(.toolDetails)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -152,10 +152,10 @@ public struct GetUserResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetUserResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetUserResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.user = try container.sdkDecodeIfPresent(.user)
+        user = try container.sdkDecodeIfPresent(.user)
     }
 }
 
@@ -186,12 +186,12 @@ public struct GetToolHealthResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetToolHealthResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetToolHealthResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeIfPresent(.snapshot)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.history = try container.sdkDecodeIfPresent(.history)
+        snapshot = try container.sdkDecodeIfPresent(.snapshot)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        history = try container.sdkDecodeIfPresent(.history)
     }
 }
 
@@ -214,10 +214,10 @@ public struct GetActorLimitsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension GetActorLimitsResponse {
-    public init(from decoder: Decoder) throws {
+public extension GetActorLimitsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.configuredLimits = try container.sdkDecodeIfPresent(.configuredLimits)
-        self.effectiveLimits = try container.sdkDecodeIfPresent(.effectiveLimits)
+        configuredLimits = try container.sdkDecodeIfPresent(.configuredLimits)
+        effectiveLimits = try container.sdkDecodeIfPresent(.effectiveLimits)
     }
 }

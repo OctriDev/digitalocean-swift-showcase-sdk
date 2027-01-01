@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// Check whether an agent is public or private. To update the agent status, send a PUT request to
     /// `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
     ///
@@ -20,7 +20,7 @@ extension AgentPlatformApiMethods {
     ///     VISIBILITY_PUBLIC: The deployment is public and will service requests from
     ///     the public internet - VISIBILITY_PRIVATE: The deployment is private and will
     ///     only service requests from other agents, or through API keys
-    public static func genaiUpdateAgentDeploymentVisibility(
+    static func genaiUpdateAgentDeploymentVisibility(
         config: ClientConfig,
         uuid: String,
         uuid2: String? = nil,
@@ -42,7 +42,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension AgentPlatformApiMethods {
     ///   - start: Return all usage data from this date.
     ///   - stop: Return all usage data up to this date, if omitted, will return up to
     ///     the current date.
-    public static func genaiGetAgentUsage(
+    static func genaiGetAgentUsage(
         config: ClientConfig,
         uuid: String,
         start: String? = nil,
@@ -79,8 +79,9 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }
@@ -91,7 +92,7 @@ struct GenaiUpdateAgentDeploymentVisibilityRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
-        try keyedContainer.encodeIfPresent(self.visibility, forKey: SdkCodingKey("visibility"))
+        try keyedContainer.encodeIfPresent(uuid2, forKey: SdkCodingKey("uuid"))
+        try keyedContainer.encodeIfPresent(visibility, forKey: SdkCodingKey("visibility"))
     }
 }

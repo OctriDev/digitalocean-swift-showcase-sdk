@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("mcpServers_update_tools")
         let actual = try await client.actionGateway.mcpServersUpdateTools(
-                    serverRef: "docs",
-                    enabledToolSlugs: ["docs_get_page"],
-                    userId: example.argument("userId")
-                )
+            serverRef: "docs",
+            enabledToolSlugs: ["docs_get_page"],
+            userId: example.argument("userId")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("mcpServers_update_tools", "400")
         await example.expectError(400) {
-        try await client.actionGateway.mcpServersUpdateTools(
-                    serverRef: "docs",
-                    enabledToolSlugs: ["docs_get_page"],
-                    userId: example.argument("userId")
-                )
+            try await client.actionGateway.mcpServersUpdateTools(
+                serverRef: "docs",
+                enabledToolSlugs: ["docs_get_page"],
+                userId: example.argument("userId")
+            )
         }
     }
 }

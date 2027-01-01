@@ -23,11 +23,11 @@ public struct ListToolkitsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListToolkitsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListToolkitsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.toolkits = try container.sdkDecodeIfPresent(.toolkits)
+        version = try container.sdkDecodeIfPresent(.version)
+        toolkits = try container.sdkDecodeIfPresent(.toolkits)
     }
 }
 
@@ -46,10 +46,10 @@ public struct ListMcpServerToolsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListMcpServerToolsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListMcpServerToolsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
+        tools = try container.sdkDecodeIfPresent(.tools)
     }
 }
 
@@ -68,10 +68,10 @@ public struct ListMcpServersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListMcpServersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListMcpServersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
+        mcpServers = try container.sdkDecodeIfPresent(.mcpServers)
     }
 }
 
@@ -98,12 +98,12 @@ public struct ListToolHealthResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListToolHealthResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListToolHealthResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeIfPresent(.snapshot)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        snapshot = try container.sdkDecodeIfPresent(.snapshot)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -126,11 +126,11 @@ public struct ListConnectionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListConnectionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListConnectionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.connections = try container.sdkDecodeIfPresent(.connections)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        connections = try container.sdkDecodeIfPresent(.connections)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -153,11 +153,11 @@ public struct ListToolbeltProviderToolsResponse: Codable, Sendable, SdkResource 
     }
 }
 
-extension ListToolbeltProviderToolsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListToolbeltProviderToolsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -176,10 +176,10 @@ public struct ListProvidersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListProvidersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListProvidersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.providers = try container.sdkDecodeIfPresent(.providers)
+        providers = try container.sdkDecodeIfPresent(.providers)
     }
 }
 
@@ -224,14 +224,14 @@ public struct ListOutputViewsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListOutputViewsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListOutputViewsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.views = try container.sdkDecodeIfPresent(.views)
-        self.toolId = try container.sdkDecodeIfPresent(.toolId)
-        self.tool = try container.sdkDecodeIfPresent(.tool)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
+        views = try container.sdkDecodeIfPresent(.views)
+        toolId = try container.sdkDecodeIfPresent(.toolId)
+        tool = try container.sdkDecodeIfPresent(.tool)
+        version = try container.sdkDecodeIfPresent(.version)
+        nextPageToken = try container.sdkDecodeIfPresent(.nextPageToken)
     }
 }
 
@@ -258,12 +258,12 @@ public struct ListToolbeltProvidersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListToolbeltProvidersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListToolbeltProvidersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
-        self.providers = try container.sdkDecodeIfPresent(.providers)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        toolbelt = try container.sdkDecodeIfPresent(.toolbelt)
+        providers = try container.sdkDecodeIfPresent(.providers)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -301,13 +301,13 @@ public struct ListToolsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListToolsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListToolsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.version = try container.sdkDecodeIfPresent(.version)
-        self.tools = try container.sdkDecodeIfPresent(.tools)
-        self.definitions = try container.sdkDecodeIfPresent(.definitions)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        version = try container.sdkDecodeIfPresent(.version)
+        tools = try container.sdkDecodeIfPresent(.tools)
+        definitions = try container.sdkDecodeIfPresent(.definitions)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -330,11 +330,11 @@ public struct ListSessionsResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListSessionsResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListSessionsResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.sessions = try container.sdkDecodeIfPresent(.sessions)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        sessions = try container.sdkDecodeIfPresent(.sessions)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -361,12 +361,12 @@ public struct ListProviderHealthResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListProviderHealthResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListProviderHealthResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.snapshot = try container.sdkDecodeIfPresent(.snapshot)
-        self.providers = try container.sdkDecodeIfPresent(.providers)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        snapshot = try container.sdkDecodeIfPresent(.snapshot)
+        providers = try container.sdkDecodeIfPresent(.providers)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }
 
@@ -390,10 +390,10 @@ public struct ListUsersResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension ListUsersResponse {
-    public init(from decoder: Decoder) throws {
+public extension ListUsersResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.userIds = try container.sdkDecodeIfPresent(.userIds)
-        self.pagination = try container.sdkDecodeIfPresent(.pagination)
+        userIds = try container.sdkDecodeIfPresent(.userIds)
+        pagination = try container.sdkDecodeIfPresent(.pagination)
     }
 }

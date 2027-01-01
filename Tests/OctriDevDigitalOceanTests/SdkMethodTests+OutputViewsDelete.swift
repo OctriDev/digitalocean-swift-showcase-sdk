@@ -10,8 +10,8 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("outputViews_delete")
         let actual = try await client.actionGateway.outputViewsDelete(
-                    viewId: "ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7"
-                )
+            viewId: "ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7"
+        )
         try example.expect(actual)
     }
 
@@ -19,9 +19,9 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("outputViews_delete", "401")
         await example.expectError(401) {
-        try await client.actionGateway.outputViewsDelete(
-                    viewId: "ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7"
-                )
+            try await client.actionGateway.outputViewsDelete(
+                viewId: "ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7"
+            )
         }
     }
 }

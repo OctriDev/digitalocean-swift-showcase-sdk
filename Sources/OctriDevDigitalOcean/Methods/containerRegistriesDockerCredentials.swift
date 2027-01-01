@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// In order to access your container registry with the Docker client or from a Kubernetes cluster, you will need to
     /// configure authentication. The necessary JSON configuration can be retrieved by sending a GET request to
     /// `/v2/registries/{registry_name}/docker-credentials`. The response will be in the format of a Docker
@@ -23,7 +23,7 @@ extension ContainerRegistriesMethods {
     ///
     /// - Parameters:
     ///   - registryName: The name of a container registry.
-    public static func registriesGetDockerCredentials(
+    static func registriesGetDockerCredentials(
         config: ClientConfig,
         registryName: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()

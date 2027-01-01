@@ -18,10 +18,10 @@ public struct RouteUpdate: Codable, Sendable {
     }
 }
 
-extension RouteUpdate {
-    public init(from decoder: Decoder) throws {
+public extension RouteUpdate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.targetUrns = try container.sdkDecodeRequired(.targetUrns)
+        targetUrns = try container.sdkDecodeRequired(.targetUrns)
     }
 }
 
@@ -44,12 +44,12 @@ public struct AllVpcSubnetRoutes: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllVpcSubnetRoutes {
-    public init(from decoder: Decoder) throws {
+public extension AllVpcSubnetRoutes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.routes = try container.sdkDecodeIfPresent(.routes)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        routes = try container.sdkDecodeIfPresent(.routes)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -98,24 +98,24 @@ public struct Route: Codable, Sendable {
         self.targetUrns = targetUrns
         self.modifiable = modifiable
         self.createdAt = createdAt
-            try sdkValidateUuid("id", self.id)
+        try sdkValidateUuid("id", self.id)
         if let value = self.createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
 }
 
-extension Route {
-    public init(from decoder: Decoder) throws {
+public extension Route {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.sdkDecodeRequired(.id)
-        self.type = try container.sdkDecodeRequired(.type)
-        self.destinationCidr = try container.sdkDecodeRequired(.destinationCidr)
-        self.targetUrns = try container.sdkDecodeRequired(.targetUrns)
-        self.modifiable = try container.sdkDecodeIfPresent(.modifiable)
-        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
-            try sdkValidateUuid("id", self.id)
-        if let value = self.createdAt {
+        id = try container.sdkDecodeRequired(.id)
+        type = try container.sdkDecodeRequired(.type)
+        destinationCidr = try container.sdkDecodeRequired(.destinationCidr)
+        targetUrns = try container.sdkDecodeRequired(.targetUrns)
+        modifiable = try container.sdkDecodeIfPresent(.modifiable)
+        createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        try sdkValidateUuid("id", id)
+        if let value = createdAt {
             try sdkValidateDateTime("created_at", sdkWireString(value))
         }
     }
@@ -140,12 +140,12 @@ public struct AllVpcRoutes: Codable, Sendable, SdkResource {
     }
 }
 
-extension AllVpcRoutes {
-    public init(from decoder: Decoder) throws {
+public extension AllVpcRoutes {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.routes = try container.sdkDecodeIfPresent(.routes)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        routes = try container.sdkDecodeIfPresent(.routes)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }
 
@@ -162,10 +162,10 @@ public struct SingleRoute: Codable, Sendable, SdkResource {
     }
 }
 
-extension SingleRoute {
-    public init(from decoder: Decoder) throws {
+public extension SingleRoute {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.route = try container.sdkDecodeIfPresent(.route)
+        route = try container.sdkDecodeIfPresent(.route)
     }
 }
 
@@ -189,11 +189,11 @@ public struct RouteCreate: Codable, Sendable {
     }
 }
 
-extension RouteCreate {
-    public init(from decoder: Decoder) throws {
+public extension RouteCreate {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.destinationCidr = try container.sdkDecodeRequired(.destinationCidr)
-        self.targetUrns = try container.sdkDecodeRequired(.targetUrns)
+        destinationCidr = try container.sdkDecodeRequired(.destinationCidr)
+        targetUrns = try container.sdkDecodeRequired(.targetUrns)
     }
 }
 

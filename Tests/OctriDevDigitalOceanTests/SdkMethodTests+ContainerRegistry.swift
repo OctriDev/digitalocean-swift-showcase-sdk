@@ -5,95 +5,87 @@ import Foundation
 @testable import OctriDevDigitalOcean
 import XCTest
 
+@available(*, deprecated)
 extension SdkMethodTests {
-    @available(*, deprecated)
     func testRegistryCreate() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_create")
         let actual = try await client.containerRegistry.registryCreate(
-                    name: "example",
-                    subscriptionTierSlug: example.argument("subscriptionTierSlug"),
-                    region: example.argument("region")
-                )
+            name: "example",
+            subscriptionTierSlug: example.argument("subscriptionTierSlug"),
+            region: example.argument("region")
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryCreate401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_create", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryCreate(
-                    name: "example",
-                    subscriptionTierSlug: example.argument("subscriptionTierSlug"),
-                    region: example.argument("region")
-                )
+            try await client.containerRegistry.registryCreate(
+                name: "example",
+                subscriptionTierSlug: example.argument("subscriptionTierSlug"),
+                region: example.argument("region")
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryDelete() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryDelete()
     }
 
-    @available(*, deprecated)
     func testRegistryDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryDelete()
+            try await client.containerRegistry.registryDelete()
         }
     }
 
-    @available(*, deprecated)
     func testRegistryDeleteRepositoryManifest() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_delete_repositoryManifest")
         _ = try await client.containerRegistry.registryDeleteRepositoryManifest(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    manifestDigest: example.argument("manifestDigest")
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            manifestDigest: example.argument("manifestDigest")
+        )
     }
 
-    @available(*, deprecated)
     func testRegistryDeleteRepositoryManifest401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete_repositoryManifest", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryDeleteRepositoryManifest(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    manifestDigest: example.argument("manifestDigest")
-                )
+            try await client.containerRegistry.registryDeleteRepositoryManifest(
+                registryName: "example",
+                repositoryName: "repo-1",
+                manifestDigest: example.argument("manifestDigest")
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryDeleteRepositoryTag() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryDeleteRepositoryTag(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    repositoryTag: "06a447a"
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            repositoryTag: "06a447a"
+        )
     }
 
-    @available(*, deprecated)
     func testRegistryDeleteRepositoryTag401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete_repositoryTag", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryDeleteRepositoryTag(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    repositoryTag: "06a447a"
-                )
+            try await client.containerRegistry.registryDeleteRepositoryTag(
+                registryName: "example",
+                repositoryName: "repo-1",
+                repositoryTag: "06a447a"
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryGet() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get")
@@ -101,60 +93,54 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryGet401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGet()
+            try await client.containerRegistry.registryGet()
         }
     }
 
-    @available(*, deprecated)
     func testRegistryGetDockerCredentials() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_dockerCredentials")
         let actual = try await client.containerRegistry.registryGetDockerCredentials(
-                    expirySeconds: 3600,
-                    readWrite: true
-                )
+            expirySeconds: 3600,
+            readWrite: true
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryGetDockerCredentials401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_dockerCredentials", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetDockerCredentials(
-                    expirySeconds: 3600,
-                    readWrite: true
-                )
+            try await client.containerRegistry.registryGetDockerCredentials(
+                expirySeconds: 3600,
+                readWrite: true
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryGetGarbageCollection() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_garbageCollection")
         let actual = try await client.containerRegistry.registryGetGarbageCollection(
-                    registryName: "example"
-                )
+            registryName: "example"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryGetGarbageCollection401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_garbageCollection", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetGarbageCollection(
-                    registryName: "example"
-                )
+            try await client.containerRegistry.registryGetGarbageCollection(
+                registryName: "example"
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryGetOptions() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_options")
@@ -162,16 +148,14 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryGetOptions401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_options", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetOptions()
+            try await client.containerRegistry.registryGetOptions()
         }
     }
 
-    @available(*, deprecated)
     func testRegistryGetSubscription() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_subscription")
@@ -179,231 +163,212 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryGetSubscription401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_subscription", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryGetSubscription()
+            try await client.containerRegistry.registryGetSubscription()
         }
     }
 
-    @available(*, deprecated)
     func testRegistryListGarbageCollections() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_garbageCollections")
         let actual = try await client.containerRegistry.registryListGarbageCollections(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryListGarbageCollections401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_garbageCollections", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListGarbageCollections(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListGarbageCollections(
+                registryName: "example",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositories() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositories")
         let actual = try await client.containerRegistry.registryListRepositories(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositories401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositories", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListRepositories(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListRepositories(
+                registryName: "example",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositoriesV2() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoriesV2")
         let actual = try await client.containerRegistry.registryListRepositoriesV2(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1,
-                    pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
-                )
+            registryName: "example",
+            perPage: 2,
+            page: 1,
+            pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositoriesV2400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("registry_list_repositoriesV2", "400")
         await example.expectError(400) {
-        try await client.containerRegistry.registryListRepositoriesV2(
-                    registryName: "example",
-                    perPage: 2,
-                    page: 1,
-                    pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
-                )
+            try await client.containerRegistry.registryListRepositoriesV2(
+                registryName: "example",
+                perPage: 2,
+                page: 1,
+                pageToken: "eyJUb2tlbiI6IkNnZGpiMjlz"
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositoryManifests() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoryManifests")
         let actual = try await client.containerRegistry.registryListRepositoryManifests(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositoryManifests401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositoryManifests", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListRepositoryManifests(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListRepositoryManifests(
+                registryName: "example",
+                repositoryName: "repo-1",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositoryTags() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoryTags")
         let actual = try await client.containerRegistry.registryListRepositoryTags(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            registryName: "example",
+            repositoryName: "repo-1",
+            perPage: 2,
+            page: 1
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryListRepositoryTags401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositoryTags", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryListRepositoryTags(
-                    registryName: "example",
-                    repositoryName: "repo-1",
-                    perPage: 2,
-                    page: 1
-                )
+            try await client.containerRegistry.registryListRepositoryTags(
+                registryName: "example",
+                repositoryName: "repo-1",
+                perPage: 2,
+                page: 1
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryRunGarbageCollection() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_run_garbageCollection")
         let actual = try await client.containerRegistry.registryRunGarbageCollection(
-                    registryName: "example",
-                    type: example.argument("type")
-                )
+            registryName: "example",
+            type: example.argument("type")
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryRunGarbageCollection401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_run_garbageCollection", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryRunGarbageCollection(
-                    registryName: "example",
-                    type: example.argument("type")
-                )
+            try await client.containerRegistry.registryRunGarbageCollection(
+                registryName: "example",
+                type: example.argument("type")
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryUpdateGarbageCollection() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_update_garbageCollection")
         let actual = try await client.containerRegistry.registryUpdateGarbageCollection(
-                    registryName: "example",
-                    garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
-                    cancel: true
-                )
+            registryName: "example",
+            garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
+            cancel: true
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryUpdateGarbageCollection401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_update_garbageCollection", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryUpdateGarbageCollection(
-                    registryName: "example",
-                    garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
-                    cancel: true
-                )
+            try await client.containerRegistry.registryUpdateGarbageCollection(
+                registryName: "example",
+                garbageCollectionUuid: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8",
+                cancel: true
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryUpdateSubscription() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_update_subscription")
         let actual = try await client.containerRegistry.registryUpdateSubscription(
-                    tierSlug: example.argument("tierSlug")
-                )
+            tierSlug: example.argument("tierSlug")
+        )
         try example.expect(actual)
     }
 
-    @available(*, deprecated)
     func testRegistryUpdateSubscription401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_update_subscription", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryUpdateSubscription(
-                    tierSlug: example.argument("tierSlug")
-                )
+            try await client.containerRegistry.registryUpdateSubscription(
+                tierSlug: example.argument("tierSlug")
+            )
         }
     }
 
-    @available(*, deprecated)
     func testRegistryValidateName() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryValidateName(
-                    name: "example"
-                )
+            name: "example"
+        )
     }
 
-    @available(*, deprecated)
     func testRegistryValidateName401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_validate_name", "401")
         await example.expectError(401) {
-        try await client.containerRegistry.registryValidateName(
-                    name: "example"
-                )
+            try await client.containerRegistry.registryValidateName(
+                name: "example"
+            )
         }
     }
 }

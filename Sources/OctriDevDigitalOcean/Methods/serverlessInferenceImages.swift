@@ -7,8 +7,8 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ServerlessInferenceMethods {
-    public struct InferenceCreateImageOptions: Codable, Sendable {
+public extension ServerlessInferenceMethods {
+    struct InferenceCreateImageOptions: Codable, Sendable {
         public var prompt: String
         public var model: String
         public var n: Int
@@ -81,7 +81,7 @@ extension ServerlessInferenceMethods {
     ///     than 0 to receive progressive updates of the image as it is being generated.
     ///   - user: A unique identifier representing your end-user, which can help
     ///     DigitalOcean to monitor and detect abuse.
-    public static func inferenceCreateImage(
+    static func inferenceCreateImage(
         config: ClientConfig,
         options: InferenceCreateImageOptions,
         requestOptions: RequestOptions? = nil
@@ -144,33 +144,33 @@ extension ServerlessInferenceMethods {
 
         func encode(to encoder: Encoder) throws {
             var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-            try keyedContainer.encode(self.prompt, forKey: SdkCodingKey("prompt"))
-            try keyedContainer.encode(self.model, forKey: SdkCodingKey("model"))
-            try keyedContainer.encode(self.n, forKey: SdkCodingKey("n"))
-            try keyedContainer.encodeIfPresent(self.moderation, forKey: SdkCodingKey("moderation"))
-            try keyedContainer.encodeIfPresent(self.background, forKey: SdkCodingKey("background"))
-            try keyedContainer.encodeIfPresent(self.outputFormat, forKey: SdkCodingKey("output_format"))
-            try keyedContainer.encodeIfPresent(self.outputCompression, forKey: SdkCodingKey("output_compression"))
-            try keyedContainer.encodeIfPresent(self.quality, forKey: SdkCodingKey("quality"))
-            try keyedContainer.encodeIfPresent(self.size, forKey: SdkCodingKey("size"))
-            try keyedContainer.encodeIfPresent(self.stream, forKey: SdkCodingKey("stream"))
-            try keyedContainer.encodeIfPresent(self.partialImages, forKey: SdkCodingKey("partial_images"))
-            try keyedContainer.encodeIfPresent(self.user, forKey: SdkCodingKey("user"))
+            try keyedContainer.encode(prompt, forKey: SdkCodingKey("prompt"))
+            try keyedContainer.encode(model, forKey: SdkCodingKey("model"))
+            try keyedContainer.encode(n, forKey: SdkCodingKey("n"))
+            try keyedContainer.encodeIfPresent(moderation, forKey: SdkCodingKey("moderation"))
+            try keyedContainer.encodeIfPresent(background, forKey: SdkCodingKey("background"))
+            try keyedContainer.encodeIfPresent(outputFormat, forKey: SdkCodingKey("output_format"))
+            try keyedContainer.encodeIfPresent(outputCompression, forKey: SdkCodingKey("output_compression"))
+            try keyedContainer.encodeIfPresent(quality, forKey: SdkCodingKey("quality"))
+            try keyedContainer.encodeIfPresent(size, forKey: SdkCodingKey("size"))
+            try keyedContainer.encodeIfPresent(stream, forKey: SdkCodingKey("stream"))
+            try keyedContainer.encodeIfPresent(partialImages, forKey: SdkCodingKey("partial_images"))
+            try keyedContainer.encodeIfPresent(user, forKey: SdkCodingKey("user"))
         }
 
         init(options: InferenceCreateImageOptions) {
-            self.prompt = options.prompt
-            self.model = options.model
-            self.n = options.n
-            self.moderation = options.moderation
-            self.background = options.background
-            self.outputFormat = options.outputFormat
-            self.outputCompression = options.outputCompression
-            self.quality = options.quality
-            self.size = options.size
-            self.stream = options.stream
-            self.partialImages = options.partialImages
-            self.user = options.user
+            prompt = options.prompt
+            model = options.model
+            n = options.n
+            moderation = options.moderation
+            background = options.background
+            outputFormat = options.outputFormat
+            outputCompression = options.outputCompression
+            quality = options.quality
+            size = options.size
+            stream = options.stream
+            partialImages = options.partialImages
+            user = options.user
         }
     }
 }

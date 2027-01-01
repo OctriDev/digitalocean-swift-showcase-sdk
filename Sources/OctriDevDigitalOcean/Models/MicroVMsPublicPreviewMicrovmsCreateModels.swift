@@ -17,10 +17,10 @@ public struct MicrovmCreated: Codable, Sendable, SdkResource {
     }
 }
 
-extension MicrovmCreated {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmCreated {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.microvm = try container.sdkDecodeIfPresent(.microvm)
+        microvm = try container.sdkDecodeIfPresent(.microvm)
     }
 }
 
@@ -45,11 +45,11 @@ public struct MicrovmSizeRequest: Codable, Sendable {
     }
 }
 
-extension MicrovmSizeRequest {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmSizeRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.cpu = try container.sdkDecodeRequired(.cpu)
-        self.memory = try container.sdkDecodeRequired(.memory)
+        cpu = try container.sdkDecodeRequired(.cpu)
+        memory = try container.sdkDecodeRequired(.memory)
     }
 }
 
@@ -145,7 +145,7 @@ public struct MicrovmCreateRequest: Codable, Sendable {
         self.ports = ports
         self.environment = environment
         self.tags = tags
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
+        try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
         if let value = self.vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
@@ -155,27 +155,27 @@ public struct MicrovmCreateRequest: Codable, Sendable {
     }
 }
 
-extension MicrovmCreateRequest {
-    public init(from decoder: Decoder) throws {
+public extension MicrovmCreateRequest {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.name = try container.sdkDecodeRequired(.name)
-        self.source = try container.sdkDecodeRequired(.source)
-        self.region = try container.sdkDecodeIfPresent(.region)
-        self.size = try container.sdkDecodeIfPresent(.size)
-        self.networking = try container.sdkDecodeIfPresent(.networking)
-        self.vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
-        self.autoPause = try container.sdkDecodeIfPresent(.autoPause)
-        self.autoResume = try container.sdkDecodeIfPresent(.autoResume)
-        self.httpPort = try container.sdkDecodeIfPresent(.httpPort)
-        self.httpProtocol = try container.sdkDecodeIfPresent(.httpProtocol)
-        self.ports = try container.sdkDecodeIfPresent(.ports)
-        self.environment = try container.sdkDecodeIfPresent(.environment)
-        self.tags = try container.sdkDecodeIfPresent(.tags)
-            try sdkValidatePattern("name", self.name, #"^[a-z0-9-]{1,63}$"#)
-        if let value = self.vpcUuid {
+        name = try container.sdkDecodeRequired(.name)
+        source = try container.sdkDecodeRequired(.source)
+        region = try container.sdkDecodeIfPresent(.region)
+        size = try container.sdkDecodeIfPresent(.size)
+        networking = try container.sdkDecodeIfPresent(.networking)
+        vpcUuid = try container.sdkDecodeIfPresent(.vpcUuid)
+        autoPause = try container.sdkDecodeIfPresent(.autoPause)
+        autoResume = try container.sdkDecodeIfPresent(.autoResume)
+        httpPort = try container.sdkDecodeIfPresent(.httpPort)
+        httpProtocol = try container.sdkDecodeIfPresent(.httpProtocol)
+        ports = try container.sdkDecodeIfPresent(.ports)
+        environment = try container.sdkDecodeIfPresent(.environment)
+        tags = try container.sdkDecodeIfPresent(.tags)
+        try sdkValidatePattern("name", name, #"^[a-z0-9-]{1,63}$"#)
+        if let value = vpcUuid {
             try sdkValidateUuid("vpc_uuid", value)
         }
-        if let value = self.ports {
+        if let value = ports {
             try validateItems("ports", value, min: nil, max: 5)
         }
     }

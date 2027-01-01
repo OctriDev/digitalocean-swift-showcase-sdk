@@ -27,7 +27,7 @@ public final class InsightsNamespace: Sendable {
         resourceUrn: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListAlertInstancesResponse {
-        return try await InsightsMethods.insightsListAlertInstances(
+        try await InsightsMethods.insightsListAlertInstances(
             config: config,
             perPage: perPage,
             page: page,
@@ -43,7 +43,7 @@ public final class InsightsNamespace: Sendable {
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertInstanceResponse {
-        return try await InsightsMethods.insightsGetAlertInstance(
+        try await InsightsMethods.insightsGetAlertInstance(
             config: config,
             id: id,
             requestOptions: requestOptions
@@ -58,7 +58,7 @@ public final class InsightsNamespace: Sendable {
         resourceUrn: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InsightsListAlertRulesResponse {
-        return try await InsightsMethods.insightsListAlertRules(
+        try await InsightsMethods.insightsListAlertRules(
             config: config,
             page: page,
             perPage: perPage,
@@ -81,7 +81,7 @@ public final class InsightsNamespace: Sendable {
         body: AlertRuleCreateRequest,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertRuleResponse {
-        return try await InsightsMethods.insightsCreateAlertRule(
+        try await InsightsMethods.insightsCreateAlertRule(
             config: config,
             body: body,
             requestOptions: requestOptions
@@ -90,7 +90,7 @@ public final class InsightsNamespace: Sendable {
 
     /// To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`.
     public func getAlertRule(id: String, requestOptions: RequestOptions? = nil) async throws -> AlertRuleResponse {
-        return try await InsightsMethods.insightsGetAlertRule(config: config, id: id, requestOptions: requestOptions)
+        try await InsightsMethods.insightsGetAlertRule(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// This PUT endpoint uses merge semantics. To update an alert rule, send a request to
@@ -102,7 +102,7 @@ public final class InsightsNamespace: Sendable {
         status: AlertRuleRequestStatus? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AlertRuleResponse {
-        return try await InsightsMethods.insightsUpdateAlertRule(
+        try await InsightsMethods.insightsUpdateAlertRule(
             config: config,
             id: id,
             spec: spec,
@@ -114,7 +114,7 @@ public final class InsightsNamespace: Sendable {
     /// To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`.
     @discardableResult
     public func deleteAlertRule(id: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
-        return try await InsightsMethods.insightsDeleteAlertRule(config: config, id: id, requestOptions: requestOptions)
+        try await InsightsMethods.insightsDeleteAlertRule(config: config, id: id, requestOptions: requestOptions)
     }
 
     /// To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
@@ -124,7 +124,7 @@ public final class InsightsNamespace: Sendable {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> InsightsListNotificationChannelsResponse {
-        return try await InsightsMethods.insightsListNotificationChannels(
+        try await InsightsMethods.insightsListNotificationChannels(
             config: config,
             page: page,
             perPage: perPage,
@@ -133,19 +133,19 @@ public final class InsightsNamespace: Sendable {
     }
 }
 
-extension InsightsNamespace {
+public extension InsightsNamespace {
     /// To create a notification channel, send a POST request to `/v2/insights/notification-channels` with a `name` and
     /// exactly one of `email`, `slack`, or `webhook`. Email recipients must be verified team member addresses. Webhook
     /// URLs must use HTTPS. Secret fields (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads
     /// never return secret values; they include optional `*_status` objects when a secret is configured.
-    public func createNotificationChannel(
+    func createNotificationChannel(
         name: String,
         email: EmailNotificationConfig? = nil,
         slack: SlackNotificationConfigRequest? = nil,
         webhook: WebhookNotificationConfigRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NotificationChannelResponse {
-        return try await InsightsMethods.insightsCreateNotificationChannel(
+        try await InsightsMethods.insightsCreateNotificationChannel(
             config: config,
             name: name,
             email: email,
@@ -158,11 +158,11 @@ extension InsightsNamespace {
     /// To retrieve a notification channel, send a GET request to `/v2/insights/notification-channels/{id}`. Secret
     /// credentials are never returned. When a secret is configured, the response includes an optional `*_status` object
     /// (for example `webhook_url_status`) with `configured: true`.
-    public func getNotificationChannel(
+    func getNotificationChannel(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> NotificationChannelResponse {
-        return try await InsightsMethods.insightsGetNotificationChannel(
+        try await InsightsMethods.insightsGetNotificationChannel(
             config: config,
             id: id,
             requestOptions: requestOptions
@@ -173,7 +173,7 @@ extension InsightsNamespace {
     /// and exactly one of `email`, `slack`, or `webhook`. Sending a secret field rotates it; omitting the secret field
     /// keeps the existing value. Responses never return secret values; they include optional `*_status` objects when a
     /// secret is configured.
-    public func updateNotificationChannel(
+    func updateNotificationChannel(
         id: String,
         name: String,
         email: EmailNotificationConfig? = nil,
@@ -181,7 +181,7 @@ extension InsightsNamespace {
         webhook: WebhookNotificationConfigRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> NotificationChannelResponse {
-        return try await InsightsMethods.insightsUpdateNotificationChannel(
+        try await InsightsMethods.insightsUpdateNotificationChannel(
             config: config,
             id: id,
             name: name,
@@ -195,11 +195,11 @@ extension InsightsNamespace {
     /// To delete a notification channel, send a DELETE request to `/v2/insights/notification-channels/{id}`. Deleting a
     /// channel that is still referenced by one or more alert rules returns `409 Conflict`.
     @discardableResult
-    public func deleteNotificationChannel(
+    func deleteNotificationChannel(
         id: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> SdkEmptyResponse {
-        return try await InsightsMethods.insightsDeleteNotificationChannel(
+        try await InsightsMethods.insightsDeleteNotificationChannel(
             config: config,
             id: id,
             requestOptions: requestOptions
@@ -208,14 +208,14 @@ extension InsightsNamespace {
 
     /// To evaluate a PromQL expression at a single point in time, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/query`.
-    public func getPromQuery(
+    func getPromQuery(
         region: String,
         query: String,
         time: String? = nil,
         timeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromQueryResponse {
-        return try await InsightsMethods.insightsGetPromQuery(
+        try await InsightsMethods.insightsGetPromQuery(
             config: config,
             region: region,
             query: query,
@@ -227,14 +227,14 @@ extension InsightsNamespace {
 
     /// To evaluate a PromQL expression at a single point in time, send a POST request to
     /// `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded` parameters.
-    public func postPromQuery(
+    func postPromQuery(
         region: String,
         query: String,
         time: String? = nil,
         timeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromQueryResponse {
-        return try await InsightsMethods.insightsPostPromQuery(
+        try await InsightsMethods.insightsPostPromQuery(
             config: config,
             region: region,
             query: query,
@@ -246,7 +246,7 @@ extension InsightsNamespace {
 
     /// To evaluate a PromQL expression over a time range, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/query_range`.
-    public func getPromQueryRange(
+    func getPromQueryRange(
         region: String,
         query: String,
         start: String,
@@ -255,7 +255,7 @@ extension InsightsNamespace {
         timeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromQueryRangeResponse {
-        return try await InsightsMethods.insightsGetPromQueryRange(
+        try await InsightsMethods.insightsGetPromQueryRange(
             config: config,
             region: region,
             query: query,
@@ -269,7 +269,7 @@ extension InsightsNamespace {
 
     /// To evaluate a PromQL expression over a time range, send a POST request to
     /// `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
-    public func postPromQueryRange(
+    func postPromQueryRange(
         region: String,
         query: String,
         start: String,
@@ -278,7 +278,7 @@ extension InsightsNamespace {
         timeout: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromQueryRangeResponse {
-        return try await InsightsMethods.insightsPostPromQueryRange(
+        try await InsightsMethods.insightsPostPromQueryRange(
             config: config,
             region: region,
             query: query,
@@ -291,16 +291,16 @@ extension InsightsNamespace {
     }
 }
 
-extension InsightsNamespace {
+public extension InsightsNamespace {
     /// To list label names, send a GET request to `/v2/insights/query/{region}/prom/api/v1/labels`.
-    public func getPromLabels(
+    func getPromLabels(
         region: String,
         start: String? = nil,
         end: String? = nil,
         match: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromStringListResponse {
-        return try await InsightsMethods.insightsGetPromLabels(
+        try await InsightsMethods.insightsGetPromLabels(
             config: config,
             region: region,
             start: start,
@@ -312,14 +312,14 @@ extension InsightsNamespace {
 
     /// To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels` with
     /// `application/x-www-form-urlencoded` parameters.
-    public func postPromLabels(
+    func postPromLabels(
         region: String,
         start: String? = nil,
         end: String? = nil,
         match: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromStringListResponse {
-        return try await InsightsMethods.insightsPostPromLabels(
+        try await InsightsMethods.insightsPostPromLabels(
             config: config,
             region: region,
             start: start,
@@ -331,7 +331,7 @@ extension InsightsNamespace {
 
     /// To list values for a label name, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/label/{name}/values`.
-    public func getPromLabelValues(
+    func getPromLabelValues(
         region: String,
         name: String,
         start: String? = nil,
@@ -339,7 +339,7 @@ extension InsightsNamespace {
         match: [String]? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromStringListResponse {
-        return try await InsightsMethods.insightsGetPromLabelValues(
+        try await InsightsMethods.insightsGetPromLabelValues(
             config: config,
             region: region,
             name: name,
@@ -352,14 +352,14 @@ extension InsightsNamespace {
 
     /// To find series matching one or more selectors, send a GET request to
     /// `/v2/insights/query/{region}/prom/api/v1/series`.
-    public func getPromSeries(
+    func getPromSeries(
         region: String,
         match: [String],
         start: String? = nil,
         end: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromSeriesResponse {
-        return try await InsightsMethods.insightsGetPromSeries(
+        try await InsightsMethods.insightsGetPromSeries(
             config: config,
             region: region,
             match: match,
@@ -371,14 +371,14 @@ extension InsightsNamespace {
 
     /// To find series matching one or more selectors, send a POST request to
     /// `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded` parameters.
-    public func postPromSeries(
+    func postPromSeries(
         region: String,
         match: [String],
         start: String? = nil,
         end: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> PromSeriesResponse {
-        return try await InsightsMethods.insightsPostPromSeries(
+        try await InsightsMethods.insightsPostPromSeries(
             config: config,
             region: region,
             match: match,
@@ -392,7 +392,7 @@ extension InsightsNamespace {
     /// body describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7
     /// days. `pagination.limit` defaults to 100 and is clamped to 1000. Cursor pagination requires ordering by
     /// `timestamp` alone; other sort orders return `has_more: false` and cannot be paged.
-    public func postLogsSearch(
+    func postLogsSearch(
         region: String,
         timeRange: LogsTimeRange,
         filter: LogsFilterExpression? = nil,
@@ -400,7 +400,7 @@ extension InsightsNamespace {
         pagination: LogsPaginationRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> LogsSearchResponse {
-        return try await InsightsMethods.insightsPostLogsSearch(
+        try await InsightsMethods.insightsPostLogsSearch(
             config: config,
             region: region,
             timeRange: timeRange,
@@ -425,7 +425,7 @@ extension InsightsNamespace {
     /// `404` for an unknown region) come from the API gateway and use the standard JSON error object with `id` and
     /// `message`. `403` is also returned for accounts that are in a trial or not in good standing. If the regional
     /// traces backend cannot be reached, the response is `502` with a `text/plain` body.
-    public func postTracesSearch(
+    func postTracesSearch(
         region: String,
         timeRange: TracesTimeRange,
         filter: TracesFilterExpression? = nil,
@@ -433,7 +433,7 @@ extension InsightsNamespace {
         pagination: TracesPaginationRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TracesSearchResponse {
-        return try await InsightsMethods.insightsPostTracesSearch(
+        try await InsightsMethods.insightsPostTracesSearch(
             config: config,
             region: region,
             timeRange: timeRange,
@@ -459,14 +459,14 @@ extension InsightsNamespace {
     /// trial or not in good standing. If the regional traces backend cannot be reached, the response is `502` with a
     /// `text/plain` body. JSON field names are camelCase (`traceId`, `spanId`, `startTime`, `endTime`, `durationNs`,
     /// `serviceName`, `statusCode`, `parentSpanId`).
-    public func getTrace(
+    func getTrace(
         region: String,
         traceId: String,
         from: String? = nil,
         to: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> TracesTraceResponse {
-        return try await InsightsMethods.insightsGetTrace(
+        try await InsightsMethods.insightsGetTrace(
             config: config,
             region: region,
             traceId: traceId,
@@ -477,13 +477,13 @@ extension InsightsNamespace {
     }
 }
 
-extension InsightsNamespace {
+public extension InsightsNamespace {
     /// To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
     /// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
     /// `pagination.limit` defaults to 100 and must be between 1 and 1000. Results are ordered by `startTime` descending
     /// by default. Cursor-based pagination is not yet supported; `pagination.hasMore` indicates whether additional
     /// spans matched beyond the returned page.
-    public func postSpansSearch(
+    func postSpansSearch(
         region: String,
         timeRange: SpansTimeRange,
         filter: SpansFilterExpression? = nil,
@@ -491,7 +491,7 @@ extension InsightsNamespace {
         pagination: SpansPaginationRequest? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> SpansSearchResponse {
-        return try await InsightsMethods.insightsPostSpansSearch(
+        try await InsightsMethods.insightsPostSpansSearch(
             config: config,
             region: region,
             timeRange: timeRange,

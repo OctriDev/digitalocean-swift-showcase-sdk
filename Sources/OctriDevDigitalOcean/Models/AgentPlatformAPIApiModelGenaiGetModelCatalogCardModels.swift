@@ -31,12 +31,12 @@ public struct ApiModelScaledPricing: Codable, Sendable {
     }
 }
 
-extension ApiModelScaledPricing {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelScaledPricing {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.intervals = try container.sdkDecodeIfPresent(.intervals)
-        self.maxPrices = try container.sdkDecodeIfPresent(.maxPrices)
-        self.minPrices = try container.sdkDecodeIfPresent(.minPrices)
+        intervals = try container.sdkDecodeIfPresent(.intervals)
+        maxPrices = try container.sdkDecodeIfPresent(.maxPrices)
+        minPrices = try container.sdkDecodeIfPresent(.minPrices)
     }
 }
 
@@ -71,16 +71,16 @@ public struct ApiModelPricingInterval: Codable, Sendable {
     }
 }
 
-extension ApiModelPricingInterval {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelPricingInterval {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.endTime = try container.sdkDecodeIfPresent(.endTime)
-        self.prices = try container.sdkDecodeIfPresent(.prices)
-        self.startTime = try container.sdkDecodeIfPresent(.startTime)
-        if let value = self.endTime {
+        endTime = try container.sdkDecodeIfPresent(.endTime)
+        prices = try container.sdkDecodeIfPresent(.prices)
+        startTime = try container.sdkDecodeIfPresent(.startTime)
+        if let value = endTime {
             try sdkValidateDateTime("end_time", sdkWireString(value))
         }
-        if let value = self.startTime {
+        if let value = startTime {
             try sdkValidateDateTime("start_time", sdkWireString(value))
         }
     }
@@ -137,15 +137,15 @@ public struct ApiModelPricingVariant: Codable, Sendable {
     }
 }
 
-extension ApiModelPricingVariant {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelPricingVariant {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.currency = try container.sdkDecodeIfPresent(.currency)
-        self.label = try container.sdkDecodeIfPresent(.label)
-        self.mode = try container.sdkDecodeIfPresent(.mode)
-        self.prices = try container.sdkDecodeIfPresent(.prices)
-        self.scaledPricing = try container.sdkDecodeIfPresent(.scaledPricing)
-        self.tier = try container.sdkDecodeIfPresent(.tier)
+        currency = try container.sdkDecodeIfPresent(.currency)
+        label = try container.sdkDecodeIfPresent(.label)
+        mode = try container.sdkDecodeIfPresent(.mode)
+        prices = try container.sdkDecodeIfPresent(.prices)
+        scaledPricing = try container.sdkDecodeIfPresent(.scaledPricing)
+        tier = try container.sdkDecodeIfPresent(.tier)
     }
 }
 
@@ -163,10 +163,10 @@ public struct ApiModelPricingDetail: Codable, Sendable {
     }
 }
 
-extension ApiModelPricingDetail {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelPricingDetail {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.variants = try container.sdkDecodeIfPresent(.variants)
+        variants = try container.sdkDecodeIfPresent(.variants)
     }
 }
 
@@ -290,29 +290,29 @@ public struct ApiModelCatalogCard: Codable, Sendable {
     }
 }
 
-extension ApiModelCatalogCard {
-    public init(from decoder: Decoder) throws {
+public extension ApiModelCatalogCard {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.availability = try container.sdkDecodeIfPresent(.availability)
-        self.badges = try container.sdkDecodeIfPresent(.badges)
-        self.benchmarkScore = try container.sdkDecodeIfPresent(.benchmarkScore)
-        self.capabilities = try container.sdkDecodeIfPresent(.capabilities)
-        self.codeSnippets = try container.sdkDecodeIfPresent(.codeSnippets)
-        self.contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
-        self.creator = try container.sdkDecodeIfPresent(.creator)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.huggingFaceId = try container.sdkDecodeIfPresent(.huggingFaceId)
-        self.id = try container.sdkDecodeIfPresent(.id)
-        self.maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
-        self.modalities = try container.sdkDecodeIfPresent(.modalities)
-        self.modelId = try container.sdkDecodeIfPresent(.modelId)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.parameterCount = try container.sdkDecodeIfPresent(.parameterCount)
-        self.pricing = try container.sdkDecodeIfPresent(.pricing)
-        self.pricingDetail = try container.sdkDecodeIfPresent(.pricingDetail)
-        self.provider = try container.sdkDecodeIfPresent(.provider)
-        self.shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
-        self.type = try container.sdkDecodeIfPresent(.type)
+        availability = try container.sdkDecodeIfPresent(.availability)
+        badges = try container.sdkDecodeIfPresent(.badges)
+        benchmarkScore = try container.sdkDecodeIfPresent(.benchmarkScore)
+        capabilities = try container.sdkDecodeIfPresent(.capabilities)
+        codeSnippets = try container.sdkDecodeIfPresent(.codeSnippets)
+        contextWindow = try container.sdkDecodeIfPresent(.contextWindow)
+        creator = try container.sdkDecodeIfPresent(.creator)
+        description = try container.sdkDecodeIfPresent(.description)
+        huggingFaceId = try container.sdkDecodeIfPresent(.huggingFaceId)
+        id = try container.sdkDecodeIfPresent(.id)
+        maxOutputTokens = try container.sdkDecodeIfPresent(.maxOutputTokens)
+        modalities = try container.sdkDecodeIfPresent(.modalities)
+        modelId = try container.sdkDecodeIfPresent(.modelId)
+        name = try container.sdkDecodeIfPresent(.name)
+        parameterCount = try container.sdkDecodeIfPresent(.parameterCount)
+        pricing = try container.sdkDecodeIfPresent(.pricing)
+        pricingDetail = try container.sdkDecodeIfPresent(.pricingDetail)
+        provider = try container.sdkDecodeIfPresent(.provider)
+        shortDescription = try container.sdkDecodeIfPresent(.shortDescription)
+        type = try container.sdkDecodeIfPresent(.type)
     }
 }
 

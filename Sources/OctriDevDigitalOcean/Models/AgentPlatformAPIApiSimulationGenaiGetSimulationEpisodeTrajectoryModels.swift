@@ -21,11 +21,11 @@ public struct ApiSimulationTrajectoryMessageTokens: Codable, Sendable {
     }
 }
 
-extension ApiSimulationTrajectoryMessageTokens {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationTrajectoryMessageTokens {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.input = try container.sdkDecodeIfPresent(.input)
-        self.output = try container.sdkDecodeIfPresent(.output)
+        input = try container.sdkDecodeIfPresent(.input)
+        output = try container.sdkDecodeIfPresent(.output)
     }
 }
 
@@ -68,15 +68,15 @@ public struct ApiSimulationTrajectoryToolCall: Codable, Sendable {
     }
 }
 
-extension ApiSimulationTrajectoryToolCall {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationTrajectoryToolCall {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.description = try container.sdkDecodeIfPresent(.description)
-        self.inputParameters = try container.sdkDecodeIfPresent(.inputParameters)
-        self.name = try container.sdkDecodeIfPresent(.name)
-        self.ok = try container.sdkDecodeIfPresent(.ok)
-        self.output = try container.sdkDecodeIfPresent(.output)
-        self.toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
+        description = try container.sdkDecodeIfPresent(.description)
+        inputParameters = try container.sdkDecodeIfPresent(.inputParameters)
+        name = try container.sdkDecodeIfPresent(.name)
+        ok = try container.sdkDecodeIfPresent(.ok)
+        output = try container.sdkDecodeIfPresent(.output)
+        toolCallId = try container.sdkDecodeIfPresent(.toolCallId)
     }
 }
 
@@ -102,12 +102,12 @@ public struct ApiSimulationTrajectoryJudgeCriterion: Codable, Sendable {
     }
 }
 
-extension ApiSimulationTrajectoryJudgeCriterion {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationTrajectoryJudgeCriterion {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.criterion = try container.sdkDecodeIfPresent(.criterion)
-        self.passed = try container.sdkDecodeIfPresent(.passed)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        criterion = try container.sdkDecodeIfPresent(.criterion)
+        passed = try container.sdkDecodeIfPresent(.passed)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
     }
 }
 
@@ -224,27 +224,27 @@ public struct ApiSimulationTrajectory: Codable, Sendable {
     }
 }
 
-extension ApiSimulationTrajectory {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationTrajectory {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.agentId = try container.sdkDecodeIfPresent(.agentId)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.durationSec = try container.sdkDecodeIfPresent(.durationSec)
-        self.evaluationMetrics = try container.sdkDecodeIfPresent(.evaluationMetrics)
-        self.failureReason = try container.sdkDecodeIfPresent(.failureReason)
-        self.episodeIndex = try container.sdkDecodeIfPresent(.episodeIndex)
-        self.episodeUuid = try container.sdkDecodeIfPresent(.episodeUuid)
-        self.judge = try container.sdkDecodeIfPresent(.judge)
-        self.maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
-        self.messages = try container.sdkDecodeIfPresent(.messages)
-        self.runUuid = try container.sdkDecodeIfPresent(.runUuid)
-        self.scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
-        self.sessionId = try container.sdkDecodeIfPresent(.sessionId)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
-        self.turnCount = try container.sdkDecodeIfPresent(.turnCount)
-        self.verdict = try container.sdkDecodeIfPresent(.verdict)
+        agentId = try container.sdkDecodeIfPresent(.agentId)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        durationSec = try container.sdkDecodeIfPresent(.durationSec)
+        evaluationMetrics = try container.sdkDecodeIfPresent(.evaluationMetrics)
+        failureReason = try container.sdkDecodeIfPresent(.failureReason)
+        episodeIndex = try container.sdkDecodeIfPresent(.episodeIndex)
+        episodeUuid = try container.sdkDecodeIfPresent(.episodeUuid)
+        judge = try container.sdkDecodeIfPresent(.judge)
+        maxTurns = try container.sdkDecodeIfPresent(.maxTurns)
+        messages = try container.sdkDecodeIfPresent(.messages)
+        runUuid = try container.sdkDecodeIfPresent(.runUuid)
+        scenarioUuid = try container.sdkDecodeIfPresent(.scenarioUuid)
+        sessionId = try container.sdkDecodeIfPresent(.sessionId)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        status = try container.sdkDecodeIfPresent(.status)
+        tokenUsage = try container.sdkDecodeIfPresent(.tokenUsage)
+        turnCount = try container.sdkDecodeIfPresent(.turnCount)
+        verdict = try container.sdkDecodeIfPresent(.verdict)
     }
 }
 
@@ -277,12 +277,12 @@ public struct ApiSimulationTrajectoryJudgeResult: Codable, Sendable {
     }
 }
 
-extension ApiSimulationTrajectoryJudgeResult {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationTrajectoryJudgeResult {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.criteriaPassFail = try container.sdkDecodeIfPresent(.criteriaPassFail)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.verdict = try container.sdkDecodeIfPresent(.verdict)
+        criteriaPassFail = try container.sdkDecodeIfPresent(.criteriaPassFail)
+        reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        verdict = try container.sdkDecodeIfPresent(.verdict)
     }
 }
 
@@ -337,16 +337,16 @@ public struct ApiSimulationTrajectoryMessage: Codable, Sendable {
     }
 }
 
-extension ApiSimulationTrajectoryMessage {
-    public init(from decoder: Decoder) throws {
+public extension ApiSimulationTrajectoryMessage {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.completedAt = try container.sdkDecodeIfPresent(.completedAt)
-        self.content = try container.sdkDecodeIfPresent(.content)
-        self.role = try container.sdkDecodeIfPresent(.role)
-        self.startedAt = try container.sdkDecodeIfPresent(.startedAt)
-        self.tokens = try container.sdkDecodeIfPresent(.tokens)
-        self.toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
-        self.turnIndex = try container.sdkDecodeIfPresent(.turnIndex)
+        completedAt = try container.sdkDecodeIfPresent(.completedAt)
+        content = try container.sdkDecodeIfPresent(.content)
+        role = try container.sdkDecodeIfPresent(.role)
+        startedAt = try container.sdkDecodeIfPresent(.startedAt)
+        tokens = try container.sdkDecodeIfPresent(.tokens)
+        toolCalls = try container.sdkDecodeIfPresent(.toolCalls)
+        turnIndex = try container.sdkDecodeIfPresent(.turnIndex)
     }
 }
 

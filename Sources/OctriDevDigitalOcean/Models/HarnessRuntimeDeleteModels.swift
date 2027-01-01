@@ -22,12 +22,12 @@ public struct DeleteTemplateResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeleteTemplateResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteTemplateResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.templateId = try container.sdkDecodeIfPresent(.templateId)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
-        if let value = self.templateId {
+        templateId = try container.sdkDecodeIfPresent(.templateId)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
+        if let value = templateId {
             try sdkValidateUuid("template_id", value)
         }
     }
@@ -51,10 +51,10 @@ public struct DeleteCheckpointResponse: Codable, Sendable, SdkResource {
     }
 }
 
-extension DeleteCheckpointResponse {
-    public init(from decoder: Decoder) throws {
+public extension DeleteCheckpointResponse {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.checkpointId = try container.sdkDecodeIfPresent(.checkpointId)
-        self.deleted = try container.sdkDecodeIfPresent(.deleted)
+        checkpointId = try container.sdkDecodeIfPresent(.checkpointId)
+        deleted = try container.sdkDecodeIfPresent(.deleted)
     }
 }

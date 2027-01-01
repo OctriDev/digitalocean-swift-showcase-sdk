@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AgentPlatformApiMethods {
+public extension AgentPlatformApiMethods {
     /// To create scheduled indexing for a knowledge base, send a POST request to `/v2/gen-ai/scheduled-indexing`.
     ///
     /// - Parameters:
@@ -15,7 +15,7 @@ extension AgentPlatformApiMethods {
     ///     e.g. Monday begins with 1 )
     ///   - knowledgeBaseUuid: Knowledge base uuid for which the schedule is created
     ///   - time: Time of execution (HH:MM) UTC
-    public static func genaiCreateScheduledIndexing(
+    static func genaiCreateScheduledIndexing(
         config: ClientConfig,
         days: [Int]? = nil,
         knowledgeBaseUuid: String? = nil,
@@ -41,7 +41,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - knowledgeBaseUuid: UUID of the scheduled indexing entry
-    public static func genaiGetScheduledIndexing(
+    static func genaiGetScheduledIndexing(
         config: ClientConfig,
         knowledgeBaseUuid: String,
         requestOptions: RequestOptions? = nil
@@ -61,7 +61,7 @@ extension AgentPlatformApiMethods {
             "GET",
             [
                 "/v2/gen-ai/scheduled-indexing/knowledge-base/",
-                sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid)
+                sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
             ].joined(),
             config: config,
             decoder: .json,
@@ -72,7 +72,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -82,7 +82,7 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: UUID of the scheduled indexing
-    public static func genaiDeleteScheduledIndexing(
+    static func genaiDeleteScheduledIndexing(
         config: ClientConfig,
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -99,7 +99,7 @@ extension AgentPlatformApiMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -113,8 +113,8 @@ struct GenaiCreateScheduledIndexingRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.days, forKey: SdkCodingKey("days"))
-        try keyedContainer.encodeIfPresent(self.knowledgeBaseUuid, forKey: SdkCodingKey("knowledge_base_uuid"))
-        try keyedContainer.encodeIfPresent(self.time, forKey: SdkCodingKey("time"))
+        try keyedContainer.encodeIfPresent(days, forKey: SdkCodingKey("days"))
+        try keyedContainer.encodeIfPresent(knowledgeBaseUuid, forKey: SdkCodingKey("knowledge_base_uuid"))
+        try keyedContainer.encodeIfPresent(time, forKey: SdkCodingKey("time"))
     }
 }

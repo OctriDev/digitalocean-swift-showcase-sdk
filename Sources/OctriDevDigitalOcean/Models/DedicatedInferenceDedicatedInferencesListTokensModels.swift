@@ -22,11 +22,11 @@ public struct TokensList: Codable, Sendable, SdkResource {
     }
 }
 
-extension TokensList {
-    public init(from decoder: Decoder) throws {
+public extension TokensList {
+    init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.meta = try container.sdkDecodeRequired(.meta)
-        self.tokens = try container.sdkDecodeIfPresent(.tokens)
-        self.links = try container.sdkDecodeIfPresent(.links)
+        meta = try container.sdkDecodeRequired(.meta)
+        tokens = try container.sdkDecodeIfPresent(.tokens)
+        links = try container.sdkDecodeIfPresent(.links)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension AppsMethods {
+public extension AppsMethods {
     /// Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
     /// deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
     /// response includes the deployment record and its current phase.
@@ -17,7 +17,7 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    public static func appsCreateDeployment(
+    static func appsCreateDeployment(
         config: ClientConfig,
         appId: String,
         forceBuild: Bool? = nil,
@@ -38,7 +38,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -52,7 +52,7 @@ extension AppsMethods {
     /// - Parameters:
     ///   - appId: The app ID
     ///   - deploymentId: The deployment ID
-    public static func appsGetDeployment(
+    static func appsGetDeployment(
         config: ClientConfig,
         appId: String,
         deploymentId: String,
@@ -64,7 +64,7 @@ extension AppsMethods {
                 "/v2/apps/",
                 sdkPathParameter("app_id", appId),
                 "/deployments/",
-                sdkPathParameter("deployment_id", deploymentId)
+                sdkPathParameter("deployment_id", deploymentId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -75,7 +75,7 @@ extension AppsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -87,6 +87,6 @@ struct AppsCreateDeploymentRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encodeIfPresent(self.forceBuild, forKey: SdkCodingKey("force_build"))
+        try keyedContainer.encodeIfPresent(forceBuild, forKey: SdkCodingKey("force_build"))
     }
 }

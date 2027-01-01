@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension HarnessRuntimeMethods {
+public extension HarnessRuntimeMethods {
     /// Marks the trigger deleted, fails any pending executions, and purges the webhook secret / cron schedule. A fresh
     /// trigger owns no session; a reuse trigger only UNBINDS - it never destroys the customer's session. Execution
     /// history and by-session lookups continue to resolve to the deleted row. Returns 204 No Content on success.
     ///
     /// - Parameters:
     ///   - triggerId: The trigger UUID.
-    public static func harnessDeleteTrigger(
+    static func harnessDeleteTrigger(
         config: ClientConfig,
         triggerId: String,
         requestOptions: RequestOptions? = nil
@@ -31,7 +31,7 @@ extension HarnessRuntimeMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data

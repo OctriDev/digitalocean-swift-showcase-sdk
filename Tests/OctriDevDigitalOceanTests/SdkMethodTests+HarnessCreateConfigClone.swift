@@ -10,11 +10,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("harness_create_config_clone")
         let actual = try await client.harnessRuntime.harnessCreateConfigClone(
-                    configId: "019fb39c-14d9-7080-933e-b9b90e25acda",
-                    name: "a",
-                    secrets: example.argument("secrets"),
-                    oauthAssignments: example.argument("oauthAssignments")
-                )
+            configId: "019fb39c-14d9-7080-933e-b9b90e25acda",
+            name: "a",
+            secrets: example.argument("secrets"),
+            oauthAssignments: example.argument("oauthAssignments")
+        )
         try example.expect(actual)
     }
 
@@ -22,12 +22,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("harness_create_config_clone", "400")
         await example.expectError(400) {
-        try await client.harnessRuntime.harnessCreateConfigClone(
-                    configId: "019fb39c-14d9-7080-933e-b9b90e25acda",
-                    name: "a",
-                    secrets: example.argument("secrets"),
-                    oauthAssignments: example.argument("oauthAssignments")
-                )
+            try await client.harnessRuntime.harnessCreateConfigClone(
+                configId: "019fb39c-14d9-7080-933e-b9b90e25acda",
+                name: "a",
+                secrets: example.argument("secrets"),
+                oauthAssignments: example.argument("oauthAssignments")
+            )
         }
     }
 }

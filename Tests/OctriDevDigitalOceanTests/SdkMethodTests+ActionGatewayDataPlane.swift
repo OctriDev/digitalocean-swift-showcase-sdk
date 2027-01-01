@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gatewayApprovals_update")
         let actual = try await client.actionGatewayDataPlane.gatewayApprovalsUpdate(
-                    approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    decision: example.argument("decision")
-                )
+            approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
+            xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+            decision: example.argument("decision")
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("gatewayApprovals_update", "400")
         await example.expectError(400) {
-        try await client.actionGatewayDataPlane.gatewayApprovalsUpdate(
-                    approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    decision: example.argument("decision")
-                )
+            try await client.actionGatewayDataPlane.gatewayApprovalsUpdate(
+                approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
+                xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+                decision: example.argument("decision")
+            )
         }
     }
 
@@ -33,9 +33,9 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gatewayCode_run")
         let actual = try await client.actionGatewayDataPlane.gatewayCodeRun(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    code: "print(\"hello from Action Gateway\")"
-                )
+            xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+            code: "print(\"hello from Action Gateway\")"
+        )
         try example.expect(actual)
     }
 
@@ -43,10 +43,10 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("gatewayCode_run", "400")
         await example.expectError(400) {
-        try await client.actionGatewayDataPlane.gatewayCodeRun(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    code: "print(\"hello from Action Gateway\")"
-                )
+            try await client.actionGatewayDataPlane.gatewayCodeRun(
+                xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+                code: "print(\"hello from Action Gateway\")"
+            )
         }
     }
 
@@ -54,10 +54,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gatewaySessionApprovals_update")
         let actual = try await client.actionGatewayDataPlane.gatewaySessionApprovalsUpdate(
-                    sessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
-                    decision: example.argument("decision")
-                )
+            sessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+            approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
+            decision: example.argument("decision")
+        )
         try example.expect(actual)
     }
 
@@ -65,11 +65,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("gatewaySessionApprovals_update", "400")
         await example.expectError(400) {
-        try await client.actionGatewayDataPlane.gatewaySessionApprovalsUpdate(
-                    sessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
-                    decision: example.argument("decision")
-                )
+            try await client.actionGatewayDataPlane.gatewaySessionApprovalsUpdate(
+                sessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+                approvalId: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d",
+                decision: example.argument("decision")
+            )
         }
     }
 
@@ -77,11 +77,11 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gatewayTools_list")
         let actual = try await client.actionGatewayDataPlane.gatewayToolsList(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    pageSize: 20,
-                    pageToken: example.argument("pageToken"),
-                    ifNoneMatch: "\"3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c\""
-                )
+            xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+            pageSize: 20,
+            pageToken: example.argument("pageToken"),
+            ifNoneMatch: "\"3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c\""
+        )
         try example.expect(actual)
     }
 
@@ -89,12 +89,12 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("gatewayTools_list", "400")
         await example.expectError(400) {
-        try await client.actionGatewayDataPlane.gatewayToolsList(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    pageSize: 20,
-                    pageToken: example.argument("pageToken"),
-                    ifNoneMatch: "\"3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c\""
-                )
+            try await client.actionGatewayDataPlane.gatewayToolsList(
+                xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+                pageSize: 20,
+                pageToken: example.argument("pageToken"),
+                ifNoneMatch: "\"3f2a1b0c9d8e7f6a5b4c3d2e1f0a9b8c\""
+            )
         }
     }
 
@@ -102,12 +102,12 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gatewayTools_list_search")
         let actual = try await client.actionGatewayDataPlane.gatewayToolsListSearch(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    queries: example.argument("queries"),
-                    providers: example.argument("providers"),
-                    tags: example.argument("providers"),
-                    limit: 3
-                )
+            xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+            queries: example.argument("queries"),
+            providers: example.argument("providers"),
+            tags: example.argument("providers"),
+            limit: 3
+        )
         try example.expect(actual)
     }
 
@@ -115,13 +115,13 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("gatewayTools_list_search", "400")
         await example.expectError(400) {
-        try await client.actionGatewayDataPlane.gatewayToolsListSearch(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    queries: example.argument("queries"),
-                    providers: example.argument("providers"),
-                    tags: example.argument("providers"),
-                    limit: 3
-                )
+            try await client.actionGatewayDataPlane.gatewayToolsListSearch(
+                xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+                queries: example.argument("queries"),
+                providers: example.argument("providers"),
+                tags: example.argument("providers"),
+                limit: 3
+            )
         }
     }
 
@@ -129,10 +129,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("gatewayTools_run")
         let actual = try await client.actionGatewayDataPlane.gatewayToolsRun(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    tools: example.argument("tools"),
-                    rationale: "Find current information about DigitalOcean."
-                )
+            xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+            tools: example.argument("tools"),
+            rationale: "Find current information about DigitalOcean."
+        )
         try example.expect(actual)
     }
 
@@ -140,11 +140,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("gatewayTools_run", "400")
         await example.expectError(400) {
-        try await client.actionGatewayDataPlane.gatewayToolsRun(
-                    xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
-                    tools: example.argument("tools"),
-                    rationale: "Find current information about DigitalOcean."
-                )
+            try await client.actionGatewayDataPlane.gatewayToolsRun(
+                xSessionId: "2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b",
+                tools: example.argument("tools"),
+                rationale: "Find current information about DigitalOcean."
+            )
         }
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension FunctionsMethods {
+public extension FunctionsMethods {
     /// Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT
     /// request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
     ///
@@ -15,7 +15,7 @@ extension FunctionsMethods {
     ///   - namespaceId: The ID of the namespace to be managed.
     ///   - keyId: The ID of the access key to be managed.
     ///   - name: The new name for the access key.
-    public static func functionsAccessKeyUpdate(
+    static func functionsAccessKeyUpdate(
         config: ClientConfig,
         namespaceId: String,
         keyId: String,
@@ -30,7 +30,7 @@ extension FunctionsMethods {
                 "/v2/functions/namespaces/",
                 sdkPathParameter("namespace_id", namespaceId),
                 "/keys/",
-                sdkPathParameter("key_id", keyId)
+                sdkPathParameter("key_id", keyId),
             ].joined(),
             config: config,
             body: requestBody,
@@ -44,7 +44,7 @@ extension FunctionsMethods {
                 "409": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -56,7 +56,7 @@ extension FunctionsMethods {
     /// - Parameters:
     ///   - namespaceId: The ID of the namespace to be managed.
     ///   - keyId: The ID of the access key to be managed.
-    public static func functionsAccessKeyDelete(
+    static func functionsAccessKeyDelete(
         config: ClientConfig,
         namespaceId: String,
         keyId: String,
@@ -68,7 +68,7 @@ extension FunctionsMethods {
                 "/v2/functions/namespaces/",
                 sdkPathParameter("namespace_id", namespaceId),
                 "/keys/",
-                sdkPathParameter("key_id", keyId)
+                sdkPathParameter("key_id", keyId),
             ].joined(),
             config: config,
             decoder: .json,
@@ -79,7 +79,7 @@ extension FunctionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.data
@@ -91,6 +91,6 @@ struct FunctionsAccessKeyUpdateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
     }
 }

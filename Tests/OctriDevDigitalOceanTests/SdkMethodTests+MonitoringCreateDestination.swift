@@ -10,10 +10,10 @@ extension SdkMethodTests {
         let client = try mockClient()
         let example = try MethodExample("monitoring_create_destination")
         let actual = try await client.monitoring.createDestination(
-                    type: example.argument("type"),
-                    config: example.argument("config"),
-                    name: "managed_opensearch_cluster"
-                )
+            type: example.argument("type"),
+            config: example.argument("config"),
+            name: "managed_opensearch_cluster"
+        )
         try example.expect(actual)
     }
 
@@ -21,11 +21,11 @@ extension SdkMethodTests {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("monitoring_create_destination", "401")
         await example.expectError(401) {
-        try await client.monitoring.createDestination(
-                    type: example.argument("type"),
-                    config: example.argument("config"),
-                    name: "managed_opensearch_cluster"
-                )
+            try await client.monitoring.createDestination(
+                type: example.argument("type"),
+                config: example.argument("config"),
+                name: "managed_opensearch_cluster"
+            )
         }
     }
 }

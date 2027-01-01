@@ -9,7 +9,7 @@ import Foundation
 
 public enum VpcNatGatewaysMethods {}
 
-extension VpcNatGatewaysMethods {
+public extension VpcNatGatewaysMethods {
     /// To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will
     /// be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each
     /// contain the standard VPC NAT gateway attributes.
@@ -21,7 +21,7 @@ extension VpcNatGatewaysMethods {
     ///   - region: The region where the VPC NAT gateway is located.
     ///   - type: The type of the VPC NAT gateway.
     ///   - name: The name of the VPC NAT gateway.
-    public static func vpcnatgatewaysList(
+    static func vpcnatgatewaysList(
         config: ClientConfig,
         perPage: Int? = nil,
         page: Int? = nil,
@@ -31,11 +31,11 @@ extension VpcNatGatewaysMethods {
         name: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> VpcNatGateways {
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -54,7 +54,8 @@ extension VpcNatGatewaysMethods {
             decoder: .json,
             operationId: "vpcnatgateways_list",
             options: requestOptions,
-            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
         return responseEnvelope.sdkResource()
     }
 }

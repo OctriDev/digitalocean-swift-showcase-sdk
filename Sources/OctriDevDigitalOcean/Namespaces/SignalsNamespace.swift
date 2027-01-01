@@ -22,7 +22,7 @@ public final class SignalsNamespace: Sendable {
         source: SignalsListConsentsSource? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListConsents {
-        return try await SignalsMethods.signalsListConsents(
+        try await SignalsMethods.signalsListConsents(
             config: config,
             source: source,
             requestOptions: requestOptions
@@ -39,7 +39,7 @@ public final class SignalsNamespace: Sendable {
         enabled: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateTeamConsentResponse {
-        return try await SignalsMethods.signalsUpdateTeamConsent(
+        try await SignalsMethods.signalsUpdateTeamConsent(
             config: config,
             source: source,
             enabled: enabled,
@@ -52,7 +52,7 @@ public final class SignalsNamespace: Sendable {
     /// endpoint only serves per-environment (`source: agent`) records. Team-level inference consent is read from `GET
     /// /v1/consent?source=inference`.
     public func getConsent(agentId: String, requestOptions: RequestOptions? = nil) async throws -> AgentConsent {
-        return try await SignalsMethods.signalsGetConsent(
+        try await SignalsMethods.signalsGetConsent(
             config: config,
             agentId: agentId,
             requestOptions: requestOptions
@@ -68,7 +68,7 @@ public final class SignalsNamespace: Sendable {
         enabled: Bool,
         requestOptions: RequestOptions? = nil
     ) async throws -> UpdateConsentResponse {
-        return try await SignalsMethods.signalsUpdateConsent(
+        try await SignalsMethods.signalsUpdateConsent(
             config: config,
             agentId: agentId,
             enabled: enabled,
@@ -88,7 +88,7 @@ public final class SignalsNamespace: Sendable {
         signalType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListSessionsResponseResponse {
-        return try await SignalsMethods.signalsListAgentSessions(
+        try await SignalsMethods.signalsListAgentSessions(
             config: config,
             agentId: agentId,
             limit: limit,
@@ -112,7 +112,7 @@ public final class SignalsNamespace: Sendable {
         signalType: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDialoguesResponse {
-        return try await SignalsMethods.signalsListSessionDialogues(
+        try await SignalsMethods.signalsListSessionDialogues(
             config: config,
             sessionId: sessionId,
             limit: limit,
@@ -131,7 +131,7 @@ public final class SignalsNamespace: Sendable {
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListExportsResponse {
-        return try await SignalsMethods.signalsListExports(
+        try await SignalsMethods.signalsListExports(
             config: config,
             limit: limit,
             after: after,
@@ -154,7 +154,7 @@ public final class SignalsNamespace: Sendable {
         endTime: Date? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExportJob {
-        return try await SignalsMethods.signalsCreateExport(
+        try await SignalsMethods.signalsCreateExport(
             config: config,
             type: type,
             agentId: agentId,
@@ -167,18 +167,18 @@ public final class SignalsNamespace: Sendable {
     }
 }
 
-extension SignalsNamespace {
+public extension SignalsNamespace {
     /// To retrieve the available filter options for creating an export, send a GET request to
     /// `/v1/signals/exports/options`. The response lists valid signal types that can be used in the `signal_type`
     /// filter when creating an export.
-    public func getExportOptions(requestOptions: RequestOptions? = nil) async throws -> ExportOptions {
-        return try await SignalsMethods.signalsGetExportOptions(config: config, requestOptions: requestOptions)
+    func getExportOptions(requestOptions: RequestOptions? = nil) async throws -> ExportOptions {
+        try await SignalsMethods.signalsGetExportOptions(config: config, requestOptions: requestOptions)
     }
 
     /// To retrieve the status and details of a signals export job, send a GET request to
     /// `/v1/signals/exports/{export_id}`.
-    public func getExport(exportId: String, requestOptions: RequestOptions? = nil) async throws -> ExportJob {
-        return try await SignalsMethods.signalsGetExport(
+    func getExport(exportId: String, requestOptions: RequestOptions? = nil) async throws -> ExportJob {
+        try await SignalsMethods.signalsGetExport(
             config: config,
             exportId: exportId,
             requestOptions: requestOptions
@@ -188,11 +188,11 @@ extension SignalsNamespace {
     /// To retrieve a pre-signed download URL for a completed export, send a GET request to
     /// `/v1/signals/exports/{export_id}/download`. The export must have a `complete` status. The URL is temporary and
     /// will expire.
-    public func getExportDownload(
+    func getExportDownload(
         exportId: String,
         requestOptions: RequestOptions? = nil
     ) async throws -> ExportDownload {
-        return try await SignalsMethods.signalsGetExportDownload(
+        try await SignalsMethods.signalsGetExportDownload(
             config: config,
             exportId: exportId,
             requestOptions: requestOptions
@@ -201,12 +201,12 @@ extension SignalsNamespace {
 
     /// To list signals data deletion jobs for your team, newest first, send a GET request to `/v1/signals/deletions`.
     /// Results are paginated using cursor-based pagination with `limit` and `after` parameters.
-    public func listDeletions(
+    func listDeletions(
         limit: Int? = nil,
         after: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListDeletionsResponse {
-        return try await SignalsMethods.signalsListDeletions(
+        try await SignalsMethods.signalsListDeletions(
             config: config,
             limit: limit,
             after: after,
@@ -231,13 +231,13 @@ extension SignalsNamespace {
     /// content. The endpoint is idempotent: if a queued or running job already exists for the same target, it is
     /// returned with `200 OK`. A new job returns `202 Accepted`. Each team can have a limited number of active jobs;
     /// requests beyond that limit return `429 Too Many Requests`.
-    public func createDeletion(
+    func createDeletion(
         type: CreateDeletionRequestType,
         teamId: Int,
         agentId: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> DeletionJob {
-        return try await SignalsMethods.signalsCreateDeletion(
+        try await SignalsMethods.signalsCreateDeletion(
             config: config,
             type: type,
             teamId: teamId,
@@ -248,8 +248,8 @@ extension SignalsNamespace {
 
     /// To retrieve the status of a signals data deletion job, send a GET request to
     /// `/v1/signals/deletions/{deletion_id}`.
-    public func getDeletion(deletionId: String, requestOptions: RequestOptions? = nil) async throws -> DeletionJob {
-        return try await SignalsMethods.signalsGetDeletion(
+    func getDeletion(deletionId: String, requestOptions: RequestOptions? = nil) async throws -> DeletionJob {
+        try await SignalsMethods.signalsGetDeletion(
             config: config,
             deletionId: deletionId,
             requestOptions: requestOptions

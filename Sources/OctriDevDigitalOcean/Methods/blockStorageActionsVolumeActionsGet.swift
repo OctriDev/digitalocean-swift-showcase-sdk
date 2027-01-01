@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension BlockStorageActionsMethods {
+public extension BlockStorageActionsMethods {
     /// To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
     ///
     /// - Parameters:
@@ -16,7 +16,7 @@ extension BlockStorageActionsMethods {
     ///     an action.
     ///   - perPage: Number of items returned per page
     ///   - page: Which 'page' of paginated results to return.
-    public static func volumeActionsGet(
+    static func volumeActionsGet(
         config: ClientConfig,
         volumeId: String,
         actionId: Int,
@@ -28,11 +28,11 @@ extension BlockStorageActionsMethods {
 
         try validateRange("action_id", Double(actionId), min: 1)
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 200)
         }
 
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
@@ -42,7 +42,7 @@ extension BlockStorageActionsMethods {
                 "/v2/volumes/",
                 sdkPathParameter("volume_id", volumeId),
                 "/actions/",
-                sdkPathParameter("action_id", actionId)
+                sdkPathParameter("action_id", actionId),
             ].joined(),
             config: config,
             query: [
@@ -57,8 +57,9 @@ extension BlockStorageActionsMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-extension ActionGatewayMethods {
+public extension ActionGatewayMethods {
     /// Returns availability and latency for each catalog provider over the requested window, sorted by provider ID.
     /// Metrics are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers
     /// are not included. Offset-paged with page and `per_page`.
@@ -23,7 +23,7 @@ extension ActionGatewayMethods {
     ///     - `HEALTH_WINDOW_THIRTY_DAYS`: Thirty days; history points are 24 hours.
     ///   - page: 1-based page number. Values below 1 are treated as 1.
     ///   - perPage: Page size. Defaults to 20; values above 100 are capped at 100.
-    public static func toolsListHealthProviders(
+    static func toolsListHealthProviders(
         config: ClientConfig,
         provider: String? = nil,
         window: ToolsListHealthWindow? = nil,
@@ -31,11 +31,11 @@ extension ActionGatewayMethods {
         perPage: Int? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> ListProviderHealthResponse {
-        if let page = page {
+        if let page {
             try validateRange("page", Double(page), min: 1)
         }
 
-        if let perPage = perPage {
+        if let perPage {
             try validateRange("per_page", Double(perPage), min: 1, max: 100)
         }
 
@@ -57,8 +57,9 @@ extension ActionGatewayMethods {
                 "401": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
-            ])
+                "default": ApiError.self,
+            ]
+        )
         return responseEnvelope.sdkResource()
     }
 }

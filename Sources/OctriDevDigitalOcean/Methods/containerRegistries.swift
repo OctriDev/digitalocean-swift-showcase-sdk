@@ -9,9 +9,9 @@ import Foundation
 
 public enum ContainerRegistriesMethods {}
 
-extension ContainerRegistriesMethods {
+public extension ContainerRegistriesMethods {
     /// To get information about any container registry in your account, send a GET request to `/v2/registries/`.
-    public static func registriesList(
+    static func registriesList(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
     ) async throws -> AllRegistriesInfo {
@@ -39,7 +39,7 @@ extension ContainerRegistriesMethods {
     ///     Valid values can be retrieved using the options endpoint.
     ///   - region: Slug of the region where registry data is stored. When not
     ///     provided, a region will be selected.
-    public static func registriesCreate(
+    static func registriesCreate(
         config: ClientConfig,
         name: String,
         subscriptionTierSlug: MultiregistryCreateSubscriptionTierSlug? = nil,
@@ -68,7 +68,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -79,7 +79,7 @@ extension ContainerRegistriesMethods {
     ///
     /// - Parameters:
     ///   - registryName: The name of a container registry.
-    public static func registriesGet(
+    static func registriesGet(
         config: ClientConfig,
         registryName: String,
         requestOptions: RequestOptions? = nil
@@ -96,7 +96,7 @@ extension ContainerRegistriesMethods {
                 "404": ApiError.self,
                 "429": ApiError.self,
                 "500": ApiError.self,
-                "default": ApiError.self
+                "default": ApiError.self,
             ]
         )
         return responseEnvelope.sdkResource()
@@ -110,8 +110,8 @@ struct RegistriesCreateRequestBody: Encodable {
 
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
-        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
-        try keyedContainer.encodeIfPresent(self.subscriptionTierSlug, forKey: SdkCodingKey("subscription_tier_slug"))
-        try keyedContainer.encodeIfPresent(self.region, forKey: SdkCodingKey("region"))
+        try keyedContainer.encode(name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(subscriptionTierSlug, forKey: SdkCodingKey("subscription_tier_slug"))
+        try keyedContainer.encodeIfPresent(region, forKey: SdkCodingKey("region"))
     }
 }
