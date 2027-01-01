@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Output for getting a simulation run.
-public struct ApiGetSimulationRunOutput: Codable, SdkResource {
+public struct ApiGetSimulationRunOutput: Codable, Sendable, SdkResource {
     /// Per-scenario breakdown of episode outcomes, aggregated from episode rows.
     public var scenarioResults: [ApiSimulationScenarioResult]?
     /// One execution of a scenario set against a candidate agent.

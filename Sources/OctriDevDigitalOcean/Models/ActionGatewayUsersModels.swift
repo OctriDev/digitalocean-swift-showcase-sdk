@@ -3,8 +3,6 @@
 
 import Foundation
 
-// ActionGatewayUsers domain models
-
 public struct UsersListSortDirection: SdkOpenEnum {
     public let rawValue: String
 

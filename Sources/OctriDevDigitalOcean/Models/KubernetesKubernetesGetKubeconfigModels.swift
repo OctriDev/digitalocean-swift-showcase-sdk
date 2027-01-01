@@ -3,8 +3,6 @@
 
 import Foundation
 
-// KubernetesKubernetes domain models
-
 public struct KubernetesGetKubeconfigType: SdkOpenEnum {
     public let rawValue: String
 

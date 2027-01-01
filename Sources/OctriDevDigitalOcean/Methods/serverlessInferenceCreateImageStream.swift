@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ServerlessInferenceMethods {
-    public struct InferenceCreateImageStreamOptions {
+    public struct InferenceCreateImageStreamOptions: Sendable {
         public var prompt: String
         public var model: String
         public var n: Int
@@ -79,8 +79,7 @@ extension ServerlessInferenceMethods {
         options: InferenceCreateImageStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ImageGenPartialImageEvent, Swift.Error> {
-        let requestBody = InferenceCreateImageStreamStreamRequestBody(options: options)
-
+        let requestBody = InferenceCreateImageStreamRequestBody(options: options)
 
         let upstream = try await sdkStream(
             "POST",
@@ -95,11 +94,11 @@ extension ServerlessInferenceMethods {
             errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self]
         )
         return sdkDecodedStream(upstream) { event in
-            try sdkDecodeEvent(ImageGenPartialImageEvent.self, event)
+            try sdkDecodeEvent(ImageGenPartialImageEvent.self, event, errorFrames: true)
         }
     }
 
-    private struct InferenceCreateImageStreamStreamRequestBody: SdkClearableBody {
+    private struct InferenceCreateImageStreamRequestBody: SdkClearableBody {
         static let clearableFields: Set<String> = [
             "moderation",
             "background",

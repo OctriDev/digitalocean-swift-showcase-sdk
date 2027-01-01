@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesAssociated domain models
-
-/// Typed representation of the `AssociatedKubernetesResource` API schema.
-public struct AssociatedKubernetesResource: Codable {
+public struct AssociatedKubernetesResource: Codable, Sendable {
     /// The ID of a resource associated with a Kubernetes cluster.
     /// - Example: "edb0478d-7436-11ea-86e6-0a58ac144b91"
     public var id: String?
@@ -34,7 +31,7 @@ extension AssociatedKubernetesResource {
 }
 
 /// An object containing the IDs of resources associated with a Kubernetes cluster.
-public struct AssociatedKubernetesResources: Codable, SdkResource {
+public struct AssociatedKubernetesResources: Codable, Sendable, SdkResource {
     /// A list of names and IDs for associated load balancers that can be destroyed along with the cluster.
     /// - Example: [{"id":"4de7ac8b-495b-4884-9a69-1050c6793cd6","name":"lb-001"}]
     public var loadBalancers: [AssociatedKubernetesResource]?

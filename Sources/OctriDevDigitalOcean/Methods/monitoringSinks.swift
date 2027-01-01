@@ -17,7 +17,6 @@ extension MonitoringMethods {
     /// - Parameters:
     ///   - type: The destination type. `opensearch_dbaas` for a DigitalOcean managed
     ///     OpenSearch cluster or `opensearch_ext` for an externally managed one.
-    ///   - config2: Required object value serialized in the `config` wire field.
     ///   - name: destination name
     public static func monitoringCreateDestination(
         config: ClientConfig,

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbGetVectorDBResponse` API schema.
-public struct VectordbGetVectorDBResponse: Codable, SdkResource {
+public struct VectordbGetVectorDBResponse: Codable, Sendable, SdkResource {
     /// VectorDB represents a provisioned vector database instance.
     public var vectorDb: VectordbVectorDB?
     public var sdkResource = SdkResourceContext()

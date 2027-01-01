@@ -3,11 +3,7 @@
 
 import Foundation
 
-// SpacesKeys domain models
-
-/// Typed representation of the `KeyUpdate` API schema.
-public struct KeyUpdate: Codable, SdkResource {
-    /// Optional object value serialized in the `key` wire field.
+public struct KeyUpdate: Codable, Sendable, SdkResource {
     public var key: Key?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension KeyUpdate {
     }
 }
 
-/// Typed representation of the `KeyCreateResponse` API schema.
-public struct KeyCreateResponse: Codable {
+public struct KeyCreateResponse: Codable, Sendable {
     /// The secret key used to access the bucket. We return secret keys only once upon creation. Make sure to copy
     /// the key and securely store it.
     /// - Example: "DOSECRETKEYEXAMPLE"
@@ -85,8 +80,7 @@ extension KeyCreateResponse {
     }
 }
 
-/// Typed representation of the `Key` API schema.
-public struct Key: Codable {
+public struct Key: Codable, Sendable {
     /// The access key's name.
     /// - Example: "my-access-key"
     public var name: String?
@@ -130,8 +124,7 @@ extension Key {
     }
 }
 
-/// Typed representation of the `KeyRequest` API schema.
-public struct KeyRequest: Codable {
+public struct KeyRequest: Codable, Sendable {
     /// The access key's name.
     /// - Example: "my-access-key"
     public var name: String?
@@ -157,8 +150,7 @@ extension KeyRequest {
     }
 }
 
-/// Typed representation of the `Grant` API schema.
-public struct Grant: Codable {
+public struct Grant: Codable, Sendable {
     /// The name of the bucket.
     /// - Example: "my-bucket"
     public var bucket: String
@@ -186,9 +178,7 @@ extension Grant {
     }
 }
 
-/// Typed representation of the `KeyCreate` API schema.
-public struct KeyCreate: Codable, SdkResource {
-    /// Optional API value serialized in the `key` wire field.
+public struct KeyCreate: Codable, Sendable, SdkResource {
     public var key: KeyCreateResponse?
     public var sdkResource = SdkResourceContext()
 
@@ -208,12 +198,9 @@ extension KeyCreate {
     }
 }
 
-/// Typed representation of the `KeyList` API schema.
-public struct KeyList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct KeyList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var keys: [Key]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -239,8 +226,7 @@ extension KeyList {
     }
 }
 
-/// Typed representation of the `KeyGet` API schema.
-public struct KeyGet: Codable, SdkResource {
+public struct KeyGet: Codable, Sendable, SdkResource {
     public var keys: [Key]?
     public var sdkResource = SdkResourceContext()
 

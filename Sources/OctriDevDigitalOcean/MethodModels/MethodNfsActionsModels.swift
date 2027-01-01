@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum NfsCreateActionRequestBody {
+public indirect enum NfsCreateActionRequestBody: Sendable {
     case nfsActionResize(NfsActionResize)
     case nfsActionSnapshot(NfsActionSnapshot)
     case nfsActionAttach(NfsActionAttach)

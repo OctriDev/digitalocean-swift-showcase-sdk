@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListIndexingJobDataSourcesOutput` API schema.
-public struct ApiListIndexingJobDataSourcesOutput: Codable, SdkResource {
-    /// Optional array value serialized in the `indexed_data_sources` wire field.
+public struct ApiListIndexingJobDataSourcesOutput: Codable, Sendable, SdkResource {
     public var indexedDataSources: [ApiIndexedDataSource]?
     public var sdkResource = SdkResourceContext()
 

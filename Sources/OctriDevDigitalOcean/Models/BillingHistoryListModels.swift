@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `MetaOptionalTotal` API schema.
-public struct MetaOptionalTotal: Codable {
+public struct MetaOptionalTotal: Codable, Sendable {
     /// Information about the response itself.
     public var meta: MetaProperties
 
@@ -26,8 +23,7 @@ extension MetaOptionalTotal {
     }
 }
 
-/// Typed representation of the `BillingHistory` API schema.
-public struct BillingHistory: Codable {
+public struct BillingHistory: Codable, Sendable {
     /// Description of the billing history entry.
     /// - Example: "Invoice for May 2018"
     public var description: String?
@@ -91,12 +87,10 @@ extension BillingHistory {
     }
 }
 
-/// Typed representation of the `BillingHistoryResponse` API schema.
-public struct BillingHistoryResponse: Codable, SdkResource {
+public struct BillingHistoryResponse: Codable, Sendable, SdkResource {
     /// Information about the response itself.
     public var meta: MetaProperties
     public var billingHistory: [BillingHistory]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

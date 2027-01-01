@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabases domain models
-
-/// Typed representation of the `DatabasesBasicAuthCredentials` API schema.
-public struct DatabasesBasicAuthCredentials: Codable {
+public struct DatabasesBasicAuthCredentials: Codable, Sendable {
     /// basic authentication username for metrics HTTP endpoint
     /// - Example: "username"
     public var basicAuthUsername: String?
@@ -33,9 +30,7 @@ extension DatabasesBasicAuthCredentials {
     }
 }
 
-/// Typed representation of the `Databases` API schema.
-public struct Databases: Codable, SdkResource {
-    /// Optional array value serialized in the `dbs` wire field.
+public struct Databases: Codable, Sendable, SdkResource {
     public var dbs: [Database]?
     public var sdkResource = SdkResourceContext()
 

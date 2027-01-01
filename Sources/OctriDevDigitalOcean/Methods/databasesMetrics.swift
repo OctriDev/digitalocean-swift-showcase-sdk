@@ -39,10 +39,6 @@ extension DatabasesMethods {
     /// To update the credentials for all database clusters' metrics endpoints, send a PUT request to
     /// `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content status code with no body
     /// in response.
-    ///
-    /// - Parameters:
-    ///   - credentials: Optional object value serialized in the `credentials` wire
-    ///     field.
     public static func databasesUpdateClusterMetricsCredentials(
         config: ClientConfig,
         credentials: DatabasesBasicAuthCredentials? = nil,

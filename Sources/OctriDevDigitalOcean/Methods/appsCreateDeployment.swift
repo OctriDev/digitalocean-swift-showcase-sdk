@@ -17,8 +17,6 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    ///   - forceBuild: Optional `boolean` value serialized in the `force_build` wire
-    ///     field.
     public static func appsCreateDeployment(
         config: ClientConfig,
         appId: String,

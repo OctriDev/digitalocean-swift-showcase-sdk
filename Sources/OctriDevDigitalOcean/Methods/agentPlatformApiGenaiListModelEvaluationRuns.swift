@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiListModelEvaluationRunsOptions: Codable {
+    public struct GenaiListModelEvaluationRunsOptions: Codable, Sendable {
         public var evalPresetUuid: String?
         public var status: GenaiListModelEvaluationRunsStatus?
         public var page: Int?

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetEvaluationRunPromptResultsOutput` API schema.
-public struct ApiGetEvaluationRunPromptResultsOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `prompt` wire field.
+public struct ApiGetEvaluationRunPromptResultsOutput: Codable, Sendable, SdkResource {
     public var prompt: ApiPrompt?
     public var sdkResource = SdkResourceContext()
 

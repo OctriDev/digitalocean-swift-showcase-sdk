@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension UptimeMethods {
-    public struct UptimeUpdateAlertOptions: Codable {
+    public struct UptimeUpdateAlertOptions: Codable, Sendable {
         public var checkId: String
         public var alertId: String
         public var name: String

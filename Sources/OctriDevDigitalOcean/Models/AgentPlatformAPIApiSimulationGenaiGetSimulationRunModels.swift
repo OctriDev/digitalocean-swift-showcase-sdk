@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiSimulation domain models
-
 /// Per-scenario rollup of episode outcomes within a run, aggregated from the run's episode rows.
-public struct ApiSimulationScenarioResult: Codable {
+public struct ApiSimulationScenarioResult: Codable, Sendable {
     /// Episodes that have finished (successfully or not).
     /// - Example: 123
     public var episodesFinished: Int?

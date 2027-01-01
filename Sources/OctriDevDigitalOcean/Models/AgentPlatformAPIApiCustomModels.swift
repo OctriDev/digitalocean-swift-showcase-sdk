@@ -3,12 +3,9 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCustom domain models
-
 /// Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model response are always
 /// included in the judge context.
-public struct ApiCustomEvaluationMetricConfig: Codable {
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
+public struct ApiCustomEvaluationMetricConfig: Codable, Sendable {
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
     /// When set, the custom metric is soft-deleted and must not appear in pickers.
@@ -21,7 +18,6 @@ public struct ApiCustomEvaluationMetricConfig: Codable {
     /// Instructions for the judge model (multi-line).
     /// - Example: "example string"
     public var scoringPrompt: String?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var updatedAt: Date?
 
@@ -78,7 +74,7 @@ extension ApiCustomEvaluationMetricConfig {
 }
 
 /// Custom model - user-imported model from HuggingFace, Spaces, etc.
-public struct ApiCustomModel: Codable {
+public struct ApiCustomModel: Codable, Sendable {
     /// List of active deployments using this model
     public var activeDeployments: [CustomModelActiveDeployment]?
     /// Model architecture type (free-form string from config.json)
@@ -264,7 +260,7 @@ extension ApiCustomModel {
 }
 
 /// Import job tracking for a custom model
-public struct ApiCustomModelImportJob: Codable {
+public struct ApiCustomModelImportJob: Codable, Sendable {
     /// Bytes imported so far
     /// - Example: "12345"
     public var bytesDone: String?

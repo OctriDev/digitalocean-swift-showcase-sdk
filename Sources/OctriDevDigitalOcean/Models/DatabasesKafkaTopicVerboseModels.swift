@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesKafka domain models
-
-/// Typed representation of the `KafkaTopicVerbose` API schema.
-public struct KafkaTopicVerbose: Codable {
+public struct KafkaTopicVerbose: Codable, Sendable {
     /// The name of the Kafka topic.
     /// - Example: "events"
     public var name: String?
@@ -16,9 +13,7 @@ public struct KafkaTopicVerbose: Codable {
     /// The number of nodes to replicate data across the cluster.
     /// - Example: 2
     public var replicationFactor: Int?
-    /// Optional array value serialized in the `partitions` wire field.
     public var partitions: [KafkaTopicPartition]?
-    /// Optional object value serialized in the `config` wire field.
     public var config: KafkaTopicConfig?
 
     enum CodingKeys: String, CodingKey {

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionGatewaySession domain models
-
-/// Required object value serialized in the `rules[]` wire field.
-public struct SessionPolicyRulesItem: Codable {
+public struct SessionPolicyRulesItem: Codable, Sendable {
     /// Required. A tool slug, optionally `<tool_slug>@<version>`, or a toolbelt as `toolbelt:<name>@<version>`.
     /// When the session selects tools, the rule must name one of them.
     /// - Example: "exa_web_search"
@@ -41,7 +38,7 @@ extension SessionPolicyRulesItem {
 }
 
 /// Omitted when the request omitted tools (all tools). A present selection with no references represents tools: [].
-public struct SessionTools: Codable {
+public struct SessionTools: Codable, Sendable {
     /// The selected references. Empty means the session exposes no tools.
     public var references: [SessionToolsReferencesItem]?
 
@@ -62,7 +59,7 @@ extension SessionTools {
 }
 
 /// Describes a session to create.
-public struct SessionCreate: Codable {
+public struct SessionCreate: Codable, Sendable {
     /// Required human-readable session name.
     /// - Example: "support-bot-alice"
     public var name: String
@@ -82,8 +79,8 @@ public struct SessionCreate: Codable {
     /// and version-pinned toolbelt references. config.customInstructions is a string of at most 1000 characters.
     /// config.outputViews maps up to 100 tool slugs to the name of an output view to apply to that tool's results.
     /// - Example:
-    /// {"preloadTools":["exa_web_search"],"outputViews":{"exa_web_search":"titles-and-urls"},"customInstructions":"
-    /// Prefer primary sources and cite URLs."}
+    /// {"preloadTools":["exa_web_search"],"outputViews":{"exa_web_search":"titles-and-urls"},"customInstructions":"Prefer
+    /// primary sources and cite URLs."}
     public var config: [String: JSONValue]?
     /// Product-level session network binding. When set, `vpc_uuid` must identify a VPC owned by the session's team.
     public var network: SessionNetwork?
@@ -103,7 +100,7 @@ public struct SessionCreate: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case policy
     }
 
@@ -162,7 +159,7 @@ extension SessionCreate {
 }
 
 /// Tool-permission policy of a session.
-public struct SessionPolicy: Codable {
+public struct SessionPolicy: Codable, Sendable {
     /// Action for calls no rule matches. Empty means ask; otherwise this must be allow, ask, or deny.
     /// - Example: "ask"
     public var defaultAction: SessionPolicyDefaultAction?
@@ -189,7 +186,7 @@ extension SessionPolicy {
 }
 
 /// Attaches a session to a VPC.
-public struct SessionNetwork: Codable {
+public struct SessionNetwork: Codable, Sendable {
     /// UUID of a VPC owned by your team, in a region that supports sessions.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var vpcUuid: String?
@@ -216,8 +213,7 @@ extension SessionNetwork {
     }
 }
 
-/// Required object value serialized in the `references[]` wire field.
-public struct SessionToolsReferencesItem: Codable {
+public struct SessionToolsReferencesItem: Codable, Sendable {
     /// Whether name is a tool or a toolbelt.
     /// - Example: "SESSION_TOOL_REFERENCE_KIND_TOOLBELT"
     public var kind: SessionToolsReferencesItemKind?
@@ -251,7 +247,7 @@ extension SessionToolsReferencesItem {
 }
 
 /// Records which of a session's telemetry is sent to Insights.
-public struct SessionInsights: Codable {
+public struct SessionInsights: Codable, Sendable {
     /// Accepted and stored for parity with the Insights schema.
     /// - Example: true
     public var metrics: Bool?
@@ -270,7 +266,7 @@ public struct SessionInsights: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case metrics
         case logs
         case traces
@@ -304,7 +300,7 @@ extension SessionInsights {
 }
 
 /// A session and the tool-permission policy bound to it.
-public struct Session: Codable {
+public struct Session: Codable, Sendable {
     /// Session URN, for example `do:managed_agent_session:<uuid>`.
     /// - Example: "do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b"
     public var sessionUrn: String?

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// AgentPlatformAPIApiTrace domain models
-
 /// Types of spans in a trace
 public struct ApiTraceSpanType: SdkOpenEnum {
     public let rawValue: String

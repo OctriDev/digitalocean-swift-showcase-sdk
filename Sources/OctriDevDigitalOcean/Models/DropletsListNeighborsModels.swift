@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `NeighborDroplets` API schema.
-public struct NeighborDroplets: Codable, SdkResource {
+public struct NeighborDroplets: Codable, Sendable, SdkResource {
     public var droplets: [Droplet]?
     public var sdkResource = SdkResourceContext()
 

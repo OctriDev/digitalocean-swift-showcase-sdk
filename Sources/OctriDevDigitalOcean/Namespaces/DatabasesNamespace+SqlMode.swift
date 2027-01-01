@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To retrieve the configured SQL modes for an existing MySQL cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/sql_mode`. The response will be a JSON object with a `sql_mode` key. This will be set to
-/// a string representing the configured SQL modes.
+    /// To retrieve the configured SQL modes for an existing MySQL cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/sql_mode`. The response will be a JSON object with a `sql_mode` key. This will be
+    /// set to a string representing the configured SQL modes.
     public func getSqlMode(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> SqlMode {
         return try await DatabasesMethods.databasesGetSqlMode(
             config: config,
@@ -19,10 +19,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// To configure the SQL modes for an existing MySQL cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/sql_mode` specifying the desired modes. See the official MySQL 8 documentation for a
-/// [full list of supported SQL modes](https://dev.mysql.com/doc/refman/8.0/en/sql-mode.html#sql-mode-full). A
-/// successful request will receive a 204 No Content status code with no body in response.
+    /// To configure the SQL modes for an existing MySQL cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/sql_mode` specifying the desired modes. See the official MySQL 8 documentation for a
+    /// [full list of supported SQL modes](https://dev.mysql.com/doc/refman/8.0/en/sql-mode.html#sql-mode-full). A
+    /// successful request will receive a 204 No Content status code with no body in response.
     @discardableResult
     public func updateSqlMode(
         databaseClusterUuid: String,

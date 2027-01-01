@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesKafka domain models
-
-/// Typed representation of the `KafkaSchema` API schema.
-public struct KafkaSchema: Codable, SdkResource {
+public struct KafkaSchema: Codable, Sendable, SdkResource {
     /// The id for schema.
     /// - Example: 12345
     public var schemaId: Int

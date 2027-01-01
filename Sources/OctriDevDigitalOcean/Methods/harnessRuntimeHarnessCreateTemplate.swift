@@ -16,11 +16,8 @@ extension HarnessRuntimeMethods {
     /// authenticated principal.
     ///
     /// - Parameters:
-    ///   - name: Required `string` value serialized in the `name` wire field.
     ///   - baseTemplate: Base template key. One of: coding-base, coding-claude-code,
     ///     coding-codex, coding-hermes, coding-opencode, langgraph.
-    ///   - sourceOciRef: Required `string` value serialized in the `source_oci_ref`
-    ///     wire field.
     public static func harnessCreateTemplate(
         config: ClientConfig,
         name: String,

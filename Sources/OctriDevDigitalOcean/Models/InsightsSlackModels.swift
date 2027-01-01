@@ -3,11 +3,9 @@
 
 import Foundation
 
-// InsightsSlack domain models
-
 /// Slack notification channel configuration as returned in API responses. The webhook URL is never returned;
 /// `webhook_url_status` indicates whether it is configured.
-public struct SlackNotificationConfigResponse: Codable {
+public struct SlackNotificationConfigResponse: Codable, Sendable {
     /// The Slack channel name to notify.
     /// - Example: "#platform-alerts"
     public var channel: String
@@ -35,7 +33,7 @@ extension SlackNotificationConfigResponse {
 
 /// Slack notification channel configuration for create and update requests. `webhook_url` is write-only: send the
 /// full value to set or rotate. Omit `webhook_url` on update to keep the existing secret.
-public struct SlackNotificationConfigRequest: Codable {
+public struct SlackNotificationConfigRequest: Codable, Sendable {
     /// The Slack channel name to notify.
     /// - Example: "#platform-alerts"
     public var channel: String

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// LoadBalancers domain models
-
-public indirect enum LoadBalancerUpdateRequest {
+public indirect enum LoadBalancerUpdateRequest: Sendable {
     case loadBalancerUpdateRequestAssignDropletsById(LoadBalancerUpdateRequestAssignDropletsByID)
     case loadBalancerUpdateRequestAssignDropletsByTag(LoadBalancerUpdateRequestAssignDropletsByTag)
 }
@@ -14,9 +12,10 @@ extension LoadBalancerUpdateRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,15 @@ extension LoadBalancerUpdateRequest: Codable {
 }
 
 extension LoadBalancerUpdateRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(LoadBalancerUpdateRequestAssignDropletsByID.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerUpdateRequestAssignDropletsById(value)
-        }
-        if let value = try? container.decode(LoadBalancerUpdateRequestAssignDropletsByTag.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerUpdateRequestAssignDropletsByTag(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            LoadBalancerUpdateRequestAssignDropletsByID.self,
+            as: Self.loadBalancerUpdateRequestAssignDropletsById
+        )
+        closest.offer(
+            LoadBalancerUpdateRequestAssignDropletsByTag.self,
+            as: Self.loadBalancerUpdateRequestAssignDropletsByTag
+        )
     }
 }
 
@@ -66,7 +64,7 @@ extension LoadBalancerUpdateRequest {
     }
 }
 
-public struct LoadBalancerUpdateRequestAssignDropletsByTag: Codable {
+public struct LoadBalancerUpdateRequestAssignDropletsByTag: Codable, Sendable {
     /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
     /// - Example: "prod:web"
     public var tag: String
@@ -339,9 +337,7 @@ extension LoadBalancerUpdateRequestAssignDropletsByTag {
     }
 }
 
-/// Typed representation of the `UpdatedLoadBalancer` API schema.
-public struct UpdatedLoadBalancer: Codable, SdkResource {
-    /// Optional API value serialized in the `load_balancer` wire field.
+public struct UpdatedLoadBalancer: Codable, Sendable, SdkResource {
     public var loadBalancer: LoadBalancer?
     public var sdkResource = SdkResourceContext()
 
@@ -361,7 +357,7 @@ extension UpdatedLoadBalancer {
     }
 }
 
-public struct LoadBalancerUpdateRequestAssignDropletsByID: Codable {
+public struct LoadBalancerUpdateRequestAssignDropletsByID: Codable, Sendable {
     /// An array containing the IDs of the Droplets assigned to the load balancer.
     /// - Example: [3164444,3164445]
     public var dropletIds: [Int]

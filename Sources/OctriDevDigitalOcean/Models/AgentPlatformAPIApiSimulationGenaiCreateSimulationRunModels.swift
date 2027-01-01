@@ -3,17 +3,14 @@
 
 import Foundation
 
-// AgentPlatformAPIApiSimulation domain models
-
 /// Optional configuration that opts a simulation run into an evaluation. When included on the create-run request,
 /// the platform reserves a model_evaluation_run linked to this simulation run and dispatches the evaluation
 /// automatically after the simulation finishes. The evaluation reuses the simulation run's judge_model_uuid.
-public struct ApiSimulationEvaluationConfig: Codable {
+public struct ApiSimulationEvaluationConfig: Codable, Sendable {
     /// Evaluation metric UUIDs (from the evaluation metrics catalog). Must be simulation-eligible (multi-turn)
     /// metrics; the create request is rejected if any UUID is unknown or ineligible.
     /// - Example: ["example string"]
     public var metricUuids: [String]?
-    /// Optional object value serialized in the `star_metric` wire field.
     public var starMetric: ApiStarMetric?
 
     enum CodingKeys: String, CodingKey {

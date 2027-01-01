@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AppsApps domain models
-
-/// Typed representation of the `AppsRestartRequest` API schema.
-public struct AppsRestartRequest: Codable {
-    /// Optional array value serialized in the `components` wire field.
+public struct AppsRestartRequest: Codable, Sendable {
+    /// Optional list of components to restart. If not provided, all components will be restarted.
     /// - Example: ["component1","component2"]
     public var components: [String]?
 

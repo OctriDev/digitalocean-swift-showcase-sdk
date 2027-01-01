@@ -3,14 +3,9 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `TokensList` API schema.
-public struct TokensList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct TokensList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var tokens: [DedicatedInferenceAccessToken]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

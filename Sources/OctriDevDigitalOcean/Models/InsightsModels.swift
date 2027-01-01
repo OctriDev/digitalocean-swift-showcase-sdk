@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Insights domain models
-
 /// Email notification channel configuration. Recipients must be verified team member email addresses.
-public struct EmailNotificationConfig: Codable {
+public struct EmailNotificationConfig: Codable, Sendable {
     /// One or more recipient email addresses, separated by commas, semicolons, or spaces.
     /// - Example: "alerts@example.com, backup@example.com"
     public var to: String
@@ -28,7 +26,7 @@ extension EmailNotificationConfig {
 }
 
 /// A single span returned by a spans search.
-public struct SpanRecord: Codable {
+public struct SpanRecord: Codable, Sendable {
     /// The trace identifier the span belongs to.
     /// - Example: "4bf92f3577b34da6a3ce929d0e0e4736"
     public var traceId: String?
@@ -155,7 +153,7 @@ extension SpanRecord {
 }
 
 /// A filter applied to the metrics query.
-public struct QueryFilter: Codable {
+public struct QueryFilter: Codable, Sendable {
     /// The metric label or field to filter on.
     /// - Example: "host_id"
     public var field: String
@@ -193,7 +191,7 @@ extension QueryFilter {
 
 /// Indicates whether a secret credential is configured without exposing its value. Status fields that use this
 /// schema are omitted from responses when the secret is not set.
-public struct SecretStatus: Codable {
+public struct SecretStatus: Codable, Sendable {
     /// Whether the secret is configured.
     /// - Example: true
     public var configured: Bool
@@ -217,7 +215,7 @@ extension SecretStatus {
 /// Metrics query that the alert rule evaluates. `metric` must be a dotted OpenTelemetry name (for example
 /// `do.droplets.cpu_utilization`). Underscored Prometheus-style names are rejected. When `resource_urns` is omitted
 /// or empty, the rule is not scoped to specific resources.
-public struct MetricsQuery: Codable {
+public struct MetricsQuery: Codable, Sendable {
     /// Dotted OpenTelemetry metric name to evaluate (for example `do.droplets.cpu_utilization`).
     /// - Example: "do.droplets.cpu_utilization"
     public var metric: String

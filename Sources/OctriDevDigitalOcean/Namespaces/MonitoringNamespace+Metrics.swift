@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension MonitoringNamespace {
-/// To retrieve bandwidth metrics for a given Droplet, send a GET request to `/v2/monitoring/metrics/droplet/bandwidth`.
-/// Use the `interface` query parameter to specify if the results should be for the `private` or `public` interface. Use
-/// the `direction` query parameter to specify if the results should be for `inbound` or `outbound` traffic. The metrics
-/// in the response body are in megabits per second (Mbps).
+    /// To retrieve bandwidth metrics for a given Droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/bandwidth`. Use the `interface` query parameter to specify if the results should
+    /// be for the `private` or `public` interface. Use the `direction` query parameter to specify if the results should
+    /// be for `inbound` or `outbound` traffic. The metrics in the response body are in megabits per second (Mbps).
     public func getDropletBandwidthMetrics(
         hostId: String,
         interface: MonitoringGetDropletBandwidthMetricsInterface,
@@ -31,7 +31,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve CPU metrics for a given droplet, send a GET request to `/v2/monitoring/metrics/droplet/cpu`.
+    /// To retrieve CPU metrics for a given droplet, send a GET request to `/v2/monitoring/metrics/droplet/cpu`.
     public func getDropletCpuMetrics(
         hostId: String,
         start: String,
@@ -47,8 +47,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve filesystem free metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/filesystem_free`.
+    /// To retrieve filesystem free metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/filesystem_free`.
     public func getDropletFilesystemFreeMetrics(
         hostId: String,
         start: String,
@@ -64,8 +64,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve filesystem size metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/filesystem_size`.
+    /// To retrieve filesystem size metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/filesystem_size`.
     public func getDropletFilesystemSizeMetrics(
         hostId: String,
         start: String,
@@ -81,8 +81,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve 1 minute load average metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/load_1`.
+    /// To retrieve 1 minute load average metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/load_1`.
     public func getDropletLoad1Metrics(
         hostId: String,
         start: String,
@@ -98,8 +98,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve 5 minute load average metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/load_5`.
+    /// To retrieve 5 minute load average metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/load_5`.
     public func getDropletLoad5Metrics(
         hostId: String,
         start: String,
@@ -115,8 +115,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve 15 minute load average metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/load_15`.
+    /// To retrieve 15 minute load average metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/load_15`.
     public func getDropletLoad15Metrics(
         hostId: String,
         start: String,
@@ -132,8 +132,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve cached memory metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/memory_cached`.
+    /// To retrieve cached memory metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/memory_cached`.
     public func getDropletMemoryCachedMetrics(
         hostId: String,
         start: String,
@@ -151,8 +151,8 @@ extension MonitoringNamespace {
 }
 
 extension MonitoringNamespace {
-/// To retrieve free memory metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/memory_free`.
+    /// To retrieve free memory metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/memory_free`.
     public func getDropletMemoryFreeMetrics(
         hostId: String,
         start: String,
@@ -168,8 +168,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve total memory metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/memory_total`.
+    /// To retrieve total memory metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/memory_total`.
     public func getDropletMemoryTotalMetrics(
         hostId: String,
         start: String,
@@ -185,8 +185,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve available memory metrics for a given droplet, send a GET request to
-/// `/v2/monitoring/metrics/droplet/memory_available`.
+    /// To retrieve available memory metrics for a given droplet, send a GET request to
+    /// `/v2/monitoring/metrics/droplet/memory_available`.
     public func getDropletMemoryAvailableMetrics(
         hostId: String,
         start: String,
@@ -202,8 +202,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve memory percentage metrics for a given app, send a GET request to
-/// `/v2/monitoring/metrics/apps/memory_percentage`.
+    /// To retrieve memory percentage metrics for a given app, send a GET request to
+    /// `/v2/monitoring/metrics/apps/memory_percentage`.
     public func getAppMemoryPercentageMetrics(
         appId: String,
         start: String,
@@ -221,8 +221,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve cpu percentage metrics for a given app, send a GET request to
-/// `/v2/monitoring/metrics/apps/cpu_percentage`.
+    /// To retrieve cpu percentage metrics for a given app, send a GET request to
+    /// `/v2/monitoring/metrics/apps/cpu_percentage`.
     public func getAppCpuPercentageMetrics(
         appId: String,
         start: String,
@@ -240,8 +240,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve restart count metrics for a given app, send a GET request to
-/// `/v2/monitoring/metrics/apps/restart_count`.
+    /// To retrieve restart count metrics for a given app, send a GET request to
+    /// `/v2/monitoring/metrics/apps/restart_count`.
     public func getAppRestartCountMetricsYml(
         appId: String,
         start: String,
@@ -259,8 +259,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend total current active connections for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
+    /// To retrieve frontend total current active connections for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_connections_current`.
     public func getLbFrontendConnectionsCurrent(
         lbId: String,
         start: String,
@@ -276,8 +276,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend max connections limit for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_connections_limit`.
+    /// To retrieve frontend max connections limit for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_connections_limit`.
     public func getLbFrontendConnectionsLimit(
         lbId: String,
         start: String,
@@ -295,8 +295,8 @@ extension MonitoringNamespace {
 }
 
 extension MonitoringNamespace {
-/// To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
+    /// To retrieve frontend average percentage CPU utilization for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_cpu_utilization`.
     public func getLbFrontendCpuUtilization(
         lbId: String,
         start: String,
@@ -312,9 +312,9 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve firewall dropped bytes for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently only supported for network
-/// load balancers.
+    /// To retrieve firewall dropped bytes for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_bytes`. This is currently only supported for
+    /// network load balancers.
     public func getLbFrontendFirewallDroppedBytes(
         lbId: String,
         start: String,
@@ -330,9 +330,9 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve firewall dropped packets per second for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is currently only supported for
-/// network load balancers.
+    /// To retrieve firewall dropped packets per second for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_firewall_dropped_packets`. This is currently only supported for
+    /// network load balancers.
     public func getLbFrontendFirewallDroppedPackets(
         lbId: String,
         start: String,
@@ -348,8 +348,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
+    /// To retrieve frontend HTTP rate of response code for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_http_responses`.
     public func getLbFrontendHttpResponses(
         lbId: String,
         start: String,
@@ -365,8 +365,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend HTTP requests per second for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
+    /// To retrieve frontend HTTP requests per second for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_http_requests_per_second`.
     public func getLbFrontendHttpRequestsPerSecond(
         lbId: String,
         start: String,
@@ -382,8 +382,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
+    /// To retrieve frontend HTTP throughput in bytes per second for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_http`.
     public func getLbFrontendNetworkThroughputHttp(
         lbId: String,
         start: String,
@@ -399,8 +399,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
+    /// To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_udp`.
     public func getLbFrontendNetworkThroughputUdp(
         lbId: String,
         start: String,
@@ -416,8 +416,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
+    /// To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_network_throughput_tcp`.
     public func getLbFrontendNetworkThroughputTcp(
         lbId: String,
         start: String,
@@ -435,8 +435,8 @@ extension MonitoringNamespace {
 }
 
 extension MonitoringNamespace {
-/// To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
+    /// To retrieve frontend TCP throughput in bytes per second for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_nlb_tcp_network_throughput`.
     public func getLbFrontendNlbTcpNetworkThroughput(
         lbId: String,
         start: String,
@@ -452,8 +452,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
+    /// To retrieve frontend UDP throughput in bytes per second for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_nlb_udp_network_throughput`.
     public func getLbFrontendNlbUdpNetworkThroughput(
         lbId: String,
         start: String,
@@ -469,8 +469,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend current TLS connections rate for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
+    /// To retrieve frontend current TLS connections rate for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_current`.
     public func getLbFrontendTlsConnectionsCurrent(
         lbId: String,
         start: String,
@@ -486,8 +486,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend max TLS connections limit for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
+    /// To retrieve frontend max TLS connections limit for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_limit`.
     public func getLbFrontendTlsConnectionsLimit(
         lbId: String,
         start: String,
@@ -503,8 +503,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve frontend closed TLS connections for exceeded rate limit for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
+    /// To retrieve frontend closed TLS connections for exceeded rate limit for a given load balancer, send a GET
+    /// request to `/v2/monitoring/metrics/load_balancer/frontend_tls_connections_exceeding_rate_limit`.
     public func getLbFrontendTlsConnectionsExceedingRateLimit(
         lbId: String,
         start: String,
@@ -520,8 +520,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
+    /// To retrieve Droplets average HTTP session duration in seconds for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_avg`.
     public func getLbDropletsHttpSessionDurationAvg(
         lbId: String,
         start: String,
@@ -537,8 +537,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load balancer, send a GET request
-/// to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
+    /// To retrieve Droplets 50th percentile HTTP session duration in seconds for a given load balancer, send a GET
+    /// request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_50p`.
     public func getLbDropletsHttpSessionDuration50p(
         lbId: String,
         start: String,

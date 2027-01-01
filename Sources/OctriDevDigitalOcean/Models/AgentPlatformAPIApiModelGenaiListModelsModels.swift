@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
-
 /// A machine learning model stored on the GenAI platform
-public struct ApiModelPublic: Codable {
+public struct ApiModelPublic: Codable, Sendable {
     /// Agreement Description
     public var agreement: ApiAgreement?
     /// Benchmark scores for this model, stored as arbitrary JSON
@@ -59,7 +57,6 @@ public struct ApiModelPublic: Codable {
     public var parentUuid: String?
     /// Pricing per million tokens (aligns with existing ModelPrice pattern)
     public var pricing: ApiModelPricing?
-    /// Optional enumerated value serialized in the `provider` wire field.
     /// - Example: "MODEL_PROVIDER_DIGITALOCEAN"
     public var provider: ApiModelProvider?
     /// Available reasoning efforts for this model

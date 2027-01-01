@@ -90,7 +90,7 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct OutputViewsListPage {
+    public struct OutputViewsListPage: Sendable {
         public let data: ListOutputViewsResponse
         public let items: [OutputView]
         public let hasMore: Bool

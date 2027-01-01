@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `ExistingDroplet` API schema.
-public struct ExistingDroplet: Codable, SdkResource {
-    /// Optional object value serialized in the `droplet` wire field.
+public struct ExistingDroplet: Codable, Sendable, SdkResource {
     public var droplet: Droplet?
     public var sdkResource = SdkResourceContext()
 

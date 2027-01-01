@@ -3,26 +3,17 @@
 
 import Foundation
 
-// AppsAppComponent domain models
-
-/// Typed representation of the `AppComponentHealth` API schema.
-public struct AppComponentHealth: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppComponentHealth: Codable, Sendable {
     /// - Example: "sample_app"
     public var name: String?
-    /// Optional `double`-formatted value serialized in the `cpu_usage_percent` wire field.
     /// - Example: 30
     public var cpuUsagePercent: Double?
-    /// Optional `double`-formatted value serialized in the `memory_usage_percent` wire field.
     /// - Example: 25
     public var memoryUsagePercent: Double?
-    /// Optional `int64`-formatted value serialized in the `replicas_desired` wire field.
     /// - Example: 1
     public var replicasDesired: Int?
-    /// Optional `int64`-formatted value serialized in the `replicas_ready` wire field.
     /// - Example: 1
     public var replicasReady: Int?
-    /// Optional enumerated value serialized in the `state` wire field.
     /// - Example: "HEALTHY"
     public var state: AppComponentHealthState?
 
@@ -64,8 +55,7 @@ extension AppComponentHealth {
     }
 }
 
-/// Typed representation of the `AppComponentInstanceBase` API schema.
-public struct AppComponentInstanceBase: Codable {
+public struct AppComponentInstanceBase: Codable, Sendable {
     /// The amount of instances that this component should be scaled to. Default: 1. Must not be set if autoscaling
     /// is used.
     /// - Example: 2
@@ -115,20 +105,14 @@ extension AppComponentInstanceBase {
     }
 }
 
-/// Typed representation of the `AppComponentBase` API schema.
-public struct AppComponentBase: Codable {
+public struct AppComponentBase: Codable, Sendable {
     /// The name. Must be unique across all components within the same app.
     /// - Example: "api"
     public var name: String?
-    /// Optional object value serialized in the `git` wire field.
     public var git: AppsGitSourceSpec?
-    /// Optional object value serialized in the `github` wire field.
     public var github: AppsGithubSourceSpec?
-    /// Optional object value serialized in the `gitlab` wire field.
     public var gitlab: AppsGitlabSourceSpec?
-    /// Optional object value serialized in the `bitbucket` wire field.
     public var bitbucket: AppsBitbucketSourceSpec?
-    /// Optional object value serialized in the `image` wire field.
     public var image: AppsImageSourceSpec?
     /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this
     /// component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -269,7 +253,6 @@ public struct AppComponentInstanceBaseInstanceSizeSlug: SdkOpenEnum {
     public static let professionalXl: Self = "professional-xl"
 }
 
-/// Optional enumerated value serialized in the `state` wire field.
 public struct AppComponentHealthState: SdkOpenEnum {
     public let rawValue: String
 

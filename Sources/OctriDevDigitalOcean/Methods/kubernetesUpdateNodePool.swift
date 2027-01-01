@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension KubernetesMethods {
-    public struct KubernetesUpdateNodePoolOptions: Codable {
+    public struct KubernetesUpdateNodePoolOptions: Codable, Sendable {
         public var clusterId: String
         public var nodePoolId: String
         public var name: String

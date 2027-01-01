@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Billing domain models
-
 /// The invoice preview.
-public struct InvoicePreview: Codable {
+public struct InvoicePreview: Codable, Sendable {
     /// The UUID of the invoice. The canonical reference for the invoice.
     /// - Example: "fdabb512-6faf-443c-ba2e-665452332a9e"
     public var invoiceUuid: String?
@@ -57,14 +55,11 @@ extension InvoicePreview {
     }
 }
 
-/// Typed representation of the `Invoices` API schema.
-public struct Invoices: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct Invoices: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var invoices: [InvoicePreview]?
     /// The invoice preview.
     public var invoicePreview: InvoicePreview?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

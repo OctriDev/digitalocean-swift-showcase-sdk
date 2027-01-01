@@ -85,7 +85,7 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ToolbeltsListSearchPage {
+    public struct ToolbeltsListSearchPage: Sendable {
         public let data: SearchToolbeltsResponse
         public let items: [ToolbeltSummary]
         public let hasMore: Bool

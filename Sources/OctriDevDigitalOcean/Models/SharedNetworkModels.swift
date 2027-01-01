@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedNetwork domain models
-
-/// Typed representation of the `NetworkV6` API schema.
-public struct NetworkV6: Codable {
+public struct NetworkV6: Codable, Sendable {
     /// The IP address of the IPv6 network interface.
     /// - Example: "2604:a880:0:1010::18a:a001"
     public var ipAddress: String?
@@ -45,8 +42,7 @@ extension NetworkV6 {
     }
 }
 
-/// Typed representation of the `NetworkV4` API schema.
-public struct NetworkV4: Codable {
+public struct NetworkV4: Codable, Sendable {
     /// The IP address of the IPv4 network interface.
     /// - Example: "104.236.32.182"
     public var ipAddress: String?

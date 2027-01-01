@@ -3,11 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Typed representation of the `DatabaseReplicas` API schema.
-public struct DatabaseReplicas: Codable, SdkResource {
-    /// Optional array value serialized in the `replicas` wire field.
+public struct DatabaseReplicas: Codable, Sendable, SdkResource {
     public var replicas: [DatabaseReplicaRead]?
     public var sdkResource = SdkResourceContext()
 

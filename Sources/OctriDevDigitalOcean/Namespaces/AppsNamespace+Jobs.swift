@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be
-/// limited to only that component. If deployment is omitted the active deployment will be selected (if available). The
-/// response will include links to either real-time logs of an in-progress or active deployment or archived logs of a
-/// past deployment.
+    /// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will
+    /// be limited to only that component. If deployment is omitted the active deployment will be selected (if
+    /// available). The response will include links to either real-time logs of an in-progress or active deployment or
+    /// archived logs of a past deployment.
     public func getJobInvocationLogs(
         options: AppsMethods.AppsGetJobInvocationLogsOptions,
         requestOptions: RequestOptions? = nil

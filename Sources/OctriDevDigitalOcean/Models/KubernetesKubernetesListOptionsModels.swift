@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesKubernetes domain models
-
-/// Typed representation of the `KubernetesSize` API schema.
-public struct KubernetesSize: Codable {
+public struct KubernetesSize: Codable, Sendable {
     /// A Droplet size available for use in a Kubernetes node pool.
     /// - Example: "s-1vcpu-2gb"
     public var name: String?
@@ -33,8 +30,7 @@ extension KubernetesSize {
     }
 }
 
-/// Typed representation of the `KubernetesRegion` API schema.
-public struct KubernetesRegion: Codable {
+public struct KubernetesRegion: Codable, Sendable {
     /// A DigitalOcean region where Kubernetes is available.
     /// - Example: "New York 3"
     public var name: String?
@@ -61,9 +57,7 @@ extension KubernetesRegion {
     }
 }
 
-/// Typed representation of the `KubernetesOptions` API schema.
-public struct KubernetesOptions: Codable, SdkResource {
-    /// Optional object value serialized in the `options` wire field.
+public struct KubernetesOptions: Codable, Sendable, SdkResource {
     public var options: KubernetesOptionsOptions?
     public var sdkResource = SdkResourceContext()
 
@@ -83,13 +77,9 @@ extension KubernetesOptions {
     }
 }
 
-/// Optional object value serialized in the `options` wire field.
-public struct KubernetesOptionsOptions: Codable {
-    /// Optional array value serialized in the `regions` wire field.
+public struct KubernetesOptionsOptions: Codable, Sendable {
     public var regions: [KubernetesRegion]?
-    /// Optional array value serialized in the `versions` wire field.
     public var versions: [KubernetesVersion]?
-    /// Optional array value serialized in the `sizes` wire field.
     public var sizes: [KubernetesSize]?
 
     enum CodingKeys: String, CodingKey {

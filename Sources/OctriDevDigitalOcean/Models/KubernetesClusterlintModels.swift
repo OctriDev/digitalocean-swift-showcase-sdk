@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesClusterlint domain models
-
-/// Typed representation of the `ClusterlintRun` API schema.
-public struct ClusterlintRun: Codable, SdkResource {
+public struct ClusterlintRun: Codable, Sendable, SdkResource {
     /// ID of the clusterlint run that can be used later to fetch the diagnostics.
     /// - Example: "50c2f44c-011d-493e-aee5-361a4a0d1844"
     public var runId: String?
@@ -28,8 +25,7 @@ extension ClusterlintRun {
     }
 }
 
-/// Typed representation of the `ClusterlintResults` API schema.
-public struct ClusterlintResults: Codable, SdkResource {
+public struct ClusterlintResults: Codable, Sendable, SdkResource {
     /// Id of the clusterlint run that can be used later to fetch the diagnostics.
     /// - Example: "50c2f44c-011d-493e-aee5-361a4a0d1844"
     public var runId: String?
@@ -88,7 +84,7 @@ extension ClusterlintResults {
 }
 
 /// Metadata about the Kubernetes API object the diagnostic is reported on.
-public struct ClusterlintResultsDiagnosticsItemObject: Codable {
+public struct ClusterlintResultsDiagnosticsItemObject: Codable, Sendable {
     /// Name of the object
     /// - Example: "foo"
     public var name: String?
@@ -121,8 +117,7 @@ extension ClusterlintResultsDiagnosticsItemObject {
     }
 }
 
-/// Required object value serialized in the `diagnostics[]` wire field.
-public struct ClusterlintResultsDiagnosticsItem: Codable {
+public struct ClusterlintResultsDiagnosticsItem: Codable, Sendable {
     /// The clusterlint check that resulted in the diagnostic.
     /// - Example: "unused-config-map"
     public var checkName: String?
@@ -165,8 +160,7 @@ extension ClusterlintResultsDiagnosticsItem {
     }
 }
 
-/// Typed representation of the `ClusterlintRequest` API schema.
-public struct ClusterlintRequest: Codable {
+public struct ClusterlintRequest: Codable, Sendable {
     /// An array of check groups that will be run when clusterlint executes checks.
     /// - Example: ["basic","doks","security"]
     public var includeGroups: [String]?

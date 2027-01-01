@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ReservedIPv6Namespace {
+public final class ReservedIPv6Namespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the reserved IPv6s available on your account, send a GET request to `/v2/reserved_ipv6`.
+    /// To list all of the reserved IPv6s available on your account, send a GET request to `/v2/reserved_ipv6`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -27,8 +27,8 @@ public class ReservedIPv6Namespace {
         )
     }
 
-/// On creation, a reserved IPv6 must be reserved to a region. * To create a new reserved IPv6 reserved to a region,
-/// send a POST request to `/v2/reserved_ipv6` with the `region_slug` attribute.
+    /// On creation, a reserved IPv6 must be reserved to a region. * To create a new reserved IPv6 reserved to a region,
+    /// send a POST request to `/v2/reserved_ipv6` with the `region_slug` attribute.
     public func create(
         regionSlug: String,
         requestOptions: RequestOptions? = nil
@@ -40,7 +40,7 @@ public class ReservedIPv6Namespace {
         )
     }
 
-/// To show information about a reserved IPv6, send a GET request to `/v2/reserved_ipv6/$RESERVED_IPV6`.
+    /// To show information about a reserved IPv6, send a GET request to `/v2/reserved_ipv6/$RESERVED_IPV6`.
     public func get(reservedIpv6: String, requestOptions: RequestOptions? = nil) async throws -> ReservedIpv6Response {
         return try await ReservedIPv6Methods.reservedIPv6Get(
             config: config,
@@ -49,9 +49,9 @@ public class ReservedIPv6Namespace {
         )
     }
 
-/// To delete a reserved IP and remove it from your account, send a DELETE request to
-/// `/v2/reserved_ipv6/$RESERVED_IPV6`. A successful request will receive a 204 status code with no body in response.
-/// This indicates that the request was processed successfully.
+    /// To delete a reserved IP and remove it from your account, send a DELETE request to
+    /// `/v2/reserved_ipv6/$RESERVED_IPV6`. A successful request will receive a 204 status code with no body in
+    /// response. This indicates that the request was processed successfully.
     @discardableResult
     public func delete(reservedIpv6: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await ReservedIPv6Methods.reservedIPv6Delete(

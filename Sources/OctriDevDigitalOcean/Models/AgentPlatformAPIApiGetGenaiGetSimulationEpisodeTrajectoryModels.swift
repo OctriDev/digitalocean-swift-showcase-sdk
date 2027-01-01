@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Output containing the parsed trajectory JSON.
-public struct ApiGetSimulationEpisodeTrajectoryOutput: Codable, SdkResource {
+public struct ApiGetSimulationEpisodeTrajectoryOutput: Codable, Sendable, SdkResource {
     /// Turn-by-turn trajectory for one episode. Poll this resource while the episode is running to watch live
     /// progress.
     public var trajectory: ApiSimulationTrajectory?

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Droplets domain models
-
 /// An objects containing information about a resources scheduled for deletion.
-public struct AssociatedResourceStatus: Codable, SdkResource {
+public struct AssociatedResourceStatus: Codable, Sendable, SdkResource {
     /// An object containing information about a resource scheduled for deletion.
     public var droplet: DestroyedAssociatedResource?
     /// An object containing additional information about resource related to a Droplet requested to be destroyed.
@@ -56,16 +54,11 @@ extension AssociatedResourceStatus {
 }
 
 /// An object containing additional information about resource related to a Droplet requested to be destroyed.
-public struct AssociatedResourceStatusResources: Codable {
-    /// Optional array value serialized in the `reserved_ips` wire field.
+public struct AssociatedResourceStatusResources: Codable, Sendable {
     public var reservedIps: [DestroyedAssociatedResource]?
-    /// Optional array value serialized in the `floating_ips` wire field.
     public var floatingIps: [DestroyedAssociatedResource]?
-    /// Optional array value serialized in the `snapshots` wire field.
     public var snapshots: [DestroyedAssociatedResource]?
-    /// Optional array value serialized in the `volumes` wire field.
     public var volumes: [DestroyedAssociatedResource]?
-    /// Optional array value serialized in the `volume_snapshots` wire field.
     public var volumeSnapshots: [DestroyedAssociatedResource]?
 
     enum CodingKeys: String, CodingKey {
@@ -103,7 +96,7 @@ extension AssociatedResourceStatusResources {
 }
 
 /// An object containing information about a resource scheduled for deletion.
-public struct DestroyedAssociatedResource: Codable {
+public struct DestroyedAssociatedResource: Codable, Sendable {
     /// The unique identifier for the resource scheduled for deletion.
     /// - Example: "61486916"
     public var id: String?

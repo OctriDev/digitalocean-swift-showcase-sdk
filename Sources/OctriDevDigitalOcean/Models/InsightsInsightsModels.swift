@@ -3,15 +3,9 @@
 
 import Foundation
 
-// InsightsInsights domain models
-
-/// Typed representation of the `InsightsListAlertRulesResponse` API schema.
-public struct InsightsListAlertRulesResponse: Codable, SdkResource {
-    /// Required array value serialized in the `alert_rules` wire field.
+public struct InsightsListAlertRulesResponse: Codable, Sendable, SdkResource {
     public var alertRules: [AlertRule]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -37,13 +31,9 @@ extension InsightsListAlertRulesResponse {
     }
 }
 
-/// Typed representation of the `InsightsListNotificationChannelsResponse` API schema.
-public struct InsightsListNotificationChannelsResponse: Codable, SdkResource {
-    /// Required array value serialized in the `notification_channels` wire field.
+public struct InsightsListNotificationChannelsResponse: Codable, Sendable, SdkResource {
     public var notificationChannels: [NotificationChannel]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

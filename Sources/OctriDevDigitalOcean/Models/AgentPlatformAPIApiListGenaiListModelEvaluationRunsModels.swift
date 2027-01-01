@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListModelEvaluationRunsOutput` API schema.
-public struct ApiListModelEvaluationRunsOutput: Codable, SdkResource {
+public struct ApiListModelEvaluationRunsOutput: Codable, Sendable, SdkResource {
     /// Full set of candidate model source types the FE can offer in the candidate-type filter UI.
     public var availableCandidateTypes: [ApiCandidateModelSource]?
     /// Full set of statuses the FE can offer in the status filter UI. Returned on every list call so clients never

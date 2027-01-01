@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Response containing a presigned download URL for model evaluation run results.
-public struct ApiGetModelEvaluationRunResultsDownloadURLOutput: Codable, SdkResource {
+public struct ApiGetModelEvaluationRunResultsDownloadURLOutput: Codable, Sendable, SdkResource {
     /// The presigned URL to download the gzip-compressed JSON results file (.json.gz).
     /// - Example: "example string"
     public var downloadUrl: String?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// NFSActions domain models
-
-/// Typed representation of the `NfsActionSwitchPerformanceTier` API schema.
-public struct NfsActionSwitchPerformanceTier: Codable {
+public struct NfsActionSwitchPerformanceTier: Codable, Sendable {
     /// The type of action to initiate for the NFS share (such as resize or snapshot).
     /// - Example: "resize"
     public var type: NfsActionType
@@ -43,8 +40,7 @@ extension NfsActionSwitchPerformanceTier {
     }
 }
 
-/// Typed representation of the `NfsActionReassign` API schema.
-public struct NfsActionReassign: Codable {
+public struct NfsActionReassign: Codable, Sendable {
     /// The type of action to initiate for the NFS share (such as resize or snapshot).
     /// - Example: "resize"
     public var type: NfsActionType
@@ -77,7 +73,7 @@ extension NfsActionReassign {
     }
 }
 
-public struct NfsActionSwitchPerformanceTierParams: Codable {
+public struct NfsActionSwitchPerformanceTierParams: Codable, Sendable {
     /// The performance tier to which the NFS share will be switched (e.g., standard, high).
     /// - Example: "standard"
     public var performanceTier: String
@@ -98,7 +94,7 @@ extension NfsActionSwitchPerformanceTierParams {
     }
 }
 
-public struct NfsActionSnapshotParams: Codable {
+public struct NfsActionSnapshotParams: Codable, Sendable {
     /// Snapshot name of the NFS share
     /// - Example: "daily-backup"
     public var name: String
@@ -119,8 +115,7 @@ extension NfsActionSnapshotParams {
     }
 }
 
-/// Typed representation of the `NfsActionDetach` API schema.
-public struct NfsActionDetach: Codable {
+public struct NfsActionDetach: Codable, Sendable {
     /// The type of action to initiate for the NFS share (such as resize or snapshot).
     /// - Example: "resize"
     public var type: NfsActionType
@@ -154,7 +149,7 @@ extension NfsActionDetach {
 }
 
 /// Specifies the action that will be taken on the NFS share.
-public struct NfsAction: Codable {
+public struct NfsAction: Codable, Sendable {
     /// The type of action to initiate for the NFS share (such as resize or snapshot).
     /// - Example: "resize"
     public var type: NfsActionType
@@ -183,8 +178,7 @@ extension NfsAction {
     }
 }
 
-/// Typed representation of the `NfsActionSnapshot` API schema.
-public struct NfsActionSnapshot: Codable {
+public struct NfsActionSnapshot: Codable, Sendable {
     /// The type of action to initiate for the NFS share (such as resize or snapshot).
     /// - Example: "resize"
     public var type: NfsActionType
@@ -217,8 +211,7 @@ extension NfsActionSnapshot {
     }
 }
 
-/// Typed representation of the `NfsActionAttach` API schema.
-public struct NfsActionAttach: Codable {
+public struct NfsActionAttach: Codable, Sendable {
     /// The type of action to initiate for the NFS share (such as resize or snapshot).
     /// - Example: "resize"
     public var type: NfsActionType
@@ -251,7 +244,7 @@ extension NfsActionAttach {
     }
 }
 
-public struct NfsActionResizeParams: Codable {
+public struct NfsActionResizeParams: Codable, Sendable {
     /// The new size for the NFS share.
     /// - Example: 2048
     public var sizeGib: Int
@@ -272,8 +265,7 @@ extension NfsActionResizeParams {
     }
 }
 
-/// Typed representation of the `NfsActionResize` API schema.
-public struct NfsActionResize: Codable {
+public struct NfsActionResize: Codable, Sendable {
     /// The type of action to initiate for the NFS share (such as resize or snapshot).
     /// - Example: "resize"
     public var type: NfsActionType
@@ -306,7 +298,7 @@ extension NfsActionResize {
     }
 }
 
-public struct NfsActionDetachParams: Codable {
+public struct NfsActionDetachParams: Codable, Sendable {
     /// The ID of the VPC from which the NFS share will be detached
     /// - Example: "vpc-id-123"
     public var vpcId: String
@@ -327,7 +319,7 @@ extension NfsActionDetachParams {
     }
 }
 
-public struct NfsActionReassignParams: Codable {
+public struct NfsActionReassignParams: Codable, Sendable {
     /// The ID of the VPC from which the NFS share will be reassigned
     /// - Example: "vpc-id-123"
     public var oldVpcId: String
@@ -354,7 +346,7 @@ extension NfsActionReassignParams {
     }
 }
 
-public struct NfsActionAttachParams: Codable {
+public struct NfsActionAttachParams: Codable, Sendable {
     /// The ID of the VPC to which the NFS share will be attached
     /// - Example: "vpc-id-123"
     public var vpcId: String
@@ -376,7 +368,7 @@ extension NfsActionAttachParams {
 }
 
 /// Action response of an NFS share.
-public struct NfsActionsResponse: Codable, SdkResource {
+public struct NfsActionsResponse: Codable, Sendable, SdkResource {
     /// The action that was submitted.
     public var action: NfsAction2
     public var sdkResource = SdkResourceContext()
@@ -398,7 +390,7 @@ extension NfsActionsResponse {
 }
 
 /// The type of action to initiate for the NFS share (such as resize or snapshot).
-public enum NfsActionType: String, CaseIterable, Codable {
+public enum NfsActionType: String, CaseIterable, Codable, Sendable {
     case resize
     case snapshot
     case attach

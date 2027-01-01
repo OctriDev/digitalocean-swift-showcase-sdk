@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension VpcNatGatewaysMethods {
-    public struct VpcnatgatewaysCreateOptions: Codable {
+    public struct VpcnatgatewaysCreateOptions: Codable, Sendable {
         public var name: String
         public var type: VpcNatGatewayCreateType
         public var region: VpcNatGatewayCreateRegion

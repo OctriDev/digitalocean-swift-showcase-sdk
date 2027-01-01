@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
-/// Typed representation of the `ApiCreateEvaluationTestCaseOutput` API schema.
-public struct ApiCreateEvaluationTestCaseOutput: Codable, SdkResource {
+public struct ApiCreateEvaluationTestCaseOutput: Codable, Sendable, SdkResource {
     /// Test‑case UUID.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var testCaseUuid: String?
@@ -28,9 +25,7 @@ extension ApiCreateEvaluationTestCaseOutput {
     }
 }
 
-/// Typed representation of the `ApiCreateEvaluationTestCaseInputPublic` API schema.
-public struct ApiCreateEvaluationTestCaseInputPublic: Codable {
-    /// Optional `string` value serialized in the `agent_workspace_name` wire field.
+public struct ApiCreateEvaluationTestCaseInputPublic: Codable, Sendable {
     /// - Example: "example name"
     public var agentWorkspaceName: String?
     /// Dataset against which the test‑case is executed.
@@ -45,7 +40,6 @@ public struct ApiCreateEvaluationTestCaseInputPublic: Codable {
     /// Name of the test case.
     /// - Example: "example name"
     public var name: String?
-    /// Optional object value serialized in the `star_metric` wire field.
     public var starMetric: ApiStarMetric?
     /// The workspace uuid.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Typed representation of the `RedisAdvancedConfig` API schema.
-public struct RedisAdvancedConfig: Codable {
+public struct RedisAdvancedConfig: Codable, Sendable {
     /// A string specifying the desired eviction policy for the Caching cluster. - `noeviction`: Don't evict any
     /// data, returns error when memory limit is reached. - `allkeys-lru:` Evict any key, least recently used (LRU)
     /// first. - `allkeys-random`: Evict keys in a random order. - `volatile-lru`: Evict keys with expiration only,
@@ -204,7 +201,6 @@ public struct RedisAdvancedConfigRedisAclChannelsDefault: SdkOpenEnum {
     public static let resetchannels: Self = "resetchannels"
 }
 
-/// Required enumerated value serialized in the `log[]` wire field.
 public struct PostgresAdvancedConfigPgauditLogItem: SdkOpenEnum {
     public let rawValue: String
 

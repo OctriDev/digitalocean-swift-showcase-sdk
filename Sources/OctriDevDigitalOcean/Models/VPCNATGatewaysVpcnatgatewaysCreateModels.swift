@@ -3,11 +3,9 @@
 
 import Foundation
 
-// VPCNATGateways domain models
-
 /// An optional object specifying the public egress IP address to assign to the VPC NAT gateway. Provide this only
 /// to use a specific address. If omitted, DigitalOcean allocates a public IP address automatically.
-public struct VpcNatGatewayCreateEgresses: Codable {
+public struct VpcNatGatewayCreateEgresses: Codable, Sendable {
     /// An array containing a single public gateway object that sets the gateway's public egress IP address.
     public var publicGateways: [VpcNatGatewayCreateEgressesPublicGatewaysItem]?
 
@@ -29,7 +27,7 @@ extension VpcNatGatewayCreateEgresses {
 
 /// Specify the address using either `ip` or `ipv4`. Both fields accept the same value and `ip` takes precedence if
 /// both are provided. The assigned address is returned in the `ipv4` field of GET and list responses.
-public struct VpcNatGatewayCreateEgressesPublicGatewaysItem: Codable {
+public struct VpcNatGatewayCreateEgressesPublicGatewaysItem: Codable, Sendable {
     /// The public egress IP address to assign to the VPC NAT gateway, and the preferred field for setting it.
     /// Provide an unassigned Bring Your Own IP (BYOIP) address on your account in the same region to use your own
     /// IP address. This field is only applied when creating the gateway and cannot be changed afterward. The
@@ -61,8 +59,7 @@ extension VpcNatGatewayCreateEgressesPublicGatewaysItem {
     }
 }
 
-/// Typed representation of the `VpcNatGatewayCreate` API schema.
-public struct VpcNatGatewayCreate: Codable {
+public struct VpcNatGatewayCreate: Codable, Sendable {
     /// The human-readable name of the VPC NAT gateway.
     /// - Example: "my-vpc-nat-gateway"
     public var name: String
@@ -140,9 +137,7 @@ extension VpcNatGatewayCreate {
     }
 }
 
-/// Typed representation of the `VpcNatGatewayCreateResponse` API schema.
-public struct VpcNatGatewayCreateResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc_nat_gateway` wire field.
+public struct VpcNatGatewayCreateResponse: Codable, Sendable, SdkResource {
     public var vpcNatGateway: VpcNatGatewayCreate?
     public var sdkResource = SdkResourceContext()
 
@@ -162,8 +157,7 @@ extension VpcNatGatewayCreateResponse {
     }
 }
 
-/// Required object value serialized in the `vpcs[]` wire field.
-public struct VpcNatGatewayCreateVpcsItem: Codable {
+public struct VpcNatGatewayCreateVpcsItem: Codable, Sendable {
     /// The unique identifier of the VPC to which the NAT gateway is attached.
     /// - Example: "0d3db13e-a604-4944-9827-7ec2642d32ac"
     public var vpcUuid: String

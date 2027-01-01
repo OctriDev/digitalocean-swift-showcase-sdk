@@ -3,14 +3,9 @@
 
 import Foundation
 
-// BlockStorage domain models
-
-/// Typed representation of the `VolumeSnapshots` API schema.
-public struct VolumeSnapshots: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct VolumeSnapshots: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var snapshots: [Snapshots]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

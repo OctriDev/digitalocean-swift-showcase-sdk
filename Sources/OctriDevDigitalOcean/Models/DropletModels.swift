@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Droplet domain models
-
-/// Typed representation of the `DropletSingleCreate` API schema.
-public struct DropletSingleCreate: Codable {
+public struct DropletSingleCreate: Codable, Sendable {
     /// The human-readable string you wish to use when displaying the Droplet name. The name, if set to a domain
     /// name managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. The
     /// name set during creation will also determine the hostname for the Droplet in its internal configuration.
@@ -166,8 +163,7 @@ extension DropletSingleCreate {
     }
 }
 
-/// Typed representation of the `DropletActionEnableBackups` API schema.
-public struct DropletActionEnableBackups: Codable {
+public struct DropletActionEnableBackups: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType

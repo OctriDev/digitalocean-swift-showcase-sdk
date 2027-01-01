@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiMove domain models
-
 /// Parameters for Moving agents to a Workspace
-public struct ApiMoveAgentsToWorkspaceInputPublic: Codable {
+public struct ApiMoveAgentsToWorkspaceInputPublic: Codable, Sendable {
     /// Agent uuids
     /// - Example: ["example string"]
     public var agentUuids: [String]?
@@ -33,9 +31,7 @@ extension ApiMoveAgentsToWorkspaceInputPublic {
     }
 }
 
-/// Typed representation of the `ApiMoveAgentsToWorkspaceOutput` API schema.
-public struct ApiMoveAgentsToWorkspaceOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `workspace` wire field.
+public struct ApiMoveAgentsToWorkspaceOutput: Codable, Sendable, SdkResource {
     public var workspace: ApiWorkspace?
     public var sdkResource = SdkResourceContext()
 

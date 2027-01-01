@@ -3,47 +3,42 @@
 
 import Foundation
 
-// AppsAppsDeployment domain models
-
-/// Typed representation of the `AppsDeployment` API schema.
-public struct AppsDeployment: Codable {
-    /// Optional `string` value serialized in the `cause` wire field.
+public struct AppsDeployment: Codable, Sendable {
+    /// What caused this deployment to be created
     /// - Example: "commit 9a4df0b pushed to github/digitalocean/sample-golang"
     public var cause: String?
-    /// Optional `string` value serialized in the `cloned_from` wire field.
+    /// The ID of a previous deployment that this deployment was cloned from
     /// - Example: "3aa4d20e-5527-4c00-b496-601fbd22520a"
     public var clonedFrom: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
+    /// The creation time of the deployment
     /// - Example: "2020-07-28T18:00:00Z"
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `id` wire field.
+    /// The ID of the deployment
     /// - Example: "b6bdf840-2854-4f87-a36c-5f231c617c84"
     public var id: String?
-    /// Optional array value serialized in the `jobs` wire field.
+    /// Job components that are part of this deployment
     public var jobs: [AppsDeploymentJob]?
-    /// Optional array value serialized in the `functions` wire field.
+    /// Functions components that are part of this deployment
     public var functions: [AppsDeploymentFunctions]?
-    /// Optional enumerated value serialized in the `phase` wire field.
     /// - Example: "ACTIVE"
     public var phase: AppsDeploymentPhase?
-    /// Optional `date-time`-formatted value serialized in the `phase_last_updated_at` wire field.
+    /// When the deployment phase was last updated
     /// - Example: "0001-01-01T00:00:00Z"
     public var phaseLastUpdatedAt: Date?
-    /// Optional object value serialized in the `progress` wire field.
     public var progress: AppsDeploymentProgress?
-    /// Optional array value serialized in the `services` wire field.
+    /// Service components that are part of this deployment
     public var services: [AppsDeploymentService]?
     /// The desired configuration of an application.
     public var spec: AppSpec?
-    /// Optional array value serialized in the `static_sites` wire field.
+    /// Static Site components that are part of this deployment
     public var staticSites: [AppsDeploymentStaticSite]?
-    /// Optional `string` value serialized in the `tier_slug` wire field.
+    /// The current pricing tier slug of the deployment
     /// - Example: "basic"
     public var tierSlug: String?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
+    /// When the deployment was last updated
     /// - Example: "2020-07-28T18:00:00Z"
     public var updatedAt: Date?
-    /// Optional array value serialized in the `workers` wire field.
+    /// Worker components that are part of this deployment
     public var workers: [AppsDeploymentWorker]?
 
     enum CodingKeys: String, CodingKey {
@@ -138,12 +133,11 @@ extension AppsDeployment {
     }
 }
 
-/// Typed representation of the `AppsDeploymentStaticSite` API schema.
-public struct AppsDeploymentStaticSite: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppsDeploymentStaticSite: Codable, Sendable {
+    /// The name of this static site
     /// - Example: "web"
     public var name: String?
-    /// Optional `string` value serialized in the `source_commit_hash` wire field.
+    /// The commit hash of the repository that was used to build this static site
     /// - Example: "54d4a727f457231062439895000d45437c7bb405"
     public var sourceCommitHash: String?
 
@@ -166,30 +160,27 @@ extension AppsDeploymentStaticSite {
     }
 }
 
-/// Typed representation of the `AppsDeploymentProgressStep` API schema.
-public struct AppsDeploymentProgressStep: Codable {
-    /// Optional `string` value serialized in the `component_name` wire field.
+public struct AppsDeploymentProgressStep: Codable, Sendable {
+    /// The component name that this step is associated with
     /// - Example: "component"
     public var componentName: String?
-    /// Optional `date-time`-formatted value serialized in the `ended_at` wire field.
+    /// The end time of this step
     /// - Example: "2020-11-19T20:27:18Z"
     public var endedAt: Date?
     /// The base of a human-readable description of the step intended to be combined with the component name for
     /// presentation. For example: `message_base` = "Building service" `component_name` = "api"
     /// - Example: "Building service"
     public var messageBase: String?
-    /// Optional `string` value serialized in the `name` wire field.
+    /// The name of this step
     /// - Example: "example_step"
     public var name: String?
-    /// Optional object value serialized in the `reason` wire field.
     public var reason: AppsDeploymentProgressStepReason?
-    /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
+    /// The start time of this step
     /// - Example: "2020-11-19T20:27:18Z"
     public var startedAt: Date?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "SUCCESS"
     public var status: AppsDeploymentProgressStepStatus?
-    /// Optional array value serialized in the `steps` wire field.
+    /// Child steps of this step
     public var steps: [[String: JSONValue]]?
 
     enum CodingKeys: String, CodingKey {
@@ -250,9 +241,8 @@ extension AppsDeploymentProgressStep {
     }
 }
 
-/// Typed representation of the `AppsDeploymentFunctions` API schema.
-public struct AppsDeploymentFunctions: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppsDeploymentFunctions: Codable, Sendable {
+    /// The name of this functions component
     /// - Example: "my-functions-component"
     public var name: String?
     /// The commit hash of the repository that was used to build this functions component.
@@ -284,12 +274,11 @@ extension AppsDeploymentFunctions {
     }
 }
 
-/// Typed representation of the `AppsDeploymentService` API schema.
-public struct AppsDeploymentService: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppsDeploymentService: Codable, Sendable {
+    /// The name of this service
     /// - Example: "web"
     public var name: String?
-    /// Optional `string` value serialized in the `source_commit_hash` wire field.
+    /// The commit hash of the repository that was used to build this service
     /// - Example: "54d4a727f457231062439895000d45437c7bb405"
     public var sourceCommitHash: String?
 
@@ -312,25 +301,24 @@ extension AppsDeploymentService {
     }
 }
 
-/// Typed representation of the `AppsDeploymentProgress` API schema.
-public struct AppsDeploymentProgress: Codable {
-    /// Optional `int32`-formatted value serialized in the `error_steps` wire field.
+public struct AppsDeploymentProgress: Codable, Sendable {
+    /// Number of unsuccessful steps
     /// - Example: 3
     public var errorSteps: Int?
-    /// Optional `int32`-formatted value serialized in the `pending_steps` wire field.
+    /// Number of pending steps
     /// - Example: 2
     public var pendingSteps: Int?
-    /// Optional `int32`-formatted value serialized in the `running_steps` wire field.
+    /// Number of currently running steps
     /// - Example: 2
     public var runningSteps: Int?
-    /// Optional array value serialized in the `steps` wire field.
+    /// The deployment's steps
     public var steps: [AppsDeploymentProgressStep]?
-    /// Optional `int32`-formatted value serialized in the `success_steps` wire field.
+    /// Number of successful steps
     /// - Example: 4
     public var successSteps: Int?
-    /// Optional array value serialized in the `summary_steps` wire field.
+    /// A flattened summary of the steps
     public var summarySteps: [AppsDeploymentProgressStep]?
-    /// Optional `int32`-formatted value serialized in the `total_steps` wire field.
+    /// Total number of steps
     /// - Example: 5
     public var totalSteps: Int?
 
@@ -376,12 +364,11 @@ extension AppsDeploymentProgress {
     }
 }
 
-/// Typed representation of the `AppsDeploymentWorker` API schema.
-public struct AppsDeploymentWorker: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppsDeploymentWorker: Codable, Sendable {
+    /// The name of this worker
     /// - Example: "queue-runner"
     public var name: String?
-    /// Optional `string` value serialized in the `source_commit_hash` wire field.
+    /// The commit hash of the repository that was used to build this worker
     /// - Example: "54d4a727f457231062439895000d45437c7bb405"
     public var sourceCommitHash: String?
 
@@ -404,12 +391,11 @@ extension AppsDeploymentWorker {
     }
 }
 
-/// Typed representation of the `AppsDeploymentProgressStepReason` API schema.
-public struct AppsDeploymentProgressStepReason: Codable {
-    /// Optional `string` value serialized in the `code` wire field.
+public struct AppsDeploymentProgressStepReason: Codable, Sendable {
+    /// The error code
     /// - Example: "Title of Error"
     public var code: String?
-    /// Optional `string` value serialized in the `message` wire field.
+    /// The error message
     /// - Example: "This is an error"
     public var message: String?
 
@@ -432,9 +418,8 @@ extension AppsDeploymentProgressStepReason {
     }
 }
 
-/// Typed representation of the `AppsDeploymentResponse` API schema.
-public struct AppsDeploymentResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `deployment` wire field.
+public struct AppsDeploymentResponse: Codable, Sendable, SdkResource {
+    /// An app deployment
     public var deployment: AppsDeployment?
     public var sdkResource = SdkResourceContext()
 
@@ -454,12 +439,11 @@ extension AppsDeploymentResponse {
     }
 }
 
-/// Typed representation of the `AppsDeploymentJob` API schema.
-public struct AppsDeploymentJob: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppsDeploymentJob: Codable, Sendable {
+    /// The name of this job
     /// - Example: "migrate-db"
     public var name: String?
-    /// Optional `string` value serialized in the `source_commit_hash` wire field.
+    /// The commit hash of the repository that was used to build this job
     /// - Example: "54d4a727f457231062439895000d45437c7bb405"
     public var sourceCommitHash: String?
 
@@ -482,7 +466,6 @@ extension AppsDeploymentJob {
     }
 }
 
-/// Typed representation of the `AppsDeploymentPhase` API schema.
 public struct AppsDeploymentPhase: SdkOpenEnum {
     public let rawValue: String
 
@@ -499,7 +482,6 @@ public struct AppsDeploymentPhase: SdkOpenEnum {
     public static let canceled: Self = "CANCELED"
 }
 
-/// Typed representation of the `AppsDeploymentProgressStepStatus` API schema.
 public struct AppsDeploymentProgressStepStatus: SdkOpenEnum {
     public let rawValue: String
 

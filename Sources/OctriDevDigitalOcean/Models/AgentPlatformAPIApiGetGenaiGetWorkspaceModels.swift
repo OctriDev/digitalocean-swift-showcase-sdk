@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetWorkspaceOutput` API schema.
-public struct ApiGetWorkspaceOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `workspace` wire field.
+public struct ApiGetWorkspaceOutput: Codable, Sendable, SdkResource {
     public var workspace: ApiWorkspace?
     public var sdkResource = SdkResourceContext()
 

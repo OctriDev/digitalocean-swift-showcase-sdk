@@ -3,14 +3,9 @@
 
 import Foundation
 
-// AgentPlatformAPIApiStar domain models
-
-/// Typed representation of the `ApiStarMetric` API schema.
-public struct ApiStarMetric: Codable {
-    /// Optional `string` value serialized in the `metric_uuid` wire field.
+public struct ApiStarMetric: Codable, Sendable {
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var metricUuid: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
     /// The success threshold for the star metric. This is a value that the metric must reach to be considered
@@ -52,14 +47,11 @@ extension ApiStarMetric {
 }
 
 /// Star metric summary with identifying details and threshold.
-public struct ApiStarMetricSummary: Codable {
-    /// Optional `string` value serialized in the `metric_name` wire field.
+public struct ApiStarMetricSummary: Codable, Sendable {
     /// - Example: "example name"
     public var metricName: String?
-    /// Optional `string` value serialized in the `metric_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var metricUuid: String?
-    /// Optional `float`-formatted value serialized in the `threshold` wire field.
     /// - Example: 123
     public var threshold: Double?
 

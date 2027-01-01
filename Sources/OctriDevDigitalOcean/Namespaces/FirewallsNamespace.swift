@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class FirewallsNamespace {
+public final class FirewallsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the firewalls available on your account, send a GET request to `/v2/firewalls`.
+    /// To list all of the firewalls available on your account, send a GET request to `/v2/firewalls`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -27,9 +27,9 @@ public class FirewallsNamespace {
         )
     }
 
-/// Creates a firewall with access rules for controlling traffic to and from attached resources. Provide `name` and at
-/// least one of `inbound_rules` or `outbound_rules` in the request body. A 202 response returns the firewall object and
-/// its standard attributes.
+    /// Creates a firewall with access rules for controlling traffic to and from attached resources. Provide `name` and
+    /// at least one of `inbound_rules` or `outbound_rules` in the request body. A 202 response returns the firewall
+    /// object and its standard attributes.
     ///
     /// To create a new firewall, send a POST request to `/v2/firewalls`. The request must contain at least one inbound
     /// or outbound access rule.
@@ -40,7 +40,7 @@ public class FirewallsNamespace {
         return try await FirewallsMethods.firewallsCreate(config: config, body: body, requestOptions: requestOptions)
     }
 
-/// To show information about an existing firewall, send a GET request to `/v2/firewalls/$FIREWALL_ID`.
+    /// To show information about an existing firewall, send a GET request to `/v2/firewalls/$FIREWALL_ID`.
     public func get(firewallId: String, requestOptions: RequestOptions? = nil) async throws -> GetFirewallResponse {
         return try await FirewallsMethods.firewallsGet(
             config: config,
@@ -49,9 +49,9 @@ public class FirewallsNamespace {
         )
     }
 
-/// Replaces the configuration of an existing firewall with the representation you provide. Include `name` and at least
-/// one of `inbound_rules` or `outbound_rules`; attributes you omit are reset to their default values. You also need
-/// read access to every resource attached to the firewall, such as the `droplet:read` scope.
+    /// Replaces the configuration of an existing firewall with the representation you provide. Include `name` and at
+    /// least one of `inbound_rules` or `outbound_rules`; attributes you omit are reset to their default values. You
+    /// also need read access to every resource attached to the firewall, such as the `droplet:read` scope.
     ///
     /// To update the configuration of an existing firewall, send a PUT request to `/v2/firewalls/$FIREWALL_ID`. The
     /// request should contain a full representation of the firewall including existing attributes. **Note that any
@@ -70,9 +70,9 @@ public class FirewallsNamespace {
         )
     }
 
-/// To delete a firewall send a DELETE request to `/v2/firewalls/$FIREWALL_ID`. No response body will be sent back, but
-/// the response code will indicate success. Specifically, the response code will be a 204, which means that the action
-/// was successful with no returned body data.
+    /// To delete a firewall send a DELETE request to `/v2/firewalls/$FIREWALL_ID`. No response body will be sent back,
+    /// but the response code will indicate success. Specifically, the response code will be a 204, which means that the
+    /// action was successful with no returned body data.
     @discardableResult
     public func delete(firewallId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await FirewallsMethods.firewallsDelete(
@@ -82,10 +82,10 @@ public class FirewallsNamespace {
         )
     }
 
-/// To assign a Droplet to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of the
-/// request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will be sent
-/// back, but the response code will indicate success. Specifically, the response code will be a 204, which means that
-/// the action was successful with no returned body data.
+    /// To assign a Droplet to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of
+    /// the request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will
+    /// be sent back, but the response code will indicate success. Specifically, the response code will be a 204, which
+    /// means that the action was successful with no returned body data.
     @discardableResult
     public func assignDroplets(
         firewallId: String,
@@ -100,10 +100,10 @@ public class FirewallsNamespace {
         )
     }
 
-/// To remove a Droplet from a firewall, send a DELETE request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body of
-/// the request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body will be
-/// sent back, but the response code will indicate success. Specifically, the response code will be a 204, which means
-/// that the action was successful with no returned body data.
+    /// To remove a Droplet from a firewall, send a DELETE request to `/v2/firewalls/$FIREWALL_ID/droplets`. In the body
+    /// of the request, there should be a `droplet_ids` attribute containing a list of Droplet IDs. No response body
+    /// will be sent back, but the response code will indicate success. Specifically, the response code will be a 204,
+    /// which means that the action was successful with no returned body data.
     @discardableResult
     public func deleteDroplets(
         firewallId: String,
@@ -118,8 +118,8 @@ public class FirewallsNamespace {
         )
     }
 
-/// Adds tags representing groups of Droplets to a firewall. Supply `tags` as an array of existing tag names, and ensure
-/// the caller has the required tag scopes.
+    /// Adds tags representing groups of Droplets to a firewall. Supply `tags` as an array of existing tag names, and
+    /// ensure the caller has the required tag scopes.
     ///
     /// To assign a tag representing a group of Droplets to a firewall, send a POST request to
     /// `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the request, there should be a `tags` attribute containing a
@@ -142,8 +142,8 @@ public class FirewallsNamespace {
 }
 
 extension FirewallsNamespace {
-/// Removes tags representing groups of Droplets from a firewall. Supply `tags` as an array of existing tag names to
-/// remove from the firewall.
+    /// Removes tags representing groups of Droplets from a firewall. Supply `tags` as an array of existing tag names to
+    /// remove from the firewall.
     ///
     /// To remove a tag representing a group of Droplets from a firewall, send a DELETE request to
     /// `/v2/firewalls/$FIREWALL_ID/tags`. In the body of the request, there should be a `tags` attribute containing a
@@ -164,8 +164,8 @@ extension FirewallsNamespace {
         )
     }
 
-/// Adds inbound or outbound access rules to a firewall. Provide at least one of `inbound_rules` or `outbound_rules`;
-/// you can include both arrays in the same request.
+    /// Adds inbound or outbound access rules to a firewall. Provide at least one of `inbound_rules` or
+    /// `outbound_rules`; you can include both arrays in the same request.
     ///
     /// To add additional access rules to a firewall, send a POST request to `/v2/firewalls/$FIREWALL_ID/rules`. The
     /// body of the request may include an inbound_rules and/or outbound_rules attribute containing an array of rules to
@@ -185,8 +185,8 @@ extension FirewallsNamespace {
         )
     }
 
-/// Removes inbound or outbound access rules from a firewall. Provide at least one of `inbound_rules` or
-/// `outbound_rules`; you can include both arrays in the same request.
+    /// Removes inbound or outbound access rules from a firewall. Provide at least one of `inbound_rules` or
+    /// `outbound_rules`; you can include both arrays in the same request.
     ///
     /// To remove access rules from a firewall, send a DELETE request to `/v2/firewalls/$FIREWALL_ID/rules`. The body of
     /// the request may include an `inbound_rules` and/or `outbound_rules` attribute containing an array of rules to be

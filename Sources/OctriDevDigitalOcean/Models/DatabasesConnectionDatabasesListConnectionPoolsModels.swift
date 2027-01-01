@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesConnection domain models
-
-/// Typed representation of the `ConnectionPools` API schema.
-public struct ConnectionPools: Codable, SdkResource {
+public struct ConnectionPools: Codable, Sendable, SdkResource {
     /// An array of connection pool objects.
     public var pools: [ConnectionPool]?
     public var sdkResource = SdkResourceContext()

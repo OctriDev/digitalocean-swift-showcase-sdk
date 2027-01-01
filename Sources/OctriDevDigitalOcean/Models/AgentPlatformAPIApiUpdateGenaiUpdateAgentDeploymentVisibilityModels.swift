@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// UpdateAgentDeploymentVisbilityOutput description
-public struct ApiUpdateAgentDeploymentVisbilityOutput: Codable, SdkResource {
+public struct ApiUpdateAgentDeploymentVisbilityOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()
@@ -28,7 +26,7 @@ extension ApiUpdateAgentDeploymentVisbilityOutput {
 }
 
 /// UpdateAgentDeploymentVisibilityInputPublic description
-public struct ApiUpdateAgentDeploymentVisibilityInputPublic: Codable {
+public struct ApiUpdateAgentDeploymentVisibilityInputPublic: Codable, Sendable {
     /// Unique id
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var uuid: String?

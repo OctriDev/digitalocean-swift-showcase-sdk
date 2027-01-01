@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Signals domain models
-
-/// Required object value serialized in the `edges[]` wire field.
-public struct ListExportsResponseEdgesItem: Codable {
+public struct ListExportsResponseEdgesItem: Codable, Sendable {
     /// An opaque cursor for pagination.
     /// - Example: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
     public var cursor: String?
@@ -32,11 +29,8 @@ extension ListExportsResponseEdgesItem {
     }
 }
 
-/// Typed representation of the `ListExportsResponse` API schema.
-public struct ListExportsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `edges` wire field.
+public struct ListExportsResponse: Codable, Sendable, SdkResource {
     public var edges: [ListExportsResponseEdgesItem]?
-    /// Optional object value serialized in the `page_info` wire field.
     public var pageInfo: ListExportsResponsePageInfo?
     public var sdkResource = SdkResourceContext()
 
@@ -59,8 +53,7 @@ extension ListExportsResponse {
     }
 }
 
-/// Optional object value serialized in the `page_info` wire field.
-public struct ListExportsResponsePageInfo: Codable {
+public struct ListExportsResponsePageInfo: Codable, Sendable {
     /// Whether there are more results after this page.
     public var hasNextPage: Bool?
 

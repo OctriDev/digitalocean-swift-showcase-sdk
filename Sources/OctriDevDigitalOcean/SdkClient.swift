@@ -33,7 +33,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
     operationId: String = "",
     extraHeaders: [String: String] = [:],
     options: RequestOptions? = nil,
-    errors: [String: any Decodable.Type] = [:]
+    errors: [String: any (Decodable & Sendable).Type] = [:]
 ) async throws -> SdkResponse<T> {
     let cfg = config ?? getClientConfig()
     let retry = options?.retry ?? cfg.retry ?? RetryConfig()
@@ -45,7 +45,7 @@ public func sdkRequest<T: Decodable, B: Encodable>(
 
     // Pre-resolve auth (OAuth2 fetch happens here, once per request).
     let foreign = sdkLeavesOrigin(cfg, operationId: operationId, path: path)
-    let authResolved = foreign ? AuthResolved() : try await resolveAuth(cfg)
+    let authResolved = foreign ? AuthResolved() : try await resolveAuth(cfg, operationId: operationId)
 
     var mergedQuery = query
     if !authResolved.query.isEmpty {
@@ -272,7 +272,7 @@ func logError<E: Swift.Error>(
 /// stack is the outermost; returns `terminal` directly when stack is empty.
 internal func composeMiddleware(
     stack: [Middleware],
-    terminal: @escaping (SdkRequest) async throws -> SdkRawResponse
+    terminal: @escaping @Sendable (SdkRequest) async throws -> SdkRawResponse
 ) -> (SdkRequest) async throws -> SdkRawResponse {
     if stack.isEmpty { return terminal }
     var next = terminal
@@ -322,6 +322,9 @@ internal func buildRequest(
     guard let url = URL(string: urlString) else { throw URLError(.badURL) }
     var request = URLRequest(url: url)
     request.httpMethod = method
+    // The headers a caller can replace. URLRequest matches header names without regard
+    // to case, so the auth, operation and option headers set below replace them.
+    request.setValue("OctriDevDigitalOcean/1.0.0", forHTTPHeaderField: "User-Agent")
     if let auth = config.auth, let headers = auth.headers {
         for (key, value) in headers {
             request.setValue(nil, forHTTPHeaderField: key)

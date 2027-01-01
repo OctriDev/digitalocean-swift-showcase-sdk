@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ReservedIPv6ActionsNamespace {
+public final class ReservedIPv6ActionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Triggers an action on a reserved IPv6 address to assign it to a Droplet or unassign it. Set `type` to `assign` or
-/// `unassign`, and include `droplet_id` when assigning the address. A 201 response returns the created action object.
+    /// Triggers an action on a reserved IPv6 address to assign it to a Droplet or unassign it. Set `type` to `assign`
+    /// or `unassign`, and include `droplet_id` when assigning the address. A 201 response returns the created action
+    /// object.
     ///
     /// To initiate an action on a reserved IPv6 send a POST request to `/v2/reserved_ipv6/$RESERVED_IPV6/actions`. In
     /// the JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Retrieve information like health status, cpu and memory utilization of app components.
+    /// Retrieve information like health status, cpu and memory utilization of app components.
     public func getHealth(appId: String, requestOptions: RequestOptions? = nil) async throws -> AppHealthResponse {
         return try await AppsMethods.appsGetHealth(config: config, appId: appId, requestOptions: requestOptions)
     }

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// FloatingIPs domain models
-
-public indirect enum FloatingIpCreate {
+public indirect enum FloatingIpCreate: Sendable {
     case floatingIpCreateAssignToDroplet(FloatingIpCreateAssignToDroplet)
     case floatingIpCreateReserveToRegion(FloatingIpCreateReserveToRegion)
 }
@@ -14,9 +12,10 @@ extension FloatingIpCreate: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension FloatingIpCreate: Codable {
 }
 
 extension FloatingIpCreate {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(FloatingIpCreateAssignToDroplet.self), sdkKeepsEveryKey(value, of: raw) {
-            return .floatingIpCreateAssignToDroplet(value)
-        }
-        if let value = try? container.decode(FloatingIpCreateReserveToRegion.self), sdkKeepsEveryKey(value, of: raw) {
-            return .floatingIpCreateReserveToRegion(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(FloatingIpCreateAssignToDroplet.self, as: Self.floatingIpCreateAssignToDroplet)
+        closest.offer(FloatingIpCreateReserveToRegion.self, as: Self.floatingIpCreateReserveToRegion)
     }
 }
 
@@ -60,7 +54,7 @@ extension FloatingIpCreate {
     }
 }
 
-public indirect enum FloatingIpDroplet {
+public indirect enum FloatingIpDroplet: Sendable {
     case jsonValue([String: JSONValue])
     case droplet(Droplet)
 }
@@ -89,12 +83,9 @@ extension FloatingIpDroplet: Codable {
     }
 }
 
-/// Typed representation of the `FloatingIpList` API schema.
-public struct FloatingIpList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct FloatingIpList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var floatingIps: [FloatingIp]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -120,8 +111,7 @@ extension FloatingIpList {
     }
 }
 
-/// Optional API value serialized in the `region` wire field.
-public struct FloatingIpRegion: Codable {
+public struct FloatingIpRegion: Codable, Sendable {
     /// The display name of the region. This will be a full name that is used in the control panel and other
     /// interfaces.
     /// - Example: "New York 3"
@@ -138,8 +128,7 @@ public struct FloatingIpRegion: Codable {
     /// This attribute is set to an array which contains the identifying slugs for the sizes available in this
     /// region. sizes:read is required to view.
     /// - Example:
-    /// ["s-1vcpu-1gb","s-1vcpu-2gb","s-1vcpu-3gb","s-2vcpu-2gb","s-3vcpu-1gb","s-2vcpu-4gb","s-4vcpu-8gb","s-6vcpu-
-    /// 16gb","s-8vcpu-32gb","s-12vcpu-48gb","s-16vcpu-64gb","s-20vcpu-96gb","s-24vcpu-128gb","s-32vcpu-192g"]
+    /// ["s-1vcpu-1gb","s-1vcpu-2gb","s-1vcpu-3gb","s-2vcpu-2gb","s-3vcpu-1gb","s-2vcpu-4gb","s-4vcpu-8gb","s-6vcpu-16gb","s-8vcpu-32gb","s-12vcpu-48gb","s-16vcpu-64gb","s-20vcpu-96gb","s-24vcpu-128gb","s-32vcpu-192g"]
     public var sizes: [String]
     /// Keys the schema admits beside the declared fields.
     public var additionalProperties: [String: JSONValue] = [:]
@@ -185,11 +174,8 @@ extension FloatingIpRegion {
     }
 }
 
-/// Typed representation of the `FloatingIpCreated` API schema.
-public struct FloatingIpCreated: Codable, SdkResource {
-    /// Optional object value serialized in the `floating_ip` wire field.
+public struct FloatingIpCreated: Codable, Sendable, SdkResource {
     public var floatingIp: FloatingIp?
-    /// Optional object value serialized in the `links` wire field.
     public var links: FloatingIpCreatedLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -212,9 +198,7 @@ extension FloatingIpCreated {
     }
 }
 
-/// Typed representation of the `FloatingIpResponse` API schema.
-public struct FloatingIpResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `floating_ip` wire field.
+public struct FloatingIpResponse: Codable, Sendable, SdkResource {
     public var floatingIp: FloatingIp?
     public var sdkResource = SdkResourceContext()
 
@@ -234,11 +218,8 @@ extension FloatingIpResponse {
     }
 }
 
-/// Optional object value serialized in the `links` wire field.
-public struct FloatingIpCreatedLinks: Codable {
-    /// Optional array value serialized in the `droplets` wire field.
+public struct FloatingIpCreatedLinks: Codable, Sendable {
     public var droplets: [ActionLink]?
-    /// Optional array value serialized in the `actions` wire field.
     public var actions: [ActionLink]?
 
     enum CodingKeys: String, CodingKey {
@@ -260,12 +241,10 @@ extension FloatingIpCreatedLinks {
     }
 }
 
-/// Typed representation of the `FloatingIp` API schema.
-public struct FloatingIp: Codable {
+public struct FloatingIp: Codable, Sendable {
     /// The public IP address of the floating IP. It also serves as its identifier.
     /// - Example: "45.55.96.47"
     public var ip: String?
-    /// Optional API value serialized in the `region` wire field.
     public var region: FloatingIpRegion?
     /// The Droplet that the floating IP has been assigned to. When you query a floating IP, if it is assigned to a
     /// Droplet, the entire Droplet object will be returned. If it is not assigned, the value will be null. Requires
@@ -319,7 +298,7 @@ extension FloatingIp {
     }
 }
 
-public struct FloatingIpCreateReserveToRegion: Codable {
+public struct FloatingIpCreateReserveToRegion: Codable, Sendable {
     /// The slug identifier for the region the floating IP will be reserved to.
     /// - Example: "nyc3"
     public var region: String
@@ -352,7 +331,7 @@ extension FloatingIpCreateReserveToRegion {
     }
 }
 
-public struct FloatingIpCreateAssignToDroplet: Codable {
+public struct FloatingIpCreateAssignToDroplet: Codable, Sendable {
     /// The ID of the Droplet that the floating IP will be assigned to.
     /// - Example: 2457247
     public var dropletId: Int

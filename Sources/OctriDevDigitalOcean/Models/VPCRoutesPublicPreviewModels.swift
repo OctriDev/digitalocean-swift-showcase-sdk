@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VPCRoutesPublicPreview domain models
-
-/// Typed representation of the `RouteUpdate` API schema.
-public struct RouteUpdate: Codable {
+public struct RouteUpdate: Codable, Sendable {
     /// The URNs of supported next-hop resources. Droplet targets must use a numeric ID in the format
     /// `do:droplet:<id>`. VPC NAT Gateway targets use a UUID in the format `do:nat_gateway:<uuid>`.
     /// - Example: ["do:droplet:4126873"]
@@ -28,12 +25,9 @@ extension RouteUpdate {
     }
 }
 
-/// Typed representation of the `AllVpcSubnetRoutes` API schema.
-public struct AllVpcSubnetRoutes: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllVpcSubnetRoutes: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var routes: [Route]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -59,8 +53,7 @@ extension AllVpcSubnetRoutes {
     }
 }
 
-/// Typed representation of the `Route` API schema.
-public struct Route: Codable {
+public struct Route: Codable, Sendable {
     /// The unique identifier of the route.
     /// - Example: "f0e1d2c3-b4a5-6789-0fed-cba987654321"
     public var id: String
@@ -128,12 +121,9 @@ extension Route {
     }
 }
 
-/// Typed representation of the `AllVpcRoutes` API schema.
-public struct AllVpcRoutes: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllVpcRoutes: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var routes: [Route]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -159,9 +149,7 @@ extension AllVpcRoutes {
     }
 }
 
-/// Typed representation of the `SingleRoute` API schema.
-public struct SingleRoute: Codable, SdkResource {
-    /// Optional object value serialized in the `route` wire field.
+public struct SingleRoute: Codable, Sendable, SdkResource {
     public var route: Route?
     public var sdkResource = SdkResourceContext()
 
@@ -181,8 +169,7 @@ extension SingleRoute {
     }
 }
 
-/// Typed representation of the `RouteCreate` API schema.
-public struct RouteCreate: Codable {
+public struct RouteCreate: Codable, Sendable {
     /// A valid IPv4 CIDR accepted by the VPC routing product.
     /// - Example: "0.0.0.0/0"
     public var destinationCidr: String

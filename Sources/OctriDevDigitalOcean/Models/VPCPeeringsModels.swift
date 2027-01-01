@@ -3,11 +3,7 @@
 
 import Foundation
 
-// VPCPeerings domain models
-
-/// Typed representation of the `ProvisioningVpcPeering` API schema.
-public struct ProvisioningVpcPeering: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc_peering` wire field.
+public struct ProvisioningVpcPeering: Codable, Sendable, SdkResource {
     public var vpcPeering: VpcPeering?
     public var sdkResource = SdkResourceContext()
 
@@ -27,9 +23,7 @@ extension ProvisioningVpcPeering {
     }
 }
 
-/// Typed representation of the `ActiveVpcPeering` API schema.
-public struct ActiveVpcPeering: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc_peering` wire field.
+public struct ActiveVpcPeering: Codable, Sendable, SdkResource {
     public var vpcPeering: VpcPeering?
     public var sdkResource = SdkResourceContext()
 
@@ -49,12 +43,9 @@ extension ActiveVpcPeering {
     }
 }
 
-/// Typed representation of the `AllVpcPeerings` API schema.
-public struct AllVpcPeerings: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllVpcPeerings: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var vpcPeerings: [VpcPeering]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -80,9 +71,7 @@ extension AllVpcPeerings {
     }
 }
 
-/// Typed representation of the `DeletingVpcPeering` API schema.
-public struct DeletingVpcPeering: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc_peering` wire field.
+public struct DeletingVpcPeering: Codable, Sendable, SdkResource {
     public var vpcPeering: VpcPeering?
     public var sdkResource = SdkResourceContext()
 

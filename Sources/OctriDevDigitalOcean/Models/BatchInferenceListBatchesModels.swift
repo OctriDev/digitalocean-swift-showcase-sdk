@@ -3,10 +3,8 @@
 
 import Foundation
 
-// BatchInference domain models
-
 /// Cursor-paginated list of batch inference jobs.
-public struct BatchListResponse: Codable, SdkResource {
+public struct BatchListResponse: Codable, Sendable, SdkResource {
     /// The object type, always `list`.
     /// - Example: "list"
     public var object: BatchListResponseObject

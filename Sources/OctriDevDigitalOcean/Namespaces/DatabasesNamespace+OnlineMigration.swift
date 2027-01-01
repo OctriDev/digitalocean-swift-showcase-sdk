@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To retrieve the status of the most recent online migration, send a GET request to
-/// `/v2/databases/$DATABASE_ID/online-migration`.
+    /// To retrieve the status of the most recent online migration, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/online-migration`.
     public func getMigrationStatus(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -21,10 +21,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// Submits an online migration that connects a database cluster to an existing source cluster and replicates its
-/// contents. Supply the source connection details in `source`; online migration is available for MySQL, PostgreSQL,
-/// Caching, and Valkey clusters. If the source database continues to receive writes, migration can continue for up to
-/// two weeks unless you stop it manually.
+    /// Submits an online migration that connects a database cluster to an existing source cluster and replicates its
+    /// contents. Supply the source connection details in `source`; online migration is available for MySQL, PostgreSQL,
+    /// Caching, and Valkey clusters. If the source database continues to receive writes, migration can continue for up
+    /// to two weeks unless you stop it manually.
     ///
     /// To start an online migration, send a PUT request to `/v2/databases/$DATABASE_ID/online-migration` endpoint.
     /// Migrating a cluster establishes a connection with an existing cluster and replicates its contents to the target
@@ -48,9 +48,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// To stop an online migration, send a DELETE request to `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`. A
-/// status of 204 will be given. This indicates that the request was processed successfully, but that no response body
-/// is needed.
+    /// To stop an online migration, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/online-migration/$MIGRATION_ID`. A status of 204 will be given. This indicates that
+    /// the request was processed successfully, but that no response body is needed.
     @discardableResult
     public func deleteOnlineMigration(
         databaseClusterUuid: String,

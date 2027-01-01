@@ -15,6 +15,7 @@ extension ContainerRegistryMethods {
     /// multiple registries in a DO account. You should use `/v2/registries/{registry_name}` instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryGet(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
@@ -52,6 +53,7 @@ extension ContainerRegistryMethods {
     ///     provided, a region will be selected.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryCreate(
         config: ClientConfig,
         name: String,

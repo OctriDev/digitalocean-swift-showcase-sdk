@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// List of agent versions
-public struct ApiListAgentVersionsOutput: Codable, SdkResource {
+public struct ApiListAgentVersionsOutput: Codable, Sendable, SdkResource {
     /// Agents
     public var agentVersions: [ApiAgentVersion]?
     /// Links to other pages

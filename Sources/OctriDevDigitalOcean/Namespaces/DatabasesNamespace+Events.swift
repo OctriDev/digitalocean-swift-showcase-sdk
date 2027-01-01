@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of the cluster events, send a GET request to `/v2/databases/$DATABASE_ID/events`. The result will be a
-/// JSON object with a `events` key.
+    /// To list all of the cluster events, send a GET request to `/v2/databases/$DATABASE_ID/events`. The result will be
+    /// a JSON object with a `events` key.
     public func listEventsLogs(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil

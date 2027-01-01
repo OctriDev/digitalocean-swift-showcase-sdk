@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Snapshots domain models
-
-public indirect enum SnapshotsGetSnapshotId {
+public indirect enum SnapshotsGetSnapshotId: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -51,12 +49,9 @@ extension SnapshotsGetSnapshotId: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `SnapshotsResponse` API schema.
-public struct SnapshotsResponse: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct SnapshotsResponse: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var snapshots: [Snapshots]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -82,9 +77,7 @@ extension SnapshotsResponse {
     }
 }
 
-/// Typed representation of the `SnapshotsExisting` API schema.
-public struct SnapshotsExisting: Codable, SdkResource {
-    /// Optional API value serialized in the `snapshot` wire field.
+public struct SnapshotsExisting: Codable, Sendable, SdkResource {
     public var snapshot: Snapshots?
     public var sdkResource = SdkResourceContext()
 

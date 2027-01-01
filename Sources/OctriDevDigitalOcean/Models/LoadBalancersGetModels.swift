@@ -3,11 +3,7 @@
 
 import Foundation
 
-// LoadBalancers domain models
-
-/// Typed representation of the `ExistingLoadBalancer` API schema.
-public struct ExistingLoadBalancer: Codable, SdkResource {
-    /// Optional API value serialized in the `load_balancer` wire field.
+public struct ExistingLoadBalancer: Codable, Sendable, SdkResource {
     public var loadBalancer: LoadBalancer?
     public var sdkResource = SdkResourceContext()
 

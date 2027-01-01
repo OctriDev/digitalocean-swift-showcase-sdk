@@ -3,14 +3,11 @@
 
 import Foundation
 
-// SharedRegistry domain models
-
 public typealias RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsList = [
     RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem
 ]
 
-/// Required object value serialized in the `subscription_tiers[]` wire field.
-public struct RegistryOptionsResponseOptionsSubscriptionTiersItem: Codable {
+public struct RegistryOptionsResponseOptionsSubscriptionTiersItem: Codable, Sendable {
     /// The name of the subscription tier.
     /// - Example: "Basic"
     public var name: String?
@@ -99,8 +96,7 @@ extension RegistryOptionsResponseOptionsSubscriptionTiersItem {
     }
 }
 
-/// Typed representation of the `RegistryBase` API schema.
-public struct RegistryBase: Codable {
+public struct RegistryBase: Codable, Sendable {
     /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers,
     /// letters and `-`, up to a limit of 63 characters.
     /// - Example: "example"
@@ -173,12 +169,9 @@ extension RegistryBase {
     }
 }
 
-/// Optional object value serialized in the `options` wire field.
-public struct RegistryOptionsResponseOptions: Codable {
-    /// Optional array value serialized in the `available_regions` wire field.
+public struct RegistryOptionsResponseOptions: Codable, Sendable {
     /// - Example: ["nyc3"]
     public var availableRegions: [String]?
-    /// Optional array value serialized in the `subscription_tiers` wire field.
     public var subscriptionTiers: [RegistryOptionsResponseOptionsSubscriptionTiersItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -203,9 +196,7 @@ extension RegistryOptionsResponseOptions {
     }
 }
 
-/// Optional API value serialized in the `subscription` wire field.
-public struct RegistrySubscription: Codable {
-    /// Optional object value serialized in the `tier` wire field.
+public struct RegistrySubscription: Codable, Sendable {
     public var tier: SubscriptionTierBase?
     /// The time at which the subscription was created.
     /// - Example: "2020-01-23T21:19:12Z"
@@ -248,9 +239,7 @@ extension RegistrySubscription {
     }
 }
 
-/// Typed representation of the `RegistryOptionsResponse` API schema.
-public struct RegistryOptionsResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `options` wire field.
+public struct RegistryOptionsResponse: Codable, Sendable, SdkResource {
     public var options: RegistryOptionsResponseOptions?
     public var sdkResource = SdkResourceContext()
 
@@ -270,8 +259,7 @@ extension RegistryOptionsResponse {
     }
 }
 
-/// Typed representation of the `Registry` API schema.
-public struct Registry: Codable {
+public struct Registry: Codable, Sendable {
     /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers,
     /// letters and `-`, up to a limit of 63 characters.
     /// - Example: "example"
@@ -289,7 +277,6 @@ public struct Registry: Codable {
     /// immediately reflect pushes to the registry.
     /// - Example: "2020-11-04T21:39:49.530562231Z"
     public var storageUsageBytesUpdatedAt: Date?
-    /// Optional API value serialized in the `subscription` wire field.
     public var subscription: RegistrySubscription?
 
     enum CodingKeys: String, CodingKey {
@@ -350,7 +337,6 @@ extension Registry {
     }
 }
 
-/// Required enumerated value serialized in the `eligibility_reasons[]` wire field.
 public struct RegistryOptionsResponseOptionsSubscriptionTiersItemEligibilityReasonsItem: SdkOpenEnum {
     public let rawValue: String
 

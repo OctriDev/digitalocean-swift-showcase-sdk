@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesKubernetes domain models
-
-/// Typed representation of the `KubernetesNodePoolUpdateRequest` API schema.
-public struct KubernetesNodePoolUpdateRequest: Codable {
+public struct KubernetesNodePoolUpdateRequest: Codable, Sendable {
     /// A human-readable name for the node pool.
     /// - Example: "frontend-pool"
     public var name: String
@@ -51,7 +48,7 @@ public struct KubernetesNodePoolUpdateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case labels
     }
 

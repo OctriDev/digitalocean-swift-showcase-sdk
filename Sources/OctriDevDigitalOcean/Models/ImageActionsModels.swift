@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ImageActions domain models
-
-/// Typed representation of the `ImageActionTransfer` API schema.
-public struct ImageActionTransfer: Codable {
+public struct ImageActionTransfer: Codable, Sendable {
     /// The action to be taken on the image. Can be either `convert` or `transfer`.
     /// - Example: "convert"
     public var type: ImageActionBaseType
@@ -35,12 +32,9 @@ extension ImageActionTransfer {
     }
 }
 
-/// Typed representation of the `GetImageActionsResponse` API schema.
-public struct GetImageActionsResponse: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct GetImageActionsResponse: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var actions: [Action]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -66,8 +60,7 @@ extension GetImageActionsResponse {
     }
 }
 
-/// Typed representation of the `ImageActionBase` API schema.
-public struct ImageActionBase: Codable {
+public struct ImageActionBase: Codable, Sendable {
     /// The action to be taken on the image. Can be either `convert` or `transfer`.
     /// - Example: "convert"
     public var type: ImageActionBaseType
@@ -91,7 +84,7 @@ extension ImageActionBase {
 }
 
 /// The action to be taken on the image. Can be either `convert` or `transfer`.
-public enum ImageActionBaseType: String, CaseIterable, Codable {
+public enum ImageActionBaseType: String, CaseIterable, Codable, Sendable {
     case convert
     case transfer
     public init(from decoder: Decoder) throws {

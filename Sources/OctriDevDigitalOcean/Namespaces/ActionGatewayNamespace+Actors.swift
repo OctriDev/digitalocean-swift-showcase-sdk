@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension ActionGatewayNamespace {
-/// Returns the per-minute limits set for the actor and the limits in effect, each the lower of your team's limit and
-/// the actor's override. Returns 404 when the actor has no sessions, connections, or limit overrides.
+    /// Returns the per-minute limits set for the actor and the limits in effect, each the lower of your team's limit
+    /// and the actor's override. Returns 404 when the actor has no sessions, connections, or limit overrides.
     public func actorLimitsGet(
         actorId: String,
         requestOptions: RequestOptions? = nil
@@ -21,8 +21,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Removes the actor's overrides for the listed categories, which then follow your team's limits again. Clearing a
-/// category without an override succeeds.
+    /// Removes the actor's overrides for the listed categories, which then follow your team's limits again. Clearing a
+    /// category without an override succeeds.
     public func actorLimitsDelete(
         actorId: String,
         categories: [LimitCategory],
@@ -36,9 +36,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may not exceed your team's
-/// current limit for the category (400 otherwise), and 0 blocks every call in the category. The actor does not need to
-/// exist yet.
+    /// Sets per-minute limits for the listed categories and leaves the others unchanged. A limit may not exceed your
+    /// team's current limit for the category (400 otherwise), and 0 blocks every call in the category. The actor does
+    /// not need to exist yet.
     public func actorLimitsUpdate(
         actorId: String,
         overrides: [LimitOverride],

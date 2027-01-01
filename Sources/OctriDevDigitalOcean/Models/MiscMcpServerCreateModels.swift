@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Misc domain models
-
 /// Describes an MCP server to register.
-public struct McpServerCreate: Codable {
+public struct McpServerCreate: Codable, Sendable {
     /// Identifier for the server, unique within your team. Must match `^`[a-z]``[a-z0-9-]`{0,63}$`.
     /// - Example: "docs"
     public var serverRef: String
@@ -115,7 +113,7 @@ extension McpServerCreate {
 /// The request body for creating a MicroVM. With `source.oci_ref`, `region` and `size` are required. With
 /// `source.checkpoint_id`, the MicroVM inherits the checkpoint's region, size, container image, and environment
 /// variables, and a different `region` or `size`, or any `environment`, is rejected.
-public struct MicrovmCreate: Codable {
+public struct MicrovmCreate: Codable, Sendable {
     /// The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters, digits, and
     /// hyphens.
     /// - Example: "example-microvm"
@@ -292,7 +290,6 @@ public struct FirewallRuleBaseProtocol: SdkOpenEnum {
     public static let icmp: Self = "icmp"
 }
 
-/// Required enumerated value serialized in the `eligibility_reasons[]` wire field.
 public struct SubscriptionTierExtendedEligibilityReasonsItem: SdkOpenEnum {
     public let rawValue: String
 

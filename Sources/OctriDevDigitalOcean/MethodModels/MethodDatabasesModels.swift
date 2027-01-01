@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct DatabasesCreateReplicaRequestBodyPrivateConnection: Codable {
+public struct DatabasesCreateReplicaRequestBodyPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -73,7 +73,7 @@ extension DatabasesCreateReplicaRequestBodyPrivateConnection {
     }
 }
 
-public struct DatabasesCreateClusterRequestBodyStandbyConnection: Codable {
+public struct DatabasesCreateClusterRequestBodyStandbyConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -139,13 +139,13 @@ extension DatabasesCreateClusterRequestBodyStandbyConnection {
     }
 }
 
-public struct DatabasesCreateReplicaRequestBodyConnection: Codable {
+public struct DatabasesCreateReplicaRequestBodyConnection: Codable, Sendable {
 
     public init() {
     }
 }
 
-public struct DatabasesCreateClusterRequestBodyStandbyPrivateConnection: Codable {
+public struct DatabasesCreateClusterRequestBodyStandbyPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -212,19 +212,19 @@ extension DatabasesCreateClusterRequestBodyStandbyPrivateConnection {
 }
 
 /// The connection details for OpenSearch dashboard.
-public struct DatabasesCreateClusterRequestBodyUiConnection: Codable {
+public struct DatabasesCreateClusterRequestBodyUiConnection: Codable, Sendable {
 
     public init() {
     }
 }
 
-public struct DatabasesCreateClusterRequestBodyConnection: Codable {
+public struct DatabasesCreateClusterRequestBodyConnection: Codable, Sendable {
 
     public init() {
     }
 }
 
-public struct DatabasesCreateClusterRequestBodyPrivateConnection: Codable {
+public struct DatabasesCreateClusterRequestBodyPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -291,13 +291,13 @@ extension DatabasesCreateClusterRequestBodyPrivateConnection {
 }
 
 /// The connection details for Schema Registry.
-public struct DatabasesCreateClusterRequestBodySchemaRegistryConnection: Codable {
+public struct DatabasesCreateClusterRequestBodySchemaRegistryConnection: Codable, Sendable {
 
     public init() {
     }
 }
 
-public struct DatabasesCreateClusterRequestBodyMaintenanceWindow: Codable {
+public struct DatabasesCreateClusterRequestBodyMaintenanceWindow: Codable, Sendable {
     /// The day of the week on which to apply maintenance updates.
     /// - Example: "tuesday"
     public var day: String
@@ -324,7 +324,7 @@ extension DatabasesCreateClusterRequestBodyMaintenanceWindow {
     }
 }
 
-public indirect enum DatabasesCreateLogsinkRequestBodyConfig {
+public indirect enum DatabasesCreateLogsinkRequestBodyConfig: Sendable {
     case rsyslogLogsink(RsyslogLogsink)
     case elasticsearchLogsink(ElasticsearchLogsink)
     case opensearchLogsink(OpensearchLogsink)
@@ -335,9 +335,10 @@ extension DatabasesCreateLogsinkRequestBodyConfig: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -360,20 +361,11 @@ extension DatabasesCreateLogsinkRequestBodyConfig: Codable {
 }
 
 extension DatabasesCreateLogsinkRequestBodyConfig {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .rsyslogLogsink(value)
-        }
-        if let value = try? container.decode(ElasticsearchLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .elasticsearchLogsink(value)
-        }
-        if let value = try? container.decode(OpensearchLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .opensearchLogsink(value)
-        }
-        if let value = try? container.decode(DatadogLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .datadogLogsink(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(RsyslogLogsink.self, as: Self.rsyslogLogsink)
+        closest.offer(ElasticsearchLogsink.self, as: Self.elasticsearchLogsink)
+        closest.offer(OpensearchLogsink.self, as: Self.opensearchLogsink)
+        closest.offer(DatadogLogsink.self, as: Self.datadogLogsink)
     }
 }
 

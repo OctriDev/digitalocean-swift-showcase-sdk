@@ -3,10 +3,8 @@
 
 import Foundation
 
-// NFS domain models
-
 /// Payload for creating a new access point on a share.
-public struct AccessPointRequest: Codable {
+public struct AccessPointRequest: Codable, Sendable {
     /// The name for the access point. Must be unique per share. Must be 2–63 characters and match
     /// `^[a-zA-Z0-9][a-zA-Z0-9-]{1,61}[a-zA-Z0-9]$`. The name `default` is reserved (case-insensitive) for the
     /// implicit default access point created with each share.

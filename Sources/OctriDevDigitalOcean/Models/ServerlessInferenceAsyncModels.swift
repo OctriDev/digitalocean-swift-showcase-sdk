@@ -3,11 +3,9 @@
 
 import Foundation
 
-// ServerlessInferenceAsync domain models
-
 /// Request body for asynchronously invoking a model. Supports image generation, audio generation, and
 /// text-to-speech models. The `input` object fields vary depending on the model type.
-public struct AsyncInvokeRequest: Codable {
+public struct AsyncInvokeRequest: Codable, Sendable {
     /// The ID of the model to invoke asynchronously.
     /// - Example: "fal-ai/flux/schnell"
     public var modelId: String
@@ -29,7 +27,7 @@ public struct AsyncInvokeRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -67,7 +65,7 @@ extension AsyncInvokeRequest {
 
 /// Response returned when an asynchronous invocation request is accepted. The job status is QUEUED initially. Use
 /// the request_id to poll for the result.
-public struct AsyncInvokeResponse: Codable, SdkResource {
+public struct AsyncInvokeResponse: Codable, Sendable, SdkResource {
     /// A unique identifier for the async invocation request. Use this ID to check the status and retrieve the
     /// result.
     /// - Example: "6590784a-ce47-4556-9ff4-53baff2693fb"
@@ -157,7 +155,7 @@ extension AsyncInvokeResponse {
 /// `output_format`, `num_inference_steps`, `guidance_scale`, `num_images`, and `enable_safety_checker`. For **audio
 /// generation** models (e.g., `fal-ai/stable-audio-25/text-to-audio`), use `prompt` along with `seconds_total` to
 /// control the duration. For…
-public struct AsyncInvokeRequestInput: Codable {
+public struct AsyncInvokeRequestInput: Codable, Sendable {
     /// The text prompt describing the desired output. Used for image generation and audio generation models.
     /// - Example: "A futuristic city at sunset"
     public var prompt: String?
@@ -201,7 +199,7 @@ public struct AsyncInvokeRequestInput: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case outputFormat = "output_format"
         case numInferenceSteps = "num_inference_steps"
         case guidanceScale = "guidance_scale"
@@ -330,8 +328,7 @@ extension AsyncInvokeRequestInput {
     }
 }
 
-/// Required object value serialized in the `tags[]` wire field.
-public struct AsyncInvokeRequestTagsItem: Codable {
+public struct AsyncInvokeRequestTagsItem: Codable, Sendable {
     /// The tag key.
     /// - Example: "type"
     public var key: String

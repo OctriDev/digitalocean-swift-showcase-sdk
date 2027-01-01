@@ -3,10 +3,7 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-/// Typed representation of the `PartnerAttachment` API schema.
-public struct PartnerAttachment: Codable {
+public struct PartnerAttachment: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the partner attachment.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -123,8 +120,7 @@ extension PartnerAttachment {
     }
 }
 
-/// Typed representation of the `SinglePartnerAttachment` API schema.
-public struct SinglePartnerAttachment: Codable, SdkResource {
+public struct SinglePartnerAttachment: Codable, Sendable, SdkResource {
     public var partnerAttachment: PartnerAttachment?
     public var sdkResource = SdkResourceContext()
 
@@ -145,7 +141,7 @@ extension SinglePartnerAttachment {
 }
 
 /// The BGP configuration for the partner attachment.
-public struct PartnerAttachmentBgp: Codable {
+public struct PartnerAttachmentBgp: Codable, Sendable {
     /// ASN of the local router.
     /// - Example: 64532
     public var localAsn: Int?

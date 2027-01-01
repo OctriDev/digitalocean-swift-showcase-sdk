@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testRegistryCreate() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_create")
@@ -17,6 +18,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryCreate401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_create", "401")
@@ -29,11 +31,13 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryDelete() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryDelete()
     }
 
+    @available(*, deprecated)
     func testRegistryDelete401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete", "401")
@@ -42,6 +46,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryDeleteRepositoryManifest() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_delete_repositoryManifest")
@@ -52,6 +57,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testRegistryDeleteRepositoryManifest401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete_repositoryManifest", "401")
@@ -64,6 +70,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryDeleteRepositoryTag() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryDeleteRepositoryTag(
@@ -73,6 +80,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testRegistryDeleteRepositoryTag401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_delete_repositoryTag", "401")
@@ -85,6 +93,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryGet() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get")
@@ -92,6 +101,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryGet401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get", "401")
@@ -100,6 +110,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryGetDockerCredentials() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_dockerCredentials")
@@ -110,6 +121,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryGetDockerCredentials401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_dockerCredentials", "401")
@@ -121,6 +133,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryGetGarbageCollection() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_garbageCollection")
@@ -130,6 +143,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryGetGarbageCollection401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_garbageCollection", "401")
@@ -140,6 +154,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryGetOptions() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_options")
@@ -147,6 +162,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryGetOptions401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_options", "401")
@@ -155,6 +171,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryGetSubscription() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_get_subscription")
@@ -162,6 +179,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryGetSubscription401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_get_subscription", "401")
@@ -170,6 +188,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryListGarbageCollections() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_garbageCollections")
@@ -181,6 +200,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryListGarbageCollections401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_garbageCollections", "401")
@@ -193,6 +213,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositories() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositories")
@@ -204,6 +225,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositories401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositories", "401")
@@ -216,6 +238,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositoriesV2() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoriesV2")
@@ -228,6 +251,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositoriesV2400() async throws {
         let client = try mockClient(answering: 400)
         let example = try MethodExample("registry_list_repositoriesV2", "400")
@@ -241,6 +265,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositoryManifests() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoryManifests")
@@ -253,6 +278,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositoryManifests401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositoryManifests", "401")
@@ -266,6 +292,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositoryTags() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_list_repositoryTags")
@@ -278,6 +305,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryListRepositoryTags401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_list_repositoryTags", "401")
@@ -291,6 +319,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryRunGarbageCollection() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_run_garbageCollection")
@@ -301,6 +330,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryRunGarbageCollection401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_run_garbageCollection", "401")
@@ -312,6 +342,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryUpdateGarbageCollection() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_update_garbageCollection")
@@ -323,6 +354,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryUpdateGarbageCollection401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_update_garbageCollection", "401")
@@ -335,6 +367,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryUpdateSubscription() async throws {
         let client = try mockClient()
         let example = try MethodExample("registry_update_subscription")
@@ -344,6 +377,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testRegistryUpdateSubscription401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_update_subscription", "401")
@@ -354,6 +388,7 @@ extension SdkMethodTests {
         }
     }
 
+    @available(*, deprecated)
     func testRegistryValidateName() async throws {
         let client = try mockClient()
         _ = try await client.containerRegistry.registryValidateName(
@@ -361,6 +396,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testRegistryValidateName401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("registry_validate_name", "401")

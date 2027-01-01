@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
-/// Typed representation of the `ApiUpdateWorkspaceOutput` API schema.
-public struct ApiUpdateWorkspaceOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `workspace` wire field.
+public struct ApiUpdateWorkspaceOutput: Codable, Sendable, SdkResource {
     public var workspace: ApiWorkspace?
     public var sdkResource = SdkResourceContext()
 
@@ -28,7 +24,7 @@ extension ApiUpdateWorkspaceOutput {
 }
 
 /// Parameters for Update Workspace
-public struct ApiUpdateWorkspaceInputPublic: Codable {
+public struct ApiUpdateWorkspaceInputPublic: Codable, Sendable {
     /// The new description of the workspace
     /// - Example: "example string"
     public var description: String?

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `AccessKeyUpdate` API schema.
-public struct AccessKeyUpdate: Codable, SdkResource {
-    /// Optional object value serialized in the `access_key` wire field.
+public struct AccessKeyUpdate: Codable, Sendable, SdkResource {
     public var accessKey: AccessKey?
     public var sdkResource = SdkResourceContext()
 

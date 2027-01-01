@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Signals domain models
-
 /// A session represents a conversation monitored by Signals, such as a Harness Runtime environment session or a
 /// Serverless Inference chat completion.
-public struct Session2: Codable {
+public struct Session2: Codable, Sendable {
     /// The unique identifier for the session.
     /// - Example: "01a0f3d5-d5f1-798a-9352-2cd8f8b81e78"
     public var sessionId: String
@@ -66,8 +64,7 @@ extension Session2 {
     }
 }
 
-/// Required object value serialized in the `edges[]` wire field.
-public struct ListSessionsResponseResponseEdgesItem: Codable {
+public struct ListSessionsResponseResponseEdgesItem: Codable, Sendable {
     /// An opaque cursor for pagination.
     /// - Example: "eyJ0ZWFtX2lkIjozOTQ0OTk0Nn0="
     public var cursor: String?
@@ -94,11 +91,8 @@ extension ListSessionsResponseResponseEdgesItem {
     }
 }
 
-/// Typed representation of the `ListSessionsResponseResponse` API schema.
-public struct ListSessionsResponseResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `edges` wire field.
+public struct ListSessionsResponseResponse: Codable, Sendable, SdkResource {
     public var edges: [ListSessionsResponseResponseEdgesItem]?
-    /// Optional object value serialized in the `page_info` wire field.
     public var pageInfo: ListSessionsResponseResponsePageInfo?
     public var sdkResource = SdkResourceContext()
 
@@ -124,8 +118,7 @@ extension ListSessionsResponseResponse {
     }
 }
 
-/// Optional object value serialized in the `page_info` wire field.
-public struct ListSessionsResponseResponsePageInfo: Codable {
+public struct ListSessionsResponseResponsePageInfo: Codable, Sendable {
     /// Whether there are more results after this page.
     public var hasNextPage: Bool?
 

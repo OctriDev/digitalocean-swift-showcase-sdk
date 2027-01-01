@@ -8,33 +8,6 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    /// To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
-    ///
-    /// - Parameters:
-    ///   - uuid: Model router id
-    public static func genaiDeleteModelRouter(
-        config: ClientConfig,
-        uuid: String,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ApiDeleteModelRouterOutput {
-        let responseEnvelope: SdkResponse<ApiDeleteModelRouterOutput> = try await sdkRequest(
-            "DELETE",
-            ["/v2/gen-ai/models/routers/", sdkPathParameter("uuid", uuid)].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "genai_delete_model_router",
-            options: requestOptions,
-            errors: [
-                "401": ApiError.self,
-                "404": ApiError.self,
-                "429": ApiError.self,
-                "500": ApiError.self,
-                "default": ApiError.self
-            ]
-        )
-        return responseEnvelope.sdkResource()
-    }
-
     /// To obtain the refresh token, needed for creation of data sources, send a GET request to
     /// `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
     ///
@@ -90,6 +63,38 @@ extension AgentPlatformApiMethods {
             ],
             decoder: .json,
             operationId: "genai_get_oauth2_url",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ])
+        return responseEnvelope.sdkResource()
+    }
+
+    /// To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
+    ///
+    /// - Parameters:
+    ///   - page: Page number.
+    ///   - perPage: Items per page.
+    public static func genaiListOpenaiApiKeys(
+        config: ClientConfig,
+        page: Int? = nil,
+        perPage: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiListOpenAIAPIKeysOutput {
+        let responseEnvelope: SdkResponse<ApiListOpenAIAPIKeysOutput> = try await sdkRequest(
+            "GET",
+            "/v2/gen-ai/openai/keys",
+            config: config,
+            query: [
+                SdkQueryParameter("page", value: page),
+                SdkQueryParameter("per_page", value: perPage),
+            ],
+            decoder: .json,
+            operationId: "genai_list_openai_api_keys",
             options: requestOptions,
             errors: [
                 "401": ApiError.self,

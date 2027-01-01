@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
-
 /// Model router preset used to prefill new router configurations.
-public struct ApiModelRouterPreset: Codable {
-    /// Optional object value serialized in the `config` wire field.
+public struct ApiModelRouterPreset: Codable, Sendable {
     public var config: ApiModelRouterConfig?
     /// Display name for UI surfaces
     /// - Example: "example name"

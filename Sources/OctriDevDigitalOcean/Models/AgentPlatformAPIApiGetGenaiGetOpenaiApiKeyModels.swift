@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetOpenAIAPIKeyOutput` API schema.
-public struct ApiGetOpenAIAPIKeyOutput: Codable, SdkResource {
+public struct ApiGetOpenAIAPIKeyOutput: Codable, Sendable, SdkResource {
     /// OpenAI API Key Info
     public var apiKeyInfo: ApiOpenAIAPIKeyInfo?
     public var sdkResource = SdkResourceContext()

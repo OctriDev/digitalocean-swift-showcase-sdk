@@ -3,8 +3,6 @@
 
 import Foundation
 
-// AgentPlatformAPIGenai domain models
-
 public struct GenaiListSimulationRunsSortBy: SdkOpenEnum {
     public let rawValue: String
 

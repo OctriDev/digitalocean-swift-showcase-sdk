@@ -3,11 +3,9 @@
 
 import Foundation
 
-// KubernetesCluster domain models
-
 /// An object containing a `state` attribute whose value is set to a string indicating the current status of the
 /// cluster.
-public struct ClusterStatus: Codable {
+public struct ClusterStatus: Codable, Sendable {
     /// A string indicating the current status of the cluster.
     /// - Example: "provisioning"
     public var state: ClusterStatusState?
@@ -34,8 +32,7 @@ extension ClusterStatus {
     }
 }
 
-/// Typed representation of the `ClusterRead` API schema.
-public struct ClusterRead: Codable {
+public struct ClusterRead: Codable, Sendable {
     /// A human-readable name for a Kubernetes cluster.
     /// - Example: "prod-cluster-01"
     public var name: String

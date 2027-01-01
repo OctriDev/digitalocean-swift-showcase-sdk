@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Domains domain models
-
-/// Typed representation of the `DomainRequest` API schema.
-public struct DomainRequest: Codable {
+public struct DomainRequest: Codable, Sendable {
     /// The name of the domain itself. This should follow the standard domain format of domain.TLD. For instance,
     /// `example.com` is a valid domain name.
     /// - Example: "example.com"
@@ -35,9 +32,7 @@ extension DomainRequest {
     }
 }
 
-/// Typed representation of the `ExistingDomain` API schema.
-public struct ExistingDomain: Codable, SdkResource {
-    /// Optional object value serialized in the `domain` wire field.
+public struct ExistingDomain: Codable, Sendable, SdkResource {
     public var domain: Domain?
     public var sdkResource = SdkResourceContext()
 
@@ -57,13 +52,10 @@ extension ExistingDomain {
     }
 }
 
-/// Typed representation of the `AllDomainsResponse` API schema.
-public struct AllDomainsResponse: Codable, SdkResource {
+public struct AllDomainsResponse: Codable, Sendable, SdkResource {
     /// Array of volumes.
     public var domains: [Domain]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -89,9 +81,7 @@ extension AllDomainsResponse {
     }
 }
 
-/// Typed representation of the `CreateDomainResponse` API schema.
-public struct CreateDomainResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `domain` wire field.
+public struct CreateDomainResponse: Codable, Sendable, SdkResource {
     public var domain: Domain?
     public var sdkResource = SdkResourceContext()
 
@@ -111,8 +101,7 @@ extension CreateDomainResponse {
     }
 }
 
-/// Typed representation of the `Domain` API schema.
-public struct Domain: Codable {
+public struct Domain: Codable, Sendable {
     /// The name of the domain itself. This should follow the standard domain format of domain.TLD. For instance,
     /// `example.com` is a valid domain name.
     /// - Example: "example.com"

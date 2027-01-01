@@ -15,10 +15,6 @@ extension HarnessRuntimeMethods {
     ///
     /// - Parameters:
     ///   - templateId: The template UUID.
-    ///   - sourceOciRef: Optional `string` value serialized in the `source_oci_ref`
-    ///     wire field.
-    ///   - baseTemplate: Optional `string` value serialized in the `base_template`
-    ///     wire field.
     public static func harnessUpdateTemplate(
         config: ClientConfig,
         templateId: String,

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// List of Agents
-public struct ApiListAgentsOutputPublic: Codable, SdkResource {
+public struct ApiListAgentsOutputPublic: Codable, Sendable, SdkResource {
     /// Agents
     public var agents: [ApiAgentPublic]?
     /// Links to other pages

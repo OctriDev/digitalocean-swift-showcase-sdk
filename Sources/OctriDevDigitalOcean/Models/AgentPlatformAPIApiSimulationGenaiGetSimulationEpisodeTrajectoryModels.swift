@@ -3,14 +3,10 @@
 
 import Foundation
 
-// AgentPlatformAPIApiSimulation domain models
-
 /// Token usage for a single assistant message in the trajectory JSON.
-public struct ApiSimulationTrajectoryMessageTokens: Codable {
-    /// Optional `int64`-formatted value serialized in the `input` wire field.
+public struct ApiSimulationTrajectoryMessageTokens: Codable, Sendable {
     /// - Example: 123
     public var input: Int?
-    /// Optional `int64`-formatted value serialized in the `output` wire field.
     /// - Example: 123
     public var output: Int?
 
@@ -34,21 +30,15 @@ extension ApiSimulationTrajectoryMessageTokens {
 }
 
 /// A tool call recorded on an assistant turn in the trajectory JSON.
-public struct ApiSimulationTrajectoryToolCall: Codable {
-    /// Optional `string` value serialized in the `description` wire field.
+public struct ApiSimulationTrajectoryToolCall: Codable, Sendable {
     /// - Example: "example string"
     public var description: String?
-    /// Optional object value serialized in the `input_parameters` wire field.
     public var inputParameters: [String: JSONValue]?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
-    /// Optional `boolean` value serialized in the `ok` wire field.
     /// - Example: true
     public var ok: Bool?
-    /// Optional object value serialized in the `output` wire field.
     public var output: [String: JSONValue]?
-    /// Optional `string` value serialized in the `tool_call_id` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var toolCallId: String?
 
@@ -91,14 +81,11 @@ extension ApiSimulationTrajectoryToolCall {
 }
 
 /// Per-criterion judge evaluation recorded in the trajectory JSON.
-public struct ApiSimulationTrajectoryJudgeCriterion: Codable {
-    /// Optional `string` value serialized in the `criterion` wire field.
+public struct ApiSimulationTrajectoryJudgeCriterion: Codable, Sendable {
     /// - Example: "example string"
     public var criterion: String?
-    /// Optional `boolean` value serialized in the `passed` wire field.
     /// - Example: true
     public var passed: Bool?
-    /// Optional `string` value serialized in the `reasoning` wire field.
     /// - Example: "example string"
     public var reasoning: String?
 
@@ -125,26 +112,21 @@ extension ApiSimulationTrajectoryJudgeCriterion {
 }
 
 /// Turn-by-turn trajectory for one episode. Poll this resource while the episode is running to watch live progress.
-public struct ApiSimulationTrajectory: Codable {
+public struct ApiSimulationTrajectory: Codable, Sendable {
     /// Identifier of the candidate agent under test for this episode.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var agentId: String?
-    /// Optional `string` value serialized in the `completed_at` wire field.
     /// - Example: "example string"
     public var completedAt: String?
-    /// Optional `uint64`-formatted value serialized in the `duration_sec` wire field.
     /// - Example: "12345"
     public var durationSec: String?
     /// Per-metric scores and judge reasoning for this trajectory. Empty when the simulation run has no associated
     /// evaluation.
     public var evaluationMetrics: [ApiEvaluationMetricResult]?
-    /// Optional `string` value serialized in the `failure_reason` wire field.
     /// - Example: "example string"
     public var failureReason: String?
-    /// Optional `int64`-formatted value serialized in the `episode_index` wire field.
     /// - Example: 123
     public var episodeIndex: Int?
-    /// Optional `string` value serialized in the `episode_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var episodeUuid: String?
     /// Judge output embedded in the trajectory JSON.
@@ -153,18 +135,13 @@ public struct ApiSimulationTrajectory: Codable {
     /// turn_count to see how many of the budgeted turns actually ran.
     /// - Example: 123
     public var maxTurns: Int?
-    /// Optional array value serialized in the `messages` wire field.
     public var messages: [ApiSimulationTrajectoryMessage]?
-    /// Optional `string` value serialized in the `run_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var runUuid: String?
-    /// Optional `string` value serialized in the `scenario_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var scenarioUuid: String?
-    /// Optional `string` value serialized in the `session_id` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var sessionId: String?
-    /// Optional `string` value serialized in the `started_at` wire field.
     /// - Example: "example string"
     public var startedAt: String?
     /// Lifecycle status of the trajectory. Distinct from episode status: the trajectory is updated on every turn
@@ -176,7 +153,6 @@ public struct ApiSimulationTrajectory: Codable {
     public var status: ApiSimulationTrajectoryStatus?
     /// Per-actor token accounting for a run or episode.
     public var tokenUsage: ApiSimulationTokenUsage?
-    /// Optional `int64`-formatted value serialized in the `turn_count` wire field.
     /// - Example: 123
     public var turnCount: Int?
     /// The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the
@@ -273,10 +249,8 @@ extension ApiSimulationTrajectory {
 }
 
 /// Judge output embedded in the trajectory JSON.
-public struct ApiSimulationTrajectoryJudgeResult: Codable {
-    /// Optional array value serialized in the `criteria_pass_fail` wire field.
+public struct ApiSimulationTrajectoryJudgeResult: Codable, Sendable {
     public var criteriaPassFail: [ApiSimulationTrajectoryJudgeCriterion]?
-    /// Optional `string` value serialized in the `reasoning` wire field.
     /// - Example: "example string"
     public var reasoning: String?
     /// The judge's verdict for an episode. - SIMULATION_EPISODE_VERDICT_SUCCESS: The candidate agent satisfied the
@@ -313,7 +287,7 @@ extension ApiSimulationTrajectoryJudgeResult {
 }
 
 /// One user or assistant message in the turn-by-turn conversation view.
-public struct ApiSimulationTrajectoryMessage: Codable {
+public struct ApiSimulationTrajectoryMessage: Codable, Sendable {
     /// ISO-8601 timestamp when the message completed.
     /// - Example: "example string"
     public var completedAt: String?

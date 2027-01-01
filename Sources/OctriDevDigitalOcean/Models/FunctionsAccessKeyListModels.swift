@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `AccessKeyList` API schema.
-public struct AccessKeyList: Codable, SdkResource {
-    /// Optional array value serialized in the `access_keys` wire field.
+public struct AccessKeyList: Codable, Sendable, SdkResource {
     public var accessKeys: [AccessKey]?
     /// Total number of access keys
     public var count: Int?

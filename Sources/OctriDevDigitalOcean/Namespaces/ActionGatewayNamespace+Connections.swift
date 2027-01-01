@@ -8,13 +8,13 @@ import Foundation
 #endif
 
 extension ActionGatewayNamespace {
-/// Connects one of your users, identified by `user_id`, to a provider so tools can act on their account. An OAuth
-/// connection starts pending, and authorization carries the URL to send the user to; read the connection until it is
-/// active or expired. A connection through a team API-key credential is active immediately. There is one connection per
-/// provider and `user_id` for each DigitalOcean user who creates connections. Repeating the request returns the
-/// existing connection when its scopes cover the request, reusing a pending connection's link, and restarts an expired
-/// or revoked connection under the same ID. Requesting scopes beyond an existing connection's, or a different
-/// credential, returns 400 until that connection is deleted.
+    /// Connects one of your users, identified by `user_id`, to a provider so tools can act on their account. An OAuth
+    /// connection starts pending, and authorization carries the URL to send the user to; read the connection until it
+    /// is active or expired. A connection through a team API-key credential is active immediately. There is one
+    /// connection per provider and `user_id` for each DigitalOcean user who creates connections. Repeating the request
+    /// returns the existing connection when its scopes cover the request, reusing a pending connection's link, and
+    /// restarts an expired or revoked connection under the same ID. Requesting scopes beyond an existing connection's,
+    /// or a different credential, returns 400 until that connection is deleted.
     public func connectionsCreate(
         provider: String,
         userId: String,
@@ -36,8 +36,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the connections you can see, excluding revoked ones. Offset-paged with page and `per_page`; filter by
-/// provider, `user_id`, and status.
+    /// Returns the connections you can see, excluding revoked ones. Offset-paged with page and `per_page`; filter by
+    /// provider, `user_id`, and status.
     public func connectionsList(
         provider: String? = nil,
         userId: String? = nil,
@@ -61,9 +61,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the connection and, while it is pending, the authorization the user still has to complete. Reading a pending
-/// connection picks up a completed authorization, and marks the connection expired once its link has lapsed. Returns
-/// 404 for an unknown connection or one you cannot see.
+    /// Returns the connection and, while it is pending, the authorization the user still has to complete. Reading a
+    /// pending connection picks up a completed authorization, and marks the connection expired once its link has
+    /// lapsed. Returns 404 for an unknown connection or one you cannot see.
     public func connectionsGet(
         id: String,
         requestOptions: RequestOptions? = nil
@@ -71,9 +71,9 @@ extension ActionGatewayNamespace {
         return try await ActionGatewayMethods.connectionsGet(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// Marks the connection revoked and returns it; for an OAuth connection, its stored tokens are deleted first. Creating
-/// a connection for the same provider and `user_id` later reuses the same ID. Only the user who created the connection
-/// can delete it; for anyone else it is 404.
+    /// Marks the connection revoked and returns it; for an OAuth connection, its stored tokens are deleted first.
+    /// Creating a connection for the same provider and `user_id` later reuses the same ID. Only the user who created
+    /// the connection can delete it; for anyone else it is 404.
     public func connectionsDelete(
         id: String,
         requestOptions: RequestOptions? = nil

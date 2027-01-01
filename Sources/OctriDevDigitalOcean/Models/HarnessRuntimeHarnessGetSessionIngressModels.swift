@@ -3,8 +3,6 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 /// PENDING: route not yet published, URL not servable. READY: servable. There is no failed state; the substrate
 /// retries until READY.
 public struct IngressUrlState: SdkOpenEnum {

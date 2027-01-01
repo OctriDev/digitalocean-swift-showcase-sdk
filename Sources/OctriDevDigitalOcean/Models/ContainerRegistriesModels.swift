@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ContainerRegistries domain models
-
-/// Typed representation of the `Multiregistry` API schema.
-public struct Multiregistry: Codable {
+public struct Multiregistry: Codable, Sendable {
     /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers,
     /// letters and `-`, up to a limit of 63 characters.
     /// - Example: "example"
@@ -79,9 +76,7 @@ extension Multiregistry {
     }
 }
 
-/// Typed representation of the `AllRegistriesInfo` API schema.
-public struct AllRegistriesInfo: Codable, SdkResource {
-    /// Optional array value serialized in the `registries` wire field.
+public struct AllRegistriesInfo: Codable, Sendable, SdkResource {
     public var registries: [AllRegistriesInfoRegistriesItem]?
     public var sdkResource = SdkResourceContext()
 
@@ -101,9 +96,7 @@ extension AllRegistriesInfo {
     }
 }
 
-/// Typed representation of the `MultiregistryInfo` API schema.
-public struct MultiregistryInfo: Codable, SdkResource {
-    /// Optional object value serialized in the `registry` wire field.
+public struct MultiregistryInfo: Codable, Sendable, SdkResource {
     public var registry: Multiregistry?
     public var sdkResource = SdkResourceContext()
 
@@ -123,7 +116,7 @@ extension MultiregistryInfo {
     }
 }
 
-public indirect enum AllRegistriesInfoRegistriesItem {
+public indirect enum AllRegistriesInfoRegistriesItem: Sendable {
     case registry(Registry)
 }
 
@@ -146,8 +139,7 @@ extension AllRegistriesInfoRegistriesItem: Codable {
     }
 }
 
-/// Typed representation of the `MultiregistryCreate` API schema.
-public struct MultiregistryCreate: Codable {
+public struct MultiregistryCreate: Codable, Sendable {
     /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers,
     /// letters and `-`, up to a limit of 63 characters.
     /// - Example: "example"

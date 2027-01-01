@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// List of model routers
-public struct ApiListModelRoutersOutput: Codable, SdkResource {
+public struct ApiListModelRoutersOutput: Codable, Sendable, SdkResource {
     /// Links to other pages
     public var links: ApiLinks?
     /// Meta information about the data set

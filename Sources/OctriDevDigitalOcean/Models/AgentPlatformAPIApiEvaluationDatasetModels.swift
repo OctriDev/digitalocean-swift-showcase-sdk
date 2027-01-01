@@ -3,83 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiEvaluation domain models
-
-/// Typed representation of the `ApiEvaluationMetricResult` API schema.
-public struct ApiEvaluationMetricResult: Codable {
-    /// Error description if the metric could not be calculated.
-    /// - Example: "example string"
-    public var errorDescription: String?
-    /// Metric name
-    /// - Example: "example name"
-    public var metricName: String?
-    /// Metric UUID (built-in or custom); stable key for results UI and aggregation.
-    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
-    public var metricUuid: String?
-    /// Optional enumerated value serialized in the `metric_value_type` wire field.
-    /// - Example: "METRIC_VALUE_TYPE_UNSPECIFIED"
-    public var metricValueType: ApiEvaluationMetricValueType?
-    /// The value of the metric as a number.
-    /// - Example: 123
-    public var numberValue: Double?
-    /// Reasoning of the metric result.
-    /// - Example: "example string"
-    public var reasoning: String?
-    /// Outcome of scoring a single metric for one prompt or span.
-    /// - Example: "EVALUATION_METRIC_RESULT_STATUS_UNSPECIFIED"
-    public var status: ApiEvaluationMetricResultStatus?
-    /// The value of the metric as a string.
-    /// - Example: "example string"
-    public var stringValue: String?
-
-    enum CodingKeys: String, CodingKey {
-        case errorDescription = "error_description"
-        case metricName = "metric_name"
-        case metricUuid = "metric_uuid"
-        case metricValueType = "metric_value_type"
-        case numberValue = "number_value"
-        case reasoning
-        case status
-        case stringValue = "string_value"
-    }
-
-    public init(
-        errorDescription: String? = nil,
-        metricName: String? = nil,
-        metricUuid: String? = nil,
-        metricValueType: ApiEvaluationMetricValueType? = nil,
-        numberValue: Double? = nil,
-        reasoning: String? = nil,
-        status: ApiEvaluationMetricResultStatus? = nil,
-        stringValue: String? = nil
-    ) {
-        self.errorDescription = errorDescription
-        self.metricName = metricName
-        self.metricUuid = metricUuid
-        self.metricValueType = metricValueType
-        self.numberValue = numberValue
-        self.reasoning = reasoning
-        self.status = status
-        self.stringValue = stringValue
-    }
-}
-
-extension ApiEvaluationMetricResult {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
-        self.metricName = try container.sdkDecodeIfPresent(.metricName)
-        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
-        self.metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
-        self.numberValue = try container.sdkDecodeIfPresent(.numberValue)
-        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
-        self.status = try container.sdkDecodeIfPresent(.status)
-        self.stringValue = try container.sdkDecodeIfPresent(.stringValue)
-    }
-}
-
-/// Typed representation of the `ApiEvaluationDataset` API schema.
-public struct ApiEvaluationDataset: Codable {
+public struct ApiEvaluationDataset: Codable, Sendable {
     /// Time created at.
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -90,7 +14,6 @@ public struct ApiEvaluationDataset: Codable {
     /// EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
     /// - Example: "EVALUATION_DATASET_PARADIGM_SINGLE_TURN"
     public var datasetParadigm: ApiEvaluationDatasetParadigm?
-    /// Optional enumerated value serialized in the `dataset_type` wire field.
     /// - Example: "EVALUATION_DATASET_TYPE_UNKNOWN"
     public var datasetType: ApiEvaluationDatasetType?
     /// UUID of the dataset.
@@ -175,7 +98,6 @@ public struct ApiEvaluationRunStatus: SdkOpenEnum {
     public static let evaluationRunFailed: Self = "EVALUATION_RUN_FAILED"
 }
 
-/// Typed representation of the `ApiEvaluationMetricCategory` API schema.
 public struct ApiEvaluationMetricCategory: SdkOpenEnum {
     public let rawValue: String
 
@@ -201,7 +123,6 @@ public struct ApiEvaluationMetricSource: SdkOpenEnum {
     public static let evaluationMetricSourceCustom: Self = "EVALUATION_METRIC_SOURCE_CUSTOM"
 }
 
-/// Typed representation of the `ApiEvaluationDatasetType` API schema.
 public struct ApiEvaluationDatasetType: SdkOpenEnum {
     public let rawValue: String
 
@@ -223,7 +144,6 @@ public struct ApiEvaluationScope: SdkOpenEnum {
     public static let evaluationScopeModel: Self = "EVALUATION_SCOPE_MODEL"
 }
 
-/// Typed representation of the `ApiEvaluationMetricValueType` API schema.
 public struct ApiEvaluationMetricValueType: SdkOpenEnum {
     public let rawValue: String
 
@@ -235,7 +155,6 @@ public struct ApiEvaluationMetricValueType: SdkOpenEnum {
     public static let metricValueTypePercentage: Self = "METRIC_VALUE_TYPE_PERCENTAGE"
 }
 
-/// Typed representation of the `ApiEvaluationMetricType` API schema.
 public struct ApiEvaluationMetricType: SdkOpenEnum {
     public let rawValue: String
 

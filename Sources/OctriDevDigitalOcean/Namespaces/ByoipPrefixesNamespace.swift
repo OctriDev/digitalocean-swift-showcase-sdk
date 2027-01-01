@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ByoipPrefixesNamespace {
+public final class ByoipPrefixesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request will initiate the
-/// process of bringing your BYOIP Prefix into your account. The response will include the details of the created
-/// prefix, including its UUID and status.
+    /// To create a BYOIP prefix, send a POST request to `/v2/byoip_prefixes`. A successful request will initiate the
+    /// process of bringing your BYOIP Prefix into your account. The response will include the details of the created
+    /// prefix, including its UUID and status.
     public func create(
         prefix: String,
         region: String,
@@ -31,8 +31,8 @@ public class ByoipPrefixesNamespace {
         )
     }
 
-/// To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list of
-/// all BYOIP prefixes associated with the account.
+    /// To list all BYOIP prefixes, send a GET request to `/v2/byoip_prefixes`. A successful response will return a list
+    /// of all BYOIP prefixes associated with the account.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -46,8 +46,8 @@ public class ByoipPrefixesNamespace {
         )
     }
 
-/// To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
-/// return the details of the specified BYOIP prefix.
+    /// To get a BYOIP prefix, send a GET request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful response will
+    /// return the details of the specified BYOIP prefix.
     public func get(byoipPrefixUuid: String, requestOptions: RequestOptions? = nil) async throws -> ByoipPrefixGet {
         return try await ByoipPrefixesMethods.byoipPrefixesGet(
             config: config,
@@ -56,9 +56,9 @@ public class ByoipPrefixesNamespace {
         )
     }
 
-/// To delete a BYOIP prefix and remove it from your account, send a DELETE request to
-/// `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code with no body in
-/// response. This indicates that the request was accepted and the prefix is being deleted.
+    /// To delete a BYOIP prefix and remove it from your account, send a DELETE request to
+    /// `/v2/byoip_prefixes/$byoip_prefix_uuid`. A successful request will receive a 202 status code with no body in
+    /// response. This indicates that the request was accepted and the prefix is being deleted.
     @discardableResult
     public func delete(
         byoipPrefixUuid: String,
@@ -71,8 +71,8 @@ public class ByoipPrefixesNamespace {
         )
     }
 
-/// To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can update
-/// the advertisement status of the prefix. The response will include the updated details of the prefix.
+    /// To update a BYOIP prefix, send a PATCH request to `/v2/byoip_prefixes/$byoip_prefix_uuid`. Currently, you can
+    /// update the advertisement status of the prefix. The response will include the updated details of the prefix.
     public func patch(
         byoipPrefixUuid: String,
         advertise: Bool? = nil,
@@ -86,9 +86,9 @@ public class ByoipPrefixesNamespace {
         )
     }
 
-/// To list resources associated with BYOIP prefixes, send a GET request to
-/// `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated with
-/// the specified BYOIP prefix.
+    /// To list resources associated with BYOIP prefixes, send a GET request to
+    /// `/v2/byoip_prefixes/{byoip_prefix_uuid}/ips`. A successful response will return a list of resources associated
+    /// with the specified BYOIP prefix.
     public func listResources(
         byoipPrefixUuid: String,
         perPage: Int? = nil,

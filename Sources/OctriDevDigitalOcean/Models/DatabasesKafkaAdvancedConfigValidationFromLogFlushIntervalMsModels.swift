@@ -3,8 +3,6 @@
 
 import Foundation
 
-// DatabasesKafka domain models
-
 extension KafkaAdvancedConfig {
     func sdkValidateConstraintsFromLogFlushIntervalMs() throws {
         if let value = self.logFlushIntervalMs {
@@ -246,8 +244,7 @@ extension KafkaAdvancedConfig {
     }
 }
 
-/// Required object value serialized in the `consumer_groups[]` wire field.
-public struct KafkaTopicPartitionConsumerGroupsItem: Codable {
+public struct KafkaTopicPartitionConsumerGroupsItem: Codable, Sendable {
     /// Name of the consumer group.
     /// - Example: "consumer"
     public var groupName: String?
@@ -273,8 +270,7 @@ extension KafkaTopicPartitionConsumerGroupsItem {
     }
 }
 
-/// Typed representation of the `KafkaTopicPartition` API schema.
-public struct KafkaTopicPartition: Codable {
+public struct KafkaTopicPartition: Codable, Sendable {
     /// Size of the topic partition in bytes.
     /// - Example: 4096
     public var size: Int?
@@ -286,7 +282,6 @@ public struct KafkaTopicPartition: Codable {
     public var inSyncReplicas: Int?
     /// The earliest consumer offset amongst consumer groups.
     public var earliestOffset: Int?
-    /// Optional array value serialized in the `consumer_groups` wire field.
     public var consumerGroups: [KafkaTopicPartitionConsumerGroupsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -323,8 +318,7 @@ extension KafkaTopicPartition {
     }
 }
 
-/// Typed representation of the `KafkaTopicConfig` API schema.
-public struct KafkaTopicConfig: Codable {
+public struct KafkaTopicConfig: Codable, Sendable {
     /// The cleanup_policy sets the retention policy to use on log segments. 'delete' will discard old segments when
     /// retention time/size limits are reached. 'compact' will enable log compaction, resulting in retention of the
     /// latest value for each key.

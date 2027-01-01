@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `AllDropletBackups` API schema.
-public struct AllDropletBackups: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllDropletBackups: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var backups: [DropletSnapshot]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

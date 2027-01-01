@@ -3,12 +3,10 @@
 
 import Foundation
 
-// BatchInference domain models
-
 /// Request body for creating a batch inference job. When `provider` is `openai`, `endpoint` is required and must be
 /// one of `/v1/responses` or `/v1/chat/completions`. When `provider` is `anthropic`, `endpoint` must be omitted —
 /// the Anthropic Message Batches API does not need a per-job endpoint.
-public struct BatchCreateRequest: Codable {
+public struct BatchCreateRequest: Codable, Sendable {
     /// The `file_id` returned by `POST /v1/batches/files`.
     /// - Example: "a1b2c3d4-e5f6-4789-90ab-cdef12345678"
     public var fileId: String
@@ -44,7 +42,7 @@ public struct BatchCreateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case metadata
     }
 

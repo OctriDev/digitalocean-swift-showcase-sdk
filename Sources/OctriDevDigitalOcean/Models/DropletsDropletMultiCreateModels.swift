@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `DropletMultiCreate` API schema.
-public struct DropletMultiCreate: Codable {
+public struct DropletMultiCreate: Codable, Sendable {
     /// An array of human human-readable strings you wish to use when displaying the Droplet name. Each name, if set
     /// to a domain name managed in the DigitalOcean DNS management system, will configure a PTR record for the
     /// Droplet. Each name set during creation will also determine the hostname for the Droplet in its internal
@@ -104,7 +101,7 @@ public struct DropletMultiCreate: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -196,7 +193,7 @@ extension DropletMultiCreate {
     }
 }
 
-public indirect enum DropletCreateRequestSshKeysItem {
+public indirect enum DropletCreateRequestSshKeysItem: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -242,7 +239,7 @@ extension DropletCreateRequestSshKeysItem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct DropletsCreateResponseMultipleDropletResponseLinks: Codable {
+public struct DropletsCreateResponseMultipleDropletResponseLinks: Codable, Sendable {
     public var actions: [ActionLink]?
 
     enum CodingKeys: String, CodingKey {
@@ -261,8 +258,7 @@ extension DropletsCreateResponseMultipleDropletResponseLinks {
     }
 }
 
-/// Typed representation of the `DropletCreate` API schema.
-public struct DropletCreate: Codable {
+public struct DropletCreate: Codable, Sendable {
     /// The slug identifier for the size that you wish to select for this Droplet.
     /// - Example: "s-1vcpu-1gb"
     public var size: String
@@ -353,7 +349,7 @@ public struct DropletCreate: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -441,7 +437,7 @@ extension DropletCreate {
     }
 }
 
-public struct DropletsCreateResponseMultipleDropletResponse: Codable {
+public struct DropletsCreateResponseMultipleDropletResponse: Codable, Sendable {
     public var droplets: [Droplet]
     public var links: DropletsCreateResponseMultipleDropletResponseLinks
 
@@ -464,7 +460,7 @@ extension DropletsCreateResponseMultipleDropletResponse {
     }
 }
 
-public struct DropletsCreateResponseSingleDropletResponseLinks: Codable {
+public struct DropletsCreateResponseSingleDropletResponseLinks: Codable, Sendable {
     public var actions: [ActionLink]?
 
     enum CodingKeys: String, CodingKey {

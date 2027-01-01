@@ -3,10 +3,8 @@
 
 import Foundation
 
-// KubernetesMaintenance domain models
-
 /// An object specifying the maintenance window policy for the Kubernetes cluster.
-public struct MaintenancePolicyRequest: Codable {
+public struct MaintenancePolicyRequest: Codable, Sendable {
     /// The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM notation (e.g.,
     /// `15:00`).
     /// - Example: "12:00"
@@ -36,7 +34,7 @@ extension MaintenancePolicyRequest {
 }
 
 /// An object specifying the maintenance window policy for the Kubernetes cluster.
-public struct MaintenancePolicy: Codable {
+public struct MaintenancePolicy: Codable, Sendable {
     /// The start time in UTC of the maintenance window policy in 24-hour clock format / HH:MM notation (e.g.,
     /// `15:00`).
     /// - Example: "12:00"

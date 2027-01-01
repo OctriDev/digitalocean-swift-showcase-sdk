@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To retrieve the configured eviction policy for an existing Caching or Valkey cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/eviction_policy`. The response will be a JSON object with an `eviction_policy` key. This
-/// will be set to a string representing the eviction policy.
+    /// To retrieve the configured eviction policy for an existing Caching or Valkey cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/eviction_policy`. The response will be a JSON object with an `eviction_policy` key.
+    /// This will be set to a string representing the eviction policy.
     public func getEvictionPolicy(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -22,8 +22,8 @@ extension DatabasesNamespace {
         )
     }
 
-/// To configure an eviction policy for an existing Caching or Valkey cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/eviction_policy` specifying the desired policy.
+    /// To configure an eviction policy for an existing Caching or Valkey cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/eviction_policy` specifying the desired policy.
     @discardableResult
     public func updateEvictionPolicy(
         databaseClusterUuid: String,

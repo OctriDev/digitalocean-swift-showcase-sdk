@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesKafka domain models
-
-/// Typed representation of the `KafkaSchemaVersion` API schema.
-public struct KafkaSchemaVersion: Codable, SdkResource {
+public struct KafkaSchemaVersion: Codable, Sendable, SdkResource {
     /// The id for schema.
     /// - Example: 12345
     public var schemaId: Int
@@ -59,9 +56,7 @@ extension KafkaSchemaVersion {
     }
 }
 
-/// Typed representation of the `KafkaTopicResponse` API schema.
-public struct KafkaTopicResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `topic` wire field.
+public struct KafkaTopicResponse: Codable, Sendable, SdkResource {
     public var topic: KafkaTopicVerbose?
     public var sdkResource = SdkResourceContext()
 
@@ -81,8 +76,7 @@ extension KafkaTopicResponse {
     }
 }
 
-/// Typed representation of the `KafkaAdvancedConfig` API schema.
-public struct KafkaAdvancedConfig: Codable {
+public struct KafkaAdvancedConfig: Codable, Sendable {
     /// Specify the final compression type for a given topic. This configuration accepts the standard compression
     /// codecs ('gzip', 'snappy', 'lz4', 'zstd'). It additionally accepts 'uncompressed' which is equivalent to no
     /// compression; and 'producer' which means retain the original compression codec set by the producer.

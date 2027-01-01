@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Shared domain models
-
 public typealias ExistingTagsArray = [String]
 
 public typealias NextPageToken = String
@@ -15,8 +13,7 @@ public typealias TagsArray = [String]
 
 public typealias Urn = String
 
-/// Typed representation of the `UpdateRegistry` API schema.
-public struct UpdateRegistry: Codable {
+public struct UpdateRegistry: Codable, Sendable {
     /// A boolean value indicating that the garbage collection should be cancelled.
     /// - Example: true
     public var cancel: Bool?
@@ -37,8 +34,7 @@ extension UpdateRegistry {
     }
 }
 
-/// Typed representation of the `FunctionObject` API schema.
-public struct FunctionObject: Codable {
+public struct FunctionObject: Codable, Sendable {
     /// The name of the function to be called. Must be a-z, A-Z, 0-9, or contain underscores and dashes, with a
     /// maximum length of 64.
     /// - Example: "get_weather"
@@ -72,7 +68,7 @@ extension FunctionObject {
 }
 
 /// Breakdown of prompt tokens written to cache.
-public struct CompletionUsageCacheCreation: Codable {
+public struct CompletionUsageCacheCreation: Codable, Sendable {
     /// Number of prompt tokens written to 5m cache.
     public var ephemeral5mInputTokens: Int
     /// Number of prompt tokens written to 1h cache.
@@ -97,8 +93,7 @@ extension CompletionUsageCacheCreation {
     }
 }
 
-/// Optional object value serialized in the `registry.digitalocean.com` wire field.
-public struct DockerCredentialsAuthsRegistryDigitaloceanCom: Codable {
+public struct DockerCredentialsAuthsRegistryDigitaloceanCom: Codable, Sendable {
     /// A base64 encoded string containing credentials for the container registry.
     /// - Example: "YjdkMDNhNjk0N2IyMTdlZmI2ZjNlYzNiZDM1MDQ1ODI6YjdkMDNhNjk0N2IyMTdlZmI2ZjNlYzNiZDM1MDQ1ODIK"
     public var auth: String?
@@ -119,9 +114,7 @@ extension DockerCredentialsAuthsRegistryDigitaloceanCom {
     }
 }
 
-/// Optional object value serialized in the `auths` wire field.
-public struct DockerCredentialsAuths: Codable {
-    /// Optional object value serialized in the `registry.digitalocean.com` wire field.
+public struct DockerCredentialsAuths: Codable, Sendable {
     public var registryDigitaloceanCom: DockerCredentialsAuthsRegistryDigitaloceanCom?
 
     enum CodingKeys: String, CodingKey {
@@ -140,9 +133,7 @@ extension DockerCredentialsAuths {
     }
 }
 
-/// Typed representation of the `PagesPagination` API schema.
-public struct PagesPagination: Codable {
-    /// Optional object value serialized in the `links` wire field.
+public struct PagesPagination: Codable, Sendable {
     public var links: PageLinks?
 
     enum CodingKeys: String, CodingKey {
@@ -161,13 +152,11 @@ extension PagesPagination {
     }
 }
 
-/// Typed representation of the `DiskInfo` API schema.
-public struct DiskInfo: Codable {
+public struct DiskInfo: Codable, Sendable {
     /// The type of disk. All Droplets contain a `local` or `boot` disk. Additionally, GPU Droplets can also have a
     /// `scratch` disk for non-persistent data.
     /// - Example: "local"
     public var type: DiskInfoType?
-    /// Optional object value serialized in the `size` wire field.
     public var size: DiskInfoSize?
 
     enum CodingKeys: String, CodingKey {
@@ -189,8 +178,7 @@ extension DiskInfo {
     }
 }
 
-/// Typed representation of the `Size` API schema.
-public struct Size: Codable {
+public struct Size: Codable, Sendable {
     /// A human-readable string that is used to uniquely identify each size.
     /// - Example: "s-1vcpu-1gb"
     public var slug: String
@@ -309,8 +297,7 @@ extension Size {
     }
 }
 
-/// Typed representation of the `BackwardLinks` API schema.
-public struct BackwardLinks: Codable {
+public struct BackwardLinks: Codable, Sendable {
     /// URI of the first page of the results.
     /// - Example: "https://api.digitalocean.com/v2/images?page=1"
     public var first: String?
@@ -337,8 +324,7 @@ extension BackwardLinks {
     }
 }
 
-/// Optional object value serialized in the `size` wire field.
-public struct DiskInfoSize: Codable {
+public struct DiskInfoSize: Codable, Sendable {
     /// The amount of space allocated to the disk.
     /// - Example: 25
     public var amount: Int?
@@ -365,7 +351,7 @@ extension DiskInfoSize {
     }
 }
 
-public indirect enum PageLinksPages {
+public indirect enum PageLinksPages: Sendable {
     case forwardLinks(ForwardLinks)
     case backwardLinks(BackwardLinks)
     case jsonValue(JSONValue)
@@ -375,9 +361,10 @@ extension PageLinksPages: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -399,14 +386,9 @@ extension PageLinksPages: Codable {
 }
 
 extension PageLinksPages {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ForwardLinks.self), sdkKeepsEveryKey(value, of: raw) {
-            return .forwardLinks(value)
-        }
-        if let value = try? container.decode(BackwardLinks.self), sdkKeepsEveryKey(value, of: raw) {
-            return .backwardLinks(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ForwardLinks.self, as: Self.forwardLinks)
+        closest.offer(BackwardLinks.self, as: Self.backwardLinks)
     }
 }
 
@@ -419,9 +401,7 @@ extension PageLinksPages {
     }
 }
 
-/// Typed representation of the `DockerCredentials` API schema.
-public struct DockerCredentials: Codable, SdkResource {
-    /// Optional object value serialized in the `auths` wire field.
+public struct DockerCredentials: Codable, Sendable, SdkResource {
     public var auths: DockerCredentialsAuths?
     public var sdkResource = SdkResourceContext()
 
@@ -441,8 +421,7 @@ extension DockerCredentials {
     }
 }
 
-/// Optional object value serialized in the `vram` wire field.
-public struct GpuInfoVram: Codable {
+public struct GpuInfoVram: Codable, Sendable {
     /// The amount of VRAM allocated to the GPU.
     /// - Example: 25
     public var amount: Int?
@@ -471,7 +450,7 @@ extension GpuInfoVram {
 
 /// Advisory hints about a tool's behavior, with the meaning of MCP tool annotations. Do not rely on them for
 /// security decisions.
-public struct ToolAnnotations: Codable {
+public struct ToolAnnotations: Codable, Sendable {
     /// Human-readable tool title.
     /// - Example: "Web Search"
     public var title: String?
@@ -522,14 +501,13 @@ extension ToolAnnotations {
 }
 
 /// An object containing information about the GPU capabilities of Droplets created with this size.
-public struct GpuInfo: Codable {
+public struct GpuInfo: Codable, Sendable {
     /// The number of GPUs allocated to the Droplet.
     /// - Example: 1
     public var count: Int?
     /// The model of the GPU.
     /// - Example: "nvidia_h100"
     public var model: String?
-    /// Optional object value serialized in the `vram` wire field.
     public var vram: GpuInfoVram?
 
     enum CodingKeys: String, CodingKey {
@@ -554,12 +532,9 @@ extension GpuInfo {
     }
 }
 
-/// Typed representation of the `PageLinks` API schema.
-public struct PageLinks: Codable {
-    /// Optional API value serialized in the `pages` wire field.
+public struct PageLinks: Codable, Sendable {
     /// - Example:
-    /// {"pages":{"first":"https://api.digitalocean.com/v2/account/keys?page=1","prev":"https://api.digitalocean.com
-    /// /v2/account/keys?page=2"}}
+    /// {"pages":{"first":"https://api.digitalocean.com/v2/account/keys?page=1","prev":"https://api.digitalocean.com/v2/account/keys?page=2"}}
     public var pages: PageLinksPages?
 
     enum CodingKeys: String, CodingKey {
@@ -575,5 +550,61 @@ extension PageLinks {
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.pages = try container.sdkDecodeIfPresent(.pages)
+    }
+}
+
+/// Usage statistics for the completion request.
+public struct CompletionUsage: Codable, Sendable {
+    /// Number of tokens in the generated completion.
+    /// - Example: 20
+    public var completionTokens: Int
+    /// Number of tokens in the prompt.
+    /// - Example: 10
+    public var promptTokens: Int
+    /// Number of prompt tokens written to cache.
+    public var cacheCreatedInputTokens: Int
+    /// Breakdown of prompt tokens written to cache.
+    public var cacheCreation: CompletionUsageCacheCreation
+    /// Number of prompt tokens read from cache.
+    public var cacheReadInputTokens: Int
+    /// Total number of tokens used in the request (prompt + completion).
+    /// - Example: 30
+    public var totalTokens: Int
+
+    enum CodingKeys: String, CodingKey {
+        case completionTokens = "completion_tokens"
+        case promptTokens = "prompt_tokens"
+        case cacheCreatedInputTokens = "cache_created_input_tokens"
+        case cacheCreation = "cache_creation"
+        case cacheReadInputTokens = "cache_read_input_tokens"
+        case totalTokens = "total_tokens"
+    }
+
+    public init(
+        completionTokens: Int,
+        promptTokens: Int,
+        cacheCreatedInputTokens: Int,
+        cacheCreation: CompletionUsageCacheCreation,
+        cacheReadInputTokens: Int,
+        totalTokens: Int
+    ) {
+        self.completionTokens = completionTokens
+        self.promptTokens = promptTokens
+        self.cacheCreatedInputTokens = cacheCreatedInputTokens
+        self.cacheCreation = cacheCreation
+        self.cacheReadInputTokens = cacheReadInputTokens
+        self.totalTokens = totalTokens
+    }
+}
+
+extension CompletionUsage {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.completionTokens = try container.sdkDecodeRequired(.completionTokens)
+        self.promptTokens = try container.sdkDecodeRequired(.promptTokens)
+        self.cacheCreatedInputTokens = try container.sdkDecodeRequired(.cacheCreatedInputTokens)
+        self.cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
+        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
+        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
     }
 }

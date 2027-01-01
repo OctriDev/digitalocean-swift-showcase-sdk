@@ -3,11 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Typed representation of the `DatabaseClusters` API schema.
-public struct DatabaseClusters: Codable, SdkResource {
-    /// Optional array value serialized in the `databases` wire field.
+public struct DatabaseClusters: Codable, Sendable, SdkResource {
     public var databases: [DatabaseClusterRead]?
     public var sdkResource = SdkResourceContext()
 

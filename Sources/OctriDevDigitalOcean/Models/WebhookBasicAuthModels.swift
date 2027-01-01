@@ -3,11 +3,9 @@
 
 import Foundation
 
-// WebhookBasicAuth domain models
-
 /// HTTP basic authentication credentials for a webhook create or update request. `password` is write-only: send the
 /// full value to set or rotate. Omit `password` on update to keep the existing password.
-public struct WebhookBasicAuth: Codable {
+public struct WebhookBasicAuth: Codable, Sendable {
     /// Basic auth username.
     /// - Example: "webhook-user"
     public var username: String

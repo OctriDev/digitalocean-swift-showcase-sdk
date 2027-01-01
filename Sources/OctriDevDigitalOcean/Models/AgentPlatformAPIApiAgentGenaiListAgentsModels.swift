@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiAgent domain models
-
 /// A GenAI Agent's configuration
-public struct ApiAgentPublic: Codable {
+public struct ApiAgentPublic: Codable, Sendable {
     /// A Chatbot
     public var chatbot: ApiChatbot?
     /// Chatbot identifiers

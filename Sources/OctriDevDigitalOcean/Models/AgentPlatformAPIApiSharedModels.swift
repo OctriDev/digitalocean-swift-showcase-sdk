@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
 /// An Agent
-public struct ApiAgent: Codable {
+public struct ApiAgent: Codable, Sendable {
     /// Anthropic API Key Info
     public var anthropicApiKey: ApiAnthropicAPIKeyInfo? = .none
     /// Api key infos
@@ -30,32 +28,26 @@ public struct ApiAgent: Codable {
     /// Description of agent
     /// - Example: "example string"
     public var description: String? = .none
-    /// Optional array value serialized in the `functions` wire field.
     public var functions: [ApiAgentFunction]? = .none
     /// The guardrails the agent is attached to
     public var guardrails: [ApiAgentGuardrail]? = .none
-    /// Optional `string` value serialized in the `if_case` wire field.
     /// - Example: "example string"
     public var ifCase: String? = .none
     /// Agent instruction. Instructions help your agent to perform its job effectively. See Write Effective Agent
     /// Instructions for best practices.
     /// - Example: "example string"
     public var instruction: String? = .none
-    /// Optional `int64`-formatted value serialized in the `k` wire field.
     /// - Example: 123
     public var k: Int? = .none
     /// Knowledge bases
     public var knowledgeBases: [ApiKnowledgeBase]? = .none
-    /// Optional object value serialized in the `logging_config` wire field.
     public var loggingConfig: ApiAgentLoggingConfig? = .none
-    /// Optional `int64`-formatted value serialized in the `max_tokens` wire field.
     /// - Example: 123
     public var maxTokens: Int? = .none
     /// MCP (Model Context Protocol) servers attached to this agent
     public var mcpServers: [ApiMcpServer]? = .none
     /// Description of a Model
     public var model: ApiModel? = .none
-    /// Optional object value serialized in the `model_provider_key` wire field.
     public var modelProviderKey: ApiModelProviderKeyInfo? = .none
     /// Model router
     public var modelRouter: ApiModelRouter? = .none
@@ -66,7 +58,6 @@ public struct ApiAgent: Codable {
     public var openaiApiKey: ApiOpenAIAPIKeyInfo? = .none
     /// Parent agents
     public var parentAgents: [ApiAgent]? = .none
-    /// Optional `string` value serialized in the `project_id` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var projectId: String? = .none
     /// Whether the agent should provide in-response citations
@@ -86,19 +77,16 @@ public struct ApiAgent: Codable {
     /// Creation of route date / time
     /// - Example: "2023-01-01T00:00:00Z"
     public var routeCreatedAt: Date? = .none
-    /// Optional `uint64`-formatted value serialized in the `route_created_by` wire field.
     /// - Example: "12345"
     public var routeCreatedBy: String? = .none
     /// Route name
     /// - Example: "example name"
     public var routeName: String? = .none
-    /// Optional `string` value serialized in the `route_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var routeUuid: String? = .none
     /// Agent tag to organize related resources
     /// - Example: ["example string"]
     public var tags: [String]? = .none
-    /// Optional `float`-formatted value serialized in the `temperature` wire field.
     /// - Example: 123
     public var temperature: Double? = .none
     /// Represents an AgentTemplate entity
@@ -106,7 +94,6 @@ public struct ApiAgent: Codable {
     /// The thinking token budget for Anthropic extended thinking (0 = disabled)
     /// - Example: 123
     public var thinkingTokenBudget: Int? = .none
-    /// Optional `float`-formatted value serialized in the `top_p` wire field.
     /// - Example: 123
     public var topP: Double? = .none
     /// Last modified
@@ -127,7 +114,6 @@ public struct ApiAgent: Codable {
     /// VPC Egress IPs
     /// - Example: ["example string"]
     public var vpcEgressIps: [String]? = .none
-    /// Optional `string` value serialized in the `vpc_uuid` wire field.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var vpcUuid: String? = .none
     /// Whether this agent can use the built-in web_fetch tool.
@@ -136,7 +122,6 @@ public struct ApiAgent: Codable {
     /// Whether this agent can use the built-in web_search tool.
     /// - Example: true
     public var webSearchEnabled: Bool? = .none
-    /// Optional object value serialized in the `workspace` wire field.
     public var workspace: ApiWorkspace? = .none
 
     init(sdkDefaults _: Void) {}
@@ -378,27 +363,21 @@ extension ApiAgent {
 }
 
 /// LLM span
-public struct ApiLLMSpan: Codable {
+public struct ApiLLMSpan: Codable, Sendable {
     /// Common optional fields shared by all span types
     public var common: ApiSpanCommon?
-    /// Optional `string` value serialized in the `model` wire field.
     /// - Example: "example string"
     public var model: String?
-    /// Optional `int32`-formatted value serialized in the `num_input_tokens` wire field.
     /// - Example: 123
     public var numInputTokens: Int?
-    /// Optional `int32`-formatted value serialized in the `num_output_tokens` wire field.
     /// - Example: 123
     public var numOutputTokens: Int?
-    /// Optional `float`-formatted value serialized in the `temperature` wire field.
     /// - Example: 123
     public var temperature: Double?
-    /// Optional `int64`-formatted value serialized in the `time_to_first_token_ns` wire field.
     /// - Example: "12345"
     public var timeToFirstTokenNs: String?
     /// Tool definitions passed to the model
     public var tools: [[String: JSONValue]]?
-    /// Optional `int32`-formatted value serialized in the `total_tokens` wire field.
     /// - Example: 123
     public var totalTokens: Int?
 
@@ -449,7 +428,7 @@ extension ApiLLMSpan {
 }
 
 /// Metadata for scheduled indexing entries
-public struct ApiScheduledIndexingInfo: Codable {
+public struct ApiScheduledIndexingInfo: Codable, Sendable {
     /// Created at timestamp
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -565,7 +544,7 @@ extension ApiScheduledIndexingInfo {
 }
 
 /// A single file’s metadata in the request.
-public struct ApiPresignedUrlFile: Codable {
+public struct ApiPresignedUrlFile: Codable, Sendable {
     /// Local filename
     /// - Example: "example name"
     public var fileName: String?

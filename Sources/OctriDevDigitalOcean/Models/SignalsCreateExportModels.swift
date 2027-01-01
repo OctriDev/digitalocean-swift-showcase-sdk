@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Signals domain models
-
 /// Request body to create a new signals data export.
-public struct CreateExportRequest: Codable {
+public struct CreateExportRequest: Codable, Sendable {
     /// The scope of the export. `agent` exports Signals conversations for one Harness Runtime environment and
     /// requires `agent_id`. `inference` exports Serverless Inference Signals conversations for the whole team
     /// (team-wide; omit `agent_id`). Defaults to `agent` when `agent_id` is provided and to `inference` when it is

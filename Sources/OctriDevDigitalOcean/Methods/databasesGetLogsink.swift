@@ -54,7 +54,6 @@ extension DatabasesMethods {
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
     ///   - logsinkId: A unique identifier for a logsink of a database cluster
-    ///   - config2: Required API value serialized in the `config` wire field.
     public static func databasesUpdateLogsink(
         config: ClientConfig,
         databaseClusterUuid: String,

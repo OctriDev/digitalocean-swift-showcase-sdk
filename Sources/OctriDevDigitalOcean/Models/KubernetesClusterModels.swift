@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesCluster domain models
-
-/// Typed representation of the `Cluster` API schema.
-public struct Cluster: Codable {
+public struct Cluster: Codable, Sendable {
     /// A human-readable name for a Kubernetes cluster.
     /// - Example: "prod-cluster-01"
     public var name: String
@@ -311,8 +308,7 @@ extension Cluster {
     }
 }
 
-/// Typed representation of the `ClusterRegistries` API schema.
-public struct ClusterRegistries: Codable {
+public struct ClusterRegistries: Codable, Sendable {
     /// An array containing the UUIDs of Kubernetes clusters.
     /// - Example: ["bd5f5959-5e1e-4205-a714-a914373942af","50c2f44c-011d-493e-aee5-361a4a0d1844"]
     public var clusterUuids: [String]?
@@ -340,7 +336,7 @@ extension ClusterRegistries {
 }
 
 /// An object specifying custom cluster autoscaler configuration.
-public struct ClusterAutoscalerConfiguration: Codable {
+public struct ClusterAutoscalerConfiguration: Codable, Sendable {
     /// Used to customize when cluster autoscaler scales down non-empty nodes by setting the node utilization
     /// threshold.
     /// - Example: 0.65
@@ -384,7 +380,7 @@ extension ClusterAutoscalerConfiguration {
 
 /// An object containing a `state` attribute whose value is set to a string indicating the current status of the
 /// cluster.
-public struct ClusterReadStatus: Codable {
+public struct ClusterReadStatus: Codable, Sendable {
     /// A string indicating the current status of the cluster.
     /// - Example: "provisioning"
     public var state: ClusterReadStatusState?
@@ -411,8 +407,7 @@ extension ClusterReadStatus {
     }
 }
 
-/// Typed representation of the `ClusterRegistry` API schema.
-public struct ClusterRegistry: Codable {
+public struct ClusterRegistry: Codable, Sendable {
     /// An array containing the UUIDs of Kubernetes clusters.
     /// - Example: ["bd5f5959-5e1e-4205-a714-a914373942af","50c2f44c-011d-493e-aee5-361a4a0d1844"]
     public var clusterUuids: [String]?
@@ -433,7 +428,6 @@ extension ClusterRegistry {
     }
 }
 
-/// Required enumerated value serialized in the `expanders[]` wire field.
 public struct ClusterAutoscalerConfigurationExpandersItem: SdkOpenEnum {
     public let rawValue: String
 

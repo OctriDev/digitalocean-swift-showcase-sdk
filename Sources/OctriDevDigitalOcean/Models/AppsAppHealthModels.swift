@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AppsAppHealth domain models
-
-/// Typed representation of the `AppHealthResponse` API schema.
-public struct AppHealthResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `app_health` wire field.
+public struct AppHealthResponse: Codable, Sendable, SdkResource {
     public var appHealth: AppHealth?
     public var sdkResource = SdkResourceContext()
 
@@ -27,11 +23,8 @@ extension AppHealthResponse {
     }
 }
 
-/// Typed representation of the `AppHealth` API schema.
-public struct AppHealth: Codable {
-    /// Optional array value serialized in the `components` wire field.
+public struct AppHealth: Codable, Sendable {
     public var components: [AppComponentHealth]?
-    /// Optional array value serialized in the `functions_components` wire field.
     public var functionsComponents: [AppFunctionsComponentHealth]?
 
     enum CodingKeys: String, CodingKey {
@@ -53,8 +46,7 @@ extension AppHealth {
     }
 }
 
-/// Typed representation of the `AppHealthCheckSpec` API schema.
-public struct AppHealthCheckSpec: Codable {
+public struct AppHealthCheckSpec: Codable, Sendable {
     /// The number of failed health checks before considered unhealthy.
     /// - Example: 18
     public var failureThreshold: Int?

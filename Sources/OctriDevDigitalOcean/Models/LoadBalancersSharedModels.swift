@@ -3,10 +3,8 @@
 
 import Foundation
 
-// LoadBalancers domain models
-
 /// An object specifying sticky sessions settings for the load balancer.
-public struct StickySessions: Codable {
+public struct StickySessions: Codable, Sendable {
     /// An attribute indicating how and if requests from a client will be persistently served by the same backend
     /// Droplet. The possible values are `cookies` or `none`.
     /// - Example: "cookies"
@@ -42,8 +40,7 @@ extension StickySessions {
     }
 }
 
-/// Typed representation of the `LoadBalancerDropletIds` API schema.
-public struct LoadBalancerDropletIds: Codable {
+public struct LoadBalancerDropletIds: Codable, Sendable {
     /// An array containing the IDs of the Droplets assigned to the load balancer.
     /// - Example: [3164444,3164445]
     public var dropletIds: [Int]?
@@ -65,7 +62,7 @@ extension LoadBalancerDropletIds {
 }
 
 /// An object specifying CDN configurations for a Global load balancer.
-public struct GlbSettingsCdn: Codable {
+public struct GlbSettingsCdn: Codable, Sendable {
     /// A boolean flag to enable CDN caching.
     /// - Example: true
     public var isEnabled: Bool?
@@ -86,8 +83,7 @@ extension GlbSettingsCdn {
     }
 }
 
-/// Typed representation of the `LoadBalancerBase` API schema.
-public struct LoadBalancerBase: Codable {
+public struct LoadBalancerBase: Codable, Sendable {
     /// An array of objects specifying the forwarding rules for a load balancer.
     public var forwardingRules: [ForwardingRule]
     /// A unique ID that can be used to identify and reference a load balancer.
@@ -347,7 +343,7 @@ extension LoadBalancerBase {
 }
 
 /// An object specifying a forwarding rule for a load balancer.
-public struct ForwardingRule: Codable {
+public struct ForwardingRule: Codable, Sendable {
     /// The protocol used for traffic to the load balancer. The possible values are: `http`, `https`, `http2`,
     /// `http3`, `tcp`, or `udp`. If you set the `entry_protocol` to `udp`, the `target_protocol` must be set to
     /// `udp`. When using UDP, the load balancer requires that you set up a health check with a port that uses TCP,

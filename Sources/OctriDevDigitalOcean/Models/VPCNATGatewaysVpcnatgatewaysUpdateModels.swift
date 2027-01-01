@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VPCNATGateways domain models
-
-/// Typed representation of the `VpcNatGatewayUpdate` API schema.
-public struct VpcNatGatewayUpdate: Codable {
+public struct VpcNatGatewayUpdate: Codable, Sendable {
     /// The human-readable name of the VPC NAT gateway.
     /// - Example: "my-vpc-nat-gateway"
     public var name: String
@@ -63,9 +60,7 @@ extension VpcNatGatewayUpdate {
     }
 }
 
-/// Typed representation of the `VpcNatGatewayUpdateResponse` API schema.
-public struct VpcNatGatewayUpdateResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc_nat_gateway` wire field.
+public struct VpcNatGatewayUpdateResponse: Codable, Sendable, SdkResource {
     public var vpcNatGateway: VpcNatGatewayUpdate?
     public var sdkResource = SdkResourceContext()
 
@@ -85,8 +80,7 @@ extension VpcNatGatewayUpdateResponse {
     }
 }
 
-/// Required object value serialized in the `vpcs[]` wire field.
-public struct VpcNatGatewayUpdateVpcsItem: Codable {
+public struct VpcNatGatewayUpdateVpcsItem: Codable, Sendable {
     /// The unique identifier of the VPC to which the NAT gateway is attached.
     /// - Example: "0d3db13e-a604-4944-9827-7ec2642d32ac"
     public var vpcUuid: String?

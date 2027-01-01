@@ -3,20 +3,13 @@
 
 import Foundation
 
-// HarnessRuntimeAgent domain models
-
-/// Required object value serialized in the `secrets[]` wire field.
-public struct AgentManifestSpecSecretsItem: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct AgentManifestSpecSecretsItem: Codable, Sendable {
     /// - Example: "example"
     public var name: String
-    /// Required enumerated value serialized in the `source` wire field.
     /// - Example: "oauth"
     public var source: AgentManifestSpecSecretsItemSource
-    /// Optional `string` value serialized in the `provider` wire field.
     /// - Example: "openai"
     public var provider: String?
-    /// Optional `string` value serialized in the `ref` wire field.
     /// - Example: "do.actions"
     public var ref: String?
     /// Write-only tenantSecret plaintext; never persisted or returned.
@@ -66,11 +59,9 @@ extension AgentManifestSpecSecretsItem {
 }
 
 /// BYO container; requires adapter: custom. image is required and should be digest-pinned.
-public struct AgentManifestSpecRuntimeCustom: Codable {
-    /// Required `string` value serialized in the `image` wire field.
+public struct AgentManifestSpecRuntimeCustom: Codable, Sendable {
     /// - Example: "example.registry/image@sha256:abc"
     public var image: String
-    /// Optional array value serialized in the `entrypoint` wire field.
     /// - Example: ["example"]
     public var entrypoint: [String]?
 
@@ -94,14 +85,11 @@ extension AgentManifestSpecRuntimeCustom {
 }
 
 /// Accepted, not yet enforced (returns a warning). Model routing (Plano); catalog-validated when enforcement lands.
-public struct AgentManifestSpecModel: Codable {
-    /// Optional `string` value serialized in the `default` wire field.
+public struct AgentManifestSpecModel: Codable, Sendable {
     /// - Example: "example"
     public var `default`: String?
-    /// Optional `string` value serialized in the `routing` wire field.
     /// - Example: "example"
     public var routing: String?
-    /// Optional `string` value serialized in the `profile` wire field.
     /// - Example: "example"
     public var profile: String?
 
@@ -132,8 +120,7 @@ extension AgentManifestSpecModel {
 /// unrestricted). Flat authors prefer egress: unrestricted (scalar), a bare host list, or an object with
 /// allow_hosts / allow_ips / vpc_uuid / subnet_uuid. Platform host defaults are unioned only when allow names
 /// something; allowIps does not trigger that union…
-public struct AgentManifestSpecSandboxEgress: Codable {
-    /// Optional array value serialized in the `allow` wire field.
+public struct AgentManifestSpecSandboxEgress: Codable, Sendable {
     public var allow: [AgentManifestSpecSandboxEgressAllowItem]?
     /// Exact IPv4/IPv6 literals (not CIDRs).
     /// - Example: ["example"]
@@ -188,7 +175,7 @@ extension AgentManifestSpecSandboxEgress {
 /// duration strings; authoritative published schema contracts/agent.flat.schema.json, field reference
 /// docs/agent-manifest.md) and the legacy v1alpha1 envelope documented by the properties below (DEPRECATED; schema
 /// contracts/agent.v1alpha1.schema.json; parses…
-public struct AgentManifest: Codable {
+public struct AgentManifest: Codable, Sendable {
     /// Legacy envelope only - must be "agents.digitalocean.com/v1alpha1", and its presence is what routes the
     /// document to the deprecated legacy parser. Flat-format manifests carry no version key (the endpoint owns the
     /// contract); required, with kind and spec, when authoring the legacy format.
@@ -197,9 +184,7 @@ public struct AgentManifest: Codable {
     /// Must be "Agent".
     /// - Example: "Agent"
     public var kind: AgentManifestKind?
-    /// Optional object value serialized in the `metadata` wire field.
     public var metadata: AgentManifestMetadata?
-    /// Optional object value serialized in the `spec` wire field.
     public var spec: AgentManifestSpec?
 
     enum CodingKeys: String, CodingKey {
@@ -232,8 +217,7 @@ extension AgentManifest {
     }
 }
 
-/// Optional object value serialized in the `spec` wire field.
-public struct AgentManifestSpec: Codable {
+public struct AgentManifestSpec: Codable, Sendable {
     /// Canonical adapter ids: claude-code | opencode | codex | cursor | hermes | codex-agentapi | custom.
     /// codex-agentapi is the OpenAI sandbox-provider runtime (DO runs codex exec-server; the agent loop lives at
     /// OpenAI) and pairs with the opaque spec.runtime.config block. codex-cli and cursor-cli are deprecated aliases
@@ -251,7 +235,6 @@ public struct AgentManifestSpec: Codable {
     public var mode: AgentManifestSpecMode?
     /// Repositories the session works against.
     public var workspace: AgentManifestSpecWorkspace?
-    /// Optional object value serialized in the `sandbox` wire field.
     public var sandbox: AgentManifestSpecSandbox?
     /// Accepted, not yet enforced (returns a warning). Model routing (Plano); catalog-validated when enforcement
     /// lands.
@@ -276,7 +259,6 @@ public struct AgentManifestSpec: Codable {
     /// carries no value, and is accepted but not yet enforced. ref is legacy and ignored. env false keeps the
     /// resolved value out of the guest environment (mount-only slots).
     public var secrets: [AgentManifestSpecSecretsItem]?
-    /// Optional object value serialized in the `defaults` wire field.
     public var defaults: AgentManifestSpecDefaults?
     /// Present only when spec.mode is "served" (autoscaled fleet).
     public var serving: AgentManifestSpecServing?
@@ -354,17 +336,13 @@ extension AgentManifestSpec {
 }
 
 /// Present only when spec.mode is "served" (autoscaled fleet).
-public struct AgentManifestSpecServing: Codable {
-    /// Optional `integer` value serialized in the `minReplicas` wire field.
+public struct AgentManifestSpecServing: Codable, Sendable {
     /// - Example: 1
     public var minReplicas: Int?
-    /// Optional `integer` value serialized in the `maxReplicas` wire field.
     /// - Example: 1
     public var maxReplicas: Int?
-    /// Optional `integer` value serialized in the `targetConcurrency` wire field.
     /// - Example: 1
     public var targetConcurrency: Int?
-    /// Optional object value serialized in the `scaleToZero` wire field.
     public var scaleToZero: AgentManifestSpecServingScaleToZero?
 
     enum CodingKeys: String, CodingKey {
@@ -400,7 +378,7 @@ extension AgentManifestSpecServing {
 /// Brokered credential for an INLINE server (invalid on the catalog form). secretRef names a declared tenantSecret
 /// slot in spec.secrets, validated at create; the slot is resolved server-side and sent as an HTTP header.
 /// Plaintext credentials are never accepted.
-public struct AgentManifestSpecToolsMcpServersItemAuth: Codable {
+public struct AgentManifestSpecToolsMcpServersItemAuth: Codable, Sendable {
     /// Tenant-vault secret name.
     /// - Example: "my-secret"
     public var secretRef: String
@@ -428,10 +406,8 @@ extension AgentManifestSpecToolsMcpServersItemAuth {
 }
 
 /// Accepted, not yet enforced (returns a warning). Exactly one of mcpServers or bundle.
-public struct AgentManifestSpecTools: Codable {
-    /// Optional array value serialized in the `mcpServers` wire field.
+public struct AgentManifestSpecTools: Codable, Sendable {
     public var mcpServers: [AgentManifestSpecToolsMcpServersItem]?
-    /// Optional `string` value serialized in the `bundle` wire field.
     /// - Example: "default"
     public var bundle: String?
 
@@ -459,7 +435,7 @@ extension AgentManifestSpecTools {
 /// server). Mixing forms is a 400. tools entries are individual tool names or toolbelt:<name>[@<int>] group
 /// references (catalog refs only) - selection only, disposition stays in spec.permissions. Inline hosts are not
 /// auto-allowed for egress - list them under…
-public struct AgentManifestSpecToolsMcpServersItem: Codable {
+public struct AgentManifestSpecToolsMcpServersItem: Codable, Sendable {
     /// DO-owned catalog reference (catalog form); do.* only, e.g. do.actions. Mutually exclusive with
     /// name/url/auth.
     /// - Example: "do.actions"
@@ -539,7 +515,6 @@ extension AgentManifestSpecToolsMcpServersItem {
     }
 }
 
-/// Optional enumerated value serialized in the `onBreach` wire field.
 public struct AgentManifestSpecDefaultsBudgetOnBreach: SdkOpenEnum {
     public let rawValue: String
 
@@ -550,7 +525,6 @@ public struct AgentManifestSpecDefaultsBudgetOnBreach: SdkOpenEnum {
     public static let fail: Self = "fail"
 }
 
-/// Optional enumerated value serialized in the `source` wire field.
 public struct AgentConfigCredentialSlotSource: SdkOpenEnum {
     public let rawValue: String
 
@@ -569,7 +543,6 @@ public struct AgentManifestKind: SdkOpenEnum {
     public static let agent: Self = "Agent"
 }
 
-/// Optional enumerated value serialized in the `scope` wire field.
 public struct AgentManifestSpecMemoryScope: SdkOpenEnum {
     public let rawValue: String
 
@@ -581,7 +554,6 @@ public struct AgentManifestSpecMemoryScope: SdkOpenEnum {
     public static let session: Self = "session"
 }
 
-/// Required enumerated value serialized in the `source` wire field.
 public struct AgentManifestSpecSecretsItemSource: SdkOpenEnum {
     public let rawValue: String
 
@@ -600,4 +572,27 @@ public struct AgentManifestApiVersion: SdkOpenEnum {
     public init(rawValue: String) { self.rawValue = rawValue }
 
     public static let agentsDigitaloceanComV1alpha1: Self = "agents.digitalocean.com/v1alpha1"
+}
+
+/// AgentKind identifies what runs inside the session sandbox. CreateSession accepts CLAUDE_CODE, OPENCODE,
+/// CODEX_CLI, CURSOR_CLI, OPENAI_CODEX, LANGGRAPH, and CREWAI (the supported set is overridable via
+/// HARNESS_SUPPORTED_AGENT_KINDS); other values are rejected with 400. AGENT_KIND_OPENAI_CODEX is the OpenAI
+/// sandbox-provider kind (DO runs codex exec-server; the agent loop lives at OpenAI). AGENT_KIND_LANGGRAPH is
+/// the LangGraph framework adapter. AGENT_KIND_CREWAI is the CrewAI…
+public struct AgentKind: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let agentKindUnspecified: Self = "AGENT_KIND_UNSPECIFIED"
+    public static let agentKindClaudeCode: Self = "AGENT_KIND_CLAUDE_CODE"
+    public static let agentKindOpencode: Self = "AGENT_KIND_OPENCODE"
+    public static let agentKindCodexCli: Self = "AGENT_KIND_CODEX_CLI"
+    public static let agentKindCursorCli: Self = "AGENT_KIND_CURSOR_CLI"
+    public static let agentKindNone: Self = "AGENT_KIND_NONE"
+    public static let agentKindCustom: Self = "AGENT_KIND_CUSTOM"
+    public static let agentKindHermes: Self = "AGENT_KIND_HERMES"
+    public static let agentKindOpenaiCodex: Self = "AGENT_KIND_OPENAI_CODEX"
+    public static let agentKindLanggraph: Self = "AGENT_KIND_LANGGRAPH"
+    public static let agentKindCrewai: Self = "AGENT_KIND_CREWAI"
 }

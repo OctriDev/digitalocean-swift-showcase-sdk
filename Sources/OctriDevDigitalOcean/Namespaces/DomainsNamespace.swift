@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DomainsNamespace {
+public final class DomainsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To retrieve a list of all of the domains in your account, send a GET request to `/v2/domains`.
+    /// To retrieve a list of all of the domains in your account, send a GET request to `/v2/domains`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -27,9 +27,9 @@ public class DomainsNamespace {
         )
     }
 
-/// To create a new domain, send a POST request to `/v2/domains`. Set the "name" attribute to the domain name you are
-/// adding. Optionally, you may set the "ip_address" attribute, and an A record will be automatically created pointing
-/// to the apex domain.
+    /// To create a new domain, send a POST request to `/v2/domains`. Set the "name" attribute to the domain name you
+    /// are adding. Optionally, you may set the "ip_address" attribute, and an A record will be automatically created
+    /// pointing to the apex domain.
     public func create(
         name: String? = nil,
         ipAddress: String? = nil,
@@ -43,7 +43,7 @@ public class DomainsNamespace {
         )
     }
 
-/// To get details about a specific domain, send a GET request to `/v2/domains/$DOMAIN_NAME`.
+    /// To get details about a specific domain, send a GET request to `/v2/domains/$DOMAIN_NAME`.
     public func get(domainName: String, requestOptions: RequestOptions? = nil) async throws -> ExistingDomain {
         return try await DomainsMethods.domainsGet(
             config: config,
@@ -52,7 +52,7 @@ public class DomainsNamespace {
         )
     }
 
-/// To delete a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME`.
+    /// To delete a domain, send a DELETE request to `/v2/domains/$DOMAIN_NAME`.
     @discardableResult
     public func delete(domainName: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await DomainsMethods.domainsDelete(

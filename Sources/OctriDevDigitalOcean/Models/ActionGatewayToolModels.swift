@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayTool domain models
-
 /// Per-minute call limits by category.
-public struct ToolQuotas: Codable {
+public struct ToolQuotas: Codable, Sendable {
     /// Calls per minute to the `exa_web_search` tool.
     /// - Example: "30"
     public var webSearchRequestsPerMinute: String?
@@ -52,7 +50,7 @@ extension ToolQuotas {
 }
 
 /// Names the provider account the tool acts through and the scopes it requests.
-public struct ToolDefinitionAuth: Codable {
+public struct ToolDefinitionAuth: Codable, Sendable {
     /// Lists how the tool authenticates: oauth (a user connection), `user_token` (a key your team supplies),
     /// `shared_key` (a key DigitalOcean supplies), or none.
     /// - Example: ["shared_key"]
@@ -87,7 +85,7 @@ extension ToolDefinitionAuth {
 }
 
 /// Summarizes a released tool.
-public struct Tool: Codable {
+public struct Tool: Codable, Sendable {
     /// Tool name, without the provider prefix.
     /// - Example: "web_search"
     public var name: String?
@@ -116,9 +114,7 @@ public struct Tool: Codable {
     public var inputSchema: [String: JSONValue]?
     /// JSON Schema of the tool's result, when declared.
     /// - Example:
-    /// {"type":"object","properties":{"query":{"type":"string"},"provider":{"type":"string"},"results":{"type":"arr
-    /// ay","items":{"type":"object","properties":{"title":{"type":"string"},"url":{"type":"string"},"text":{"type":
-    /// "string"},"publishedDate":{"type":"string"}}}}}}
+    /// {"type":"object","properties":{"query":{"type":"string"},"provider":{"type":"string"},"results":{"type":"array","items":{"type":"object","properties":{"title":{"type":"string"},"url":{"type":"string"},"text":{"type":"string"},"publishedDate":{"type":"string"}}}}}}
     public var outputSchema: [String: JSONValue]?
     /// Advisory behavior hints for the tool.
     public var annotations: ToolAnnotations?
@@ -189,7 +185,7 @@ extension Tool {
 
 /// Summarizes one matching tool. Input and output schemas are omitted; the tool catalog (`GET
 /// /v2/action-gateway/tools`) carries them.
-public struct ToolSearchResult: Codable {
+public struct ToolSearchResult: Codable, Sendable {
     /// The provider-qualified, stable tool identifier (`<provider>_<name>`). Treat it as opaque and pass it back
     /// verbatim.
     /// - Example: "exa_web_search"
@@ -257,7 +253,7 @@ extension ToolSearchResult {
 }
 
 /// Health of one tool.
-public struct ToolHealth: Codable {
+public struct ToolHealth: Codable, Sendable {
     /// Catalog tool slug.
     /// - Example: "exa_web_search"
     public var toolSlug: String?
@@ -290,7 +286,7 @@ extension ToolHealth {
 }
 
 /// Describes a tool you can call.
-public struct ToolDefinition: Codable {
+public struct ToolDefinition: Codable, Sendable {
     /// The opaque identity of this released tool version.
     /// - Example: "tul_exa_web_search"
     public var toolId: String?

@@ -8,10 +8,11 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Rollback an app to a previous deployment. A new deployment will be created to perform the rollback. The app will be
-/// pinned to the rollback deployment preventing any new deployments from being created, either manually or through Auto
-/// Deploy on Push webhooks. To resume deployments, the rollback must be either committed or reverted. It is recommended
-/// to use the Validate App Rollback endpoint to double check if the rollback is valid and if there are any warnings.
+    /// Rollback an app to a previous deployment. A new deployment will be created to perform the rollback. The app will
+    /// be pinned to the rollback deployment preventing any new deployments from being created, either manually or
+    /// through Auto Deploy on Push webhooks. To resume deployments, the rollback must be either committed or reverted.
+    /// It is recommended to use the Validate App Rollback endpoint to double check if the rollback is valid and if
+    /// there are any warnings.
     public func createRollback(
         appId: String,
         deploymentId: String? = nil,
@@ -27,9 +28,10 @@ extension AppsNamespace {
         )
     }
 
-/// Check whether an app can be rolled back to a specific deployment. This endpoint can also be used to check if there
-/// are any warnings or validation conditions that will cause the rollback to proceed under unideal circumstances. For
-/// example, if a component must be rebuilt as part of the rollback causing it to take longer than usual.
+    /// Check whether an app can be rolled back to a specific deployment. This endpoint can also be used to check if
+    /// there are any warnings or validation conditions that will cause the rollback to proceed under unideal
+    /// circumstances. For example, if a component must be rebuilt as part of the rollback causing it to take longer
+    /// than usual.
     public func validateRollback(
         appId: String,
         deploymentId: String? = nil,
@@ -45,14 +47,15 @@ extension AppsNamespace {
         )
     }
 
-/// Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new deployments.
+    /// Commit an app rollback. This action permanently applies the rollback and unpins the app to resume new
+    /// deployments.
     @discardableResult
     public func commitRollback(appId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await AppsMethods.appsCommitRollback(config: config, appId: appId, requestOptions: requestOptions)
     }
 
-/// Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest app
-/// spec prior to the rollback and unpins the app to resume new deployments.
+    /// Revert an app rollback. This action reverts the active rollback by creating a new deployment from the latest app
+    /// spec prior to the rollback and unpins the app to resume new deployments.
     public func revertRollback(
         appId: String,
         requestOptions: RequestOptions? = nil

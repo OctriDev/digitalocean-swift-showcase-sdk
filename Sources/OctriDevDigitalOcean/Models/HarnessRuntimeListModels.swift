@@ -3,11 +3,7 @@
 
 import Foundation
 
-// HarnessRuntimeList domain models
-
-/// Typed representation of the `ListWebhookProvidersResponse` API schema.
-public struct ListWebhookProvidersResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `providers` wire field.
+public struct ListWebhookProvidersResponse: Codable, Sendable, SdkResource {
     public var providers: [WebhookProvider]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,11 +23,8 @@ extension ListWebhookProvidersResponse {
     }
 }
 
-/// Typed representation of the `ListAgentConfigsResponse` API schema.
-public struct ListAgentConfigsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `configs` wire field.
+public struct ListAgentConfigsResponse: Codable, Sendable, SdkResource {
     public var configs: [AgentConfigSummary]?
-    /// Optional `string` value serialized in the `next_page_token` wire field.
     public var nextPageToken: String?
     public var sdkResource = SdkResourceContext()
 
@@ -54,9 +47,7 @@ extension ListAgentConfigsResponse {
     }
 }
 
-/// Typed representation of the `ListTriggersResponse` API schema.
-public struct ListTriggersResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `triggers` wire field.
+public struct ListTriggersResponse: Codable, Sendable, SdkResource {
     public var triggers: [Trigger]?
     /// Opaque cursor for the next page. Empty when there are no further pages.
     public var nextPageToken: String?
@@ -81,8 +72,7 @@ extension ListTriggersResponse {
     }
 }
 
-/// Typed representation of the `ListCheckpointsResponse` API schema.
-public struct ListCheckpointsResponse: Codable, SdkResource {
+public struct ListCheckpointsResponse: Codable, Sendable, SdkResource {
     /// Newest first.
     public var checkpoints: [Checkpoint]?
     /// Opaque cursor for the next page. Empty when there are no further pages.
@@ -108,9 +98,7 @@ extension ListCheckpointsResponse {
     }
 }
 
-/// Typed representation of the `ListTriggerExecutionsResponse` API schema.
-public struct ListTriggerExecutionsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `executions` wire field.
+public struct ListTriggerExecutionsResponse: Codable, Sendable, SdkResource {
     public var executions: [TriggerExecution]?
     /// Opaque cursor for the next page. Empty when there are no further pages.
     public var nextPageToken: String?
@@ -135,9 +123,7 @@ extension ListTriggerExecutionsResponse {
     }
 }
 
-/// Typed representation of the `ListReusableSessionsResponse` API schema.
-public struct ListReusableSessionsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `sessions` wire field.
+public struct ListReusableSessionsResponse: Codable, Sendable, SdkResource {
     public var sessions: [ReusableSession]?
     /// Opaque cursor for the next page. Empty when there are no further pages.
     public var nextPageToken: String?
@@ -162,11 +148,8 @@ extension ListReusableSessionsResponse {
     }
 }
 
-/// Typed representation of the `ListTemplatesResponse` API schema.
-public struct ListTemplatesResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `templates` wire field.
+public struct ListTemplatesResponse: Codable, Sendable, SdkResource {
     public var templates: [SandboxTemplate]?
-    /// Optional `string` value serialized in the `next_page_token` wire field.
     public var nextPageToken: String?
     public var sdkResource = SdkResourceContext()
 
@@ -189,11 +172,8 @@ extension ListTemplatesResponse {
     }
 }
 
-/// Typed representation of the `ListTemplateBuildsResponse` API schema.
-public struct ListTemplateBuildsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `builds` wire field.
+public struct ListTemplateBuildsResponse: Codable, Sendable, SdkResource {
     public var builds: [SandboxTemplateBuild]?
-    /// Optional `string` value serialized in the `next_page_token` wire field.
     public var nextPageToken: String?
     public var sdkResource = SdkResourceContext()
 

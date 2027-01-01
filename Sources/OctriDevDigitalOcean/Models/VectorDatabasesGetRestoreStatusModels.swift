@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbGetRestoreStatusResponse` API schema.
-public struct VectordbGetRestoreStatusResponse: Codable, SdkResource {
+public struct VectordbGetRestoreStatusResponse: Codable, Sendable, SdkResource {
     /// The backup ID being restored.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var backupId: String?

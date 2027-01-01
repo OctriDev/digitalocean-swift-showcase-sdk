@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedVpc domain models
-
-/// Typed representation of the `VpcPeeringBase` API schema.
-public struct VpcPeeringBase: Codable {
+public struct VpcPeeringBase: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the VPC peering.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -51,8 +48,7 @@ extension VpcPeeringBase {
     }
 }
 
-/// Typed representation of the `VpcPeering` API schema.
-public struct VpcPeering: Codable {
+public struct VpcPeering: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the VPC peering.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -128,8 +124,7 @@ extension VpcPeering {
     }
 }
 
-/// Typed representation of the `VpcPeeringUpdatable` API schema.
-public struct VpcPeeringUpdatable: Codable {
+public struct VpcPeeringUpdatable: Codable, Sendable {
     /// The name of the VPC peering. Must be unique within the team and may only contain alphanumeric characters and
     /// dashes.
     /// - Example: "nyc1-blr1-peering"
@@ -157,8 +152,7 @@ extension VpcPeeringUpdatable {
     }
 }
 
-/// Typed representation of the `VpcPeeringCreate` API schema.
-public struct VpcPeeringCreate: Codable {
+public struct VpcPeeringCreate: Codable, Sendable {
     /// An array of the two peered VPCs IDs.
     /// - Example: ["c140286f-e6ce-4131-8b7b-df4590ce8d6a","994a2735-dc84-11e8-80bc-3cfdfea9fba1"]
     public var vpcIds: [String]?
@@ -185,8 +179,7 @@ extension VpcPeeringCreate {
     }
 }
 
-/// Typed representation of the `VpcMember` API schema.
-public struct VpcMember: Codable {
+public struct VpcMember: Codable, Sendable {
     /// The name of the resource.
     /// - Example: "nyc1-load-balancer-01"
     public var name: String?

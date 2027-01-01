@@ -3,10 +3,7 @@
 
 import Foundation
 
-// HarnessRuntimeWebhook domain models
-
-/// Typed representation of the `WebhookAcceptedResponse` API schema.
-public struct WebhookAcceptedResponse: Codable, SdkResource {
+public struct WebhookAcceptedResponse: Codable, Sendable, SdkResource {
     /// The queued (or deduped-existing) execution. Absent when the trigger is paused (202 with empty body).
     /// - Example: "7c1f9e2a-3b4c-5d6e-7f80-91a2b3c4d5e6"
     public var executionId: String?
@@ -30,7 +27,7 @@ extension WebhookAcceptedResponse {
 
 /// Present iff kind=webhook. The secret is never in this object (see create_trigger_response /
 /// rotate_secret_response).
-public struct WebhookConfig: Codable {
+public struct WebhookConfig: Codable, Sendable {
     /// Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
     /// - Example: "github"
     public var provider: WebhookProviderKey?
@@ -57,24 +54,19 @@ extension WebhookConfig {
     }
 }
 
-/// Typed representation of the `WebhookProvider` API schema.
-public struct WebhookProvider: Codable {
+public struct WebhookProvider: Codable, Sendable {
     /// Signature-verification scheme applied to a delivery. Omitted on create defaults to custom.
     /// - Example: "github"
     public var key: WebhookProviderKey?
-    /// Optional `string` value serialized in the `display_name` wire field.
     /// - Example: "GitHub"
     public var displayName: String?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "Verify deliveries with an HMAC-SHA256 signature over the raw body."
     public var description: String?
-    /// Optional `string` value serialized in the `docs_url` wire field.
     /// - Example: "https://docs.github.com/webhooks"
     public var docsUrl: String?
     /// Per-provider instruction for where the generated secret goes in the external system.
     /// - Example: "Paste into the webhook's Secret field."
     public var pasteHint: String?
-    /// Optional object value serialized in the `signature` wire field.
     public var signature: WebhookProviderSignature?
 
     enum CodingKeys: String, CodingKey {
@@ -115,8 +107,7 @@ extension WebhookProvider {
     }
 }
 
-/// Typed representation of the `WebhookProviderSignature` API schema.
-public struct WebhookProviderSignature: Codable {
+public struct WebhookProviderSignature: Codable, Sendable {
     /// HTTP header the external system sends the signature/token in.
     /// - Example: "X-Hub-Signature-256"
     public var header: String?

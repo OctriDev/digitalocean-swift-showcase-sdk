@@ -7,22 +7,84 @@ import Foundation
     import FoundationNetworking
 #endif
 
+/// The first set of schemes the operation accepts that is fully configured, or
+/// else every configured one.
+internal func schemesToSend(_ auth: ClientAuthConfig, operationId: String) -> Set<String> {
+    var configured: Set<String> = []
+    if auth.bearerAuth != nil { configured.insert("bearer_auth") }
+    if auth.inferenceBearerAuth != nil { configured.insert("inference_bearer_auth") }
+    return acceptedSchemes(operationId).first { configured.isSuperset(of: $0) } ?? configured
+}
+
+internal func acceptedSchemes(_ operationId: String) -> [Set<String>] {
+    otherCredentials.first { $0.operations.contains(operationId) }?.accepted ?? [["bearer_auth"]]
+}
+
+/// What some operations accept, where it is not what most of them do.
+internal let otherCredentials: [(operations: Set<String>, accepted: [Set<String>])] = [
+    (
+        operations: [
+            "inference_create_chat_completion",
+            "inference_create_chat_completionStream",
+            "inference_create_messages",
+            "inference_create_messagesStream",
+            "inference_create_embedding",
+            "agentInference_create_chat_completion",
+            "agentInference_create_chat_completionStream",
+            "inference_create_image",
+            "inference_create_imageStream",
+            "inference_list_models",
+            "inference_create_systemone",
+            "inference_create_response",
+            "inference_create_responseStream",
+            "inference_create_async_invoke",
+            "inference_create_speech",
+            "inference_create_video",
+            "inference_get_video",
+            "inference_get_video_content",
+            "inference_create_batch_file",
+            "inference_create_batch",
+            "inference_list_batches",
+            "inference_get_batch",
+            "inference_get_batch_results",
+            "inference_cancel_batch",
+        ],
+        accepted: [["inference_bearer_auth"]]
+    ),
+    (
+        operations: [
+            "domains_create_record",
+            "domains_delete_record",
+            "vpcSubnets_create",
+            "vpcSubnets_delete",
+        ],
+        accepted: [["bearer_auth"], ["bearer_auth"]]
+    ),
+    (
+        operations: [
+            "harness_post_trigger_webhook",
+            "inference_upload_batch_file",
+        ],
+        accepted: []
+    ),
+]
+
 struct AuthResolved {
     var headers: [String: String] = [:]
     var query: [(String, String?)] = []
 }
 
-func resolveAuth(_ config: ClientConfig) async throws -> AuthResolved {
-
+func resolveAuth(_ config: ClientConfig, operationId: String) async throws -> AuthResolved {
 
     var headers: [String: String] = [:]
     let query: [(String, String?)] = []
     guard let auth = config.auth else { return AuthResolved(headers: headers, query: query) }
+    let sent = schemesToSend(auth, operationId: operationId)
 
+    if let v = auth.bearerAuth, sent.contains("bearer_auth") { headers["Authorization"] = "Bearer " + v }
 
-    if let v = auth.bearerAuth { headers["Authorization"] = "Bearer " + v }
-
-    if let v = auth.inferenceBearerAuth { headers["Authorization"] = "Bearer " + v }
+    if let v = auth.inferenceBearerAuth,
+        sent.contains("inference_bearer_auth") { headers["Authorization"] = "Bearer " + v }
 
     return AuthResolved(headers: headers, query: query)
 

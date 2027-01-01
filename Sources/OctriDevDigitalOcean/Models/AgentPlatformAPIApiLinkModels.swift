@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiLink domain models
-
 /// Information about a linked knowledge base
-public struct ApiLinkKnowledgeBaseOutput: Codable, SdkResource {
+public struct ApiLinkKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()
@@ -28,7 +26,7 @@ extension ApiLinkKnowledgeBaseOutput {
 }
 
 /// Information about a newly function linked agent
-public struct ApiLinkAgentFunctionOutput: Codable, SdkResource {
+public struct ApiLinkAgentFunctionOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()
@@ -50,11 +48,10 @@ extension ApiLinkAgentFunctionOutput {
 }
 
 /// Information for linking an agent
-public struct ApiLinkAgentInputPublic: Codable {
+public struct ApiLinkAgentInputPublic: Codable, Sendable {
     /// Routed agent id
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var childAgentUuid: String?
-    /// Optional `string` value serialized in the `if_case` wire field.
     /// - Example: "\"use this to get weather information\""
     public var ifCase: String?
     /// A unique identifier for the parent agent.
@@ -95,7 +92,7 @@ extension ApiLinkAgentInputPublic {
 }
 
 /// Information about linking an agent to a guardrail
-public struct ApiLinkAgentGuardrailsInputPublic: Codable {
+public struct ApiLinkAgentGuardrailsInputPublic: Codable, Sendable {
     /// The UUID of the agent.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var agentUuid: String?
@@ -122,7 +119,7 @@ extension ApiLinkAgentGuardrailsInputPublic {
 }
 
 /// Information about a newly linked agent
-public struct ApiLinkAgentOutput: Codable, SdkResource {
+public struct ApiLinkAgentOutput: Codable, Sendable, SdkResource {
     /// Routed agent id
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var childAgentUuid: String?
@@ -151,7 +148,7 @@ extension ApiLinkAgentOutput {
 }
 
 /// Information for a agent function link
-public struct ApiLinkAgentFunctionInputPublic: Codable {
+public struct ApiLinkAgentFunctionInputPublic: Codable, Sendable {
     /// Agent id
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var agentUuid: String?
@@ -215,7 +212,7 @@ extension ApiLinkAgentFunctionInputPublic {
 }
 
 /// Information about an updated agent
-public struct ApiLinkAgentGuardrailOutput: Codable, SdkResource {
+public struct ApiLinkAgentGuardrailOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// InsightsTraces domain models
-
 /// A single span belonging to a trace.
-public struct TracesSpanRecord: Codable {
+public struct TracesSpanRecord: Codable, Sendable {
     /// The trace this span belongs to.
     /// - Example: "7b0b4e56abab38362b24e5498eb9ec64"
     public var traceId: String
@@ -126,7 +124,7 @@ extension TracesSpanRecord {
 }
 
 /// A single trace and all of its spans.
-public struct TracesTraceResponse: Codable, SdkResource {
+public struct TracesTraceResponse: Codable, Sendable, SdkResource {
     /// The trace identifier.
     /// - Example: "7b0b4e56abab38362b24e5498eb9ec64"
     public var traceId: String?

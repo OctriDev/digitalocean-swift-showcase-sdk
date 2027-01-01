@@ -3,9 +3,7 @@
 
 import Foundation
 
-// LoadBalancers domain models
-
-public indirect enum LoadBalancerCreateRequest {
+public indirect enum LoadBalancerCreateRequest: Sendable {
     case loadBalancerCreateRequestAssignDropletsById(LoadBalancerCreateRequestAssignDropletsByID)
     case loadBalancerCreateRequestAssignDropletsByTag(LoadBalancerCreateRequestAssignDropletsByTag)
 }
@@ -14,9 +12,10 @@ extension LoadBalancerCreateRequest: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,15 @@ extension LoadBalancerCreateRequest: Codable {
 }
 
 extension LoadBalancerCreateRequest {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(LoadBalancerCreateRequestAssignDropletsByID.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerCreateRequestAssignDropletsById(value)
-        }
-        if let value = try? container.decode(LoadBalancerCreateRequestAssignDropletsByTag.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerCreateRequestAssignDropletsByTag(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            LoadBalancerCreateRequestAssignDropletsByID.self,
+            as: Self.loadBalancerCreateRequestAssignDropletsById
+        )
+        closest.offer(
+            LoadBalancerCreateRequestAssignDropletsByTag.self,
+            as: Self.loadBalancerCreateRequestAssignDropletsByTag
+        )
     }
 }
 
@@ -66,9 +64,7 @@ extension LoadBalancerCreateRequest {
     }
 }
 
-/// Typed representation of the `LoadBalancerCreateResponse` API schema.
-public struct LoadBalancerCreateResponse: Codable, SdkResource {
-    /// Optional API value serialized in the `load_balancer` wire field.
+public struct LoadBalancerCreateResponse: Codable, Sendable, SdkResource {
     public var loadBalancer: LoadBalancer?
     public var sdkResource = SdkResourceContext()
 
@@ -88,7 +84,7 @@ extension LoadBalancerCreateResponse {
     }
 }
 
-public struct LoadBalancerCreateRequestAssignDropletsByID: Codable {
+public struct LoadBalancerCreateRequestAssignDropletsByID: Codable, Sendable {
     /// An array containing the IDs of the Droplets assigned to the load balancer.
     /// - Example: [3164444,3164445]
     public var dropletIds: [Int]
@@ -372,8 +368,7 @@ extension LoadBalancerCreateRequestAssignDropletsByID {
     }
 }
 
-/// Typed representation of the `LoadBalancerIp` API schema.
-public struct LoadBalancerIp: Codable {
+public struct LoadBalancerIp: Codable, Sendable {
     /// An optional IP address to assign to the load balancer from one of your Bring Your Own IP (BYOIP) prefixes.
     /// The address must be an unassigned BYOIP address on your account in the same region as the load balancer. If
     /// omitted, DigitalOcean assigns a public IP address automatically. This field is only applied when creating

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesOpensearch domain models
-
-/// Typed representation of the `OpensearchConnectionRequest` API schema.
-public struct OpensearchConnectionRequest: Codable {
+public struct OpensearchConnectionRequest: Codable, Sendable {
 
     public init() {
     }

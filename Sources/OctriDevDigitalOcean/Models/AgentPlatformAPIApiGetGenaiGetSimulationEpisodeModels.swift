@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Output for getting a single episode.
-public struct ApiGetSimulationEpisodeOutput: Codable, SdkResource {
+public struct ApiGetSimulationEpisodeOutput: Codable, Sendable, SdkResource {
     /// One independent execution within a simulation run, including its trajectory and verdict.
     public var episode: ApiSimulationEpisode?
     public var sdkResource = SdkResourceContext()

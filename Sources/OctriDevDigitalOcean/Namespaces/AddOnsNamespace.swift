@@ -7,19 +7,19 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AddOnsNamespace {
+public final class AddOnsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To fetch details of all available Add-On Applications, send a GET request to `/v2/add-ons/apps`.
+    /// To fetch details of all available Add-On Applications, send a GET request to `/v2/add-ons/apps`.
     public func getApp(requestOptions: RequestOptions? = nil) async throws -> AddonsGetApp {
         return try await AddOnsMethods.addonsGetApp(config: config, requestOptions: requestOptions)
     }
 
-/// To find out what metadata is required for a specific add-on, send a GET request to
-/// `/v2/add-ons/apps/{app_slug}/metadata`. Metadata varies by application.
+    /// To find out what metadata is required for a specific add-on, send a GET request to
+    /// `/v2/add-ons/apps/{app_slug}/metadata`. Metadata varies by application.
     public func getAppMetadata(
         appSlug: String,
         requestOptions: RequestOptions? = nil
@@ -31,14 +31,14 @@ public class AddOnsNamespace {
         )
     }
 
-/// To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`.
+    /// To fetch all Add-On Resources under your team, send a GET request to `/v2/add-ons/saas`.
     public func list(requestOptions: RequestOptions? = nil) async throws -> AddonsList {
         return try await AddOnsMethods.addonsList(config: config, requestOptions: requestOptions)
     }
 
-/// To create an add-on resource, send a POST request to `/v2/add-ons/saas` with required parameters. Some add-ons
-/// require additional metadata to be provided in the request body. To find out what metadata is required for a specific
-/// add-on, send a GET request to `/v2/add-ons/apps/{app_slug}/metadata`.
+    /// To create an add-on resource, send a POST request to `/v2/add-ons/saas` with required parameters. Some add-ons
+    /// require additional metadata to be provided in the request body. To find out what metadata is required for a
+    /// specific add-on, send a GET request to `/v2/add-ons/apps/{app_slug}/metadata`.
     public func create(
         appSlug: String,
         planSlug: String,
@@ -60,8 +60,8 @@ public class AddOnsNamespace {
         )
     }
 
-/// To fetch details of a specific Add-On Resource, send a GET request to `/v2/add-ons/saas/{resource_uuid}`. Replace
-/// `{resource_uuid}` with the UUID of the resource you want to retrieve.
+    /// To fetch details of a specific Add-On Resource, send a GET request to `/v2/add-ons/saas/{resource_uuid}`.
+    /// Replace `{resource_uuid}` with the UUID of the resource you want to retrieve.
     public func get(resourceUuid: String, requestOptions: RequestOptions? = nil) async throws -> AddonsGet {
         return try await AddOnsMethods.addonsGet(
             config: config,
@@ -70,9 +70,10 @@ public class AddOnsNamespace {
         )
     }
 
-/// To delete an add-on resource, send a DELETE request to `/v2/add-ons/saas/{resource_uuid}` with the UUID of the
-/// resource to delete. You cannot retrieve the resource after it has been deleted. The response indicates a request was
-/// sent to the 3rd party add-on provider to delete the resource. You will no longer be billed for this resource.
+    /// To delete an add-on resource, send a DELETE request to `/v2/add-ons/saas/{resource_uuid}` with the UUID of the
+    /// resource to delete. You cannot retrieve the resource after it has been deleted. The response indicates a request
+    /// was sent to the 3rd party add-on provider to delete the resource. You will no longer be billed for this
+    /// resource.
     @discardableResult
     public func delete(resourceUuid: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await AddOnsMethods.addonsDelete(
@@ -82,8 +83,8 @@ public class AddOnsNamespace {
         )
     }
 
-/// To change the name of an Add-On Resource, send a PATCH request to `/v2/add-ons/saas/{resource_uuid}`. Replace
-/// `{resource_uuid}` with the UUID of the resource for which you want to change the name.
+    /// To change the name of an Add-On Resource, send a PATCH request to `/v2/add-ons/saas/{resource_uuid}`. Replace
+    /// `{resource_uuid}` with the UUID of the resource for which you want to change the name.
     public func patch(
         resourceUuid: String,
         name: String,
@@ -97,9 +98,9 @@ public class AddOnsNamespace {
         )
     }
 
-/// To change the plan associated with an Add-On Resource, send a PATCH request to
-/// `/v2/add-ons/saas/{resource_uuid}/plan`. Replace `{resource_uuid}` with the UUID of the resource for which you want
-/// to change the plan.
+    /// To change the plan associated with an Add-On Resource, send a PATCH request to
+    /// `/v2/add-ons/saas/{resource_uuid}/plan`. Replace `{resource_uuid}` with the UUID of the resource for which you
+    /// want to change the plan.
     public func patchPlan(
         resourceUuid: String,
         planSlug: String,

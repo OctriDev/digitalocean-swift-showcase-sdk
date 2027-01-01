@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BlockStorageActionsNamespace {
+public final class BlockStorageActionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or `detach`
-/// and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to paginate the
-/// results.
+    /// Triggers an attach or detach action on a block storage volume identified by name. Set `type` to `attach` or
+    /// `detach` and provide the volume, Droplet, and region details for the action. Use `page` and `per_page` to
+    /// paginate the results.
     ///
     /// To initiate an action on a block storage volume by Name, send a POST request to `~/v2/volumes/actions`. The body
     /// should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume to a
@@ -46,7 +46,8 @@ public class BlockStorageActionsNamespace {
         )
     }
 
-/// To retrieve all actions that have been executed on a volume, send a GET request to `/v2/volumes/$VOLUME_ID/actions`.
+    /// To retrieve all actions that have been executed on a volume, send a GET request to
+    /// `/v2/volumes/$VOLUME_ID/actions`.
     public func volumeActionsList(
         volumeId: String,
         perPage: Int? = nil,
@@ -62,9 +63,9 @@ public class BlockStorageActionsNamespace {
         )
     }
 
-/// Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the action to
-/// perform and provide the corresponding Droplet or size details, along with the volume's region. Use `page` and
-/// `per_page` to paginate the results.
+    /// Triggers an attach, detach, or resize action on a block storage volume identified by ID. Set `type` to the
+    /// action to perform and provide the corresponding Droplet or size details, along with the volume's region. Use
+    /// `page` and `per_page` to paginate the results.
     ///
     /// To initiate an action on a block storage volume by Id, send a POST request to `~/v2/volumes/$VOLUME_ID/actions`.
     /// The body should contain the appropriate attributes for the respective action. ## Attach a Block Storage Volume
@@ -100,7 +101,7 @@ public class BlockStorageActionsNamespace {
         )
     }
 
-/// To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
+    /// To retrieve the status of a volume action, send a GET request to `/v2/volumes/$VOLUME_ID/actions/$ACTION_ID`.
     public func volumeActionsGet(
         volumeId: String,
         actionId: Int,

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Security domain models
-
-/// Typed representation of the `TierCoverage` API schema.
-public struct TierCoverage: Codable, SdkResource {
-    /// Optional object value serialized in the `tier_coverage` wire field.
+public struct TierCoverage: Codable, Sendable, SdkResource {
     public var tierCoverage: [String: TierCoverageTierCoverageValue]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,7 +23,7 @@ extension TierCoverage {
     }
 }
 
-public struct TierCoverageTierCoverageValue: Codable {
+public struct TierCoverageTierCoverageValue: Codable, Sendable {
     /// - Example: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
     public var resources: [String]?
     /// - Example: ["production"]

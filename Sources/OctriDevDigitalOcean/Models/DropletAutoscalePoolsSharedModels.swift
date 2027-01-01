@@ -3,9 +3,7 @@
 
 import Foundation
 
-// DropletAutoscalePools domain models
-
-public indirect enum AutoscalePoolConfig {
+public indirect enum AutoscalePoolConfig: Sendable {
     case autoscalePoolStaticConfig(AutoscalePoolStaticConfig)
     case autoscalePoolDynamicConfig(AutoscalePoolDynamicConfig)
 }
@@ -14,9 +12,10 @@ extension AutoscalePoolConfig: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension AutoscalePoolConfig: Codable {
 }
 
 extension AutoscalePoolConfig {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(AutoscalePoolStaticConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .autoscalePoolStaticConfig(value)
-        }
-        if let value = try? container.decode(AutoscalePoolDynamicConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .autoscalePoolDynamicConfig(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(AutoscalePoolStaticConfig.self, as: Self.autoscalePoolStaticConfig)
+        closest.offer(AutoscalePoolDynamicConfig.self, as: Self.autoscalePoolDynamicConfig)
     }
 }
 
@@ -60,7 +54,7 @@ extension AutoscalePoolConfig {
     }
 }
 
-public indirect enum AutoscalePoolCreateConfig {
+public indirect enum AutoscalePoolCreateConfig: Sendable {
     case autoscalePoolStaticConfig(AutoscalePoolStaticConfig)
     case autoscalePoolDynamicConfig(AutoscalePoolDynamicConfig)
 }
@@ -69,9 +63,10 @@ extension AutoscalePoolCreateConfig: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -92,14 +87,9 @@ extension AutoscalePoolCreateConfig: Codable {
 }
 
 extension AutoscalePoolCreateConfig {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(AutoscalePoolStaticConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .autoscalePoolStaticConfig(value)
-        }
-        if let value = try? container.decode(AutoscalePoolDynamicConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .autoscalePoolDynamicConfig(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(AutoscalePoolStaticConfig.self, as: Self.autoscalePoolStaticConfig)
+        closest.offer(AutoscalePoolDynamicConfig.self, as: Self.autoscalePoolDynamicConfig)
     }
 }
 
@@ -115,8 +105,7 @@ extension AutoscalePoolCreateConfig {
     }
 }
 
-/// Typed representation of the `AutoscalePoolDynamicConfig` API schema.
-public struct AutoscalePoolDynamicConfig: Codable {
+public struct AutoscalePoolDynamicConfig: Codable, Sendable {
     /// The minimum number of Droplets in an autoscale pool.
     /// - Example: 5
     public var minInstances: Int
@@ -269,8 +258,7 @@ extension AutoscalePoolDynamicConfig {
     }
 }
 
-/// Typed representation of the `AutoscalePoolDropletTemplate` API schema.
-public struct AutoscalePoolDropletTemplate: Codable {
+public struct AutoscalePoolDropletTemplate: Codable, Sendable {
     /// The datacenter in which all of the Droplets will be created.
     /// - Example: "tor1"
     public var region: AutoscalePoolDropletTemplateRegion
@@ -378,9 +366,7 @@ extension AutoscalePoolDropletTemplate {
     }
 }
 
-/// Typed representation of the `AutoscalePoolCreateResponse` API schema.
-public struct AutoscalePoolCreateResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `autoscale_pool` wire field.
+public struct AutoscalePoolCreateResponse: Codable, Sendable, SdkResource {
     public var autoscalePool: AutoscalePool?
     public var sdkResource = SdkResourceContext()
 
@@ -400,8 +386,7 @@ extension AutoscalePoolCreateResponse {
     }
 }
 
-/// Typed representation of the `AutoscalePoolStaticConfig` API schema.
-public struct AutoscalePoolStaticConfig: Codable {
+public struct AutoscalePoolStaticConfig: Codable, Sendable {
     /// Fixed number of instances in an autoscale pool.
     /// - Example: 3
     public var targetNumberInstances: Int
@@ -440,15 +425,13 @@ extension AutoscalePoolStaticConfig {
     }
 }
 
-/// Typed representation of the `AutoscalePoolCreate` API schema.
-public struct AutoscalePoolCreate: Codable {
+public struct AutoscalePoolCreate: Codable, Sendable {
     /// The human-readable name of the autoscale pool. This field cannot be updated
     /// - Example: "my-autoscale-pool"
     public var name: String
     /// The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by
     /// resource utilization or static configuration).
     public var config: AutoscalePoolCreateConfig
-    /// Required object value serialized in the `droplet_template` wire field.
     public var dropletTemplate: AutoscalePoolDropletTemplate
 
     enum CodingKeys: String, CodingKey {
@@ -473,8 +456,7 @@ extension AutoscalePoolCreate {
     }
 }
 
-/// Typed representation of the `AutoscalePool` API schema.
-public struct AutoscalePool: Codable {
+public struct AutoscalePool: Codable, Sendable {
     /// A unique identifier for each autoscale pool instance. This is automatically generated upon autoscale pool
     /// creation.
     /// - Example: "0d3db13e-a604-4944-9827-7ec2642d32ac"
@@ -485,7 +467,6 @@ public struct AutoscalePool: Codable {
     /// The scaling configuration for an autoscale pool, which is how the pool scales up and down (either by
     /// resource utilization or static configuration).
     public var config: AutoscalePoolConfig
-    /// Required object value serialized in the `droplet_template` wire field.
     public var dropletTemplate: AutoscalePoolDropletTemplate
     /// A time value given in ISO8601 combined date and time format that represents when the autoscale pool was
     /// created.
@@ -501,7 +482,6 @@ public struct AutoscalePool: Codable {
     /// The number of active Droplets in the autoscale pool.
     /// - Example: 1
     public var activeResourcesCount: Int
-    /// Optional object value serialized in the `current_utilization` wire field.
     public var currentUtilization: CurrentUtilization?
 
     enum CodingKeys: String, CodingKey {
@@ -555,5 +535,76 @@ extension AutoscalePool {
         self.currentUtilization = try container.sdkDecodeIfPresent(.currentUtilization)
             try sdkValidateDateTime("created_at", sdkWireString(self.createdAt))
             try sdkValidateDateTime("updated_at", sdkWireString(self.updatedAt))
+    }
+}
+
+public struct CurrentUtilization: Codable, Sendable {
+    /// The average memory utilization of the autoscale pool.
+    /// - Example: 0.3588531587713522
+    public var memory: Double?
+    /// The average CPU utilization of the autoscale pool.
+    /// - Example: 0.0007338008770232183
+    public var cpu: Double?
+
+    enum CodingKeys: String, CodingKey {
+        case memory
+        case cpu
+    }
+
+    public init(memory: Double? = nil, cpu: Double? = nil) throws {
+        self.memory = memory
+        self.cpu = cpu
+        if let value = self.memory {
+            try validateRange(
+                "memory",
+                Double(value),
+                min: 0,
+                max: 1,
+                exclusiveMin: nil,
+                exclusiveMax: nil,
+                multipleOf: nil
+            )
+        }
+        if let value = self.cpu {
+            try validateRange(
+                "cpu",
+                Double(value),
+                min: 0,
+                max: 1,
+                exclusiveMin: nil,
+                exclusiveMax: nil,
+                multipleOf: nil
+            )
+        }
+    }
+}
+
+extension CurrentUtilization {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.memory = try container.sdkDecodeIfPresent(.memory)
+        self.cpu = try container.sdkDecodeIfPresent(.cpu)
+        if let value = self.memory {
+            try validateRange(
+                "memory",
+                Double(value),
+                min: 0,
+                max: 1,
+                exclusiveMin: nil,
+                exclusiveMax: nil,
+                multipleOf: nil
+            )
+        }
+        if let value = self.cpu {
+            try validateRange(
+                "cpu",
+                Double(value),
+                min: 0,
+                max: 1,
+                exclusiveMin: nil,
+                exclusiveMax: nil,
+                multipleOf: nil
+            )
+        }
     }
 }

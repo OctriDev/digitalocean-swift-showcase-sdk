@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Public parameters for updating a scenario set.
-public struct ApiUpdateScenarioSetInputPublic: Codable {
+public struct ApiUpdateScenarioSetInputPublic: Codable, Sendable {
     /// Optional new name. When set, must be non-empty and at most 255 characters.
     /// - Example: "example name"
     public var name: String?
@@ -39,7 +37,7 @@ extension ApiUpdateScenarioSetInputPublic {
 }
 
 /// Output for updating a scenario set.
-public struct ApiUpdateScenarioSetOutput: Codable, SdkResource {
+public struct ApiUpdateScenarioSetOutput: Codable, Sendable, SdkResource {
     /// A team-owned collection of scenarios.
     public var scenarioSet: ApiScenarioSet?
     public var sdkResource = SdkResourceContext()

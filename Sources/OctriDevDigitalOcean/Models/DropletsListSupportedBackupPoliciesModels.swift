@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `DropletsSupportedBackupPolicies` API schema.
-public struct DropletsSupportedBackupPolicies: Codable, SdkResource {
-    /// Optional array value serialized in the `supported_policies` wire field.
+public struct DropletsSupportedBackupPolicies: Codable, Sendable, SdkResource {
     public var supportedPolicies: [SupportedDropletBackupPolicy]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension DropletsSupportedBackupPolicies {
     }
 }
 
-/// Typed representation of the `SupportedDropletBackupPolicy` API schema.
-public struct SupportedDropletBackupPolicy: Codable {
+public struct SupportedDropletBackupPolicy: Codable, Sendable {
     /// The name of the Droplet backup plan.
     /// - Example: "daily"
     public var name: String?

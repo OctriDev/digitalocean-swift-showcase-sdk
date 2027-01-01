@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `NeighborIds` API schema.
-public struct NeighborIds: Codable, SdkResource {
+public struct NeighborIds: Codable, Sendable, SdkResource {
     /// An array of arrays. Each array will contain a set of Droplet IDs for Droplets that share a physical server.
     /// - Example: [[168671828,168663509,168671815],[168671883,168671750]]
     public var neighborIds: [[Int]]?

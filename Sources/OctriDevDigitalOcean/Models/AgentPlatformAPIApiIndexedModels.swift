@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiIndexed domain models
-
-/// Typed representation of the `ApiIndexedDataSource` API schema.
-public struct ApiIndexedDataSource: Codable {
+public struct ApiIndexedDataSource: Codable, Sendable {
     /// Timestamp when data source completed indexing
     /// - Example: "2023-01-01T00:00:00Z"
     public var completedAt: Date?
@@ -37,7 +34,6 @@ public struct ApiIndexedDataSource: Codable {
     /// Timestamp when data source started indexing
     /// - Example: "2023-01-01T00:00:00Z"
     public var startedAt: Date?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "DATA_SOURCE_STATUS_UNKNOWN"
     public var status: ApiIndexedDataSourceStatus?
     /// Total size of files in data source in bytes
@@ -132,7 +128,6 @@ extension ApiIndexedDataSource {
     }
 }
 
-/// Typed representation of the `ApiIndexedDataSourceStatus` API schema.
 public struct ApiIndexedDataSourceStatus: SdkOpenEnum {
     public let rawValue: String
 

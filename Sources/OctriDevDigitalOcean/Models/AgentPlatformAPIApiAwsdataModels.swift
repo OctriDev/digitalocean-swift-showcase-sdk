@@ -3,14 +3,11 @@
 
 import Foundation
 
-// AgentPlatformAPIApiAwsdata domain models
-
 /// AWS S3 Data Source for Display
-public struct ApiAWSDataSourceDisplay: Codable {
+public struct ApiAWSDataSourceDisplay: Codable, Sendable {
     /// Spaces bucket name
     /// - Example: "example name"
     public var bucketName: String?
-    /// Optional `string` value serialized in the `item_path` wire field.
     /// - Example: "example string"
     public var itemPath: String?
     /// Region of bucket
@@ -40,11 +37,10 @@ extension ApiAWSDataSourceDisplay {
 }
 
 /// AWS S3 Data Source
-public struct ApiAWSDataSource: Codable {
+public struct ApiAWSDataSource: Codable, Sendable {
     /// Spaces bucket name
     /// - Example: "example name"
     public var bucketName: String?
-    /// Optional `string` value serialized in the `item_path` wire field.
     /// - Example: "example string"
     public var itemPath: String?
     /// The AWS Key ID

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `Balance` API schema.
-public struct Balance: Codable, SdkResource {
+public struct Balance: Codable, Sendable, SdkResource {
     /// Balance as of the `generated_at` time. This value includes the `account_balance` and `month_to_date_usage`.
     /// - Example: "23.44"
     public var monthToDateBalance: String?

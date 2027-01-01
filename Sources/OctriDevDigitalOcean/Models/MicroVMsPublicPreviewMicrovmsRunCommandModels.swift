@@ -3,11 +3,9 @@
 
 import Foundation
 
-// MicroVMsPublicPreview domain models
-
 /// A command to run in the MicroVM's workload container. The command runs directly, not through a shell. To use
 /// pipes, redirects, or environment variables, run it with `sh -c`. The request body can be up to 1 MiB.
-public struct ExecRequest: Codable {
+public struct ExecRequest: Codable, Sendable {
     /// The command and its arguments.
     /// - Example: ["nginx","-v"]
     public var argv: [String]
@@ -38,7 +36,7 @@ extension ExecRequest {
 
 /// The result of a command. The command has 60 seconds to finish. Combined `stdout` and `stderr` are limited to 4
 /// MiB.
-public struct ExecResponse: Codable, SdkResource {
+public struct ExecResponse: Codable, Sendable, SdkResource {
     /// The command's standard output. Bytes that are not valid UTF-8 are replaced.
     public var stdout: String?
     /// The command's standard error. Bytes that are not valid UTF-8 are replaced.

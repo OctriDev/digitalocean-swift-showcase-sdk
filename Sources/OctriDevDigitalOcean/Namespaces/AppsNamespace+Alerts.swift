@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// List alerts associated to the app and any components. This includes configuration information about the alerts
-/// including emails, slack webhooks, and triggering events or conditions.
+    /// List alerts associated to the app and any components. This includes configuration information about the alerts
+    /// including emails, slack webhooks, and triggering events or conditions.
     public func listAlerts(
         appId: String,
         requestOptions: RequestOptions? = nil
@@ -17,9 +17,9 @@ extension AppsNamespace {
         return try await AppsMethods.appsListAlerts(config: config, appId: appId, requestOptions: requestOptions)
     }
 
-/// Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
-/// `slack_webhooks`, or both; each email address must be associated with a user who has access to the app. The response
-/// includes the updated alert object.
+    /// Updates the email and Slack webhook destinations for an app alert. Supply destination details in `emails`,
+    /// `slack_webhooks`, or both; each email address must be associated with a user who has access to the app. The
+    /// response includes the updated alert object.
     ///
     /// Updates the emails and slack webhook destinations for app alerts. Emails must be associated to a user with
     /// access to the app.

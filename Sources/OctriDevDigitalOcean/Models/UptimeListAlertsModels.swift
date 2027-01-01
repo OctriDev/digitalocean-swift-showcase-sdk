@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Uptime domain models
-
-/// Typed representation of the `AllAlerts` API schema.
-public struct AllAlerts: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllAlerts: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var alerts: [Alert]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

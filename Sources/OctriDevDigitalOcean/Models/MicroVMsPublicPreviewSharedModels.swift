@@ -3,10 +3,8 @@
 
 import Foundation
 
-// MicroVMsPublicPreview domain models
-
 /// An HTTPS endpoint for one of the MicroVM's ports.
-public struct MicrovmUrl: Codable {
+public struct MicrovmUrl: Codable, Sendable {
     /// The endpoint's hostname. Empty until provisioning finishes. Requests to the endpoint must include a
     /// DigitalOcean API token with the `microvm:access` scope in the `Authorization` header.
     /// - Example: "01a0ef1a-d873-793d-ae6a-5dd6239be62a.mkc1.microvm.ondigitalocean.com"
@@ -47,7 +45,7 @@ extension MicrovmUrl {
 }
 
 /// What the MicroVM runs. Set exactly one of `oci_ref` or `checkpoint_id`.
-public struct MicrovmSource: Codable {
+public struct MicrovmSource: Codable, Sendable {
     /// A reference to a `linux/amd64` container image in the form `registry/repository:tag`. The image can be
     /// public, such as an image on Docker Hub, or private in your team's DigitalOcean Container Registry.
     /// - Example: "docker.io/library/nginx:latest"
@@ -83,7 +81,7 @@ extension MicrovmSource {
 }
 
 /// A MicroVM. All fields are set at creation. There is no update endpoint.
-public struct Microvm: Codable {
+public struct Microvm: Codable, Sendable {
     /// The unique ID of the MicroVM.
     /// - Example: "01a0ef1a-d873-793d-ae6a-5dd6239be62a"
     public var id: String?
@@ -246,7 +244,7 @@ extension Microvm {
 
 /// Automatic pause settings. A MicroVM always pauses after it is idle for `idle_timeout`. Sending `enabled` set to
 /// `false` is rejected.
-public struct MicrovmAutoPause: Codable {
+public struct MicrovmAutoPause: Codable, Sendable {
     /// Whether auto-pause is on. Always `true`.
     /// - Example: true
     public var enabled: Bool?
@@ -274,8 +272,7 @@ extension MicrovmAutoPause {
     }
 }
 
-/// Typed representation of the `CheckpointResponse` API schema.
-public struct CheckpointResponse: Codable, SdkResource {
+public struct CheckpointResponse: Codable, Sendable, SdkResource {
     /// A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from that state.
     public var checkpoint: Checkpoint2?
     public var sdkResource = SdkResourceContext()
@@ -296,8 +293,7 @@ extension CheckpointResponse {
     }
 }
 
-/// Typed representation of the `MicrovmResponse` API schema.
-public struct MicrovmResponse: Codable, SdkResource {
+public struct MicrovmResponse: Codable, Sendable, SdkResource {
     /// A MicroVM. All fields are set at creation. There is no update endpoint.
     public var microvm: Microvm?
     public var sdkResource = SdkResourceContext()
@@ -319,7 +315,7 @@ extension MicrovmResponse {
 }
 
 /// A MicroVMs API error response.
-public struct MicrovmError: Codable {
+public struct MicrovmError: Codable, Sendable {
     /// A service-defined error code.
     /// - Example: "NOT_FOUND"
     public var code: String
@@ -347,7 +343,7 @@ extension MicrovmError {
 }
 
 /// A checkpoint of a MicroVM's memory and disk. New MicroVMs created from a checkpoint start from that state.
-public struct Checkpoint2: Codable {
+public struct Checkpoint2: Codable, Sendable {
     /// The unique ID of the checkpoint.
     /// - Example: "01a0ed98-0a74-75dd-a625-e4856adbc298"
     public var id: String?
@@ -453,7 +449,7 @@ extension Checkpoint2 {
 
 /// The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or
 /// `16`/`32768`. The size sets the disk, which is returned in responses.
-public struct MicrovmSize: Codable {
+public struct MicrovmSize: Codable, Sendable {
     /// The number of vCPUs.
     /// - Example: 1
     public var cpu: Int

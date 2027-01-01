@@ -3,11 +3,7 @@
 
 import Foundation
 
-// NFS domain models
-
-/// Typed representation of the `NfsSnapshotListResponse` API schema.
-public struct NfsSnapshotListResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `snapshots` wire field.
+public struct NfsSnapshotListResponse: Codable, Sendable, SdkResource {
     public var snapshots: [NfsSnapshotResponse]?
     public var sdkResource = SdkResourceContext()
 

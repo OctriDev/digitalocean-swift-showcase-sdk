@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReservedIPs domain models
-
-public indirect enum ReservedIpCreate {
+public indirect enum ReservedIpCreate: Sendable {
     case reservedIpCreateAssignToDroplet(ReservedIpCreateAssignToDroplet)
     case reservedIpCreateReserveToRegion(ReservedIpCreateReserveToRegion)
 }
@@ -14,9 +12,10 @@ extension ReservedIpCreate: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension ReservedIpCreate: Codable {
 }
 
 extension ReservedIpCreate {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ReservedIpCreateAssignToDroplet.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reservedIpCreateAssignToDroplet(value)
-        }
-        if let value = try? container.decode(ReservedIpCreateReserveToRegion.self), sdkKeepsEveryKey(value, of: raw) {
-            return .reservedIpCreateReserveToRegion(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ReservedIpCreateAssignToDroplet.self, as: Self.reservedIpCreateAssignToDroplet)
+        closest.offer(ReservedIpCreateReserveToRegion.self, as: Self.reservedIpCreateReserveToRegion)
     }
 }
 
@@ -60,7 +54,7 @@ extension ReservedIpCreate {
     }
 }
 
-public indirect enum ReservedIpDroplet {
+public indirect enum ReservedIpDroplet: Sendable {
     case jsonValue([String: JSONValue])
     case droplet(Droplet)
 }
@@ -89,8 +83,7 @@ extension ReservedIpDroplet: Codable {
     }
 }
 
-/// Optional API value serialized in the `region` wire field.
-public struct ReservedIpRegion: Codable {
+public struct ReservedIpRegion: Codable, Sendable {
     /// The display name of the region. This will be a full name that is used in the control panel and other
     /// interfaces.
     /// - Example: "New York 3"
@@ -107,8 +100,7 @@ public struct ReservedIpRegion: Codable {
     /// This attribute is set to an array which contains the identifying slugs for the sizes available in this
     /// region. sizes:read is required to view.
     /// - Example:
-    /// ["s-1vcpu-1gb","s-1vcpu-2gb","s-1vcpu-3gb","s-2vcpu-2gb","s-3vcpu-1gb","s-2vcpu-4gb","s-4vcpu-8gb","s-6vcpu-
-    /// 16gb","s-8vcpu-32gb","s-12vcpu-48gb","s-16vcpu-64gb","s-20vcpu-96gb","s-24vcpu-128gb","s-32vcpu-192g"]
+    /// ["s-1vcpu-1gb","s-1vcpu-2gb","s-1vcpu-3gb","s-2vcpu-2gb","s-3vcpu-1gb","s-2vcpu-4gb","s-4vcpu-8gb","s-6vcpu-16gb","s-8vcpu-32gb","s-12vcpu-48gb","s-16vcpu-64gb","s-20vcpu-96gb","s-24vcpu-128gb","s-32vcpu-192g"]
     public var sizes: [String]
     /// Keys the schema admits beside the declared fields.
     public var additionalProperties: [String: JSONValue] = [:]
@@ -154,9 +146,7 @@ extension ReservedIpRegion {
     }
 }
 
-/// Typed representation of the `ReservedIpResponse` API schema.
-public struct ReservedIpResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `reserved_ip` wire field.
+public struct ReservedIpResponse: Codable, Sendable, SdkResource {
     public var reservedIp: ReservedIp?
     public var sdkResource = SdkResourceContext()
 
@@ -176,7 +166,7 @@ extension ReservedIpResponse {
     }
 }
 
-public struct ReservedIpCreateAssignToDroplet: Codable {
+public struct ReservedIpCreateAssignToDroplet: Codable, Sendable {
     /// The ID of the Droplet that the reserved IP will be assigned to.
     /// - Example: 2457247
     public var dropletId: Int
@@ -197,7 +187,7 @@ extension ReservedIpCreateAssignToDroplet {
     }
 }
 
-public struct ReservedIpCreateReserveToRegion: Codable {
+public struct ReservedIpCreateReserveToRegion: Codable, Sendable {
     /// The slug identifier for the region the reserved IP will be reserved to.
     /// - Example: "nyc3"
     public var region: String
@@ -230,11 +220,8 @@ extension ReservedIpCreateReserveToRegion {
     }
 }
 
-/// Typed representation of the `ReservedIpCreated` API schema.
-public struct ReservedIpCreated: Codable, SdkResource {
-    /// Optional object value serialized in the `reserved_ip` wire field.
+public struct ReservedIpCreated: Codable, Sendable, SdkResource {
     public var reservedIp: ReservedIp?
-    /// Optional object value serialized in the `links` wire field.
     public var links: ReservedIpCreatedLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -257,11 +244,8 @@ extension ReservedIpCreated {
     }
 }
 
-/// Optional object value serialized in the `links` wire field.
-public struct ReservedIpCreatedLinks: Codable {
-    /// Optional array value serialized in the `droplets` wire field.
+public struct ReservedIpCreatedLinks: Codable, Sendable {
     public var droplets: [ActionLink]?
-    /// Optional array value serialized in the `actions` wire field.
     public var actions: [ActionLink]?
 
     enum CodingKeys: String, CodingKey {
@@ -283,12 +267,10 @@ extension ReservedIpCreatedLinks {
     }
 }
 
-/// Typed representation of the `ReservedIp` API schema.
-public struct ReservedIp: Codable {
+public struct ReservedIp: Codable, Sendable {
     /// The public IP address of the reserved IP. It also serves as its identifier.
     /// - Example: "45.55.96.47"
     public var ip: String?
-    /// Optional API value serialized in the `region` wire field.
     public var region: ReservedIpRegion?
     /// The Droplet that the reserved IP has been assigned to. When you query a reserved IP, if it is assigned to a
     /// Droplet, the entire Droplet object will be returned. If it is not assigned, the value will be null. Requires
@@ -342,12 +324,9 @@ extension ReservedIp {
     }
 }
 
-/// Typed representation of the `ReservedIpList` API schema.
-public struct ReservedIpList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ReservedIpList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var reservedIps: [ReservedIp]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

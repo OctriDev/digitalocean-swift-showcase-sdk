@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Public parameters for creating a simulation run.
-public struct ApiCreateSimulationRunInputPublic: Codable {
+public struct ApiCreateSimulationRunInputPublic: Codable, Sendable {
     /// Configuration of the candidate agent under test for a simulation run.
     public var agentConfig: ApiCandidateAgentConfig?
     /// Optional configuration that opts a simulation run into an evaluation. When included on the create-run
@@ -86,7 +84,7 @@ extension ApiCreateSimulationRunInputPublic {
 }
 
 /// Output for creating a simulation run.
-public struct ApiCreateSimulationRunOutput: Codable, SdkResource {
+public struct ApiCreateSimulationRunOutput: Codable, Sendable, SdkResource {
     /// One execution of a scenario set against a candidate agent.
     public var simulationRun: ApiSimulationRun?
     public var sdkResource = SdkResourceContext()

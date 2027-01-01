@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension MonitoringNamespace {
-/// Returns all alert policies that are configured for the given account. To List all alert policies, send a GET request
-/// to `/v2/monitoring/alerts`.
+    /// Returns all alert policies that are configured for the given account. To List all alert policies, send a GET
+    /// request to `/v2/monitoring/alerts`.
     public func listAlertPolicy(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -23,10 +23,10 @@ extension MonitoringNamespace {
         )
     }
 
-/// Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale pools.
-/// Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags` are empty, it
-/// applies to all entities of the selected type in the account. A 200 response returns the alert policy, including its
-/// generated UUID.
+    /// Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale
+    /// pools. Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags`
+    /// are empty, it applies to all entities of the selected type in the account. A 200 response returns the alert
+    /// policy, including its generated UUID.
     ///
     /// To create a new alert, send a POST request to `/v2/monitoring/alerts`.
     public func createAlertPolicy(
@@ -40,7 +40,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
+    /// To retrieve a given alert policy, send a GET request to `/v2/monitoring/alerts/{alert_uuid}`
     public func getAlertPolicy(
         alertUuid: String,
         requestOptions: RequestOptions? = nil
@@ -52,9 +52,9 @@ extension MonitoringNamespace {
         )
     }
 
-/// Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
-/// configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications, and
-/// enabled state. A 200 response returns the updated alert policy.
+    /// Replaces the configuration of an existing alert policy identified by its UUID. Provide the complete policy
+    /// configuration, including its metric type, threshold, evaluation window, monitored entities, tags, notifications,
+    /// and enabled state. A 200 response returns the updated alert policy.
     ///
     /// To update en existing policy, send a PUT request to `v2/monitoring/alerts/{alert_uuid}`.
     public func updateAlertPolicy(
@@ -68,7 +68,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
+    /// To delete an alert policy, send a DELETE request to `/v2/monitoring/alerts/{alert_uuid}`
     @discardableResult
     public func deleteAlertPolicy(
         alertUuid: String,

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbUpdateVectorDBTagsResponse` API schema.
-public struct VectordbUpdateVectorDBTagsResponse: Codable, SdkResource {
+public struct VectordbUpdateVectorDBTagsResponse: Codable, Sendable, SdkResource {
     /// VectorDB represents a provisioned vector database instance.
     public var vectorDb: VectordbVectorDB?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension VectordbUpdateVectorDBTagsResponse {
     }
 }
 
-/// Typed representation of the `VectordbUpdateVectorDBTagsRequest` API schema.
-public struct VectordbUpdateVectorDBTagsRequest: Codable {
+public struct VectordbUpdateVectorDBTagsRequest: Codable, Sendable {
     /// Required. ID of the vector database to update tags for.
     /// - Example: "example string"
     public var id: String?

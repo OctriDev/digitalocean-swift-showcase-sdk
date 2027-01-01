@@ -16,8 +16,6 @@ extension AppsMethods {
     ///
     /// - Parameters:
     ///   - appId: The app ID
-    ///   - components: Optional array value serialized in the `components` wire
-    ///     field.
     public static func appsRestart(
         config: ClientConfig,
         appId: String,

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiAgent domain models
-
-/// Typed representation of the `ApiAgentKnowledgeBaseVersion` API schema.
-public struct ApiAgentKnowledgeBaseVersion: Codable {
+public struct ApiAgentKnowledgeBaseVersion: Codable, Sendable {
     /// Deletet at date / time
     /// - Example: true
     public var isDeleted: Bool?
@@ -40,7 +37,7 @@ extension ApiAgentKnowledgeBaseVersion {
 }
 
 /// Agent Guardrail version
-public struct ApiAgentGuardrailVersion: Codable {
+public struct ApiAgentGuardrailVersion: Codable, Sendable {
     /// Whether the guardrail is deleted
     /// - Example: true
     public var isDeleted: Bool?
@@ -80,7 +77,7 @@ extension ApiAgentGuardrailVersion {
 }
 
 /// Function represents a function configuration for an agent
-public struct ApiAgentFunctionVersion: Codable {
+public struct ApiAgentFunctionVersion: Codable, Sendable {
     /// Description of the function
     /// - Example: "example string"
     public var description: String?
@@ -132,7 +129,7 @@ extension ApiAgentFunctionVersion {
 }
 
 /// Represents an AgentVersion entity
-public struct ApiAgentVersion: Codable {
+public struct ApiAgentVersion: Codable, Sendable {
     /// Uuid of the agent this version belongs to
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var agentUuid: String?
@@ -313,8 +310,7 @@ extension ApiAgentVersion {
     }
 }
 
-/// Typed representation of the `ApiAgentChildRelationshipVerion` API schema.
-public struct ApiAgentChildRelationshipVerion: Codable {
+public struct ApiAgentChildRelationshipVerion: Codable, Sendable {
     /// Name of the child agent
     /// - Example: "example name"
     public var agentName: String?

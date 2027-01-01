@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiRegenerate domain models
-
-/// Typed representation of the `ApiRegenerateModelAPIKeyOutput` API schema.
-public struct ApiRegenerateModelAPIKeyOutput: Codable, SdkResource {
+public struct ApiRegenerateModelAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Model API Key Info
     public var apiKeyInfo: ApiModelAPIKeyInfo?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension ApiRegenerateModelAPIKeyOutput {
     }
 }
 
-/// Typed representation of the `ApiRegenerateAgentAPIKeyOutput` API schema.
-public struct ApiRegenerateAgentAPIKeyOutput: Codable, SdkResource {
+public struct ApiRegenerateAgentAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Agent API Key Info
     public var apiKeyInfo: ApiAgentAPIKeyInfo?
     public var sdkResource = SdkResourceContext()

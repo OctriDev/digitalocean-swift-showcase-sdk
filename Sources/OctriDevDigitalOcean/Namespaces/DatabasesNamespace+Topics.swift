@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of a Kafka cluster's topics, send a GET request to `/v2/databases/$DATABASE_ID/topics`. The result will
-/// be a JSON object with a `topics` key.
+    /// To list all of a Kafka cluster's topics, send a GET request to `/v2/databases/$DATABASE_ID/topics`. The result
+    /// will be a JSON object with a `topics` key.
     public func listKafkaTopics(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -21,9 +21,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Creates a Kafka topic attached to a database cluster. Provide `name` in the request body, and optionally configure
-/// its replication factor, partition count, and topic settings. A 201 response contains the created topic in a `topic`
-/// field.
+    /// Creates a Kafka topic attached to a database cluster. Provide `name` in the request body, and optionally
+    /// configure its replication factor, partition count, and topic settings. A 201 response contains the created topic
+    /// in a `topic` field.
     ///
     /// To create a topic attached to a Kafka cluster, send a POST request to `/v2/databases/$DATABASE_ID/topics`. The
     /// result will be a JSON object with a `topic` key.
@@ -46,8 +46,8 @@ extension DatabasesNamespace {
         )
     }
 
-/// To retrieve a given topic by name from the set of a Kafka cluster's topics, send a GET request to
-/// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
+    /// To retrieve a given topic by name from the set of a Kafka cluster's topics, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
     public func getKafkaTopic(
         databaseClusterUuid: String,
         topicName: String,
@@ -61,9 +61,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Updates a Kafka topic's replication factor, partition count, or configuration within a database cluster. Supply the
-/// cluster UUID and topic name in the path, and include only the topic settings you want to change. The partition count
-/// can only be increased.
+    /// Updates a Kafka topic's replication factor, partition count, or configuration within a database cluster. Supply
+    /// the cluster UUID and topic name in the path, and include only the topic settings you want to change. The
+    /// partition count can only be increased.
     ///
     /// To update a topic attached to a Kafka cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. The result will be a JSON object with a `topic` key.
@@ -86,9 +86,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// To delete a single topic within a Kafka cluster, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. A status of 204 will be given. This indicates that the request was
-/// processed successfully, but that no response body is needed.
+    /// To delete a single topic within a Kafka cluster, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/topics/$TOPIC_NAME`. A status of 204 will be given. This indicates that the request
+    /// was processed successfully, but that no response body is needed.
     @discardableResult
     public func deleteKafkaTopic(
         databaseClusterUuid: String,

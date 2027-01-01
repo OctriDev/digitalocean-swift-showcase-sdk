@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Database domain models
-
-/// Typed representation of the `DatabaseKafkaSchemaCreate` API schema.
-public struct DatabaseKafkaSchemaCreate: Codable {
+public struct DatabaseKafkaSchemaCreate: Codable, Sendable {
     /// The name of the schema subject.
     /// - Example: "customer-schema"
     public var subjectName: String?
@@ -44,8 +41,7 @@ extension DatabaseKafkaSchemaCreate {
     }
 }
 
-/// Typed representation of the `DatabaseReplica` API schema.
-public struct DatabaseReplica: Codable {
+public struct DatabaseReplica: Codable, Sendable {
     /// The name to give the read-only replicating
     /// - Example: "read-nyc3-01"
     public var name: String
@@ -75,9 +71,7 @@ public struct DatabaseReplica: Codable {
     /// replica will be assigned to your account's default VPC for the region. Requires `vpc:read` scope.
     /// - Example: "9423cbad-9211-442f-820b-ef6915e99b5f"
     public var privateNetworkUuid: String?
-    /// Optional API value serialized in the `connection` wire field.
     public var connection: DatabaseReplicaConnection?
-    /// Optional API value serialized in the `private_connection` wire field.
     public var privateConnection: DatabaseReplicaPrivateConnection?
     /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster,
     /// beyond what is provided as a base amount from the 'size' and any previously added additional storage.
@@ -160,8 +154,7 @@ extension DatabaseReplica {
     }
 }
 
-/// Optional API value serialized in the `private_connection` wire field.
-public struct DatabaseReplicaPrivateConnection: Codable {
+public struct DatabaseReplicaPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -227,8 +220,7 @@ extension DatabaseReplicaPrivateConnection {
     }
 }
 
-/// Typed representation of the `DatabaseVersionOptions` API schema.
-public struct DatabaseVersionOptions: Codable {
+public struct DatabaseVersionOptions: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["4.4","5.0"]
     public var versions: [String]?
@@ -249,8 +241,7 @@ extension DatabaseVersionOptions {
     }
 }
 
-/// Typed representation of the `DatabaseRegionOptions` API schema.
-public struct DatabaseRegionOptions: Codable {
+public struct DatabaseRegionOptions: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -271,8 +262,7 @@ extension DatabaseRegionOptions {
     }
 }
 
-/// Optional API value serialized in the `connection` wire field.
-public struct DatabaseReplicaConnection: Codable {
+public struct DatabaseReplicaConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -338,8 +328,7 @@ extension DatabaseReplicaConnection {
     }
 }
 
-/// Typed representation of the `DatabaseLayoutOptions` API schema.
-public struct DatabaseLayoutOptions: Codable {
+public struct DatabaseLayoutOptions: Codable, Sendable {
     /// An array of objects, each indicating the node sizes (otherwise referred to as slugs) that are available with
     /// various numbers of nodes in the database cluster. Each slugs denotes the node's identifier, CPU, and RAM (in
     /// that order).
@@ -361,14 +350,11 @@ extension DatabaseLayoutOptions {
     }
 }
 
-/// Typed representation of the `DatabaseUserRequest` API schema.
-public struct DatabaseUserRequest: Codable {
+public struct DatabaseUserRequest: Codable, Sendable {
     /// The name of a database user.
     /// - Example: "app-01"
     public var name: String
-    /// Optional object value serialized in the `mysql_settings` wire field.
     public var mysqlSettings: MysqlSettings?
-    /// Optional object value serialized in the `settings` wire field.
     public var settings: UserSettings?
 
     enum CodingKeys: String, CodingKey {

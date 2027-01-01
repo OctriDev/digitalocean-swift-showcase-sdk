@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// UpdateAnthropicAPIKeyOutput is used to return the updated Anthropic API key.
-public struct ApiUpdateAnthropicAPIKeyOutput: Codable, SdkResource {
+public struct ApiUpdateAnthropicAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Anthropic API Key Info
     public var apiKeyInfo: ApiAnthropicAPIKeyInfo?
     public var sdkResource = SdkResourceContext()
@@ -28,7 +26,7 @@ extension ApiUpdateAnthropicAPIKeyOutput {
 }
 
 /// UpdateAnthropicAPIKeyInputPublic is used to update an existing Anthropic API key for a specific agent.
-public struct ApiUpdateAnthropicAPIKeyInputPublic: Codable {
+public struct ApiUpdateAnthropicAPIKeyInputPublic: Codable, Sendable {
     /// Anthropic API key
     /// - Example: "\"sk-ant-12345678901234567890123456789012\""
     public var apiKey: String?

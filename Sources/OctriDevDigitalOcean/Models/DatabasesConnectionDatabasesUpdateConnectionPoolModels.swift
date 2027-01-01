@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesConnection domain models
-
-/// Typed representation of the `ConnectionPoolUpdate` API schema.
-public struct ConnectionPoolUpdate: Codable {
+public struct ConnectionPoolUpdate: Codable, Sendable {
     /// The PGBouncer transaction mode for the connection pool. The allowed values are session, transaction, and
     /// statement.
     /// - Example: "transaction"

@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Security domain models
-
-public struct SettingsTierCoverageValue: Codable {
+public struct SettingsTierCoverageValue: Codable, Sendable {
     /// - Example: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
     public var resources: [String]?
     /// - Example: ["production"]
@@ -30,9 +28,7 @@ extension SettingsTierCoverageValue {
     }
 }
 
-/// Optional object value serialized in the `settings` wire field.
-public struct SettingsSettings: Codable {
-    /// Optional object value serialized in the `suppressions` wire field.
+public struct SettingsSettings: Codable, Sendable {
     public var suppressions: SuppressedResourceRoot?
 
     enum CodingKeys: String, CodingKey {
@@ -51,13 +47,9 @@ extension SettingsSettings {
     }
 }
 
-/// Typed representation of the `Settings` API schema.
-public struct Settings: Codable, SdkResource {
-    /// Optional object value serialized in the `settings` wire field.
+public struct Settings: Codable, Sendable, SdkResource {
     public var settings: SettingsSettings?
-    /// Optional object value serialized in the `tier_coverage` wire field.
     public var tierCoverage: [String: SettingsTierCoverageValue]?
-    /// Optional object value serialized in the `plan_downgrades` wire field.
     public var planDowngrades: [String: PlanDowngrades]?
     public var sdkResource = SdkResourceContext()
 
@@ -88,7 +80,7 @@ extension Settings {
 }
 
 /// Resources moving to a tier at a given effective time.
-public struct PlanDowngrades: Codable {
+public struct PlanDowngrades: Codable, Sendable {
     /// URNs of resources that will be downgraded.
     /// - Example: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
     public var resources: [String]?

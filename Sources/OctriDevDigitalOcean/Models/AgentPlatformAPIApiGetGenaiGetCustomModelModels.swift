@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Response containing a single custom model (public)
-public struct ApiGetCustomModelOutputPublic: Codable, SdkResource {
+public struct ApiGetCustomModelOutputPublic: Codable, Sendable, SdkResource {
     /// Custom model - user-imported model from HuggingFace, Spaces, etc.
     public var model: ApiCustomModel?
     public var sdkResource = SdkResourceContext()

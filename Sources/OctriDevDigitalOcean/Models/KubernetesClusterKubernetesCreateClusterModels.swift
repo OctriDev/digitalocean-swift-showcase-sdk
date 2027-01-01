@@ -3,11 +3,7 @@
 
 import Foundation
 
-// KubernetesCluster domain models
-
-/// Typed representation of the `ClusterCreate` API schema.
-public struct ClusterCreate: Codable, SdkResource {
-    /// Optional object value serialized in the `kubernetes_cluster` wire field.
+public struct ClusterCreate: Codable, Sendable, SdkResource {
     public var kubernetesCluster: Cluster?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension ClusterCreate {
     }
 }
 
-/// Typed representation of the `ClusterRequest` API schema.
-public struct ClusterRequest: Codable {
+public struct ClusterRequest: Codable, Sendable {
     /// A human-readable name for a Kubernetes cluster.
     /// - Example: "prod-cluster-01"
     public var name: String
@@ -156,7 +151,7 @@ public struct ClusterRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case maintenancePolicy = "maintenance_policy"
         case controlPlaneFirewall = "control_plane_firewall"
         case clusterAutoscalerConfiguration = "cluster_autoscaler_configuration"

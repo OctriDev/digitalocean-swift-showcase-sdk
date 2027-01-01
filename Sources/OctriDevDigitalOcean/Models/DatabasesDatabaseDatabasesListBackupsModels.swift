@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Optional object value serialized in the `scheduled_backup_time` wire field.
-public struct DatabaseBackupsScheduledBackupTime: Codable {
+public struct DatabaseBackupsScheduledBackupTime: Codable, Sendable {
     /// The hour of the day when the backup is scheduled (in UTC).
     /// - Example: 20
     public var backupHour: Int?
@@ -39,11 +36,8 @@ extension DatabaseBackupsScheduledBackupTime {
     }
 }
 
-/// Typed representation of the `DatabaseBackups` API schema.
-public struct DatabaseBackups: Codable, SdkResource {
-    /// Required array value serialized in the `backups` wire field.
+public struct DatabaseBackups: Codable, Sendable, SdkResource {
     public var backups: [Backup]
-    /// Optional object value serialized in the `scheduled_backup_time` wire field.
     public var scheduledBackupTime: DatabaseBackupsScheduledBackupTime?
     /// If a backup is currently in progress, this attribute shows the percentage of completion. If no backup is in
     /// progress, this attribute will be hidden.

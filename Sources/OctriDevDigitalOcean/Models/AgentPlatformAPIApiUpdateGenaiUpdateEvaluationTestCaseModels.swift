@@ -3,22 +3,17 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
-/// Typed representation of the `ApiUpdateEvaluationTestCaseInputPublic` API schema.
-public struct ApiUpdateEvaluationTestCaseInputPublic: Codable {
+public struct ApiUpdateEvaluationTestCaseInputPublic: Codable, Sendable {
     /// Dataset against which the test‑case is executed.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var datasetUuid: String?
     /// Description of the test case.
     /// - Example: "example string"
     public var description: String?
-    /// Optional object value serialized in the `metrics` wire field.
     public var metrics: ApiEvaluationTestCaseMetricList?
     /// Name of the test case.
     /// - Example: "example name"
     public var name: String?
-    /// Optional object value serialized in the `star_metric` wire field.
     public var starMetric: ApiStarMetric?
     /// Test-case UUID to update
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
@@ -62,9 +57,7 @@ extension ApiUpdateEvaluationTestCaseInputPublic {
     }
 }
 
-/// Typed representation of the `ApiUpdateEvaluationTestCaseOutput` API schema.
-public struct ApiUpdateEvaluationTestCaseOutput: Codable, SdkResource {
-    /// Optional `string` value serialized in the `test_case_uuid` wire field.
+public struct ApiUpdateEvaluationTestCaseOutput: Codable, Sendable, SdkResource {
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var testCaseUuid: String?
     /// The new verson of the test case.

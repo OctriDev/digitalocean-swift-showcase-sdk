@@ -3,11 +3,9 @@
 
 import Foundation
 
-// AgentPlatformAPIApiSimulation domain models
-
 /// Breakdown of episode outcomes by judge verdict. Reused wherever a success / failure / inconclusive tally is
 /// reported (run row, result summary, per-scenario rollup).
-public struct ApiSimulationEpisodeCounts: Codable {
+public struct ApiSimulationEpisodeCounts: Codable, Sendable {
     /// Number of episodes with a FAILURE verdict.
     /// - Example: 123
     public var failureCount: Int?
@@ -41,7 +39,7 @@ extension ApiSimulationEpisodeCounts {
 }
 
 /// One execution of a scenario set against a candidate agent.
-public struct ApiSimulationRun: Codable {
+public struct ApiSimulationRun: Codable, Sendable {
     /// Configuration of the candidate agent under test for a simulation run.
     public var agentConfig: ApiCandidateAgentConfig?
     /// Time created at.
@@ -246,7 +244,7 @@ extension ApiSimulationRun {
 }
 
 /// Per-actor token accounting for a run or episode.
-public struct ApiSimulationTokenUsage: Codable {
+public struct ApiSimulationTokenUsage: Codable, Sendable {
     /// Tokens consumed by the candidate agent.
     /// - Example: "12345"
     public var candidateAgentTokens: String?
@@ -298,7 +296,7 @@ extension ApiSimulationTokenUsage {
 }
 
 /// One independent execution within a simulation run, including its trajectory and verdict.
-public struct ApiSimulationEpisode: Codable {
+public struct ApiSimulationEpisode: Codable, Sendable {
     /// Time created at.
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -445,7 +443,7 @@ extension ApiSimulationEpisode {
 }
 
 /// Aggregated final result of a simulation run: verdict counts plus token and duration totals.
-public struct ApiSimulationRunResultSummary: Codable {
+public struct ApiSimulationRunResultSummary: Codable, Sendable {
     /// Per-actor token accounting for a run or episode.
     public var tokenUsage: ApiSimulationTokenUsage?
     /// Total wall-clock duration across the run, in seconds.

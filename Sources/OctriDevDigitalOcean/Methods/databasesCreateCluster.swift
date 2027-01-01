@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DatabasesMethods {
-    public struct DatabasesCreateClusterOptions: Codable {
+    public struct DatabasesCreateClusterOptions: Codable, Sendable {
         public var name: String
         public var engine: DatabasesCreateClusterRequestBodyEngine
         public var numNodes: Int

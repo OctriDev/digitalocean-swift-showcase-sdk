@@ -3,10 +3,7 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
-/// Typed representation of the `RotateSecretResponse` API schema.
-public struct RotateSecretResponse: Codable, SdkResource {
+public struct RotateSecretResponse: Codable, Sendable, SdkResource {
     /// The new webhook secret, shown once.
     /// - Example: "whsec_f6e5d4c3b2a1"
     public var webhookSecret: String?

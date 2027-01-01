@@ -8,6 +8,37 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
+    /// To create presigned URLs for evaluation dataset file upload, send a POST request to
+    /// `/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls`.
+    ///
+    /// - Parameters:
+    ///   - files: A list of files to generate presigned URLs for.
+    public static func genaiCreateEvaluationDatasetFileUploadPresignedUrls(
+        config: ClientConfig,
+        files: [ApiPresignedUrlFile]? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiCreateDataSourceFileUploadPresignedUrlsOutput {
+        let requestBody = GenaiCreateEvaluationDatasetFileUploadPresignedUrlsRequestBody(files: files)
+
+        let responseEnvelope: SdkResponse<ApiCreateDataSourceFileUploadPresignedUrlsOutput> = try await sdkRequest(
+            "POST",
+            "/v2/gen-ai/evaluation_datasets/file_upload_presigned_urls",
+            config: config,
+            body: requestBody,
+            decoder: .json,
+            operationId: "genai_create_evaluation_dataset_file_upload_presigned_urls",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+
     /// To delete an evaluation dataset, send a DELETE request to `/v2/genai/evaluation_datasets/{dataset_uuid}`. This
     /// works for both model and agent evaluation datasets.
     ///
@@ -89,5 +120,14 @@ extension AgentPlatformApiMethods {
             ]
         )
         return responseEnvelope.sdkResource()
+    }
+}
+
+struct GenaiCreateEvaluationDatasetFileUploadPresignedUrlsRequestBody: Encodable {
+    var files: [ApiPresignedUrlFile]?
+
+    func encode(to encoder: Encoder) throws {
+        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
+        try keyedContainer.encodeIfPresent(self.files, forKey: SdkCodingKey("files"))
     }
 }

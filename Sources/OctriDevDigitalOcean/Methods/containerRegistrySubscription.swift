@@ -13,6 +13,7 @@ extension ContainerRegistryMethods {
     /// send a GET request to `/v2/registry/subscription`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryGetSubscription(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil
@@ -37,6 +38,7 @@ extension ContainerRegistryMethods {
     ///   - tierSlug: The slug of the subscription tier to sign up for.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryUpdateSubscription(
         config: ClientConfig,
         tierSlug: RegistryUpdateSubscriptionRequestBodyTierSlug? = nil,

@@ -34,4 +34,112 @@ extension AgentPlatformApiMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
+    public struct GenaiUpdateCustomModelMetadataOptions: Codable, Sendable {
+        public var uuid: String
+        public var description: String?
+        public var inputModalities: [String]?
+        public var license: String?
+        public var name: String?
+        public var outputModalities: [String]?
+        public var parameters: String?
+        public var tags: CustomModelTags?
+        public var uuid2: String?
+
+        public init(
+            uuid: String,
+            description: String? = nil,
+            inputModalities: [String]? = nil,
+            license: String? = nil,
+            name: String? = nil,
+            outputModalities: [String]? = nil,
+            parameters: String? = nil,
+            tags: CustomModelTags? = nil,
+            uuid2: String? = nil
+        ) {
+            self.uuid = uuid
+            self.description = description
+            self.inputModalities = inputModalities
+            self.license = license
+            self.name = name
+            self.outputModalities = outputModalities
+            self.parameters = parameters
+            self.tags = tags
+            self.uuid2 = uuid2
+        }
+    }
+
+    /// Updates metadata for a custom model identified by its UUID. Supply any metadata fields you want to change;
+    /// non-empty `input_modalities` and `output_modalities` lists replace the existing lists and are supported only for
+    /// Spaces-imported models. A 200 response returns the updated custom model.
+    ///
+    /// To update custom model metadata, send a PATCH request to `/v2/gen-ai/custom_models/{uuid}/metadata`.
+    ///
+    /// - Parameters:
+    ///   - uuid: UUID of the custom model to update
+    ///   - inputModalities: Optional new input modalities for the model (replaces
+    ///     existing list when non-empty). Spaces-imported models only.
+    ///   - outputModalities: Optional new output modalities for the model (replaces
+    ///     existing list when non-empty). Spaces-imported models only.
+    ///   - tags: User-defined tags for organizing models
+    ///   - uuid2: UUID of the custom model to update
+    public static func genaiUpdateCustomModelMetadata(
+        config: ClientConfig,
+        options: GenaiUpdateCustomModelMetadataOptions,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiUpdateCustomModelMetadataOutputPublic {
+        let requestBody = GenaiUpdateCustomModelMetadataRequestBody(options: options)
+
+        let responseEnvelope: SdkResponse<ApiUpdateCustomModelMetadataOutputPublic> = try await sdkRequest(
+            "PATCH",
+            ["/v2/gen-ai/custom_models/", sdkPathParameter("uuid", options.uuid), "/metadata"].joined(),
+            config: config,
+            body: requestBody,
+            decoder: .json,
+            operationId: "genai_update_custom_model_metadata",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+}
+
+struct GenaiUpdateCustomModelMetadataRequestBody: Encodable {
+    var description: String?
+    var inputModalities: [String]?
+    var license: String?
+    var name: String?
+    var outputModalities: [String]?
+    var parameters: String?
+    var tags: CustomModelTags?
+    var uuid2: String?
+
+    func encode(to encoder: Encoder) throws {
+        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
+        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(self.inputModalities, forKey: SdkCodingKey("input_modalities"))
+        try keyedContainer.encodeIfPresent(self.license, forKey: SdkCodingKey("license"))
+        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encodeIfPresent(self.outputModalities, forKey: SdkCodingKey("output_modalities"))
+        try keyedContainer.encodeIfPresent(self.parameters, forKey: SdkCodingKey("parameters"))
+        try keyedContainer.encodeIfPresent(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encodeIfPresent(self.uuid2, forKey: SdkCodingKey("uuid"))
+    }
+
+    init(options: AgentPlatformApiMethods.GenaiUpdateCustomModelMetadataOptions) {
+        self.description = options.description
+        self.inputModalities = options.inputModalities
+        self.license = options.license
+        self.name = options.name
+        self.outputModalities = options.outputModalities
+        self.parameters = options.parameters
+        self.tags = options.tags
+        self.uuid2 = options.uuid2
+    }
 }

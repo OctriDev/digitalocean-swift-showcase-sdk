@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum DomainsCreateRecordRequestBody {
+public indirect enum DomainsCreateRecordRequestBody: Sendable {
     case domainRecordARequest(DomainRecordARequest)
     case domainRecordAaaa(DomainRecordAaaa)
     case domainRecordCaa(DomainRecordCaa)

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayConnection domain models
-
 /// Set for `digitalocean_oauth` and `private_oauth` connections.
-public struct ConnectionOauth: Codable {
+public struct ConnectionOauth: Codable, Sendable {
     /// Provider scopes granted, or requested while pending.
     /// - Example: ["write:jira-work"]
     public var scopes: [String]?
@@ -40,7 +38,7 @@ extension ConnectionOauth {
 }
 
 /// Route through a VPC.
-public struct ConnectionNetworkVpc: Codable {
+public struct ConnectionNetworkVpc: Codable, Sendable {
     /// UUID of a VPC owned by your team.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var vpcUuid: String?
@@ -82,8 +80,7 @@ extension ConnectionNetworkVpc {
     }
 }
 
-/// Required object value serialized in the `destinations[]` wire field.
-public struct ConnectionNetworkVpcDestinationsItem: Codable {
+public struct ConnectionNetworkVpcDestinationsItem: Codable, Sendable {
     /// Host name or IP address. It must resolve only to private addresses.
     /// - Example: "jira.internal.example.com"
     public var host: String?
@@ -118,7 +115,7 @@ extension ConnectionNetworkVpcDestinationsItem {
 
 /// Present only while a connection is pending. Send the user to `connect_url`, then read the connection until it
 /// becomes active or expired.
-public struct ConnectionAuthorization: Codable {
+public struct ConnectionAuthorization: Codable, Sendable {
     /// Currently always `requires_authorization`.
     /// - Example: "requires_authorization"
     public var status: ConnectionAuthorizationStatus?
@@ -171,7 +168,7 @@ extension ConnectionAuthorization {
 
 /// Describes one non-sensitive value collected while configuring a provider connection. Clients can render these
 /// specifications generically.
-public struct ConnectionParameterSpec: Codable {
+public struct ConnectionParameterSpec: Codable, Sendable {
     /// Key of the value in `connection_parameters` or `credential_parameters`.
     /// - Example: "site_url"
     public var key: String?
@@ -259,7 +256,7 @@ extension ConnectionParameterSpec {
 
 /// One connection of any kind. Everything every kind has stays on the envelope, so a reader takes an ID, a status
 /// or a provider without first asking what kind it is; only the members a kind alone has move into details.
-public struct Connection: Codable {
+public struct Connection: Codable, Sendable {
     /// Opaque connection ID.
     /// - Example: "39f9f768-a7f9-4c91-9557-3328c53dd054"
     public var id: String?
@@ -421,7 +418,7 @@ extension Connection {
 }
 
 /// Routes a connection's calls through a private network instead of the public internet.
-public struct ConnectionNetwork: Codable {
+public struct ConnectionNetwork: Codable, Sendable {
     /// Route through a VPC.
     public var vpc: ConnectionNetworkVpc?
 

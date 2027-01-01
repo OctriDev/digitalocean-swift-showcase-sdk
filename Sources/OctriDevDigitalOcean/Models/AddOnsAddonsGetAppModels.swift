@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AddOns domain models
-
-/// Typed representation of the `AddonsDimensionVolumeWithPrice` API schema.
-public struct AddonsDimensionVolumeWithPrice: Codable {
+public struct AddonsDimensionVolumeWithPrice: Codable, Sendable {
     /// Unique identifier for the addon.
     /// - Example: 123
     public var id: Int
@@ -45,8 +42,7 @@ extension AddonsDimensionVolumeWithPrice {
     }
 }
 
-/// Typed representation of the `AddonsPlan` API schema.
-public struct AddonsPlan: Codable {
+public struct AddonsPlan: Codable, Sendable {
     /// ID of a given plan.
     /// - Example: 1
     public var id: Int
@@ -169,7 +165,7 @@ extension AddonsPlan {
     }
 }
 
-public indirect enum AddonsFeatureValue {
+public indirect enum AddonsFeatureValue: Sendable {
     case stringValue(String)
     case boolValue(Bool)
 }
@@ -202,8 +198,7 @@ extension AddonsFeatureValue: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `AddonsDimensionWithPrice` API schema.
-public struct AddonsDimensionWithPrice: Codable {
+public struct AddonsDimensionWithPrice: Codable, Sendable {
     /// Unique identifier for the dimension.
     /// - Example: 1
     public var id: Int
@@ -260,8 +255,7 @@ extension AddonsDimensionWithPrice {
     }
 }
 
-/// Typed representation of the `AddonsFeature` API schema.
-public struct AddonsFeature: Codable {
+public struct AddonsFeature: Codable, Sendable {
     /// Unique identifier for the app feature.
     /// - Example: 1
     public var id: Int
@@ -330,8 +324,7 @@ extension AddonsFeature {
     }
 }
 
-/// Typed representation of the `AddonsAppInfo` API schema.
-public struct AddonsAppInfo: Codable {
+public struct AddonsAppInfo: Codable, Sendable {
     /// The slug identifier for the application associated with the resource.
     /// - Example: "example-app"
     public var appSlug: String
@@ -369,9 +362,7 @@ extension AddonsAppInfo {
     }
 }
 
-/// Typed representation of the `AddonsGetApp` API schema.
-public struct AddonsGetApp: Codable, SdkResource {
-    /// Optional array value serialized in the `apps` wire field.
+public struct AddonsGetApp: Codable, Sendable, SdkResource {
     public var apps: [AddonsAppInfo]?
     public var sdkResource = SdkResourceContext()
 

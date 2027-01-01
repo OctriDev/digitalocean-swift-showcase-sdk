@@ -3,14 +3,11 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Information about updating a model router
-public struct ApiUpdateModelRouterInputPublic: Codable {
+public struct ApiUpdateModelRouterInputPublic: Codable, Sendable {
     /// Model router description
     /// - Example: "\"My Model Router Description\""
     public var description: String?
-    /// Optional array value serialized in the `fallback_models` wire field.
     public var fallbackModels: [[String: JSONValue]]?
     /// Model router name: lowercase, at most 255 characters, only a-z, 0-9, and hyphens
     /// - Example: "\"my-model-router\""
@@ -64,7 +61,7 @@ extension ApiUpdateModelRouterInputPublic {
 }
 
 /// Information about an updated model router
-public struct ApiUpdateModelRouterOutput: Codable, SdkResource {
+public struct ApiUpdateModelRouterOutput: Codable, Sendable, SdkResource {
     /// Model router
     public var modelRouter: ApiModelRouter?
     public var sdkResource = SdkResourceContext()

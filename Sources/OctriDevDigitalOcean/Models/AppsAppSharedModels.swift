@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsApp domain models
-
-/// Typed representation of the `AppVariableDefinition` API schema.
-public struct AppVariableDefinition: Codable {
+public struct AppVariableDefinition: Codable, Sendable {
     /// The variable name
     /// - Example: "BASE_URL"
     public var key: String
@@ -54,8 +51,7 @@ extension AppVariableDefinition {
     }
 }
 
-/// Typed representation of the `AppResponse` API schema.
-public struct AppResponse: Codable, SdkResource {
+public struct AppResponse: Codable, Sendable, SdkResource {
     /// An application's configuration and status.
     public var app: App?
     public var sdkResource = SdkResourceContext()
@@ -76,20 +72,14 @@ extension AppResponse {
     }
 }
 
-/// Typed representation of the `AppStaticSiteSpec` API schema.
-public struct AppStaticSiteSpec: Codable {
+public struct AppStaticSiteSpec: Codable, Sendable {
     /// The name. Must be unique across all components within the same app.
     /// - Example: "api"
     public var name: String
-    /// Optional object value serialized in the `git` wire field.
     public var git: AppsGitSourceSpec?
-    /// Optional object value serialized in the `github` wire field.
     public var github: AppsGithubSourceSpec?
-    /// Optional object value serialized in the `gitlab` wire field.
     public var gitlab: AppsGitlabSourceSpec?
-    /// Optional object value serialized in the `bitbucket` wire field.
     public var bitbucket: AppsBitbucketSourceSpec?
-    /// Optional object value serialized in the `image` wire field.
     public var image: AppsImageSourceSpec?
     /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this
     /// component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -128,7 +118,6 @@ public struct AppStaticSiteSpec: Codable {
     /// Platform will automatically scan for these directory names: `_static`, `dist`, `public`, `build`.
     /// - Example: "dist/"
     public var outputDir: String?
-    /// Optional API value serialized in the `cors` wire field.
     public var cors: AppStaticSiteSpecCors?
     /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
     public var routes: [AppRouteSpec]?
@@ -227,8 +216,7 @@ extension AppStaticSiteSpec {
     }
 }
 
-/// Typed representation of the `AppDatabaseSpec` API schema.
-public struct AppDatabaseSpec: Codable {
+public struct AppDatabaseSpec: Codable, Sendable {
     /// The database's name. The name must be unique across all components within the same app and cannot use
     /// capital letters.
     /// - Example: "prod-db"
@@ -300,8 +288,7 @@ extension AppDatabaseSpec {
     }
 }
 
-/// Optional API value serialized in the `cors` wire field.
-public struct AppStaticSiteSpecCors: Codable {
+public struct AppStaticSiteSpecCors: Codable, Sendable {
     /// The set of allowed CORS origins.
     /// - Example: [{"exact":"https://www.example.com"},{"regex":"^.*example.com"}]
     public var allowOrigins: [AppsStringMatch]?
@@ -361,22 +348,21 @@ extension AppStaticSiteSpecCors {
     }
 }
 
-/// Typed representation of the `AppEvent` API schema.
-public struct AppEvent: Codable {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct AppEvent: Codable, Sendable {
+    /// The ID of the event (UUID)
     /// - Example: "ba32b134-569c-4c0c-ba02-8ffdb0492ece"
     public var id: String?
     /// The type of event
     /// - Example: "DEPLOYMENT"
     public var type: AppEventType?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
+    /// When the event was created
     /// - Example: "2023-10-01T12:00:00Z"
     public var createdAt: Date?
     /// For deployment events, this is the same as the deployment's ID. For autoscaling events, this is the
     /// deployment that was autoscaled.
     /// - Example: "c020763f-ddb7-4112-a0df-7f01c69fc00b"
     public var deploymentId: String?
-    /// Optional object value serialized in the `deployment` wire field.
+    /// An app deployment
     public var deployment: AppsDeployment?
     /// Autoscaling event details. Only present for autoscaling events.
     public var autoscaling: AppEventAutoscaling?
@@ -426,37 +412,37 @@ extension AppEvent {
 }
 
 /// An application's configuration and status.
-public struct App: Codable {
+public struct App: Codable, Sendable {
     /// The desired configuration of an application.
     public var spec: AppSpec
-    /// Optional object value serialized in the `active_deployment` wire field.
+    /// An app deployment
     public var activeDeployment: AppsDeployment?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
+    /// The creation time of the app
     /// - Example: "2020-11-19T20:27:18Z"
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `default_ingress` wire field.
+    /// The default hostname on which the app is accessible
     /// - Example: "digitalocean.com"
     public var defaultIngress: String?
-    /// Optional array value serialized in the `domains` wire field.
+    /// Contains all domains for the app
     public var domains: [AppsDomain]?
-    /// Optional `string` value serialized in the `id` wire field.
+    /// The ID of the application
     /// - Example: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
     public var id: String?
-    /// Optional object value serialized in the `in_progress_deployment` wire field.
+    /// An app deployment
     public var inProgressDeployment: AppsDeployment?
-    /// Optional `date-time`-formatted value serialized in the `last_deployment_created_at` wire field.
+    /// The creation time of the last deployment
     /// - Example: "2020-11-19T20:27:18Z"
     public var lastDeploymentCreatedAt: Date?
-    /// Optional `string` value serialized in the `live_domain` wire field.
+    /// The live domain of the app
     /// - Example: "live_domain"
     public var liveDomain: String?
-    /// Optional `string` value serialized in the `live_url` wire field.
+    /// The live URL of the app
     /// - Example: "google.com"
     public var liveUrl: String?
-    /// Optional `string` value serialized in the `live_url_base` wire field.
+    /// The live URL base of the app, the URL excluding the path
     /// - Example: "digitalocean.com"
     public var liveUrlBase: String?
-    /// Optional `string` value serialized in the `owner_uuid` wire field.
+    /// The ID of the account to which the application belongs
     /// - Example: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
     public var ownerUuid: String?
     /// The most recent pending deployment. For CreateApp and UpdateApp transactions this is guaranteed to reflect
@@ -465,19 +451,18 @@ public struct App: Codable {
     /// Requires `project:read` scope.
     /// - Example: "88b72d1a-b78a-4d9f-9090-b53c4399073f"
     public var projectId: String?
-    /// Optional object value serialized in the `region` wire field.
+    /// Geographical information about an app origin
     public var region: AppsRegion?
-    /// Optional `string` value serialized in the `tier_slug` wire field.
+    /// The current pricing tier slug of the app
     /// - Example: "basic"
     public var tierSlug: String?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
+    /// Time of the app's last configuration update
     /// - Example: "2020-12-01T00:42:16Z"
     public var updatedAt: Date?
     /// The deployment that the app is pinned to.
     public var pinnedDeployment: AppsDeployment?
-    /// Optional array value serialized in the `dedicated_ips` wire field.
+    /// The dedicated egress IP addresses associated with the app.
     public var dedicatedIps: [AppsDedicatedEgressIp]?
-    /// Optional object value serialized in the `vpc` wire field.
     public var vpc: AppsVpc?
 
     enum CodingKeys: String, CodingKey {
@@ -593,7 +578,7 @@ extension App {
 }
 
 /// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
-public struct AppMaintenanceSpec: Codable {
+public struct AppMaintenanceSpec: Codable, Sendable {
     /// Indicates whether maintenance mode should be enabled for the app.
     /// - Example: true
     public var enabled: Bool?

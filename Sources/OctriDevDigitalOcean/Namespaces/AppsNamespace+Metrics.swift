@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Retrieve daily bandwidth usage metrics for a single app.
+    /// Retrieve daily bandwidth usage metrics for a single app.
     public func getMetricsBandwidthDaily(
         appId: String,
         date: Date? = nil,
@@ -22,7 +22,7 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieve daily bandwidth usage metrics for multiple apps.
+    /// Retrieve daily bandwidth usage metrics for multiple apps.
     public func listMetricsBandwidthDaily(
         appIds: [String],
         date: Date? = nil,

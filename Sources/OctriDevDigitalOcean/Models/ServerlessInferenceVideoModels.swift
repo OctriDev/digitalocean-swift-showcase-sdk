@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServerlessInferenceVideo domain models
-
 /// Download location for a completed video when a presigned URL is available.
-public struct VideoGenerationOutput: Codable {
+public struct VideoGenerationOutput: Codable, Sendable {
     /// Presigned URL for the generated MP4.
     /// - Example: "https://example.com/output.mp4"
     public var url: String?
@@ -34,11 +32,10 @@ extension VideoGenerationOutput {
 }
 
 /// Status of an asynchronous video generation job.
-public struct VideoGeneration: Codable, SdkResource {
+public struct VideoGeneration: Codable, Sendable, SdkResource {
     /// The video generation job identifier.
     /// - Example:
-    /// "video_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDo7dmlkZW9faWQ6ZGExYjFmYzMtYTM3NC00MmM0LTgxM
-    /// WMtOWE5NmE3ZWY0OTIz"
+    /// "video_bGl0ZWxsbTpjdXN0b21fbGxtX3Byb3ZpZGVyOm9wZW5haTttb2RlbF9pZDo7dmlkZW9faWQ6ZGExYjFmYzMtYTM3NC00MmM0LTgxMWMtOWE5NmE3ZWY0OTIz"
     public var id: String
     /// Job status. Poll until the value is a terminal state such as `completed` or `failed`.
     /// - Example: "processing"

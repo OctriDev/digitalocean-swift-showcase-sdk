@@ -7,18 +7,18 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class InsightsNamespace {
+public final class InsightsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list alert instances for your account, send a GET request to `/v2/insights/alert-instances`. Alert instances are
-/// read-only records of alert rule firings against your resources. Results can optionally be filtered by `status`,
-/// `rule_id`, or `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because the list is
-/// append-only and continuously growing, offset-based pagination is best-effort: newly triggered instances may shift
-/// older rows onto subsequent pages between fetches. For stable pagination, filter by `rule_id` or a fixed time window
-/// on the client side.
+    /// To list alert instances for your account, send a GET request to `/v2/insights/alert-instances`. Alert instances
+    /// are read-only records of alert rule firings against your resources. Results can optionally be filtered by
+    /// `status`, `rule_id`, or `resource_urn`. Results are ordered by `triggered_at` descending (newest first). Because
+    /// the list is append-only and continuously growing, offset-based pagination is best-effort: newly triggered
+    /// instances may shift older rows onto subsequent pages between fetches. For stable pagination, filter by `rule_id`
+    /// or a fixed time window on the client side.
     public func listAlertInstances(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -38,7 +38,7 @@ public class InsightsNamespace {
         )
     }
 
-/// To retrieve a single alert instance, send a GET request to `/v2/insights/alert-instances/{id}`.
+    /// To retrieve a single alert instance, send a GET request to `/v2/insights/alert-instances/{id}`.
     public func getAlertInstance(
         id: String,
         requestOptions: RequestOptions? = nil
@@ -50,8 +50,8 @@ public class InsightsNamespace {
         )
     }
 
-/// To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`. Results are paginated with
-/// `page` and `per_page` (default `20`, maximum `200`). Optionally filter by `resource_urn`.
+    /// To list alert rules for your account, send a GET request to `/v2/insights/alert-rules`. Results are paginated
+    /// with `page` and `per_page` (default `20`, maximum `200`). Optionally filter by `resource_urn`.
     public func listAlertRules(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -67,10 +67,10 @@ public class InsightsNamespace {
         )
     }
 
-/// Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with `name`, `query`,
-/// `thresholds`, and at least one `notification_channels` binding; `status` defaults to `ALERT_RULE_STATUS_ACTIVE` and
-/// `re_alert_duration` defaults to `RE_ALERT_DURATION_4H` when omitted. Use a dotted OpenTelemetry metric name for
-/// `query.metric`, such as `do.droplets.cpu_utilization`.
+    /// Creates an alert rule for a metric query and its configured thresholds. Provide a `spec` with `name`, `query`,
+    /// `thresholds`, and at least one `notification_channels` binding; `status` defaults to `ALERT_RULE_STATUS_ACTIVE`
+    /// and `re_alert_duration` defaults to `RE_ALERT_DURATION_4H` when omitted. Use a dotted OpenTelemetry metric name
+    /// for `query.metric`, such as `do.droplets.cpu_utilization`.
     ///
     /// To create an alert rule, send a POST request to `/v2/insights/alert-rules` with a `spec` containing `name`,
     /// `query`, `thresholds`, and at least one `notification_channels` binding. `status` defaults to
@@ -88,14 +88,14 @@ public class InsightsNamespace {
         )
     }
 
-/// To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`.
+    /// To retrieve an alert rule, send a GET request to `/v2/insights/alert-rules/{id}`.
     public func getAlertRule(id: String, requestOptions: RequestOptions? = nil) async throws -> AlertRuleResponse {
         return try await InsightsMethods.insightsGetAlertRule(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// This PUT endpoint uses merge semantics. To update an alert rule, send a request to `/v2/insights/alert-rules/{id}`
-/// with a full `spec`. Omit `notification_channels` to keep existing bindings. Omit `status` or `re_alert_duration` to
-/// keep those existing values.
+    /// This PUT endpoint uses merge semantics. To update an alert rule, send a request to
+    /// `/v2/insights/alert-rules/{id}` with a full `spec`. Omit `notification_channels` to keep existing bindings. Omit
+    /// `status` or `re_alert_duration` to keep those existing values.
     public func updateAlertRule(
         id: String,
         spec: AlertRuleSpec,
@@ -111,14 +111,14 @@ public class InsightsNamespace {
         )
     }
 
-/// To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`.
+    /// To delete an alert rule, send a DELETE request to `/v2/insights/alert-rules/{id}`.
     @discardableResult
     public func deleteAlertRule(id: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await InsightsMethods.insightsDeleteAlertRule(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
-/// Results are paginated with `page` and `per_page` (default `20`, maximum `200`).
+    /// To list all notification channels for your account, send a GET request to `/v2/insights/notification-channels`.
+    /// Results are paginated with `page` and `per_page` (default `20`, maximum `200`).
     public func listNotificationChannels(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -134,10 +134,10 @@ public class InsightsNamespace {
 }
 
 extension InsightsNamespace {
-/// To create a notification channel, send a POST request to `/v2/insights/notification-channels` with a `name` and
-/// exactly one of `email`, `slack`, or `webhook`. Email recipients must be verified team member addresses. Webhook URLs
-/// must use HTTPS. Secret fields (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads never
-/// return secret values; they include optional `*_status` objects when a secret is configured.
+    /// To create a notification channel, send a POST request to `/v2/insights/notification-channels` with a `name` and
+    /// exactly one of `email`, `slack`, or `webhook`. Email recipients must be verified team member addresses. Webhook
+    /// URLs must use HTTPS. Secret fields (`slack.webhook_url`, webhook credentials) are write-only. Subsequent reads
+    /// never return secret values; they include optional `*_status` objects when a secret is configured.
     public func createNotificationChannel(
         name: String,
         email: EmailNotificationConfig? = nil,
@@ -155,9 +155,9 @@ extension InsightsNamespace {
         )
     }
 
-/// To retrieve a notification channel, send a GET request to `/v2/insights/notification-channels/{id}`. Secret
-/// credentials are never returned. When a secret is configured, the response includes an optional `*_status` object
-/// (for example `webhook_url_status`) with `configured: true`.
+    /// To retrieve a notification channel, send a GET request to `/v2/insights/notification-channels/{id}`. Secret
+    /// credentials are never returned. When a secret is configured, the response includes an optional `*_status` object
+    /// (for example `webhook_url_status`) with `configured: true`.
     public func getNotificationChannel(
         id: String,
         requestOptions: RequestOptions? = nil
@@ -169,10 +169,10 @@ extension InsightsNamespace {
         )
     }
 
-/// To update a notification channel, send a PUT request to `/v2/insights/notification-channels/{id}` with a `name` and
-/// exactly one of `email`, `slack`, or `webhook`. Sending a secret field rotates it; omitting the secret field keeps
-/// the existing value. Responses never return secret values; they include optional `*_status` objects when a secret is
-/// configured.
+    /// To update a notification channel, send a PUT request to `/v2/insights/notification-channels/{id}` with a `name`
+    /// and exactly one of `email`, `slack`, or `webhook`. Sending a secret field rotates it; omitting the secret field
+    /// keeps the existing value. Responses never return secret values; they include optional `*_status` objects when a
+    /// secret is configured.
     public func updateNotificationChannel(
         id: String,
         name: String,
@@ -192,8 +192,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To delete a notification channel, send a DELETE request to `/v2/insights/notification-channels/{id}`. Deleting a
-/// channel that is still referenced by one or more alert rules returns `409 Conflict`.
+    /// To delete a notification channel, send a DELETE request to `/v2/insights/notification-channels/{id}`. Deleting a
+    /// channel that is still referenced by one or more alert rules returns `409 Conflict`.
     @discardableResult
     public func deleteNotificationChannel(
         id: String,
@@ -206,8 +206,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To evaluate a PromQL expression at a single point in time, send a GET request to
-/// `/v2/insights/query/{region}/prom/api/v1/query`.
+    /// To evaluate a PromQL expression at a single point in time, send a GET request to
+    /// `/v2/insights/query/{region}/prom/api/v1/query`.
     public func getPromQuery(
         region: String,
         query: String,
@@ -225,8 +225,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To evaluate a PromQL expression at a single point in time, send a POST request to
-/// `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded` parameters.
+    /// To evaluate a PromQL expression at a single point in time, send a POST request to
+    /// `/v2/insights/query/{region}/prom/api/v1/query` with `application/x-www-form-urlencoded` parameters.
     public func postPromQuery(
         region: String,
         query: String,
@@ -244,8 +244,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To evaluate a PromQL expression over a time range, send a GET request to
-/// `/v2/insights/query/{region}/prom/api/v1/query_range`.
+    /// To evaluate a PromQL expression over a time range, send a GET request to
+    /// `/v2/insights/query/{region}/prom/api/v1/query_range`.
     public func getPromQueryRange(
         region: String,
         query: String,
@@ -267,8 +267,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To evaluate a PromQL expression over a time range, send a POST request to
-/// `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
+    /// To evaluate a PromQL expression over a time range, send a POST request to
+    /// `/v2/insights/query/{region}/prom/api/v1/query_range` with `application/x-www-form-urlencoded` parameters.
     public func postPromQueryRange(
         region: String,
         query: String,
@@ -292,7 +292,7 @@ extension InsightsNamespace {
 }
 
 extension InsightsNamespace {
-/// To list label names, send a GET request to `/v2/insights/query/{region}/prom/api/v1/labels`.
+    /// To list label names, send a GET request to `/v2/insights/query/{region}/prom/api/v1/labels`.
     public func getPromLabels(
         region: String,
         start: String? = nil,
@@ -310,8 +310,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels` with
-/// `application/x-www-form-urlencoded` parameters.
+    /// To list label names, send a POST request to `/v2/insights/query/{region}/prom/api/v1/labels` with
+    /// `application/x-www-form-urlencoded` parameters.
     public func postPromLabels(
         region: String,
         start: String? = nil,
@@ -329,8 +329,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To list values for a label name, send a GET request to
-/// `/v2/insights/query/{region}/prom/api/v1/label/{name}/values`.
+    /// To list values for a label name, send a GET request to
+    /// `/v2/insights/query/{region}/prom/api/v1/label/{name}/values`.
     public func getPromLabelValues(
         region: String,
         name: String,
@@ -350,8 +350,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To find series matching one or more selectors, send a GET request to
-/// `/v2/insights/query/{region}/prom/api/v1/series`.
+    /// To find series matching one or more selectors, send a GET request to
+    /// `/v2/insights/query/{region}/prom/api/v1/series`.
     public func getPromSeries(
         region: String,
         match: [String],
@@ -369,8 +369,8 @@ extension InsightsNamespace {
         )
     }
 
-/// To find series matching one or more selectors, send a POST request to
-/// `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded` parameters.
+    /// To find series matching one or more selectors, send a POST request to
+    /// `/v2/insights/query/{region}/prom/api/v1/series` with `application/x-www-form-urlencoded` parameters.
     public func postPromSeries(
         region: String,
         match: [String],
@@ -388,10 +388,10 @@ extension InsightsNamespace {
         )
     }
 
-/// To search log records in a region, send a POST request to `/v2/insights/query/{region}/logs/search` with a JSON body
-/// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
-/// `pagination.limit` defaults to 100 and is clamped to 1000. Cursor pagination requires ordering by `timestamp` alone;
-/// other sort orders return `has_more: false` and cannot be paged.
+    /// To search log records in a region, send a POST request to `/v2/insights/query/{region}/logs/search` with a JSON
+    /// body describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7
+    /// days. `pagination.limit` defaults to 100 and is clamped to 1000. Cursor pagination requires ordering by
+    /// `timestamp` alone; other sort orders return `has_more: false` and cannot be paged.
     public func postLogsSearch(
         region: String,
         timeRange: LogsTimeRange,
@@ -411,20 +411,20 @@ extension InsightsNamespace {
         )
     }
 
-/// To search traces in a region, send a POST request to `/v2/insights/query/{region}/traces/search` with a JSON body
-/// describing the time range, optional filter, ordering, and pagination. Each result is one trace, aggregated from all
-/// of its spans in the time range. A trace is included when at least one of its spans matches `filter`. The time range
-/// must not exceed 7 days (`168h`). `pagination.limit` defaults to 100 (also used when `limit` is `0`) and must be
-/// between 0 and 1000. Results are ordered by `started` descending unless `orderBy` is set. JSON field names are
-/// camelCase (`timeRange`, `orderBy`, `hasMore`, `traceId`). Unknown request properties, invalid filters, and
-/// out-of-range values are rejected with `400`. Each request searches a single region; there is no multi-region search.
-/// Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`,
-/// `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests time out after 60 seconds. Errors produced by the
-/// traces service (`400`) have a `text/plain` body containing a short message. Authentication and authorization errors
-/// (`401`, `403`), rate limiting (`429`), and routing errors (for example, `404` for an unknown region) come from the
-/// API gateway and use the standard JSON error object with `id` and `message`. `403` is also returned for accounts that
-/// are in a trial or not in good standing. If the regional traces backend cannot be reached, the response is `502` with
-/// a `text/plain` body.
+    /// To search traces in a region, send a POST request to `/v2/insights/query/{region}/traces/search` with a JSON
+    /// body describing the time range, optional filter, ordering, and pagination. Each result is one trace, aggregated
+    /// from all of its spans in the time range. A trace is included when at least one of its spans matches `filter`.
+    /// The time range must not exceed 7 days (`168h`). `pagination.limit` defaults to 100 (also used when `limit` is
+    /// `0`) and must be between 0 and 1000. Results are ordered by `started` descending unless `orderBy` is set. JSON
+    /// field names are camelCase (`timeRange`, `orderBy`, `hasMore`, `traceId`). Unknown request properties, invalid
+    /// filters, and out-of-range values are rejected with `400`. Each request searches a single region; there is no
+    /// multi-region search. Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`,
+    /// `nyc2`, `nyc3`, `ric1`, `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests time out after 60 seconds.
+    /// Errors produced by the traces service (`400`) have a `text/plain` body containing a short message.
+    /// Authentication and authorization errors (`401`, `403`), rate limiting (`429`), and routing errors (for example,
+    /// `404` for an unknown region) come from the API gateway and use the standard JSON error object with `id` and
+    /// `message`. `403` is also returned for accounts that are in a trial or not in good standing. If the regional
+    /// traces backend cannot be reached, the response is `502` with a `text/plain` body.
     public func postTracesSearch(
         region: String,
         timeRange: TracesTimeRange,
@@ -444,20 +444,21 @@ extension InsightsNamespace {
         )
     }
 
-/// To retrieve a single trace and all of its spans, send a GET request to
-/// `/v2/insights/query/{region}/traces/{trace_id}`. Only spans that started within the lookup window are returned. The
-/// window defaults to the last 7 days and can be narrowed with the `from` and `to` query parameters; it must not exceed
-/// 7 days, and `from` must not be after `to`. Spans are returned ordered by start time. At most 10,000 spans are
-/// returned; `truncated` is `true` when the trace has more. A trace ID with no spans in the window returns `404`, as do
-/// malformed or uppercase trace IDs. A trace is only resolvable in the region that ingested it; querying another region
-/// also returns `404`. Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`, `lon1`, `mem1`, `nyc1`, `nyc2`,
-/// `nyc3`, `ric1`, `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests time out after 60 seconds. Errors
-/// produced by the traces service (`400`, and `404` when no trace is found) have a `text/plain` body containing a short
-/// message. Authentication and authorization errors (`401`, `403`), rate limiting (`429`), and routing errors (for
-/// example, `404` for an unknown region) come from the API gateway and use the standard JSON error object with `id` and
-/// `message`. `403` is also returned for accounts that are in a trial or not in good standing. If the regional traces
-/// backend cannot be reached, the response is `502` with a `text/plain` body. JSON field names are camelCase
-/// (`traceId`, `spanId`, `startTime`, `endTime`, `durationNs`, `serviceName`, `statusCode`, `parentSpanId`).
+    /// To retrieve a single trace and all of its spans, send a GET request to
+    /// `/v2/insights/query/{region}/traces/{trace_id}`. Only spans that started within the lookup window are returned.
+    /// The window defaults to the last 7 days and can be narrowed with the `from` and `to` query parameters; it must
+    /// not exceed 7 days, and `from` must not be after `to`. Spans are returned ordered by start time. At most 10,000
+    /// spans are returned; `truncated` is `true` when the trace has more. A trace ID with no spans in the window
+    /// returns `404`, as do malformed or uppercase trace IDs. A trace is only resolvable in the region that ingested
+    /// it; querying another region also returns `404`. Supported regions are `ams2`, `ams3`, `atl1`, `blr1`, `fra1`,
+    /// `lon1`, `mem1`, `nyc1`, `nyc2`, `nyc3`, `ric1`, `sfo1`, `sfo2`, `sfo3`, `sgp1`, `syd1`, and `tor1`. Requests
+    /// time out after 60 seconds. Errors produced by the traces service (`400`, and `404` when no trace is found) have
+    /// a `text/plain` body containing a short message. Authentication and authorization errors (`401`, `403`), rate
+    /// limiting (`429`), and routing errors (for example, `404` for an unknown region) come from the API gateway and
+    /// use the standard JSON error object with `id` and `message`. `403` is also returned for accounts that are in a
+    /// trial or not in good standing. If the regional traces backend cannot be reached, the response is `502` with a
+    /// `text/plain` body. JSON field names are camelCase (`traceId`, `spanId`, `startTime`, `endTime`, `durationNs`,
+    /// `serviceName`, `statusCode`, `parentSpanId`).
     public func getTrace(
         region: String,
         traceId: String,
@@ -477,11 +478,11 @@ extension InsightsNamespace {
 }
 
 extension InsightsNamespace {
-/// To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
-/// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
-/// `pagination.limit` defaults to 100 and must be between 1 and 1000. Results are ordered by `startTime` descending by
-/// default. Cursor-based pagination is not yet supported; `pagination.hasMore` indicates whether additional spans
-/// matched beyond the returned page.
+    /// To search spans in a region, send a POST request to `/v2/insights/query/{region}/spans/search` with a JSON body
+    /// describing the time range, optional filter, ordering, and pagination. The time range must not exceed 7 days.
+    /// `pagination.limit` defaults to 100 and must be between 1 and 1000. Results are ordered by `startTime` descending
+    /// by default. Cursor-based pagination is not yet supported; `pagination.hasMore` indicates whether additional
+    /// spans matched beyond the returned page.
     public func postSpansSearch(
         region: String,
         timeRange: SpansTimeRange,

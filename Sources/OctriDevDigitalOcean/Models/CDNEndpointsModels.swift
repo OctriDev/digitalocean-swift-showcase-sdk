@@ -3,10 +3,7 @@
 
 import Foundation
 
-// CDNEndpoints domain models
-
-/// Typed representation of the `CdnEndpoint` API schema.
-public struct CdnEndpoint: Codable {
+public struct CdnEndpoint: Codable, Sendable {
     /// The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is
     /// currently restricted to a Space.
     /// - Example: "static-images.nyc3.digitaloceanspaces.com"
@@ -92,12 +89,9 @@ extension CdnEndpoint {
     }
 }
 
-/// Typed representation of the `AllCdnEndpoints` API schema.
-public struct AllCdnEndpoints: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllCdnEndpoints: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var endpoints: [CdnEndpoint]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -123,8 +117,7 @@ extension AllCdnEndpoints {
     }
 }
 
-/// Typed representation of the `PurgeCache` API schema.
-public struct PurgeCache: Codable {
+public struct PurgeCache: Codable, Sendable {
     /// An array of strings containing the path to the content to be purged from the CDN cache.
     /// - Example: ["path/to/image.png","path/to/css/*"]
     public var files: [String]
@@ -145,8 +138,7 @@ extension PurgeCache {
     }
 }
 
-/// Typed representation of the `UpdateEndpoint` API schema.
-public struct UpdateEndpoint: Codable {
+public struct UpdateEndpoint: Codable, Sendable {
     /// The amount of time the content is cached by the CDN's edge servers in seconds. TTL must be one of 60, 600,
     /// 3600, 86400, or 604800. Defaults to 3600 (one hour) when excluded.
     /// - Example: 3600
@@ -186,8 +178,7 @@ extension UpdateEndpoint {
     }
 }
 
-/// Typed representation of the `CdnEndpointRequest` API schema.
-public struct CdnEndpointRequest: Codable {
+public struct CdnEndpointRequest: Codable, Sendable {
     /// The fully qualified domain name (FQDN) for the origin server which provides the content for the CDN. This is
     /// currently restricted to a Space.
     /// - Example: "static-images.nyc3.digitaloceanspaces.com"
@@ -234,9 +225,7 @@ extension CdnEndpointRequest {
     }
 }
 
-/// Typed representation of the `ExistingEndpoint` API schema.
-public struct ExistingEndpoint: Codable, SdkResource {
-    /// Optional object value serialized in the `endpoint` wire field.
+public struct ExistingEndpoint: Codable, Sendable, SdkResource {
     public var endpoint: CdnEndpoint?
     public var sdkResource = SdkResourceContext()
 

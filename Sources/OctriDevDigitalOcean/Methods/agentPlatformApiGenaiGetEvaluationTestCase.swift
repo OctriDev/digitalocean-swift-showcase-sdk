@@ -8,6 +8,38 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
+    /// To retrive information about an existing evaluation test case, send a GET request to
+    /// `/v2/gen-ai/evaluation_test_case/{test_case_uuid}`.
+    ///
+    /// - Parameters:
+    ///   - testCaseUuid: The test case uuid to retrieve.
+    ///   - evaluationTestCaseVersion: Version of the test case.
+    public static func genaiGetEvaluationTestCase(
+        config: ClientConfig,
+        testCaseUuid: String,
+        evaluationTestCaseVersion: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiGetEvaluationTestCaseOutput {
+        let responseEnvelope: SdkResponse<ApiGetEvaluationTestCaseOutput> = try await sdkRequest(
+            "GET",
+            ["/v2/gen-ai/evaluation_test_cases/", sdkPathParameter("test_case_uuid", testCaseUuid)].joined(),
+            config: config,
+            query: [
+                SdkQueryParameter("evaluation_test_case_version", value: evaluationTestCaseVersion),
+            ],
+            decoder: .json,
+            operationId: "genai_get_evaluation_test_case",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ])
+        return responseEnvelope.sdkResource()
+    }
+
     /// Replaces the configuration of an evaluation test case. Use the `test_case_uuid` path parameter to select the
     /// test case, and provide any configuration fields to update, such as its name, dataset, metrics, or star metric. A
     /// 200 response returns the test case UUID and its new version.
@@ -18,10 +50,7 @@ extension AgentPlatformApiMethods {
     ///   - testCaseUuid: Test-case UUID to update
     ///   - datasetUuid: Dataset against which the test‑case is executed.
     ///   - description: Description of the test case.
-    ///   - metrics: Optional object value serialized in the `metrics` wire field.
     ///   - name: Name of the test case.
-    ///   - starMetric: Optional object value serialized in the `star_metric` wire
-    ///     field.
     ///   - testCaseUuid2: Test-case UUID to update
     public static func genaiUpdateEvaluationTestCase(
         config: ClientConfig,
@@ -59,38 +88,6 @@ extension AgentPlatformApiMethods {
                 "default": ApiError.self
             ]
         )
-        return responseEnvelope.sdkResource()
-    }
-
-    /// To list all indexing jobs for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs`.
-    ///
-    /// - Parameters:
-    ///   - page: Page number.
-    ///   - perPage: Items per page.
-    public static func genaiListIndexingJobs(
-        config: ClientConfig,
-        page: Int? = nil,
-        perPage: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ApiListKnowledgeBaseIndexingJobsOutput {
-        let responseEnvelope: SdkResponse<ApiListKnowledgeBaseIndexingJobsOutput> = try await sdkRequest(
-            "GET",
-            "/v2/gen-ai/indexing_jobs",
-            config: config,
-            query: [
-                SdkQueryParameter("page", value: page),
-                SdkQueryParameter("per_page", value: perPage),
-            ],
-            decoder: .json,
-            operationId: "genai_list_indexing_jobs",
-            options: requestOptions,
-            errors: [
-                "401": ApiError.self,
-                "404": ApiError.self,
-                "429": ApiError.self,
-                "500": ApiError.self,
-                "default": ApiError.self
-            ])
         return responseEnvelope.sdkResource()
     }
 }

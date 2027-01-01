@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ReservedIPv6 domain models
-
-public indirect enum ReservedIpv6Droplet {
+public indirect enum ReservedIpv6Droplet: Sendable {
     case jsonValue([String: JSONValue])
     case droplet(Droplet)
 }
@@ -34,7 +32,7 @@ extension ReservedIpv6Droplet: Codable {
     }
 }
 
-public indirect enum ReservedIpv6ListReservedIpv6sItemDroplet {
+public indirect enum ReservedIpv6ListReservedIpv6sItemDroplet: Sendable {
     case jsonValue([String: JSONValue])
     case droplet(Droplet)
 }
@@ -63,8 +61,7 @@ extension ReservedIpv6ListReservedIpv6sItemDroplet: Codable {
     }
 }
 
-/// Optional object value serialized in the `reserved_ipv6` wire field.
-public struct ReservedIpv6CreateResponseReservedIpv6: Codable {
+public struct ReservedIpv6CreateResponseReservedIpv6: Codable, Sendable {
     /// The public IP address of the reserved IPv6. It also serves as its identifier.
     /// - Example: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
     public var ip: String?
@@ -72,7 +69,6 @@ public struct ReservedIpv6CreateResponseReservedIpv6: Codable {
     /// returned.
     /// - Example: "nyc3"
     public var regionSlug: String?
-    /// Optional `date-time`-formatted value serialized in the `reserved_at` wire field.
     /// - Example: "2024-11-20T11:08:30Z"
     public var reservedAt: Date?
 
@@ -104,9 +100,7 @@ extension ReservedIpv6CreateResponseReservedIpv6 {
     }
 }
 
-/// Typed representation of the `ReservedIpv6Response` API schema.
-public struct ReservedIpv6Response: Codable, SdkResource {
-    /// Optional object value serialized in the `reserved_ipv6` wire field.
+public struct ReservedIpv6Response: Codable, Sendable, SdkResource {
     public var reservedIpv6: ReservedIpv6?
     public var sdkResource = SdkResourceContext()
 
@@ -126,9 +120,7 @@ extension ReservedIpv6Response {
     }
 }
 
-/// Typed representation of the `ReservedIpv6List` API schema.
-public struct ReservedIpv6List: Codable {
-    /// Optional array value serialized in the `reserved_ipv6s` wire field.
+public struct ReservedIpv6List: Codable, Sendable {
     public var reservedIpv6s: [ReservedIpv6ListReservedIpv6sItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -147,9 +139,7 @@ extension ReservedIpv6List {
     }
 }
 
-/// Typed representation of the `ReservedIpv6CreateResponse` API schema.
-public struct ReservedIpv6CreateResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `reserved_ipv6` wire field.
+public struct ReservedIpv6CreateResponse: Codable, Sendable, SdkResource {
     public var reservedIpv6: ReservedIpv6CreateResponseReservedIpv6?
     public var sdkResource = SdkResourceContext()
 
@@ -169,8 +159,7 @@ extension ReservedIpv6CreateResponse {
     }
 }
 
-/// Required object value serialized in the `reserved_ipv6s[]` wire field.
-public struct ReservedIpv6ListReservedIpv6sItem: Codable {
+public struct ReservedIpv6ListReservedIpv6sItem: Codable, Sendable {
     /// The public IP address of the reserved IPv6. It also serves as its identifier.
     /// - Example: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
     public var ip: String?
@@ -178,7 +167,6 @@ public struct ReservedIpv6ListReservedIpv6sItem: Codable {
     /// returned.
     /// - Example: "nyc3"
     public var regionSlug: String?
-    /// Optional `date-time`-formatted value serialized in the `reserved_at` wire field.
     /// - Example: "2020-01-01T00:00:00Z"
     public var reservedAt: Date?
     /// Requires `droplet:read` scope.
@@ -220,13 +208,9 @@ extension ReservedIpv6ListReservedIpv6sItem {
     }
 }
 
-/// Typed representation of the `ReservedIPv6ListResponse` API schema.
-public struct ReservedIPv6ListResponse: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ReservedIPv6ListResponse: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
-    /// Optional array value serialized in the `reserved_ipv6s` wire field.
     public var reservedIpv6s: [ReservedIpv6ListReservedIpv6sItem]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -252,8 +236,7 @@ extension ReservedIPv6ListResponse {
     }
 }
 
-/// Typed representation of the `ReservedIpv6Create` API schema.
-public struct ReservedIpv6Create: Codable {
+public struct ReservedIpv6Create: Codable, Sendable {
     /// The slug identifier for the region the reserved IPv6 will be reserved to.
     /// - Example: "nyc3"
     public var regionSlug: String
@@ -274,8 +257,7 @@ extension ReservedIpv6Create {
     }
 }
 
-/// Typed representation of the `ReservedIpv6` API schema.
-public struct ReservedIpv6: Codable {
+public struct ReservedIpv6: Codable, Sendable {
     /// The public IP address of the reserved IPv6. It also serves as its identifier.
     /// - Example: "2409:40d0:f7:1017:74b4:3a96:105e:4c6e"
     public var ip: String?
@@ -286,7 +268,6 @@ public struct ReservedIpv6: Codable {
     /// returned.
     /// - Example: "nyc3"
     public var regionSlug: String?
-    /// Optional API value serialized in the `droplet` wire field.
     public var droplet: ReservedIpv6Droplet?
 
     enum CodingKeys: String, CodingKey {

@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testGenaiCreateModelApiKey() async throws {
         let client = try mockClient()
         let example = try MethodExample("genai_create_model_api_key")
@@ -15,6 +16,7 @@ extension SdkMethodTests {
         try example.expect(actual)
     }
 
+    @available(*, deprecated)
     func testGenaiCreateModelApiKey401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("genai_create_model_api_key", "401")

@@ -3,13 +3,9 @@
 
 import Foundation
 
-// Apps domain models
-
 public typealias Schema = String
 
-/// Typed representation of the `GetEvent` API schema.
-public struct GetEvent: Codable, SdkResource {
-    /// Optional object value serialized in the `event` wire field.
+public struct GetEvent: Codable, Sendable, SdkResource {
     public var event: AppEvent?
     public var sdkResource = SdkResourceContext()
 
@@ -29,9 +25,7 @@ extension GetEvent {
     }
 }
 
-/// Typed representation of the `CancelEvent` API schema.
-public struct CancelEvent: Codable, SdkResource {
-    /// Optional object value serialized in the `event` wire field.
+public struct CancelEvent: Codable, Sendable, SdkResource {
     public var event: AppEvent?
     public var sdkResource = SdkResourceContext()
 
@@ -51,7 +45,6 @@ extension CancelEvent {
     }
 }
 
-/// Typed representation of the `InstanceSizeCpuType` API schema.
 public struct InstanceSizeCpuType: SdkOpenEnum {
     public let rawValue: String
 

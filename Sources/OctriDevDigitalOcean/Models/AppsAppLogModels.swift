@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AppsAppLog domain models
-
-/// Typed representation of the `AppLogDestinationDefinition` API schema.
-public struct AppLogDestinationDefinition: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct AppLogDestinationDefinition: Codable, Sendable {
     /// - Example: "my_log_destination"
     public var name: String
     /// Papertrail configuration.
@@ -58,7 +54,7 @@ extension AppLogDestinationDefinition {
 }
 
 /// DataDog configuration.
-public struct AppLogDestinationDatadogSpec: Codable {
+public struct AppLogDestinationDatadogSpec: Codable, Sendable {
     /// Datadog API key.
     /// - Example: "abcdefghijklmnopqrstuvwxyz0123456789"
     public var apiKey: String
@@ -86,7 +82,7 @@ extension AppLogDestinationDatadogSpec {
 }
 
 /// OpenSearch configuration.
-public struct AppLogDestinationOpenSearchSpec: Codable {
+public struct AppLogDestinationOpenSearchSpec: Codable, Sendable {
     /// OpenSearch API Endpoint. Only HTTPS is supported. Format: <host>:<port>. Cannot be specified if
     /// `cluster_name` is also specified.
     /// - Example: "https://example.com:9300"
@@ -132,7 +128,7 @@ extension AppLogDestinationOpenSearchSpec {
 }
 
 /// Logtail configuration.
-public struct AppLogDestinationLogtailSpec: Codable {
+public struct AppLogDestinationLogtailSpec: Codable, Sendable {
     /// Logtail token.
     /// - Example: "abcdefghijklmnopqrstuvwxyz0123456789"
     public var token: String?
@@ -154,7 +150,7 @@ extension AppLogDestinationLogtailSpec {
 }
 
 /// Configure Username and/or Password for Basic authentication.
-public struct AppLogDestinationOpenSearchSpecBasicAuth: Codable {
+public struct AppLogDestinationOpenSearchSpecBasicAuth: Codable, Sendable {
     /// Username to authenticate with. Only required when `endpoint` is set. Defaults to `doadmin` when
     /// `cluster_name` is set.
     /// - Example: "apps_user"
@@ -184,7 +180,7 @@ extension AppLogDestinationOpenSearchSpecBasicAuth {
 }
 
 /// Papertrail configuration.
-public struct AppLogDestinationPapertrailSpec: Codable {
+public struct AppLogDestinationPapertrailSpec: Codable, Sendable {
     /// Papertrail syslog endpoint.
     /// - Example: "https://mypapertrailendpoint.com"
     public var endpoint: String

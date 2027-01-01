@@ -3,16 +3,12 @@
 
 import Foundation
 
-// HarnessRuntimeSession domain models
-
 /// A publicly routable HTTPS URL to one guest port of the session's sandbox. The hostname is stable while the
 /// session runs; it is revoked on pause and lock, and rollback moves the session to a new sandbox, so re-fetch
 /// after resume, unlock or rollback. Requests must carry the caller's DO token as a Bearer header.
-public struct SessionIngressUrl: Codable {
-    /// Optional `string` value serialized in the `ingress_url_id` wire field.
+public struct SessionIngressUrl: Codable, Sendable {
     /// - Example: "3f2a1b0c-9d8e-7f6a-5b4c-3d2e1f0a9b8c"
     public var ingressUrlId: String?
-    /// Optional `string` value serialized in the `session_id` wire field.
     /// - Example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
     public var sessionId: String?
     /// Guest port the URL fronts; 8000 (OpenHands Agent Server) today.
@@ -25,7 +21,6 @@ public struct SessionIngressUrl: Codable {
     /// retries until READY.
     /// - Example: "INGRESS_URL_STATE_READY"
     public var state: IngressUrlState?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-07-27T12:00:00Z"
     public var createdAt: Date?
 

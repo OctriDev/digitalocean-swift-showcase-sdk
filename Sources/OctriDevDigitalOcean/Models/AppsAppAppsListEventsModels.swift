@@ -3,13 +3,9 @@
 
 import Foundation
 
-// AppsApp domain models
-
-/// Typed representation of the `AppEvents` API schema.
-public struct AppEvents: Codable, SdkResource {
+public struct AppEvents: Codable, Sendable, SdkResource {
     /// A list of events
     public var events: [AppEvent]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

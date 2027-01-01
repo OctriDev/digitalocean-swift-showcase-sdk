@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiNamespace {
-/// To list all agents, send a GET request to `/v2/gen-ai/agents`.
+    /// To list all agents, send a GET request to `/v2/gen-ai/agents`.
     public func genaiListAgents(
         onlyDeployed: Bool? = nil,
         page: Int? = nil,
@@ -24,9 +24,9 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Creates a new agent in the specified project and region. Configure the agent with fields such as `name`,
-/// `instruction`, and `model_uuid`, and optionally attach knowledge bases or MCP servers. A 200 response returns the
-/// newly created agent object.
+    /// Creates a new agent in the specified project and region. Configure the agent with fields such as `name`,
+    /// `instruction`, and `model_uuid`, and optionally attach knowledge bases or MCP servers. A 200 response returns
+    /// the newly created agent object.
     ///
     /// To create a new agent, send a POST request to `/v2/gen-ai/agents`. The response body contains a JSON object with
     /// the newly created agent object.
@@ -41,7 +41,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all agent API keys, send a GET request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
+    /// To list all agent API keys, send a GET request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
     public func genaiListAgentApiKeys(
         agentUuid: String,
         page: Int? = nil,
@@ -57,7 +57,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create an agent API key, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
+    /// To create an agent API key, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/api_keys`.
     public func genaiCreateAgentApiKey(
         agentUuid: String,
         agentUuid2: String? = nil,
@@ -73,8 +73,9 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Replaces the configurable details of an API key for an agent. Use the agent and API key identifiers to select the
-/// key, and supply `name` in the optional request body to set its name. A 200 response returns the API key information.
+    /// Replaces the configurable details of an API key for an agent. Use the agent and API key identifiers to select
+    /// the key, and supply `name` in the optional request body to set its name. A 200 response returns the API key
+    /// information.
     ///
     /// To update an agent API key, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}`.
     public func genaiUpdateAgentApiKey(
@@ -96,8 +97,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete an API key for an agent, send a DELETE request to
-/// `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}`.
+    /// To delete an API key for an agent, send a DELETE request to
+    /// `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}`.
     public func genaiDeleteAgentApiKey(
         agentUuid: String,
         apiKeyUuid: String,
@@ -111,8 +112,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To regenerate an agent API key, send a PUT request to
-/// `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate`.
+    /// To regenerate an agent API key, send a PUT request to
+    /// `/v2/gen-ai/agents/{agent_uuid}/api_keys/{api_key_uuid}/regenerate`.
     public func genaiRegenerateAgentApiKey(
         agentUuid: String,
         apiKeyUuid: String,
@@ -126,7 +127,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create a function route for an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/functions`.
+    /// To create a function route for an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/functions`.
     public func genaiAttachAgentFunction(
         options: AgentPlatformApiMethods.GenaiAttachAgentFunctionOptions,
         requestOptions: RequestOptions? = nil
@@ -140,7 +141,7 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To update the function route, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
+    /// To update the function route, send a PUT request to `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
     public func genaiUpdateAgentFunction(
         options: AgentPlatformApiMethods.GenaiUpdateAgentFunctionOptions,
         requestOptions: RequestOptions? = nil
@@ -152,8 +153,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete a function route from an agent, send a DELETE request to
-/// `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
+    /// To delete a function route from an agent, send a DELETE request to
+    /// `/v2/gen-ai/agents/{agent_uuid}/functions/{function_uuid}`.
     public func genaiDetachAgentFunction(
         agentUuid: String,
         functionUuid: String,
@@ -167,7 +168,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To attach guardrails to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/guardrails`.
+    /// To attach guardrails to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/guardrails`.
     public func genaiAttachAgentGuardrails(
         agentUuid: String,
         agentUuid2: String? = nil,
@@ -183,8 +184,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To detach a guardrail from an agent, send a DELETE request to
-/// `/v2/gen-ai/agents/{agent_uuid}/guardrails/{guardrail_uuid}`.
+    /// To detach a guardrail from an agent, send a DELETE request to
+    /// `/v2/gen-ai/agents/{agent_uuid}/guardrails/{guardrail_uuid}`.
     public func genaiDetachAgentGuardrail(
         agentUuid: String,
         guardrailUuid: String,
@@ -198,7 +199,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To attach knowledge bases to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
+    /// To attach knowledge bases to an agent, send a POST request to `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases`
     public func genaiAttachKnowledgeBases(
         agentUuid: String,
         requestOptions: RequestOptions? = nil
@@ -210,8 +211,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To attach a knowledge base to an agent, send a POST request to
-/// `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`
+    /// To attach a knowledge base to an agent, send a POST request to
+    /// `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`
     public func genaiAttachKnowledgeBase(
         agentUuid: String,
         knowledgeBaseUuid: String,
@@ -225,8 +226,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To detach a knowledge base from an agent, send a DELETE request to
-/// `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`.
+    /// To detach a knowledge base from an agent, send a DELETE request to
+    /// `/v2/gen-ai/agents/{agent_uuid}/knowledge_bases/{knowledge_base_uuid}`.
     public func genaiDetachKnowledgeBase(
         agentUuid: String,
         knowledgeBaseUuid: String,
@@ -240,9 +241,9 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Links a child agent as a route on a parent agent. Use the `parent_agent_uuid` and `child_agent_uuid` path parameters
-/// to identify the agents, and optionally provide `if_case` and `route_name` to configure the route. The response
-/// identifies the linked parent and child agents.
+    /// Links a child agent as a route on a parent agent. Use the `parent_agent_uuid` and `child_agent_uuid` path
+    /// parameters to identify the agents, and optionally provide `if_case` and `route_name` to configure the route. The
+    /// response identifies the linked parent and child agents.
     ///
     /// To add an agent route to an agent, send a POST request to
     /// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
@@ -269,8 +270,8 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To update an agent route for an agent, send a PUT request to
-/// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
+    /// To update an agent route for an agent, send a PUT request to
+    /// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
     public func genaiUpdateAttachedAgent(
         parentAgentUuid: String,
         childAgentUuid: String,
@@ -294,8 +295,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete an agent route from a parent agent, send a DELETE request to
-/// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
+    /// To delete an agent route from a parent agent, send a DELETE request to
+    /// `/v2/gen-ai/agents/{parent_agent_uuid}/child_agents/{child_agent_uuid}`.
     public func genaiDetachAgent(
         parentAgentUuid: String,
         childAgentUuid: String,
@@ -309,8 +310,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object
-/// containing the agent.
+    /// To retrieve details of an agent, GET request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object
+    /// containing the agent.
     public func genaiGetAgent(uuid: String, requestOptions: RequestOptions? = nil) async throws -> ApiGetAgentOutput {
         return try await AgentPlatformApiMethods.genaiGetAgent(
             config: config,
@@ -319,8 +320,9 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Replaces the configuration of an existing agent. Supply the fields you want to change, such as `name`,
-/// `instruction`, or `model_uuid`; all listed body fields are optional. The response includes the updated agent object.
+    /// Replaces the configuration of an existing agent. Supply the fields you want to change, such as `name`,
+    /// `instruction`, or `model_uuid`; all listed body fields are optional. The response includes the updated agent
+    /// object.
     ///
     /// To update an agent, send a PUT request to `/v2/gen-ai/agents/{uuid}`. The response body is a JSON object
     /// containing the agent.
@@ -335,7 +337,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
+    /// To delete an agent, send a DELETE request to `/v2/gen-ai/agents/{uuid}`.
     public func genaiDeleteAgent(
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -347,7 +349,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To view agent routes for an agent, send a GET requtest to `/v2/gen-ai/agents/{uuid}/child_agents`.
+    /// To view agent routes for an agent, send a GET requtest to `/v2/gen-ai/agents/{uuid}/child_agents`.
     public func genaiGetAgentChildren(
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -359,8 +361,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Check whether an agent is public or private. To update the agent status, send a PUT request to
-/// `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
+    /// Check whether an agent is public or private. To update the agent status, send a PUT request to
+    /// `/v2/gen-ai/agents/{uuid}/deployment_visibility`.
     public func genaiUpdateAgentDeploymentVisibility(
         uuid: String,
         uuid2: String? = nil,
@@ -376,8 +378,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage metrics for the specified
-/// agent within the provided time range.
+    /// To get agent usage, send a GET request to `/v2/gen-ai/agents/{uuid}/usage`. Returns usage metrics for the
+    /// specified agent within the provided time range.
     public func genaiGetAgentUsage(
         uuid: String,
         start: String? = nil,
@@ -395,7 +397,7 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
+    /// To list all agent versions, send a GET request to `/v2/gen-ai/agents/{uuid}/versions`.
     public func genaiListAgentVersions(
         uuid: String,
         page: Int? = nil,
@@ -411,7 +413,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To update to a specific agent version, send a PUT request to `/v2/gen-ai/agents/{uuid}/versions`.
+    /// To update to a specific agent version, send a PUT request to `/v2/gen-ai/agents/{uuid}/versions`.
     public func genaiRollbackToAgentVersion(
         uuid: String,
         uuid2: String? = nil,
@@ -427,7 +429,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
+    /// To list all Anthropic API keys, send a GET request to `/v2/gen-ai/anthropic/keys`.
     public func genaiListAnthropicApiKeys(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -441,7 +443,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`.
+    /// To create an Anthropic API key, send a POST request to `/v2/gen-ai/anthropic/keys`.
     public func genaiCreateAnthropicApiKey(
         apiKey: String? = nil,
         name: String? = nil,
@@ -455,7 +457,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve details of an Anthropic API key, send a GET request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+    /// To retrieve details of an Anthropic API key, send a GET request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
     public func genaiGetAnthropicApiKey(
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -467,7 +469,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To update an Anthropic API key, send a PUT request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+    /// To update an Anthropic API key, send a PUT request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
     public func genaiUpdateAnthropicApiKey(
         apiKeyUuid: String,
         apiKey: String? = nil,
@@ -485,7 +487,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
+    /// To delete an Anthropic API key, send a DELETE request to `/v2/gen-ai/anthropic/keys/{api_key_uuid}`.
     public func genaiDeleteAnthropicApiKey(
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -497,7 +499,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
+    /// Lists agents linked to a specific Anthropic key. Use `page` and `per_page` to paginate the results.
     ///
     /// List Agents by Anthropic Key.
     public func genaiListAgentsByAnthropicKey(
@@ -517,7 +519,7 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To list custom models, send a GET request to `/v2/gen-ai/custom_models`.
+    /// To list custom models, send a GET request to `/v2/gen-ai/custom_models`.
     public func genaiListCustomModels(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -533,7 +535,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`.
+    /// To import a custom model, send a POST request to `/v2/gen-ai/custom_models/import`.
     public func genaiImportCustomModel(
         options: AgentPlatformApiMethods.GenaiImportCustomModelOptions,
         requestOptions: RequestOptions? = nil
@@ -545,7 +547,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve details of a custom model, send a GET request to `/v2/gen-ai/custom_models/{uuid}`.
+    /// To retrieve details of a custom model, send a GET request to `/v2/gen-ai/custom_models/{uuid}`.
     public func genaiGetCustomModel(
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -557,7 +559,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`.
+    /// To delete a custom model, send a DELETE request to `/v2/genai/custom_models/{uuid}`.
     public func genaiDeleteCustomModel(
         uuid: String,
         requestOptions: RequestOptions? = nil

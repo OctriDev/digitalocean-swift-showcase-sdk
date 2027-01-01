@@ -8,6 +8,34 @@ import Foundation
 #endif
 
 extension DropletAutoscalePoolsMethods {
+    /// To show information about an individual autoscale pool, send a GET request to
+    /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`.
+    ///
+    /// - Parameters:
+    ///   - autoscalePoolId: A unique identifier for an autoscale pool.
+    public static func autoscalepoolsGet(
+        config: ClientConfig,
+        autoscalePoolId: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ExistingAutoscalePool {
+        let responseEnvelope: SdkResponse<ExistingAutoscalePool> = try await sdkRequest(
+            "GET",
+            ["/v2/droplets/autoscale/", sdkPathParameter("autoscale_pool_id", autoscalePoolId)].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "autoscalepools_get",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+
     /// Replaces the configuration of an existing autoscale pool with the full representation supplied in the request.
     /// Include `name`, `config`, and `droplet_template`, and provide the required region, image, size, and SSH keys in
     /// the Droplet template. A 200 response returns the updated pool details.
@@ -23,8 +51,6 @@ extension DropletAutoscalePoolsMethods {
     ///   - config2: The scaling configuration for an autoscale pool, which is how the
     ///     pool scales up and down (either by resource utilization or static
     ///     configuration).
-    ///   - dropletTemplate: Required object value serialized in the
-    ///     `droplet_template` wire field.
     public static func autoscalepoolsUpdate(
         config: ClientConfig,
         autoscalePoolId: String,
@@ -56,34 +82,6 @@ extension DropletAutoscalePoolsMethods {
             ]
         )
         return responseEnvelope.sdkResource()
-    }
-
-    /// To destroy an autoscale pool, send a DELETE request to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint.
-    /// A successful response will include a 202 response code and no content.
-    ///
-    /// - Parameters:
-    ///   - autoscalePoolId: A unique identifier for an autoscale pool.
-    public static func autoscalepoolsDelete(
-        config: ClientConfig,
-        autoscalePoolId: String,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> SdkEmptyResponse {
-        let responseEnvelope: SdkResponse<SdkEmptyResponse> = try await sdkRequest(
-            "DELETE",
-            ["/v2/droplets/autoscale/", sdkPathParameter("autoscale_pool_id", autoscalePoolId)].joined(),
-            config: config,
-            decoder: .empty,
-            operationId: "autoscalepools_delete",
-            options: requestOptions,
-            errors: [
-                "401": ApiError.self,
-                "404": ApiError.self,
-                "429": ApiError.self,
-                "500": ApiError.self,
-                "default": ApiError.self
-            ]
-        )
-        return responseEnvelope.data
     }
 }
 

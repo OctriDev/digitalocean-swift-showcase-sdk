@@ -3,10 +3,7 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-/// Typed representation of the `SinglePartnerAttachmentDeleting` API schema.
-public struct SinglePartnerAttachmentDeleting: Codable, SdkResource {
+public struct SinglePartnerAttachmentDeleting: Codable, Sendable, SdkResource {
     public var partnerAttachment: PartnerAttachment?
     public var sdkResource = SdkResourceContext()
 

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListModelEvaluationMetricsOutput` API schema.
-public struct ApiListModelEvaluationMetricsOutput: Codable, SdkResource {
+public struct ApiListModelEvaluationMetricsOutput: Codable, Sendable, SdkResource {
     /// List of model evaluation metrics
     public var metrics: [ApiEvaluationMetric]?
     public var sdkResource = SdkResourceContext()

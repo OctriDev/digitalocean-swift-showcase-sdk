@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionGatewayDataPlane domain models
-
-/// Typed representation of the `InvokeToolsRequest` API schema.
-public struct InvokeToolsRequest: Codable {
+public struct InvokeToolsRequest: Codable, Sendable {
     /// The tool calls to run in parallel.
     public var tools: [ToolCall]
     /// One sentence explaining why the tools are being called. Values longer than 512 characters are truncated.
@@ -34,8 +31,7 @@ extension InvokeToolsRequest {
     }
 }
 
-/// Typed representation of the `ToolCall` API schema.
-public struct ToolCall: Codable {
+public struct ToolCall: Codable, Sendable {
     /// The tool name, as returned by `GET /tools` or `POST /tools/search`. Names are case-insensitive.
     /// - Example: "exa_web_search"
     public var tool: String
@@ -68,8 +64,7 @@ extension ToolCall {
     }
 }
 
-/// Typed representation of the `InvokeToolsItem` API schema.
-public struct InvokeToolsItem: Codable {
+public struct InvokeToolsItem: Codable, Sendable {
     /// The 0-based position of the call in the request.
     public var index: Int?
     /// The canonical tool name.
@@ -107,15 +102,11 @@ extension InvokeToolsItem {
     }
 }
 
-/// Typed representation of the `InvokeToolsResponse` API schema.
-public struct InvokeToolsResponse: Codable, SdkResource {
-    /// Optional `integer` value serialized in the `total_count` wire field.
+public struct InvokeToolsResponse: Codable, Sendable, SdkResource {
     /// - Example: 1
     public var totalCount: Int?
-    /// Optional `integer` value serialized in the `success_count` wire field.
     /// - Example: 1
     public var successCount: Int?
-    /// Optional `integer` value serialized in the `error_count` wire field.
     public var errorCount: Int?
     /// One result per call, in request order.
     public var results: [InvokeToolsItem]?

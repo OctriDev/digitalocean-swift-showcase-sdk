@@ -3,10 +3,7 @@
 
 import Foundation
 
-// HarnessRuntimeFork domain models
-
-/// Typed representation of the `ForkSessionResponse` API schema.
-public struct ForkSessionResponse: Codable, SdkResource {
+public struct ForkSessionResponse: Codable, Sendable, SdkResource {
     /// The created child sessions, each a full Session with parent_session_id and fork_id set (PROVISIONING ->
     /// READY) and drivable exactly like any other session.
     public var sessions: [DefinitionsSession]?
@@ -28,8 +25,7 @@ extension ForkSessionResponse {
     }
 }
 
-/// Typed representation of the `ForkSessionRequest` API schema.
-public struct ForkSessionRequest: Codable {
+public struct ForkSessionRequest: Codable, Sendable {
     /// Checkpoint to fork from; must be READY. Omitted/empty means capture an implicit checkpoint of the session
     /// "now" first and fork from that.
     public var fromCheckpointId: String?

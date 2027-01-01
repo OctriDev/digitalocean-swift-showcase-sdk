@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServerlessInferenceCreate domain models
-
 /// Request body for text-to-speech generation.
-public struct CreateSpeechRequest: Codable {
+public struct CreateSpeechRequest: Codable, Sendable {
     /// The text-to-speech model to use.
     /// - Example: "qwen3-tts-voicedesign"
     public var model: String

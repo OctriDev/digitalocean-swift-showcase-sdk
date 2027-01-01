@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
-/// region when configuring an app.
+    /// Lists the regions supported by App Platform. Use the returned region slugs and availability details to choose a
+    /// region when configuring an app.
     ///
     /// List all regions supported by App Platform.
     public func listRegions(requestOptions: RequestOptions? = nil) async throws -> AppsListRegionsResponse {

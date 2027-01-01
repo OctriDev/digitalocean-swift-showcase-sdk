@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServerlessInference domain models
-
 /// Describes a model offering that can be used with the API.
-public struct Model: Codable {
+public struct Model: Codable, Sendable {
     /// The model identifier, which can be referenced in the API endpoints.
     /// - Example: "meta-llama/Meta-Llama-3.1-8B-Instruct"
     public var id: String
@@ -46,7 +44,7 @@ extension Model {
 }
 
 /// Represents the content of a generated image.
-public struct GeneratedImage: Codable {
+public struct GeneratedImage: Codable, Sendable {
     /// The base64-encoded JSON of the generated image.
     /// - Example: "iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAAA1BMVEX..."
     public var b64Json: String
@@ -75,7 +73,7 @@ extension GeneratedImage {
 }
 
 /// Emitted when a partial image is available during image generation streaming.
-public struct ImageGenPartialImageEvent: Codable {
+public struct ImageGenPartialImageEvent: Codable, Sendable {
     /// The type of the event. Always `image_generation.partial_image`.
     /// - Example: "image_generation.partial_image"
     public var type: ImageGenPartialImageEventType
@@ -148,7 +146,7 @@ extension ImageGenPartialImageEvent {
 
 /// Detailed usage statistics for the Responses API request, including input/output token counts and detailed
 /// breakdowns.
-public struct ResponseUsage: Codable {
+public struct ResponseUsage: Codable, Sendable {
     /// The number of input tokens.
     /// - Example: 133
     public var inputTokens: Int
@@ -198,7 +196,7 @@ extension ResponseUsage {
 }
 
 /// One row in the embeddings `data` array, aligned with a single `input` item.
-public struct EmbeddingDataItem: Codable {
+public struct EmbeddingDataItem: Codable, Sendable {
     /// Zero-based index of the corresponding `input` item (0 when `input` is a string).
     public var index: Int
     /// The object type, which is always `embedding`.
@@ -230,7 +228,7 @@ extension EmbeddingDataItem {
     }
 }
 
-public indirect enum EmbeddingDataItemEmbedding {
+public indirect enum EmbeddingDataItemEmbedding: Sendable {
     case doubleList([Double])
     case stringValue(String)
 }
@@ -264,7 +262,7 @@ extension EmbeddingDataItemEmbedding: ExpressibleByStringLiteral {
 }
 
 /// A detailed breakdown of the input tokens.
-public struct ResponseUsageInputTokensDetails: Codable {
+public struct ResponseUsageInputTokensDetails: Codable, Sendable {
     /// The number of tokens that were retrieved from the cache.
     /// - Example: 128
     public var cachedTokens: Int
@@ -286,7 +284,7 @@ extension ResponseUsageInputTokensDetails {
 }
 
 /// A detailed breakdown of the output tokens.
-public struct ResponseUsageOutputTokensDetails: Codable {
+public struct ResponseUsageOutputTokensDetails: Codable, Sendable {
     /// The number of reasoning tokens.
     /// - Example: 24
     public var reasoningTokens: Int
@@ -313,7 +311,7 @@ extension ResponseUsageOutputTokensDetails {
 }
 
 /// Response listing available models.
-public struct ListModelsResponse: Codable, SdkResource {
+public struct ListModelsResponse: Codable, Sendable, SdkResource {
     /// The object type, which is always "list".
     /// - Example: "list"
     public var object: ListModelsResponseObject

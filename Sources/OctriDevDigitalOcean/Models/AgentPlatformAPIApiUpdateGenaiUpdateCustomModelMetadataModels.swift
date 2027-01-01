@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Response containing the updated custom model (public)
-public struct ApiUpdateCustomModelMetadataOutputPublic: Codable, SdkResource {
+public struct ApiUpdateCustomModelMetadataOutputPublic: Codable, Sendable, SdkResource {
     /// Custom model - user-imported model from HuggingFace, Spaces, etc.
     public var model: ApiCustomModel?
     public var sdkResource = SdkResourceContext()
@@ -28,25 +26,21 @@ extension ApiUpdateCustomModelMetadataOutputPublic {
 }
 
 /// Request to update custom model metadata (public)
-public struct ApiUpdateCustomModelMetadataInputPublic: Codable {
-    /// Optional `string` value serialized in the `description` wire field.
+public struct ApiUpdateCustomModelMetadataInputPublic: Codable, Sendable {
     /// - Example: "example string"
     public var description: String?
     /// Optional new input modalities for the model (replaces existing list when non-empty). Spaces-imported models
     /// only.
     /// - Example: ["example string"]
     public var inputModalities: [String]?
-    /// Optional `string` value serialized in the `license` wire field.
     /// - Example: "example string"
     public var license: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
     /// Optional new output modalities for the model (replaces existing list when non-empty). Spaces-imported models
     /// only.
     /// - Example: ["example string"]
     public var outputModalities: [String]?
-    /// Optional `uint64`-formatted value serialized in the `parameters` wire field.
     /// - Example: "12345"
     public var parameters: String?
     /// User-defined tags for organizing models

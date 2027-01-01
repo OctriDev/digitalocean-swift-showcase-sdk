@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension ActionGatewayNamespace {
-/// An output view is a named projection of one tool version's output: tool calls that use it return only the listed
-/// fields, and its `output_schema` describes the result. The view is bound to the tool version your catalog currently
-/// releases. Returns 409 when your team already has a view with this name on the tool version, and 429 when your team
-/// already has the maximum of 20 views on it.
+    /// An output view is a named projection of one tool version's output: tool calls that use it return only the listed
+    /// fields, and its `output_schema` describes the result. The view is bound to the tool version your catalog
+    /// currently releases. Returns 409 when your team already has a view with this name on the tool version, and 429
+    /// when your team already has the maximum of 20 views on it.
     public func outputViewsCreate(
         name: String,
         fields: [String],
@@ -31,8 +31,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
-/// Cursor-paged with `page_size` and `page_token`; no total is reported.
+    /// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
+    /// Cursor-paged with `page_size` and `page_token`; no total is reported.
     public func outputViewsList(
         tool: String? = nil,
         toolId: String? = nil,
@@ -50,8 +50,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
-/// Cursor-paged with `page_size` and `page_token`; no total is reported.
+    /// Returns the output views your team can use: views DigitalOcean publishes to every team, plus your team's own.
+    /// Cursor-paged with `page_size` and `page_token`; no total is reported.
     public func outputViewsListPaginated(
         tool: String? = nil,
         toolId: String? = nil,
@@ -69,9 +69,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Validates a projection exactly as create does and returns the view it would produce, including `output_schema`,
-/// without storing anything. name and description are optional here; name uniqueness and the per-tool-version limit are
-/// not checked.
+    /// Validates a projection exactly as create does and returns the view it would produce, including `output_schema`,
+    /// without storing anything. name and description are optional here; name uniqueness and the per-tool-version limit
+    /// are not checked.
     public func outputViewsValidate(
         fields: [String],
         tool: String? = nil,
@@ -91,8 +91,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns one of your team's views, or a published view on a tool version your catalog exposes. Returns 404 when the
-/// view does not exist, was deleted, or belongs to another team.
+    /// Returns one of your team's views, or a published view on a tool version your catalog exposes. Returns 404 when
+    /// the view does not exist, was deleted, or belongs to another team.
     public func outputViewsGet(
         viewId: String,
         requestOptions: RequestOptions? = nil
@@ -104,8 +104,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer be used. Published views
-/// cannot be deleted. Returns 404 when the view does not exist, is already deleted, or is not your team's.
+    /// Deletes one of your team's views and returns it with audit.deleted_at set; it can no longer be used. Published
+    /// views cannot be deleted. Returns 404 when the view does not exist, is already deleted, or is not your team's.
     public func outputViewsDelete(
         viewId: String,
         requestOptions: RequestOptions? = nil

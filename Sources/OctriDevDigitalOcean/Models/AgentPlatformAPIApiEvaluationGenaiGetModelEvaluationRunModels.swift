@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiEvaluation domain models
-
 /// Pricing breakdown for an evaluation run.
-public struct ApiEvaluationPricing: Codable {
+public struct ApiEvaluationPricing: Codable, Sendable {
     /// Currency code (e.g., "USD").
     /// - Example: "example string"
     public var currency: String?

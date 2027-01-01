@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Signals domain models
-
 /// Consent details for a specific environment.
-public struct AgentConsent: Codable, SdkResource {
+public struct AgentConsent: Codable, Sendable, SdkResource {
     /// The team ID that owns this consent record.
     /// - Example: 39449946
     public var teamId: Int

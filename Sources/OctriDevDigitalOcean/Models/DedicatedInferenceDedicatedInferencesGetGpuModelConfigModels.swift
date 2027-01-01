@@ -3,11 +3,8 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
 /// Supported GPU and model configurations for Dedicated Inference.
-public struct DedicatedInferenceGpuModelConfigsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `gpu_model_configs` wire field.
+public struct DedicatedInferenceGpuModelConfigsResponse: Codable, Sendable, SdkResource {
     public var gpuModelConfigs: [DedicatedInferenceGpuModelConfig]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,15 +24,11 @@ extension DedicatedInferenceGpuModelConfigsResponse {
     }
 }
 
-/// Typed representation of the `DedicatedInferenceGpuModelConfig` API schema.
-public struct DedicatedInferenceGpuModelConfig: Codable {
-    /// Optional array value serialized in the `gpu_slugs` wire field.
+public struct DedicatedInferenceGpuModelConfig: Codable, Sendable {
     /// - Example: ["gpu-mi300x1-192gb"]
     public var gpuSlugs: [String]?
-    /// Optional `string` value serialized in the `model_slug` wire field.
     /// - Example: "mistral/mistral-7b-instruct-v3"
     public var modelSlug: String?
-    /// Optional `string` value serialized in the `model_name` wire field.
     /// - Example: "Mistral-7B-Instruct-v0.3"
     public var modelName: String?
     /// Whether the model requires gated access (e.g. Hugging Face token).

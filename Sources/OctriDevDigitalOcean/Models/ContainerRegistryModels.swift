@@ -3,14 +3,9 @@
 
 import Foundation
 
-// ContainerRegistry domain models
-
-/// Typed representation of the `AllRepositories` API schema.
-public struct AllRepositories: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllRepositories: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var repositories: [Repository]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -36,15 +31,13 @@ extension AllRepositories {
     }
 }
 
-/// Typed representation of the `Repository` API schema.
-public struct Repository: Codable {
+public struct Repository: Codable, Sendable {
     /// The name of the container registry.
     /// - Example: "example"
     public var registryName: String?
     /// The name of the repository.
     /// - Example: "repo-1"
     public var name: String?
-    /// Optional object value serialized in the `latest_tag` wire field.
     public var latestTag: RepositoryTag?
     /// The number of tags in the repository.
     /// - Example: 1
@@ -80,8 +73,7 @@ extension Repository {
     }
 }
 
-/// Typed representation of the `RegistryRunGc` API schema.
-public struct RegistryRunGc: Codable {
+public struct RegistryRunGc: Codable, Sendable {
     /// Type of the garbage collection to run against this registry
     /// - Example: "unreferenced blobs only"
     public var type: RegistryRunGcType?
@@ -102,9 +94,7 @@ extension RegistryRunGc {
     }
 }
 
-/// Typed representation of the `RegistryInfo` API schema.
-public struct RegistryInfo: Codable, SdkResource {
-    /// Optional object value serialized in the `registry` wire field.
+public struct RegistryInfo: Codable, Sendable, SdkResource {
     public var registry: Registry?
     public var sdkResource = SdkResourceContext()
 
@@ -124,8 +114,7 @@ extension RegistryInfo {
     }
 }
 
-/// Typed representation of the `RegistryCreate` API schema.
-public struct RegistryCreate: Codable {
+public struct RegistryCreate: Codable, Sendable {
     /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers,
     /// letters and `-`, up to a limit of 63 characters.
     /// - Example: "example"

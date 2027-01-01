@@ -3,9 +3,7 @@
 
 import Foundation
 
-// LoadBalancer domain models
-
-public struct LoadBalancerUpdateAssignDropletsByID: Codable {
+public struct LoadBalancerUpdateAssignDropletsByID: Codable, Sendable {
     /// An array containing the IDs of the Droplets assigned to the load balancer.
     /// - Example: [3164444,3164445]
     public var dropletIds: [Int]
@@ -278,7 +276,7 @@ extension LoadBalancerUpdateAssignDropletsByID {
     }
 }
 
-public struct LoadBalancerCreateAssignDropletsByID: Codable {
+public struct LoadBalancerCreateAssignDropletsByID: Codable, Sendable {
     /// An array containing the IDs of the Droplets assigned to the load balancer.
     /// - Example: [3164444,3164445]
     public var dropletIds: [Int]

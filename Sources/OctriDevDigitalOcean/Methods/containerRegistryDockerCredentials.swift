@@ -28,6 +28,7 @@ extension ContainerRegistryMethods {
     ///     access. Set this query parameter to `true` to obtain read-write credentials.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryGetDockerCredentials(
         config: ClientConfig,
         expirySeconds: Int? = nil,

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGenerate domain models
-
 /// The url for the oauth2 flow
-public struct ApiGenerateOauth2URLOutput: Codable, SdkResource {
+public struct ApiGenerateOauth2URLOutput: Codable, Sendable, SdkResource {
     /// The oauth2 url
     /// - Example: "example string"
     public var url: String?
@@ -29,7 +27,7 @@ extension ApiGenerateOauth2URLOutput {
 }
 
 /// Public parameters for dispatching goal-driven scenario generation.
-public struct ApiGenerateScenarioSetInputPublic: Codable {
+public struct ApiGenerateScenarioSetInputPublic: Codable, Sendable {
     /// Optional model to use for generation. Platform default when unset.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var generatorModelUuid: String?
@@ -74,7 +72,7 @@ extension ApiGenerateScenarioSetInputPublic {
 }
 
 /// Output for dispatching goal-driven scenario generation.
-public struct ApiGenerateScenarioSetOutput: Codable, SdkResource {
+public struct ApiGenerateScenarioSetOutput: Codable, Sendable, SdkResource {
     /// A team-owned collection of scenarios.
     public var scenarioSet: ApiScenarioSet?
     public var sdkResource = SdkResourceContext()

@@ -3,29 +3,21 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
 /// A Chatbot
-public struct ApiChatbot: Codable {
-    /// Optional array value serialized in the `allowed_domains` wire field.
+public struct ApiChatbot: Codable, Sendable {
     /// - Example: ["example string"]
     public var allowedDomains: [String]?
-    /// Optional `string` value serialized in the `button_background_color` wire field.
     /// - Example: "example string"
     public var buttonBackgroundColor: String?
-    /// Optional `string` value serialized in the `logo` wire field.
     /// - Example: "example string"
     public var logo: String?
     /// Name of chatbot
     /// - Example: "example name"
     public var name: String?
-    /// Optional `string` value serialized in the `primary_color` wire field.
     /// - Example: "example string"
     public var primaryColor: String?
-    /// Optional `string` value serialized in the `secondary_color` wire field.
     /// - Example: "example string"
     public var secondaryColor: String?
-    /// Optional `string` value serialized in the `starting_message` wire field.
     /// - Example: "example string"
     public var startingMessage: String?
 
@@ -71,8 +63,7 @@ extension ApiChatbot {
     }
 }
 
-/// Typed representation of the `ApiWorkspace` API schema.
-public struct ApiWorkspace: Codable {
+public struct ApiWorkspace: Codable, Sendable {
     /// Agents
     public var agents: [ApiAgent]?
     /// Creation date
@@ -176,7 +167,7 @@ extension ApiWorkspace {
 
 /// AssociatedModelEvaluationPreset identifies a saved model evaluation preset that references a metric. Returned
 /// alongside custom metrics so the dashboard can warn that deleting the metric will also delete these presets.
-public struct ApiAssociatedModelEvaluationPreset: Codable {
+public struct ApiAssociatedModelEvaluationPreset: Codable, Sendable {
     /// Unique identifier of the saved model evaluation preset that references the metric.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var evalPresetUuid: String?
@@ -204,8 +195,7 @@ extension ApiAssociatedModelEvaluationPreset {
 }
 
 /// Represents a span within a trace (e.g., LLM call, tool call, etc.)
-public struct ApiTraceSpan: Codable {
-    /// Optional object value serialized in the `agent` wire field.
+public struct ApiTraceSpan: Codable, Sendable {
     public var agent: ApiAgentSpan?
     /// When the span was created
     /// - Example: "2023-01-01T00:00:00Z"
@@ -290,7 +280,7 @@ extension ApiTraceSpan {
 }
 
 /// Meta information about the data set
-public struct ApiMeta: Codable {
+public struct ApiMeta: Codable, Sendable {
     /// The current page
     /// - Example: 123
     public var page: Int?
@@ -324,11 +314,10 @@ extension ApiMeta {
 }
 
 /// Spaces Bucket Data Source
-public struct ApiSpacesDataSource: Codable {
+public struct ApiSpacesDataSource: Codable, Sendable {
     /// Spaces bucket name
     /// - Example: "example name"
     public var bucketName: String?
-    /// Optional `string` value serialized in the `item_path` wire field.
     /// - Example: "example string"
     public var itemPath: String?
     /// Region of bucket
@@ -358,7 +347,7 @@ extension ApiSpacesDataSource {
 }
 
 /// McpServer defines a remote MCP server configuration for an agent.
-public struct ApiMcpServer: Codable {
+public struct ApiMcpServer: Codable, Sendable {
     /// Optional list of allowed tool names to expose from this server
     /// - Example: ["example string"]
     public var allowedTools: [String]?
@@ -409,7 +398,7 @@ extension ApiMcpServer {
 }
 
 /// Configuration for cross-encoder reranking during retrieval.
-public struct ApiRerankingConfiguration: Codable {
+public struct ApiRerankingConfiguration: Codable, Sendable {
     /// Whether reranking is enabled for retrieval
     /// - Example: true
     public var enabled: Bool?
@@ -437,17 +426,13 @@ extension ApiRerankingConfiguration {
 }
 
 /// Agreement Description
-public struct ApiAgreement: Codable {
-    /// Optional `string` value serialized in the `description` wire field.
+public struct ApiAgreement: Codable, Sendable {
     /// - Example: "example string"
     public var description: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
-    /// Optional `string` value serialized in the `url` wire field.
     /// - Example: "example string"
     public var url: String?
-    /// Optional `string` value serialized in the `uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var uuid: String?
 
@@ -477,7 +462,7 @@ extension ApiAgreement {
 }
 
 /// IndexingJob description
-public struct ApiIndexingJob: Codable {
+public struct ApiIndexingJob: Codable, Sendable {
     /// Number of datasources indexed completed
     /// - Example: 123
     public var completedDatasources: Int?
@@ -486,10 +471,8 @@ public struct ApiIndexingJob: Codable {
     public var createdAt: Date?
     /// Details on Data Sources included in the Indexing Job
     public var dataSourceJobs: [ApiIndexedDataSource]?
-    /// Optional array value serialized in the `data_source_uuids` wire field.
     /// - Example: ["example string"]
     public var dataSourceUuids: [String]?
-    /// Optional `date-time`-formatted value serialized in the `finished_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var finishedAt: Date?
     /// Boolean value to determine if the indexing job details are available
@@ -498,13 +481,10 @@ public struct ApiIndexingJob: Codable {
     /// Knowledge base id
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var knowledgeBaseUuid: String?
-    /// Optional enumerated value serialized in the `phase` wire field.
     /// - Example: "BATCH_JOB_PHASE_UNKNOWN"
     public var phase: ApiBatchJobPhase?
-    /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var startedAt: Date?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "INDEX_JOB_STATUS_UNKNOWN"
     public var status: ApiIndexJobStatus?
     /// Number of tokens [This field is deprecated]
@@ -618,5 +598,26 @@ extension ApiIndexingJob {
         if let value = self.updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
+    }
+}
+
+/// Links to other pages
+public struct ApiLinks: Codable, Sendable {
+    /// Information about how to reach other pages
+    public var pages: ApiPages?
+
+    enum CodingKeys: String, CodingKey {
+        case pages
+    }
+
+    public init(pages: ApiPages? = nil) {
+        self.pages = pages
+    }
+}
+
+extension ApiLinks {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.pages = try container.sdkDecodeIfPresent(.pages)
     }
 }

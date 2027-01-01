@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AddOns domain models
-
-/// Typed representation of the `AddonsList` API schema.
-public struct AddonsList: Codable, SdkResource {
-    /// Optional array value serialized in the `resources` wire field.
+public struct AddonsList: Codable, Sendable, SdkResource {
     public var resources: [AddonsResource]?
     public var sdkResource = SdkResourceContext()
 

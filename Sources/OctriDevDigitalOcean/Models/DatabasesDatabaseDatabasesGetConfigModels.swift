@@ -3,9 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-public indirect enum DatabaseConfigResponseConfig {
+public indirect enum DatabaseConfigResponseConfig: Sendable {
     case mysqlAdvancedConfig(MysqlAdvancedConfig)
     case postgresAdvancedConfig(PostgresAdvancedConfig)
     case redisAdvancedConfig(RedisAdvancedConfig)
@@ -19,9 +17,10 @@ extension DatabaseConfigResponseConfig: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -47,29 +46,14 @@ extension DatabaseConfigResponseConfig: Codable {
 }
 
 extension DatabaseConfigResponseConfig {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(MysqlAdvancedConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .mysqlAdvancedConfig(value)
-        }
-        if let value = try? container.decode(PostgresAdvancedConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .postgresAdvancedConfig(value)
-        }
-        if let value = try? container.decode(RedisAdvancedConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .redisAdvancedConfig(value)
-        }
-        if let value = try? container.decode(ValkeyAdvancedConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .valkeyAdvancedConfig(value)
-        }
-        if let value = try? container.decode(KafkaAdvancedConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .kafkaAdvancedConfig(value)
-        }
-        if let value = try? container.decode(OpensearchAdvancedConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .opensearchAdvancedConfig(value)
-        }
-        if let value = try? container.decode(MongoAdvancedConfig.self), sdkKeepsEveryKey(value, of: raw) {
-            return .mongoAdvancedConfig(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(MysqlAdvancedConfig.self, as: Self.mysqlAdvancedConfig)
+        closest.offer(PostgresAdvancedConfig.self, as: Self.postgresAdvancedConfig)
+        closest.offer(RedisAdvancedConfig.self, as: Self.redisAdvancedConfig)
+        closest.offer(ValkeyAdvancedConfig.self, as: Self.valkeyAdvancedConfig)
+        closest.offer(KafkaAdvancedConfig.self, as: Self.kafkaAdvancedConfig)
+        closest.offer(OpensearchAdvancedConfig.self, as: Self.opensearchAdvancedConfig)
+        closest.offer(MongoAdvancedConfig.self, as: Self.mongoAdvancedConfig)
     }
 }
 
@@ -86,9 +70,7 @@ extension DatabaseConfigResponseConfig {
     }
 }
 
-/// Typed representation of the `DatabaseConfigResponse` API schema.
-public struct DatabaseConfigResponse: Codable, SdkResource {
-    /// Required API value serialized in the `config` wire field.
+public struct DatabaseConfigResponse: Codable, Sendable, SdkResource {
     public var config: DatabaseConfigResponseConfig
     public var sdkResource = SdkResourceContext()
 

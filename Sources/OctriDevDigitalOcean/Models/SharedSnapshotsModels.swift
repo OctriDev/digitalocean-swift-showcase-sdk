@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedSnapshots domain models
-
-/// Typed representation of the `SnapshotsBase` API schema.
-public struct SnapshotsBase: Codable {
+public struct SnapshotsBase: Codable, Sendable {
     /// A human-readable name for the snapshot.
     /// - Example: "web-01-1595954862243"
     public var name: String
@@ -54,8 +51,7 @@ extension SnapshotsBase {
     }
 }
 
-/// Typed representation of the `Snapshots` API schema.
-public struct Snapshots: Codable {
+public struct Snapshots: Codable, Sendable {
     /// The unique identifier for the snapshot.
     /// - Example: "6372321"
     public var id: String

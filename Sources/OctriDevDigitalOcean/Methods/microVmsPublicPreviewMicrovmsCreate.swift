@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension MicroVmsPublicPreviewMethods {
-    public struct MicrovmsCreateOptions: Codable {
+    public struct MicrovmsCreateOptions: Codable, Sendable {
         public var name: String
         public var source: MicrovmSource
         public var region: String?

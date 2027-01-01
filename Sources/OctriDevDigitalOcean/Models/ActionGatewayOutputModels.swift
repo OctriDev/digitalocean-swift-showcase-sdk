@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayOutput domain models
-
 /// Describes a projection of one tool version's output.
-public struct OutputViewCreate: Codable {
+public struct OutputViewCreate: Codable, Sendable {
     /// View name. Must match `^`[a-z]``[a-z0-9_-]`{0,63}$` and be unique per tool version within your team.
     /// - Example: "titles-and-urls"
     public var name: String
@@ -72,7 +70,7 @@ extension OutputViewCreate {
 }
 
 /// Null on a preview, which stores nothing.
-public struct OutputViewAudit: Codable {
+public struct OutputViewAudit: Codable, Sendable {
     /// When the resource was created.
     /// - Example: "2026-09-01T16:00:00Z"
     public var createdAt: Date?
@@ -123,7 +121,7 @@ extension OutputViewAudit {
 }
 
 /// Returns one output view.
-public struct OutputViewResponse: Codable, SdkResource {
+public struct OutputViewResponse: Codable, Sendable, SdkResource {
     /// The output view.
     public var view: OutputView?
     public var sdkResource = SdkResourceContext()
@@ -146,7 +144,7 @@ extension OutputViewResponse {
 
 /// Carries the same fields as CreateOutputViewRequest. name and description are optional here: when present they
 /// are validated as on create, so a form can preview before the view is named.
-public struct OutputViewPreview: Codable {
+public struct OutputViewPreview: Codable, Sendable {
     /// Output paths to keep; as on create.
     /// - Example: ["results.title","results.url"]
     public var fields: [String]
@@ -197,7 +195,7 @@ extension OutputViewPreview {
 }
 
 /// Output view as your team sees it.
-public struct OutputView: Codable {
+public struct OutputView: Codable, Sendable {
     /// Output view ID, for example `ov_` followed by 32 hex digits. Empty on a preview.
     /// - Example: "ov_4f0c2a9d8e1b47c6a3d5f7e9b1c3a5d7"
     public var viewId: String?
@@ -228,8 +226,7 @@ public struct OutputView: Codable {
     public var fields: [String]?
     /// The JSON Schema every result of this view satisfies.
     /// - Example:
-    /// {"type":"object","properties":{"results":{"type":"array","items":{"type":"object","properties":{"title":{"ty
-    /// pe":"string"},"url":{"type":"string"}}}}}}
+    /// {"type":"object","properties":{"results":{"type":"array","items":{"type":"object","properties":{"title":{"type":"string"},"url":{"type":"string"}}}}}}
     public var outputSchema: [String: JSONValue]?
     /// Null on a preview, which stores nothing.
     public var audit: OutputViewAudit?

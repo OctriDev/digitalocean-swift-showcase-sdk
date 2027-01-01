@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsAppsUpdate domain models
-
-/// Typed representation of the `AppsUpdateAppRequest` API schema.
-public struct AppsUpdateAppRequest: Codable {
+public struct AppsUpdateAppRequest: Codable, Sendable {
     /// The desired configuration of an application.
     public var spec: AppSpec
     /// Whether or not to update the source versions (for example fetching a new commit or image digest) of all
@@ -34,8 +31,7 @@ extension AppsUpdateAppRequest {
     }
 }
 
-/// Typed representation of the `AppsUpdateAppRequestRequest` API schema.
-public struct AppsUpdateAppRequestRequest: Codable {
+public struct AppsUpdateAppRequestRequest: Codable, Sendable {
     /// The desired configuration of an application.
     public var spec: AppSpecRequest
     /// Whether or not to update the source versions (for example fetching a new commit or image digest) of all

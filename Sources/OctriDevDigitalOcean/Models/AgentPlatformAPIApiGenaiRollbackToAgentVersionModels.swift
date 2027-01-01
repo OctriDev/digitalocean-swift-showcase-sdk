@@ -3,29 +3,20 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
 /// An alternative way to provide auth information. for internal use only.
-public struct ApiAuditHeader: Codable {
-    /// Optional `uint64`-formatted value serialized in the `actor_id` wire field.
+public struct ApiAuditHeader: Codable, Sendable {
     /// - Example: "12345"
     public var actorId: String?
-    /// Optional `string` value serialized in the `actor_ip` wire field.
     /// - Example: "example string"
     public var actorIp: String?
-    /// Optional `string` value serialized in the `actor_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var actorUuid: String?
-    /// Optional `string` value serialized in the `context_urn` wire field.
     /// - Example: "example string"
     public var contextUrn: String?
-    /// Optional `string` value serialized in the `origin_application` wire field.
     /// - Example: "example string"
     public var originApplication: String?
-    /// Optional `uint64`-formatted value serialized in the `user_id` wire field.
     /// - Example: "12345"
     public var userId: String?
-    /// Optional `string` value serialized in the `user_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var userUuid: String?
 

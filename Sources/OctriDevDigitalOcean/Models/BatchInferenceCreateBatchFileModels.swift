@@ -3,18 +3,15 @@
 
 import Foundation
 
-// BatchInference domain models
-
 /// Presigned upload URL and `file_id` for a new batch input file.
-public struct BatchFileCreateResponse: Codable, SdkResource {
+public struct BatchFileCreateResponse: Codable, Sendable, SdkResource {
     /// Pass this value as `file_id` when creating a batch job.
     /// - Example: "a1b2c3d4-e5f6-4789-90ab-cdef12345678"
     public var fileId: String
     /// Short-lived presigned `PUT` URL (typically valid for ~15 minutes). If it expires before upload, create a new
     /// file intent.
     /// - Example:
-    /// "https://batch-inference.nyc3.digitaloceanspaces.com/uploads/a1b2c3d4-e5f6-4789-90ab-cdef12345678.jsonl?X-Am
-    /// z-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=900&X-Amz-Signature=..."
+    /// "https://batch-inference.nyc3.digitaloceanspaces.com/uploads/a1b2c3d4-e5f6-4789-90ab-cdef12345678.jsonl?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=900&X-Amz-Signature=..."
     public var uploadUrl: String
     /// When `upload_url` expires.
     /// - Example: "2026-04-24T19:34:19Z"
@@ -54,7 +51,7 @@ extension BatchFileCreateResponse {
 }
 
 /// Request body for creating a batch input file intent.
-public struct BatchFileCreateRequest: Codable {
+public struct BatchFileCreateRequest: Codable, Sendable {
     /// The file you plan to upload. Must end with `.jsonl` (case-insensitive) and contain one request per line in
     /// the schema expected by the target `provider`.
     /// - Example: "batch_requests.jsonl"

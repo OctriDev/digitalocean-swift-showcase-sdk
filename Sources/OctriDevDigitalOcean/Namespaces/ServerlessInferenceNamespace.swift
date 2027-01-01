@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ServerlessInferenceNamespace {
+public final class ServerlessInferenceNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a model response for the given chat conversation.
+    /// Creates a model response for the given chat conversation.
     public func inferenceCreateChatCompletion(
         options: ServerlessInferenceMethods.InferenceCreateChatCompletionOptions,
         requestOptions: RequestOptions? = nil
@@ -25,7 +25,7 @@ public class ServerlessInferenceNamespace {
         )
     }
 
-/// Creates a model response for the given chat conversation.
+    /// Creates a model response for the given chat conversation.
     public func inferenceCreateChatCompletionStream(
         options: ServerlessInferenceMethods.InferenceCreateChatCompletionStreamOptions,
         requestOptions: RequestOptions? = nil
@@ -37,8 +37,8 @@ public class ServerlessInferenceNamespace {
         )
     }
 
-/// Send a structured list of input messages with text and/or image content, and the model will generate the next
-/// message in the conversation.
+    /// Send a structured list of input messages with text and/or image content, and the model will generate the next
+    /// message in the conversation.
     public func inferenceCreateMessages(
         options: ServerlessInferenceMethods.InferenceCreateMessagesOptions,
         requestOptions: RequestOptions? = nil
@@ -50,8 +50,8 @@ public class ServerlessInferenceNamespace {
         )
     }
 
-/// Send a structured list of input messages with text and/or image content, and the model will generate the next
-/// message in the conversation.
+    /// Send a structured list of input messages with text and/or image content, and the model will generate the next
+    /// message in the conversation.
     public func inferenceCreateMessagesStream(
         options: ServerlessInferenceMethods.InferenceCreateMessagesStreamOptions,
         requestOptions: RequestOptions? = nil
@@ -63,8 +63,8 @@ public class ServerlessInferenceNamespace {
         )
     }
 
-/// Create vector embeddings for one or more text inputs. OpenAI-compatible request and response. Unknown fields in the
-/// request body are rejected. There is no streaming response for this endpoint.
+    /// Create vector embeddings for one or more text inputs. OpenAI-compatible request and response. Unknown fields in
+    /// the request body are rejected. There is no streaming response for this endpoint.
     public func inferenceCreateEmbedding(
         model: String,
         input: EmbeddingsRequestInput,
@@ -82,8 +82,8 @@ public class ServerlessInferenceNamespace {
         )
     }
 
-/// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with automatic
-/// prompt optimization and enhanced visual capabilities.
+    /// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with
+    /// automatic prompt optimization and enhanced visual capabilities.
     public func inferenceCreateImage(
         options: ServerlessInferenceMethods.InferenceCreateImageOptions,
         requestOptions: RequestOptions? = nil
@@ -95,8 +95,8 @@ public class ServerlessInferenceNamespace {
         )
     }
 
-/// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with automatic
-/// prompt optimization and enhanced visual capabilities.
+    /// Creates a high-quality image from a text prompt using GPT-IMAGE-1, the latest image generation model with
+    /// automatic prompt optimization and enhanced visual capabilities.
     public func inferenceCreateImageStream(
         options: ServerlessInferenceMethods.InferenceCreateImageStreamOptions,
         requestOptions: RequestOptions? = nil
@@ -108,17 +108,17 @@ public class ServerlessInferenceNamespace {
         )
     }
 
-/// Lists the currently available models, and provides basic information about each one such as the owner and
-/// availability.
+    /// Lists the currently available models, and provides basic information about each one such as the owner and
+    /// availability.
     public func inferenceListModels(requestOptions: RequestOptions? = nil) async throws -> ListModelsResponse {
         return try await ServerlessInferenceMethods.inferenceListModels(config: config, requestOptions: requestOptions)
     }
 }
 
 extension ServerlessInferenceNamespace {
-/// Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat completion
-/// endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set, or a numeric
-/// score, each paired with a calibrated probability, instead of free-form text.
+    /// Evaluates a provided state against one or more typed questions using TypeSafe AI's Jev model. Unlike chat
+    /// completion endpoints, System One returns typed answers, a truth-likelihood score, a choice from a fixed set, or
+    /// a numeric score, each paired with a calibrated probability, instead of free-form text.
     public func inferenceCreateSystemone(
         state: String,
         model: String,
@@ -134,8 +134,8 @@ extension ServerlessInferenceNamespace {
         )
     }
 
-/// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
-/// supported text models.
+    /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
+    /// supported text models.
     public func inferenceCreateResponse(
         options: ServerlessInferenceMethods.InferenceCreateResponseOptions,
         requestOptions: RequestOptions? = nil
@@ -147,8 +147,8 @@ extension ServerlessInferenceNamespace {
         )
     }
 
-/// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
-/// supported text models.
+    /// Generate text responses from text prompts. This endpoint supports both streaming and non-streaming responses for
+    /// supported text models.
     public func inferenceCreateResponseStream(
         options: ServerlessInferenceMethods.InferenceCreateResponseStreamOptions,
         requestOptions: RequestOptions? = nil
@@ -160,8 +160,8 @@ extension ServerlessInferenceNamespace {
         )
     }
 
-/// Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an asynchronous job and returns a
-/// request_id. The job status is QUEUED initially. Use the request_id to poll for the result.
+    /// Generate Image, Audio, or Text-to-Speech Using fal Models. This endpoint starts an asynchronous job and returns
+    /// a request_id. The job status is QUEUED initially. Use the request_id to poll for the result.
     public func inferenceCreateAsyncInvoke(
         modelId: String,
         input: AsyncInvokeRequestInput,
@@ -177,8 +177,8 @@ extension ServerlessInferenceNamespace {
         )
     }
 
-/// Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and similar) or
-/// a JSON envelope with base64-encoded audio in `data[].b64_json`.
+    /// Convert text input to speech audio. The response may be raw audio bytes (`audio/mpeg`, `audio/wav`, and similar)
+    /// or a JSON envelope with base64-encoded audio in `data[].b64_json`.
     public func inferenceCreateSpeech(
         model: String,
         input: String,
@@ -198,9 +198,9 @@ extension ServerlessInferenceNamespace {
         )
     }
 
-/// Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
-/// reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from `output.url` when
-/// present.
+    /// Start an asynchronous video generation job from a text prompt. Poll `GET /v1/videos/{video_id}` until the job
+    /// reaches a terminal status, then download the MP4 with `GET /v1/videos/{video_id}/content` or from `output.url`
+    /// when present.
     public func inferenceCreateVideo(
         model: String,
         prompt: String,
@@ -218,8 +218,8 @@ extension ServerlessInferenceNamespace {
         )
     }
 
-/// Returns the current state of a video generation job. Poll until `status` reaches a terminal value such as
-/// `completed` or `failed`.
+    /// Returns the current state of a video generation job. Poll until `status` reaches a terminal value such as
+    /// `completed` or `failed`.
     public func inferenceGetVideo(
         videoId: String,
         requestOptions: RequestOptions? = nil
@@ -231,7 +231,7 @@ extension ServerlessInferenceNamespace {
         )
     }
 
-/// Downloads the generated MP4 for a completed video generation job.
+    /// Downloads the generated MP4 for a completed video generation job.
     public func inferenceGetVideoContent(videoId: String, requestOptions: RequestOptions? = nil) async throws -> Data {
         return try await ServerlessInferenceMethods.inferenceGetVideoContent(
             config: config,

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Output for creating a scenario set.
-public struct ApiCreateScenarioSetOutput: Codable, SdkResource {
+public struct ApiCreateScenarioSetOutput: Codable, Sendable, SdkResource {
     /// A team-owned collection of scenarios.
     public var scenarioSet: ApiScenarioSet?
     public var sdkResource = SdkResourceContext()
@@ -28,7 +26,7 @@ extension ApiCreateScenarioSetOutput {
 }
 
 /// Public parameters for creating a scenario set.
-public struct ApiCreateScenarioSetInputPublic: Codable {
+public struct ApiCreateScenarioSetInputPublic: Codable, Sendable {
     /// Uploaded scenario file to ingest. Provide this or `scenarios`, not both.
     public var fileUploadScenarioSet: ApiFileUploadDataSource?
     /// The name of the scenario set.

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayProvider domain models
-
 /// Describes a catalog provider and how to authenticate to it.
-public struct ProviderSummary: Codable {
+public struct ProviderSummary: Codable, Sendable {
     /// Provider slug, used as provider when creating a connection or a provider credential.
     /// - Example: "jira"
     public var name: String?
@@ -103,7 +101,7 @@ extension ProviderSummary {
 }
 
 /// Health of one provider, combining its tools.
-public struct ProviderHealth: Codable {
+public struct ProviderHealth: Codable, Sendable {
     /// Provider ID.
     /// - Example: "exa"
     public var provider: String?

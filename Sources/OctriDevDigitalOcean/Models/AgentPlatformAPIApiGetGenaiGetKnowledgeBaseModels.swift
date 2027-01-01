@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// The knowledge base
-public struct ApiGetKnowledgeBaseOutput: Codable, SdkResource {
-    /// Optional enumerated value serialized in the `database_status` wire field.
+public struct ApiGetKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     /// - Example: "CREATING"
     public var databaseStatus: DbaasClusterStatus?
     /// Knowledgebase Description

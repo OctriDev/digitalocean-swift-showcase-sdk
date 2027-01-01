@@ -3,20 +3,14 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
-/// Typed representation of the `ApiUpdateCustomEvaluationMetricInputPublic` API schema.
-public struct ApiUpdateCustomEvaluationMetricInputPublic: Codable {
+public struct ApiUpdateCustomEvaluationMetricInputPublic: Codable, Sendable {
     /// Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model response are
     /// always included in the judge context.
     public var config: ApiCustomEvaluationMetricConfig?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "example string"
     public var description: String?
-    /// Optional `string` value serialized in the `metric_name` wire field.
     /// - Example: "\"My domain tone metric\""
     public var metricName: String?
-    /// Optional `string` value serialized in the `metric_uuid` wire field.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var metricUuid: String?
 
@@ -50,9 +44,7 @@ extension ApiUpdateCustomEvaluationMetricInputPublic {
     }
 }
 
-/// Typed representation of the `ApiUpdateCustomEvaluationMetricOutput` API schema.
-public struct ApiUpdateCustomEvaluationMetricOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `metric` wire field.
+public struct ApiUpdateCustomEvaluationMetricOutput: Codable, Sendable, SdkResource {
     public var metric: ApiEvaluationMetric?
     public var sdkResource = SdkResourceContext()
 

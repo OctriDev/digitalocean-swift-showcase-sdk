@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayHealth domain models
-
 /// Describes when health metrics were computed.
-public struct HealthSnapshot: Codable {
+public struct HealthSnapshot: Codable, Sendable {
     /// When the metrics were computed. They are recomputed at most every five minutes.
     /// - Example: "2026-09-24T12:00:00Z"
     public var measuredAt: Date?
@@ -46,7 +44,7 @@ extension HealthSnapshot {
 
 /// Availability and latency of a tool or provider over a window, aggregated across all customers. Request volumes
 /// are not reported.
-public struct HealthMetrics: Codable {
+public struct HealthMetrics: Codable, Sendable {
     /// `HEALTH_DATA_STATUS_AVAILABLE` when the window has calls to measure; `HEALTH_DATA_STATUS_NO_DATA` when it
     /// has none, in which case the metrics are null. Do not treat no data as healthy.
     /// - Example: "HEALTH_DATA_STATUS_AVAILABLE"

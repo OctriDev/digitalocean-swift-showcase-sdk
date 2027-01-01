@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// Output for listing the Common Scenario & Goal Library.
-public struct ApiListScenarioLibraryOutput: Codable, SdkResource {
+public struct ApiListScenarioLibraryOutput: Codable, Sendable, SdkResource {
     /// Categories currently in use, for filtering library results.
     /// - Example: ["example string"]
     public var availableCategories: [String]?

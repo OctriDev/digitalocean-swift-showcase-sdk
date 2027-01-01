@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Monitoring domain models
-
 public struct MonitoringGetDropletBandwidthMetricsDirection: SdkOpenEnum {
     public let rawValue: String
 

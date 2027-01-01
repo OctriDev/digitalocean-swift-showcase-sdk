@@ -3,13 +3,8 @@
 
 import Foundation
 
-// HarnessRuntimeUpdate domain models
-
-/// Typed representation of the `UpdateTemplateRequest` API schema.
-public struct UpdateTemplateRequest: Codable {
-    /// Optional `string` value serialized in the `source_oci_ref` wire field.
+public struct UpdateTemplateRequest: Codable, Sendable {
     public var sourceOciRef: String?
-    /// Optional `string` value serialized in the `base_template` wire field.
     public var baseTemplate: String?
 
     enum CodingKeys: String, CodingKey {
@@ -33,14 +28,13 @@ extension UpdateTemplateRequest {
 
 /// Partial update. Only the supplied fields change. kind and webhook.provider are immutable. Sending status alone
 /// is how pause/re-enable work.
-public struct UpdateTriggerRequest: Codable {
+public struct UpdateTriggerRequest: Codable, Sendable {
     /// New team-unique trigger name. Same charset/length rules as create.
     /// - Example: "nightly-deploy-check"
     public var name: String?
     /// Trigger lifecycle state. Soft-deleted triggers are never returned (404).
     /// - Example: "active"
     public var status: TriggerStatus?
-    /// Optional `string` value serialized in the `prompt_template` wire field.
     /// - Example: "Review the latest push and summarize risks."
     public var promptTemplate: String?
     /// Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching

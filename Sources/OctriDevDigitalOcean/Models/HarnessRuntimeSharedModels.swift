@@ -3,13 +3,11 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 /// Customer-declared tool-execution permission policy (spec.permissions). REQUEST only: the policy engine resolves
 /// it (∩ tenant ∩ platform) into the canonical policy and validates it against the (agent, version) capability
 /// descriptor. Absent or empty means the agent keeps its built-in default gating — no policy is shipped to the
 /// sandbox.
-public struct Permissions: Codable {
+public struct Permissions: Codable, Sendable {
     /// Disposition for tool calls that match no rule. Defaults to "ask" when omitted.
     /// - Example: "allow"
     public var defaultAction: PermissionsDefaultAction?
@@ -55,7 +53,7 @@ extension Permissions {
 /// Per-signal DigitalOcean Insights telemetry opt-in, mirroring the Insights-owned schema
 /// insights.telemetry.opt_in. Each signal is independently optional and tri-state: omitted or null records that the
 /// customer expressed no choice and falls back to the product default, which is NOT equivalent to false.
-public struct InsightsOptIn: Codable {
+public struct InsightsOptIn: Codable, Sendable {
     /// Accepted and stored for parity with the Insights schema, but metrics are always collected: unregistered
     /// metrics are dropped at ingest rather than opted out of here.
     public var metrics: Bool?
@@ -73,7 +71,7 @@ public struct InsightsOptIn: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case metrics
         case logs
         case traces
@@ -107,7 +105,7 @@ extension InsightsOptIn {
 }
 
 /// Present iff kind=cron.
-public struct CronConfig: Codable {
+public struct CronConfig: Codable, Sendable {
     /// Cron expression; must parse with the scanner's cron library.
     /// - Example: "0 9 * * 1-5"
     public var cronExpr: String?
@@ -148,7 +146,7 @@ extension CronConfig {
 
 /// Slack destination on create/update. webhook_url is required when mode=slack; must be hooks.slack.com stored
 /// encrypted and never returned.
-public struct SlackOutputWrite: Codable {
+public struct SlackOutputWrite: Codable, Sendable {
     /// Slack incoming webhook URL (hooks.slack.com). The channel is bound to this URL at install time.
     /// - Example: "https://hooks.slack.com/services/T0000/B0000/XXXX"
     public var webhookUrl: String

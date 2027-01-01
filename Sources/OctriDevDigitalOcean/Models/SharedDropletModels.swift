@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedDroplet domain models
-
-/// Typed representation of the `Droplet` API schema.
-public struct Droplet: Codable {
+public struct Droplet: Codable, Sendable {
     /// A unique identifier for each Droplet instance. This is automatically generated upon Droplet creation.
     /// - Example: 3164444
     public var id: Int
@@ -50,7 +47,6 @@ public struct Droplet: Codable {
     /// `block_storage:read` scope.
     /// - Example: ["506f78a4-e098-11e5-ad9f-000f53306ae1"]
     public var volumeIds: [String]
-    /// Required object value serialized in the `size` wire field.
     public var size: Size
     /// The unique slug identifier for the size of this Droplet.
     /// - Example: "s-1vcpu-1gb"
@@ -60,7 +56,6 @@ public struct Droplet: Codable {
     /// individual IP resource allocated to the Droplet. These will define attributes like the IP address, netmask,
     /// and gateway of the specific network depending on the type of network it is.
     public var networks: DropletNetworks
-    /// Required object value serialized in the `region` wire field.
     public var region: Region
     /// An array of Tags the Droplet has been tagged with. Requires `tag:read` scope.
     /// - Example: ["web","env:prod"]
@@ -210,8 +205,7 @@ extension Droplet {
     }
 }
 
-/// Typed representation of the `DropletBackupPolicy` API schema.
-public struct DropletBackupPolicy: Codable {
+public struct DropletBackupPolicy: Codable, Sendable {
     /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
     /// - Example: "daily"
     public var plan: DropletBackupPolicyPlan?
@@ -263,7 +257,7 @@ extension DropletBackupPolicy {
 
 /// An object specifying the backup policy for the Droplet. If omitted and `backups` is `true`, the backup plan will
 /// default to daily.
-public struct DropletBackupPolicyRequest: Codable {
+public struct DropletBackupPolicyRequest: Codable, Sendable {
     /// The backup plan used for the Droplet. The plan can be either `daily` or `weekly`.
     /// - Example: "daily"
     public var plan: DropletBackupPolicyRequestPlan?
@@ -299,8 +293,7 @@ extension DropletBackupPolicyRequest {
     }
 }
 
-/// Typed representation of the `DropletNextBackupWindow` API schema.
-public struct DropletNextBackupWindow: Codable {
+public struct DropletNextBackupWindow: Codable, Sendable {
     /// A time value given in ISO8601 combined date and time format specifying the start of the Droplet's backup
     /// window.
     /// - Example: "2019-12-04T00:00:00Z"
@@ -345,10 +338,8 @@ extension DropletNextBackupWindow {
 /// for IPv4 and IPv6. The value of each of these is an array that contains objects describing an individual IP
 /// resource allocated to the Droplet. These will define attributes like the IP address, netmask, and gateway of the
 /// specific network depending on the type of network it is.
-public struct DropletNetworks: Codable {
-    /// Optional array value serialized in the `v4` wire field.
+public struct DropletNetworks: Codable, Sendable {
     public var v4: [NetworkV4]?
-    /// Optional array value serialized in the `v6` wire field.
     public var v6: [NetworkV6]?
 
     enum CodingKeys: String, CodingKey {

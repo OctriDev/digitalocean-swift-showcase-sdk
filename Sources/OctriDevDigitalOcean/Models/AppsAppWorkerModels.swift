@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsAppWorker domain models
-
-/// Typed representation of the `AppWorkerSpecTermination` API schema.
-public struct AppWorkerSpecTermination: Codable {
+public struct AppWorkerSpecTermination: Codable, Sendable {
     /// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes
     /// immediate shutdown. (Default 120)
     /// - Example: 120
@@ -50,20 +47,14 @@ extension AppWorkerSpecTermination {
     }
 }
 
-/// Typed representation of the `AppWorkerSpec` API schema.
-public struct AppWorkerSpec: Codable {
+public struct AppWorkerSpec: Codable, Sendable {
     /// The name. Must be unique across all components within the same app.
     /// - Example: "api"
     public var name: String
-    /// Optional object value serialized in the `git` wire field.
     public var git: AppsGitSourceSpec?
-    /// Optional object value serialized in the `github` wire field.
     public var github: AppsGithubSourceSpec?
-    /// Optional object value serialized in the `gitlab` wire field.
     public var gitlab: AppsGitlabSourceSpec?
-    /// Optional object value serialized in the `bitbucket` wire field.
     public var bitbucket: AppsBitbucketSourceSpec?
-    /// Optional object value serialized in the `image` wire field.
     public var image: AppsImageSourceSpec?
     /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this
     /// component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -96,9 +87,7 @@ public struct AppWorkerSpec: Codable {
     public var instanceSizeSlug: AppComponentInstanceBaseInstanceSizeSlug?
     /// Configuration for automatically scaling this component based on metrics.
     public var autoscaling: AppAutoscalingSpec?
-    /// Optional object value serialized in the `termination` wire field.
     public var termination: AppWorkerSpecTermination?
-    /// Optional object value serialized in the `liveness_health_check` wire field.
     public var livenessHealthCheck: AppHealthCheckSpec?
 
     enum CodingKeys: String, CodingKey {

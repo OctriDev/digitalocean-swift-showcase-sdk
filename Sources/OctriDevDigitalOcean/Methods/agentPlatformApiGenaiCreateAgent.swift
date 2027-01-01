@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiCreateAgentOptions: Codable {
+    public struct GenaiCreateAgentOptions: Codable, Sendable {
         public var anthropicKeyUuid: String?
         public var description: String?
         public var instruction: String?
@@ -88,22 +88,12 @@ extension AgentPlatformApiMethods {
     ///     practices.
     ///   - knowledgeBaseUuid: Ids of the knowledge base(s) to attach to the agent
     ///   - mcpServers: MCP (Model Context Protocol) servers to attach to the agent
-    ///   - modelProviderKeyUuid: Optional `string` value serialized in the
-    ///     `model_provider_key_uuid` wire field.
-    ///   - modelRouterUuid: Optional `string` value serialized in the
-    ///     `model_router_uuid` wire field.
     ///   - modelUuid: Identifier for the foundation model.
     ///   - name: Agent name
     ///   - openAiKeyUuid: Optional OpenAI API key ID to use with OpenAI models
     ///   - projectId: The id of the DigitalOcean project this agent will belong to
-    ///   - reasoningEffort: Optional `string` value serialized in the
-    ///     `reasoning_effort` wire field.
     ///   - region: The DigitalOcean region to deploy your agent in
-    ///   - routerPresetSlug: Optional `string` value serialized in the
-    ///     `router_preset_slug` wire field.
     ///   - tags: Agent tag to organize related resources
-    ///   - thinkingTokenBudget: Optional `int64`-formatted value serialized in the
-    ///     `thinking_token_budget` wire field.
     ///   - webFetchEnabled: Whether the agent can use the built-in web_fetch tool to
     ///     retrieve content from public web pages.
     ///   - webSearchEnabled: Whether the agent can use the built-in web_search tool

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesOpensearch domain models
-
-/// Typed representation of the `OpensearchIndexBase` API schema.
-public struct OpensearchIndexBase: Codable {
+public struct OpensearchIndexBase: Codable, Sendable {
     /// The name of the opensearch index.
     /// - Example: "events"
     public var indexName: String?
@@ -63,8 +60,7 @@ extension OpensearchIndexBase {
     }
 }
 
-/// Typed representation of the `OpensearchIndex` API schema.
-public struct OpensearchIndex: Codable {
+public struct OpensearchIndex: Codable, Sendable {
     /// The name of the opensearch index.
     /// - Example: "events"
     public var indexName: String?
@@ -135,9 +131,7 @@ extension OpensearchIndex {
     }
 }
 
-/// Typed representation of the `OpensearchIndexes` API schema.
-public struct OpensearchIndexes: Codable, SdkResource {
-    /// Optional array value serialized in the `indexes` wire field.
+public struct OpensearchIndexes: Codable, Sendable, SdkResource {
     public var indexes: [OpensearchIndex]?
     public var sdkResource = SdkResourceContext()
 

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Projects domain models
-
-/// Typed representation of the `Project` API schema.
-public struct Project: Codable {
+public struct Project: Codable, Sendable {
     /// The unique universal identifier of this project.
     /// - Example: "4e1bfbc3-dc3e-41f2-a18f-1b4d7ba71679"
     public var id: String?
@@ -131,9 +128,7 @@ extension Project {
     }
 }
 
-/// Typed representation of the `DefaultProject` API schema.
-public struct DefaultProject: Codable, SdkResource {
-    /// Optional API value serialized in the `project` wire field.
+public struct DefaultProject: Codable, Sendable, SdkResource {
     public var project: Project?
     public var sdkResource = SdkResourceContext()
 
@@ -153,8 +148,7 @@ extension DefaultProject {
     }
 }
 
-/// Typed representation of the `ProjectBaseRequest` API schema.
-public struct ProjectBaseRequest: Codable {
+public struct ProjectBaseRequest: Codable, Sendable {
     /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
     /// - Example: "my-web-api"
     public var name: String?
@@ -220,8 +214,7 @@ extension ProjectBaseRequest {
     }
 }
 
-/// Typed representation of the `ProjectBase` API schema.
-public struct ProjectBase: Codable {
+public struct ProjectBase: Codable, Sendable {
     /// The unique universal identifier of this project.
     /// - Example: "4e1bfbc3-dc3e-41f2-a18f-1b4d7ba71679"
     public var id: String?
@@ -340,9 +333,7 @@ extension ProjectBase {
     }
 }
 
-/// Typed representation of the `ExistingProject` API schema.
-public struct ExistingProject: Codable, SdkResource {
-    /// Optional API value serialized in the `project` wire field.
+public struct ExistingProject: Codable, Sendable, SdkResource {
     public var project: Project?
     public var sdkResource = SdkResourceContext()
 
@@ -362,12 +353,9 @@ extension ExistingProject {
     }
 }
 
-/// Typed representation of the `ProjectsList` API schema.
-public struct ProjectsList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ProjectsList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var projects: [Project]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -393,8 +381,7 @@ extension ProjectsList {
     }
 }
 
-/// Typed representation of the `ProjectRequest` API schema.
-public struct ProjectRequest: Codable {
+public struct ProjectRequest: Codable, Sendable {
     /// The human-readable name for the project. The maximum length is 175 characters and the name must be unique.
     /// - Example: "my-web-api"
     public var name: String?

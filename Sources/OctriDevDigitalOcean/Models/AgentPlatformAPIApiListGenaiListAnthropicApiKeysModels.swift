@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// ListAnthropicAPIKeysOutput is used to return the list of Anthropic API keys for a specific agent.
-public struct ApiListAnthropicAPIKeysOutput: Codable, SdkResource {
+public struct ApiListAnthropicAPIKeysOutput: Codable, Sendable, SdkResource {
     /// Api key infos
     public var apiKeyInfos: [ApiAnthropicAPIKeyInfo]?
     /// Links to other pages

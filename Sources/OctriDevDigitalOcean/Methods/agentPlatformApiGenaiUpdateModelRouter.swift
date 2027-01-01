@@ -17,8 +17,6 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - uuid: Model router id
     ///   - description: Model router description
-    ///   - fallbackModels: Optional array value serialized in the `fallback_models`
-    ///     wire field.
     ///   - name: Model router name: lowercase, at most 255 characters, only a-z, 0-9,
     ///     and hyphens
     ///   - policies: Router policies
@@ -53,6 +51,33 @@ extension AgentPlatformApiMethods {
             body: requestBody,
             decoder: .json,
             operationId: "genai_update_model_router",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+
+    /// To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
+    ///
+    /// - Parameters:
+    ///   - uuid: Model router id
+    public static func genaiDeleteModelRouter(
+        config: ClientConfig,
+        uuid: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiDeleteModelRouterOutput {
+        let responseEnvelope: SdkResponse<ApiDeleteModelRouterOutput> = try await sdkRequest(
+            "DELETE",
+            ["/v2/gen-ai/models/routers/", sdkPathParameter("uuid", uuid)].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "genai_delete_model_router",
             options: requestOptions,
             errors: [
                 "401": ApiError.self,

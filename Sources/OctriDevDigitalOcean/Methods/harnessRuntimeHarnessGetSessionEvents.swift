@@ -50,7 +50,6 @@ extension HarnessRuntimeMethods {
         xDeviceUuid: String? = nil,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<StreamEvent, Swift.Error> {
-
         let upstream = try await sdkStream(
             "GET",
             ["/v2/agents/sessions/", sdkPathParameter("session_id", sessionId), "/events"].joined(),
@@ -79,7 +78,7 @@ extension HarnessRuntimeMethods {
             ]
         )
         return sdkDecodedStream(upstream) { event in
-            try sdkDecodeEvent(StreamEvent.self, event)
+            try sdkDecodeEvent(StreamEvent.self, event, errorFrames: true)
         }
     }
 }

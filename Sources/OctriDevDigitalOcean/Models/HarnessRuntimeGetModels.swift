@@ -3,10 +3,7 @@
 
 import Foundation
 
-// HarnessRuntimeGet domain models
-
-/// Typed representation of the `GetIngressUrlResponse` API schema.
-public struct GetIngressUrlResponse: Codable, SdkResource {
+public struct GetIngressUrlResponse: Codable, Sendable, SdkResource {
     /// A publicly routable HTTPS URL to one guest port of the session's sandbox. The hostname is stable while the
     /// session runs; it is revoked on pause and lock, and rollback moves the session to a new sandbox, so re-fetch
     /// after resume, unlock or rollback. Requests must carry the caller's DO token as a Bearer header.
@@ -29,9 +26,7 @@ extension GetIngressUrlResponse {
     }
 }
 
-/// Typed representation of the `GetTemplateResponse` API schema.
-public struct GetTemplateResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `template` wire field.
+public struct GetTemplateResponse: Codable, Sendable, SdkResource {
     public var template: SandboxTemplate?
     public var sdkResource = SdkResourceContext()
 
@@ -51,9 +46,7 @@ extension GetTemplateResponse {
     }
 }
 
-/// Typed representation of the `GetTemplateBuildResponse` API schema.
-public struct GetTemplateBuildResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `build` wire field.
+public struct GetTemplateBuildResponse: Codable, Sendable, SdkResource {
     public var build: SandboxTemplateBuild?
     public var sdkResource = SdkResourceContext()
 
@@ -73,8 +66,7 @@ extension GetTemplateBuildResponse {
     }
 }
 
-/// Typed representation of the `GetTriggerResponse` API schema.
-public struct GetTriggerResponse: Codable, SdkResource {
+public struct GetTriggerResponse: Codable, Sendable, SdkResource {
     /// A single automation bound to exactly one agent/session (agent == session in v1). The nested block present
     /// depends on `kind` (webhook xor cron) and `session_mode` (fresh => session_template; reuse =>
     /// bound_session_id). `agent_kind` is read-only and derived; the webhook secret, the output email address /
@@ -98,8 +90,7 @@ extension GetTriggerResponse {
     }
 }
 
-/// Typed representation of the `GetTriggerExecutionResponse` API schema.
-public struct GetTriggerExecutionResponse: Codable, SdkResource {
+public struct GetTriggerExecutionResponse: Codable, Sendable, SdkResource {
     /// One row per firing (webhook delivery or cron tick).
     public var execution: TriggerExecution?
     public var sdkResource = SdkResourceContext()
@@ -120,8 +111,7 @@ extension GetTriggerExecutionResponse {
     }
 }
 
-/// Typed representation of the `GetCheckpointResponse` API schema.
-public struct GetCheckpointResponse: Codable, SdkResource {
+public struct GetCheckpointResponse: Codable, Sendable, SdkResource {
     /// Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log cursor at
     /// the cut. READY checkpoints seed forks (ForkSession) and rollback. Internal fields (team_id, the substrate
     /// checkpoint id, event_seq) are never serialized.
@@ -144,8 +134,7 @@ extension GetCheckpointResponse {
     }
 }
 
-/// Typed representation of the `GetSessionResponse` API schema.
-public struct GetSessionResponse: Codable, SdkResource {
+public struct GetSessionResponse: Codable, Sendable, SdkResource {
     /// Session is the user-facing record of a environment session + sandbox pair.
     public var session: DefinitionsSession?
     public var sdkResource = SdkResourceContext()

@@ -55,7 +55,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -69,10 +69,10 @@ for try await item in client.actionGateway.outputViewsListPaginated() {
 
 ### Read a stream
 
-Each event arrives as it is sent. The timeout limits the wait for the first answer, not a pause between events.
+Each event arrives as it is sent. The timeout limits the wait for the first answer, not a pause between events. Over HTTP/1.1 the system does not report a connection that closes early: the loop just ends, so look for the event the API ends with.
 
 ```swift
-for try await event in try await client.harnessRuntime.harnessGetSessionEvents(sessionId: "a1b2c3d4-e5f6-7890-abcd-ef1234567890") {
+for try await event in try await client.serverlessInference.inferenceCreateImageStream(options: .init(prompt: "A cute baby sea otter floating on its back in calm blue water", model: "openai-gpt-image-1", n: 1)) {
     print(event)
 }
 ```
@@ -153,7 +153,7 @@ Pagination follows the cursor, offset, page-number, or next-URL contract declare
 Wrap any call in `withRawResponse` to read the HTTP response it came back in. `data` is the decoded result; `statusCode`, `headers`, `requestId`, `latency`, `attempt`, and `body` (the bytes as the server sent them) describe the response. It works the same for every client style and argument style:
 
 ```swift
-let response = try await withRawResponse { try await <call> }
+let response = try await withRawResponse { try await client.actionGateway.actorLimitsGet(actorId: "alice") }
 print(response.statusCode, response.requestId)
 ```
 

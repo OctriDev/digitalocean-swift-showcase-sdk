@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of the connection pools available to a PostgreSQL database cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/pools`. The result will be a JSON object with a `pools` key. This will be set to an
-/// array of connection pool objects.
+    /// To list all of the connection pools available to a PostgreSQL database cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/pools`. The result will be a JSON object with a `pools` key. This will be set to an
+    /// array of connection pool objects.
     public func listConnectionPools(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -22,9 +22,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Creates a PgBouncer connection pool for a PostgreSQL database cluster. Supply `name`, `mode`, `size`, and `db`;
-/// choose a transaction mode supported by PgBouncer and set the pool size according to the primary node's capacity. The
-/// response includes the created pool and its connection details.
+    /// Creates a PgBouncer connection pool for a PostgreSQL database cluster. Supply `name`, `mode`, `size`, and `db`;
+    /// choose a transaction mode supported by PgBouncer and set the pool size according to the primary node's capacity.
+    /// The response includes the created pool and its connection details.
     ///
     /// For PostgreSQL database clusters, connection pools can be used to allow a database to share its idle
     /// connections. The popular PostgreSQL connection pooling utility PgBouncer is used to provide this service. See
@@ -43,8 +43,8 @@ extension DatabasesNamespace {
         )
     }
 
-/// To show information about an existing connection pool for a PostgreSQL database cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. The response will be a JSON object with a `pool` key.
+    /// To show information about an existing connection pool for a PostgreSQL database cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. The response will be a JSON object with a `pool` key.
     public func getConnectionPool(
         databaseClusterUuid: String,
         poolName: String,
@@ -58,8 +58,8 @@ extension DatabasesNamespace {
         )
     }
 
-/// To update a connection pool for a PostgreSQL database cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
+    /// To update a connection pool for a PostgreSQL database cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`.
     @discardableResult
     public func updateConnectionPool(
         databaseClusterUuid: String,
@@ -82,9 +82,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// To delete a specific connection pool for a PostgreSQL database cluster, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. A status of 204 will be given. This indicates that the request was
-/// processed successfully, but that no response body is needed.
+    /// To delete a specific connection pool for a PostgreSQL database cluster, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/pools/$POOL_NAME`. A status of 204 will be given. This indicates that the request
+    /// was processed successfully, but that no response body is needed.
     @discardableResult
     public func deleteConnectionPool(
         databaseClusterUuid: String,

@@ -3,15 +3,11 @@
 
 import Foundation
 
-// HarnessRuntimePermission domain models
-
 /// Network boundary. Narrows (subtract-only) spec.sandbox.egress; link-local/internal addresses stay blocked by the
 /// broader egress policy.
-public struct PermissionNetwork: Codable {
-    /// Optional enumerated value serialized in the `default` wire field.
+public struct PermissionNetwork: Codable, Sendable {
     /// - Example: "allow"
     public var `default`: PermissionNetworkDefault?
-    /// Optional array value serialized in the `allow` wire field.
     /// - Example: ["example"]
     public var allow: [String]?
 
@@ -35,8 +31,7 @@ extension PermissionNetwork {
 }
 
 /// Filesystem boundary, enforced by the microVM (read-only root + bind-mounted writable roots) for every agent.
-public struct PermissionFilesystem: Codable {
-    /// Optional enumerated value serialized in the `mode` wire field.
+public struct PermissionFilesystem: Codable, Sendable {
     /// - Example: "read-only"
     public var mode: PermissionFilesystemMode?
     /// Additional writable paths beyond the workspace. Values must not contain shell-style ${VAR}/$VAR expansions.
@@ -62,12 +57,10 @@ extension PermissionFilesystem {
     }
 }
 
-/// Typed representation of the `PermissionRule` API schema.
-public struct PermissionRule: Codable {
+public struct PermissionRule: Codable, Sendable {
     /// Tool taxonomy this rule matches (e.g. bash, file.read, file.write, web.fetch, git.*, mcp).
     /// - Example: "example"
     public var tool: String
-    /// Required enumerated value serialized in the `action` wire field.
     /// - Example: "allow"
     public var action: PermissionRuleAction
     /// Optional keys narrowing the rule (e.g. {"command": "npm run deploy"} for bash). Values are globs and must
@@ -109,7 +102,6 @@ extension PermissionRule {
     }
 }
 
-/// Optional enumerated value serialized in the `default` wire field.
 public struct PermissionNetworkDefault: SdkOpenEnum {
     public let rawValue: String
 
@@ -131,7 +123,6 @@ public struct PermissionRuleEnforcement: SdkOpenEnum {
     public static let bestEffort: Self = "best-effort"
 }
 
-/// Optional enumerated value serialized in the `mode` wire field.
 public struct PermissionFilesystemMode: SdkOpenEnum {
     public let rawValue: String
 
@@ -141,7 +132,6 @@ public struct PermissionFilesystemMode: SdkOpenEnum {
     public static let workspaceWrite: Self = "workspace-write"
 }
 
-/// Required enumerated value serialized in the `action` wire field.
 public struct PermissionRuleAction: SdkOpenEnum {
     public let rawValue: String
 

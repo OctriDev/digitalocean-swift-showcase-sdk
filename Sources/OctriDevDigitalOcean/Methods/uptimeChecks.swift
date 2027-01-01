@@ -102,7 +102,6 @@ public struct UptimeCreateCheckRequestBodyType: SdkOpenEnum {
     public static let https: Self = "https"
 }
 
-/// Required enumerated value serialized in the `regions[]` wire field.
 public struct UptimeCreateCheckRequestBodyRegionsItem: SdkOpenEnum {
     public let rawValue: String
 

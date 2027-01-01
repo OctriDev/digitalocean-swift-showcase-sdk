@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiUpdateAgentFunctionOptions: Codable {
+    public struct GenaiUpdateAgentFunctionOptions: Codable, Sendable {
         public var agentUuid: String
         public var functionUuid: String
         public var agentUuid2: String?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Typed representation of the `Backup` API schema.
-public struct Backup: Codable {
+public struct Backup: Codable, Sendable {
     /// A time value given in ISO8601 combined date and time format at which the backup was created.
     /// - Example: "2019-01-31T19:25:22Z"
     public var createdAt: Date

@@ -18,6 +18,7 @@ extension ContainerRegistryMethods {
     ///   - page: Which 'page' of paginated results to return.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryListGarbageCollections(
         config: ClientConfig,
         registryName: String,

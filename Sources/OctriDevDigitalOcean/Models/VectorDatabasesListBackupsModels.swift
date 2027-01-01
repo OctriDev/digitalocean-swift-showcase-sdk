@@ -3,10 +3,8 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
 /// Backup represents a single backup of a vector database.
-public struct VectordbBackup: Codable {
+public struct VectordbBackup: Codable, Sendable {
     /// Unique identifier for the backup (e.g., "vectordb-{uuid}-20240101-120000").
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var backupId: String?
@@ -62,8 +60,7 @@ extension VectordbBackup {
     }
 }
 
-/// Typed representation of the `VectordbListBackupsResponse` API schema.
-public struct VectordbListBackupsResponse: Codable, SdkResource {
+public struct VectordbListBackupsResponse: Codable, Sendable, SdkResource {
     /// List of available backups.
     public var backups: [VectordbBackup]?
     public var sdkResource = SdkResourceContext()

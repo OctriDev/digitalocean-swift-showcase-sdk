@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `AccessKeyCreate` API schema.
-public struct AccessKeyCreate: Codable, SdkResource {
-    /// Optional API value serialized in the `access_key` wire field.
+public struct AccessKeyCreate: Codable, Sendable, SdkResource {
     public var accessKey: AccessKeyCreateResponse?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension AccessKeyCreate {
     }
 }
 
-/// Typed representation of the `AccessKeyCreateRequest` API schema.
-public struct AccessKeyCreateRequest: Codable {
+public struct AccessKeyCreateRequest: Codable, Sendable {
     /// The access key's name.
     /// - Example: "my-function-access-key"
     public var name: String
@@ -56,8 +51,7 @@ extension AccessKeyCreateRequest {
     }
 }
 
-/// Typed representation of the `AccessKeyCreateResponse` API schema.
-public struct AccessKeyCreateResponse: Codable {
+public struct AccessKeyCreateResponse: Codable, Sendable {
     /// The secret key used to authenticate. This is only returned once upon creation. Make sure to copy and
     /// securely store it.
     /// - Example: "fn_secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"

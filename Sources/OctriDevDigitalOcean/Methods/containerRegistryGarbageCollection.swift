@@ -26,6 +26,7 @@ extension ContainerRegistryMethods {
     ///   - type: Type of the garbage collection to run against this registry
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryRunGarbageCollection(
         config: ClientConfig,
         registryName: String,
@@ -61,6 +62,7 @@ extension ContainerRegistryMethods {
     ///   - registryName: The name of a container registry.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryGetGarbageCollection(
         config: ClientConfig,
         registryName: String,

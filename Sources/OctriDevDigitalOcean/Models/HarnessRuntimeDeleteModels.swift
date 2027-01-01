@@ -3,13 +3,8 @@
 
 import Foundation
 
-// HarnessRuntimeDelete domain models
-
-/// Typed representation of the `DeleteTemplateResponse` API schema.
-public struct DeleteTemplateResponse: Codable, SdkResource {
-    /// Optional `uuid`-formatted value serialized in the `template_id` wire field.
+public struct DeleteTemplateResponse: Codable, Sendable, SdkResource {
     public var templateId: String?
-    /// Optional `boolean` value serialized in the `deleted` wire field.
     public var deleted: Bool?
     public var sdkResource = SdkResourceContext()
 
@@ -38,8 +33,7 @@ extension DeleteTemplateResponse {
     }
 }
 
-/// Typed representation of the `DeleteCheckpointResponse` API schema.
-public struct DeleteCheckpointResponse: Codable, SdkResource {
+public struct DeleteCheckpointResponse: Codable, Sendable, SdkResource {
     /// Echo of the requested checkpoint id.
     public var checkpointId: String?
     /// Always true on 200 (delete is idempotent).

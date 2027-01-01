@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension PartnerNetworkConnectMethods {
-    public struct PartnerAttachmentsCreateOptions: Codable {
+    public struct PartnerAttachmentsCreateOptions: Codable, Sendable {
         public var name: String
         public var connectionBandwidthInMbps: Int
         public var region: PartnerAttachmentWritableRegion
@@ -52,8 +52,6 @@ extension PartnerNetworkConnectMethods {
     ///     contain alphanumeric characters, dashes, and periods.
     ///   - connectionBandwidthInMbps: Bandwidth (in Mbps) of the connection.
     ///   - region: The region to create the partner attachment.
-    ///   - naasProvider: Required `string` value serialized in the `naas_provider`
-    ///     wire field.
     ///   - vpcIds: An array of VPCs IDs.
     ///   - parentUuid: Optional associated partner attachment UUID
     ///   - bgp: Optional BGP configurations

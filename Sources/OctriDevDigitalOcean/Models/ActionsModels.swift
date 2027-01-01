@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Actions domain models
-
-/// Typed representation of the `Actions` API schema.
-public struct Actions: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct Actions: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var actions: [Action]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

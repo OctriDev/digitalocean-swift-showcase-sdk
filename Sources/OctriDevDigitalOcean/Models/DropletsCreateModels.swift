@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-public indirect enum DropletsCreateResponse {
+public indirect enum DropletsCreateResponse: Sendable {
     case dropletsCreateResponseSingleDropletResponse(DropletsCreateResponseSingleDropletResponse)
     case dropletsCreateResponseMultipleDropletResponse(DropletsCreateResponseMultipleDropletResponse)
 }
@@ -14,9 +12,10 @@ extension DropletsCreateResponse: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,15 @@ extension DropletsCreateResponse: Codable {
 }
 
 extension DropletsCreateResponse {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(DropletsCreateResponseSingleDropletResponse.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .dropletsCreateResponseSingleDropletResponse(value)
-        }
-        if let value = try? container.decode(DropletsCreateResponseMultipleDropletResponse.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .dropletsCreateResponseMultipleDropletResponse(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            DropletsCreateResponseSingleDropletResponse.self,
+            as: Self.dropletsCreateResponseSingleDropletResponse
+        )
+        closest.offer(
+            DropletsCreateResponseMultipleDropletResponse.self,
+            as: Self.dropletsCreateResponseMultipleDropletResponse
+        )
     }
 }
 
@@ -66,7 +64,7 @@ extension DropletsCreateResponse {
     }
 }
 
-public indirect enum DropletCreateRequestImage {
+public indirect enum DropletCreateRequestImage: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -112,8 +110,7 @@ extension DropletCreateRequestImage: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `DropletCreateRequest` API schema.
-public struct DropletCreateRequest: Codable {
+public struct DropletCreateRequest: Codable, Sendable {
     /// The slug identifier for the size that you wish to select for this Droplet.
     /// - Example: "s-1vcpu-1gb"
     public var size: String
@@ -204,7 +201,7 @@ public struct DropletCreateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -292,7 +289,7 @@ extension DropletCreateRequest {
     }
 }
 
-public indirect enum DropletCreateSshKeysItem {
+public indirect enum DropletCreateSshKeysItem: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -338,7 +335,7 @@ extension DropletCreateSshKeysItem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum DropletCreateImage {
+public indirect enum DropletCreateImage: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -384,7 +381,7 @@ extension DropletCreateImage: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public struct DropletsCreateResponseSingleDropletResponse: Codable {
+public struct DropletsCreateResponseSingleDropletResponse: Codable, Sendable {
     public var droplet: Droplet
     public var links: DropletsCreateResponseSingleDropletResponseLinks
 
@@ -407,8 +404,7 @@ extension DropletsCreateResponseSingleDropletResponse {
     }
 }
 
-/// Typed representation of the `DropletSingleCreateRequest` API schema.
-public struct DropletSingleCreateRequest: Codable {
+public struct DropletSingleCreateRequest: Codable, Sendable {
     /// The human-readable string you wish to use when displaying the Droplet name. The name, if set to a domain
     /// name managed in the DigitalOcean DNS management system, will configure a PTR record for the Droplet. The
     /// name set during creation will also determine the hostname for the Droplet in its internal configuration.
@@ -505,7 +501,7 @@ public struct DropletSingleCreateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 

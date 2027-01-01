@@ -8,12 +8,12 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// List all instance sizes for `service`, `worker`, and `job` components.
+    /// List all instance sizes for `service`, `worker`, and `job` components.
     public func listInstanceSizes(requestOptions: RequestOptions? = nil) async throws -> AppsListInstanceSizesResponse {
         return try await AppsMethods.appsListInstanceSizes(config: config, requestOptions: requestOptions)
     }
 
-/// Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
+    /// Retrieve information about a specific instance size for `service`, `worker`, and `job` components.
     public func getInstanceSize(
         slug: String,
         requestOptions: RequestOptions? = nil

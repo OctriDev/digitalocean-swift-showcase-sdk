@@ -18,10 +18,6 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - knowledgeBaseUuid: Knowledge base id
     ///   - awsDataSource: AWS S3 Data Source
-    ///   - chunkingAlgorithm: Optional enumerated value serialized in the
-    ///     `chunking_algorithm` wire field.
-    ///   - chunkingOptions: Optional object value serialized in the
-    ///     `chunking_options` wire field.
     ///   - knowledgeBaseUuid2: Knowledge base id
     ///   - spacesDataSource: Spaces Bucket Data Source
     ///   - webCrawlerDataSource: WebCrawlerDataSource

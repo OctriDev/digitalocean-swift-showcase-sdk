@@ -59,7 +59,6 @@ extension DatabasesMethods {
     ///     cluster.
     ///   - partitionCount: The number of partitions available for the topic. On
     ///     update, this value can only be increased.
-    ///   - config2: Optional object value serialized in the `config` wire field.
     public static func databasesUpdateKafkaTopic(
         config: ClientConfig,
         databaseClusterUuid: String,

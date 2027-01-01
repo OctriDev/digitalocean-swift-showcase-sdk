@@ -8,6 +8,38 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
+    /// To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
+    ///
+    /// - Parameters:
+    ///   - servesInference: Include datacenters that serve inference.
+    ///   - servesBatch: Include datacenters that are capable of running batch jobs.
+    public static func genaiListDatacenterRegions(
+        config: ClientConfig,
+        servesInference: Bool? = nil,
+        servesBatch: Bool? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiListRegionsOutput {
+        let responseEnvelope: SdkResponse<ApiListRegionsOutput> = try await sdkRequest(
+            "GET",
+            "/v2/gen-ai/regions",
+            config: config,
+            query: [
+                SdkQueryParameter("serves_inference", value: servesInference),
+                SdkQueryParameter("serves_batch", value: servesBatch),
+            ],
+            decoder: .json,
+            operationId: "genai_list_datacenter_regions",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ])
+        return responseEnvelope.sdkResource()
+    }
+
     /// To list the platform-curated Common Scenario & Goal Library, send a GET request to
     /// `/v2/gen-ai/scenario_library`.
     ///

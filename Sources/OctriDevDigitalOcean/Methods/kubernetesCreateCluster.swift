@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension KubernetesMethods {
-    public struct KubernetesCreateClusterOptions: Codable {
+    public struct KubernetesCreateClusterOptions: Codable, Sendable {
         public var name: String
         public var region: String
         public var version: String

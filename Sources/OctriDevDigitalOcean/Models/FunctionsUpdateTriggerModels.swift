@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `UpdateTrigger` API schema.
-public struct UpdateTrigger: Codable {
+public struct UpdateTrigger: Codable, Sendable {
     /// Indicates weather the trigger is paused or unpaused.
     /// - Example: true
     public var isEnabled: Bool?

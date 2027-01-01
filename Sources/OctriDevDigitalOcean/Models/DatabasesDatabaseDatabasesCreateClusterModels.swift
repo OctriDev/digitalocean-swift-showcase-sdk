@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Typed representation of the `DatabaseBackup` API schema.
-public struct DatabaseBackup: Codable {
+public struct DatabaseBackup: Codable, Sendable {
     /// The name of an existing database cluster from which the backup will be restored.
     /// - Example: "backend"
     public var databaseName: String

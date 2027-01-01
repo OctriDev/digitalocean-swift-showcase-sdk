@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsApp domain models
-
-/// Typed representation of the `AppRollbackValidationCondition` API schema.
-public struct AppRollbackValidationCondition: Codable {
+public struct AppRollbackValidationCondition: Codable, Sendable {
     /// A code identifier that represents the failing condition. Failing conditions: - `incompatible_phase` -
     /// indicates that the deployment's phase is not suitable for rollback. - `incompatible_result` - indicates that
     /// the deployment's result is not suitable for rollback. - `exceeded_revision_limit` - indicates that the app
@@ -17,7 +14,6 @@ public struct AppRollbackValidationCondition: Codable {
     /// A human-readable message describing the failing condition.
     /// - Example: "the deployment is past the maximum historical revision limit of 0 for the \"starter\" app tier"
     public var message: String?
-    /// Optional array value serialized in the `components` wire field.
     /// - Example: ["www"]
     public var components: [String]?
 

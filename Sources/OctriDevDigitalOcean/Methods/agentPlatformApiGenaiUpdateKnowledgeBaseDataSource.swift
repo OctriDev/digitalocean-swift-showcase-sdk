@@ -18,10 +18,6 @@ extension AgentPlatformApiMethods {
     /// - Parameters:
     ///   - knowledgeBaseUuid: Knowledge Base ID (Path Parameter)
     ///   - dataSourceUuid: Data Source ID (Path Parameter)
-    ///   - chunkingAlgorithm: Optional enumerated value serialized in the
-    ///     `chunking_algorithm` wire field.
-    ///   - chunkingOptions: Optional object value serialized in the
-    ///     `chunking_options` wire field.
     ///   - dataSourceUuid2: Data Source ID (Path Parameter)
     ///   - knowledgeBaseUuid2: Knowledge Base ID (Path Parameter)
     public static func genaiUpdateKnowledgeBaseDataSource(
@@ -53,6 +49,41 @@ extension AgentPlatformApiMethods {
             body: requestBody,
             decoder: .json,
             operationId: "genai_update_knowledge_base_data_source",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+
+    /// To delete a data source from a knowledge base, send a DELETE request to
+    /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
+    ///
+    /// - Parameters:
+    ///   - knowledgeBaseUuid: Knowledge base id
+    ///   - dataSourceUuid: Data source id
+    public static func genaiDeleteKnowledgeBaseDataSource(
+        config: ClientConfig,
+        knowledgeBaseUuid: String,
+        dataSourceUuid: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiDeleteKnowledgeBaseDataSourceOutput {
+        let responseEnvelope: SdkResponse<ApiDeleteKnowledgeBaseDataSourceOutput> = try await sdkRequest(
+            "DELETE",
+            [
+                "/v2/gen-ai/knowledge_bases/",
+                sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
+                "/data_sources/",
+                sdkPathParameter("data_source_uuid", dataSourceUuid)
+            ].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "genai_delete_knowledge_base_data_source",
             options: requestOptions,
             errors: [
                 "401": ApiError.self,

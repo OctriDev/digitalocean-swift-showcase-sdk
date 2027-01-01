@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ProjectResources domain models
-
-/// Typed representation of the `ProjectAssignment` API schema.
-public struct ProjectAssignment: Codable {
+public struct ProjectAssignment: Codable, Sendable {
     /// A list of uniform resource names (URNs) to be added to a project. Only resources that you are authorized to
     /// see will be returned.
     /// - Example: ["do:droplet:13457723"]
@@ -29,7 +26,7 @@ extension ProjectAssignment {
 }
 
 /// The links object contains the `self` object, which contains the resource relationship.
-public struct ResourceLinks: Codable {
+public struct ResourceLinks: Codable, Sendable {
     /// A URI that can be used to retrieve the resource.
     /// - Example: "https://api.digitalocean.com/v2/droplets/13457723"
     public var `self`: String?
@@ -56,8 +53,7 @@ extension ResourceLinks {
     }
 }
 
-/// Typed representation of the `Resource` API schema.
-public struct Resource: Codable {
+public struct Resource: Codable, Sendable {
     /// The uniform resource name (URN) for the resource in the format do:resource_type:resource_id.
     /// - Example: "do:droplet:13457723"
     public var urn: Urn?
@@ -120,14 +116,11 @@ extension Resource {
     }
 }
 
-/// Typed representation of the `ResourcesList` API schema.
-public struct ResourcesList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ResourcesList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     /// The resources that are assigned to this project. Only resources that you are authorized to see will be
     /// returned.
     public var resources: [Resource]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -153,8 +146,7 @@ extension ResourcesList {
     }
 }
 
-/// Typed representation of the `AssignedResourcesList` API schema.
-public struct AssignedResourcesList: Codable, SdkResource {
+public struct AssignedResourcesList: Codable, Sendable, SdkResource {
     /// All resources, including the ones added in the request, that are assigned to the project. Only resources
     /// that you are authorized to see will be returned.
     public var resources: [Resource]?

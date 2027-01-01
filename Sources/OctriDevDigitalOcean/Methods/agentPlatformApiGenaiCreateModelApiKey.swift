@@ -17,6 +17,7 @@ extension AgentPlatformApiMethods {
     ///   - name: A human friendly name to identify the key
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func genaiCreateModelApiKey(
         config: ClientConfig,
         name: String? = nil,

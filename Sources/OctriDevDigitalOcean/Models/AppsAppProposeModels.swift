@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsAppPropose domain models
-
-/// Typed representation of the `AppProposeRequest` API schema.
-public struct AppProposeRequest: Codable {
+public struct AppProposeRequest: Codable, Sendable {
     /// The desired configuration of an application.
     public var spec: AppSpecRequest
     /// An optional ID of an existing app. If set, the spec will be treated as a proposed update to the specified
@@ -33,8 +30,7 @@ extension AppProposeRequest {
     }
 }
 
-/// Typed representation of the `AppProposeResponse` API schema.
-public struct AppProposeResponse: Codable, SdkResource {
+public struct AppProposeResponse: Codable, Sendable, SdkResource {
     /// Indicates whether the app is a static app.
     /// - Example: true
     public var appIsStatic: Bool?

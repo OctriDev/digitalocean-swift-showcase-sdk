@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsAppDomain domain models
-
-/// Typed representation of the `AppDomainSpec` API schema.
-public struct AppDomainSpec: Codable {
+public struct AppDomainSpec: Codable, Sendable {
     /// The hostname for the domain
     /// - Example: "app.example.com"
     public var domain: String
@@ -73,12 +70,11 @@ extension AppDomainSpec {
     }
 }
 
-/// Typed representation of the `AppDomainValidation` API schema.
-public struct AppDomainValidation: Codable {
-    /// Optional `string` value serialized in the `txt_name` wire field.
+public struct AppDomainValidation: Codable, Sendable {
+    /// TXT record name
     /// - Example: "_acme-challenge.app.example.com"
     public var txtName: String?
-    /// Optional `string` value serialized in the `txt_value` wire field.
+    /// TXT record value
     /// - Example: "lXLOcN6cPv0nproViNcUHcahD9TrIPlNgdwesj0pYpk"
     public var txtValue: String?
 

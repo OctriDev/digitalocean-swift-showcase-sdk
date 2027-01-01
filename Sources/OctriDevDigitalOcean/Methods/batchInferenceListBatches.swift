@@ -81,7 +81,7 @@ extension BatchInferenceMethods {
         ) { $0.items }
     }
 
-    public struct InferenceListBatchesPage {
+    public struct InferenceListBatchesPage: Sendable {
         public let data: BatchListResponse
         public let items: [Batch]
         public let hasMore: Bool

@@ -10,7 +10,7 @@ import Foundation
 public enum ServerlessInferenceMethods {}
 
 extension ServerlessInferenceMethods {
-    public struct InferenceCreateChatCompletionOptions: Codable {
+    public struct InferenceCreateChatCompletionOptions: Codable, Sendable {
         public var messages: [ChatMessage]
         public var model: String
         public var maxTokens: Int?

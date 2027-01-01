@@ -3,14 +3,10 @@
 
 import Foundation
 
-// HarnessRuntimeAgent domain models
-
 /// Lightweight list representation; the manifest is available from config reads, not list responses.
-public struct AgentConfigSummary: Codable {
-    /// Required `uuid`-formatted value serialized in the `id` wire field.
+public struct AgentConfigSummary: Codable, Sendable {
     /// - Example: "019fb39c-14d9-7080-933e-b9b90e25acda"
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "support-agent"
     public var name: String
     /// The manifest contract the server accepted at create time: the manifest's own apiVersion for legacy envelope
@@ -24,10 +20,8 @@ public struct AgentConfigSummary: Codable {
     /// Authenticated user identity that created the config.
     /// - Example: "user-1"
     public var createdBy: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var updatedAt: Date
 

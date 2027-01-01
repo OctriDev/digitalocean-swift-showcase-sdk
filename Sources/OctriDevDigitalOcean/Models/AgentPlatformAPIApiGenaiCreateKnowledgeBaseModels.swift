@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
-/// Typed representation of the `ApiKBDataSource` API schema.
-public struct ApiKBDataSource: Codable {
+public struct ApiKBDataSource: Codable, Sendable {
     /// AWS S3 Data Source
     public var awsDataSource: ApiAWSDataSource?
     /// Deprecated, moved to data_source_details
@@ -15,10 +12,8 @@ public struct ApiKBDataSource: Codable {
     /// Deprecated, moved to data_source_details
     /// - Example: "example string"
     public var bucketRegion: String?
-    /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
     /// - Example: "CHUNKING_ALGORITHM_UNKNOWN"
     public var chunkingAlgorithm: ApiChunkingAlgorithm?
-    /// Optional object value serialized in the `chunking_options` wire field.
     public var chunkingOptions: ApiChunkingOptions?
     /// Dropbox Data Source
     public var dropboxDataSource: ApiDropboxDataSource?
@@ -26,7 +21,6 @@ public struct ApiKBDataSource: Codable {
     public var fileUploadDataSource: ApiFileUploadDataSource?
     /// Google Drive Data Source
     public var googleDriveDataSource: ApiGoogleDriveDataSource?
-    /// Optional `string` value serialized in the `item_path` wire field.
     /// - Example: "example string"
     public var itemPath: String?
     /// Spaces Bucket Data Source

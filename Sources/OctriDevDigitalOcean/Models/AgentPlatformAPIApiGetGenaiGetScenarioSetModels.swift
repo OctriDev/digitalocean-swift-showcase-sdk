@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Output for getting a scenario set.
-public struct ApiGetScenarioSetOutput: Codable, SdkResource {
+public struct ApiGetScenarioSetOutput: Codable, Sendable, SdkResource {
     /// A team-owned collection of scenarios.
     public var scenarioSet: ApiScenarioSet?
     public var sdkResource = SdkResourceContext()

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// InsightsTraces domain models
-
 /// Request body for searching traces. Unknown properties are rejected.
-public struct TracesSearchRequest: Codable {
+public struct TracesSearchRequest: Codable, Sendable {
     /// An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the window must
     /// not exceed 7 days (`168h`).
     public var timeRange: TracesTimeRange
@@ -16,8 +14,7 @@ public struct TracesSearchRequest: Codable {
     /// `expressions` (exactly one child). - `text_search`: case-insensitive substring match of `query` against the
     /// span name, service name, and span status message. A…
     /// - Example:
-    /// {"type":"and","expressions":[{"type":"condition","field":{"name":"service.name"},"operator":"eq","value":"ch
-    /// eckout-api"},{"type":"text_search","query":"timeout"}]}
+    /// {"type":"and","expressions":[{"type":"condition","field":{"name":"service.name"},"operator":"eq","value":"checkout-api"},{"type":"text_search","query":"timeout"}]}
     public var filter: TracesFilterExpression?
     /// Sort clauses applied in order. Defaults to `started` descending.
     public var orderBy: [TracesOrderBy]?
@@ -60,7 +57,7 @@ extension TracesSearchRequest {
 /// `service_name`), `traceId` (`trace.id`, `trace_id`), `errorCount` (`error_count`), `spanCount` (`span_count`),
 /// and `status`. Any other name returns `400`. Sorting by `started` is exact. For every other field, the server
 /// first selects the most recent matching traces…
-public struct TracesOrderBy: Codable {
+public struct TracesOrderBy: Codable, Sendable {
     /// A reference to a span field, used in filters and `orderBy`.
     public var field: TracesFieldRef
     /// The sort direction (case-insensitive). Defaults to `desc`.
@@ -88,7 +85,7 @@ extension TracesOrderBy {
 
 /// An inclusive query time window. Both bounds are required, `from` must not be after `to`, and the window must not
 /// exceed 7 days (`168h`).
-public struct TracesTimeRange: Codable {
+public struct TracesTimeRange: Codable, Sendable {
     /// A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used.
     public var from: TracesTimeInstant
     /// A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used.
@@ -123,7 +120,6 @@ public struct TracesOrderByDirection: SdkOpenEnum {
     public static let desc: Self = "desc"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct TracesFilterValueWithTypeStringType: SdkOpenEnum {
     public let rawValue: String
 
@@ -144,7 +140,6 @@ public struct TracesTraceSummaryStatus: SdkOpenEnum {
     public static let error: Self = "Error"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct TracesFilterValueStringArrayType: SdkOpenEnum {
     public let rawValue: String
 

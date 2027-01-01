@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewaySearch domain models
-
 /// One page of matching toolbelts.
-public struct SearchToolbeltsResponse: Codable, SdkResource {
+public struct SearchToolbeltsResponse: Codable, Sendable, SdkResource {
     /// Matching toolbelts sorted by name.
     public var toolbelts: [ToolbeltSummary]?
     /// Token for the next page; empty on the last page.
@@ -33,7 +31,7 @@ extension SearchToolbeltsResponse {
 }
 
 /// One page of matching sessions.
-public struct SearchSessionsResponse: Codable, SdkResource {
+public struct SearchSessionsResponse: Codable, Sendable, SdkResource {
     /// Matching sessions in rank order.
     public var sessions: [Session]?
     /// Token for the next page; empty on the last page.
@@ -60,7 +58,7 @@ extension SearchSessionsResponse {
 }
 
 /// One page of matching tools.
-public struct SearchToolsResponse: Codable, SdkResource {
+public struct SearchToolsResponse: Codable, Sendable, SdkResource {
     /// Ordered by descending match quality, then by provider and name. The ordering is applied across the whole
     /// result set rather than within a page, so a client must not re-sort a page to rank it.
     public var tools: [ToolSearchResult]?
@@ -88,7 +86,7 @@ extension SearchToolsResponse {
 }
 
 /// One page of matching providers.
-public struct SearchProvidersResponse: Codable, SdkResource {
+public struct SearchProvidersResponse: Codable, Sendable, SdkResource {
     /// Matching providers sorted by name.
     public var providers: [ProviderSummary]?
     /// Token for the next page; empty on the last page.

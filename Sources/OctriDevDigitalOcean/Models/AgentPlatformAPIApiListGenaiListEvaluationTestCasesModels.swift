@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListEvaluationTestCasesOutput` API schema.
-public struct ApiListEvaluationTestCasesOutput: Codable, SdkResource {
+public struct ApiListEvaluationTestCasesOutput: Codable, Sendable, SdkResource {
     /// Alternative way of authentication for internal usage only - should not be exposed to public api
     public var evaluationTestCases: [ApiEvaluationTestCase]?
     public var sdkResource = SdkResourceContext()

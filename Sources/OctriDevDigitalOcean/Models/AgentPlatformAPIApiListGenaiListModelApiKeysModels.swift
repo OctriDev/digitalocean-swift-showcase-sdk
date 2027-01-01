@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListModelAPIKeysOutput` API schema.
-public struct ApiListModelAPIKeysOutput: Codable, SdkResource {
+public struct ApiListModelAPIKeysOutput: Codable, Sendable, SdkResource {
     /// Api key infos
     public var apiKeyInfos: [ApiModelAPIKeyInfo]?
     /// Links to other pages

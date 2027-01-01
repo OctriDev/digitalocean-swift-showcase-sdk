@@ -3,12 +3,10 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 /// PATCH body for /v2/agents/sessions/{session_id}: an allowlisted subset of session-scoped settings (never
 /// environment-spec / config mutation). At least one property below must be present; {} is 400. Unknown top-level
 /// keys are rejected with 400. New patchable fields will be added here as optional properties over time.
-public struct PatchSessionRequest: Codable {
+public struct PatchSessionRequest: Codable, Sendable {
     /// When present, sets whether this session opts in to automatic resumption when the team's prepayment balance
     /// is restored after a low-balance pause. Session-scoped consent, not config-scoped. Omitted properties are not
     /// modified.

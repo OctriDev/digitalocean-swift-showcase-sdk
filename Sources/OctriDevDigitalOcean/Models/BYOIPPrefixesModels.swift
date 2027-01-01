@@ -3,14 +3,9 @@
 
 import Foundation
 
-// BYOIPPrefixes domain models
-
-/// Typed representation of the `ByoipPrefixList` API schema.
-public struct ByoipPrefixList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ByoipPrefixList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var byoipPrefixes: [ByoipPrefix]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -36,8 +31,7 @@ extension ByoipPrefixList {
     }
 }
 
-/// Typed representation of the `ByoipPrefix` API schema.
-public struct ByoipPrefix: Codable {
+public struct ByoipPrefix: Codable, Sendable {
     /// Unique identifier for the BYOIP prefix
     /// - Example: "f47ac10b-58cc-4372-a567-0e02b2c3d479"
     public var uuid: String?
@@ -119,8 +113,7 @@ extension ByoipPrefix {
     }
 }
 
-/// Required object value serialized in the `validations[]` wire field.
-public struct ByoipPrefixValidationsItem: Codable {
+public struct ByoipPrefixValidationsItem: Codable, Sendable {
     /// Name of the validation
     /// - Example: "SIGNATURE HASH"
     public var name: String?
@@ -152,8 +145,7 @@ extension ByoipPrefixValidationsItem {
     }
 }
 
-/// Typed representation of the `ByoipPrefixCreate` API schema.
-public struct ByoipPrefixCreate: Codable {
+public struct ByoipPrefixCreate: Codable, Sendable {
     /// The IP prefix in CIDR notation to bring
     /// - Example: "203.11.13.0/24"
     public var prefix: String
@@ -186,8 +178,7 @@ extension ByoipPrefixCreate {
     }
 }
 
-/// Typed representation of the `ByoipPrefixResource` API schema.
-public struct ByoipPrefixResource: Codable {
+public struct ByoipPrefixResource: Codable, Sendable {
     /// Unique identifier for the allocation
     /// - Example: 10001
     public var id: Int?
@@ -244,12 +235,9 @@ extension ByoipPrefixResource {
     }
 }
 
-/// Typed representation of the `ByoipPrefixListResources` API schema.
-public struct ByoipPrefixListResources: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ByoipPrefixListResources: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var ips: [ByoipPrefixResource]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -275,9 +263,7 @@ extension ByoipPrefixListResources {
     }
 }
 
-/// Typed representation of the `ByoipPrefixGet` API schema.
-public struct ByoipPrefixGet: Codable, SdkResource {
-    /// Optional object value serialized in the `byoip_prefix` wire field.
+public struct ByoipPrefixGet: Codable, Sendable, SdkResource {
     public var byoipPrefix: ByoipPrefix?
     public var sdkResource = SdkResourceContext()
 
@@ -297,8 +283,7 @@ extension ByoipPrefixGet {
     }
 }
 
-/// Typed representation of the `ByoipPrefixCreateResponse` API schema.
-public struct ByoipPrefixCreateResponse: Codable, SdkResource {
+public struct ByoipPrefixCreateResponse: Codable, Sendable, SdkResource {
     /// The unique identifier for the BYOIP prefix
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var uuid: String?
@@ -332,8 +317,7 @@ extension ByoipPrefixCreateResponse {
     }
 }
 
-/// Typed representation of the `ByoipPrefixUpdate` API schema.
-public struct ByoipPrefixUpdate: Codable {
+public struct ByoipPrefixUpdate: Codable, Sendable {
     /// Whether the BYOIP prefix should be advertised
     /// - Example: true
     public var advertise: Bool?
@@ -354,9 +338,7 @@ extension ByoipPrefixUpdate {
     }
 }
 
-/// Typed representation of the `ByoipPrefixUpdateResponse` API schema.
-public struct ByoipPrefixUpdateResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `byoip_prefix` wire field.
+public struct ByoipPrefixUpdateResponse: Codable, Sendable, SdkResource {
     public var byoipPrefix: ByoipPrefix?
     public var sdkResource = SdkResourceContext()
 

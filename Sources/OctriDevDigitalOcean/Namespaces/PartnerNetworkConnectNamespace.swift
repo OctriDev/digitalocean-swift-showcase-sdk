@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class PartnerNetworkConnectNamespace {
+public final class PartnerNetworkConnectNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the Partner Attachments on your account, send a `GET` request to
-/// `/v2/partner_network_connect/attachments`.
+    /// To list all of the Partner Attachments on your account, send a `GET` request to
+    /// `/v2/partner_network_connect/attachments`.
     public func partnerAttachmentsList(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -28,10 +28,10 @@ public class PartnerNetworkConnectNamespace {
         )
     }
 
-/// Creates a partner attachment that connects VPCs through a partner network provider. Supply `name`,
-/// `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name must use alphanumeric characters,
-/// dashes, or periods, and the bandwidth and region must be supported values. A 202 response returns attachment
-/// details, including attached VPC network IDs and BGP configuration information.
+    /// Creates a partner attachment that connects VPCs through a partner network provider. Supply `name`,
+    /// `connection_bandwidth_in_mbps`, `region`, `naas_provider`, and `vpc_ids`; the name must use alphanumeric
+    /// characters, dashes, or periods, and the bandwidth and region must be supported values. A 202 response returns
+    /// attachment details, including attached VPC network IDs and BGP configuration information.
     ///
     /// To create a new partner attachment, send a `POST` request to `/v2/partner_network_connect/attachments` with a
     /// JSON object containing the required configuration details.
@@ -46,8 +46,8 @@ public class PartnerNetworkConnectNamespace {
         )
     }
 
-/// To get the details of a partner attachment, send a `GET` request to
-/// `/v2/partner_network_connect/attachments/{pa_id}`.
+    /// To get the details of a partner attachment, send a `GET` request to
+    /// `/v2/partner_network_connect/attachments/{pa_id}`.
     public func partnerAttachmentsGet(
         paId: String,
         requestOptions: RequestOptions? = nil
@@ -59,10 +59,10 @@ public class PartnerNetworkConnectNamespace {
         )
     }
 
-/// Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply the fields you want to
-/// change; attachment names may contain only letters, numbers, dashes, and periods, and `vpc_ids` must contain at least
-/// one ID. A 202 response returns attachment details, including attached VPC network IDs and BGP configuration
-/// information.
+    /// Updates an existing partner attachment's name, attached VPC IDs, or BGP configuration. Supply the fields you
+    /// want to change; attachment names may contain only letters, numbers, dashes, and periods, and `vpc_ids` must
+    /// contain at least one ID. A 202 response returns attachment details, including attached VPC network IDs and BGP
+    /// configuration information.
     ///
     /// To update an existing partner attachment, send a `PATCH` request to
     /// `/v2/partner_network_connect/attachments/{pa_id}` with a JSON object containing the fields to be updated.
@@ -79,8 +79,8 @@ public class PartnerNetworkConnectNamespace {
         )
     }
 
-/// To delete an existing partner attachment, send a `DELETE` request to
-/// `/v2/partner_network_connect/attachments/{pa_id}`.
+    /// To delete an existing partner attachment, send a `DELETE` request to
+    /// `/v2/partner_network_connect/attachments/{pa_id}`.
     public func partnerAttachmentsDelete(
         paId: String,
         requestOptions: RequestOptions? = nil
@@ -92,8 +92,8 @@ public class PartnerNetworkConnectNamespace {
         )
     }
 
-/// To get the current BGP auth key for a partner attachment, send a `GET` request to
-/// `/v2/partner_network_connect/attachments/{pa_id}/bgp_auth_key`.
+    /// To get the current BGP auth key for a partner attachment, send a `GET` request to
+    /// `/v2/partner_network_connect/attachments/{pa_id}/bgp_auth_key`.
     public func partnerAttachmentsGetBgpAuthKey(
         paId: String,
         requestOptions: RequestOptions? = nil
@@ -105,8 +105,8 @@ public class PartnerNetworkConnectNamespace {
         )
     }
 
-/// To list all remote routes associated with a partner attachment, send a `GET` request to
-/// `/v2/partner_network_connect/attachments/{pa_id}/remote_routes`.
+    /// To list all remote routes associated with a partner attachment, send a `GET` request to
+    /// `/v2/partner_network_connect/attachments/{pa_id}/remote_routes`.
     public func partnerAttachmentsListRemoteRoutes(
         paId: String,
         perPage: Int? = nil,
@@ -122,8 +122,8 @@ public class PartnerNetworkConnectNamespace {
         )
     }
 
-/// To get the current service key for a partner attachment, send a `GET` request to
-/// `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
+    /// To get the current service key for a partner attachment, send a `GET` request to
+    /// `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
     public func partnerAttachmentsGetServiceKey(
         paId: String,
         requestOptions: RequestOptions? = nil
@@ -137,9 +137,9 @@ public class PartnerNetworkConnectNamespace {
 }
 
 extension PartnerNetworkConnectNamespace {
-/// This operation generates a new service key for the specified partner attachment. The operation is asynchronous, and
-/// the response is an empty JSON object returned with a 202 status code. To poll for the new service key, send a `GET`
-/// request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
+    /// This operation generates a new service key for the specified partner attachment. The operation is asynchronous,
+    /// and the response is an empty JSON object returned with a 202 status code. To poll for the new service key, send
+    /// a `GET` request to `/v2/partner_network_connect/attachments/{pa_id}/service_key`.
     public func partnerAttachmentsCreateServiceKey(
         paId: String,
         requestOptions: RequestOptions? = nil

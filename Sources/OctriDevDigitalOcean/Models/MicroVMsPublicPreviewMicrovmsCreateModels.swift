@@ -3,10 +3,7 @@
 
 import Foundation
 
-// MicroVMsPublicPreview domain models
-
-/// Typed representation of the `MicrovmCreated` API schema.
-public struct MicrovmCreated: Codable, SdkResource {
+public struct MicrovmCreated: Codable, Sendable, SdkResource {
     /// A MicroVM. All fields are set at creation. There is no update endpoint.
     public var microvm: Microvm?
     public var sdkResource = SdkResourceContext()
@@ -29,7 +26,7 @@ extension MicrovmCreated {
 
 /// The MicroVM's size. `cpu` and `memory` must be one of the pairs `1`/`2048`, `2`/`4096`, `8`/`16384`, or
 /// `16`/`32768`. The size sets the disk, which is returned in responses.
-public struct MicrovmSizeRequest: Codable {
+public struct MicrovmSizeRequest: Codable, Sendable {
     /// The number of vCPUs.
     /// - Example: 1
     public var cpu: Int
@@ -59,7 +56,7 @@ extension MicrovmSizeRequest {
 /// The request body for creating a MicroVM. With `source.oci_ref`, `region` and `size` are required. With
 /// `source.checkpoint_id`, the MicroVM inherits the checkpoint's region, size, container image, and environment
 /// variables, and a different `region` or `size`, or any `environment`, is rejected.
-public struct MicrovmCreateRequest: Codable {
+public struct MicrovmCreateRequest: Codable, Sendable {
     /// The name of the MicroVM. Must be unique in the region and contain 1 to 63 lowercase letters, digits, and
     /// hyphens.
     /// - Example: "example-microvm"

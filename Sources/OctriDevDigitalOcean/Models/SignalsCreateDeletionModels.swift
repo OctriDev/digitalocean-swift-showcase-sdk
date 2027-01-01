@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Signals domain models
-
 /// Request body to create a new signals data deletion job.
-public struct CreateDeletionRequest: Codable {
+public struct CreateDeletionRequest: Codable, Sendable {
     /// The scope of the deletion. `agent` deletes Signals conversations for one Harness Runtime environment and
     /// requires `agent_id`. `inference` deletes Serverless Inference Signals conversations for the whole team
     /// (team-wide; omit `agent_id`).

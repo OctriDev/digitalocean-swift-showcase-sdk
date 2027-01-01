@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGoogle domain models
-
 /// Google Drive Data Source for Display
-public struct ApiGoogleDriveDataSourceDisplay: Codable {
-    /// Optional `string` value serialized in the `folder_id` wire field.
+public struct ApiGoogleDriveDataSourceDisplay: Codable, Sendable {
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var folderId: String?
     /// Name of the selected folder if available
@@ -34,8 +31,7 @@ extension ApiGoogleDriveDataSourceDisplay {
 }
 
 /// Google Drive Data Source
-public struct ApiGoogleDriveDataSource: Codable {
-    /// Optional `string` value serialized in the `folder_id` wire field.
+public struct ApiGoogleDriveDataSource: Codable, Sendable {
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var folderId: String?
     /// Refresh token. you can obrain a refresh token by following the oauth2 flow. see

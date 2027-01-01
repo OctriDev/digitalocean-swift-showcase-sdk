@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbRestoreBackupResponse` API schema.
-public struct VectordbRestoreBackupResponse: Codable, SdkResource {
+public struct VectordbRestoreBackupResponse: Codable, Sendable, SdkResource {
     /// The backup ID being restored.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var backupId: String?
@@ -34,8 +31,7 @@ extension VectordbRestoreBackupResponse {
     }
 }
 
-/// Typed representation of the `VectordbRestoreBackupRequest` API schema.
-public struct VectordbRestoreBackupRequest: Codable {
+public struct VectordbRestoreBackupRequest: Codable, Sendable {
     /// Required. ID of the backup to restore from.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var backupId: String?

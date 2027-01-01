@@ -7,13 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SpacesKeysNamespace {
+public final class SpacesKeysNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort Direction.
+    /// To list Spaces Access Key, send a GET request to `/v2/spaces/keys`. Sort parameter must be used with Sort
+    /// Direction.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -37,9 +38,9 @@ public class SpacesKeysNamespace {
         )
     }
 
-/// To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment, you cannot mix a
-/// fullaccess permission with scoped permissions. A fullaccess permission will be prioritized if fullaccess and scoped
-/// permissions are both added.
+    /// To create a new Spaces Access Key, send a POST request to `/v2/spaces/keys`. At the moment, you cannot mix a
+    /// fullaccess permission with scoped permissions. A fullaccess permission will be prioritized if fullaccess and
+    /// scoped permissions are both added.
     public func create(
         name: String? = nil,
         grants: [Grant]? = nil,
@@ -53,8 +54,8 @@ public class SpacesKeysNamespace {
         )
     }
 
-/// To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will return
-/// the Access Key.
+    /// To get a Spaces Access Key, send a GET request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
+    /// return the Access Key.
     public func get(accessKey: String, requestOptions: RequestOptions? = nil) async throws -> KeyGet {
         return try await SpacesKeysMethods.spacesKeyGet(
             config: config,
@@ -63,8 +64,8 @@ public class SpacesKeysNamespace {
         )
     }
 
-/// To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
-/// return a `204 No Content` status code.
+    /// To delete a Spaces Access Key, send a DELETE request to `/v2/spaces/keys/$ACCESS_KEY`. A successful request will
+    /// return a `204 No Content` status code.
     @discardableResult
     public func delete(accessKey: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await SpacesKeysMethods.spacesKeyDelete(
@@ -74,8 +75,8 @@ public class SpacesKeysNamespace {
         )
     }
 
-/// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you cannot
-/// convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+    /// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
+    /// cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
     public func update(
         accessKey: String,
         name: String? = nil,
@@ -91,8 +92,8 @@ public class SpacesKeysNamespace {
         )
     }
 
-/// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you cannot
-/// convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
+    /// To update Spaces Access Key, send a PUT or PATCH request to `/v2/spaces/keys/$ACCESS_KEY`. At the moment, you
+    /// cannot convert a fullaccess key to a scoped key or vice versa. You can only update the name of the key.
     public func patch(
         accessKey: String,
         name: String? = nil,

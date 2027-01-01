@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesUser domain models
-
-/// Required object value serialized in the `opensearch_acl[]` wire field.
-public struct UserSettingsUpdateOpensearchAclItem: Codable {
+public struct UserSettingsUpdateOpensearchAclItem: Codable, Sendable {
     /// A regex for matching the indexes that this ACL should apply to.
     /// - Example: "index-abc.*"
     public var index: String?
@@ -39,7 +36,7 @@ extension UserSettingsUpdateOpensearchAclItem {
 /// MongoDB-specific settings for the user. Configure these when creating a user. Updating MongoDB roles or database
 /// access after creation is not supported; recreate the user to change them. This option is not currently supported
 /// for other database engines.
-public struct UserSettingsMongoUserSettings: Codable {
+public struct UserSettingsMongoUserSettings: Codable, Sendable {
     /// A list of databases to which the user should have access. When the database is set to `admin`, the user will
     /// have access to all databases based on the user's role i.e. a user with the role `readOnly` assigned to the
     /// `admin` database will have read access to all databases.
@@ -69,8 +66,7 @@ extension UserSettingsMongoUserSettings {
     }
 }
 
-/// Required object value serialized in the `acl[]` wire field.
-public struct UserSettingsUpdateAclItem: Codable {
+public struct UserSettingsUpdateAclItem: Codable, Sendable {
     /// A regex for matching the topic(s) that this ACL should apply to.
     /// - Example: "topic-abc.*"
     public var topic: String
@@ -109,7 +105,7 @@ extension UserSettingsUpdateAclItem {
 /// User settings that can be updated via the Update a Database User endpoint. Supported for PostgreSQL, Kafka, and
 /// OpenSearch clusters. For other engines, the request returns a 422. MongoDB user roles and database access
 /// (`mongo_user_settings`) cannot be updated after creation; recreate the user to change them.
-public struct UserSettingsUpdate: Codable {
+public struct UserSettingsUpdate: Codable, Sendable {
     /// For PostgreSQL clusters, set to `true` to grant the user replication privileges. When omitted on create or
     /// update, the value defaults to `false` and replication privileges are not granted. This option is not
     /// currently supported for other database engines.
@@ -146,8 +142,7 @@ extension UserSettingsUpdate {
     }
 }
 
-/// Required object value serialized in the `opensearch_acl[]` wire field.
-public struct UserSettingsOpensearchAclItem: Codable {
+public struct UserSettingsOpensearchAclItem: Codable, Sendable {
     /// A regex for matching the indexes that this ACL should apply to.
     /// - Example: "index-abc.*"
     public var index: String?
@@ -177,8 +172,7 @@ extension UserSettingsOpensearchAclItem {
     }
 }
 
-/// Typed representation of the `UserSettings` API schema.
-public struct UserSettings: Codable {
+public struct UserSettings: Codable, Sendable {
     /// For PostgreSQL clusters, set to `true` to grant the user replication privileges. When omitted on create or
     /// update, the value defaults to `false` and replication privileges are not granted. This option is not
     /// currently supported for other database engines.
@@ -223,9 +217,7 @@ extension UserSettings {
     }
 }
 
-/// Typed representation of the `UserResponse` API schema.
-public struct UserResponse: Codable, SdkResource {
-    /// Required object value serialized in the `user` wire field.
+public struct UserResponse: Codable, Sendable, SdkResource {
     public var user: DatabaseUser
     public var sdkResource = SdkResourceContext()
 
@@ -245,8 +237,7 @@ extension UserResponse {
     }
 }
 
-/// Required object value serialized in the `acl[]` wire field.
-public struct UserSettingsAclItem: Codable {
+public struct UserSettingsAclItem: Codable, Sendable {
     /// A regex for matching the topic(s) that this ACL should apply to.
     /// - Example: "topic-abc.*"
     public var topic: String

@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public struct SecurityUpdateSettingsPlanRequestBodyTierCoverageValue: Codable {
+public struct SecurityUpdateSettingsPlanRequestBodyTierCoverageValue: Codable, Sendable {
     /// The URNs of resources to scan for the tier.
     /// - Example: ["do:droplet:fe3a2fd7-903d-46e6-ada3-3e4f285fb89d"]
     public var resources: [String]?

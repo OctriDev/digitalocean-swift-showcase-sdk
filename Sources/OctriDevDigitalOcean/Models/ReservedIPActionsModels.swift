@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ReservedIPActions domain models
-
-/// Typed representation of the `ReservedIpActionUnassign` API schema.
-public struct ReservedIpActionUnassign: Codable {
+public struct ReservedIpActionUnassign: Codable, Sendable {
     /// The type of action to initiate for the reserved IP.
     public var type: ReservedIpActionTypeType
 
@@ -28,8 +25,7 @@ extension ReservedIpActionUnassign {
     }
 }
 
-/// Optional object value serialized in the `action` wire field.
-public struct ReservedIpActionAction: Codable {
+public struct ReservedIpActionAction: Codable, Sendable {
     /// A unique numeric ID that can be used to identify and reference an action.
     /// - Example: 36804636
     public var id: Int?
@@ -52,7 +48,6 @@ public struct ReservedIpActionAction: Codable {
     /// The type of resource that the action is associated with.
     /// - Example: "droplet"
     public var resourceType: String?
-    /// Optional object value serialized in the `region` wire field.
     public var region: Region?
     /// A human-readable string that is used as a unique identifier for each region.
     /// - Example: "nyc3"
@@ -133,8 +128,7 @@ extension ReservedIpActionAction {
     }
 }
 
-/// Typed representation of the `ReservedIpActionType` API schema.
-public struct ReservedIpActionType: Codable {
+public struct ReservedIpActionType: Codable, Sendable {
     /// The type of action to initiate for the reserved IP.
     public var type: ReservedIpActionTypeType
 
@@ -156,8 +150,7 @@ extension ReservedIpActionType {
     }
 }
 
-/// Typed representation of the `ReservedIpActionAssign` API schema.
-public struct ReservedIpActionAssign: Codable {
+public struct ReservedIpActionAssign: Codable, Sendable {
     /// The type of action to initiate for the reserved IP.
     public var type: ReservedIpActionTypeType
     /// The ID of the Droplet that the reserved IP will be assigned to.
@@ -185,9 +178,7 @@ extension ReservedIpActionAssign {
     }
 }
 
-/// Typed representation of the `ReservedIpAction` API schema.
-public struct ReservedIpAction: Codable, SdkResource {
-    /// Optional object value serialized in the `action` wire field.
+public struct ReservedIpAction: Codable, Sendable, SdkResource {
     public var action: ReservedIpActionAction?
     public var sdkResource = SdkResourceContext()
 
@@ -207,12 +198,9 @@ extension ReservedIpAction {
     }
 }
 
-/// Typed representation of the `ReservedIpActions` API schema.
-public struct ReservedIpActions: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ReservedIpActions: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var actions: [Action]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -239,7 +227,7 @@ extension ReservedIpActions {
 }
 
 /// The type of action to initiate for the reserved IP.
-public enum ReservedIpActionTypeType: String, CaseIterable, Codable {
+public enum ReservedIpActionTypeType: String, CaseIterable, Codable, Sendable {
     case assign
     case unassign
     public init(from decoder: Decoder) throws {

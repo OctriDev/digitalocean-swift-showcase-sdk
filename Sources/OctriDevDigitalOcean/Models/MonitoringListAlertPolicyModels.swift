@@ -3,15 +3,9 @@
 
 import Foundation
 
-// Monitoring domain models
-
-/// Typed representation of the `MonitoringListAlertPolicyResponse` API schema.
-public struct MonitoringListAlertPolicyResponse: Codable, SdkResource {
-    /// Required array value serialized in the `policies` wire field.
+public struct MonitoringListAlertPolicyResponse: Codable, Sendable, SdkResource {
     public var policies: [AlertPolicy]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -37,9 +31,7 @@ extension MonitoringListAlertPolicyResponse {
     }
 }
 
-/// Typed representation of the `ListAlertPolicy` API schema.
-public struct ListAlertPolicy: Codable {
-    /// Required array value serialized in the `policies` wire field.
+public struct ListAlertPolicy: Codable, Sendable {
     public var policies: [AlertPolicy]
 
     enum CodingKeys: String, CodingKey {

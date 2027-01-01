@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ServerlessInferenceCreate domain models
-
-public indirect enum CreateResponseRequestToolChoice {
+public indirect enum CreateResponseRequestToolChoice: Sendable {
     case stringValue(String)
     case createResponseRequestToolChoiceFunction(CreateResponseRequestToolChoiceFunction)
 }
@@ -38,7 +36,7 @@ extension CreateResponseRequestToolChoice: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum CreateResponseRequestInput {
+public indirect enum CreateResponseRequestInput: Sendable {
     case stringValue(String)
     case createResponseRequestInputItemList([CreateResponseRequestInputItem])
 }
@@ -72,7 +70,7 @@ extension CreateResponseRequestInput: ExpressibleByStringLiteral {
 }
 
 /// Log probability information for the choice.
-public struct CreateResponseStreamResponseChoicesItemLogprobs: Codable {
+public struct CreateResponseStreamResponseChoicesItemLogprobs: Codable, Sendable {
     /// A list of message content tokens with log probability information.
     public var content: [ChatCompletionTokenLogprob]?
 
@@ -92,8 +90,7 @@ extension CreateResponseStreamResponseChoicesItemLogprobs {
     }
 }
 
-/// Required object value serialized in the `function` wire field.
-public struct CreateResponseRequestToolChoiceFunctionFunction: Codable {
+public struct CreateResponseRequestToolChoiceFunctionFunction: Codable, Sendable {
     /// The name of the function to call.
     /// - Example: "get_weather"
     public var name: String
@@ -114,8 +111,7 @@ extension CreateResponseRequestToolChoiceFunctionFunction {
     }
 }
 
-/// Required object value serialized in the `tools[]` wire field.
-public struct CreateResponseResponseToolsItem: Codable {
+public struct CreateResponseResponseToolsItem: Codable, Sendable {
     /// The type of the tool.
     /// - Example: "function"
     public var type: CreateResponseResponseToolsItemType
@@ -159,7 +155,7 @@ extension CreateResponseResponseToolsItem {
 }
 
 /// Options for streaming response. Only set this when you set stream to true.
-public struct CreateResponseRequestStreamOptions: Codable {
+public struct CreateResponseRequestStreamOptions: Codable, Sendable {
     /// If set, an additional chunk will be streamed before the data: [DONE] message with token usage statistics for
     /// the entire request.
     /// - Example: true
@@ -181,7 +177,7 @@ extension CreateResponseRequestStreamOptions {
     }
 }
 
-public indirect enum CreateResponseRequestStop {
+public indirect enum CreateResponseRequestStop: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -219,7 +215,7 @@ extension CreateResponseRequestStop: ExpressibleByArrayLiteral {
 }
 
 /// The response includes structured output and token usage details.
-public struct CreateResponseResponse: Codable {
+public struct CreateResponseResponse: Codable, Sendable {
     /// A unique identifier for the response.
     /// - Example: "response-abc123def456"
     public var id: String
@@ -331,15 +327,13 @@ extension CreateResponseResponse {
     }
 }
 
-/// Required object value serialized in the `tool_calls[]` wire field.
-public struct CreateResponseStreamResponseChoicesItemDeltaToolCallsItem: Codable {
+public struct CreateResponseStreamResponseChoicesItemDeltaToolCallsItem: Codable, Sendable {
     /// The ID of the tool call.
     /// - Example: "call_abc123"
     public var id: String
     /// The type of the tool call.
     /// - Example: "function"
     public var type: CreateResponseStreamResponseChoicesItemDeltaToolCallsItemType
-    /// Required object value serialized in the `function` wire field.
     public var function: CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction
 
     enum CodingKeys: String, CodingKey {
@@ -368,8 +362,7 @@ extension CreateResponseStreamResponseChoicesItemDeltaToolCallsItem {
     }
 }
 
-/// Required object value serialized in the `content[]` wire field.
-public struct CreateResponseResponseOutputItemContentItem: Codable {
+public struct CreateResponseResponseOutputItemContentItem: Codable, Sendable {
     /// The type of content part. `reasoning_text` for reasoning content, `output_text` for final output text.
     /// - Example: "output_text"
     public var type: CreateResponseResponseOutputItemContentItemType
@@ -396,8 +389,7 @@ extension CreateResponseResponseOutputItemContentItem {
     }
 }
 
-/// Required object value serialized in the `input[]` wire field.
-public struct CreateResponseRequestInputItem: Codable {
+public struct CreateResponseRequestInputItem: Codable, Sendable {
     /// The content of the message.
     /// - Example: "What is the capital of France?"
     public var content: String
@@ -424,8 +416,7 @@ extension CreateResponseRequestInputItem {
     }
 }
 
-/// Required object value serialized in the `choices[]` wire field.
-public struct CreateResponseStreamResponseChoicesItem: Codable {
+public struct CreateResponseStreamResponseChoicesItem: Codable, Sendable {
     /// The index of the choice in the list of choices.
     public var index: Int
     /// A chunk of the response message generated by the model.
@@ -466,8 +457,7 @@ extension CreateResponseStreamResponseChoicesItem {
     }
 }
 
-/// Required object value serialized in the `function` wire field.
-public struct CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction: Codable {
+public struct CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction: Codable, Sendable {
     /// The name of the function to call.
     /// - Example: "get_weather"
     public var name: String
@@ -494,8 +484,7 @@ extension CreateResponseStreamResponseChoicesItemDeltaToolCallsItemFunction {
     }
 }
 
-/// Required object value serialized in the `tools[]` wire field.
-public struct CreateResponseRequestToolsItem: Codable {
+public struct CreateResponseRequestToolsItem: Codable, Sendable {
     /// The type of the tool.
     /// - Example: "function"
     public var type: CreateResponseRequestToolsItemType
@@ -539,7 +528,7 @@ extension CreateResponseRequestToolsItem {
 }
 
 /// A chunk of the response message generated by the model.
-public struct CreateResponseStreamResponseChoicesItemDelta: Codable {
+public struct CreateResponseStreamResponseChoicesItemDelta: Codable, Sendable {
     /// The role of the message author. Only present in the first chunk.
     /// - Example: "assistant"
     public var role: CreateResponseStreamResponseChoicesItemDeltaRole?

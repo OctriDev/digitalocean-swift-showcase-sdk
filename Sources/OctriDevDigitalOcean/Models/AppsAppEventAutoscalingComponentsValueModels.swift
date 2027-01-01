@@ -3,9 +3,7 @@
 
 import Foundation
 
-// AppsApp domain models
-
-public struct AppEventAutoscalingComponentsValue: Codable {
+public struct AppEventAutoscalingComponentsValue: Codable, Sendable {
     /// The number of replicas before scaling
     /// - Example: 1
     public var from: Int?
@@ -40,7 +38,7 @@ extension AppEventAutoscalingComponentsValue {
 }
 
 /// Autoscaling event details. Only present for autoscaling events.
-public struct AppEventAutoscaling: Codable {
+public struct AppEventAutoscaling: Codable, Sendable {
     /// The current phase of the autoscaling event
     /// - Example: "SUCCEEDED"
     public var phase: AppEventAutoscalingPhase?
@@ -69,8 +67,7 @@ extension AppEventAutoscaling {
     }
 }
 
-/// Typed representation of the `AppRouteSpec` API schema.
-public struct AppRouteSpec: Codable {
+public struct AppRouteSpec: Codable, Sendable {
     /// (Deprecated - Use Ingress Rules instead). An HTTP path prefix. Paths must start with / and must be unique
     /// across all components within an app.
     /// - Example: "/api"

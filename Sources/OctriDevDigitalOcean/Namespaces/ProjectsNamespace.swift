@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ProjectsNamespace {
+public final class ProjectsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all your projects, send a GET request to `/v2/projects`.
+    /// To list all your projects, send a GET request to `/v2/projects`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -27,7 +27,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// To create a project, send a POST request to `/v2/projects`.
+    /// To create a project, send a POST request to `/v2/projects`.
     public func create(
         name: String,
         purpose: String,
@@ -45,13 +45,13 @@ public class ProjectsNamespace {
         )
     }
 
-/// To get your default project, send a GET request to `/v2/projects/default`.
+    /// To get your default project, send a GET request to `/v2/projects/default`.
     public func getDefault(requestOptions: RequestOptions? = nil) async throws -> DefaultProject {
         return try await ProjectsMethods.projectsGetDefault(config: config, requestOptions: requestOptions)
     }
 
-/// To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes must be
-/// sent.
+    /// To update you default project, send a PUT request to `/v2/projects/default`. All of the following attributes
+    /// must be sent.
     public func updateDefault(
         name: String,
         description: String,
@@ -71,8 +71,8 @@ public class ProjectsNamespace {
         )
     }
 
-/// To update only specific attributes of your default project, send a PATCH request to `/v2/projects/default`. At least
-/// one of the following attributes needs to be sent.
+    /// To update only specific attributes of your default project, send a PATCH request to `/v2/projects/default`. At
+    /// least one of the following attributes needs to be sent.
     public func patchDefault(
         body: ProjectRequest,
         requestOptions: RequestOptions? = nil
@@ -84,7 +84,7 @@ public class ProjectsNamespace {
         )
     }
 
-/// To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
+    /// To get a project, send a GET request to `/v2/projects/$PROJECT_ID`.
     public func get(projectId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingProject {
         return try await ProjectsMethods.projectsGet(
             config: config,
@@ -93,7 +93,8 @@ public class ProjectsNamespace {
         )
     }
 
-/// To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be sent.
+    /// To update a project, send a PUT request to `/v2/projects/$PROJECT_ID`. All of the following attributes must be
+    /// sent.
     public func update(
         projectId: String,
         name: String,
@@ -115,8 +116,8 @@ public class ProjectsNamespace {
         )
     }
 
-/// To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least one of
-/// the following attributes needs to be sent.
+    /// To update only specific attributes of a project, send a PATCH request to `/v2/projects/$PROJECT_ID`. At least
+    /// one of the following attributes needs to be sent.
     public func patch(
         projectId: String,
         body: ProjectRequest,
@@ -132,10 +133,10 @@ public class ProjectsNamespace {
 }
 
 extension ProjectsNamespace {
-/// To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not have any
-/// resources assigned to it. Any existing resources must first be reassigned or destroyed, or you will receive a 412
-/// error. A successful request will receive a 204 status code with no body in response. This indicates that the request
-/// was processed successfully.
+    /// To delete a project, send a DELETE request to `/v2/projects/$PROJECT_ID`. To be deleted, a project must not have
+    /// any resources assigned to it. Any existing resources must first be reassigned or destroyed, or you will receive
+    /// a 412 error. A successful request will receive a 204 status code with no body in response. This indicates that
+    /// the request was processed successfully.
     @discardableResult
     public func delete(projectId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await ProjectsMethods.projectsDelete(

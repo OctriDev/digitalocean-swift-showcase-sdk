@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `CaCertificate` API schema.
-public struct CaCertificate: Codable, SdkResource {
+public struct CaCertificate: Codable, Sendable, SdkResource {
     /// Base64-encoded CA certificate.
     public var cert: String
     public var sdkResource = SdkResourceContext()

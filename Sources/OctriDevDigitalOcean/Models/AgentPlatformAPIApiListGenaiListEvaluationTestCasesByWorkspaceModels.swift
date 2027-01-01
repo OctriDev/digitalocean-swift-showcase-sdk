@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListEvaluationTestCasesByWorkspaceOutput` API schema.
-public struct ApiListEvaluationTestCasesByWorkspaceOutput: Codable, SdkResource {
-    /// Optional array value serialized in the `evaluation_test_cases` wire field.
+public struct ApiListEvaluationTestCasesByWorkspaceOutput: Codable, Sendable, SdkResource {
     public var evaluationTestCases: [ApiEvaluationTestCase]?
     public var sdkResource = SdkResourceContext()
 

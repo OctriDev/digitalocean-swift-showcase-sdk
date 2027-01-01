@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
-/// `components` to limit the restart; omit it to restart all components. A successful response includes the resulting
-/// deployment object.
+    /// Triggers a rolling restart of an app, either across all components or only the components you specify. Pass
+    /// `components` to limit the restart; omit it to restart all components. A successful response includes the
+    /// resulting deployment object.
     ///
     /// Perform a rolling restart of all or specific components in an app.
     public func restart(

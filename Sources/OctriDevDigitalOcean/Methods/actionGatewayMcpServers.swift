@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ActionGatewayMethods {
-    public struct McpServersCreateOptions: Codable {
+    public struct McpServersCreateOptions: Codable, Sendable {
         public var serverRef: String
         public var endpoint: String
         public var transport: McpServerCreateRequestTransport?

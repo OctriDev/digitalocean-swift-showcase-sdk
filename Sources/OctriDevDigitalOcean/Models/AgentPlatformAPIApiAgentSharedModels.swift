@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiAgent domain models
-
 /// Agent Chatbot Identifier
-public struct ApiAgentChatbotIdentifier: Codable {
+public struct ApiAgentChatbotIdentifier: Codable, Sendable {
     /// Agent chatbot identifier
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var agentChatbotIdentifier: String?
@@ -28,7 +26,7 @@ extension ApiAgentChatbotIdentifier {
 }
 
 /// Agent API Key Info
-public struct ApiAgentAPIKeyInfo: Codable {
+public struct ApiAgentAPIKeyInfo: Codable, Sendable {
     /// Creation date
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -41,7 +39,6 @@ public struct ApiAgentAPIKeyInfo: Codable {
     /// Name
     /// - Example: "example name"
     public var name: String?
-    /// Optional `string` value serialized in the `secret_key` wire field.
     /// - Example: "example string"
     public var secretKey: String?
     /// Uuid
@@ -99,7 +96,7 @@ extension ApiAgentAPIKeyInfo {
 }
 
 /// Agent API Key
-public struct ApiAgentAPIKey: Codable {
+public struct ApiAgentAPIKey: Codable, Sendable {
     /// Api key
     /// - Example: "example string"
     public var apiKey: String?
@@ -121,43 +118,30 @@ extension ApiAgentAPIKey {
 }
 
 /// A Agent Guardrail
-public struct ApiAgentGuardrail: Codable {
-    /// Optional `string` value serialized in the `agent_uuid` wire field.
+public struct ApiAgentGuardrail: Codable, Sendable {
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var agentUuid: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `default_response` wire field.
     /// - Example: "example string"
     public var defaultResponse: String?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "example string"
     public var description: String?
-    /// Optional `string` value serialized in the `guardrail_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var guardrailUuid: String?
-    /// Optional `boolean` value serialized in the `is_attached` wire field.
     /// - Example: true
     public var isAttached: Bool?
-    /// Optional `boolean` value serialized in the `is_default` wire field.
     /// - Example: true
     public var isDefault: Bool?
-    /// Optional object value serialized in the `metadata` wire field.
     public var metadata: [String: JSONValue]?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
-    /// Optional `int32`-formatted value serialized in the `priority` wire field.
     /// - Example: 123
     public var priority: Int?
-    /// Optional enumerated value serialized in the `type` wire field.
     /// - Example: "GUARDRAIL_TYPE_UNKNOWN"
     public var type: ApiGuardrailType?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var updatedAt: Date?
-    /// Optional `string` value serialized in the `uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var uuid: String?
 
@@ -240,7 +224,7 @@ extension ApiAgentGuardrail {
 }
 
 /// Description missing
-public struct ApiAgentFunction: Codable {
+public struct ApiAgentFunction: Codable, Sendable {
     /// Api key
     /// - Example: "example string"
     public var apiKey: String?
@@ -253,18 +237,14 @@ public struct ApiAgentFunction: Codable {
     /// Agent description
     /// - Example: "example string"
     public var description: String?
-    /// Optional `string` value serialized in the `faas_name` wire field.
     /// - Example: "example name"
     public var faasName: String?
-    /// Optional `string` value serialized in the `faas_namespace` wire field.
     /// - Example: "example name"
     public var faasNamespace: String?
-    /// Optional object value serialized in the `input_schema` wire field.
     public var inputSchema: [String: JSONValue]?
     /// Name
     /// - Example: "example name"
     public var name: String?
-    /// Optional object value serialized in the `output_schema` wire field.
     public var outputSchema: [String: JSONValue]?
     /// Last modified
     /// - Example: "2023-01-01T00:00:00Z"
@@ -350,8 +330,7 @@ extension ApiAgentFunction {
     }
 }
 
-/// Typed representation of the `ApiAgentLoggingConfig` API schema.
-public struct ApiAgentLoggingConfig: Codable {
+public struct ApiAgentLoggingConfig: Codable, Sendable {
     /// Galileo project identifier
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var galileoProjectId: String?
@@ -416,7 +395,7 @@ extension ApiAgentLoggingConfig {
 }
 
 /// Represents an AgentTemplate entity
-public struct ApiAgentTemplate: Codable {
+public struct ApiAgentTemplate: Codable, Sendable {
     /// The agent template's creation date
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -574,8 +553,7 @@ extension ApiAgentTemplate {
     }
 }
 
-/// Typed representation of the `ApiAgentTemplateGuardrail` API schema.
-public struct ApiAgentTemplateGuardrail: Codable {
+public struct ApiAgentTemplateGuardrail: Codable, Sendable {
     /// Priority of the guardrail
     /// - Example: 123
     public var priority: Int?
@@ -611,4 +589,21 @@ public struct ApiAgentTemplateType: SdkOpenEnum {
 
     public static let agentTemplateTypeStandard: Self = "AGENT_TEMPLATE_TYPE_STANDARD"
     public static let agentTemplateTypeOneClick: Self = "AGENT_TEMPLATE_TYPE_ONE_CLICK"
+}
+
+/// Agent span
+public struct ApiAgentType: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let agentTypeUnspecified: Self = "AGENT_TYPE_UNSPECIFIED"
+    public static let agentTypeDefault: Self = "AGENT_TYPE_DEFAULT"
+    public static let agentTypePlanner: Self = "AGENT_TYPE_PLANNER"
+    public static let agentTypeReact: Self = "AGENT_TYPE_REACT"
+    public static let agentTypeReflection: Self = "AGENT_TYPE_REFLECTION"
+    public static let agentTypeRouter: Self = "AGENT_TYPE_ROUTER"
+    public static let agentTypeClassifier: Self = "AGENT_TYPE_CLASSIFIER"
+    public static let agentTypeSupervisor: Self = "AGENT_TYPE_SUPERVISOR"
+    public static let agentTypeJudge: Self = "AGENT_TYPE_JUDGE"
 }

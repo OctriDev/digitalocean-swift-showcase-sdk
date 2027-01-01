@@ -3,11 +3,7 @@
 
 import Foundation
 
-// HarnessRuntimeWorkspace domain models
-
-/// Typed representation of the `WorkspacePartUploadUrls` API schema.
-public struct WorkspacePartUploadUrls: Codable, SdkResource {
-    /// Optional `string` value serialized in the `transfer_id` wire field.
+public struct WorkspacePartUploadUrls: Codable, Sendable, SdkResource {
     /// - Example: "example"
     public var transferId: String?
     /// One presigned PUT URL per requested part number, in request order.
@@ -45,15 +41,12 @@ extension WorkspacePartUploadUrls {
     }
 }
 
-/// Typed representation of the `WorkspaceTransferCancelled` API schema.
-public struct WorkspaceTransferCancelled: Codable, SdkResource {
-    /// Optional `string` value serialized in the `transfer_id` wire field.
+public struct WorkspaceTransferCancelled: Codable, Sendable, SdkResource {
     /// - Example: "example"
     public var transferId: String?
     /// True if this call transitioned an active transfer to terminal; false if it was already terminal.
     /// - Example: true
     public var aborted: Bool?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "pending"
     public var status: WorkspaceTransferCancelledStatus?
     public var sdkResource = SdkResourceContext()
@@ -80,8 +73,7 @@ extension WorkspaceTransferCancelled {
     }
 }
 
-/// Typed representation of the `WorkspaceUploadResponse` API schema.
-public struct WorkspaceUploadResponse: Codable, SdkResource {
+public struct WorkspaceUploadResponse: Codable, Sendable, SdkResource {
     /// Absolute guest path the payload was written to.
     /// - Example: "example"
     public var path: String?
@@ -111,14 +103,12 @@ extension WorkspaceUploadResponse {
 
 /// Response to CreateWorkspaceTransfer. Upload responses carry `upload_id`, `part_size`, and `expires_at`; download
 /// responses carry only `transfer_id`, `direction`, and `status`.
-public struct WorkspaceTransferCreated: Codable, SdkResource {
+public struct WorkspaceTransferCreated: Codable, Sendable, SdkResource {
     /// Opaque id used on all subsequent calls.
     /// - Example: "example"
     public var transferId: String?
-    /// Optional enumerated value serialized in the `direction` wire field.
     /// - Example: "upload"
     public var direction: WorkspaceTransferCreatedDirection?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "pending"
     public var status: WorkspaceTransferCreatedStatus?
     /// Upload only. Multipart upload id (informational).
@@ -176,18 +166,13 @@ extension WorkspaceTransferCreated {
     }
 }
 
-/// Typed representation of the `WorkspaceTransferStatus` API schema.
-public struct WorkspaceTransferStatus: Codable, SdkResource {
-    /// Optional `string` value serialized in the `transfer_id` wire field.
+public struct WorkspaceTransferStatus: Codable, Sendable, SdkResource {
     /// - Example: "example"
     public var transferId: String?
-    /// Optional enumerated value serialized in the `direction` wire field.
     /// - Example: "upload"
     public var direction: WorkspaceTransferStatusDirection?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "pending"
     public var status: WorkspaceTransferStatusStatus?
-    /// Optional `int64`-formatted value serialized in the `bytes_written` wire field.
     /// - Example: 1
     public var bytesWritten: Int?
     /// Lowercase hex SHA-256 of the payload, when known. Verify the downloaded object against this.
@@ -256,12 +241,9 @@ extension WorkspaceTransferStatus {
     }
 }
 
-/// Typed representation of the `WorkspaceUploadCommitted` API schema.
-public struct WorkspaceUploadCommitted: Codable, SdkResource {
-    /// Optional `string` value serialized in the `transfer_id` wire field.
+public struct WorkspaceUploadCommitted: Codable, Sendable, SdkResource {
     /// - Example: "example"
     public var transferId: String?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "pending"
     public var status: WorkspaceUploadCommittedStatus?
     /// Size of the completed staging object, when known.
@@ -291,9 +273,7 @@ extension WorkspaceUploadCommitted {
     }
 }
 
-/// Typed representation of the `WorkspacePartUploadUrl` API schema.
-public struct WorkspacePartUploadUrl: Codable {
-    /// Optional `int32`-formatted value serialized in the `part_number` wire field.
+public struct WorkspacePartUploadUrl: Codable, Sendable {
     /// - Example: 1
     public var partNumber: Int?
     /// Presigned PUT URL for this part. PUT the part bytes here directly.
@@ -319,7 +299,6 @@ extension WorkspacePartUploadUrl {
     }
 }
 
-/// Optional enumerated value serialized in the `direction` wire field.
 public struct WorkspaceTransferCreatedDirection: SdkOpenEnum {
     public let rawValue: String
 
@@ -329,7 +308,6 @@ public struct WorkspaceTransferCreatedDirection: SdkOpenEnum {
     public static let download: Self = "download"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct WorkspaceTransferStatusStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -341,7 +319,6 @@ public struct WorkspaceTransferStatusStatus: SdkOpenEnum {
     public static let failed: Self = "failed"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct WorkspaceUploadCommittedStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -353,7 +330,6 @@ public struct WorkspaceUploadCommittedStatus: SdkOpenEnum {
     public static let failed: Self = "failed"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct WorkspaceTransferCreatedStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -365,7 +341,6 @@ public struct WorkspaceTransferCreatedStatus: SdkOpenEnum {
     public static let failed: Self = "failed"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct WorkspaceTransferCancelledStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -377,7 +352,6 @@ public struct WorkspaceTransferCancelledStatus: SdkOpenEnum {
     public static let failed: Self = "failed"
 }
 
-/// Optional enumerated value serialized in the `direction` wire field.
 public struct WorkspaceTransferStatusDirection: SdkOpenEnum {
     public let rawValue: String
 

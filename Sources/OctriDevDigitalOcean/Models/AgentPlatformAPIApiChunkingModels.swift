@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiChunking domain models
-
-/// Typed representation of the `ApiChunkingOptions` API schema.
-public struct ApiChunkingOptions: Codable {
-    /// Optional `int64`-formatted value serialized in the `child_chunk_size` wire field.
+public struct ApiChunkingOptions: Codable, Sendable {
     /// - Example: 350
     public var childChunkSize: Int?
     /// Common options
@@ -50,7 +46,6 @@ extension ApiChunkingOptions {
     }
 }
 
-/// Typed representation of the `ApiChunkingAlgorithm` API schema.
 public struct ApiChunkingAlgorithm: SdkOpenEnum {
     public let rawValue: String
 

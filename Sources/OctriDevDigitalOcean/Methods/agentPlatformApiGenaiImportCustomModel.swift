@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiImportCustomModelOptions: Codable {
+    public struct GenaiImportCustomModelOptions: Codable, Sendable {
         public var acceptHfTokenStorage: Bool?
         public var acceptTermsAndConditions: Bool?
         public var description: String?

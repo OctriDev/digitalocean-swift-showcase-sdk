@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// UpdateOpenAIAPIKeyInputPublic is used to update an existing OpenAI API key for a specific agent.
-public struct ApiUpdateOpenAIAPIKeyInputPublic: Codable {
+public struct ApiUpdateOpenAIAPIKeyInputPublic: Codable, Sendable {
     /// OpenAI API key
     /// - Example: "\"sk-ant-12345678901234567890123456789012\""
     public var apiKey: String?
@@ -40,7 +38,7 @@ extension ApiUpdateOpenAIAPIKeyInputPublic {
 }
 
 /// UpdateOpenAIAPIKeyOutput is used to return the updated OpenAI API key.
-public struct ApiUpdateOpenAIAPIKeyOutput: Codable, SdkResource {
+public struct ApiUpdateOpenAIAPIKeyOutput: Codable, Sendable, SdkResource {
     /// OpenAI API Key Info
     public var apiKeyInfo: ApiOpenAIAPIKeyInfo?
     public var sdkResource = SdkResourceContext()

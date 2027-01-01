@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class MicroVmsPublicPreviewNamespace {
+public final class MicroVmsPublicPreviewNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`, `name`, and `tag_name`
-/// filters combine with AND.
+    /// To list all of the MicroVMs on your team, send a GET request to `/v2/microvms`. The `region`, `name`, and
+    /// `tag_name` filters combine with AND.
     public func microvmsList(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -34,11 +34,12 @@ public class MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To create a MicroVM, send a POST request to `/v2/microvms`. `name` and `source` are required. Set `source.oci_ref`
-/// to create the MicroVM from a `linux/amd64` container image, or `source.checkpoint_id` to create it from a
-/// checkpoint. With `oci_ref`, `region` and `size` are also required. A MicroVM created from an image is returned with
-/// `state` set to `creating`. Poll `GET /v2/microvms/{microvm_id}` until `state` is `running`. A MicroVM created from a
-/// checkpoint is usually returned already `running`. All settings are fixed at creation. There is no update endpoint.
+    /// To create a MicroVM, send a POST request to `/v2/microvms`. `name` and `source` are required. Set
+    /// `source.oci_ref` to create the MicroVM from a `linux/amd64` container image, or `source.checkpoint_id` to create
+    /// it from a checkpoint. With `oci_ref`, `region` and `size` are also required. A MicroVM created from an image is
+    /// returned with `state` set to `creating`. Poll `GET /v2/microvms/{microvm_id}` until `state` is `running`. A
+    /// MicroVM created from a checkpoint is usually returned already `running`. All settings are fixed at creation.
+    /// There is no update endpoint.
     public func microvmsCreate(
         options: MicroVmsPublicPreviewMethods.MicrovmsCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -50,14 +51,14 @@ public class MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To list the default region, sizes, prices, account limits, and features available to your team, send a GET request
-/// to `/v2/microvms/options`.
+    /// To list the default region, sizes, prices, account limits, and features available to your team, send a GET
+    /// request to `/v2/microvms/options`.
     public func microvmsGetOptions(requestOptions: RequestOptions? = nil) async throws -> MicrovmOptions {
         return try await MicroVmsPublicPreviewMethods.microvmsGetOptions(config: config, requestOptions: requestOptions)
     }
 
-/// To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
-/// MicroVM's checkpoints, add the `microvm_id` query parameter.
+    /// To list your team's checkpoints, newest first, send a GET request to `/v2/microvms/checkpoints`. To list one
+    /// MicroVM's checkpoints, add the `microvm_id` query parameter.
     public func microvmCheckpointsList(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -73,7 +74,7 @@ public class MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To show information about a checkpoint, send a GET request to `/v2/microvms/checkpoints/{checkpoint_id}`.
+    /// To show information about a checkpoint, send a GET request to `/v2/microvms/checkpoints/{checkpoint_id}`.
     public func microvmCheckpointsGet(
         checkpointId: String,
         requestOptions: RequestOptions? = nil
@@ -85,9 +86,9 @@ public class MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To delete a checkpoint, send a DELETE request to `/v2/microvms/checkpoints/{checkpoint_id}`. You can no longer
-/// create MicroVMs from a deleted checkpoint. The request returns HTTP 400 while the checkpoint is still being
-/// captured. A successful request returns a `204 No Content` status code.
+    /// To delete a checkpoint, send a DELETE request to `/v2/microvms/checkpoints/{checkpoint_id}`. You can no longer
+    /// create MicroVMs from a deleted checkpoint. The request returns HTTP 400 while the checkpoint is still being
+    /// captured. A successful request returns a `204 No Content` status code.
     @discardableResult
     public func microvmCheckpointsDelete(
         checkpointId: String,
@@ -100,9 +101,9 @@ public class MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To show information about a MicroVM, send a GET request to `/v2/microvms/{microvm_id}`. The endpoint is in the
-/// `urls` entry with `default` set to `true`. Its `hostname` is empty and its `status` is `PENDING` until provisioning
-/// finishes.
+    /// To show information about a MicroVM, send a GET request to `/v2/microvms/{microvm_id}`. The endpoint is in the
+    /// `urls` entry with `default` set to `true`. Its `hostname` is empty and its `status` is `PENDING` until
+    /// provisioning finishes.
     public func microvmsGet(microvmId: String, requestOptions: RequestOptions? = nil) async throws -> MicrovmResponse {
         return try await MicroVmsPublicPreviewMethods.microvmsGet(
             config: config,
@@ -111,8 +112,8 @@ public class MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To delete a MicroVM and the data on its disk, send a DELETE request to `/v2/microvms/{microvm_id}`. The MicroVM's
-/// checkpoints are not deleted. A successful request returns a `204 No Content` status code.
+    /// To delete a MicroVM and the data on its disk, send a DELETE request to `/v2/microvms/{microvm_id}`. The
+    /// MicroVM's checkpoints are not deleted. A successful request returns a `204 No Content` status code.
     @discardableResult
     public func microvmsDelete(
         microvmId: String,
@@ -127,10 +128,10 @@ public class MicroVmsPublicPreviewNamespace {
 }
 
 extension MicroVmsPublicPreviewNamespace {
-/// To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing suspends the MicroVM's
-/// processes and preserves its memory, files, and processes. A paused MicroVM incurs storage charges only. The request
-/// returns when the change completes. Pausing a MicroVM that is already paused succeeds. The request returns HTTP 400
-/// when the MicroVM is `creating`, `terminated`, or `failed`.
+    /// To pause a MicroVM, send a POST request to `/v2/microvms/{microvm_id}/pause`. Pausing suspends the MicroVM's
+    /// processes and preserves its memory, files, and processes. A paused MicroVM incurs storage charges only. The
+    /// request returns when the change completes. Pausing a MicroVM that is already paused succeeds. The request
+    /// returns HTTP 400 when the MicroVM is `creating`, `terminated`, or `failed`.
     public func microvmsPostPause(
         microvmId: String,
         requestOptions: RequestOptions? = nil
@@ -142,9 +143,9 @@ extension MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To resume a paused MicroVM, send a POST request to `/v2/microvms/{microvm_id}/resume`. The request returns when the
-/// change completes. Resuming a MicroVM that is already running succeeds. The request returns HTTP 400 when the MicroVM
-/// is `creating`, `terminated`, or `failed`.
+    /// To resume a paused MicroVM, send a POST request to `/v2/microvms/{microvm_id}/resume`. The request returns when
+    /// the change completes. Resuming a MicroVM that is already running succeeds. The request returns HTTP 400 when the
+    /// MicroVM is `creating`, `terminated`, or `failed`.
     public func microvmsPostResume(
         microvmId: String,
         requestOptions: RequestOptions? = nil
@@ -156,10 +157,10 @@ extension MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To run a command in a MicroVM's workload container, send a POST request to `/v2/microvms/{microvm_id}/exec`. `argv`
-/// runs directly, not through a shell, with standard input closed. If the MicroVM is paused and auto-resume is on, the
-/// request resumes it and waits until it is running. A command has 60 seconds to finish. Your team can run 32 commands
-/// at once and 60 commands per minute. Rejected requests count toward the per-minute limit.
+    /// To run a command in a MicroVM's workload container, send a POST request to `/v2/microvms/{microvm_id}/exec`.
+    /// `argv` runs directly, not through a shell, with standard input closed. If the MicroVM is paused and auto-resume
+    /// is on, the request resumes it and waits until it is running. A command has 60 seconds to finish. Your team can
+    /// run 32 commands at once and 60 commands per minute. Rejected requests count toward the per-minute limit.
     public func microvmsRunCommand(
         microvmId: String,
         argv: [String],
@@ -175,11 +176,11 @@ extension MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To open an interactive `/bin/sh` console in a MicroVM's workload container, open a WebSocket connection to
-/// `wss://api.digitalocean.com/v2/microvms/{microvm_id}/console`. Send the API token in the `Authorization` header of
-/// the handshake. Browsers cannot set this header, so you cannot open the console from browser JavaScript. The image
-/// must include `/bin/sh`. A MicroVM can have four consoles open at a time. If the MicroVM is paused and auto-resume is
-/// on, opening a console resumes it.
+    /// To open an interactive `/bin/sh` console in a MicroVM's workload container, open a WebSocket connection to
+    /// `wss://api.digitalocean.com/v2/microvms/{microvm_id}/console`. Send the API token in the `Authorization` header
+    /// of the handshake. Browsers cannot set this header, so you cannot open the console from browser JavaScript. The
+    /// image must include `/bin/sh`. A MicroVM can have four consoles open at a time. If the MicroVM is paused and
+    /// auto-resume is on, opening a console resumes it.
     public func microvmsGetConsole(
         microvmId: String,
         rows: Int? = nil,
@@ -195,9 +196,9 @@ extension MicroVmsPublicPreviewNamespace {
         )
     }
 
-/// To create a checkpoint of a running or paused MicroVM, send a POST request to
-/// `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not change the MicroVM's state.
-/// Poll `GET /v2/microvms/checkpoints/{checkpoint_id}` until `status` is `CHECKPOINT_AVAILABLE`.
+    /// To create a checkpoint of a running or paused MicroVM, send a POST request to
+    /// `/v2/microvms/{microvm_id}/checkpoints`. The capture runs in the background and does not change the MicroVM's
+    /// state. Poll `GET /v2/microvms/checkpoints/{checkpoint_id}` until `status` is `CHECKPOINT_AVAILABLE`.
     public func microvmCheckpointsCreate(
         microvmId: String,
         name: String? = nil,

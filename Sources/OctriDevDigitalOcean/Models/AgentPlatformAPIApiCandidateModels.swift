@@ -3,24 +3,18 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCandidate domain models
-
 /// Inference configuration for the candidate model during evaluation.
-public struct ApiCandidateInferenceConfig: Codable {
-    /// Optional `int64`-formatted value serialized in the `max_tokens` wire field.
+public struct ApiCandidateInferenceConfig: Codable, Sendable {
     /// - Example: 123
     public var maxTokens: Int?
     /// Reasoning effort for reasoning-capable models (e.g. "low", "medium", "high"). Validated against the
     /// candidate model's supported values; a model that advertises none rejects this field.
     /// - Example: "low"
     public var reasoningEffort: String?
-    /// Optional `string` value serialized in the `stop_token` wire field.
     /// - Example: "example string"
     public var stopToken: String?
-    /// Optional `string` value serialized in the `system_prompt` wire field.
     /// - Example: "example string"
     public var systemPrompt: String?
-    /// Optional `float`-formatted value serialized in the `temperature` wire field.
     /// - Example: 123
     public var temperature: Double?
 
@@ -59,7 +53,7 @@ extension ApiCandidateInferenceConfig {
 }
 
 /// Configuration of the candidate agent under test for a simulation run.
-public struct ApiCandidateAgentConfig: Codable {
+public struct ApiCandidateAgentConfig: Codable, Sendable {
     /// Optional agent deployment to run. Defaults to the agent's current deployment when unset.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var agentDeploymentUuid: String?

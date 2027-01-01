@@ -3,15 +3,11 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 /// The hosted-agents Session shape (subset), returned verbatim from an internal ListSessions(status=PAUSED). Enum
 /// spellings match the sessions API.
-public struct ReusableSession: Codable {
-    /// Optional `string` value serialized in the `session_id` wire field.
+public struct ReusableSession: Codable, Sendable {
     /// - Example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
     public var sessionId: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "demo-agent"
     public var name: String?
     /// AgentKind identifies what runs inside the session sandbox. CreateSession accepts CLAUDE_CODE, OPENCODE,
@@ -26,10 +22,8 @@ public struct ReusableSession: Codable {
     /// for internal use and never appears in an end-user-facing response.
     /// - Example: "SESSION_STATUS_UNSPECIFIED"
     public var status: SessionStatus?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-07-27T12:00:00Z"
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `last_event_at` wire field.
     /// - Example: "2026-07-27T12:00:00Z"
     public var lastEventAt: Date?
 

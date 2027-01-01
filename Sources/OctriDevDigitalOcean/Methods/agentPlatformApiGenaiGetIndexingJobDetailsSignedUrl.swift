@@ -8,6 +8,38 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
+    /// To get a signed URL for indexing job details, send a GET request to
+    /// `/v2/gen-ai/indexing_jobs/{uuid}/details_signed_url`.
+    ///
+    /// - Parameters:
+    ///   - indexingJobUuid: The uuid of the indexing job
+    public static func genaiGetIndexingJobDetailsSignedUrl(
+        config: ClientConfig,
+        indexingJobUuid: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiGetIndexingJobDetailsSignedURLOutput {
+        let responseEnvelope: SdkResponse<ApiGetIndexingJobDetailsSignedURLOutput> = try await sdkRequest(
+            "GET",
+            [
+                "/v2/gen-ai/indexing_jobs/",
+                sdkPathParameter("indexing_job_uuid", indexingJobUuid),
+                "/details_signed_url"
+            ].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "genai_get_indexing_job_details_signed_url",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+
     /// To get status of an indexing Job for a knowledge base, send a GET request to `/v2/gen-ai/indexing_jobs/{uuid}`.
     ///
     /// - Parameters:
@@ -64,38 +96,6 @@ extension AgentPlatformApiMethods {
                 "default": ApiError.self
             ]
         )
-        return responseEnvelope.sdkResource()
-    }
-
-    /// To list all knowledge bases, send a GET request to `/v2/gen-ai/knowledge_bases`.
-    ///
-    /// - Parameters:
-    ///   - page: Page number.
-    ///   - perPage: Items per page.
-    public static func genaiListKnowledgeBases(
-        config: ClientConfig,
-        page: Int? = nil,
-        perPage: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ApiListKnowledgeBasesOutput {
-        let responseEnvelope: SdkResponse<ApiListKnowledgeBasesOutput> = try await sdkRequest(
-            "GET",
-            "/v2/gen-ai/knowledge_bases",
-            config: config,
-            query: [
-                SdkQueryParameter("page", value: page),
-                SdkQueryParameter("per_page", value: perPage),
-            ],
-            decoder: .json,
-            operationId: "genai_list_knowledge_bases",
-            options: requestOptions,
-            errors: [
-                "401": ApiError.self,
-                "404": ApiError.self,
-                "429": ApiError.self,
-                "500": ApiError.self,
-                "default": ApiError.self
-            ])
         return responseEnvelope.sdkResource()
     }
 }

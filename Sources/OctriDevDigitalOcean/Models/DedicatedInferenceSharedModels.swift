@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `DedicatedInferenceUpdateRequest` API schema.
-public struct DedicatedInferenceUpdateRequest: Codable {
+public struct DedicatedInferenceUpdateRequest: Codable, Sendable {
     /// Structured configuration for a Dedicated Inference deployment.
     public var spec: DedicatedInferenceSpec?
     /// Provider tokens for model access (e.g. gated Hugging Face models).
@@ -31,8 +28,7 @@ extension DedicatedInferenceUpdateRequest {
     }
 }
 
-/// Optional object value serialized in the `vpc` wire field.
-public struct PendingDeploymentSpecVpc: Codable {
+public struct PendingDeploymentSpecVpc: Codable, Sendable {
     /// VPC UUID for the Dedicated Inference.
     /// - Example: "997615ce-132d-4bae-9270-9ee21b395e5d"
     public var uuid: String
@@ -55,8 +51,7 @@ extension PendingDeploymentSpecVpc {
     }
 }
 
-/// Typed representation of the `AcceleratorConfigSpec` API schema.
-public struct AcceleratorConfigSpec: Codable {
+public struct AcceleratorConfigSpec: Codable, Sendable {
     /// Number of accelerator instances.
     /// - Example: 1
     public var scale: Int
@@ -113,8 +108,7 @@ extension AcceleratorConfigSpec {
     }
 }
 
-/// Required object value serialized in the `vpc` wire field.
-public struct DedicatedInferenceSpecRequestVpc: Codable {
+public struct DedicatedInferenceSpecRequestVpc: Codable, Sendable {
     /// VPC UUID for the Dedicated Inference.
     /// - Example: "997615ce-132d-4bae-9270-9ee21b395e5d"
     public var uuid: String
@@ -137,8 +131,7 @@ extension DedicatedInferenceSpecRequestVpc {
     }
 }
 
-/// Typed representation of the `AcceleratorConfigSpecRequest` API schema.
-public struct AcceleratorConfigSpecRequest: Codable {
+public struct AcceleratorConfigSpecRequest: Codable, Sendable {
     /// Number of accelerator instances.
     /// - Example: 1
     public var scale: Int
@@ -189,8 +182,7 @@ extension AcceleratorConfigSpecRequest {
     }
 }
 
-/// Optional object value serialized in the `endpoints` wire field.
-public struct DedicatedInferenceEndpoints: Codable {
+public struct DedicatedInferenceEndpoints: Codable, Sendable {
     /// Public FQDN of the Dedicated Inference instance.
     /// - Example: "https://b4bfug4jc41kts2ro54if91eo-public-dedicated-inference.do-infra.ai"
     public var publicEndpointFqdn: String?
@@ -230,7 +222,7 @@ extension DedicatedInferenceEndpoints {
 }
 
 /// Structured configuration for a Dedicated Inference deployment.
-public struct DedicatedInferenceSpecRequest: Codable {
+public struct DedicatedInferenceSpecRequest: Codable, Sendable {
     /// Spec version.
     /// - Example: 1
     public var version: Int
@@ -240,7 +232,6 @@ public struct DedicatedInferenceSpecRequest: Codable {
     /// DigitalOcean region where the Dedicated Inference is hosted.
     /// - Example: "atl1"
     public var region: DedicatedInferenceSpecRequestRegion
-    /// Required object value serialized in the `vpc` wire field.
     public var vpc: DedicatedInferenceSpecRequestVpc
     /// Whether to expose a public LLM endpoint.
     public var enablePublicEndpoint: Bool
@@ -292,7 +283,7 @@ extension DedicatedInferenceSpecRequest {
 }
 
 /// A Dedicated Inference instance.
-public struct DedicatedInference: Codable {
+public struct DedicatedInference: Codable, Sendable {
     /// Unique ID of the Dedicated Inference.
     /// - Example: "6b5c619c-359c-44ca-87e2-47e98170c01d"
     public var id: String?
@@ -309,7 +300,6 @@ public struct DedicatedInference: Codable {
     public var spec: DedicatedInferenceSpec?
     /// Pending deployment when status is provisioning or updating.
     public var pendingDeploymentSpec: PendingDeploymentSpec?
-    /// Optional object value serialized in the `endpoints` wire field.
     public var endpoints: DedicatedInferenceEndpoints?
     /// When the Dedicated Inference was created.
     /// - Example: "2024-01-09T20:44:32Z"
@@ -393,7 +383,7 @@ extension DedicatedInference {
 }
 
 /// Provider tokens for model access (e.g. gated Hugging Face models).
-public struct DedicatedInferenceUpdateRequestAccessTokens: Codable {
+public struct DedicatedInferenceUpdateRequestAccessTokens: Codable, Sendable {
     /// Hugging Face token required for gated models.
     /// - Example: "$HF_TOKEN"
     public var huggingFaceToken: String?
@@ -414,8 +404,7 @@ extension DedicatedInferenceUpdateRequestAccessTokens {
     }
 }
 
-/// Required object value serialized in the `vpc` wire field.
-public struct DedicatedInferenceSpecVpc: Codable {
+public struct DedicatedInferenceSpecVpc: Codable, Sendable {
     /// VPC UUID for the Dedicated Inference.
     /// - Example: "997615ce-132d-4bae-9270-9ee21b395e5d"
     public var uuid: String
@@ -439,7 +428,7 @@ extension DedicatedInferenceSpecVpc {
 }
 
 /// Configuration for a single model deployment.
-public struct ModelDeploymentSpecRequest: Codable {
+public struct ModelDeploymentSpecRequest: Codable, Sendable {
     /// Used to identify an existing deployment when updating; empty means create new.
     public var modelId: String?
     /// Model identifier (e.g. Hugging Face slug).
@@ -488,7 +477,7 @@ extension ModelDeploymentSpecRequest {
 }
 
 /// Access token for authenticating to Dedicated Inference endpoints.
-public struct DedicatedInferenceAccessToken: Codable {
+public struct DedicatedInferenceAccessToken: Codable, Sendable {
     /// Unique ID of the token.
     /// - Example: "01333f14-a903-4b8e-92b3-363a767aa052"
     public var id: String?
@@ -498,7 +487,6 @@ public struct DedicatedInferenceAccessToken: Codable {
     /// Token value; only returned once on create. Store securely.
     /// - Example: "di_xxxxxxxxxxxxxxxxxxxxxxxx"
     public var value: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2024-01-09T20:44:32Z"
     public var createdAt: Date?
     /// When true, the token is managed by DigitalOcean (for example, system-provisioned). When false, the token was
@@ -552,7 +540,7 @@ extension DedicatedInferenceAccessToken {
 }
 
 /// A Dedicated Inference accelerator (GPU) in use by an instance.
-public struct DedicatedInferenceAccelerator: Codable, SdkResource {
+public struct DedicatedInferenceAccelerator: Codable, Sendable, SdkResource {
     /// Unique ID of the accelerator.
     /// - Example: "5b5c619c-359c-44ca-87e2-47e98170c02f"
     public var id: String?
@@ -568,7 +556,6 @@ public struct DedicatedInferenceAccelerator: Codable, SdkResource {
     /// Status of the accelerator.
     /// - Example: "active"
     public var status: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2024-01-09T20:44:32Z"
     public var createdAt: Date?
     public var sdkResource = SdkResourceContext()

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiUpdateAgentOptions: Codable {
+    public struct GenaiUpdateAgentOptions: Codable, Sendable {
         public var uuid: String
         public var agentLogInsightsEnabled: Bool?
         public var allowedDomains: [String]?
@@ -108,8 +108,6 @@ extension AgentPlatformApiMethods {
     ///
     /// - Parameters:
     ///   - uuid: Unique agent id
-    ///   - agentLogInsightsEnabled: Optional `boolean` value serialized in the
-    ///     `agent_log_insights_enabled` wire field.
     ///   - allowedDomains: Optional list of allowed domains for the chatbot - Must
     ///     use fully qualified domain name (FQDN) such as https://example.com
     ///   - anthropicKeyUuid: Optional anthropic key uuid for use with anthropic
@@ -128,29 +126,19 @@ extension AgentPlatformApiMethods {
     ///   - mcpServers: MCP (Model Context Protocol) servers to attach to the agent
     ///   - modelProviderKeyUuid: Optional Model Provider uuid for use with provider
     ///     models
-    ///   - modelRouterUuid: Optional `string` value serialized in the
-    ///     `model_router_uuid` wire field.
     ///   - modelUuid: Identifier for the foundation model.
     ///   - name: Agent name
     ///   - openAiKeyUuid: Optional OpenAI key uuid for use with OpenAI models
     ///   - projectId: The id of the DigitalOcean project this agent will belong to
-    ///   - provideCitations: Optional `boolean` value serialized in the
-    ///     `provide_citations` wire field.
-    ///   - reasoningEffort: Optional `string` value serialized in the
-    ///     `reasoning_effort` wire field.
     ///   - retrievalMethod: - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is
     ///     unknown - RETRIEVAL_METHOD_REWRITE: The retrieval method is rewrite -
     ///     RETRIEVAL_METHOD_STEP_BACK: The retrieval method is step back -
     ///     RETRIEVAL_METHOD_SUB_QUERIES: The retrieval method is sub queries -
     ///     RETRIEVAL_METHOD_NONE: The retrieval method is none
-    ///   - routerPresetSlug: Optional `string` value serialized in the
-    ///     `router_preset_slug` wire field.
     ///   - tags: A set of abitrary tags to organize your agent
     ///   - temperature: Controls the model’s creativity, specified as a number
     ///     between 0 and 1. Lower values produce more predictable and conservative
     ///     responses, while higher values encourage creativity and variation.
-    ///   - thinkingTokenBudget: Optional `int64`-formatted value serialized in the
-    ///     `thinking_token_budget` wire field.
     ///   - topP: Defines the cumulative probability threshold for word selection,
     ///     specified as a number between 0 and 1. Higher values allow for more diverse
     ///     outputs, while lower values ensure focused and coherent responses.

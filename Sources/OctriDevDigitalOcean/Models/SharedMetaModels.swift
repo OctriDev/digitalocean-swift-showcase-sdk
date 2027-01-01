@@ -3,10 +3,8 @@
 
 import Foundation
 
-// SharedMeta domain models
-
 /// Information about the response itself.
-public struct MetaProperties: Codable {
+public struct MetaProperties: Codable, Sendable {
     /// Number of objects returned by the request.
     /// - Example: 1
     public var total: Int?
@@ -27,8 +25,7 @@ extension MetaProperties {
     }
 }
 
-/// Required API value serialized in the `meta` wire field.
-public struct MetaMeta: Codable {
+public struct MetaMeta: Codable, Sendable {
     /// Number of objects returned by the request.
     /// - Example: 1
     public var total: Int
@@ -49,9 +46,7 @@ extension MetaMeta {
     }
 }
 
-/// Typed representation of the `Meta` API schema.
-public struct Meta: Codable {
-    /// Required API value serialized in the `meta` wire field.
+public struct Meta: Codable, Sendable {
     public var meta: MetaMeta
 
     enum CodingKeys: String, CodingKey {

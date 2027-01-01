@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Signals domain models
-
 /// A wrapper for a list of consent records.
-public struct ListConsents: Codable, SdkResource {
+public struct ListConsents: Codable, Sendable, SdkResource {
     /// A list of consent records for the team. Includes per-environment records (`source: agent`) and, when set,
     /// the team-level inference record (`source: inference`).
     public var consents: [ConsentRecord]

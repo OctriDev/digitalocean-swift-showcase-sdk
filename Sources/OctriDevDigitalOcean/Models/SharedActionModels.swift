@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedAction domain models
-
-/// Typed representation of the `Action` API schema.
-public struct Action: Codable, SdkResource {
+public struct Action: Codable, Sendable, SdkResource {
     /// A unique numeric ID that can be used to identify and reference an action.
     /// - Example: 36804636
     public var id: Int?
@@ -29,7 +26,6 @@ public struct Action: Codable, SdkResource {
     /// The type of resource that the action is associated with.
     /// - Example: "droplet"
     public var resourceType: String?
-    /// Optional object value serialized in the `region` wire field.
     public var region: Region?
     /// A human-readable string that is used as a unique identifier for each region.
     /// - Example: "nyc3"
@@ -98,9 +94,7 @@ extension Action {
     }
 }
 
-/// Typed representation of the `ActionResponse` API schema.
-public struct ActionResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `action` wire field.
+public struct ActionResponse: Codable, Sendable, SdkResource {
     public var action: Action?
     public var sdkResource = SdkResourceContext()
 
@@ -121,7 +115,7 @@ extension ActionResponse {
 }
 
 /// The linked actions can be used to check the status of a Droplet's create event.
-public struct ActionLink: Codable {
+public struct ActionLink: Codable, Sendable {
     /// A unique numeric ID that can be used to identify and reference an action.
     /// - Example: 7515
     public var id: Int?

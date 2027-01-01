@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `DedicatedInferenceResponse` API schema.
-public struct DedicatedInferenceResponse: Codable, SdkResource {
+public struct DedicatedInferenceResponse: Codable, Sendable, SdkResource {
     /// A Dedicated Inference instance.
     public var dedicatedInference: DedicatedInference?
     public var sdkResource = SdkResourceContext()

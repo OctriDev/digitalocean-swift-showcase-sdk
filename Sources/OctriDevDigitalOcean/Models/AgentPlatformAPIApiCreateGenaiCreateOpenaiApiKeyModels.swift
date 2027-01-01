@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// CreateOpenAIAPIKeyInputPublic is used to create a new OpenAI API key for a specific agent.
-public struct ApiCreateOpenAIAPIKeyInputPublic: Codable {
+public struct ApiCreateOpenAIAPIKeyInputPublic: Codable, Sendable {
     /// OpenAI API key
     /// - Example: "\"sk-proj--123456789098765432123456789\""
     public var apiKey: String?
@@ -34,7 +32,7 @@ extension ApiCreateOpenAIAPIKeyInputPublic {
 }
 
 /// CreateOpenAIAPIKeyOutput is used to return the newly created OpenAI API key.
-public struct ApiCreateOpenAIAPIKeyOutput: Codable, SdkResource {
+public struct ApiCreateOpenAIAPIKeyOutput: Codable, Sendable, SdkResource {
     /// OpenAI API Key Info
     public var apiKeyInfo: ApiOpenAIAPIKeyInfo?
     public var sdkResource = SdkResourceContext()

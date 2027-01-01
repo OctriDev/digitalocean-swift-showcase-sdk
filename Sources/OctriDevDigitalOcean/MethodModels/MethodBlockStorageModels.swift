@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum VolumesCreateRequestBody {
+public indirect enum VolumesCreateRequestBody: Sendable {
     case volumesExt4Request(VolumesExt4Request)
     case volumesXfs(VolumesXfs)
 }
@@ -16,9 +16,10 @@ extension VolumesCreateRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,14 +40,9 @@ extension VolumesCreateRequestBody: Codable {
 }
 
 extension VolumesCreateRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(VolumesExt4Request.self), sdkKeepsEveryKey(value, of: raw) {
-            return .volumesExt4Request(value)
-        }
-        if let value = try? container.decode(VolumesXfs.self), sdkKeepsEveryKey(value, of: raw) {
-            return .volumesXfs(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(VolumesExt4Request.self, as: Self.volumesExt4Request)
+        closest.offer(VolumesXfs.self, as: Self.volumesXfs)
     }
 }
 

@@ -3,105 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Optional API value serialized in the `private_connection` wire field.
-public struct DatabaseClusterReadPrivateConnection: Codable {
-    /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
-    /// should be able to be constructed by the other attributes.
-    /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
-    public var uri: String?
-    /// The name of the default database.
-    /// - Example: "defaultdb"
-    public var database: String?
-    /// The FQDN pointing to the database cluster's current primary node.
-    /// - Example: "db.example.com"
-    public var host: String?
-    /// The port on which the database cluster is listening.
-    /// - Example: 25060
-    public var port: Int?
-    /// The default user for the database. Requires `database:view_credentials` scope.
-    /// - Example: "doadmin"
-    public var user: String?
-    /// The randomly generated password for the default user. Requires `database:view_credentials` scope.
-    /// - Example: "example_password"
-    public var password: String?
-    /// A boolean value indicating if the connection should be made over SSL.
-    /// - Example: true
-    public var ssl: Bool?
-
-    enum CodingKeys: String, CodingKey {
-        case uri
-        case database
-        case host
-        case port
-        case user
-        case password
-        case ssl
-    }
-
-    public init(
-        uri: String? = nil,
-        database: String? = nil,
-        host: String? = nil,
-        port: Int? = nil,
-        user: String? = nil,
-        password: String? = nil,
-        ssl: Bool? = nil
-    ) {
-        self.uri = uri
-        self.database = database
-        self.host = host
-        self.port = port
-        self.user = user
-        self.password = password
-        self.ssl = ssl
-    }
-}
-
-extension DatabaseClusterReadPrivateConnection {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.uri = try container.sdkDecodeIfPresent(.uri)
-        self.database = try container.sdkDecodeIfPresent(.database)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-        self.user = try container.sdkDecodeIfPresent(.user)
-        self.password = try container.sdkDecodeIfPresent(.password)
-        self.ssl = try container.sdkDecodeIfPresent(.ssl)
-    }
-}
-
-/// Typed representation of the `DatabaseServiceEndpoint` API schema.
-public struct DatabaseServiceEndpoint: Codable {
-    /// A FQDN pointing to the database cluster's node(s).
-    /// - Example: "db.example.com"
-    public var host: String?
-    /// The port on which a service is listening.
-    /// - Example: 9273
-    public var port: Int?
-
-    enum CodingKeys: String, CodingKey {
-        case host
-        case port
-    }
-
-    public init(host: String? = nil, port: Int? = nil) {
-        self.host = host
-        self.port = port
-    }
-}
-
-extension DatabaseServiceEndpoint {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.host = try container.sdkDecodeIfPresent(.host)
-        self.port = try container.sdkDecodeIfPresent(.port)
-    }
-}
-
-/// Optional API value serialized in the `private_connection` wire field.
-public struct DatabaseReplicaReadPrivateConnection: Codable {
+public struct DatabaseReplicaReadPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -167,8 +69,7 @@ extension DatabaseReplicaReadPrivateConnection {
     }
 }
 
-/// Typed representation of the `DatabaseConnection` API schema.
-public struct DatabaseConnection: Codable {
+public struct DatabaseConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"

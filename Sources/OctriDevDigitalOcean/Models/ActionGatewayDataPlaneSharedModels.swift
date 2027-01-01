@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ActionGatewayDataPlane domain models
-
-public indirect enum Forbidden {
+public indirect enum Forbidden: Sendable {
     case toolResultError(ToolResultError)
     case apiError(ApiError)
 }
@@ -14,9 +12,10 @@ extension Forbidden: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,14 +36,9 @@ extension Forbidden: Codable {
 }
 
 extension Forbidden {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ToolResultError.self), sdkKeepsEveryKey(value, of: raw) {
-            return .toolResultError(value)
-        }
-        if let value = try? container.decode(ApiError.self), sdkKeepsEveryKey(value, of: raw) {
-            return .apiError(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(ToolResultError.self, as: Self.toolResultError)
+        closest.offer(ApiError.self, as: Self.apiError)
     }
 }
 
@@ -57,8 +51,7 @@ extension Forbidden {
 }
 
 /// A failed request. The body has the same shape as a failed tool result.
-public struct ToolResultError: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct ToolResultError: Codable, Sendable {
     /// - Example: "failed"
     public var status: ToolResultErrorStatus
     /// Describes why a request or tool call failed and whether retrying can help.
@@ -89,8 +82,7 @@ extension ToolResultError {
     }
 }
 
-/// Typed representation of the `ApprovalDecision` API schema.
-public struct ApprovalDecision: Codable {
+public struct ApprovalDecision: Codable, Sendable {
     /// Whether to let the pending call run.
     /// - Example: "approve"
     public var decision: ApprovalDecisionDecision
@@ -113,8 +105,7 @@ extension ApprovalDecision {
 
 /// The result of one tool call. Check `status` before reading `output`. A call that needs approval, authorization,
 /// or connection setup fails with a `_meta.status` that names the step to complete.
-public struct ToolResult: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct ToolResult: Codable, Sendable {
     /// - Example: "succeeded"
     public var status: ToolResultStatus
     /// A unique identifier for this call. Include it when contacting support.
@@ -132,9 +123,8 @@ public struct ToolResult: Codable {
     /// `body` of the approval request to send. Approve the call, then repeat it with the same arguments before
     /// `expires_at`. - `retry`: `{"attempt_count": N, "exhausted":…
     /// - Example:
-    /// {"status":"requires_approval","approval_id":"7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","tool_name":"exa_web_sear
-    /// ch","expires_at":"2026-10-09T18:30:00Z","decide":{"method":"POST","path":"/approvals/session/2b3c9f0e-1a4d-4
-    /// e5f-8a7b-6c5d4e3f2a1b/7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","body":"{\"decision\": \"approve\"}"}}
+    /// {"status":"requires_approval","approval_id":"7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","tool_name":"exa_web_search","expires_at":"2026-10-09T18:30:00Z","decide":{"method":"POST","path":"/approvals/session/2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b/7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","body":"{\"decision\":
+    /// \"approve\"}"}}
     public var meta: [String: JSONValue]?
 
     enum CodingKeys: String, CodingKey {
@@ -172,7 +162,7 @@ extension ToolResult {
 }
 
 /// Describes why a request or tool call failed and whether retrying can help.
-public struct ErrorEnvelope: Codable {
+public struct ErrorEnvelope: Codable, Sendable {
     /// The failure class. Branch on this value rather than on `message`, which may change.
     /// - Example: "invalid_argument"
     public var `class`: ErrorEnvelopeClass?
@@ -215,12 +205,10 @@ extension ErrorEnvelope {
     }
 }
 
-/// Typed representation of the `ApprovalDecisionResponse` API schema.
-public struct ApprovalDecisionResponse: Codable, SdkResource {
+public struct ApprovalDecisionResponse: Codable, Sendable, SdkResource {
     /// The approval ID.
     /// - Example: "7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d"
     public var id: String?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "approved"
     public var status: ApprovalDecisionResponseStatus?
     /// Repeat an approved call with the same arguments before this time.
@@ -256,7 +244,6 @@ extension ApprovalDecisionResponse {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct ToolResultErrorStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -265,7 +252,6 @@ public struct ToolResultErrorStatus: SdkOpenEnum {
     public static let failed: Self = "failed"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct ToolResultStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -297,7 +283,6 @@ public struct ErrorEnvelopeClass: SdkOpenEnum {
     public static let viewMaterializationFailed: Self = "view_materialization_failed"
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct ApprovalDecisionResponseStatus: SdkOpenEnum {
     public let rawValue: String
 

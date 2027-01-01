@@ -3,9 +3,7 @@
 
 import Foundation
 
-// InsightsTraces domain models
-
-public indirect enum TracesFilterValue {
+public indirect enum TracesFilterValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -18,9 +16,10 @@ extension TracesFilterValue: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -45,14 +44,9 @@ extension TracesFilterValue: Codable {
 }
 
 extension TracesFilterValue {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(TracesFilterValueWithTypeString.self), sdkKeepsEveryKey(value, of: raw) {
-            return .tracesFilterValueWithTypeString(value)
-        }
-        if let value = try? container.decode(TracesFilterValueStringArray.self), sdkKeepsEveryKey(value, of: raw) {
-            return .tracesFilterValueStringArray(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(TracesFilterValueWithTypeString.self, as: Self.tracesFilterValueWithTypeString)
+        closest.offer(TracesFilterValueStringArray.self, as: Self.tracesFilterValueStringArray)
     }
 }
 
@@ -86,7 +80,7 @@ extension TracesFilterValue: ExpressibleByStringLiteral {
 }
 
 /// A single point in time. Set `absolute` or `relative`; if both are set, `absolute` is used.
-public struct TracesTimeInstant: Codable {
+public struct TracesTimeInstant: Codable, Sendable {
     /// An absolute timestamp, either RFC3339 (with optional fractional seconds) or a Unix epoch integer as a
     /// decimal string. Epoch precision is inferred from magnitude: seconds, milliseconds, microseconds, or
     /// nanoseconds.
@@ -122,7 +116,7 @@ extension TracesTimeInstant {
 /// combines the nodes in `expressions` (1 to 32 children). - `not`: negates the single node in `expressions`
 /// (exactly one child). - `text_search`: case-insensitive substring match of `query` against the span name, service
 /// name, and span status message. A…
-public struct TracesFilterExpression: Codable {
+public struct TracesFilterExpression: Codable, Sendable {
     /// The node type. Matching is case-insensitive.
     /// - Example: "condition"
     public var type: TracesFilterExpressionType?
@@ -199,11 +193,9 @@ extension TracesFilterExpression {
 }
 
 /// A typed string list, used with the `in` operator.
-public struct TracesFilterValueStringArray: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct TracesFilterValueStringArray: Codable, Sendable {
     /// - Example: "string_array"
     public var type: TracesFilterValueStringArrayType
-    /// Required array value serialized in the `value` wire field.
     /// - Example: ["checkout-api","payments-api"]
     public var value: [String]
 
@@ -230,7 +222,7 @@ extension TracesFilterValueStringArray {
 
 /// Limits the size of a traces search result set. There is no cursor; use `pagination.hasMore` in the response to
 /// tell whether more traces matched, and narrow the time range or filter to see them.
-public struct TracesPaginationRequest: Codable {
+public struct TracesPaginationRequest: Codable, Sendable {
     /// Maximum number of traces to return. Omitted or `0` uses the default of 100. Negative values or values above
     /// 1000 return `400`; they are not clamped.
     /// - Example: 50
@@ -275,7 +267,7 @@ extension TracesPaginationRequest {
 }
 
 /// Response body for a traces search.
-public struct TracesSearchResponse: Codable, SdkResource {
+public struct TracesSearchResponse: Codable, Sendable, SdkResource {
     /// Matching traces. Empty when no traces match.
     public var data: [TracesTraceSummary]
     /// Pagination response.
@@ -303,7 +295,7 @@ extension TracesSearchResponse {
 
 /// A single trace returned by a traces search. One row per trace, aggregated from its spans. Every field except
 /// `traceId` is omitted when it holds its zero value (for example, `errorCount` is absent when no spans errored).
-public struct TracesTraceSummary: Codable {
+public struct TracesTraceSummary: Codable, Sendable {
     /// The trace identifier.
     /// - Example: "bef35030c4024f42fb88041fea062e97"
     public var traceId: String
@@ -383,11 +375,9 @@ extension TracesTraceSummary {
 
 /// A typed scalar value. `type` is case-insensitive; `int`, `integer`, and `float` are accepted as aliases for
 /// `number`, and `boolean` for `bool`.
-public struct TracesFilterValueWithTypeString: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct TracesFilterValueWithTypeString: Codable, Sendable {
     /// - Example: "number"
     public var type: TracesFilterValueWithTypeStringType
-    /// Required API value serialized in the `value` wire field.
     /// - Example: 500000000
     public var value: TracesFilterValueWithTypeStringValue
 
@@ -410,7 +400,7 @@ extension TracesFilterValueWithTypeString {
     }
 }
 
-public indirect enum TracesFilterValueWithTypeStringValue {
+public indirect enum TracesFilterValueWithTypeStringValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -459,7 +449,7 @@ extension TracesFilterValueWithTypeStringValue: ExpressibleByStringLiteral {
 }
 
 /// A reference to a span field, used in filters and `orderBy`.
-public struct TracesFieldRef: Codable {
+public struct TracesFieldRef: Codable, Sendable {
     /// The field name. Without `scope`, these names (case-insensitive) resolve to built-in span columns: `traceId`
     /// (`trace.id`, `trace_id`), `spanId` (`span.id`, `span_id`), `parentSpanId` (`parent.span.id`,
     /// `parent_span_id`), `startTime` (`start_time`, `timestamp`), `endTime` (`end_time`), `durationNs`
@@ -492,7 +482,7 @@ extension TracesFieldRef {
     }
 }
 
-public indirect enum TracesFilterValueItem {
+public indirect enum TracesFilterValueItem: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -541,7 +531,7 @@ extension TracesFilterValueItem: ExpressibleByStringLiteral {
 }
 
 /// Pagination response.
-public struct TracesPaginationResponse: Codable {
+public struct TracesPaginationResponse: Codable, Sendable {
     /// Whether more results matched the query than were returned.
     public var hasMore: Bool
 

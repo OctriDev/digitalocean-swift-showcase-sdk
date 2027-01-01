@@ -3,12 +3,10 @@
 
 import Foundation
 
-// ActionGateway domain models
-
 public typealias EmptyResponse = [String: JSONValue]
 
 /// Provider of tools.
-public struct Toolkit: Codable {
+public struct Toolkit: Codable, Sendable {
     /// Provider ID. For one of your team's MCP servers it is normally the server's `serverRef`; `provider_kind`
     /// tells the two kinds apart.
     /// - Example: "exa"
@@ -75,7 +73,7 @@ extension Toolkit {
 }
 
 /// Returns the revoked connection.
-public struct DeleteConnectionResponse: Codable, SdkResource {
+public struct DeleteConnectionResponse: Codable, Sendable, SdkResource {
     /// The resulting revoked connection.
     public var connection: Connection?
     public var sdkResource = SdkResourceContext()
@@ -97,7 +95,7 @@ extension DeleteConnectionResponse {
 }
 
 /// Returns the created session.
-public struct CreateSessionResponse: Codable, SdkResource {
+public struct CreateSessionResponse: Codable, Sendable, SdkResource {
     /// The created session.
     public var session: Session?
     /// URL of the session's MCP endpoint, for the agent to connect to.
@@ -131,7 +129,7 @@ extension CreateSessionResponse {
 }
 
 /// Describes one page of an offset-paged list.
-public struct Pagination: Codable {
+public struct Pagination: Codable, Sendable {
     /// 1-based page number of this response.
     /// - Example: 1
     public var page: Int?
@@ -165,7 +163,7 @@ extension Pagination {
 }
 
 /// Sets an actor's overrides.
-public struct SetActorLimits: Codable {
+public struct SetActorLimits: Codable, Sendable {
     /// Required. Limits to set, at most one per category.
     public var overrides: [LimitOverride]
 
@@ -187,8 +185,7 @@ extension SetActorLimits {
     }
 }
 
-/// Required object value serialized in the `connections[]` wire field.
-public struct UserConnectionsItem: Codable {
+public struct UserConnectionsItem: Codable, Sendable {
     /// Opaque connection ID.
     /// - Example: "39f9f768-a7f9-4c91-9557-3328c53dd054"
     public var id: String?
@@ -336,8 +333,7 @@ extension UserConnectionsItem {
     }
 }
 
-/// Required object value serialized in the `sessions[]` wire field.
-public struct UserSessionsItem: Codable {
+public struct UserSessionsItem: Codable, Sendable {
     /// Session URN.
     /// - Example: "do:managed_agent_session:2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b"
     public var sessionUrn: String?
@@ -389,7 +385,7 @@ extension UserSessionsItem {
 }
 
 /// Removes an actor's overrides.
-public struct ClearActorLimits: Codable {
+public struct ClearActorLimits: Codable, Sendable {
     /// Required. Categories to clear, each at most once.
     /// - Example: ["LIMIT_CATEGORY_WEB_SEARCH_REQUESTS_PER_MINUTE"]
     public var categories: [LimitCategory]
@@ -413,7 +409,7 @@ extension ClearActorLimits {
 }
 
 /// Reports the result of a discovery.
-public struct ResyncMcpServerResponse: Codable, SdkResource {
+public struct ResyncMcpServerResponse: Codable, Sendable, SdkResource {
     /// The server, including `syncStatus` and `syncError`.
     public var mcpServer: McpServer?
     /// Every tool discovered on the server when discovery finished in time; empty when pending is true.
@@ -457,7 +453,7 @@ extension ResyncMcpServerResponse {
 }
 
 /// One of your team's users, as seen across its sessions and connections.
-public struct User: Codable {
+public struct User: Codable, Sendable {
     /// The user ID: a session `actor_id` or a connection `user_id`.
     /// - Example: "alice"
     public var userId: String?

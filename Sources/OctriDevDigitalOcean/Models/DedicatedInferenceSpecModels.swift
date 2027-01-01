@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
 /// Structured configuration for a Dedicated Inference deployment.
-public struct DedicatedInferenceSpec: Codable {
+public struct DedicatedInferenceSpec: Codable, Sendable {
     /// Spec version.
     /// - Example: 1
     public var version: Int
@@ -16,7 +14,6 @@ public struct DedicatedInferenceSpec: Codable {
     /// DigitalOcean region where the Dedicated Inference is hosted.
     /// - Example: "atl1"
     public var region: DedicatedInferenceSpecRegion
-    /// Required object value serialized in the `vpc` wire field.
     public var vpc: DedicatedInferenceSpecVpc
     /// Whether to expose a public LLM endpoint.
     public var enablePublicEndpoint: Bool
@@ -68,7 +65,7 @@ extension DedicatedInferenceSpec {
 }
 
 /// Pending deployment when status is provisioning or updating.
-public struct PendingDeploymentSpec: Codable {
+public struct PendingDeploymentSpec: Codable, Sendable {
     /// Deployment UUID.
     /// - Example: "7c6d729d-360d-44db-88e3-58e98281d12e"
     public var id: String?
@@ -78,19 +75,15 @@ public struct PendingDeploymentSpec: Codable {
     /// Name of the Dedicated Inference. Must be unique within the team.
     /// - Example: "new-dedicated-inference"
     public var name: String?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "provisioning"
     public var status: PendingDeploymentSpecStatus?
-    /// Optional object value serialized in the `vpc` wire field.
     public var vpc: PendingDeploymentSpecVpc?
     /// Whether to expose a public LLM endpoint.
     public var enablePublicEndpoint: Bool?
     /// At least one model deployment is required.
     public var modelDeployments: [ModelDeploymentSpec]?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2024-01-09T20:44:32Z"
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2024-01-09T20:44:32Z"
     public var updatedAt: Date?
 
@@ -176,8 +169,7 @@ extension PendingDeploymentSpec {
     }
 }
 
-/// Typed representation of the `DedicatedInferenceCreateRequest` API schema.
-public struct DedicatedInferenceCreateRequest: Codable {
+public struct DedicatedInferenceCreateRequest: Codable, Sendable {
     /// Structured configuration for a Dedicated Inference deployment.
     public var spec: DedicatedInferenceSpec
     /// Key-value pairs for provider tokens (e.g. Hugging Face).
@@ -204,7 +196,7 @@ extension DedicatedInferenceCreateRequest {
 }
 
 /// Configuration for a single model deployment.
-public struct ModelDeploymentSpec: Codable {
+public struct ModelDeploymentSpec: Codable, Sendable {
     /// Used to identify an existing deployment when updating; empty means create new.
     public var modelId: String?
     /// Model identifier (e.g. Hugging Face slug).
@@ -252,7 +244,6 @@ extension ModelDeploymentSpec {
     }
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct PendingDeploymentSpecStatus: SdkOpenEnum {
     public let rawValue: String
 

@@ -8,41 +8,6 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    /// To delete a data source from a knowledge base, send a DELETE request to
-    /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/data_sources/{data_source_uuid}`.
-    ///
-    /// - Parameters:
-    ///   - knowledgeBaseUuid: Knowledge base id
-    ///   - dataSourceUuid: Data source id
-    public static func genaiDeleteKnowledgeBaseDataSource(
-        config: ClientConfig,
-        knowledgeBaseUuid: String,
-        dataSourceUuid: String,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ApiDeleteKnowledgeBaseDataSourceOutput {
-        let responseEnvelope: SdkResponse<ApiDeleteKnowledgeBaseDataSourceOutput> = try await sdkRequest(
-            "DELETE",
-            [
-                "/v2/gen-ai/knowledge_bases/",
-                sdkPathParameter("knowledge_base_uuid", knowledgeBaseUuid),
-                "/data_sources/",
-                sdkPathParameter("data_source_uuid", dataSourceUuid)
-            ].joined(),
-            config: config,
-            decoder: .json,
-            operationId: "genai_delete_knowledge_base_data_source",
-            options: requestOptions,
-            errors: [
-                "401": ApiError.self,
-                "404": ApiError.self,
-                "429": ApiError.self,
-                "500": ApiError.self,
-                "default": ApiError.self
-            ]
-        )
-        return responseEnvelope.sdkResource()
-    }
-
     /// To list latest 15 indexing jobs for a knowledge base, send a GET request to
     /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs`.
     ///

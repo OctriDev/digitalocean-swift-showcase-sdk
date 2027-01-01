@@ -3,11 +3,9 @@
 
 import Foundation
 
-// AppsAppsCreate domain models
-
-/// Typed representation of the `AppsCreateDeploymentRequest` API schema.
-public struct AppsCreateDeploymentRequest: Codable {
-    /// Optional `boolean` value serialized in the `force_build` wire field.
+public struct AppsCreateDeploymentRequest: Codable, Sendable {
+    /// Indicates whether to force a build of app from source even if an existing cached build is suitable for
+    /// re-use
     /// - Example: true
     public var forceBuild: Bool?
 
@@ -27,8 +25,7 @@ extension AppsCreateDeploymentRequest {
     }
 }
 
-/// Typed representation of the `AppsCreateAppRequestRequest` API schema.
-public struct AppsCreateAppRequestRequest: Codable {
+public struct AppsCreateAppRequestRequest: Codable, Sendable {
     /// The desired configuration of an application.
     public var spec: AppSpecRequest
     /// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default
@@ -54,8 +51,7 @@ extension AppsCreateAppRequestRequest {
     }
 }
 
-/// Typed representation of the `AppsCreateAppRequest` API schema.
-public struct AppsCreateAppRequest: Codable {
+public struct AppsCreateAppRequest: Codable, Sendable {
     /// The desired configuration of an application.
     public var spec: AppSpec
     /// The ID of the project the app should be assigned to. If omitted, it will be assigned to your default

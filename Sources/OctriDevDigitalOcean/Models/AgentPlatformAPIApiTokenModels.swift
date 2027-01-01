@@ -3,26 +3,17 @@
 
 import Foundation
 
-// AgentPlatformAPIApiToken domain models
-
-/// Typed representation of the `ApiTokenUsage` API schema.
-public struct ApiTokenUsage: Codable {
-    /// Optional `uint64`-formatted value serialized in the `total_candidate_input_tokens` wire field.
+public struct ApiTokenUsage: Codable, Sendable {
     /// - Example: "12345"
     public var totalCandidateInputTokens: String?
-    /// Optional `uint64`-formatted value serialized in the `total_candidate_output_tokens` wire field.
     /// - Example: "12345"
     public var totalCandidateOutputTokens: String?
-    /// Optional `uint64`-formatted value serialized in the `total_candidate_tokens` wire field.
     /// - Example: "12345"
     public var totalCandidateTokens: String?
-    /// Optional `uint64`-formatted value serialized in the `total_judge_input_tokens` wire field.
     /// - Example: "12345"
     public var totalJudgeInputTokens: String?
-    /// Optional `uint64`-formatted value serialized in the `total_judge_output_tokens` wire field.
     /// - Example: "12345"
     public var totalJudgeOutputTokens: String?
-    /// Optional `uint64`-formatted value serialized in the `total_judge_tokens` wire field.
     /// - Example: "12345"
     public var totalJudgeTokens: String?
 
@@ -65,7 +56,7 @@ extension ApiTokenUsage {
 }
 
 /// Token pricing breakdown for a single model.
-public struct ApiTokenPricing: Codable {
+public struct ApiTokenPricing: Codable, Sendable {
     /// Cost of input tokens.
     /// - Example: 123
     public var inputCost: Double?

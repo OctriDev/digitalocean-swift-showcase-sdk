@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesConnection domain models
-
-/// Optional API value serialized in the `connection` wire field.
-public struct ConnectionPoolConnection: Codable {
+public struct ConnectionPoolConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -72,8 +69,7 @@ extension ConnectionPoolConnection {
     }
 }
 
-/// Optional API value serialized in the `standby_connection` wire field.
-public struct ConnectionPoolStandbyConnection: Codable {
+public struct ConnectionPoolStandbyConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -139,8 +135,7 @@ extension ConnectionPoolStandbyConnection {
     }
 }
 
-/// Optional API value serialized in the `private_connection` wire field.
-public struct ConnectionPoolPrivateConnection: Codable {
+public struct ConnectionPoolPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -206,8 +201,7 @@ extension ConnectionPoolPrivateConnection {
     }
 }
 
-/// Optional API value serialized in the `standby_private_connection` wire field.
-public struct ConnectionPoolStandbyPrivateConnection: Codable {
+public struct ConnectionPoolStandbyPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -273,8 +267,7 @@ extension ConnectionPoolStandbyPrivateConnection {
     }
 }
 
-/// Typed representation of the `ConnectionPool` API schema.
-public struct ConnectionPool: Codable {
+public struct ConnectionPool: Codable, Sendable {
     /// A unique name for the connection pool. Must be between 3 and 60 characters.
     /// - Example: "backend-pool"
     public var name: String
@@ -296,13 +289,9 @@ public struct ConnectionPool: Codable {
     /// as the inbound user.
     /// - Example: "doadmin"
     public var user: String?
-    /// Optional API value serialized in the `connection` wire field.
     public var connection: ConnectionPoolConnection?
-    /// Optional API value serialized in the `private_connection` wire field.
     public var privateConnection: ConnectionPoolPrivateConnection?
-    /// Optional API value serialized in the `standby_connection` wire field.
     public var standbyConnection: ConnectionPoolStandbyConnection?
-    /// Optional API value serialized in the `standby_private_connection` wire field.
     public var standbyPrivateConnection: ConnectionPoolStandbyPrivateConnection?
 
     enum CodingKeys: String, CodingKey {
@@ -355,9 +344,7 @@ extension ConnectionPool {
     }
 }
 
-/// Typed representation of the `ConnectionPoolResponse` API schema.
-public struct ConnectionPoolResponse: Codable, SdkResource {
-    /// Required object value serialized in the `pool` wire field.
+public struct ConnectionPoolResponse: Codable, Sendable, SdkResource {
     public var pool: ConnectionPool
     public var sdkResource = SdkResourceContext()
 

@@ -8,11 +8,11 @@ import Foundation
 #endif
 
 extension ActionGatewayNamespace {
-/// Registers a remote MCP server for your team, using the streamable HTTP transport. The server starts with
-/// `syncStatus` pending and no tools: discover its tools with `POST .../mcp-servers/{server_ref}/resync`, then choose
-/// which to enable with `PUT .../mcp-servers/{server_ref}/tools`. The endpoint must be HTTPS and resolve only to public
-/// IP addresses. The number of servers per team is limited (10 by default); registering beyond it returns 429. Returns
-/// 409 when `serverRef` is already in use.
+    /// Registers a remote MCP server for your team, using the streamable HTTP transport. The server starts with
+    /// `syncStatus` pending and no tools: discover its tools with `POST .../mcp-servers/{server_ref}/resync`, then
+    /// choose which to enable with `PUT .../mcp-servers/{server_ref}/tools`. The endpoint must be HTTPS and resolve
+    /// only to public IP addresses. The number of servers per team is limited (10 by default); registering beyond it
+    /// returns 429. Returns 409 when `serverRef` is already in use.
     public func mcpServersCreate(
         options: ActionGatewayMethods.McpServersCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -24,12 +24,12 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns every MCP server your team has registered, sorted by `serverRef`.
+    /// Returns every MCP server your team has registered, sorted by `serverRef`.
     public func mcpServersList(requestOptions: RequestOptions? = nil) async throws -> ListMcpServersResponse {
         return try await ActionGatewayMethods.mcpServersList(config: config, requestOptions: requestOptions)
     }
 
-/// Returns one of your team's MCP servers, or 404 when your team has none with this `serverRef`.
+    /// Returns one of your team's MCP servers, or 404 when your team has none with this `serverRef`.
     public func mcpServersGet(
         serverRef: String,
         requestOptions: RequestOptions? = nil
@@ -41,10 +41,10 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Updates the description of a registered MCP server, which appears on its catalog card immediately. Supply
-/// `description` to replace the stored text, or an empty value to clear it; the description can contain at most 1024
-/// characters. You cannot change the server endpoint or credentials with this operation; delete the server and register
-/// it again to change them.
+    /// Updates the description of a registered MCP server, which appears on its catalog card immediately. Supply
+    /// `description` to replace the stored text, or an empty value to clear it; the description can contain at most
+    /// 1024 characters. You cannot change the server endpoint or credentials with this operation; delete the server and
+    /// register it again to change them.
     ///
     /// Changes the server's description, which is shown on its catalog card immediately. The endpoint and credentials
     /// cannot be changed; to change them, delete the server and register it again.
@@ -61,10 +61,10 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Disables all of the server's tools, removes them from your team's catalog, and deletes the server. An `api_key`
-/// supplied at registration is deleted; a `credentialRef` you supplied is left untouched. For a server registered with
-/// `credentialRefSource` connection, every user connection made through its OAuth client is revoked. Returns the
-/// deleted server, or 404 when it does not exist.
+    /// Disables all of the server's tools, removes them from your team's catalog, and deletes the server. An `api_key`
+    /// supplied at registration is deleted; a `credentialRef` you supplied is left untouched. For a server registered
+    /// with `credentialRefSource` connection, every user connection made through its OAuth client is revoked. Returns
+    /// the deleted server, or 404 when it does not exist.
     public func mcpServersDelete(
         serverRef: String,
         requestOptions: RequestOptions? = nil
@@ -76,13 +76,14 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Connects to the server, lists its tools, and records them. Discovered tools are not callable until you enable them.
-/// When discovery finishes in time, returns 200 with the server and its tools; a discovery failure is reported in
-/// `syncStatus` and `syncError` rather than as an error. Otherwise returns 202 with pending set while discovery
-/// continues: poll `GET .../mcp-servers/{server_ref}` until `lastSyncedAt` or `syncError` changes (`syncStatus` is not
-/// reset while discovery runs). For a server registered with `credentialRefSource` connection, `user_id` is required;
-/// if that user has not authorized the server yet, the response carries authorization with the URL to send them to.
-/// Resyncs are rate limited per team, and a team can run only a few discoveries at once; either limit returns 429.
+    /// Connects to the server, lists its tools, and records them. Discovered tools are not callable until you enable
+    /// them. When discovery finishes in time, returns 200 with the server and its tools; a discovery failure is
+    /// reported in `syncStatus` and `syncError` rather than as an error. Otherwise returns 202 with pending set while
+    /// discovery continues: poll `GET .../mcp-servers/{server_ref}` until `lastSyncedAt` or `syncError` changes
+    /// (`syncStatus` is not reset while discovery runs). For a server registered with `credentialRefSource` connection,
+    /// `user_id` is required; if that user has not authorized the server yet, the response carries authorization with
+    /// the URL to send them to. Resyncs are rate limited per team, and a team can run only a few discoveries at once;
+    /// either limit returns 429.
     public func mcpServersRunResync(
         serverRef: String,
         userId: String? = nil,
@@ -96,8 +97,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns every tool discovered on the server, sorted by name, with whether each is enabled. Tools that have since
-/// disappeared from the server stay listed.
+    /// Returns every tool discovered on the server, sorted by name, with whether each is enabled. Tools that have since
+    /// disappeared from the server stay listed.
     public func mcpServersListTools(
         serverRef: String,
         requestOptions: RequestOptions? = nil
@@ -109,13 +110,13 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// `enabledToolSlugs` is the complete set to enable; every other tool of the server is disabled. An enabled tool is
-/// added to your team's catalog at its latest discovered version, and a disabled one is removed from it. Repeating the
-/// same set changes nothing. Before changing anything, each tool being enabled, re-enabled, or moved to a newer
-/// discovered version is verified against the live server: it must still be listed there, with the same input schema as
-/// when it was discovered. If any check fails or the server cannot be reached, the request fails with 400 and nothing
-/// changes; resync and try again. An unknown tool slug is also rejected with 400. A request that needs verification
-/// counts against the resync rate limit (429). Returns the server's full tool list.
+    /// `enabledToolSlugs` is the complete set to enable; every other tool of the server is disabled. An enabled tool is
+    /// added to your team's catalog at its latest discovered version, and a disabled one is removed from it. Repeating
+    /// the same set changes nothing. Before changing anything, each tool being enabled, re-enabled, or moved to a newer
+    /// discovered version is verified against the live server: it must still be listed there, with the same input
+    /// schema as when it was discovered. If any check fails or the server cannot be reached, the request fails with 400
+    /// and nothing changes; resync and try again. An unknown tool slug is also rejected with 400. A request that needs
+    /// verification counts against the resync rate limit (429). Returns the server's full tool list.
     public func mcpServersUpdateTools(
         serverRef: String,
         enabledToolSlugs: [String],

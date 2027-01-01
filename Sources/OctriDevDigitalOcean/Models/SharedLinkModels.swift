@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedLink domain models
-
-/// Typed representation of the `LinkToLastPage` API schema.
-public struct LinkToLastPage: Codable {
+public struct LinkToLastPage: Codable, Sendable {
     /// URI of the last page of the results.
     /// - Example: "https://api.digitalocean.com/v2/images?page=2"
     public var last: String?
@@ -27,8 +24,7 @@ extension LinkToLastPage {
     }
 }
 
-/// Typed representation of the `LinkToNextPage` API schema.
-public struct LinkToNextPage: Codable {
+public struct LinkToNextPage: Codable, Sendable {
     /// URI of the next page of the results.
     /// - Example: "https://api.digitalocean.com/v2/images?page=2"
     public var next: String?
@@ -49,8 +45,7 @@ extension LinkToNextPage {
     }
 }
 
-/// Typed representation of the `LinkToFirstPage` API schema.
-public struct LinkToFirstPage: Codable {
+public struct LinkToFirstPage: Codable, Sendable {
     /// URI of the first page of the results.
     /// - Example: "https://api.digitalocean.com/v2/images?page=1"
     public var first: String?
@@ -71,8 +66,7 @@ extension LinkToFirstPage {
     }
 }
 
-/// Typed representation of the `LinkToPrevPage` API schema.
-public struct LinkToPrevPage: Codable {
+public struct LinkToPrevPage: Codable, Sendable {
     /// URI of the previous page of the results.
     /// - Example: "https://api.digitalocean.com/v2/images?page=1"
     public var prev: String?

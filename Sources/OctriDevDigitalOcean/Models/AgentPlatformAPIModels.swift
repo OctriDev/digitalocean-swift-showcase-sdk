@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPI domain models
-
 /// Description for a specific Region
-public struct GenaiapiRegion: Codable {
+public struct GenaiapiRegion: Codable, Sendable {
     /// Url for inference server
     /// - Example: "example string"
     public var inferenceUrl: String?
@@ -57,7 +55,6 @@ extension GenaiapiRegion {
     }
 }
 
-/// Typed representation of the `DbaasClusterStatus` API schema.
 public struct DbaasClusterStatus: SdkOpenEnum {
     public let rawValue: String
 

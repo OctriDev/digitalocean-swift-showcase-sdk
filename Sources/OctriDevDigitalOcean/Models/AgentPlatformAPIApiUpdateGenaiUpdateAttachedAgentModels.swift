@@ -3,17 +3,14 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Information about an updated linkage
-public struct ApiUpdateLinkedAgentOutput: Codable, SdkResource {
+public struct ApiUpdateLinkedAgentOutput: Codable, Sendable, SdkResource {
     /// Routed agent id
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var childAgentUuid: String?
     /// A unique identifier for the parent agent.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var parentAgentUuid: String?
-    /// Optional `boolean` value serialized in the `rollback` wire field.
     /// - Example: true
     public var rollback: Bool?
     /// Unique id of linkage
@@ -52,7 +49,7 @@ extension ApiUpdateLinkedAgentOutput {
 }
 
 /// Information about updating the linkage of an agent
-public struct ApiUpdateLinkedAgentInputPublic: Codable {
+public struct ApiUpdateLinkedAgentInputPublic: Codable, Sendable {
     /// Routed agent id
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var childAgentUuid: String?

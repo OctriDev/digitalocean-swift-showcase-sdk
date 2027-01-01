@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesKubernetes domain models
-
-/// Typed representation of the `KubernetesNodePoolUpdate` API schema.
-public struct KubernetesNodePoolUpdate: Codable {
+public struct KubernetesNodePoolUpdate: Codable, Sendable {
     /// A human-readable name for the node pool.
     /// - Example: "frontend-pool"
     public var name: String
@@ -102,8 +99,7 @@ extension KubernetesNodePoolUpdate {
     }
 }
 
-/// Typed representation of the `KubernetesNodePoolRequest` API schema.
-public struct KubernetesNodePoolRequest: Codable {
+public struct KubernetesNodePoolRequest: Codable, Sendable {
     /// The slug identifier for the type of Droplet used as workers in the node pool.
     /// - Example: "s-1vcpu-2gb"
     public var size: String
@@ -157,7 +153,7 @@ public struct KubernetesNodePoolRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case labels
     }
 
@@ -221,8 +217,7 @@ extension KubernetesNodePoolRequest {
     }
 }
 
-/// Typed representation of the `KubernetesNodePoolBaseRequest` API schema.
-public struct KubernetesNodePoolBaseRequest: Codable {
+public struct KubernetesNodePoolBaseRequest: Codable, Sendable {
     /// A human-readable name for the node pool.
     /// - Example: "frontend-pool"
     public var name: String?
@@ -267,7 +262,7 @@ public struct KubernetesNodePoolBaseRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case labels
     }
 
@@ -323,8 +318,7 @@ extension KubernetesNodePoolBaseRequest {
     }
 }
 
-/// Typed representation of the `KubernetesNodePoolGpuPartition` API schema.
-public struct KubernetesNodePoolGpuPartition: Codable {
+public struct KubernetesNodePoolGpuPartition: Codable, Sendable {
     /// The AMD GPU partition mode for this node pool. Only applicable to AMD GPU sizes that support partitioning.
     /// Immutable after the node pool is created. When omitted, the GPUs in the pool are left unpartitioned.
     /// - Example: "AMD_PARTITION_MODE_SPX_NPS1"
@@ -346,8 +340,7 @@ extension KubernetesNodePoolGpuPartition {
     }
 }
 
-/// Typed representation of the `KubernetesNodePoolBase` API schema.
-public struct KubernetesNodePoolBase: Codable {
+public struct KubernetesNodePoolBase: Codable, Sendable {
     /// A unique ID that can be used to identify and reference a specific node pool.
     /// - Example: "cdda885e-7663-40c8-bc74-3a036c66545d"
     public var id: String?
@@ -443,8 +436,7 @@ extension KubernetesNodePoolBase {
     }
 }
 
-/// Typed representation of the `KubernetesNodePoolTaint` API schema.
-public struct KubernetesNodePoolTaint: Codable {
+public struct KubernetesNodePoolTaint: Codable, Sendable {
     /// An arbitrary string. The `key` and `value` fields of the `taint` object form a key-value pair. For example,
     /// if the value of the `key` field is "special" and the value of the `value` field is "gpu", the key value pair
     /// would be `special=gpu`.
@@ -482,8 +474,7 @@ extension KubernetesNodePoolTaint {
     }
 }
 
-/// Typed representation of the `KubernetesNodePoolSize` API schema.
-public struct KubernetesNodePoolSize: Codable {
+public struct KubernetesNodePoolSize: Codable, Sendable {
     /// The slug identifier for the type of Droplet used as workers in the node pool.
     /// - Example: "s-1vcpu-2gb"
     public var size: String?
@@ -504,8 +495,7 @@ extension KubernetesNodePoolSize {
     }
 }
 
-/// Typed representation of the `KubernetesNodePool` API schema.
-public struct KubernetesNodePool: Codable {
+public struct KubernetesNodePool: Codable, Sendable {
     /// The slug identifier for the type of Droplet used as workers in the node pool.
     /// - Example: "s-1vcpu-2gb"
     public var size: String

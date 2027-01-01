@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `ListTriggers` API schema.
-public struct ListTriggers: Codable, SdkResource {
+public struct ListTriggers: Codable, Sendable, SdkResource {
     public var triggers: [TriggerInfo]?
     public var sdkResource = SdkResourceContext()
 

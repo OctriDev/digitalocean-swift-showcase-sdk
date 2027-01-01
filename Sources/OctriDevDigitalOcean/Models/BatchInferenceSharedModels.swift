@@ -3,26 +3,21 @@
 
 import Foundation
 
-// BatchInference domain models
-
 /// A Batch Inference job.
-public struct Batch: Codable, SdkResource {
+public struct Batch: Codable, Sendable, SdkResource {
     /// Unique identifier for the batch job.
     /// - Example: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
     public var batchId: String
     /// Lifecycle status. Terminal states: `completed`, `failed`, `expired`, `cancelled`.
     /// - Example: "in_progress"
     public var status: BatchStatus
-    /// Required enumerated value serialized in the `provider` wire field.
     /// - Example: "openai"
     public var provider: BatchProvider
-    /// Required enumerated value serialized in the `completion_window` wire field.
     /// - Example: "24h"
     public var completionWindow: BatchCompletionWindow
     /// The uploaded JSONL input file.
     /// - Example: "a1b2c3d4-e5f6-4789-90ab-cdef12345678"
     public var inputFileId: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-04-24T19:19:19Z"
     public var createdAt: Date
     /// Inference endpoint each request is dispatched to.
@@ -41,22 +36,17 @@ public struct Batch: Codable, SdkResource {
     public var metadata: [String: String]?
     /// Top-level errors that prevented the batch from completing.
     public var errors: [BatchErrorsItem]?
-    /// Optional `date-time`-formatted value serialized in the `in_progress_at` wire field.
     /// - Example: "2026-04-24T19:20:05Z"
     public var inProgressAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `finalizing_at` wire field.
     /// - Example: "2026-04-24T20:10:42Z"
     public var finalizingAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `completed_at` wire field.
     /// - Example: "2026-04-24T20:15:30Z"
     public var completedAt: Date?
     /// Derived from `created_at` plus `completion_window`.
     /// - Example: "2026-04-25T19:19:19Z"
     public var expiresAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `cancelled_at` wire field.
     /// - Example: "2026-04-24T19:45:11Z"
     public var cancelledAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `failed_at` wire field.
     /// - Example: "2026-04-24T19:50:00Z"
     public var failedAt: Date?
     public var sdkResource = SdkResourceContext()
@@ -185,12 +175,9 @@ extension Batch {
     }
 }
 
-/// Required object value serialized in the `errors[]` wire field.
-public struct BatchErrorsItem: Codable {
-    /// Optional `string` value serialized in the `code` wire field.
+public struct BatchErrorsItem: Codable, Sendable {
     /// - Example: "invalid_input_file"
     public var code: String?
-    /// Optional `string` value serialized in the `message` wire field.
     /// - Example: "Line 42: missing required field 'custom_id'."
     public var message: String?
     /// 1-based JSONL line number, if applicable.
@@ -220,13 +207,10 @@ extension BatchErrorsItem {
 }
 
 /// Aggregate request counts.
-public struct BatchRequestCounts: Codable {
-    /// Optional `integer` value serialized in the `total` wire field.
+public struct BatchRequestCounts: Codable, Sendable {
     /// - Example: 10000
     public var total: Int?
-    /// Optional `integer` value serialized in the `completed` wire field.
     public var completed: Int?
-    /// Optional `integer` value serialized in the `failed` wire field.
     public var failed: Int?
 
     enum CodingKeys: String, CodingKey {
@@ -251,7 +235,6 @@ extension BatchRequestCounts {
     }
 }
 
-/// Required enumerated value serialized in the `provider` wire field.
 public struct BatchProvider: SdkOpenEnum {
     public let rawValue: String
 
@@ -261,7 +244,6 @@ public struct BatchProvider: SdkOpenEnum {
     public static let anthropic: Self = "anthropic"
 }
 
-/// Required enumerated value serialized in the `completion_window` wire field.
 public struct BatchCompletionWindow: SdkOpenEnum {
     public let rawValue: String
 

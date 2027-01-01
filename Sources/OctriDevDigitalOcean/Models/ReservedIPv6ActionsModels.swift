@@ -3,11 +3,7 @@
 
 import Foundation
 
-// ReservedIPv6Actions domain models
-
-/// Typed representation of the `ReservedIpv6Action` API schema.
-public struct ReservedIpv6Action: Codable, SdkResource {
-    /// Optional object value serialized in the `action` wire field.
+public struct ReservedIpv6Action: Codable, Sendable, SdkResource {
     public var action: ReservedIpv6ActionAction?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension ReservedIpv6Action {
     }
 }
 
-/// Optional object value serialized in the `action` wire field.
-public struct ReservedIpv6ActionAction: Codable {
+public struct ReservedIpv6ActionAction: Codable, Sendable {
     /// A unique numeric ID that can be used to identify and reference an action.
     /// - Example: 36804636
     public var id: Int?
@@ -51,7 +46,6 @@ public struct ReservedIpv6ActionAction: Codable {
     /// The type of resource that the action is being taken on.
     /// - Example: "reserved_ipv6"
     public var resourceType: String?
-    /// Optional object value serialized in the `region` wire field.
     public var region: Region?
     /// The slug identifier for the region the resource is located in.
     /// - Example: "nyc3"
@@ -119,8 +113,7 @@ extension ReservedIpv6ActionAction {
     }
 }
 
-/// Typed representation of the `ReservedIpv6ActionUnassign` API schema.
-public struct ReservedIpv6ActionUnassign: Codable {
+public struct ReservedIpv6ActionUnassign: Codable, Sendable {
     /// The type of action to initiate for the reserved IPv6.
     public var type: ReservedIpv6ActionTypeType
 
@@ -142,8 +135,7 @@ extension ReservedIpv6ActionUnassign {
     }
 }
 
-/// Typed representation of the `ReservedIpv6ActionType` API schema.
-public struct ReservedIpv6ActionType: Codable {
+public struct ReservedIpv6ActionType: Codable, Sendable {
     /// The type of action to initiate for the reserved IPv6.
     public var type: ReservedIpv6ActionTypeType
 
@@ -165,8 +157,7 @@ extension ReservedIpv6ActionType {
     }
 }
 
-/// Typed representation of the `ReservedIpv6ActionAssign` API schema.
-public struct ReservedIpv6ActionAssign: Codable {
+public struct ReservedIpv6ActionAssign: Codable, Sendable {
     /// The type of action to initiate for the reserved IPv6.
     public var type: ReservedIpv6ActionTypeType
     /// The ID of the Droplet that the reserved IPv6 will be assigned to.
@@ -195,7 +186,7 @@ extension ReservedIpv6ActionAssign {
 }
 
 /// The type of action to initiate for the reserved IPv6.
-public enum ReservedIpv6ActionTypeType: String, CaseIterable, Codable {
+public enum ReservedIpv6ActionTypeType: String, CaseIterable, Codable, Sendable {
     case assign
     case unassign
     public init(from decoder: Decoder) throws {

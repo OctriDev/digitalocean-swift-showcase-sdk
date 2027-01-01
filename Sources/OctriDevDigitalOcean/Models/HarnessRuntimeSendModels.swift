@@ -3,10 +3,7 @@
 
 import Foundation
 
-// HarnessRuntimeSend domain models
-
-/// Typed representation of the `SendInputResponse` API schema.
-public struct SendInputResponse: Codable, SdkResource {
+public struct SendInputResponse: Codable, Sendable, SdkResource {
     /// The run id the input was attributed to. Clients can correlate against the run.started event on the stream.
     /// May be empty if OHR returned no run id.
     /// - Example: "example"
@@ -29,8 +26,7 @@ extension SendInputResponse {
     }
 }
 
-/// Typed representation of the `SendInputRequest` API schema.
-public struct SendInputRequest: Codable {
+public struct SendInputRequest: Codable, Sendable {
     /// The user message to deliver into the session. Required and non-empty.
     /// - Example: "example"
     public var text: String

@@ -3,11 +3,9 @@
 
 import Foundation
 
-// ServerlessInferenceSystemone domain models
-
 /// The evaluated answer for a single question. The fields that are populated depend on the corresponding question's
 /// `type`.
-public struct SystemoneAnswer: Codable {
+public struct SystemoneAnswer: Codable, Sendable {
     /// Echoes the `type` of the question this answer corresponds to.
     /// - Example: "choice"
     public var type: SystemoneAnswerType
@@ -73,7 +71,7 @@ extension SystemoneAnswer {
 }
 
 /// Request payload for a System One evaluation.
-public struct SystemoneRequest: Codable {
+public struct SystemoneRequest: Codable, Sendable {
     /// The state to evaluate.
     /// - Example: "The customer said the delivery was late but the product quality was excellent."
     public var state: String
@@ -112,7 +110,7 @@ extension SystemoneRequest {
 }
 
 /// Response returned by a System One evaluation.
-public struct SystemoneResponse: Codable, SdkResource {
+public struct SystemoneResponse: Codable, Sendable, SdkResource {
     /// Model ID that produced the response.
     /// - Example: "typesafe-jev-1.13.0"
     public var model: String
@@ -145,7 +143,7 @@ extension SystemoneResponse {
 }
 
 /// Token usage for the request. System One billing is input-token only.
-public struct SystemoneUsage: Codable {
+public struct SystemoneUsage: Codable, Sendable {
     /// Number of input tokens consumed by the request.
     /// - Example: 42
     public var inputTokens: Int
@@ -207,7 +205,7 @@ extension SystemoneUsage {
     }
 }
 
-public indirect enum SystemoneQuestionCriteria {
+public indirect enum SystemoneQuestionCriteria: Sendable {
     case dictionary([String: String])
     case stringList([String])
 }
@@ -242,7 +240,7 @@ extension SystemoneQuestionCriteria: ExpressibleByArrayLiteral {
 
 /// A single question to evaluate against the provided state. The `type` field determines how `criteria` should be
 /// shaped and how the corresponding answer is returned.
-public struct SystemoneQuestion: Codable {
+public struct SystemoneQuestion: Codable, Sendable {
     /// Question discriminator. Use `noul` for a boolean-like true/false check, `choice` to select one option from a
     /// fixed set, and `score` to rate against an ordered rubric.
     /// - Example: "choice"

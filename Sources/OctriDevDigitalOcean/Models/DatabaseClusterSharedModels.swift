@@ -3,17 +3,14 @@
 
 import Foundation
 
-// DatabaseCluster domain models
-
 /// The connection details for Schema Registry.
-public struct DatabaseClusterRequestSchemaRegistryConnection: Codable {
+public struct DatabaseClusterRequestSchemaRegistryConnection: Codable, Sendable {
 
     public init() {
     }
 }
 
-/// Optional API value serialized in the `standby_private_connection` wire field.
-public struct DatabaseClusterRequestStandbyPrivateConnection: Codable {
+public struct DatabaseClusterRequestStandbyPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -79,8 +76,7 @@ extension DatabaseClusterRequestStandbyPrivateConnection {
     }
 }
 
-/// Optional API value serialized in the `maintenance_window` wire field.
-public struct DatabaseClusterMaintenanceWindow: Codable {
+public struct DatabaseClusterMaintenanceWindow: Codable, Sendable {
     /// The day of the week on which to apply maintenance updates.
     /// - Example: "tuesday"
     public var day: String
@@ -120,14 +116,13 @@ extension DatabaseClusterMaintenanceWindow {
 }
 
 /// The connection details for OpenSearch dashboard.
-public struct DatabaseClusterRequestUiConnection: Codable {
+public struct DatabaseClusterRequestUiConnection: Codable, Sendable {
 
     public init() {
     }
 }
 
-/// Optional API value serialized in the `private_connection` wire field.
-public struct DatabaseClusterPrivateConnection: Codable {
+public struct DatabaseClusterPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -193,8 +188,7 @@ extension DatabaseClusterPrivateConnection {
     }
 }
 
-/// Optional API value serialized in the `maintenance_window` wire field.
-public struct DatabaseClusterRequestMaintenanceWindow: Codable {
+public struct DatabaseClusterRequestMaintenanceWindow: Codable, Sendable {
     /// The day of the week on which to apply maintenance updates.
     /// - Example: "tuesday"
     public var day: String
@@ -221,8 +215,7 @@ extension DatabaseClusterRequestMaintenanceWindow {
     }
 }
 
-/// Optional API value serialized in the `standby_connection` wire field.
-public struct DatabaseClusterRequestStandbyConnection: Codable {
+public struct DatabaseClusterRequestStandbyConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -288,8 +281,7 @@ extension DatabaseClusterRequestStandbyConnection {
     }
 }
 
-/// Optional API value serialized in the `connection` wire field.
-public struct DatabaseClusterConnection: Codable {
+public struct DatabaseClusterConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -355,8 +347,7 @@ extension DatabaseClusterConnection {
     }
 }
 
-/// Optional API value serialized in the `private_connection` wire field.
-public struct DatabaseClusterRequestPrivateConnection: Codable {
+public struct DatabaseClusterRequestPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -423,7 +414,7 @@ extension DatabaseClusterRequestPrivateConnection {
 }
 
 /// The connection details for OpenSearch dashboard.
-public struct DatabaseClusterUiConnection: Codable {
+public struct DatabaseClusterUiConnection: Codable, Sendable {
     /// This is provided as a convenience and should be able to be constructed by the other attributes.
     /// - Example: "https://doadmin:example_password@db.example.com:25060"
     public var uri: String?
@@ -481,8 +472,7 @@ extension DatabaseClusterUiConnection {
     }
 }
 
-/// Optional API value serialized in the `standby_connection` wire field.
-public struct DatabaseClusterStandbyConnection: Codable {
+public struct DatabaseClusterStandbyConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -549,7 +539,7 @@ extension DatabaseClusterStandbyConnection {
 }
 
 /// The connection details for Schema Registry.
-public struct DatabaseClusterSchemaRegistryConnection: Codable {
+public struct DatabaseClusterSchemaRegistryConnection: Codable, Sendable {
     /// This is provided as a convenience and should be able to be constructed by the other attributes.
     /// - Example: "https://doadmin:example_password@db.example.com:25060"
     public var uri: String?
@@ -607,8 +597,7 @@ extension DatabaseClusterSchemaRegistryConnection {
     }
 }
 
-/// Optional API value serialized in the `connection` wire field.
-public struct DatabaseClusterRequestConnection: Codable {
+public struct DatabaseClusterRequestConnection: Codable, Sendable {
 
     public init() {
     }

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Output containing a presigned download URL for a scenario set.
-public struct ApiGetScenarioSetDownloadURLOutput: Codable, SdkResource {
+public struct ApiGetScenarioSetDownloadURLOutput: Codable, Sendable, SdkResource {
     /// The presigned URL to download the scenario set file.
     /// - Example: "example string"
     public var downloadUrl: String?

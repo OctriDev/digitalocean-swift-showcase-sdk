@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Organizations domain models
-
-/// Typed representation of the `ListTeams` API schema.
-public struct ListTeams: Codable, SdkResource {
-    /// Required array value serialized in the `teams` wire field.
+public struct ListTeams: Codable, Sendable, SdkResource {
     public var teams: [OrganizationTeam]
     public var sdkResource = SdkResourceContext()
 
@@ -28,7 +24,7 @@ extension ListTeams {
 }
 
 /// The result of attempting to send a team invitation.
-public struct TeamInvitationStatus: Codable {
+public struct TeamInvitationStatus: Codable, Sendable {
     /// The invitation delivery status for the email address.
     /// - Example: "ok"
     public var status: TeamInvitationStatusStatus?
@@ -50,7 +46,7 @@ extension TeamInvitationStatus {
 }
 
 /// An invitation to join a newly created team.
-public struct TeamInvitation: Codable {
+public struct TeamInvitation: Codable, Sendable {
     /// The email address of the user to invite.
     /// - Example: "member@example.com"
     public var email: String
@@ -80,7 +76,7 @@ extension TeamInvitation {
 }
 
 /// A team that belongs to an organization.
-public struct OrganizationTeam: Codable {
+public struct OrganizationTeam: Codable, Sendable {
     /// A unique identifier for the team.
     /// - Example: 4126873
     public var id: UInt64?
@@ -172,7 +168,7 @@ extension OrganizationTeam {
 }
 
 /// The team resource returned when a team is created in an organization.
-public struct CreateTeam: Codable {
+public struct CreateTeam: Codable, Sendable {
     /// A unique universal identifier for the newly created team.
     /// - Example: "4e1bfbc3-dc3e-41f2-a18f-1b4d7ba71679"
     public var uuid: String
@@ -201,8 +197,7 @@ extension CreateTeam {
     }
 }
 
-/// Typed representation of the `CreateTeamResponse` API schema.
-public struct CreateTeamResponse: Codable, SdkResource {
+public struct CreateTeamResponse: Codable, Sendable, SdkResource {
     /// The team resource returned when a team is created in an organization.
     public var team: CreateTeam
     /// A map of invitee email addresses to invitation status results.
@@ -229,8 +224,7 @@ extension CreateTeamResponse {
     }
 }
 
-/// Typed representation of the `CreateTeamRequest` API schema.
-public struct CreateTeamRequest: Codable {
+public struct CreateTeamRequest: Codable, Sendable {
     /// The human-readable name for the team to create.
     /// - Example: "production"
     public var name: String

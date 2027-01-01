@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Kubernetes domain models
-
 /// An object specifying whether the Peer-to-peer OCI registry component should be enabled for the Kubernetes
 /// cluster.
-public struct P2pOciRegistryPlugin: Codable {
+public struct P2pOciRegistryPlugin: Codable, Sendable {
     /// Indicates whether the Peer-to-peer OCI registry component is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -29,7 +27,7 @@ extension P2pOciRegistryPlugin {
 }
 
 /// An object specifying whether the RDMA shared device plugin should be enabled in the Kubernetes cluster.
-public struct RdmaSharedDevPlugin: Codable {
+public struct RdmaSharedDevPlugin: Codable, Sendable {
     /// Indicates whether the RDMA shared device plugin is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -51,7 +49,7 @@ extension RdmaSharedDevPlugin {
 }
 
 /// An object containing the IDs of resources to be destroyed along with their associated with a Kubernetes cluster.
-public struct DestroyAssociatedKubernetesResources: Codable {
+public struct DestroyAssociatedKubernetesResources: Codable, Sendable {
     /// A list of IDs for associated load balancers to destroy along with the cluster.
     /// - Example: ["4de7ac8b-495b-4884-9a69-1050c6793cd6"]
     public var loadBalancers: [String]?
@@ -86,7 +84,7 @@ extension DestroyAssociatedKubernetesResources {
 
 /// An object specifying whether the Cluster Proportional Autoscaler (CPA) add-on for CoreDNS should be enabled for
 /// the Kubernetes cluster.
-public struct CorednsAutoscaler: Codable {
+public struct CorednsAutoscaler: Codable, Sendable {
     /// Indicates whether the CoreDNS Cluster Proportional Autoscaler add-on is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -107,9 +105,7 @@ extension CorednsAutoscaler {
     }
 }
 
-/// Typed representation of the `UpdatedCluster` API schema.
-public struct UpdatedCluster: Codable, SdkResource {
-    /// Optional object value serialized in the `kubernetes_cluster` wire field.
+public struct UpdatedCluster: Codable, Sendable, SdkResource {
     public var kubernetesCluster: Cluster?
     public var sdkResource = SdkResourceContext()
 
@@ -129,8 +125,7 @@ extension UpdatedCluster {
     }
 }
 
-/// Optional object value serialized in the `kubernetes_cluster_user` wire field.
-public struct User2KubernetesClusterUser: Codable {
+public struct User2KubernetesClusterUser: Codable, Sendable {
     /// The username for the cluster admin user.
     /// - Example: "sammy@digitalocean.com"
     public var username: String?
@@ -163,9 +158,7 @@ extension User2KubernetesClusterUser {
     }
 }
 
-/// Typed representation of the `User2` API schema.
-public struct User2: Codable, SdkResource {
-    /// Optional object value serialized in the `kubernetes_cluster_user` wire field.
+public struct User2: Codable, Sendable, SdkResource {
     public var kubernetesClusterUser: User2KubernetesClusterUser?
     public var sdkResource = SdkResourceContext()
 
@@ -185,9 +178,7 @@ extension User2 {
     }
 }
 
-/// Typed representation of the `AvailableUpgrades` API schema.
-public struct AvailableUpgrades: Codable, SdkResource {
-    /// Optional array value serialized in the `available_upgrade_versions` wire field.
+public struct AvailableUpgrades: Codable, Sendable, SdkResource {
     public var availableUpgradeVersions: [KubernetesVersion]?
     public var sdkResource = SdkResourceContext()
 
@@ -208,7 +199,7 @@ extension AvailableUpgrades {
 }
 
 /// An object specifying whether the routing-agent component should be enabled for the Kubernetes cluster.
-public struct RoutingAgent: Codable {
+public struct RoutingAgent: Codable, Sendable {
     /// Indicates whether the routing-agent component is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -231,7 +222,7 @@ extension RoutingAgent {
 
 /// An object specifying the control plane firewall for the Kubernetes cluster. Control plane firewall is in early
 /// availability (invite only).
-public struct ControlPlaneFirewall: Codable {
+public struct ControlPlaneFirewall: Codable, Sendable {
     /// Indicates whether the control plane firewall is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -259,7 +250,7 @@ extension ControlPlaneFirewall {
 }
 
 /// An object specifying whether the NFS CSI plugin should be enabled for the Kubernetes cluster.
-public struct NfsCsiPlugin: Codable {
+public struct NfsCsiPlugin: Codable, Sendable {
     /// Indicates whether the NFS CSI plugin is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -281,7 +272,7 @@ extension NfsCsiPlugin {
 }
 
 /// An object specifying Single Sign-On (SSO) configuration for the Kubernetes cluster.
-public struct Sso: Codable {
+public struct Sso: Codable, Sendable {
     /// Indicates whether SSO authentication is enabled for the cluster.
     /// - Example: true
     public var enabled: Bool?
@@ -326,24 +317,13 @@ extension Sso {
     }
 }
 
-/// Typed representation of the `Credentials` API schema.
-public struct Credentials: Codable, SdkResource {
+public struct Credentials: Codable, Sendable, SdkResource {
     /// The URL used to access the cluster API server.
     /// - Example: "https://bd5f5959-5e1e-4205-a714-a914373942af.k8s.ondigitalocean.com"
     public var server: String?
     /// A base64 encoding of bytes representing the certificate authority data for accessing the cluster.
     /// - Example:
-    /// "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURKekNDQWcrZ0F3SUJBZ0lDQm5Vd0RRWUpLb1pJaHZjTkFRRUxCUUF3TXpFVk1CTUd
-    /// BMVVFQ2hNTVJHbG4KYVhSaGJFOWpaV0Z1TVJvd0dBWURWUVFERXhGck9ITmhZWE1nUTJ4MWMzUmxjaUJEUVRBZUZ3MHlNREE0TURNeApOVEk
-    /// xTWpoYUZ3MDBNREE0TURNeE5USTFNamhhTURNeEZUQVRCZ05WQkFvVERFUnBaMmwwWVd4UFkyVmhiakVhCk1CZ0dBMVVFQXhNUmF6aHpZV0Z
-    /// 6SUVOc2RYTjBaWElnUTBFd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUIKRHdBd2dnRUtBb0lCQVFDc21oa2JrSEpUcGhZQlN0R05VVE1
-    /// ORVZTd2N3bmRtajArelQvcUZaNGsrOVNxUnYrSgpBd0lCaGpBU0JnTlZIUk1CQWY4RUNEQUdBUUgvQWdFQU1CMEdBMVVkRGdRV0JCUlRzazh
-    /// hZ1hCUnFyZXdlTXJxClhwa3E1NXg5dVRBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQXB6V2F6bXNqYWxXTEx3ZjVpbWdDblNINDlKcGkKYWk
-    /// vbzFMdEJvVEpleGdqZzE1ZVppaG5BMUJMc0lWNE9BZGM3UEFsL040L0hlbENrTDVxandjamRnNVdaYnMzYwozcFVUQ0g5bVVwMFg1SVdhT1V
-    /// KV292Q1hGUlM1R2VKYXlkSDVPUXhqTURzR2N2UlNvZGQrVnQ2MXE3aWdFZ2I1CjBOZ1l5RnRnc2p0MHpJN3hURzZFNnlsOVYvUmFoS3lIQks
-    /// 2eExlM1RnUGU4SXhWa2RwT3QzR0FhSDRaK0pLR3gKYisyMVZia1NnRE1QQTlyR0VKNVZwVXlBV0FEVXZDRVFHV0hmNGpQN2ZGZlc3T050S0J
-    /// WY3h3YWFjcVBVdUhzWApwRG5DZVR3V1NuUVp6L05xNmQxWUtsMFdtbkwzTEowemJzRVFGbEQ4MkkwL09MY2dZSDVxMklOZHhBPT0KLS0tLS1
-    /// FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+    /// "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURKekNDQWcrZ0F3SUJBZ0lDQm5Vd0RRWUpLb1pJaHZjTkFRRUxCUUF3TXpFVk1CTUdBMVVFQ2hNTVJHbG4KYVhSaGJFOWpaV0Z1TVJvd0dBWURWUVFERXhGck9ITmhZWE1nUTJ4MWMzUmxjaUJEUVRBZUZ3MHlNREE0TURNeApOVEkxTWpoYUZ3MDBNREE0TURNeE5USTFNamhhTURNeEZUQVRCZ05WQkFvVERFUnBaMmwwWVd4UFkyVmhiakVhCk1CZ0dBMVVFQXhNUmF6aHpZV0Z6SUVOc2RYTjBaWElnUTBFd2dnRWlNQTBHQ1NxR1NJYjNEUUVCQVFVQUE0SUIKRHdBd2dnRUtBb0lCQVFDc21oa2JrSEpUcGhZQlN0R05VVE1ORVZTd2N3bmRtajArelQvcUZaNGsrOVNxUnYrSgpBd0lCaGpBU0JnTlZIUk1CQWY4RUNEQUdBUUgvQWdFQU1CMEdBMVVkRGdRV0JCUlRzazhhZ1hCUnFyZXdlTXJxClhwa3E1NXg5dVRBTkJna3Foa2lHOXcwQkFRc0ZBQU9DQVFFQXB6V2F6bXNqYWxXTEx3ZjVpbWdDblNINDlKcGkKYWkvbzFMdEJvVEpleGdqZzE1ZVppaG5BMUJMc0lWNE9BZGM3UEFsL040L0hlbENrTDVxandjamRnNVdaYnMzYwozcFVUQ0g5bVVwMFg1SVdhT1VKV292Q1hGUlM1R2VKYXlkSDVPUXhqTURzR2N2UlNvZGQrVnQ2MXE3aWdFZ2I1CjBOZ1l5RnRnc2p0MHpJN3hURzZFNnlsOVYvUmFoS3lIQks2eExlM1RnUGU4SXhWa2RwT3QzR0FhSDRaK0pLR3gKYisyMVZia1NnRE1QQTlyR0VKNVZwVXlBV0FEVXZDRVFHV0hmNGpQN2ZGZlc3T050S0JWY3h3YWFjcVBVdUhzWApwRG5DZVR3V1NuUVp6L05xNmQxWUtsMFdtbkwzTEowemJzRVFGbEQ4MkkwL09MY2dZSDVxMklOZHhBPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
     public var certificateAuthorityData: Data?
     /// A base64 encoding of bytes representing the x509 client certificate data for access the cluster. This is
     /// only returned for clusters without support for token-based authentication. Newly created Kubernetes clusters

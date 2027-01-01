@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ServerlessInferenceEmbeddings domain models
-
-public indirect enum EmbeddingsRequestInput {
+public indirect enum EmbeddingsRequestInput: Sendable {
     case stringValue(String)
     case stringList([String])
 }
@@ -43,7 +41,7 @@ extension EmbeddingsRequestInput: ExpressibleByArrayLiteral {
 }
 
 /// Request body for `POST /v1/embeddings` (OpenAI-compatible). Extra fields are rejected.
-public struct EmbeddingsRequest: Codable {
+public struct EmbeddingsRequest: Codable, Sendable {
     /// Model id to use for embeddings. Must match a model your account can access.
     /// - Example: "qwen3-embedding-0.6b"
     public var model: String
@@ -88,7 +86,7 @@ extension EmbeddingsRequest {
 }
 
 /// OpenAI-style embeddings response.
-public struct EmbeddingsResponse: Codable, SdkResource {
+public struct EmbeddingsResponse: Codable, Sendable, SdkResource {
     /// The object type, which is always the string `list`.
     /// - Example: "list"
     public var object: EmbeddingsResponseObject
@@ -127,7 +125,7 @@ extension EmbeddingsResponse {
 }
 
 /// Token usage for the embeddings request.
-public struct EmbeddingsUsage: Codable {
+public struct EmbeddingsUsage: Codable, Sendable {
     /// Number of input tokens used for the embedding.
     /// - Example: 6
     public var promptTokens: Int

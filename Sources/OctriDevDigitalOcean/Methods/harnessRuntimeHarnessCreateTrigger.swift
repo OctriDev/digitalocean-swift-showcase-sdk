@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension HarnessRuntimeMethods {
-    public struct HarnessCreateTriggerOptions: Codable {
+    public struct HarnessCreateTriggerOptions: Codable, Sendable {
         public var kind: TriggerKind
         public var name: String
         public var sessionMode: TriggerSessionMode

@@ -7,21 +7,21 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class FunctionsNamespace {
+public final class FunctionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
-/// `/v2/functions/namespaces`.
+    /// Returns a list of namespaces associated with the current user. To get all namespaces, send a GET request to
+    /// `/v2/functions/namespaces`.
     public func listNamespaces(requestOptions: RequestOptions? = nil) async throws -> ListNamespaces {
         return try await FunctionsMethods.functionsListNamespaces(config: config, requestOptions: requestOptions)
     }
 
-/// Creates a new serverless functions namespace in the desired region and associates it with the provided label. A
-/// namespace is a collection of functions and their associated packages, triggers, and project specifications. To
-/// create a namespace, send a POST request to `/v2/functions/namespaces` with the `region` and `label` properties.
+    /// Creates a new serverless functions namespace in the desired region and associates it with the provided label. A
+    /// namespace is a collection of functions and their associated packages, triggers, and project specifications. To
+    /// create a namespace, send a POST request to `/v2/functions/namespaces` with the `region` and `label` properties.
     public func createNamespace(
         region: String,
         label: String,
@@ -35,8 +35,8 @@ public class FunctionsNamespace {
         )
     }
 
-/// Gets the namespace details for the given namespace UUID. To get namespace details, send a GET request to
-/// `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
+    /// Gets the namespace details for the given namespace UUID. To get namespace details, send a GET request to
+    /// `/v2/functions/namespaces/$NAMESPACE_ID` with no parameters.
     public func getNamespace(
         namespaceId: String,
         requestOptions: RequestOptions? = nil
@@ -48,11 +48,11 @@ public class FunctionsNamespace {
         )
     }
 
-/// Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this includes
-/// packages, functions and triggers. Deleting a namespace is a destructive operation and assets in the namespace are
-/// not recoverable after deletion. Some metadata is retained, such as activations, or soft deleted for reporting
-/// purposes. To delete namespace, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID`. A successful
-/// deletion returns a 204 response.
+    /// Deletes the given namespace. When a namespace is deleted all assets, in the namespace are deleted, this includes
+    /// packages, functions and triggers. Deleting a namespace is a destructive operation and assets in the namespace
+    /// are not recoverable after deletion. Some metadata is retained, such as activations, or soft deleted for
+    /// reporting purposes. To delete namespace, send a DELETE request to `/v2/functions/namespaces/$NAMESPACE_ID`. A
+    /// successful deletion returns a 204 response.
     @discardableResult
     public func deleteNamespace(
         namespaceId: String,
@@ -65,8 +65,8 @@ public class FunctionsNamespace {
         )
     }
 
-/// Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET request
-/// to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
+    /// Returns a list of triggers associated with the current user and namespace. To get all triggers, send a GET
+    /// request to `/v2/functions/namespaces/$NAMESPACE_ID/triggers`.
     public func listTriggers(namespaceId: String, requestOptions: RequestOptions? = nil) async throws -> ListTriggers {
         return try await FunctionsMethods.functionsListTriggers(
             config: config,
@@ -75,9 +75,9 @@ public class FunctionsNamespace {
         )
     }
 
-/// Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
-/// `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and
-/// `scheduled_details` properties.
+    /// Creates a new trigger for a given function in a namespace. To create a trigger, send a POST request to
+    /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers` with the `name`, `function`, `type`, `is_enabled` and
+    /// `scheduled_details` properties.
     public func createTrigger(
         namespaceId: String,
         name: String,
@@ -99,8 +99,8 @@ public class FunctionsNamespace {
         )
     }
 
-/// Gets the trigger details. To get the trigger details, send a GET request to
-/// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`.
+    /// Gets the trigger details. To get the trigger details, send a GET request to
+    /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`.
     public func getTrigger(
         namespaceId: String,
         triggerName: String,
@@ -114,9 +114,9 @@ public class FunctionsNamespace {
         )
     }
 
-/// Updates the details of the given trigger. To update a trigger, send a PUT request to
-/// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or
-/// `scheduled_details` properties.
+    /// Updates the details of the given trigger. To update a trigger, send a PUT request to
+    /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME` with new values for the `is_enabled ` or
+    /// `scheduled_details` properties.
     public func updateTrigger(
         namespaceId: String,
         triggerName: String,
@@ -136,8 +136,8 @@ public class FunctionsNamespace {
 }
 
 extension FunctionsNamespace {
-/// Deletes the given trigger. To delete trigger, send a DELETE request to
-/// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion returns a 204 response.
+    /// Deletes the given trigger. To delete trigger, send a DELETE request to
+    /// `/v2/functions/namespaces/$NAMESPACE_ID/triggers/$TRIGGER_NAME`. A successful deletion returns a 204 response.
     @discardableResult
     public func deleteTrigger(
         namespaceId: String,
@@ -152,8 +152,8 @@ extension FunctionsNamespace {
         )
     }
 
-/// Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
-/// `/v2/functions/namespaces/{namespace_id}/keys`.
+    /// Lists all access keys for a serverless functions namespace. To list access keys, send a GET request to
+    /// `/v2/functions/namespaces/{namespace_id}/keys`.
     public func accessKeyList(
         namespaceId: String,
         requestOptions: RequestOptions? = nil
@@ -165,9 +165,9 @@ extension FunctionsNamespace {
         )
     }
 
-/// Creates a new access key for a serverless functions namespace. The access key can be used to authenticate requests
-/// to the namespace's functions. The secret key is only returned once upon creation. To create an access key, send a
-/// POST request to `/v2/functions/namespaces/{namespace_id}/keys`.
+    /// Creates a new access key for a serverless functions namespace. The access key can be used to authenticate
+    /// requests to the namespace's functions. The secret key is only returned once upon creation. To create an access
+    /// key, send a POST request to `/v2/functions/namespaces/{namespace_id}/keys`.
     public func accessKeyCreate(
         namespaceId: String,
         name: String,
@@ -183,8 +183,8 @@ extension FunctionsNamespace {
         )
     }
 
-/// Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT request
-/// to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+    /// Updates the name of an access key for a serverless functions namespace. To update an access key, send a PUT
+    /// request to `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
     public func accessKeyUpdate(
         namespaceId: String,
         keyId: String,
@@ -200,8 +200,8 @@ extension FunctionsNamespace {
         )
     }
 
-/// Deletes an access key for a serverless functions namespace. To delete an access key, send a DELETE request to
-/// `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
+    /// Deletes an access key for a serverless functions namespace. To delete an access key, send a DELETE request to
+    /// `/v2/functions/namespaces/{namespace_id}/keys/{key_id}`.
     public func accessKeyDelete(
         namespaceId: String,
         keyId: String,

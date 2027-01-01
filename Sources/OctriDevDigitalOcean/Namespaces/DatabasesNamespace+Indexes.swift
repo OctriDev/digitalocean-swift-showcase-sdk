@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of a OpenSearch cluster's indexes, send a GET request to `/v2/databases/$DATABASE_ID/indexes`. The
-/// result will be a JSON object with a `indexes` key.
+    /// To list all of a OpenSearch cluster's indexes, send a GET request to `/v2/databases/$DATABASE_ID/indexes`. The
+    /// result will be a JSON object with a `indexes` key.
     public func listOpeasearchIndexes(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -21,9 +21,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// To delete a single index within OpenSearch cluster, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`. A status of 204 will be given. This indicates that the request was
-/// processed successfully, but that no response body is needed.
+    /// To delete a single index within OpenSearch cluster, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/indexes/$INDEX_NAME`. A status of 204 will be given. This indicates that the request
+    /// was processed successfully, but that no response body is needed.
     @discardableResult
     public func deleteOpensearchIndex(
         databaseClusterUuid: String,

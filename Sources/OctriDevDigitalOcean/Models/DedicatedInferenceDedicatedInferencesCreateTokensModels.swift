@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `TokenCreated` API schema.
-public struct TokenCreated: Codable, SdkResource {
+public struct TokenCreated: Codable, Sendable, SdkResource {
     /// Access token for authenticating to Dedicated Inference endpoints.
     public var token: DedicatedInferenceAccessToken?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension TokenCreated {
     }
 }
 
-/// Typed representation of the `DedicatedInferenceTokenCreateRequest` API schema.
-public struct DedicatedInferenceTokenCreateRequest: Codable {
+public struct DedicatedInferenceTokenCreateRequest: Codable, Sendable {
     /// Name for the new token.
     /// - Example: "new-inference-token"
     public var name: String

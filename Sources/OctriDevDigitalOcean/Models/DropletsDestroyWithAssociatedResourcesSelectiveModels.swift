@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Droplets domain models
-
 /// An object containing information about a resource to be scheduled for deletion.
-public struct SelectiveDestroyAssociatedResource: Codable {
+public struct SelectiveDestroyAssociatedResource: Codable, Sendable {
     /// An array of unique identifiers for the floating IPs to be scheduled for deletion.
     /// - Example: ["6186916"]
     public var floatingIps: [String]?

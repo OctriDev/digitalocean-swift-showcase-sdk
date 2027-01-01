@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DropletActions domain models
-
-/// Typed representation of the `DropletActionChangeBackupPolicy` API schema.
-public struct DropletActionChangeBackupPolicy: Codable {
+public struct DropletActionChangeBackupPolicy: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -34,8 +31,7 @@ extension DropletActionChangeBackupPolicy {
     }
 }
 
-/// Typed representation of the `DropletActionRename` API schema.
-public struct DropletActionRename: Codable {
+public struct DropletActionRename: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -64,8 +60,7 @@ extension DropletActionRename {
     }
 }
 
-/// Typed representation of the `DropletActionChangeKernel` API schema.
-public struct DropletActionChangeKernel: Codable {
+public struct DropletActionChangeKernel: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -94,8 +89,7 @@ extension DropletActionChangeKernel {
     }
 }
 
-/// Typed representation of the `DropletActionRebuild` API schema.
-public struct DropletActionRebuild: Codable {
+public struct DropletActionRebuild: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -125,9 +119,7 @@ extension DropletActionRebuild {
     }
 }
 
-/// Typed representation of the `DropletActionsResponse` API schema.
-public struct DropletActionsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `actions` wire field.
+public struct DropletActionsResponse: Codable, Sendable, SdkResource {
     public var actions: [Action]?
     public var sdkResource = SdkResourceContext()
 
@@ -147,8 +139,7 @@ extension DropletActionsResponse {
     }
 }
 
-/// Typed representation of the `DropletActionRestore` API schema.
-public struct DropletActionRestore: Codable {
+public struct DropletActionRestore: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -177,9 +168,7 @@ extension DropletActionRestore {
     }
 }
 
-/// Typed representation of the `DropletActionResponse` API schema.
-public struct DropletActionResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `action` wire field.
+public struct DropletActionResponse: Codable, Sendable, SdkResource {
     public var action: Action?
     public var sdkResource = SdkResourceContext()
 
@@ -199,7 +188,7 @@ extension DropletActionResponse {
     }
 }
 
-public indirect enum DropletActionRebuildImage {
+public indirect enum DropletActionRebuildImage: Sendable {
     case stringValue(String)
     case intValue(Int)
 }
@@ -246,7 +235,7 @@ extension DropletActionRebuildImage: ExpressibleByStringLiteral {
 }
 
 /// Specifies the action that will be taken on the Droplet.
-public struct DropletAction: Codable {
+public struct DropletAction: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -269,8 +258,7 @@ extension DropletAction {
     }
 }
 
-/// Typed representation of the `DropletActionResize` API schema.
-public struct DropletActionResize: Codable {
+public struct DropletActionResize: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -306,12 +294,9 @@ extension DropletActionResize {
     }
 }
 
-/// Typed representation of the `AllDropletActions` API schema.
-public struct AllDropletActions: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllDropletActions: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var actions: [Action]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -337,8 +322,7 @@ extension AllDropletActions {
     }
 }
 
-/// Typed representation of the `DropletActionEnableBackupsRequest` API schema.
-public struct DropletActionEnableBackupsRequest: Codable {
+public struct DropletActionEnableBackupsRequest: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -366,8 +350,7 @@ extension DropletActionEnableBackupsRequest {
     }
 }
 
-/// Typed representation of the `DropletActionSnapshot` API schema.
-public struct DropletActionSnapshot: Codable {
+public struct DropletActionSnapshot: Codable, Sendable {
     /// The type of action to initiate for the Droplet.
     /// - Example: "reboot"
     public var type: DropletActionType
@@ -397,7 +380,7 @@ extension DropletActionSnapshot {
 }
 
 /// The type of action to initiate for the Droplet.
-public enum DropletActionType: String, CaseIterable, Codable {
+public enum DropletActionType: String, CaseIterable, Codable, Sendable {
     case enableBackups = "enable_backups"
     case disableBackups = "disable_backups"
     case reboot

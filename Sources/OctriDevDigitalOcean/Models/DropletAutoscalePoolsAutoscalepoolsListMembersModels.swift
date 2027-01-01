@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DropletAutoscalePools domain models
-
-/// Typed representation of the `Member` API schema.
-public struct Member: Codable {
+public struct Member: Codable, Sendable {
     /// The unique identifier of the Droplet.
     /// - Example: 459903570
     public var dropletId: Int
@@ -22,7 +19,6 @@ public struct Member: Codable {
     /// The power status of the Droplet.
     /// - Example: "active"
     public var status: MemberStatus
-    /// Required object value serialized in the `current_utilization` wire field.
     public var currentUtilization: MemberCurrentUtilization
     /// A human-readable description of why the Droplet is unhealthy. Only present when `health_status` is
     /// `unhealthy`.
@@ -75,12 +71,9 @@ extension Member {
     }
 }
 
-/// Typed representation of the `AllMembers` API schema.
-public struct AllMembers: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllMembers: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var droplets: [Member]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -106,8 +99,7 @@ extension AllMembers {
     }
 }
 
-/// Typed representation of the `MemberCurrentUtilization` API schema.
-public struct MemberCurrentUtilization: Codable {
+public struct MemberCurrentUtilization: Codable, Sendable {
     /// The memory utilization average of the individual Droplet.
     /// - Example: 0.3588531587713522
     public var memory: Double?

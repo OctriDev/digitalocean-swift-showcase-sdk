@@ -3,11 +3,7 @@
 
 import Foundation
 
-// KubernetesNode domain models
-
-/// Typed representation of the `NodePoolCreate` API schema.
-public struct NodePoolCreate: Codable, SdkResource {
-    /// Optional object value serialized in the `node_pool` wire field.
+public struct NodePoolCreate: Codable, Sendable, SdkResource {
     public var nodePool: KubernetesNodePool?
     public var sdkResource = SdkResourceContext()
 
@@ -27,9 +23,7 @@ extension NodePoolCreate {
     }
 }
 
-/// Typed representation of the `NodePoolUpdate` API schema.
-public struct NodePoolUpdate: Codable, SdkResource {
-    /// Optional object value serialized in the `node_pool` wire field.
+public struct NodePoolUpdate: Codable, Sendable, SdkResource {
     public var nodePool: KubernetesNodePool?
     public var sdkResource = SdkResourceContext()
 
@@ -51,7 +45,7 @@ extension NodePoolUpdate {
 
 /// An object containing a `state` attribute whose value is set to a string indicating the current status of the
 /// node.
-public struct NodeStatus: Codable {
+public struct NodeStatus: Codable, Sendable {
     /// A string indicating the current status of the node.
     /// - Example: "provisioning"
     public var state: NodeStatusState?
@@ -72,8 +66,7 @@ extension NodeStatus {
     }
 }
 
-/// Typed representation of the `Node` API schema.
-public struct Node: Codable {
+public struct Node: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the node.
     /// - Example: "e78247f8-b1bb-4f7a-8db9-2a5f8d4b8f8f"
     public var id: String?

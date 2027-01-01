@@ -3,12 +3,10 @@
 
 import Foundation
 
-// InsightsNotification domain models
-
 /// Create or update body for a notification channel. Provide a `name` and exactly one of `email`, `slack`, or
 /// `webhook`. Secret fields are write-only: send the full value to set or rotate; omit the field on update to keep
 /// the existing secret.
-public struct NotificationChannelRequestRequest: Codable {
+public struct NotificationChannelRequestRequest: Codable, Sendable {
     /// A human-readable name for the notification channel.
     /// - Example: "Platform alerts"
     public var name: String
@@ -55,7 +53,7 @@ extension NotificationChannelRequestRequest {
 }
 
 /// Output-only usage summary derived from alert rules that reference this notification channel.
-public struct NotificationChannelUsage: Codable {
+public struct NotificationChannelUsage: Codable, Sendable {
     /// Number of alert rules that reference this channel.
     /// - Example: 2
     public var ruleCount: Int?
@@ -78,7 +76,7 @@ extension NotificationChannelUsage {
 
 /// Binding from an alert rule to a notification channel. When `notify_on` is omitted or empty, the channel is
 /// notified for all severities.
-public struct NotificationChannelBinding: Codable {
+public struct NotificationChannelBinding: Codable, Sendable {
     /// ID of an existing notification channel owned by the account.
     /// - Example: "550e8400-e29b-41d4-a716-446655440000"
     public var notificationChannelId: String
@@ -108,8 +106,7 @@ extension NotificationChannelBinding {
     }
 }
 
-/// Typed representation of the `NotificationChannelResponse` API schema.
-public struct NotificationChannelResponse: Codable, SdkResource {
+public struct NotificationChannelResponse: Codable, Sendable, SdkResource {
     /// A reusable Insights notification channel.
     public var notificationChannel: NotificationChannel
     public var sdkResource = SdkResourceContext()
@@ -131,7 +128,7 @@ extension NotificationChannelResponse {
 }
 
 /// A reusable Insights notification channel.
-public struct NotificationChannel: Codable {
+public struct NotificationChannel: Codable, Sendable {
     /// A unique identifier for the notification channel.
     /// - Example: "550e8400-e29b-41d4-a716-446655440000"
     public var id: String
@@ -216,7 +213,6 @@ extension NotificationChannel {
     }
 }
 
-/// Required enumerated value serialized in the `notify_on[]` wire field.
 public struct NotificationChannelBindingNotifyOnItem: SdkOpenEnum {
     public let rawValue: String
 

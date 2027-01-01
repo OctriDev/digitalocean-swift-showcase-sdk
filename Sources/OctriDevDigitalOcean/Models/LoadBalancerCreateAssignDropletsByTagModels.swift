@@ -3,9 +3,7 @@
 
 import Foundation
 
-// LoadBalancer domain models
-
-public struct LoadBalancerCreateAssignDropletsByTag: Codable {
+public struct LoadBalancerCreateAssignDropletsByTag: Codable, Sendable {
     /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
     /// - Example: "prod:web"
     public var tag: String

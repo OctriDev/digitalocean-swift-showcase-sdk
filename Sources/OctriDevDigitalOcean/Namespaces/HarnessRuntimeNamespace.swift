@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class HarnessRuntimeNamespace {
+public final class HarnessRuntimeNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config

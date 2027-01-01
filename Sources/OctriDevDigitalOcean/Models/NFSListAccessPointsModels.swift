@@ -3,10 +3,8 @@
 
 import Foundation
 
-// NFS domain models
-
 /// Response containing a list of access points.
-public struct AccessPointListResponse: Codable, SdkResource {
+public struct AccessPointListResponse: Codable, Sendable, SdkResource {
     /// Array of access point objects.
     public var accessPoints: [AccessPointResponse]
     public var sdkResource = SdkResourceContext()

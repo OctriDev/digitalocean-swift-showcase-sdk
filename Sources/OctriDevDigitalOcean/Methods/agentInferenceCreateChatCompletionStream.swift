@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentInferenceMethods {
-    public struct AgentInferenceCreateChatCompletionStreamOptions {
+    public struct AgentInferenceCreateChatCompletionStreamOptions: Sendable {
         public var agent: Bool
         public var messages: [ChatMessage]
         public var model: String
@@ -151,8 +151,7 @@ extension AgentInferenceMethods {
         options: AgentInferenceCreateChatCompletionStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<ChatCompletionChunk, Swift.Error> {
-        let requestBody = AgentInferenceCreateChatCompletionStreamStreamRequestBody(options: options)
-
+        let requestBody = AgentInferenceCreateChatCompletionStreamRequestBody(options: options)
 
         let upstream = try await sdkStream(
             "POST",
@@ -170,11 +169,11 @@ extension AgentInferenceMethods {
             errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self]
         )
         return sdkDecodedStream(upstream) { event in
-            try sdkDecodeEvent(ChatCompletionChunk.self, event)
+            try sdkDecodeEvent(ChatCompletionChunk.self, event, errorFrames: true)
         }
     }
 
-    private struct AgentInferenceCreateChatCompletionStreamStreamRequestBody: SdkClearableBody {
+    private struct AgentInferenceCreateChatCompletionStreamRequestBody: SdkClearableBody {
         static let clearableFields: Set<String> = [
             "max_tokens",
             "max_completion_tokens",

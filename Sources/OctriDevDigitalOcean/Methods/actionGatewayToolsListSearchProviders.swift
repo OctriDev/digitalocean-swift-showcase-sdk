@@ -85,7 +85,7 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ToolsListSearchProvidersPage {
+    public struct ToolsListSearchProvidersPage: Sendable {
         public let data: SearchProvidersResponse
         public let items: [ProviderSummary]
         public let hasMore: Bool

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayToolbelt domain models
-
 /// Returns a toolbelt after a change.
-public struct ToolbeltUpdateResponse: Codable, SdkResource {
+public struct ToolbeltUpdateResponse: Codable, Sendable, SdkResource {
     /// After adding or removing tools: the new version, or the current version when membership did not change.
     /// After a delete: the latest version, with status deprecated.
     public var toolbelt: Toolbelt?
@@ -31,7 +29,7 @@ extension ToolbeltUpdateResponse {
 /// One provider represented in a toolbelt's membership. Its provider fields (ID, name, description, `created_at`)
 /// match the toolkit entries of `GET /v2/action-gateway/tools/toolkits`, so a client can render the same provider
 /// card without a second request.
-public struct ToolbeltProviderSummary: Codable {
+public struct ToolbeltProviderSummary: Codable, Sendable {
     /// The provider ID. Members recorded without a provider are grouped under `_legacy`, which is also accepted in
     /// the provider path.
     /// - Example: "exa"
@@ -106,7 +104,7 @@ extension ToolbeltProviderSummary {
 
 /// Catalog metadata for one toolbelt member, so a client can render a toolbelt without also fetching the tool
 /// catalog. Input and output schemas are omitted; the tool catalog (`GET /v2/action-gateway/tools`) carries them.
-public struct ToolbeltToolDetail: Codable {
+public struct ToolbeltToolDetail: Codable, Sendable {
     /// The provider-qualified, stable tool identifier (`<provider>_<name>`). Treat it as opaque and pass it back
     /// verbatim.
     /// - Example: "exa_web_search"
@@ -174,7 +172,7 @@ extension ToolbeltToolDetail {
 }
 
 /// Describes a toolbelt by its latest version, without the member list.
-public struct ToolbeltSummary: Codable {
+public struct ToolbeltSummary: Codable, Sendable {
     /// Toolbelt name.
     /// - Example: "search-toolbelt"
     public var name: String?
@@ -261,7 +259,7 @@ extension ToolbeltSummary {
 }
 
 /// One version of a toolbelt.
-public struct Toolbelt: Codable {
+public struct Toolbelt: Codable, Sendable {
     /// Toolbelt name, unique among your team's active toolbelts.
     /// - Example: "search-toolbelt"
     public var name: String?
@@ -391,7 +389,7 @@ extension Toolbelt {
 }
 
 /// Returns the created toolbelt.
-public struct ToolbeltResponse: Codable, SdkResource {
+public struct ToolbeltResponse: Codable, Sendable, SdkResource {
     /// The first version of the new toolbelt.
     public var toolbelt: Toolbelt?
     public var sdkResource = SdkResourceContext()
@@ -413,7 +411,7 @@ extension ToolbeltResponse {
 }
 
 /// Lists the tools to add to or remove from a toolbelt.
-public struct ToolbeltTools: Codable {
+public struct ToolbeltTools: Codable, Sendable {
     /// Tool slugs (`<provider>_<name>`) to add or remove, each optionally pinned as `<tool_slug>@<version>`. At
     /// least one is required. When adding, a pin must equal the tool's current released version.
     /// - Example: ["exa_web_search"]
@@ -438,7 +436,7 @@ extension ToolbeltTools {
 }
 
 /// Describes a new toolbelt.
-public struct ToolbeltCreate: Codable {
+public struct ToolbeltCreate: Codable, Sendable {
     /// Toolbelt name, unique among your team's active toolbelts. Must match `^`[a-z]``[a-z0-9_-]`{0,63}$`; `search`
     /// is reserved.
     /// - Example: "search-toolbelt"

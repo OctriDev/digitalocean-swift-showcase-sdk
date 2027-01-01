@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedGarbage domain models
-
-/// Typed representation of the `GarbageCollection` API schema.
-public struct GarbageCollection: Codable {
+public struct GarbageCollection: Codable, Sendable {
     /// A string specifying the UUID of the garbage collection.
     /// - Example: "eff0feee-49c7-4e8f-ba5c-a320c109c8a8"
     public var uuid: String?
@@ -83,9 +80,7 @@ extension GarbageCollection {
     }
 }
 
-/// Typed representation of the `GarbageCollections` API schema.
-public struct GarbageCollections: Codable, SdkResource {
-    /// Optional array value serialized in the `garbage_collections` wire field.
+public struct GarbageCollections: Codable, Sendable, SdkResource {
     public var garbageCollections: [GarbageCollection]?
     public var sdkResource = SdkResourceContext()
 
@@ -105,9 +100,7 @@ extension GarbageCollections {
     }
 }
 
-/// Typed representation of the `GarbageCollectionResponse` API schema.
-public struct GarbageCollectionResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `garbage_collection` wire field.
+public struct GarbageCollectionResponse: Codable, Sendable, SdkResource {
     public var garbageCollection: GarbageCollection?
     public var sdkResource = SdkResourceContext()
 

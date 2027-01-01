@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class RegionsNamespace {
+public final class RegionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
-/// object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
-/// contain the standard region attributes.
+    /// To list all of the regions that are available, send a GET request to `/v2/regions`. The response will be a JSON
+    /// object with a key called `regions`. The value of this will be an array of `region` objects, each of which will
+    /// contain the standard region attributes.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ServerlessInferenceMethods {
-    public struct InferenceCreateImageOptions: Codable {
+    public struct InferenceCreateImageOptions: Codable, Sendable {
         public var prompt: String
         public var model: String
         public var n: Int

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Databases domain models
-
 /// PGBouncer connection pooling settings
-public struct PgbouncerAdvancedConfig: Codable {
+public struct PgbouncerAdvancedConfig: Codable, Sendable {
     /// Run server_reset_query (DISCARD ALL) in all pooling modes.
     public var serverResetQueryAlways: Bool?
     /// List of parameters to ignore when given in startup packet.
@@ -164,7 +162,7 @@ extension PgbouncerAdvancedConfig {
 }
 
 /// Configuration for Datadog integration **applicable only to MongoDB clusters**.
-public struct DatadogLogsink: Codable {
+public struct DatadogLogsink: Codable, Sendable {
     /// Datadog connection URL
     /// - Example: "http-intake.logs.datadoghq.com"
     public var site: String
@@ -191,8 +189,7 @@ extension DatadogLogsink {
     }
 }
 
-/// Typed representation of the `ValkeyAdvancedConfig` API schema.
-public struct ValkeyAdvancedConfig: Codable {
+public struct ValkeyAdvancedConfig: Codable, Sendable {
     /// A string specifying the desired eviction policy for a Caching or Valkey cluster. - `noeviction`: Don't evict
     /// any data, returns error when memory limit is reached. - `allkeys_lru:` Evict any key, least recently used
     /// (LRU) first. - `allkeys_random`: Evict keys in a random order. - `volatile_lru`: Evict keys with expiration
@@ -406,8 +403,7 @@ extension ValkeyAdvancedConfig {
     }
 }
 
-/// Typed representation of the `OnlineMigration` API schema.
-public struct OnlineMigration: Codable, SdkResource {
+public struct OnlineMigration: Codable, Sendable, SdkResource {
     /// The ID of the most recent migration.
     /// - Example: "77b28fc8-19ff-11eb-8c9c-c68e24557488"
     public var id: String?
@@ -444,7 +440,7 @@ extension OnlineMigration {
 /// System-wide settings for the pgaudit extension. When `feature_enabled` is true, the pgaudit extension is
 /// automatically installed. When false, the extension is uninstalled but auditing configurations (such as `log`)
 /// are preserved.
-public struct PostgresAdvancedConfigPgaudit: Codable {
+public struct PostgresAdvancedConfigPgaudit: Codable, Sendable {
     /// Enable pgaudit extension. When enabled, pgaudit extension will be automatically installed. Otherwise,
     /// extension will be uninstalled but auditing configurations will be preserved.
     public var featureEnabled: Bool?
@@ -476,7 +472,7 @@ extension PostgresAdvancedConfigPgaudit {
 }
 
 /// TimescaleDB extension configuration values
-public struct TimescaledbAdvancedConfig: Codable {
+public struct TimescaledbAdvancedConfig: Codable, Sendable {
     /// The number of background workers for timescaledb operations. Set to the sum of your number of databases and
     /// the total number of concurrent background workers you want running at any given point in time.
     /// - Example: 8
@@ -520,8 +516,7 @@ extension TimescaledbAdvancedConfig {
     }
 }
 
-/// Typed representation of the `RsyslogLogsink` API schema.
-public struct RsyslogLogsink: Codable {
+public struct RsyslogLogsink: Codable, Sendable {
     /// DNS name or IPv4 address of the rsyslog server
     /// - Example: "192.168.0.1"
     public var server: String

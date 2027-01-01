@@ -3,17 +3,13 @@
 
 import Foundation
 
-// LogsinkBase domain models
-
-/// Typed representation of the `LogsinkBaseVerbose` API schema.
-public struct LogsinkBaseVerbose: Codable {
+public struct LogsinkBaseVerbose: Codable, Sendable {
     /// A unique identifier for Logsink
     /// - Example: "dfcc9f57d86bf58e321c2c6c31c7a971be244ac7"
     public var sinkId: String?
     /// The name of the Logsink
     /// - Example: "prod-logsink"
     public var sinkName: String?
-    /// Optional enumerated value serialized in the `sink_type` wire field.
     /// - Example: "rsyslog"
     public var sinkType: LogsinkBaseVerboseSinkType?
 
@@ -39,8 +35,7 @@ extension LogsinkBaseVerbose {
     }
 }
 
-/// Typed representation of the `LogsinkBase` API schema.
-public struct LogsinkBase: Codable {
+public struct LogsinkBase: Codable, Sendable {
     /// The name of the Logsink
     /// - Example: "prod-logsink"
     public var sinkName: String?
@@ -85,7 +80,6 @@ public struct LogsinkBaseSinkType: SdkOpenEnum {
     public static let datadog: Self = "datadog"
 }
 
-/// Optional enumerated value serialized in the `sink_type` wire field.
 public struct LogsinkBaseVerboseSinkType: SdkOpenEnum {
     public let rawValue: String
 

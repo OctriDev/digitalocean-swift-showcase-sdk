@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetEvaluationTestCaseOutput` API schema.
-public struct ApiGetEvaluationTestCaseOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `evaluation_test_case` wire field.
+public struct ApiGetEvaluationTestCaseOutput: Codable, Sendable, SdkResource {
     public var evaluationTestCase: ApiEvaluationTestCase?
     public var sdkResource = SdkResourceContext()
 

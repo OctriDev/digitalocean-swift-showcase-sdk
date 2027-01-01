@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ActionGatewayNamespace {
-/// Creates a session owned by your team, with a new session URN, and returns the MCP URL an agent connects to. tools
-/// selects the tools and toolbelts the session exposes, and policy decides which calls run, need approval, or are
-/// refused.
+    /// Creates a session owned by your team, with a new session URN, and returns the MCP URL an agent connects to.
+    /// tools selects the tools and toolbelts the session exposes, and policy decides which calls run, need approval, or
+    /// are refused.
     public func sessionsCreate(
         name: String,
         actorId: String? = nil,
@@ -34,8 +34,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the sessions you can see, newest first. Offset-paged with page and `per_page`; `end_user_id` filters to one
-/// actor.
+    /// Returns the sessions you can see, newest first. Offset-paged with page and `per_page`; `end_user_id` filters to
+    /// one actor.
     public func sessionsList(
         endUserId: String? = nil,
         page: Int? = nil,
@@ -51,9 +51,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
-/// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total is
-/// reported.
+    /// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
+    /// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total
+    /// is reported.
     public func sessionsListSearch(
         query: String? = nil,
         endUserId: String? = nil,
@@ -71,9 +71,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
-/// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total is
-/// reported.
+    /// Returns the sessions you can see whose name, `actor_id`, `session_urn`, or `agentName` contains query,
+    /// case-insensitively, ranked across the whole result set. Cursor-paged with `page_size` and `page_token`; no total
+    /// is reported.
     public func sessionsListSearchPaginated(
         query: String? = nil,
         endUserId: String? = nil,
@@ -91,8 +91,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Deletes the session and its policy. Succeeds without deleting anything when the session does not exist or you cannot
-/// delete it, so repeating a delete also succeeds. A malformed `session_urn` is rejected with 400.
+    /// Deletes the session and its policy. Succeeds without deleting anything when the session does not exist or you
+    /// cannot delete it, so repeating a delete also succeeds. A malformed `session_urn` is rejected with 400.
     public func sessionsDelete(
         sessionUrn: String,
         requestOptions: RequestOptions? = nil

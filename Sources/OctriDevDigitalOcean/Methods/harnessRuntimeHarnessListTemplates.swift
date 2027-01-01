@@ -57,7 +57,7 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListTemplatesPage {
+    public struct HarnessListTemplatesPage: Sendable {
         public let data: ListTemplatesResponse
         public let items: [SandboxTemplate]
         public let hasMore: Bool

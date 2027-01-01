@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `TriggerResponse` API schema.
-public struct TriggerResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `trigger` wire field.
+public struct TriggerResponse: Codable, Sendable, SdkResource {
     public var trigger: TriggerInfo?
     public var sdkResource = SdkResourceContext()
 
@@ -27,9 +23,7 @@ extension TriggerResponse {
     }
 }
 
-/// Typed representation of the `NamespaceCreated` API schema.
-public struct NamespaceCreated: Codable, SdkResource {
-    /// Optional object value serialized in the `namespace` wire field.
+public struct NamespaceCreated: Codable, Sendable, SdkResource {
     public var namespace: NamespaceInfo?
     public var sdkResource = SdkResourceContext()
 
@@ -49,8 +43,7 @@ extension NamespaceCreated {
     }
 }
 
-/// Typed representation of the `AccessKey` API schema.
-public struct AccessKey: Codable {
+public struct AccessKey: Codable, Sendable {
     /// The access key's unique identifier with prefix 'dof_v1_'.
     /// - Example: "dof_v1_d79e8aeb42e5476893c7d4c59a166264"
     public var id: String?
@@ -119,8 +112,7 @@ extension AccessKey {
     }
 }
 
-/// Typed representation of the `NamespaceInfo` API schema.
-public struct NamespaceInfo: Codable {
+public struct NamespaceInfo: Codable, Sendable {
     /// The namespace's API hostname. Each function in a namespace is provided an endpoint at the namespace's
     /// hostname.
     /// - Example: "https://api_host.io"
@@ -195,8 +187,7 @@ extension NamespaceInfo {
 }
 
 /// Optional data to be sent to function while triggering the function.
-public struct ScheduledDetailsBody: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct ScheduledDetailsBody: Codable, Sendable {
     /// - Example: "Welcome to DO!"
     public var name: String?
 
@@ -216,8 +207,7 @@ extension ScheduledDetailsBody {
     }
 }
 
-/// Optional object value serialized in the `scheduled_runs` wire field.
-public struct TriggerInfoScheduledRuns: Codable {
+public struct TriggerInfoScheduledRuns: Codable, Sendable {
     /// Indicates last run time. null value indicates trigger not run yet.
     /// - Example: "2022-11-11T04:16:45Z"
     public var lastRunAt: String?
@@ -244,8 +234,7 @@ extension TriggerInfoScheduledRuns {
     }
 }
 
-/// Typed representation of the `TriggerInfo` API schema.
-public struct TriggerInfo: Codable {
+public struct TriggerInfo: Codable, Sendable {
     /// A unique string format of UUID with a prefix fn-.
     /// - Example: "fn-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
     public var namespace: String?
@@ -269,7 +258,6 @@ public struct TriggerInfo: Codable {
     public var updatedAt: String?
     /// Trigger details for SCHEDULED type, where body is optional.
     public var scheduledDetails: ScheduledDetails?
-    /// Optional object value serialized in the `scheduled_runs` wire field.
     public var scheduledRuns: TriggerInfoScheduledRuns?
 
     enum CodingKeys: String, CodingKey {
@@ -323,7 +311,7 @@ extension TriggerInfo {
 }
 
 /// Trigger details for SCHEDULED type, where body is optional.
-public struct ScheduledDetails: Codable {
+public struct ScheduledDetails: Codable, Sendable {
     /// valid cron expression string which is required for SCHEDULED type triggers.
     /// - Example: "* * * * *"
     public var cron: String
@@ -338,7 +326,7 @@ public struct ScheduledDetails: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case body
     }
 

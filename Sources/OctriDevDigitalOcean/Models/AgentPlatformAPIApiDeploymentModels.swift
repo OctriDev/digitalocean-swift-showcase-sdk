@@ -3,17 +3,14 @@
 
 import Foundation
 
-// AgentPlatformAPIApiDeployment domain models
-
 /// Description of deployment
-public struct ApiDeployment: Codable {
+public struct ApiDeployment: Codable, Sendable {
     /// Creation date / time
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
     /// Name
     /// - Example: "example name"
     public var name: String?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "STATUS_UNKNOWN"
     public var status: ApiDeploymentStatus?
     /// Last modified
@@ -87,7 +84,6 @@ extension ApiDeployment {
     }
 }
 
-/// Typed representation of the `ApiDeploymentStatus` API schema.
 public struct ApiDeploymentStatus: SdkOpenEnum {
     public let rawValue: String
 

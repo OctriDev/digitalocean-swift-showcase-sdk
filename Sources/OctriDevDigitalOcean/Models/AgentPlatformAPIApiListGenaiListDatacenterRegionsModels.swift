@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// Region Codes
-public struct ApiListRegionsOutput: Codable, SdkResource {
+public struct ApiListRegionsOutput: Codable, Sendable, SdkResource {
     /// Region code
     public var regions: [GenaiapiRegion]?
     public var sdkResource = SdkResourceContext()

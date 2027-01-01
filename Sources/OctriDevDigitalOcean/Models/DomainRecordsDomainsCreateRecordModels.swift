@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DomainRecords domain models
-
-/// Typed representation of the `DomainRecordSrv` API schema.
-public struct DomainRecordSrv: Codable {
+public struct DomainRecordSrv: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -52,7 +49,7 @@ public struct DomainRecordSrv: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case weight
     }
 
@@ -116,8 +113,7 @@ extension DomainRecordSrv {
     }
 }
 
-/// Typed representation of the `DomainRecordCname` API schema.
-public struct DomainRecordCname: Codable {
+public struct DomainRecordCname: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -163,7 +159,7 @@ public struct DomainRecordCname: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case priority
         case port
         case weight
@@ -231,9 +227,7 @@ extension DomainRecordCname {
     }
 }
 
-/// Typed representation of the `CreatedDomainRecord` API schema.
-public struct CreatedDomainRecord: Codable, SdkResource {
-    /// Optional object value serialized in the `domain_record` wire field.
+public struct CreatedDomainRecord: Codable, Sendable, SdkResource {
     public var domainRecord: DomainRecord?
     public var sdkResource = SdkResourceContext()
 
@@ -253,8 +247,7 @@ extension CreatedDomainRecord {
     }
 }
 
-/// Typed representation of the `DomainRecordMx` API schema.
-public struct DomainRecordMx: Codable {
+public struct DomainRecordMx: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -300,7 +293,7 @@ public struct DomainRecordMx: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case port
         case weight
         case flags
@@ -367,8 +360,7 @@ extension DomainRecordMx {
     }
 }
 
-/// Typed representation of the `DomainRecordCaa` API schema.
-public struct DomainRecordCaa: Codable {
+public struct DomainRecordCaa: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -414,7 +406,7 @@ public struct DomainRecordCaa: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case priority
         case port
         case weight
@@ -480,8 +472,7 @@ extension DomainRecordCaa {
     }
 }
 
-/// Typed representation of the `DomainRecordNs` API schema.
-public struct DomainRecordNs: Codable {
+public struct DomainRecordNs: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -527,7 +518,7 @@ public struct DomainRecordNs: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case priority
         case port
         case weight

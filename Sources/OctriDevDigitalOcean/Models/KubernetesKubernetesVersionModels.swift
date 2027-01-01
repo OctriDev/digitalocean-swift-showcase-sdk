@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesKubernetes domain models
-
-/// Typed representation of the `KubernetesVersion` API schema.
-public struct KubernetesVersion: Codable {
+public struct KubernetesVersion: Codable, Sendable {
     /// The slug identifier for an available version of Kubernetes for use when creating or updating a cluster. The
     /// string contains both the upstream version of Kubernetes as well as the DigitalOcean revision.
     /// - Example: "1.16.13-do.0"

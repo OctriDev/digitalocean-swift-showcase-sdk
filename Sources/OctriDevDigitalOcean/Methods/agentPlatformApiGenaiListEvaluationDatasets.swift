@@ -44,4 +44,65 @@ extension AgentPlatformApiMethods {
             ])
         return responseEnvelope.sdkResource()
     }
+
+    /// Creates an evaluation dataset for agent evaluation. Set `dataset_paradigm` to describe the dataset row format
+    /// and `dataset_type` to identify its type; both fields have defaults when omitted. Include `file_upload_dataset`
+    /// to associate an uploaded file with the dataset.
+    ///
+    /// To create an evaluation dataset, send a POST request to `/v2/gen-ai/evaluation_datasets`.
+    ///
+    /// - Parameters:
+    ///   - datasetParadigm: EvaluationDatasetParadigm is the row/content shape of a
+    ///     dataset, orthogonal to the surface in EvaluationDatasetType (e.g. a model
+    ///     dataset can be single- or multi-turn).
+    ///   - fileUploadDataset: File to upload as data source for knowledge base.
+    ///   - name: The name of the agent evaluation dataset.
+    public static func genaiCreateEvaluationDataset(
+        config: ClientConfig,
+        datasetParadigm: ApiEvaluationDatasetParadigm? = nil,
+        datasetType: ApiEvaluationDatasetType? = nil,
+        fileUploadDataset: ApiFileUploadDataSource? = nil,
+        name: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiCreateEvaluationDatasetOutput {
+        let requestBody = GenaiCreateEvaluationDatasetRequestBody(
+            datasetParadigm: datasetParadigm,
+            datasetType: datasetType,
+            fileUploadDataset: fileUploadDataset,
+            name: name
+        )
+
+        let responseEnvelope: SdkResponse<ApiCreateEvaluationDatasetOutput> = try await sdkRequest(
+            "POST",
+            "/v2/gen-ai/evaluation_datasets",
+            config: config,
+            body: requestBody,
+            decoder: .json,
+            operationId: "genai_create_evaluation_dataset",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+}
+
+struct GenaiCreateEvaluationDatasetRequestBody: Encodable {
+    var datasetParadigm: ApiEvaluationDatasetParadigm?
+    var datasetType: ApiEvaluationDatasetType?
+    var fileUploadDataset: ApiFileUploadDataSource?
+    var name: String?
+
+    func encode(to encoder: Encoder) throws {
+        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
+        try keyedContainer.encodeIfPresent(self.datasetParadigm, forKey: SdkCodingKey("dataset_paradigm"))
+        try keyedContainer.encodeIfPresent(self.datasetType, forKey: SdkCodingKey("dataset_type"))
+        try keyedContainer.encodeIfPresent(self.fileUploadDataset, forKey: SdkCodingKey("file_upload_dataset"))
+        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+    }
 }

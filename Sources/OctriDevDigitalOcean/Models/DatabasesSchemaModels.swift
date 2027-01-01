@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesSchema domain models
-
-/// Typed representation of the `SchemaRegistryConnection` API schema.
-public struct SchemaRegistryConnection: Codable {
+public struct SchemaRegistryConnection: Codable, Sendable {
     /// This is provided as a convenience and should be able to be constructed by the other attributes.
     /// - Example: "https://doadmin:example_password@db.example.com:25060"
     public var uri: String?
@@ -64,8 +61,7 @@ extension SchemaRegistryConnection {
     }
 }
 
-/// Typed representation of the `SchemaRegistryConnectionRequest` API schema.
-public struct SchemaRegistryConnectionRequest: Codable {
+public struct SchemaRegistryConnectionRequest: Codable, Sendable {
 
     public init() {
     }

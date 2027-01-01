@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `Invoice` API schema.
-public struct Invoice: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct Invoice: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var invoiceItems: [InvoiceItem]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -36,8 +31,7 @@ extension Invoice {
     }
 }
 
-/// Typed representation of the `InvoiceItem` API schema.
-public struct InvoiceItem: Codable {
+public struct InvoiceItem: Codable, Sendable {
     /// Name of the product being billed in the invoice item.
     /// - Example: "Kubernetes Clusters"
     public var product: String?

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Monitoring domain models
-
-/// Typed representation of the `Sinks` API schema.
-public struct Sinks: Codable, SdkResource {
-    /// Optional object value serialized in the `sink` wire field.
+public struct Sinks: Codable, Sendable, SdkResource {
     public var sink: SinksResponse?
     public var sdkResource = SdkResourceContext()
 

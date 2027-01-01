@@ -8,14 +8,14 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of the users for your database cluster, send a GET request to `/v2/databases/$DATABASE_ID/users`. Note:
-/// User management is not supported for Caching or Valkey clusters. The result will be a JSON object with a `users`
-/// key. This will be set to an array of database user objects, each of which will contain the standard database user
-/// attributes. User passwords will not show without the `database:view_credentials` scope. For MySQL clusters,
-/// additional options will be contained in the mysql_settings object. For PostgreSQL clusters, additional options will
-/// be contained in the `settings` object (for example, `pg_allow_replication`). For Kafka clusters, additional options
-/// will be contained in the `settings` object. For MongoDB clusters, additional information will be contained in the
-/// mongo_user_settings object
+    /// To list all of the users for your database cluster, send a GET request to `/v2/databases/$DATABASE_ID/users`.
+    /// Note: User management is not supported for Caching or Valkey clusters. The result will be a JSON object with a
+    /// `users` key. This will be set to an array of database user objects, each of which will contain the standard
+    /// database user attributes. User passwords will not show without the `database:view_credentials` scope. For MySQL
+    /// clusters, additional options will be contained in the mysql_settings object. For PostgreSQL clusters, additional
+    /// options will be contained in the `settings` object (for example, `pg_allow_replication`). For Kafka clusters,
+    /// additional options will be contained in the `settings` object. For MongoDB clusters, additional information will
+    /// be contained in the mongo_user_settings object
     public func listUsers(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> Users {
         return try await DatabasesMethods.databasesListUsers(
             config: config,
@@ -24,10 +24,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// Creates a database user for a database cluster. Supply the required `name` and, where applicable, engine-specific
-/// options in `mysql_settings` or `settings`; PostgreSQL `pg_allow_replication` defaults to `false` when omitted. The
-/// response includes the new user and its randomly generated password, and user management is not supported for Caching
-/// or Valkey clusters.
+    /// Creates a database user for a database cluster. Supply the required `name` and, where applicable,
+    /// engine-specific options in `mysql_settings` or `settings`; PostgreSQL `pg_allow_replication` defaults to `false`
+    /// when omitted. The response includes the new user and its randomly generated password, and user management is not
+    /// supported for Caching or Valkey clusters.
     ///
     /// To add a new database user, send a POST request to `/v2/databases/$DATABASE_ID/users` with the desired username.
     /// Note: User management is not supported for Caching or Valkey clusters. When adding a user to a MySQL cluster,
@@ -57,14 +57,14 @@ extension DatabasesNamespace {
         )
     }
 
-/// To show information about an existing database user, send a GET request to
-/// `/v2/databases/$DATABASE_ID/users/$USERNAME`. Note: User management is not supported for Caching or Valkey clusters.
-/// The response will be a JSON object with a `user` key. This will be set to an object containing the standard database
-/// user attributes. The user's password will not show up unless the `database:view_credentials` scope is present. For
-/// MySQL clusters, additional options will be contained in the `mysql_settings` object. For PostgreSQL clusters,
-/// additional options will be contained in the `settings` object (for example, `pg_allow_replication`). For Kafka
-/// clusters, additional options will be contained in the `settings` object. For MongoDB clusters, additional
-/// information will be contained in the mongo_user_settings object
+    /// To show information about an existing database user, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/users/$USERNAME`. Note: User management is not supported for Caching or Valkey
+    /// clusters. The response will be a JSON object with a `user` key. This will be set to an object containing the
+    /// standard database user attributes. The user's password will not show up unless the `database:view_credentials`
+    /// scope is present. For MySQL clusters, additional options will be contained in the `mysql_settings` object. For
+    /// PostgreSQL clusters, additional options will be contained in the `settings` object (for example,
+    /// `pg_allow_replication`). For Kafka clusters, additional options will be contained in the `settings` object. For
+    /// MongoDB clusters, additional information will be contained in the mongo_user_settings object
     public func getUser(
         databaseClusterUuid: String,
         username: String,
@@ -78,9 +78,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// To remove a specific database user, send a DELETE request to `/v2/databases/$DATABASE_ID/users/$USERNAME`. A status
-/// of 204 will be given. This indicates that the request was processed successfully, but that no response body is
-/// needed. Note: User management is not supported for Caching or Valkey clusters.
+    /// To remove a specific database user, send a DELETE request to `/v2/databases/$DATABASE_ID/users/$USERNAME`. A
+    /// status of 204 will be given. This indicates that the request was processed successfully, but that no response
+    /// body is needed. Note: User management is not supported for Caching or Valkey clusters.
     @discardableResult
     public func deleteUser(
         databaseClusterUuid: String,
@@ -95,16 +95,17 @@ extension DatabasesNamespace {
         )
     }
 
-/// To update an existing database user, send a PUT request to `/v2/databases/$DATABASE_ID/users/$USERNAME` with the
-/// desired settings. **Note**: only `settings` can be updated via this type of request. If you wish to change the name
-/// of a user, you must recreate a new user. For PostgreSQL clusters, you can update `settings.pg_allow_replication` to
-/// enable or disable replication privileges for the user. When omitted, the value defaults to `false`. For Kafka and
-/// OpenSearch clusters, additional options can be configured in the `settings` object (for example, topic or index
-/// ACLs). Updating users is supported for PostgreSQL, Kafka, and OpenSearch clusters. For other engines, the request
-/// returns a 422. MongoDB roles and database access are set with `settings.mongo_user_settings` when creating a user
-/// and cannot be changed afterward; recreate the user to apply different roles or databases. The response will be a
-/// JSON object with a key called `user`. The value of this will be an object that contains the name of the updated
-/// database user, along with the `settings` object that has been updated.
+    /// To update an existing database user, send a PUT request to `/v2/databases/$DATABASE_ID/users/$USERNAME` with the
+    /// desired settings. **Note**: only `settings` can be updated via this type of request. If you wish to change the
+    /// name of a user, you must recreate a new user. For PostgreSQL clusters, you can update
+    /// `settings.pg_allow_replication` to enable or disable replication privileges for the user. When omitted, the
+    /// value defaults to `false`. For Kafka and OpenSearch clusters, additional options can be configured in the
+    /// `settings` object (for example, topic or index ACLs). Updating users is supported for PostgreSQL, Kafka, and
+    /// OpenSearch clusters. For other engines, the request returns a 422. MongoDB roles and database access are set
+    /// with `settings.mongo_user_settings` when creating a user and cannot be changed afterward; recreate the user to
+    /// apply different roles or databases. The response will be a JSON object with a key called `user`. The value of
+    /// this will be an object that contains the name of the updated database user, along with the `settings` object
+    /// that has been updated.
     public func updateUser(
         databaseClusterUuid: String,
         username: String,
@@ -120,9 +121,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Resets the password or authentication method for a user in a database cluster. For MySQL users, supply
-/// `mysql_settings.auth_plugin` to choose the authentication method. The response includes the updated user object and
-/// its standard database user attributes.
+    /// Resets the password or authentication method for a user in a database cluster. For MySQL users, supply
+    /// `mysql_settings.auth_plugin` to choose the authentication method. The response includes the updated user object
+    /// and its standard database user attributes.
     ///
     /// To reset the password for a database user, send a POST request to
     /// `/v2/databases/$DATABASE_ID/users/$USERNAME/reset_auth`. For `mysql` databases, the authentication method can be

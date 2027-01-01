@@ -3,14 +3,9 @@
 
 import Foundation
 
-// DropletAutoscalePools domain models
-
-/// Typed representation of the `AllAutoscalePools` API schema.
-public struct AllAutoscalePools: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllAutoscalePools: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var autoscalePools: [AutoscalePool]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To show the credentials for all database clusters' metrics endpoints, send a GET request to
-/// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
+    /// To show the credentials for all database clusters' metrics endpoints, send a GET request to
+    /// `/v2/databases/metrics/credentials`. The result will be a JSON object with a `credentials` key.
     public func getClusterMetricsCredentials(requestOptions: RequestOptions? = nil) async
         throws -> DatabaseMetricsAuth {
         return try await DatabasesMethods.databasesGetClusterMetricsCredentials(
@@ -18,9 +18,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to set the basic-auth
-/// username and password using `basic_auth_username` and `basic_auth_password`; the request body is optional. A
-/// successful request returns 204 with no response body.
+    /// Replaces the metrics endpoint credentials for all database clusters. Include `credentials` to set the basic-auth
+    /// username and password using `basic_auth_username` and `basic_auth_password`; the request body is optional. A
+    /// successful request returns 204 with no response body.
     ///
     /// To update the credentials for all database clusters' metrics endpoints, send a PUT request to
     /// `/v2/databases/metrics/credentials`. A successful request will receive a 204 No Content status code with no body

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiNamespace {
-/// To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`.
+    /// To delete a workspace, send a DELETE request to `/v2/gen-ai/workspace/{workspace_uuid}`.
     public func genaiDeleteWorkspace(
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -20,7 +20,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
+    /// To list all agents by a Workspace, send a GET request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
     public func genaiListAgentsByWorkspace(
         workspaceUuid: String,
         onlyDeployed: Bool? = nil,
@@ -38,7 +38,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To move all listed agents a given workspace, send a PUT request to `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
+    /// To move all listed agents a given workspace, send a PUT request to
+    /// `/v2/gen-ai/workspaces/{workspace_uuid}/agents`.
     public func genaiUpdateAgentsWorkspace(
         workspaceUuid: String,
         agentUuids: [String]? = nil,
@@ -54,8 +55,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all evaluation test cases by a workspace, send a GET request to
-/// `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
+    /// To list all evaluation test cases by a workspace, send a GET request to
+    /// `/v2/gen-ai/workspaces/{workspace_uuid}/evaluation_test_cases`.
     public func genaiListEvaluationTestCasesByWorkspace(
         workspaceUuid: String,
         requestOptions: RequestOptions? = nil

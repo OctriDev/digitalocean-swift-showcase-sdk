@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Security domain models
-
-/// Typed representation of the `AffectedResource` API schema.
-public struct AffectedResource: Codable {
+public struct AffectedResource: Codable, Sendable {
     /// The URN for the affected resource.
     /// - Example: "do:droplet:760e09ef-dc84-11e8-981e-3cfdfeaae000"
     public var urn: String?
@@ -39,9 +36,7 @@ extension AffectedResource {
     }
 }
 
-/// Typed representation of the `AffectedResources` API schema.
-public struct AffectedResources: Codable, SdkResource {
-    /// Optional array value serialized in the `affected_resources` wire field.
+public struct AffectedResources: Codable, Sendable, SdkResource {
     public var affectedResources: [AffectedResource]?
     public var sdkResource = SdkResourceContext()
 

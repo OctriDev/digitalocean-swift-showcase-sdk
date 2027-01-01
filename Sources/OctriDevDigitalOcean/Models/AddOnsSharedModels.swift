@@ -3,9 +3,7 @@
 
 import Foundation
 
-// AddOns domain models
-
-public indirect enum AddonsResourceMetadataValue {
+public indirect enum AddonsResourceMetadataValue: Sendable {
     case stringValue(String)
     case boolValue(Bool)
 }
@@ -38,9 +36,7 @@ extension AddonsResourceMetadataValue: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `AddonsUpdate` API schema.
-public struct AddonsUpdate: Codable, SdkResource {
-    /// Optional object value serialized in the `resource` wire field.
+public struct AddonsUpdate: Codable, Sendable, SdkResource {
     public var resource: AddonsResource?
     public var sdkResource = SdkResourceContext()
 
@@ -60,8 +56,7 @@ extension AddonsUpdate {
     }
 }
 
-/// Typed representation of the `AddonsResourceMetadata` API schema.
-public struct AddonsResourceMetadata: Codable {
+public struct AddonsResourceMetadata: Codable, Sendable {
     /// The name of the metadata item to be set.
     /// - Example: "property_name"
     public var name: String
@@ -88,8 +83,7 @@ extension AddonsResourceMetadata {
     }
 }
 
-/// Typed representation of the `AddonsResource` API schema.
-public struct AddonsResource: Codable {
+public struct AddonsResource: Codable, Sendable {
     /// The unique identifier for the addon resource.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var uuid: String

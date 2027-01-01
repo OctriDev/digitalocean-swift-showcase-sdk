@@ -3,10 +3,8 @@
 
 import Foundation
 
-// NFS domain models
-
 /// Represents an NFS access point resource.
-public struct AccessPointResponse: Codable {
+public struct AccessPointResponse: Codable, Sendable {
     /// The unique identifier of the access point.
     /// - Example: "a1b2c3d4-e5f6-4a5b-9c8d-1e2f3a4b5c6d"
     public var id: String
@@ -102,7 +100,7 @@ extension AccessPointResponse {
 }
 
 /// A standard NFS API error response object.
-public struct NfsApiError: Codable {
+public struct NfsApiError: Codable, Sendable {
     /// A service-defined error code.
     /// - Example: "MISSING_NAME"
     public var code: String
@@ -131,7 +129,7 @@ extension NfsApiError {
 
 /// Provider-agnostic NFS access policy for an access point. Network CIDRs are managed by attach, detach, and
 /// managed-access workflows and are not part of this policy.
-public struct AccessPolicy: Codable {
+public struct AccessPolicy: Codable, Sendable {
     /// UID used for squashed users. Currently only 65534 is supported.
     /// - Example: 65534
     public var anonuid: Int
@@ -181,8 +179,7 @@ extension AccessPolicy {
     }
 }
 
-/// Typed representation of the `NfsResponse` API schema.
-public struct NfsResponse: Codable {
+public struct NfsResponse: Codable, Sendable {
     /// The unique identifier of the NFS share.
     /// - Example: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d"
     public var id: String
@@ -277,7 +274,7 @@ extension NfsResponse {
 }
 
 /// Represents an NFS snapshot.
-public struct NfsSnapshotResponse: Codable {
+public struct NfsSnapshotResponse: Codable, Sendable {
     /// The unique identifier of the snapshot.
     /// - Example: "0a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d"
     public var id: String
@@ -347,7 +344,7 @@ extension NfsSnapshotResponse {
 }
 
 /// Response returned after starting an access point mutation.
-public struct AccessPointActionResponse: Codable, SdkResource {
+public struct AccessPointActionResponse: Codable, Sendable, SdkResource {
     /// Represents an NFS access point resource.
     public var accessPoint: AccessPointResponse
     /// The action that was submitted.
@@ -386,7 +383,6 @@ public struct NfsResponseStatus: SdkOpenEnum {
     public static let deleted: Self = "DELETED"
 }
 
-/// Required enumerated value serialized in the `protocols[]` wire field.
 public struct AccessPolicyProtocolsItem: SdkOpenEnum {
     public let rawValue: String
 

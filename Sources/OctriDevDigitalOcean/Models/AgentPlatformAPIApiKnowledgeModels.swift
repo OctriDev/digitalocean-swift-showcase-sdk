@@ -3,20 +3,16 @@
 
 import Foundation
 
-// AgentPlatformAPIApiKnowledge domain models
-
 /// Knowledgebase Description
-public struct ApiKnowledgeBase: Codable {
+public struct ApiKnowledgeBase: Codable, Sendable {
     /// Time when the knowledge base was added to the agent
     /// - Example: "2023-01-01T00:00:00Z"
     public var addedToAgentAt: Date?
     /// Creation date / time
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `database_id` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var databaseId: String?
-    /// Optional `string` value serialized in the `embedding_model_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var embeddingModelUuid: String?
     /// Whether the knowledge base is public or not
@@ -27,7 +23,6 @@ public struct ApiKnowledgeBase: Codable {
     /// Name of knowledge base
     /// - Example: "example name"
     public var name: String?
-    /// Optional `string` value serialized in the `project_id` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var projectId: String?
     /// Region code
@@ -137,16 +132,14 @@ extension ApiKnowledgeBase {
 }
 
 /// Data Source configuration for Knowledge Bases
-public struct ApiKnowledgeBaseDataSource: Codable {
+public struct ApiKnowledgeBaseDataSource: Codable, Sendable {
     /// AWS S3 Data Source for Display
     public var awsDataSource: ApiAWSDataSourceDisplay?
     /// Name of storage bucket - Deprecated, moved to data_source_details
     /// - Example: "example name"
     public var bucketName: String?
-    /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
     /// - Example: "CHUNKING_ALGORITHM_UNKNOWN"
     public var chunkingAlgorithm: ApiChunkingAlgorithm?
-    /// Optional object value serialized in the `chunking_options` wire field.
     public var chunkingOptions: ApiChunkingOptions?
     /// Creation date / time
     /// - Example: "2023-01-01T00:00:00Z"
@@ -160,7 +153,6 @@ public struct ApiKnowledgeBaseDataSource: Codable {
     /// Path of folder or object in bucket - Deprecated, moved to data_source_details
     /// - Example: "example string"
     public var itemPath: String?
-    /// Optional object value serialized in the `last_datasource_indexing_job` wire field.
     public var lastDatasourceIndexingJob: ApiIndexedDataSource?
     /// Region code - Deprecated, moved to data_source_details
     /// - Example: "example string"

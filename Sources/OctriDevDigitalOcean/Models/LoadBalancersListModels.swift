@@ -3,14 +3,9 @@
 
 import Foundation
 
-// LoadBalancers domain models
-
-/// Typed representation of the `AllLoadBalancers` API schema.
-public struct AllLoadBalancers: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllLoadBalancers: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var loadBalancers: [LoadBalancer]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

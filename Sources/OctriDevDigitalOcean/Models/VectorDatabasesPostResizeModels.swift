@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbResizeVectorDBResponse` API schema.
-public struct VectordbResizeVectorDBResponse: Codable, SdkResource {
+public struct VectordbResizeVectorDBResponse: Codable, Sendable, SdkResource {
     /// VectorDB represents a provisioned vector database instance.
     public var vectorDb: VectordbVectorDB?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension VectordbResizeVectorDBResponse {
     }
 }
 
-/// Typed representation of the `VectordbResizeVectorDBRequest` API schema.
-public struct VectordbResizeVectorDBRequest: Codable {
+public struct VectordbResizeVectorDBRequest: Codable, Sendable {
     /// Required. ID of the vector database to resize.
     /// - Example: "example string"
     public var id: String?

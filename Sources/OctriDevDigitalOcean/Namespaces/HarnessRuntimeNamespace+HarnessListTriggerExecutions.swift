@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension HarnessRuntimeNamespace {
-/// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
+    /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
     public func harnessListTriggerExecutions(
         triggerId: String,
         pageSize: Int? = nil,
@@ -26,7 +26,7 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
+    /// Keyset-paginated. The large `payload` field is omitted from list items; fetch a single execution to read it.
     public func harnessListTriggerExecutionsPaginated(
         triggerId: String,
         pageSize: Int? = nil,
@@ -44,8 +44,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Returns the full execution row, including the `payload`, `output_text`, and `output_truncated` fields omitted from
-/// list items.
+    /// Returns the full execution row, including the `payload`, `output_text`, and `output_truncated` fields omitted
+    /// from list items.
     public func harnessGetTriggerExecution(
         triggerId: String,
         executionId: String,
@@ -59,10 +59,10 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Fails the execution and frees the trigger's in-flight slot. A fresh-mode session is destroyed outright. A reuse-mode
-/// session is only paused, not stopped - harness has no run-interrupt call, so the agent's turn may still be in flight
-/// server-side; this frees the queue, not necessarily the agent's work. A non-running execution is a no-op that still
-/// returns 200.
+    /// Fails the execution and frees the trigger's in-flight slot. A fresh-mode session is destroyed outright. A
+    /// reuse-mode session is only paused, not stopped - harness has no run-interrupt call, so the agent's turn may
+    /// still be in flight server-side; this frees the queue, not necessarily the agent's work. A non-running execution
+    /// is a no-op that still returns 200.
     public func harnessCancelTriggerExecution(
         triggerId: String,
         executionId: String,
@@ -78,12 +78,12 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Webhook triggers only (409 for cron). Issues a new secret (shown once) and moves the old value to the previous slot,
-/// where it keeps verifying deliveries until previous_secret_expires_at. Default grace is 5 minutes when
-/// grace_period_seconds is omitted, so deliveries already in flight (signed with the old value) still succeed while the
-/// customer updates their external system. After that instant the old value is refused with 401. Pass
-/// grace_period_seconds=0 to retire the old secret on this call (breach response), or a positive value (up to the
-/// server max, default 1 hour) for a custom window; above the max is 400.
+    /// Webhook triggers only (409 for cron). Issues a new secret (shown once) and moves the old value to the previous
+    /// slot, where it keeps verifying deliveries until previous_secret_expires_at. Default grace is 5 minutes when
+    /// grace_period_seconds is omitted, so deliveries already in flight (signed with the old value) still succeed while
+    /// the customer updates their external system. After that instant the old value is refused with 401. Pass
+    /// grace_period_seconds=0 to retire the old secret on this call (breach response), or a positive value (up to the
+    /// server max, default 1 hour) for a custom window; above the max is 400.
     public func harnessPostTriggerRotateSecret(
         triggerId: String,
         gracePeriodSeconds: Int? = nil,
@@ -97,9 +97,10 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Receives a signed webhook delivery from an external system for a trigger. The caller is the external system, and
-/// each delivery is authenticated with the trigger's provider-specific signature or token. Successful deliveries are
-/// accepted for asynchronous processing; paused triggers and deduplicated retries also receive an accepted response.
+    /// Receives a signed webhook delivery from an external system for a trigger. The caller is the external system, and
+    /// each delivery is authenticated with the trigger's provider-specific signature or token. Successful deliveries
+    /// are accepted for asynchronous processing; paused triggers and deduplicated retries also receive an accepted
+    /// response.
     ///
     /// The one public, un-team-authenticated endpoint. There is NO DO bearer token: the caller is the customer's
     /// external system. Authentication is the per-trigger HMAC secret, verified on every delivery; edge rate-limiting
@@ -124,8 +125,9 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// A static, code-defined registry (not a database table), webhook-only. Cron triggers have no provider and never call
-/// this. Used to populate the provider dropdown with display name, docs link, paste hint, and the signature scheme.
+    /// A static, code-defined registry (not a database table), webhook-only. Cron triggers have no provider and never
+    /// call this. Used to populate the provider dropdown with display name, docs link, paste hint, and the signature
+    /// scheme.
     public func harnessListWebhookProviders(requestOptions: RequestOptions? = nil) async
         throws -> ListWebhookProvidersResponse {
         return try await HarnessRuntimeMethods.harnessListWebhookProviders(

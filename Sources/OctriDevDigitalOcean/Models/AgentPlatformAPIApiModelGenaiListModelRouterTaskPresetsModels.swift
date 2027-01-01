@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
-
 /// Task preset that can be referenced by slug in model router policies.
-public struct ApiModelRouterTaskPreset: Codable {
+public struct ApiModelRouterTaskPreset: Codable, Sendable {
     /// Higher-level grouping used by the UI
     /// - Example: "example string"
     public var category: String?

@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// List of Agents that linked to a specific Anthropic Key
-public struct ApiListAgentsByAnthropicKeyOutput: Codable, SdkResource {
-    /// Optional array value serialized in the `agents` wire field.
+public struct ApiListAgentsByAnthropicKeyOutput: Codable, Sendable, SdkResource {
     public var agents: [ApiAgent]?
     /// Links to other pages
     public var links: ApiLinks?

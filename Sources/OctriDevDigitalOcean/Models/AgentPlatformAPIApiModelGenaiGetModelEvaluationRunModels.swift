@@ -3,17 +3,12 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
-
 /// Result for a single prompt in a model evaluation run.
-public struct ApiModelEvaluationResult: Codable {
-    /// Optional `string` value serialized in the `candidate_model_name` wire field.
+public struct ApiModelEvaluationResult: Codable, Sendable {
     /// - Example: "example name"
     public var candidateModelName: String?
-    /// Optional `string` value serialized in the `candidate_model_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var candidateModelUuid: String?
-    /// Optional `string` value serialized in the `candidate_routed_task` wire field.
     /// - Example: "Coding & brainstorming"
     public var candidateRoutedTask: String?
     /// Which pass over this dataset row produced this result, 1-indexed (1 = first pass). Always 0 (and omitted
@@ -27,7 +22,6 @@ public struct ApiModelEvaluationResult: Codable {
     /// candidate_routed_task) always reflect epoch 1, so single-epoch clients reading only those fields see no
     /// difference when epochs > 1.
     public var epochResults: [String: ApiModelEvaluationEpochAttempt]?
-    /// Optional `string` value serialized in the `ground_truth` wire field.
     /// - Example: "example string"
     public var groundTruth: String?
     /// The input query sent to the candidate model.
@@ -98,8 +92,7 @@ extension ApiModelEvaluationResult {
 }
 
 /// Aggregated result summary for a completed model evaluation run.
-public struct ApiModelEvaluationRunResultSummary: Codable {
-    /// Optional `date-time`-formatted value serialized in the `end_time` wire field.
+public struct ApiModelEvaluationRunResultSummary: Codable, Sendable {
     /// - Example: "2023-01-01T00:00:00Z"
     public var endTime: Date?
     /// Aggregation across epochs when a run repeats each dataset row k times. Only populated when epochs > 1; at
@@ -111,7 +104,6 @@ public struct ApiModelEvaluationRunResultSummary: Codable {
     public var epochs: Int?
     /// Per-metric aggregated pass/fail statistics.
     public var metricSummaries: [ApiMetricResultSummary]?
-    /// Optional `double`-formatted value serialized in the `overall_score_percent` wire field.
     /// - Example: 123
     public var overallScorePercent: Double?
     /// Per-model breakdown of an evaluation run. Set on router evaluations to show how each underlying model
@@ -211,8 +203,7 @@ extension ApiModelEvaluationRunResultSummary {
 /// ModelEvaluationResult.epoch_results for multi-epoch runs. Carries only the fields that vary per pass —
 /// row-identifying fields (input/ground_truth/row_number) and candidate_model_name/uuid live once on the parent
 /// ModelEvaluationResult and aren't repeated here.
-public struct ApiModelEvaluationEpochAttempt: Codable {
-    /// Optional `string` value serialized in the `candidate_routed_task` wire field.
+public struct ApiModelEvaluationEpochAttempt: Codable, Sendable {
     /// - Example: "Coding & brainstorming"
     public var candidateRoutedTask: String?
     /// Per-metric scores and judge reasoning for this specific pass.
@@ -248,10 +239,9 @@ extension ApiModelEvaluationEpochAttempt {
 }
 
 /// Model Evaluation Run Detail - full view returned when fetching a specific run.
-public struct ApiModelEvaluationRunDetail: Codable {
+public struct ApiModelEvaluationRunDetail: Codable, Sendable {
     /// Inference configuration for the candidate model during evaluation.
     public var candidateInferenceConfig: ApiCandidateInferenceConfig?
-    /// Optional `string` value serialized in the `candidate_model_name` wire field.
     /// - Example: "example name"
     public var candidateModelName: String?
     /// Whether the candidate is a served model (serverless platform, a dedicated deployment, or a model router) or
@@ -261,13 +251,10 @@ public struct ApiModelEvaluationRunDetail: Codable {
     /// Candidate model being evaluated.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var candidateModelUuid: String?
-    /// Optional `date-time`-formatted value serialized in the `completed_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var completedAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `dataset_name` wire field.
     /// - Example: "example name"
     public var datasetName: String?
     /// Dataset used for the evaluation.
@@ -280,16 +267,13 @@ public struct ApiModelEvaluationRunDetail: Codable {
     /// Error description if the run failed or partially succeeded.
     /// - Example: "example string"
     public var errorDescription: String?
-    /// Optional `string` value serialized in the `eval_preset_name` wire field.
     /// - Example: "example name"
     public var evalPresetName: String?
-    /// Optional `string` value serialized in the `eval_preset_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var evalPresetUuid: String?
     /// UUID of the evaluation run.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var evalRunUuid: String?
-    /// Optional `string` value serialized in the `judge_model_name` wire field.
     /// - Example: "example name"
     public var judgeModelName: String?
     /// Judge model used to score responses.
@@ -306,9 +290,7 @@ public struct ApiModelEvaluationRunDetail: Codable {
     public var progress: ApiModelEvaluationRunProgress?
     /// Aggregated result summary for a completed model evaluation run.
     public var resultSummary: ApiModelEvaluationRunResultSummary?
-    /// Optional object value serialized in the `star_metric` wire field.
     public var starMetric: ApiStarMetric?
-    /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var startedAt: Date?
     /// Model Evaluation Run Statuses
@@ -436,7 +418,7 @@ extension ApiModelEvaluationRunDetail {
 }
 
 /// Pricing entry for a specific model.
-public struct ApiModelPricingEntry: Codable {
+public struct ApiModelPricingEntry: Codable, Sendable {
     /// Model name (for display purposes).
     /// - Example: "example name"
     public var modelName: String?

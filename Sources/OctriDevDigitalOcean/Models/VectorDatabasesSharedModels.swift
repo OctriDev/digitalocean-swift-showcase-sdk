@@ -3,10 +3,8 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
 /// VectorDBEndpoints contains the connection endpoints for a vector database instance.
-public struct VectordbVectorDBEndpoints: Codable {
+public struct VectordbVectorDBEndpoints: Codable, Sendable {
     /// Endpoint for gRPC connections (e.g. "my-db-tor1-a1b2c3d4-grpc.weaviate.ondigitalocean.com:443").
     /// - Example: "my-db-tor1-a1b2c3d4-grpc.weaviate.ondigitalocean.com:443"
     public var grpc: String?
@@ -34,10 +32,9 @@ extension VectordbVectorDBEndpoints {
 }
 
 /// VectorDB represents a provisioned vector database instance.
-public struct VectordbVectorDB: Codable {
+public struct VectordbVectorDB: Codable, Sendable {
     /// VectorDBConfig holds optional, advanced cluster settings.
     public var config: VectordbVectorDBConfig?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
     /// VectorDBEndpoints contains the connection endpoints for a vector database instance.
@@ -46,7 +43,6 @@ public struct VectordbVectorDB: Codable {
     /// CreateVectorDB. Read-only and set by the platform at fork time; never modifiable through UpdateVectorDB.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var forkedFromId: String?
-    /// Optional `string` value serialized in the `id` wire field.
     /// - Example: "example string"
     public var id: String?
     /// Backup_id of the most recent restore initiated against this instance. Empty if no restore has ever been
@@ -54,16 +50,13 @@ public struct VectordbVectorDB: Codable {
     /// retain the RestoreBackupResponse themselves. Use it with GetRestoreStatus to fetch the live status.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var lastRestoreId: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
-    /// Optional `string` value serialized in the `owner_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var ownerUuid: String?
     /// Project this database belongs to.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var projectId: String?
-    /// Optional `string` value serialized in the `region` wire field.
     /// - Example: "tor1"
     public var region: String?
     /// Resource tier: small, medium, or large.
@@ -72,10 +65,8 @@ public struct VectordbVectorDB: Codable {
     /// Lifecycle state: pending, creating, active, errored, or deleting.
     /// - Example: "example string"
     public var status: String?
-    /// Optional array value serialized in the `tags` wire field.
     /// - Example: ["example string"]
     public var tags: [String]?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var updatedAt: Date?
 
@@ -162,11 +153,10 @@ extension VectordbVectorDB {
 }
 
 /// VectorDBConfig holds optional, advanced cluster settings.
-public struct VectordbVectorDBConfig: Codable {
+public struct VectordbVectorDBConfig: Codable, Sendable {
     /// Default vector compression for new collections: rq, pq, bq, or sq. Empty means platform default (rq).
     /// - Example: "example string"
     public var defaultQuantization: String?
-    /// Optional `boolean` value serialized in the `enable_auto_schema` wire field.
     /// - Example: true
     public var enableAutoSchema: Bool?
     /// The Vector Database version running on the cluster.

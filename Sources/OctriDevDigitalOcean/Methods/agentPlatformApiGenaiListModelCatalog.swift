@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiListModelCatalogOptions: Codable {
+    public struct GenaiListModelCatalogOptions: Codable, Sendable {
         public var page: Int?
         public var limit: Int?
         public var search: String?

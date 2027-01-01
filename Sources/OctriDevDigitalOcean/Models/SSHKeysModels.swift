@@ -3,15 +3,13 @@
 
 import Foundation
 
-// SSHKeys domain models
-
 public typealias SshKeyFingerprint = String
 
 public typealias SshKeyId = Int
 
 public typealias SshKeyName = String
 
-public indirect enum SshKeysGetSshKeyIdentifier {
+public indirect enum SshKeysGetSshKeyIdentifier: Sendable {
     case sshKeyId(SshKeyId)
     case sshKeyFingerprint(SshKeyFingerprint)
 }
@@ -20,9 +18,10 @@ extension SshKeysGetSshKeyIdentifier: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -43,14 +42,9 @@ extension SshKeysGetSshKeyIdentifier: Codable {
 }
 
 extension SshKeysGetSshKeyIdentifier {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(SshKeyId.self), sdkKeepsEveryKey(value, of: raw) {
-            return .sshKeyId(value)
-        }
-        if let value = try? container.decode(SshKeyFingerprint.self), sdkKeepsEveryKey(value, of: raw) {
-            return .sshKeyFingerprint(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(SshKeyId.self, as: Self.sshKeyId)
+        closest.offer(SshKeyFingerprint.self, as: Self.sshKeyFingerprint)
     }
 }
 
@@ -62,9 +56,7 @@ extension SshKeysGetSshKeyIdentifier {
     }
 }
 
-/// Typed representation of the `SshKeysExisting` API schema.
-public struct SshKeysExisting: Codable, SdkResource {
-    /// Optional object value serialized in the `ssh_key` wire field.
+public struct SshKeysExisting: Codable, Sendable, SdkResource {
     public var sshKey: SshKeys?
     public var sdkResource = SdkResourceContext()
 
@@ -84,13 +76,12 @@ extension SshKeysExisting {
     }
 }
 
-/// Typed representation of the `SshKeysRequest` API schema.
-public struct SshKeysRequest: Codable {
+public struct SshKeysRequest: Codable, Sendable {
     /// The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you
     /// include this key during Droplet creation.
     /// - Example: "ssh-rsa
-    /// AEXAMPLEaC1yc2EAAAADAQABAAAAQQDDHr/jh2Jy4yALcK4JyWbVkPRaWmhck3IgCoeOO3z1e2dBowLh64QAM+Qb72pxekALga2oi4GvT+Tl
-    /// WNhzPH4V example"
+    /// AEXAMPLEaC1yc2EAAAADAQABAAAAQQDDHr/jh2Jy4yALcK4JyWbVkPRaWmhck3IgCoeOO3z1e2dBowLh64QAM+Qb72pxekALga2oi4GvT+TlWNhzPH4V
+    /// example"
     public var publicKey: String
     /// A human-readable display name for this key, used to easily identify the SSH keys when they are displayed.
     /// - Example: "My SSH Public Key"
@@ -115,12 +106,9 @@ extension SshKeysRequest {
     }
 }
 
-/// Typed representation of the `SshKeysAll` API schema.
-public struct SshKeysAll: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct SshKeysAll: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var sshKeys: [SshKeys]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -146,9 +134,7 @@ extension SshKeysAll {
     }
 }
 
-/// Typed representation of the `SshKeysNew` API schema.
-public struct SshKeysNew: Codable, SdkResource {
-    /// Optional object value serialized in the `ssh_key` wire field.
+public struct SshKeysNew: Codable, Sendable, SdkResource {
     public var sshKey: SshKeys?
     public var sdkResource = SdkResourceContext()
 
@@ -168,13 +154,12 @@ extension SshKeysNew {
     }
 }
 
-/// Typed representation of the `SshKeys` API schema.
-public struct SshKeys: Codable {
+public struct SshKeys: Codable, Sendable {
     /// The entire public key string that was uploaded. Embedded into the root user's `authorized_keys` file if you
     /// include this key during Droplet creation.
     /// - Example: "ssh-rsa
-    /// AEXAMPLEaC1yc2EAAAADAQABAAAAQQDDHr/jh2Jy4yALcK4JyWbVkPRaWmhck3IgCoeOO3z1e2dBowLh64QAM+Qb72pxekALga2oi4GvT+Tl
-    /// WNhzPH4V example"
+    /// AEXAMPLEaC1yc2EAAAADAQABAAAAQQDDHr/jh2Jy4yALcK4JyWbVkPRaWmhck3IgCoeOO3z1e2dBowLh64QAM+Qb72pxekALga2oi4GvT+TlWNhzPH4V
+    /// example"
     public var publicKey: String
     /// A human-readable display name for this key, used to easily identify the SSH keys when they are displayed.
     /// - Example: "My SSH Public Key"

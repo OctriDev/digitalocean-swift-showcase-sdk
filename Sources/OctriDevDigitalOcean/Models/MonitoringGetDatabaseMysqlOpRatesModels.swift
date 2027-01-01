@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Monitoring domain models
-
 public struct MonitoringGetDatabaseMysqlOpRatesMetric: SdkOpenEnum {
     public let rawValue: String
 

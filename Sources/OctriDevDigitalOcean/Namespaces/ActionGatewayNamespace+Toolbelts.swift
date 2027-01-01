@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension ActionGatewayNamespace {
-/// A toolbelt is a named set of tools, each pinned to a version, that your team can attach to sessions as
-/// `toolbelt:<name>@<version>`. The first version is 1 unless version is set. Returns 409 if an active toolbelt with
-/// the same name exists. The name of a deleted toolbelt can be reused; its versions start again from the initial
-/// version.
+    /// A toolbelt is a named set of tools, each pinned to a version, that your team can attach to sessions as
+    /// `toolbelt:<name>@<version>`. The first version is 1 unless version is set. Returns 409 if an active toolbelt
+    /// with the same name exists. The name of a deleted toolbelt can be reused; its versions start again from the
+    /// initial version.
     public func toolbeltsCreate(
         name: String,
         version: String? = nil,
@@ -31,8 +31,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns your team's toolbelts, one entry per name describing its latest version, sorted by name. Offset-paged with
-/// page and `per_page`; pagination reports the total.
+    /// Returns your team's toolbelts, one entry per name describing its latest version, sorted by name. Offset-paged
+    /// with page and `per_page`; pagination reports the total.
     public func toolbeltsList(
         status: ToolbeltsListStatus? = nil,
         page: Int? = nil,
@@ -48,8 +48,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively, sorted by
-/// name. Cursor-paged with `page_size` and `page_token`; no total is reported.
+    /// Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively,
+    /// sorted by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
     public func toolbeltsListSearch(
         query: String? = nil,
         status: ToolbeltsListStatus? = nil,
@@ -67,8 +67,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively, sorted by
-/// name. Cursor-paged with `page_size` and `page_token`; no total is reported.
+    /// Returns your team's toolbelts whose name, display name, or description contains query, case-insensitively,
+    /// sorted by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
     public func toolbeltsListSearchPaginated(
         query: String? = nil,
         status: ToolbeltsListStatus? = nil,
@@ -86,8 +86,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page of
-/// its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
+    /// Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page
+    /// of its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
     public func toolbeltsGet(
         name: String,
         version: String? = nil,
@@ -107,8 +107,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page of
-/// its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
+    /// Returns the latest version of the named toolbelt, or the version requested, with catalog metadata for one page
+    /// of its members in `tool_details`. A deleted toolbelt returns 404 unless a version is requested.
     public func toolbeltsGetPaginated(
         name: String,
         version: String? = nil,
@@ -128,9 +128,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Marks the toolbelt deleted and returns its latest version with status deprecated. Its versions stay readable by
-/// explicit version until the name is reused. The name is free to reuse immediately; a new toolbelt with it starts a
-/// fresh version history. Returns 404 when the toolbelt does not exist or is already deleted.
+    /// Marks the toolbelt deleted and returns its latest version with status deprecated. Its versions stay readable by
+    /// explicit version until the name is reused. The name is free to reuse immediately; a new toolbelt with it starts
+    /// a fresh version history. Returns 404 when the toolbelt does not exist or is already deleted.
     public func toolbeltsDelete(
         name: String,
         requestOptions: RequestOptions? = nil
@@ -142,8 +142,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the distinct providers of the toolbelt's members, each with its member count, sorted by provider ID. List
-/// one provider's members with `GET .../toolbelts/{name}/providers/{provider}/tools`.
+    /// Returns the distinct providers of the toolbelt's members, each with its member count, sorted by provider ID.
+    /// List one provider's members with `GET .../toolbelts/{name}/providers/{provider}/tools`.
     public func toolbeltsListProviders(
         name: String,
         version: String? = nil,
@@ -165,8 +165,8 @@ extension ActionGatewayNamespace {
 }
 
 extension ActionGatewayNamespace {
-/// Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted by tool slug. An
-/// unknown provider returns an empty page.
+    /// Returns a page of catalog metadata for the toolbelt's members from the named provider, sorted by tool slug. An
+    /// unknown provider returns an empty page.
     public func toolbeltsListProviderTools(
         name: String,
         provider: String,
@@ -188,11 +188,11 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Adds the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps the
-/// display name and description. Tools already in the toolbelt are left as they are, so a request that adds nothing new
-/// returns the current version unchanged. Returns 400 when a tool is not an active catalog tool, when a pin differs
-/// from the tool's current released version or from the version the toolbelt already holds, or when the toolbelt would
-/// exceed 500 tools. Returns 404 for an unknown or deleted toolbelt.
+    /// Adds the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps
+    /// the display name and description. Tools already in the toolbelt are left as they are, so a request that adds
+    /// nothing new returns the current version unchanged. Returns 400 when a tool is not an active catalog tool, when a
+    /// pin differs from the tool's current released version or from the version the toolbelt already holds, or when the
+    /// toolbelt would exceed 500 tools. Returns 404 for an unknown or deleted toolbelt.
     public func toolbeltsAddTools(
         name: String,
         tools: [String],
@@ -206,10 +206,10 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Removes the listed tools and returns the toolbelt. When membership changes, this creates a new version that keeps
-/// the display name and description. Tools that are not members are ignored, and removing every tool is allowed;
-/// deleting the toolbelt itself is a separate DELETE. Returns 400 when a pin differs from the version the toolbelt
-/// holds, and 404 for an unknown or deleted toolbelt.
+    /// Removes the listed tools and returns the toolbelt. When membership changes, this creates a new version that
+    /// keeps the display name and description. Tools that are not members are ignored, and removing every tool is
+    /// allowed; deleting the toolbelt itself is a separate DELETE. Returns 400 when a pin differs from the version the
+    /// toolbelt holds, and 404 for an unknown or deleted toolbelt.
     public func toolbeltsDeleteTools(
         name: String,
         tools: [String],

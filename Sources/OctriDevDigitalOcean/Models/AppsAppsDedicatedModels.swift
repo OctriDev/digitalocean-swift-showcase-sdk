@@ -3,17 +3,14 @@
 
 import Foundation
 
-// AppsAppsDedicated domain models
-
-/// Typed representation of the `AppsDedicatedEgressIp` API schema.
-public struct AppsDedicatedEgressIp: Codable {
-    /// Optional `string` value serialized in the `ip` wire field.
+public struct AppsDedicatedEgressIp: Codable, Sendable {
+    /// The IP address of the dedicated egress IP.
     /// - Example: "192.168.1.1"
     public var ip: String?
-    /// Optional `string` value serialized in the `id` wire field.
+    /// The ID of the dedicated egress IP.
     /// - Example: "9e7bc2ac-205a-45d6-919c-e1ac5e73f962"
     public var id: String?
-    /// Optional enumerated value serialized in the `status` wire field.
+    /// The status of the dedicated egress IP.
     /// - Example: "ASSIGNED"
     public var status: AppsDedicatedEgressIpStatus?
 
@@ -39,7 +36,6 @@ extension AppsDedicatedEgressIp {
     }
 }
 
-/// Typed representation of the `AppsDedicatedEgressIpStatus` API schema.
 public struct AppsDedicatedEgressIpStatus: SdkOpenEnum {
     public let rawValue: String
 

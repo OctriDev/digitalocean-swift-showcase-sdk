@@ -3,14 +3,9 @@
 
 import Foundation
 
-// AppsApps domain models
-
-/// Typed representation of the `AppsAssignAppAlertDestinationsRequest` API schema.
-public struct AppsAssignAppAlertDestinationsRequest: Codable {
-    /// Optional array value serialized in the `emails` wire field.
+public struct AppsAssignAppAlertDestinationsRequest: Codable, Sendable {
     /// - Example: ["sammy@digitalocean.com"]
     public var emails: [AppAlertEmail]?
-    /// Optional array value serialized in the `slack_webhooks` wire field.
     public var slackWebhooks: [AppAlertSlackWebhook]?
 
     enum CodingKeys: String, CodingKey {
@@ -32,9 +27,7 @@ extension AppsAssignAppAlertDestinationsRequest {
     }
 }
 
-/// Typed representation of the `AppsAlertResponse` API schema.
-public struct AppsAlertResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `alert` wire field.
+public struct AppsAlertResponse: Codable, Sendable, SdkResource {
     public var alert: AppAlert?
     public var sdkResource = SdkResourceContext()
 

@@ -97,7 +97,7 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct SessionsListSearchPage {
+    public struct SessionsListSearchPage: Sendable {
         public let data: SearchSessionsResponse
         public let items: [Session]
         public let hasMore: Bool

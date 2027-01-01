@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListAgentsByWorkspaceOutput` API schema.
-public struct ApiListAgentsByWorkspaceOutput: Codable, SdkResource {
-    /// Optional array value serialized in the `agents` wire field.
+public struct ApiListAgentsByWorkspaceOutput: Codable, Sendable, SdkResource {
     public var agents: [ApiAgent]?
     /// Links to other pages
     public var links: ApiLinks?

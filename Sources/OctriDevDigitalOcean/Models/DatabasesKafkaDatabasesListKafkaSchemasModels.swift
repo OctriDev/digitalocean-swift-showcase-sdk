@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesKafka domain models
-
-/// Typed representation of the `KafkaSchemaVerbose` API schema.
-public struct KafkaSchemaVerbose: Codable {
+public struct KafkaSchemaVerbose: Codable, Sendable {
     /// The id for schema.
     /// - Example: 12345
     public var schemaId: Int?
@@ -51,9 +48,7 @@ extension KafkaSchemaVerbose {
     }
 }
 
-/// Typed representation of the `KafkaSchemas` API schema.
-public struct KafkaSchemas: Codable, SdkResource {
-    /// Optional array value serialized in the `subjects` wire field.
+public struct KafkaSchemas: Codable, Sendable, SdkResource {
     public var subjects: [KafkaSchemaVerbose]?
     public var sdkResource = SdkResourceContext()
 

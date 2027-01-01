@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
-/// Typed representation of the `ApiCreateScheduledIndexingOutput` API schema.
-public struct ApiCreateScheduledIndexingOutput: Codable, SdkResource {
+public struct ApiCreateScheduledIndexingOutput: Codable, Sendable, SdkResource {
     /// Metadata for scheduled indexing entries
     public var indexingInfo: ApiScheduledIndexingInfo?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension ApiCreateScheduledIndexingOutput {
     }
 }
 
-/// Typed representation of the `ApiCreateScheduledIndexingInputPublic` API schema.
-public struct ApiCreateScheduledIndexingInputPublic: Codable {
+public struct ApiCreateScheduledIndexingInputPublic: Codable, Sendable {
     /// Days for execution (day is represented same as in a cron expression, e.g. Monday begins with 1 )
     public var days: [Int]?
     /// Knowledge base uuid for which the schedule is created

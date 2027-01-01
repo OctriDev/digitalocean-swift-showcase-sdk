@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Data to create a new knowledge base.
-public struct ApiCreateKnowledgeBaseInputPublic: Codable {
+public struct ApiCreateKnowledgeBaseInputPublic: Codable, Sendable {
     /// Identifier of the DigitalOcean OpenSearch database this knowledge base will use, optional. If not provided,
     /// we create a new database for the knowledge base in the same region as the knowledge base.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
@@ -29,7 +27,6 @@ public struct ApiCreateKnowledgeBaseInputPublic: Codable {
     public var region: String?
     /// Configuration for cross-encoder reranking during retrieval.
     public var rerankingConfig: ApiRerankingConfiguration?
-    /// Optional enumerated value serialized in the `size` wire field.
     /// - Example: "OPEN_SEARCH_PLAN_SIZE_UNSPECIFIED"
     public var size: ApiOpenSearchPlanSize?
     /// Tags to organize your knowledge base.
@@ -94,7 +91,7 @@ extension ApiCreateKnowledgeBaseInputPublic {
 }
 
 /// Information about a newly created knowledge base
-public struct ApiCreateKnowledgeBaseOutput: Codable, SdkResource {
+public struct ApiCreateKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     /// Knowledgebase Description
     public var knowledgeBase: ApiKnowledgeBase?
     public var sdkResource = SdkResourceContext()

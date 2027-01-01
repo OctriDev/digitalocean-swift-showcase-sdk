@@ -3,14 +3,12 @@
 
 import Foundation
 
-// WebhookNotificationConfig domain models
-
 /// Generic HTTPS webhook notification channel configuration for create and update requests. The URL must use HTTPS
 /// and must not include userinfo. Optionally configure either `basic_auth` or `bearer_token` (not both), custom
 /// headers, and a signing secret. `url` is not a secret and is returned in full on read. Credential fields
 /// (`basic_auth.password`, `bearer_token.token`, `signature.secret`) are write-only: send the full value to set or
 /// rotate. Omit a secret field on update to…
-public struct WebhookNotificationConfig: Codable {
+public struct WebhookNotificationConfig: Codable, Sendable {
     /// HTTPS URL that receives webhook deliveries. Returned in full on read.
     /// - Example: "https://example.com/hook"
     public var url: String

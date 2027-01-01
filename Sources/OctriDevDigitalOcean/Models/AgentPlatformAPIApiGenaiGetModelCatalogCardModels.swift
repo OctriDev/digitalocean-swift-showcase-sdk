@@ -3,20 +3,14 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
 /// Code examples for using the model
-public struct ApiCodeSnippets: Codable {
-    /// Optional `string` value serialized in the `curl` wire field.
+public struct ApiCodeSnippets: Codable, Sendable {
     /// - Example: "example string"
     public var curl: String?
-    /// Optional `string` value serialized in the `javascript` wire field.
     /// - Example: "example string"
     public var javascript: String?
-    /// Optional `string` value serialized in the `python` wire field.
     /// - Example: "example string"
     public var python: String?
-    /// Optional `string` value serialized in the `sdk` wire field.
     /// - Example: "example string"
     public var sdk: String?
 

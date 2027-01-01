@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DropletAutoscalePoolsNamespace {
+public final class DropletAutoscalePoolsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The response body will be
-/// a JSON object with a key of `autoscale_pools` containing an array of autoscale pool objects. These each contain the
-/// standard autoscale pool attributes.
+    /// To list all autoscale pools in your team, send a GET request to `/v2/droplets/autoscale`. The response body will
+    /// be a JSON object with a key of `autoscale_pools` containing an array of autoscale pool objects. These each
+    /// contain the standard autoscale pool attributes.
     public func autoscalepoolsList(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -31,9 +31,9 @@ public class DropletAutoscalePoolsNamespace {
         )
     }
 
-/// Creates a new autoscale pool with a scaling configuration and a template for the Droplets it manages. Supply `name`,
-/// `config`, and `droplet_template`; the template must specify `region`, `image`, `size`, and `ssh_keys`. A 202
-/// response returns the pool details, including its identifier and status.
+    /// Creates a new autoscale pool with a scaling configuration and a template for the Droplets it manages. Supply
+    /// `name`, `config`, and `droplet_template`; the template must specify `region`, `image`, `size`, and `ssh_keys`. A
+    /// 202 response returns the pool details, including its identifier and status.
     ///
     /// To create a new autoscale pool, send a POST request to `/v2/droplets/autoscale` setting the required attributes.
     /// The response body will contain a JSON object with a key called `autoscale_pool` containing the standard
@@ -53,8 +53,8 @@ public class DropletAutoscalePoolsNamespace {
         )
     }
 
-/// To show information about an individual autoscale pool, send a GET request to
-/// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`.
+    /// To show information about an individual autoscale pool, send a GET request to
+    /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`.
     public func autoscalepoolsGet(
         autoscalePoolId: String,
         requestOptions: RequestOptions? = nil
@@ -66,9 +66,9 @@ public class DropletAutoscalePoolsNamespace {
         )
     }
 
-/// Replaces the configuration of an existing autoscale pool with the full representation supplied in the request.
-/// Include `name`, `config`, and `droplet_template`, and provide the required region, image, size, and SSH keys in the
-/// Droplet template. A 200 response returns the updated pool details.
+    /// Replaces the configuration of an existing autoscale pool with the full representation supplied in the request.
+    /// Include `name`, `config`, and `droplet_template`, and provide the required region, image, size, and SSH keys in
+    /// the Droplet template. A 200 response returns the updated pool details.
     ///
     /// To update the configuration of an existing autoscale pool, send a PUT request to
     /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID`. The request must contain a full representation of the autoscale
@@ -90,8 +90,8 @@ public class DropletAutoscalePoolsNamespace {
         )
     }
 
-/// To destroy an autoscale pool, send a DELETE request to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint. A
-/// successful response will include a 202 response code and no content.
+    /// To destroy an autoscale pool, send a DELETE request to the `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID` endpoint.
+    /// A successful response will include a 202 response code and no content.
     @discardableResult
     public func autoscalepoolsDelete(
         autoscalePoolId: String,
@@ -104,8 +104,8 @@ public class DropletAutoscalePoolsNamespace {
         )
     }
 
-/// To destroy an autoscale pool and its associated resources (Droplets), send a DELETE request to the
-/// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/dangerous` endpoint.
+    /// To destroy an autoscale pool and its associated resources (Droplets), send a DELETE request to the
+    /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/dangerous` endpoint.
     @discardableResult
     public func autoscalepoolsDeleteDangerous(
         autoscalePoolId: String,
@@ -120,9 +120,10 @@ public class DropletAutoscalePoolsNamespace {
         )
     }
 
-/// To list the Droplets in an autoscale pool, send a GET request to
-/// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object with a key of
-/// `droplets`. This will be set to an array containing information about each of the Droplets in the autoscale pool.
+    /// To list the Droplets in an autoscale pool, send a GET request to
+    /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/members`. The response body will be a JSON object with a key of
+    /// `droplets`. This will be set to an array containing information about each of the Droplets in the autoscale
+    /// pool.
     public func autoscalepoolsListMembers(
         autoscalePoolId: String,
         perPage: Int? = nil,
@@ -138,9 +139,9 @@ public class DropletAutoscalePoolsNamespace {
         )
     }
 
-/// To list all of the scaling history events of an autoscale pool, send a GET request to
-/// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object with a key of
-/// `history`. This will be set to an array containing objects each representing a history event.
+    /// To list all of the scaling history events of an autoscale pool, send a GET request to
+    /// `/v2/droplets/autoscale/$AUTOSCALE_POOL_ID/history`. The response body will be a JSON object with a key of
+    /// `history`. This will be set to an array containing objects each representing a history event.
     public func autoscalepoolsListHistory(
         autoscalePoolId: String,
         perPage: Int? = nil,

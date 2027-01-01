@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Typed representation of the `Autoscale` API schema.
-public struct Autoscale: Codable, SdkResource {
+public struct Autoscale: Codable, Sendable, SdkResource {
     /// Contains all autoscaling configuration for a database cluster
     public var autoscale: DatabaseAutoscaleParams?
     public var sdkResource = SdkResourceContext()

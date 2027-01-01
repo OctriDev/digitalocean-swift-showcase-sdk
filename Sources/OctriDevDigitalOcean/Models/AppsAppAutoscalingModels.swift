@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AppsAppAutoscaling domain models
-
 /// Settings for scaling the component based on CPU utilization.
-public struct AppAutoscalingSpecMetricsCpu: Codable {
+public struct AppAutoscalingSpecMetricsCpu: Codable, Sendable {
     /// The average target CPU utilization for the component.
     /// - Example: 75
     public var percent: Int?
@@ -50,7 +48,7 @@ extension AppAutoscalingSpecMetricsCpu {
 }
 
 /// Settings for scaling the component based on request duration.
-public struct AppAutoscalingSpecServiceMetricsRequestDuration: Codable {
+public struct AppAutoscalingSpecServiceMetricsRequestDuration: Codable, Sendable {
     /// The p95 target request duration in milliseconds for the component.
     /// - Example: 500
     public var p95Milliseconds: Int?
@@ -93,8 +91,7 @@ extension AppAutoscalingSpecServiceMetricsRequestDuration {
     }
 }
 
-/// Typed representation of the `AppAutoscalingSpecService` API schema.
-public struct AppAutoscalingSpecService: Codable {
+public struct AppAutoscalingSpecService: Codable, Sendable {
     /// The minimum amount of instances for this component.
     /// - Example: 2
     public var minInstanceCount: Int?
@@ -102,7 +99,6 @@ public struct AppAutoscalingSpecService: Codable {
     /// your application requires more than 250 instances.
     /// - Example: 3
     public var maxInstanceCount: Int?
-    /// Optional object value serialized in the `metrics` wire field.
     public var metrics: AppAutoscalingSpecServiceMetrics?
 
     enum CodingKeys: String, CodingKey {
@@ -176,7 +172,7 @@ extension AppAutoscalingSpecService {
 }
 
 /// Settings for scaling the component based on requests per second.
-public struct AppAutoscalingSpecServiceMetricsRequestsPerSecond: Codable {
+public struct AppAutoscalingSpecServiceMetricsRequestsPerSecond: Codable, Sendable {
     /// The target number of requests per second per instance for the component.
     /// - Example: 100
     public var perInstance: Int?
@@ -220,7 +216,7 @@ extension AppAutoscalingSpecServiceMetricsRequestsPerSecond {
 }
 
 /// Configuration for automatically scaling this component based on metrics.
-public struct AppAutoscalingSpec: Codable {
+public struct AppAutoscalingSpec: Codable, Sendable {
     /// The minimum amount of instances for this component.
     /// - Example: 2
     public var minInstanceCount: Int?
@@ -302,7 +298,7 @@ extension AppAutoscalingSpec {
 }
 
 /// The metrics that the component is scaled on.
-public struct AppAutoscalingSpecMetrics: Codable {
+public struct AppAutoscalingSpecMetrics: Codable, Sendable {
     /// Settings for scaling the component based on CPU utilization.
     public var cpu: AppAutoscalingSpecMetricsCpu?
 
@@ -322,8 +318,7 @@ extension AppAutoscalingSpecMetrics {
     }
 }
 
-/// Optional object value serialized in the `metrics` wire field.
-public struct AppAutoscalingSpecServiceMetrics: Codable {
+public struct AppAutoscalingSpecServiceMetrics: Codable, Sendable {
     /// Settings for scaling the component based on requests per second.
     public var requestsPerSecond: AppAutoscalingSpecServiceMetricsRequestsPerSecond?
     /// Settings for scaling the component based on request duration.

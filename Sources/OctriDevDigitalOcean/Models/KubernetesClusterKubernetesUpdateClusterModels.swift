@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesCluster domain models
-
-/// Typed representation of the `ClusterUpdateRequest` API schema.
-public struct ClusterUpdateRequest: Codable {
+public struct ClusterUpdateRequest: Codable, Sendable {
     /// A human-readable name for a Kubernetes cluster.
     /// - Example: "prod-cluster-01"
     public var name: String
@@ -95,7 +92,7 @@ public struct ClusterUpdateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case maintenancePolicy = "maintenance_policy"
         case controlPlaneFirewall = "control_plane_firewall"
         case clusterAutoscalerConfiguration = "cluster_autoscaler_configuration"

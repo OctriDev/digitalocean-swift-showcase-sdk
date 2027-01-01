@@ -3,10 +3,8 @@
 
 import Foundation
 
-// MicroVMsPublicPreview domain models
-
 /// The default region, sizes, prices, account limits, and features available to your team.
-public struct MicrovmOptions: Codable, SdkResource {
+public struct MicrovmOptions: Codable, Sendable, SdkResource {
     /// The slug of the region MicroVMs are created in by default.
     /// - Example: "mkc1"
     public var defaultRegion: String?
@@ -55,7 +53,7 @@ extension MicrovmOptions {
 }
 
 /// The compute price of the size.
-public struct MicrovmOptionsSizesItemPricing: Codable {
+public struct MicrovmOptionsSizesItemPricing: Codable, Sendable {
     /// The price per hour of running time, in USD.
     /// - Example: 0.039
     public var pricePerHour: Double?
@@ -82,8 +80,7 @@ extension MicrovmOptionsSizesItemPricing {
     }
 }
 
-/// Required object value serialized in the `sizes[]` wire field.
-public struct MicrovmOptionsSizesItem: Codable {
+public struct MicrovmOptionsSizesItem: Codable, Sendable {
     /// The number of vCPUs.
     /// - Example: 1
     public var cpu: Int?
@@ -140,8 +137,7 @@ extension MicrovmOptionsSizesItem {
     }
 }
 
-/// Required object value serialized in the `features[]` wire field.
-public struct MicrovmOptionsFeaturesItem: Codable {
+public struct MicrovmOptionsFeaturesItem: Codable, Sendable {
     /// The name of the feature.
     /// - Example: "exec_pty"
     public var name: String?
@@ -169,7 +165,7 @@ extension MicrovmOptionsFeaturesItem {
 }
 
 /// Per-resource rates, in USD.
-public struct MicrovmOptionsResourcePricing: Codable {
+public struct MicrovmOptionsResourcePricing: Codable, Sendable {
     /// The price per vCPU per hour of running time.
     /// - Example: 0.022
     public var pricePerVcpuHour: Double?
@@ -214,7 +210,7 @@ extension MicrovmOptionsResourcePricing {
 }
 
 /// Your team's MicroVM limits.
-public struct MicrovmOptionsAccountLimits: Codable {
+public struct MicrovmOptionsAccountLimits: Codable, Sendable {
     /// The maximum number of MicroVMs, counting both running and paused MicroVMs.
     /// - Example: 1000
     public var maxTotalCount: Int?

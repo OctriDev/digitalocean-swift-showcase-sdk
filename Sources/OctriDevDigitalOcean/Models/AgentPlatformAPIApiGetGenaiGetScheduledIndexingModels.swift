@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetScheduledIndexingOutput` API schema.
-public struct ApiGetScheduledIndexingOutput: Codable, SdkResource {
+public struct ApiGetScheduledIndexingOutput: Codable, Sendable, SdkResource {
     /// Metadata for scheduled indexing entries
     public var indexingInfo: ApiScheduledIndexingInfo?
     public var sdkResource = SdkResourceContext()

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `ListNamespaces` API schema.
-public struct ListNamespaces: Codable, SdkResource {
+public struct ListNamespaces: Codable, Sendable, SdkResource {
     public var namespaces: [NamespaceInfo]?
     public var sdkResource = SdkResourceContext()
 

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
-/// Typed representation of the `ResolveHitlRequest` API schema.
-public struct ResolveHitlRequest: Codable {
+public struct ResolveHitlRequest: Codable, Sendable {
     /// HITLOutcome is the user's decision on a HITL request. DEFER backs off this attempt without treating it as a
     /// rejection.
     /// - Example: "HITL_OUTCOME_UNSPECIFIED"

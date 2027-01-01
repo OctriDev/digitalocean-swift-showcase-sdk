@@ -3,8 +3,6 @@
 
 import Foundation
 
-// AgentPlatformAPIApiDelete domain models
-
 public typealias ApiDeleteCustomEvaluationMetricOutput = [String: JSONValue]
 
 public typealias ApiDeleteEvaluationDatasetOutput = [String: JSONValue]
@@ -12,7 +10,7 @@ public typealias ApiDeleteEvaluationDatasetOutput = [String: JSONValue]
 public typealias ApiDeleteModelEvaluationPresetOutput = [String: JSONValue]
 
 /// Output for deleting a simulation run.
-public struct ApiDeleteSimulationRunOutput: Codable, SdkResource {
+public struct ApiDeleteSimulationRunOutput: Codable, Sendable, SdkResource {
     /// UUID of the deleted run.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var runUuid: String?
@@ -34,8 +32,7 @@ extension ApiDeleteSimulationRunOutput {
     }
 }
 
-/// Typed representation of the `ApiDeleteModelAPIKeyOutput` API schema.
-public struct ApiDeleteModelAPIKeyOutput: Codable, SdkResource {
+public struct ApiDeleteModelAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Model API Key Info
     public var apiKeyInfo: ApiModelAPIKeyInfo?
     public var sdkResource = SdkResourceContext()
@@ -57,7 +54,7 @@ extension ApiDeleteModelAPIKeyOutput {
 }
 
 /// DeleteOpenAIAPIKeyOutput is used to return the deleted OpenAI API key.
-public struct ApiDeleteOpenAIAPIKeyOutput: Codable, SdkResource {
+public struct ApiDeleteOpenAIAPIKeyOutput: Codable, Sendable, SdkResource {
     /// OpenAI API Key Info
     public var apiKeyInfo: ApiOpenAIAPIKeyInfo?
     public var sdkResource = SdkResourceContext()
@@ -78,8 +75,7 @@ extension ApiDeleteOpenAIAPIKeyOutput {
     }
 }
 
-/// Typed representation of the `ApiDeleteScheduledIndexingOutput` API schema.
-public struct ApiDeleteScheduledIndexingOutput: Codable, SdkResource {
+public struct ApiDeleteScheduledIndexingOutput: Codable, Sendable, SdkResource {
     /// Metadata for scheduled indexing entries
     public var indexingInfo: ApiScheduledIndexingInfo?
     public var sdkResource = SdkResourceContext()
@@ -101,7 +97,7 @@ extension ApiDeleteScheduledIndexingOutput {
 }
 
 /// Information about a deleted model router
-public struct ApiDeleteModelRouterOutput: Codable, SdkResource {
+public struct ApiDeleteModelRouterOutput: Codable, Sendable, SdkResource {
     /// The id of the deleted model router
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var uuid: String?
@@ -124,7 +120,7 @@ extension ApiDeleteModelRouterOutput {
 }
 
 /// Information about a deleted knowledge base
-public struct ApiDeleteKnowledgeBaseOutput: Codable, SdkResource {
+public struct ApiDeleteKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     /// The id of the deleted knowledge base
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var uuid: String?
@@ -147,7 +143,7 @@ extension ApiDeleteKnowledgeBaseOutput {
 }
 
 /// Information about a newly deleted knowledge base data source
-public struct ApiDeleteKnowledgeBaseDataSourceOutput: Codable, SdkResource {
+public struct ApiDeleteKnowledgeBaseDataSourceOutput: Codable, Sendable, SdkResource {
     /// Data source id
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var dataSourceUuid: String?
@@ -175,8 +171,7 @@ extension ApiDeleteKnowledgeBaseDataSourceOutput {
     }
 }
 
-/// Typed representation of the `ApiDeleteModelEvaluationRunOutputPublic` API schema.
-public struct ApiDeleteModelEvaluationRunOutputPublic: Codable, SdkResource {
+public struct ApiDeleteModelEvaluationRunOutputPublic: Codable, Sendable, SdkResource {
     /// Error message if deletion failed
     /// - Example: "example string"
     public var error: String?
@@ -205,7 +200,7 @@ extension ApiDeleteModelEvaluationRunOutputPublic {
 }
 
 /// DeleteAnthropicAPIKeyOutput is used to return the deleted Anthropic API key.
-public struct ApiDeleteAnthropicAPIKeyOutput: Codable, SdkResource {
+public struct ApiDeleteAnthropicAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Anthropic API Key Info
     public var apiKeyInfo: ApiAnthropicAPIKeyInfo?
     public var sdkResource = SdkResourceContext()
@@ -226,8 +221,7 @@ extension ApiDeleteAnthropicAPIKeyOutput {
     }
 }
 
-/// Typed representation of the `ApiDeleteWorkspaceOutput` API schema.
-public struct ApiDeleteWorkspaceOutput: Codable, SdkResource {
+public struct ApiDeleteWorkspaceOutput: Codable, Sendable, SdkResource {
     /// Workspace
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var workspaceUuid: String?
@@ -250,7 +244,7 @@ extension ApiDeleteWorkspaceOutput {
 }
 
 /// Output for deleting a scenario set.
-public struct ApiDeleteScenarioSetOutput: Codable, SdkResource {
+public struct ApiDeleteScenarioSetOutput: Codable, Sendable, SdkResource {
     /// UUID of the deleted scenario set.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var scenarioSetUuid: String?
@@ -272,8 +266,7 @@ extension ApiDeleteScenarioSetOutput {
     }
 }
 
-/// Typed representation of the `ApiDeleteAgentAPIKeyOutput` API schema.
-public struct ApiDeleteAgentAPIKeyOutput: Codable, SdkResource {
+public struct ApiDeleteAgentAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Agent API Key Info
     public var apiKeyInfo: ApiAgentAPIKeyInfo?
     public var sdkResource = SdkResourceContext()
@@ -295,7 +288,7 @@ extension ApiDeleteAgentAPIKeyOutput {
 }
 
 /// Response containing delete operation status (public)
-public struct ApiDeleteCustomModelOutputPublic: Codable, SdkResource {
+public struct ApiDeleteCustomModelOutputPublic: Codable, Sendable, SdkResource {
     /// Error message if deletion failed
     /// - Example: "example string"
     public var error: String?
@@ -324,7 +317,7 @@ extension ApiDeleteCustomModelOutputPublic {
 }
 
 /// Info about a deleted agent
-public struct ApiDeleteAgentOutput: Codable, SdkResource {
+public struct ApiDeleteAgentOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()

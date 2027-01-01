@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
-/// results.
+    /// Lists deployments for a specific app. Filter by deployment type and use `page` and `per_page` to paginate the
+    /// results.
     ///
     /// List all deployments of an app.
     public func listDeployments(
@@ -29,9 +29,9 @@ extension AppsNamespace {
         )
     }
 
-/// Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
-/// deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
-/// response includes the deployment record and its current phase.
+    /// Creates a deployment for a specific app by pulling the latest changes from its repository and scheduling a new
+    /// deployment. Set `force_build` to build the app from source even when an existing cached build can be reused. The
+    /// response includes the deployment record and its current phase.
     ///
     /// Creating an app deployment will pull the latest changes from your repository and schedule a new deployment for
     /// your app.
@@ -48,8 +48,8 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and inspect
-/// its phase and progress to check its current state.
+    /// Retrieves details for a specific deployment of an app. Use both identifiers to select the deployment, and
+    /// inspect its phase and progress to check its current state.
     ///
     /// Retrieve information about an app deployment.
     public func getDeployment(
@@ -65,8 +65,8 @@ extension AppsNamespace {
         )
     }
 
-/// Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
-/// deployment to stop. The response contains the deployment after it has been cancelled.
+    /// Cancels an in-progress deployment for a specific app. Use the app and deployment identifiers to select the
+    /// deployment to stop. The response contains the deployment after it has been cancelled.
     ///
     /// Immediately cancel an in-progress deployment.
     public func cancelDeployment(
@@ -82,8 +82,8 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either real-time
-/// logs of an in-progress or active deployment or archived logs of a past deployment.
+    /// Retrieve the logs of a past, in-progress, or active deployment. The response will include links to either
+    /// real-time logs of an in-progress or active deployment or archived logs of a past deployment.
     public func getLogs(
         appId: String,
         deploymentId: String,
@@ -105,9 +105,9 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will be
-/// limited to only that component. The response will include links to either real-time logs of an in-progress or active
-/// deployment or archived logs of a past deployment.
+    /// Retrieve the logs of a past, in-progress, or active deployment. If a component name is specified, the logs will
+    /// be limited to only that component. The response will include links to either real-time logs of an in-progress or
+    /// active deployment or archived logs of a past deployment.
     public func getLogsAggregate(
         appId: String,
         deploymentId: String,
@@ -127,10 +127,10 @@ extension AppsNamespace {
         )
     }
 
-/// Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
-/// deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
-/// specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent changes
-/// or such scripting around them.
+    /// Returns a websocket URL that allows sending/receiving console input and output to a component of the specified
+    /// deployment if one exists. Optionally, the instance_name parameter can be provided to retrieve the exec URL for a
+    /// specific instance. Note that instances are ephemeral; therefore, we recommended to avoid making persistent
+    /// changes or such scripting around them.
     public func getExec(
         appId: String,
         deploymentId: String,

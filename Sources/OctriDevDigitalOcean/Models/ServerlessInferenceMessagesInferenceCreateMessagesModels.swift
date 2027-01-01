@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ServerlessInferenceMessages domain models
-
-public indirect enum MessagesRequestContentBlockParam {
+public indirect enum MessagesRequestContentBlockParam: Sendable {
     case messagesRequestTextBlockParam(MessagesRequestTextBlockParam)
     case messagesImageBlockParam(MessagesImageBlockParam)
     case messagesToolUseBlockParam(MessagesToolUseBlockParam)
@@ -54,7 +52,7 @@ extension MessagesRequestContentBlockParam {
     }
 }
 
-public indirect enum MessagesResponseContentBlock {
+public indirect enum MessagesResponseContentBlock: Sendable {
     case messagesResponseTextBlock(MessagesResponseTextBlock)
     case messagesResponseToolUseBlock(MessagesResponseToolUseBlock)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -97,7 +95,7 @@ extension MessagesResponseContentBlock {
     }
 }
 
-public indirect enum MessagesToolChoiceParam {
+public indirect enum MessagesToolChoiceParam: Sendable {
     case stringValue(String)
     case messagesToolChoiceParamObject(MessagesToolChoiceParamObject)
 }
@@ -132,7 +130,7 @@ extension MessagesToolChoiceParam: ExpressibleByStringLiteral {
 
 /// One server-sent event (SSE) JSON payload when `stream` is true. Each event line contains a JSON object after the
 /// `data:` prefix.
-public struct MessagesStreamEvent: Codable {
+public struct MessagesStreamEvent: Codable, Sendable {
     /// SSE event type.
     public var type: MessagesStreamEventType
     /// Present on `message_start`; initial message metadata.
@@ -186,7 +184,7 @@ extension MessagesStreamEvent {
 
 /// Non-streaming assistant message from `POST /v1/messages`. `type` is always `message` and `role` is always
 /// `assistant`.
-public struct MessagesCreateResponse: Codable {
+public struct MessagesCreateResponse: Codable, Sendable {
     /// Unique identifier for this message object.
     /// - Example: "msg_01AbCdEfGhIjKlMnOpQrStUv"
     public var id: String
@@ -254,7 +252,7 @@ extension MessagesCreateResponse {
     }
 }
 
-public indirect enum MessagesApiMessageParamContent {
+public indirect enum MessagesApiMessageParamContent: Sendable {
     case stringValue(String)
     case messagesRequestContentBlockParamList([MessagesRequestContentBlockParam])
 }
@@ -288,7 +286,7 @@ extension MessagesApiMessageParamContent: ExpressibleByStringLiteral {
 }
 
 /// Tool definition the model may call (`name`, JSON Schema for `input`).
-public struct MessagesToolDefinitionParam: Codable {
+public struct MessagesToolDefinitionParam: Codable, Sendable {
     /// Tool name referenced in `tool_use` blocks.
     /// - Example: "get_weather"
     public var name: String
@@ -320,7 +318,7 @@ extension MessagesToolDefinitionParam {
     }
 }
 
-public indirect enum MessagesCreateRequestSystem {
+public indirect enum MessagesCreateRequestSystem: Sendable {
     case stringValue(String)
     case messagesRequestTextBlockParamList([MessagesRequestTextBlockParam])
 }
@@ -354,7 +352,7 @@ extension MessagesCreateRequestSystem: ExpressibleByStringLiteral {
 }
 
 /// Optional request metadata.
-public struct MessagesCreateRequestMetadata: Codable {
+public struct MessagesCreateRequestMetadata: Codable, Sendable {
     /// Opaque identifier for the end user (for example a UUID or hash). Do not include PII.
     /// - Example: "550e8400-e29b-41d4-a716-446655440000"
     public var userId: String?
@@ -376,7 +374,7 @@ extension MessagesCreateRequestMetadata {
 }
 
 /// A text content block in a request message.
-public struct MessagesRequestTextBlockParam: Codable {
+public struct MessagesRequestTextBlockParam: Codable, Sendable {
     /// Block type identifier.
     /// - Example: "text"
     public var type: MessagesRequestTextBlockParamType
@@ -405,8 +403,7 @@ extension MessagesRequestTextBlockParam {
     }
 }
 
-/// Required object value serialized in the `error` wire field.
-public struct MessagesCreateErrorResponseError: Codable {
+public struct MessagesCreateErrorResponseError: Codable, Sendable {
     /// Machine-readable error code.
     /// - Example: "invalid_request_error"
     public var type: String
@@ -435,7 +432,7 @@ extension MessagesCreateErrorResponseError {
 
 /// One turn in the conversation. Roles are `user` or `assistant` (no `system` role; use the top-level `system`
 /// field). Content may be a string (equivalent to a single text block) or an array of content blocks.
-public struct MessagesApiMessageParam: Codable {
+public struct MessagesApiMessageParam: Codable, Sendable {
     /// Speaker role for this message.
     /// - Example: "user"
     public var role: MessagesApiMessageParamRole
@@ -463,11 +460,9 @@ extension MessagesApiMessageParam {
 }
 
 /// Result for a prior `tool_use` block, returned to the model.
-public struct MessagesToolResultBlockParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct MessagesToolResultBlockParam: Codable, Sendable {
     /// - Example: "tool_result"
     public var type: MessagesToolResultBlockParamType
-    /// Required `string` value serialized in the `tool_use_id` wire field.
     /// - Example: "toolu_01ABCdefGhIjKlMnOpQrStUv"
     public var toolUseId: String
     /// Tool output as plain text or structured objects.
@@ -502,7 +497,7 @@ extension MessagesToolResultBlockParam {
     }
 }
 
-public indirect enum MessagesToolResultBlockParamContent {
+public indirect enum MessagesToolResultBlockParamContent: Sendable {
     case stringValue(String)
     case dictionary([[String: JSONValue]])
 }
@@ -536,7 +531,7 @@ extension MessagesToolResultBlockParamContent: ExpressibleByStringLiteral {
 }
 
 /// Token usage for a non-streaming `POST /v1/messages` response.
-public struct MessagesUsage: Codable {
+public struct MessagesUsage: Codable, Sendable {
     /// Number of input tokens billed for this request.
     /// - Example: 42
     public var inputTokens: Int

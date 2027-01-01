@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Public parameters for requesting scenario set upload presigned URLs.
-public struct ApiCreateScenarioSetUploadPresignedUrlsInputPublic: Codable {
+public struct ApiCreateScenarioSetUploadPresignedUrlsInputPublic: Codable, Sendable {
     /// A list of files to generate presigned URLs for.
     public var files: [ApiPresignedUrlFile]?
 

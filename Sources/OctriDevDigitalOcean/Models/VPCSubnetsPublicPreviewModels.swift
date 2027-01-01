@@ -3,14 +3,9 @@
 
 import Foundation
 
-// VPCSubnetsPublicPreview domain models
-
-/// Typed representation of the `AllVpcSubnets` API schema.
-public struct AllVpcSubnets: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllVpcSubnets: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var vpcSubnet: [VpcSubnet]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -36,9 +31,7 @@ extension AllVpcSubnets {
     }
 }
 
-/// Typed representation of the `SingleVpcSubnet` API schema.
-public struct SingleVpcSubnet: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc_subnet` wire field.
+public struct SingleVpcSubnet: Codable, Sendable, SdkResource {
     public var vpcSubnet: VpcSubnet?
     public var sdkResource = SdkResourceContext()
 
@@ -58,8 +51,7 @@ extension SingleVpcSubnet {
     }
 }
 
-/// Typed representation of the `VpcSubnetUpdate` API schema.
-public struct VpcSubnetUpdate: Codable {
+public struct VpcSubnetUpdate: Codable, Sendable {
     /// The new human-readable name of the VPC subnet.
     /// - Example: "renamed-subnet"
     public var name: String
@@ -84,12 +76,9 @@ extension VpcSubnetUpdate {
     }
 }
 
-/// Typed representation of the `VpcSubnetMembers` API schema.
-public struct VpcSubnetMembers: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct VpcSubnetMembers: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var members: [VpcMember]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -115,8 +104,7 @@ extension VpcSubnetMembers {
     }
 }
 
-/// Typed representation of the `VpcSubnetCreate` API schema.
-public struct VpcSubnetCreate: Codable {
+public struct VpcSubnetCreate: Codable, Sendable {
     /// The human-readable name of the VPC subnet.
     /// - Example: "new-subnet"
     public var name: String
@@ -148,7 +136,7 @@ extension VpcSubnetCreate {
 }
 
 /// Additional information about the VPC subnet.
-public struct VpcSubnetMeta: Codable {
+public struct VpcSubnetMeta: Codable, Sendable {
     /// Member statistics, excluding resources the caller is not permitted to read.
     public var stats: VpcSubnetStatistics?
 
@@ -168,8 +156,7 @@ extension VpcSubnetMeta {
     }
 }
 
-/// Typed representation of the `VpcSubnet` API schema.
-public struct VpcSubnet: Codable {
+public struct VpcSubnet: Codable, Sendable {
     /// The unique identifier of the VPC subnet.
     /// - Example: "4de7ac8b-495b-4884-9a69-1050c6793cd6"
     public var id: String
@@ -252,7 +239,7 @@ extension VpcSubnet {
 }
 
 /// Member statistics, excluding resources the caller is not permitted to read.
-public struct VpcSubnetStatistics: Codable {
+public struct VpcSubnetStatistics: Codable, Sendable {
     /// The number of members in the VPC subnet.
     /// - Example: 3
     public var members: Int?

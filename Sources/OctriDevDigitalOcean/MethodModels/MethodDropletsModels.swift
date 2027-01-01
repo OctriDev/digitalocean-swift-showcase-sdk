@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum DropletsCreateRequestBody {
+public indirect enum DropletsCreateRequestBody: Sendable {
     case dropletSingleCreateRequest(DropletSingleCreateRequest)
     case dropletMultiCreate(DropletMultiCreate)
 }
@@ -16,9 +16,10 @@ extension DropletsCreateRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,14 +40,9 @@ extension DropletsCreateRequestBody: Codable {
 }
 
 extension DropletsCreateRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(DropletSingleCreateRequest.self), sdkKeepsEveryKey(value, of: raw) {
-            return .dropletSingleCreateRequest(value)
-        }
-        if let value = try? container.decode(DropletMultiCreate.self), sdkKeepsEveryKey(value, of: raw) {
-            return .dropletMultiCreate(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(DropletSingleCreateRequest.self, as: Self.dropletSingleCreateRequest)
+        closest.offer(DropletMultiCreate.self, as: Self.dropletMultiCreate)
     }
 }
 

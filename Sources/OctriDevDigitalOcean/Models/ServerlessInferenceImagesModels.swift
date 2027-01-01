@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServerlessInferenceImages domain models
-
 /// The response from the image generation endpoint.
-public struct ImagesResponse: Codable {
+public struct ImagesResponse: Codable, Sendable {
     /// The Unix timestamp (in seconds) of when the images were created.
     /// - Example: 1677649456
     public var created: Int
@@ -72,7 +70,7 @@ extension ImagesResponse {
 }
 
 /// Detailed breakdown of input tokens.
-public struct ImagesUsageInputTokensDetails: Codable {
+public struct ImagesUsageInputTokensDetails: Codable, Sendable {
     /// The number of text tokens in the input prompt.
     /// - Example: 12
     public var textTokens: Int
@@ -99,7 +97,7 @@ extension ImagesUsageInputTokensDetails {
 }
 
 /// Token usage information for the image generation.
-public struct ImagesUsage: Codable {
+public struct ImagesUsage: Codable, Sendable {
     /// The total number of tokens (images and text) used for the image generation.
     /// - Example: 4172
     public var totalTokens: Int

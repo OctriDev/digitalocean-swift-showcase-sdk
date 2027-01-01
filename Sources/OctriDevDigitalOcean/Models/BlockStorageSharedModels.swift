@@ -3,13 +3,9 @@
 
 import Foundation
 
-// BlockStorage domain models
-
 public typealias TagsArrayRead = [String]
 
-/// Typed representation of the `Volume` API schema.
-public struct Volume: Codable, SdkResource {
-    /// Optional object value serialized in the `volume` wire field.
+public struct Volume: Codable, Sendable, SdkResource {
     public var volume: VolumeFull?
     public var sdkResource = SdkResourceContext()
 
@@ -29,8 +25,7 @@ extension Volume {
     }
 }
 
-/// Typed representation of the `VolumeBaseRead` API schema.
-public struct VolumeBaseRead: Codable {
+public struct VolumeBaseRead: Codable, Sendable {
     /// The unique identifier for the block storage volume.
     /// - Example: "506f78a4-e098-11e5-ad9f-000f53306ae1"
     public var id: String?
@@ -99,9 +94,7 @@ extension VolumeBaseRead {
     }
 }
 
-/// Typed representation of the `VolumeSnapshot` API schema.
-public struct VolumeSnapshot: Codable, SdkResource {
-    /// Optional API value serialized in the `snapshot` wire field.
+public struct VolumeSnapshot: Codable, Sendable, SdkResource {
     public var snapshot: Snapshots?
     public var sdkResource = SdkResourceContext()
 
@@ -121,8 +114,7 @@ extension VolumeSnapshot {
     }
 }
 
-/// Typed representation of the `VolumeFull` API schema.
-public struct VolumeFull: Codable {
+public struct VolumeFull: Codable, Sendable {
     /// The unique identifier for the block storage volume.
     /// - Example: "506f78a4-e098-11e5-ad9f-000f53306ae1"
     public var id: String?
@@ -151,9 +143,7 @@ public struct VolumeFull: Codable {
     /// The region that the block storage volume is located in. When setting a region, the value should be the slug
     /// identifier for the region. When you query a block storage volume, the entire region object will be returned.
     /// - Example: {"name":"New York
-    /// 1","slug":"nyc1","sizes":["s-1vcpu-1gb","s-1vcpu-2gb","s-1vcpu-3gb","s-2vcpu-2gb","s-3vcpu-1gb","s-2vcpu-4gb
-    /// ","s-4vcpu-8gb","s-6vcpu-16gb","s-8vcpu-32gb","s-12vcpu-48gb","s-16vcpu-64gb","s-20vcpu-96gb","s-24vcpu-128g
-    /// b","s-32vcpu-192gb"],"features":["private_networking","backups","ipv6","metadata"],"available":true}
+    /// 1","slug":"nyc1","sizes":["s-1vcpu-1gb","s-1vcpu-2gb","s-1vcpu-3gb","s-2vcpu-2gb","s-3vcpu-1gb","s-2vcpu-4gb","s-4vcpu-8gb","s-6vcpu-16gb","s-8vcpu-32gb","s-12vcpu-48gb","s-16vcpu-64gb","s-20vcpu-96gb","s-24vcpu-128gb","s-32vcpu-192gb"],"features":["private_networking","backups","ipv6","metadata"],"available":true}
     public var region: Region?
     /// The type of filesystem currently in-use on the volume.
     /// - Example: "ext4"

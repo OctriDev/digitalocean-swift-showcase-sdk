@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Information about an updated knowledge base
-public struct ApiUpdateKnowledgeBaseOutput: Codable, SdkResource {
+public struct ApiUpdateKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     /// Knowledgebase Description
     public var knowledgeBase: ApiKnowledgeBase?
     public var sdkResource = SdkResourceContext()
@@ -28,7 +26,7 @@ extension ApiUpdateKnowledgeBaseOutput {
 }
 
 /// Information about updating a knowledge base
-public struct ApiUpdateKnowledgeBaseInputPublic: Codable {
+public struct ApiUpdateKnowledgeBaseInputPublic: Codable, Sendable {
     /// The id of the DigitalOcean database this knowledge base will use, optional.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var databaseId: String?

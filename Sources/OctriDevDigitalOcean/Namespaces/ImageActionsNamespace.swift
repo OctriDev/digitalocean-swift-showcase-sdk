@@ -7,13 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ImageActionsNamespace {
+public final class ImageActionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To retrieve all actions that have been executed on an image, send a GET request to `/v2/images/$IMAGE_ID/actions`.
+    /// To retrieve all actions that have been executed on an image, send a GET request to
+    /// `/v2/images/$IMAGE_ID/actions`.
     public func list(imageId: Int, requestOptions: RequestOptions? = nil) async throws -> GetImageActionsResponse {
         return try await ImageActionsMethods.imageActionsList(
             config: config,
@@ -22,9 +23,9 @@ public class ImageActionsNamespace {
         )
     }
 
-/// Triggers an action on an image to convert it to a snapshot or transfer it to another region. Set `type` to `convert`
-/// or `transfer`, and provide `region` when transferring. The 201 response includes an action object you can use to
-/// track the action's status.
+    /// Triggers an action on an image to convert it to a snapshot or transfer it to another region. Set `type` to
+    /// `convert` or `transfer`, and provide `region` when transferring. The 201 response includes an action object you
+    /// can use to track the action's status.
     ///
     /// The following actions are available on an Image. ## Convert an Image to a Snapshot To convert an image, for
     /// example, a backup to a snapshot, send a POST request to `/v2/images/$IMAGE_ID/actions`. Set the `type` attribute
@@ -44,7 +45,8 @@ public class ImageActionsNamespace {
         )
     }
 
-/// To retrieve the status of an image action, send a GET request to `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
+    /// To retrieve the status of an image action, send a GET request to
+    /// `/v2/images/$IMAGE_ID/actions/$IMAGE_ACTION_ID`.
     public func get(imageId: Int, actionId: Int, requestOptions: RequestOptions? = nil) async throws -> Action {
         return try await ImageActionsMethods.imageActionsGet(
             config: config,

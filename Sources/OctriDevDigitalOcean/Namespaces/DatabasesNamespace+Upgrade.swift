@@ -8,8 +8,9 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To upgrade the major version of a database, send a PUT request to `/v2/databases/$DATABASE_ID/upgrade`, specifying
-/// the target version. A successful request will receive a 204 No Content status code with no body in response.
+    /// To upgrade the major version of a database, send a PUT request to `/v2/databases/$DATABASE_ID/upgrade`,
+    /// specifying the target version. A successful request will receive a 204 No Content status code with no body in
+    /// response.
     @discardableResult
     public func updateMajorVersion(
         databaseClusterUuid: String,

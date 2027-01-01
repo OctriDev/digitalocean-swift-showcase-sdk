@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Typed representation of the `Users` API schema.
-public struct Users: Codable, SdkResource {
-    /// Optional array value serialized in the `users` wire field.
+public struct Users: Codable, Sendable, SdkResource {
     public var users: [DatabaseUser]?
     public var sdkResource = SdkResourceContext()
 

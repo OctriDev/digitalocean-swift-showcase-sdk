@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `DropletBackupPolicyResponse` API schema.
-public struct DropletBackupPolicyResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `policy` wire field.
+public struct DropletBackupPolicyResponse: Codable, Sendable, SdkResource {
     public var policy: DropletBackupPolicyRecord?
     public var sdkResource = SdkResourceContext()
 

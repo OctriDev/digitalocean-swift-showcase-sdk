@@ -3,10 +3,7 @@
 
 import Foundation
 
-// FloatingIPActions domain models
-
-/// Typed representation of the `FloatingIPsAction` API schema.
-public struct FloatingIPsAction: Codable {
+public struct FloatingIPsAction: Codable, Sendable {
     /// The type of action to initiate for the floating IP.
     public var type: FloatingIPsActionType
 
@@ -28,8 +25,7 @@ extension FloatingIPsAction {
     }
 }
 
-/// Typed representation of the `FloatingIpActionAssign` API schema.
-public struct FloatingIpActionAssign: Codable {
+public struct FloatingIpActionAssign: Codable, Sendable {
     /// The type of action to initiate for the floating IP.
     public var type: FloatingIPsActionType
     /// The ID of the Droplet that the floating IP will be assigned to.
@@ -57,12 +53,9 @@ extension FloatingIpActionAssign {
     }
 }
 
-/// Typed representation of the `FloatingIpActions` API schema.
-public struct FloatingIpActions: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct FloatingIpActions: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var actions: [Action]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -88,8 +81,7 @@ extension FloatingIpActions {
     }
 }
 
-/// Typed representation of the `FloatingIpActionUnassign` API schema.
-public struct FloatingIpActionUnassign: Codable {
+public struct FloatingIpActionUnassign: Codable, Sendable {
     /// The type of action to initiate for the floating IP.
     public var type: FloatingIPsActionType
 
@@ -111,9 +103,7 @@ extension FloatingIpActionUnassign {
     }
 }
 
-/// Typed representation of the `FloatingIpAction` API schema.
-public struct FloatingIpAction: Codable, SdkResource {
-    /// Optional object value serialized in the `action` wire field.
+public struct FloatingIpAction: Codable, Sendable, SdkResource {
     public var action: FloatingIpActionAction?
     public var sdkResource = SdkResourceContext()
 
@@ -133,8 +123,7 @@ extension FloatingIpAction {
     }
 }
 
-/// Optional object value serialized in the `action` wire field.
-public struct FloatingIpActionAction: Codable {
+public struct FloatingIpActionAction: Codable, Sendable {
     /// A unique numeric ID that can be used to identify and reference an action.
     /// - Example: 36804636
     public var id: Int?
@@ -157,7 +146,6 @@ public struct FloatingIpActionAction: Codable {
     /// The type of resource that the action is associated with.
     /// - Example: "droplet"
     public var resourceType: String?
-    /// Optional object value serialized in the `region` wire field.
     public var region: Region?
     /// A human-readable string that is used as a unique identifier for each region.
     /// - Example: "nyc3"
@@ -239,7 +227,7 @@ extension FloatingIpActionAction {
 }
 
 /// The type of action to initiate for the floating IP.
-public enum FloatingIPsActionType: String, CaseIterable, Codable {
+public enum FloatingIPsActionType: String, CaseIterable, Codable, Sendable {
     case assign
     case unassign
     public init(from decoder: Decoder) throws {

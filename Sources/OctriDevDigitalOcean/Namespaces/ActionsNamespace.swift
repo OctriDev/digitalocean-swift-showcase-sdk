@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ActionsNamespace {
+public final class ActionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// This will be the entire list of actions taken on your account, so it will be quite large. As with any large
-/// collection returned by the API, the results will be paginated with only 20 on each page by default.
+    /// This will be the entire list of actions taken on your account, so it will be quite large. As with any large
+    /// collection returned by the API, the results will be paginated with only 20 on each page by default.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -28,7 +28,7 @@ public class ActionsNamespace {
         )
     }
 
-/// To retrieve a specific action object, send a GET request to `/v2/actions/$ACTION_ID`.
+    /// To retrieve a specific action object, send a GET request to `/v2/actions/$ACTION_ID`.
     public func get(actionId: Int, requestOptions: RequestOptions? = nil) async throws -> ActionResponse {
         return try await ActionsMethods.actionsGet(config: config, actionId: actionId, requestOptions: requestOptions)
     }

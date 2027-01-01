@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Droplets domain models
-
-/// Typed representation of the `DropletBackupPolicyRecord` API schema.
-public struct DropletBackupPolicyRecord: Codable {
+public struct DropletBackupPolicyRecord: Codable, Sendable {
     /// The unique identifier for the Droplet.
     /// - Example: 7101383
     public var dropletId: Int?
@@ -48,8 +45,7 @@ extension DropletBackupPolicyRecord {
     }
 }
 
-/// Typed representation of the `DropletSnapshot` API schema.
-public struct DropletSnapshot: Codable {
+public struct DropletSnapshot: Codable, Sendable {
     /// The unique identifier for the snapshot or backup.
     /// - Example: 6372321
     public var id: Int

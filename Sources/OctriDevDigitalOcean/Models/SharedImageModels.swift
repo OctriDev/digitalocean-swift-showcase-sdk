@@ -3,14 +3,11 @@
 
 import Foundation
 
-// SharedImage domain models
-
 public typealias ImageDescription = String
 
 public typealias ImageName = String
 
-/// Typed representation of the `Image` API schema.
-public struct Image: Codable {
+public struct Image: Codable, Sendable {
     /// A unique number that can be used to identify and reference a specific image.
     /// - Example: 7555620
     public var id: Int?

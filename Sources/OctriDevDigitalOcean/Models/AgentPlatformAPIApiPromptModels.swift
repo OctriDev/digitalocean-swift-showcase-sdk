@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiPrompt domain models
-
-/// Typed representation of the `ApiPromptChunk` API schema.
-public struct ApiPromptChunk: Codable {
+public struct ApiPromptChunk: Codable, Sendable {
     /// The usage percentage of the chunk.
     /// - Example: 123
     public var chunkUsagePct: Double?
@@ -57,20 +54,17 @@ extension ApiPromptChunk {
     }
 }
 
-/// Typed representation of the `ApiPrompt` API schema.
-public struct ApiPrompt: Codable {
+public struct ApiPrompt: Codable, Sendable {
     /// The evaluated trace spans.
     public var evaluationTraceSpans: [ApiEvaluationTraceSpan]?
     /// The ground truth for the prompt.
     /// - Example: "example string"
     public var groundTruth: String?
-    /// Optional `string` value serialized in the `input` wire field.
     /// - Example: "example string"
     public var input: String?
     /// The number of input tokens used in the prompt.
     /// - Example: "12345"
     public var inputTokens: String?
-    /// Optional `string` value serialized in the `output` wire field.
     /// - Example: "example string"
     public var output: String?
     /// The number of output tokens used in the prompt.

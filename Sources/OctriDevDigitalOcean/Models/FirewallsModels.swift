@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Firewalls domain models
-
-/// Typed representation of the `GetFirewallResponse` API schema.
-public struct GetFirewallResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `firewall` wire field.
+public struct GetFirewallResponse: Codable, Sendable, SdkResource {
     public var firewall: Firewall?
     public var sdkResource = SdkResourceContext()
 
@@ -27,12 +23,9 @@ extension GetFirewallResponse {
     }
 }
 
-/// Typed representation of the `ListFirewallsResponse` API schema.
-public struct ListFirewallsResponse: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ListFirewallsResponse: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var firewalls: [Firewall]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -58,8 +51,7 @@ extension ListFirewallsResponse {
     }
 }
 
-/// Typed representation of the `FirewallRequest` API schema.
-public struct FirewallRequest: Codable {
+public struct FirewallRequest: Codable, Sendable {
     /// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent
     /// characters must either be alphanumeric characters, a period (.), or a dash (-).
     /// - Example: "firewall"
@@ -68,9 +60,7 @@ public struct FirewallRequest: Codable {
     /// - Example: [8043964]
     public var dropletIds: [Int]?
     public var tags: ExistingTagsArray?
-    /// Optional array value serialized in the `inbound_rules` wire field.
     public var inboundRules: [FirewallRulesInboundRulesItem]?
-    /// Optional array value serialized in the `outbound_rules` wire field.
     public var outboundRules: [FirewallRulesOutboundRulesItem]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -84,7 +74,7 @@ public struct FirewallRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case dropletIds = "droplet_ids"
         case inboundRules = "inbound_rules"
         case outboundRules = "outbound_rules"
@@ -136,9 +126,7 @@ extension FirewallRequest {
     }
 }
 
-/// Typed representation of the `CreateFirewallResponse` API schema.
-public struct CreateFirewallResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `firewall` wire field.
+public struct CreateFirewallResponse: Codable, Sendable, SdkResource {
     public var firewall: Firewall?
     public var sdkResource = SdkResourceContext()
 
@@ -158,9 +146,7 @@ extension CreateFirewallResponse {
     }
 }
 
-/// Typed representation of the `PutFirewallResponse` API schema.
-public struct PutFirewallResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `firewall` wire field.
+public struct PutFirewallResponse: Codable, Sendable, SdkResource {
     public var firewall: Firewall?
     public var sdkResource = SdkResourceContext()
 

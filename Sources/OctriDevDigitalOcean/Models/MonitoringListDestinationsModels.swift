@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Monitoring domain models
-
-/// Typed representation of the `MonitoringListDestinations` API schema.
-public struct MonitoringListDestinations: Codable, SdkResource {
-    /// Optional array value serialized in the `destinations` wire field.
+public struct MonitoringListDestinations: Codable, Sendable, SdkResource {
     public var destinations: [DestinationOmitCredentials]?
     public var sdkResource = SdkResourceContext()
 

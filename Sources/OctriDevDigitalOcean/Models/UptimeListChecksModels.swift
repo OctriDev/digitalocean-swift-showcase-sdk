@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Uptime domain models
-
-/// Typed representation of the `AllChecks` API schema.
-public struct AllChecks: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllChecks: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var checks: [Check]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

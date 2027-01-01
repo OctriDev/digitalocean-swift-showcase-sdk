@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AppsMethods {
-    public struct AppsGetJobInvocationLogsOptions: Codable {
+    public struct AppsGetJobInvocationLogsOptions: Codable, Sendable {
         public var appId: String
         public var jobName: String
         public var jobInvocationId: String

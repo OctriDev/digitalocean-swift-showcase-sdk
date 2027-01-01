@@ -81,7 +81,7 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListTriggersPage {
+    public struct HarnessListTriggersPage: Sendable {
         public let data: ListTriggersResponse
         public let items: [Trigger]
         public let hasMore: Bool

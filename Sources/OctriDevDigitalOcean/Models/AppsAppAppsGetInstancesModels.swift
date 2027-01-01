@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsApp domain models
-
-/// Typed representation of the `AppInstance` API schema.
-public struct AppInstance: Codable {
+public struct AppInstance: Codable, Sendable {
     /// Name of the component, from the app spec.
     /// - Example: "sample-golang"
     public var componentName: String?
@@ -50,9 +47,7 @@ extension AppInstance {
     }
 }
 
-/// Typed representation of the `AppInstances` API schema.
-public struct AppInstances: Codable, SdkResource {
-    /// Optional array value serialized in the `instances` wire field.
+public struct AppInstances: Codable, Sendable, SdkResource {
     public var instances: [AppInstance]?
     public var sdkResource = SdkResourceContext()
 

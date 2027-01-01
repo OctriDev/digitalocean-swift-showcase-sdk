@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayGet domain models
-
 /// Present only when the request set `include_history`.
-public struct GetToolHealthResponseHistory: Codable {
+public struct GetToolHealthResponseHistory: Codable, Sendable {
     /// Length of each point.
     /// - Example: "3600s"
     public var resolution: String?
@@ -42,8 +40,7 @@ extension GetToolHealthResponseHistory {
     }
 }
 
-/// Required object value serialized in the `points[]` wire field.
-public struct GetToolHealthResponseHistoryPointsItem: Codable {
+public struct GetToolHealthResponseHistoryPointsItem: Codable, Sendable {
     /// Start of the slot.
     /// - Example: "2026-09-24T11:00:00Z"
     public var bucketStart: Date?
@@ -76,7 +73,7 @@ extension GetToolHealthResponseHistoryPointsItem {
 }
 
 /// Returns the connection and any authorization still needed.
-public struct GetConnectionResponse: Codable, SdkResource {
+public struct GetConnectionResponse: Codable, Sendable, SdkResource {
     /// The connection.
     public var connection: Connection?
     /// Present only while the connection is pending and you created it.
@@ -103,7 +100,7 @@ extension GetConnectionResponse {
 }
 
 /// Returns one toolbelt version and a page of member details.
-public struct GetToolbeltResponse: Codable, SdkResource {
+public struct GetToolbeltResponse: Codable, Sendable, SdkResource {
     /// The requested toolbelt version.
     public var toolbelt: Toolbelt?
     /// The requested page of resolved catalog metadata for the members named in toolbelt.tools. It is a page, so it
@@ -141,7 +138,7 @@ extension GetToolbeltResponse {
 }
 
 /// Returns one user.
-public struct GetUserResponse: Codable, SdkResource {
+public struct GetUserResponse: Codable, Sendable, SdkResource {
     /// The user.
     public var user: User?
     public var sdkResource = SdkResourceContext()
@@ -163,7 +160,7 @@ extension GetUserResponse {
 }
 
 /// Health of one tool.
-public struct GetToolHealthResponse: Codable, SdkResource {
+public struct GetToolHealthResponse: Codable, Sendable, SdkResource {
     /// When the metrics were computed and the window they cover.
     public var snapshot: HealthSnapshot?
     /// The tool's metrics over the window.
@@ -199,7 +196,7 @@ extension GetToolHealthResponse {
 }
 
 /// Reports an actor's limits.
-public struct GetActorLimitsResponse: Codable, SdkResource {
+public struct GetActorLimitsResponse: Codable, Sendable, SdkResource {
     /// Overrides set for the actor; categories without one are omitted.
     public var configuredLimits: [LimitOverride]?
     /// Limits in effect for the actor in every category: the lower of your team's limit and the actor's override.

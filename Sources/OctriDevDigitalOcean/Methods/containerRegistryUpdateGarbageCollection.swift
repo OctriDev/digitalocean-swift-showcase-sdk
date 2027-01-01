@@ -19,6 +19,7 @@ extension ContainerRegistryMethods {
     ///     cancelled.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryUpdateGarbageCollection(
         config: ClientConfig,
         registryName: String,

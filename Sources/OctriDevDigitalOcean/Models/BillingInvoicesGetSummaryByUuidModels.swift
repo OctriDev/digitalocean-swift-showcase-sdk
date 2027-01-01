@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `ProductUsageCharges` API schema.
-public struct ProductUsageCharges: Codable {
+public struct ProductUsageCharges: Codable, Sendable {
     /// Description of usage charges
     /// - Example: "Product usage charges"
     public var name: String?
@@ -40,8 +37,7 @@ extension ProductUsageCharges {
     }
 }
 
-/// Typed representation of the `InvoiceSummary` API schema.
-public struct InvoiceSummary: Codable, SdkResource {
+public struct InvoiceSummary: Codable, Sendable, SdkResource {
     /// UUID of the invoice
     /// - Example: "22737513-0ea7-4206-8ceb-98a575af7681"
     public var invoiceUuid: String?
@@ -138,8 +134,7 @@ extension InvoiceSummary {
     }
 }
 
-/// Typed representation of the `SimpleCharge` API schema.
-public struct SimpleCharge: Codable {
+public struct SimpleCharge: Codable, Sendable {
     /// Name of the charge
     /// - Example: "Overages"
     public var name: String?
@@ -166,8 +161,7 @@ extension SimpleCharge {
     }
 }
 
-/// Typed representation of the `ProductChargeItem` API schema.
-public struct ProductChargeItem: Codable {
+public struct ProductChargeItem: Codable, Sendable {
     /// Amount of the charge
     /// - Example: "10.00"
     public var amount: String?
@@ -200,8 +194,7 @@ extension ProductChargeItem {
     }
 }
 
-/// Typed representation of the `BillingAddress` API schema.
-public struct BillingAddress: Codable {
+public struct BillingAddress: Codable, Sendable {
     /// Street address line 1
     /// - Example: "101 Shark Row"
     public var addressLine1: String?

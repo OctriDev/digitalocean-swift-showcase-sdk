@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCancel domain models
-
-/// Typed representation of the `ApiCancelModelEvaluationRunOutput` API schema.
-public struct ApiCancelModelEvaluationRunOutput: Codable, SdkResource {
+public struct ApiCancelModelEvaluationRunOutput: Codable, Sendable, SdkResource {
     /// Model Evaluation Run Summary - lightweight view used in run history list.
     public var run: ApiModelEvaluationRunSummary?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension ApiCancelModelEvaluationRunOutput {
     }
 }
 
-/// Typed representation of the `ApiCancelModelEvaluationRunInputPublic` API schema.
-public struct ApiCancelModelEvaluationRunInputPublic: Codable {
+public struct ApiCancelModelEvaluationRunInputPublic: Codable, Sendable {
     /// UUID of the model evaluation run to cancel. Returned by `CreateModelEvaluationRun` and listed via
     /// `ListModelEvaluationRuns`. The run must be in a non-terminal status (queued, running_dataset, or
     /// evaluating_results); already-terminal runs return an error.
@@ -52,7 +48,7 @@ extension ApiCancelModelEvaluationRunInputPublic {
 }
 
 /// Public parameters for cancelling a simulation run.
-public struct ApiCancelSimulationRunInputPublic: Codable {
+public struct ApiCancelSimulationRunInputPublic: Codable, Sendable {
     /// UUID of the run to cancel.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var runUuid: String?
@@ -74,7 +70,7 @@ extension ApiCancelSimulationRunInputPublic {
 }
 
 /// Output for cancelling a simulation run.
-public struct ApiCancelSimulationRunOutput: Codable, SdkResource {
+public struct ApiCancelSimulationRunOutput: Codable, Sendable, SdkResource {
     /// One execution of a scenario set against a candidate agent.
     public var simulationRun: ApiSimulationRun?
     public var sdkResource = SdkResourceContext()
@@ -96,7 +92,7 @@ extension ApiCancelSimulationRunOutput {
 }
 
 /// CancelKnowledgeBaseIndexingJobOutput description
-public struct ApiCancelKnowledgeBaseIndexingJobOutput: Codable, SdkResource {
+public struct ApiCancelKnowledgeBaseIndexingJobOutput: Codable, Sendable, SdkResource {
     /// IndexingJob description
     public var job: ApiIndexingJob?
     public var sdkResource = SdkResourceContext()
@@ -118,7 +114,7 @@ extension ApiCancelKnowledgeBaseIndexingJobOutput {
 }
 
 /// CancelKnowledgeBaseIndexingJobInputPublic description
-public struct ApiCancelKnowledgeBaseIndexingJobInputPublic: Codable {
+public struct ApiCancelKnowledgeBaseIndexingJobInputPublic: Codable, Sendable {
     /// A unique identifier for an indexing job.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var uuid: String?

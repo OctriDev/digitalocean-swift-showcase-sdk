@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiAgent domain models
-
-/// Typed representation of the `ApiAgentGuardrailInput` API schema.
-public struct ApiAgentGuardrailInput: Codable {
+public struct ApiAgentGuardrailInput: Codable, Sendable {
     /// Guardrail uuid
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var guardrailUuid: String?

@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AppsAppsVpc domain models
-
-/// Typed representation of the `AppsVpcEgressIp` API schema.
-public struct AppsVpcEgressIp: Codable {
-    /// Optional `string` value serialized in the `ip` wire field.
+public struct AppsVpcEgressIp: Codable, Sendable {
     /// - Example: "10.0.0.1"
     public var ip: String?
 
@@ -27,12 +23,11 @@ extension AppsVpcEgressIp {
     }
 }
 
-/// Typed representation of the `AppsVpc` API schema.
-public struct AppsVpc: Codable {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct AppsVpc: Codable, Sendable {
+    /// The ID of the VPC.
     /// - Example: "c22d8f48-4bc4-49f5-8ca0-58e7164427ac"
     public var id: String?
-    /// Optional array value serialized in the `egress_ips` wire field.
+    /// The egress ips associated with the VPC.
     public var egressIps: [AppsVpcEgressIp]?
 
     enum CodingKeys: String, CodingKey {

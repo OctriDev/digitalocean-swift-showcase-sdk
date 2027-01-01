@@ -3,11 +3,9 @@
 
 import Foundation
 
-// HarnessRuntimeTrigger domain models
-
 /// Output-delivery configuration on create/update. Exactly one of email / slack is required for the matching mode
 /// and forbidden otherwise; destinations are stored encrypted and never returned.
-public struct TriggerOutputWrite: Codable {
+public struct TriggerOutputWrite: Codable, Sendable {
     /// none = nothing pushed; the result stays in run history for self-serve. email = the collected run output is
     /// emailed to a configured address. slack = the collected run output is posted to a Slack incoming webhook URL
     /// (channel fixed by the webhook at install time).
@@ -44,7 +42,7 @@ extension TriggerOutputWrite {
 
 /// Output-delivery configuration as seen on reads. The email address and Slack webhook URL are write-only and never
 /// returned.
-public struct TriggerOutputRead: Codable {
+public struct TriggerOutputRead: Codable, Sendable {
     /// none = nothing pushed; the result stays in run history for self-serve. email = the collected run output is
     /// emailed to a configured address. slack = the collected run output is posted to a Slack incoming webhook URL
     /// (channel fixed by the webhook at install time).
@@ -79,11 +77,9 @@ extension TriggerOutputRead {
 }
 
 /// One row per firing (webhook delivery or cron tick).
-public struct TriggerExecution: Codable {
-    /// Optional `string` value serialized in the `execution_id` wire field.
+public struct TriggerExecution: Codable, Sendable {
     /// - Example: "7c1f9e2a-3b4c-5d6e-7f80-91a2b3c4d5e6"
     public var executionId: String?
-    /// Optional `string` value serialized in the `trigger_id` wire field.
     /// - Example: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
     public var triggerId: String?
     /// Per-firing outcome.
@@ -97,10 +93,8 @@ public struct TriggerExecution: Codable {
     /// Client-safe reason when status=failed; absent otherwise. One of a fixed set of messages; do not parse it or
     /// match on substrings. Quote the execution_id when contacting support.
     public var failureReason: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-07-27T12:00:00Z"
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2026-07-27T12:00:05Z"
     public var updatedAt: Date?
     /// The raw webhook body or cron tick metadata. Returned by GetTriggerExecution only; omitted from list items.
@@ -186,7 +180,7 @@ extension TriggerExecution {
 /// depends on `kind` (webhook xor cron) and `session_mode` (fresh => session_template; reuse => bound_session_id).
 /// `agent_kind` is read-only and derived; the webhook secret, the output email address / Slack webhook URL, and any
 /// env values inside session_template are write-only and never returned.
-public struct Trigger: Codable {
+public struct Trigger: Codable, Sendable {
     /// Server-allocated UUID; opaque to clients.
     /// - Example: "b1a0c6de-1f2e-4a3b-9c8d-0e1f2a3b4c5d"
     public var triggerId: String?
@@ -230,10 +224,8 @@ public struct Trigger: Codable {
     public var webhook: WebhookConfig?
     /// Present iff kind=cron.
     public var cron: CronConfig?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-07-27T12:00:00Z"
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2026-07-27T12:00:00Z"
     public var updatedAt: Date?
 

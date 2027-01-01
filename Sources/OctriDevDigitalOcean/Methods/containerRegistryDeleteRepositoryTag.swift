@@ -22,6 +22,7 @@ extension ContainerRegistryMethods {
     ///   - repositoryTag: The name of a container registry repository tag.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryDeleteRepositoryTag(
         config: ClientConfig,
         registryName: String,

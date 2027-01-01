@@ -50,7 +50,6 @@ let sdkUrlSession = URLSession(configuration: .default)
 /// FoundationNetworking ignores a delegate given to a single task.
 internal let sdkApiSession = URLSession(configuration: .default, delegate: SdkRedirects(), delegateQueue: nil)
 
-
 internal final class SdkRedirects: NSObject, URLSessionTaskDelegate, Sendable {
 
     func urlSession(

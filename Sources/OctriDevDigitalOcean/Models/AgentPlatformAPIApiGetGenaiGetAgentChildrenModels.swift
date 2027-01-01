@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Child list for an agent
-public struct ApiGetChildrenOutput: Codable, SdkResource {
+public struct ApiGetChildrenOutput: Codable, Sendable, SdkResource {
     /// Child agents
     public var children: [ApiAgent]?
     public var sdkResource = SdkResourceContext()

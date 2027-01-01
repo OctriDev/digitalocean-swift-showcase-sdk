@@ -3,10 +3,7 @@
 
 import Foundation
 
-// NFS domain models
-
-/// Typed representation of the `NfsRequest` API schema.
-public struct NfsRequest: Codable {
+public struct NfsRequest: Codable, Sendable {
     /// The human-readable name of the share.
     /// - Example: "my-nfs-share"
     public var name: String
@@ -51,9 +48,7 @@ extension NfsRequest {
     }
 }
 
-/// Typed representation of the `NfsCreateResponse` API schema.
-public struct NfsCreateResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `share` wire field.
+public struct NfsCreateResponse: Codable, Sendable, SdkResource {
     public var share: NfsResponse?
     public var sdkResource = SdkResourceContext()
 

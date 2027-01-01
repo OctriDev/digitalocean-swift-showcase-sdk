@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ServerlessInferenceMethods {
-    public struct InferenceCreateResponseOptions: Codable {
+    public struct InferenceCreateResponseOptions: Codable, Sendable {
         public var model: String
         public var input: CreateResponseRequestInput
         public var maxOutputTokens: Int?

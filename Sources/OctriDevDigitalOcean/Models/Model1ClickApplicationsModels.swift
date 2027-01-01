@@ -3,10 +3,7 @@
 
 import Foundation
 
-// 1ClickApplications domain models
-
-/// Typed representation of the `OneClicks` API schema.
-public struct OneClicks: Codable {
+public struct OneClicks: Codable, Sendable {
     /// The slug identifier for the 1-Click application.
     /// - Example: "monitoring"
     public var slug: String
@@ -33,9 +30,7 @@ extension OneClicks {
     }
 }
 
-/// Typed representation of the `OneClicksAll` API schema.
-public struct OneClicksAll: Codable, SdkResource {
-    /// Optional array value serialized in the `1_clicks` wire field.
+public struct OneClicksAll: Codable, Sendable, SdkResource {
     public var n1Clicks: [OneClicks]?
     public var sdkResource = SdkResourceContext()
 
@@ -55,8 +50,7 @@ extension OneClicksAll {
     }
 }
 
-/// Typed representation of the `OneClicksCreateResponse` API schema.
-public struct OneClicksCreateResponse: Codable, SdkResource {
+public struct OneClicksCreateResponse: Codable, Sendable, SdkResource {
     /// A message about the result of the request.
     /// - Example: "Successfully kicked off addon job."
     public var message: String?
@@ -78,8 +72,7 @@ extension OneClicksCreateResponse {
     }
 }
 
-/// Typed representation of the `OneClicksCreate` API schema.
-public struct OneClicksCreate: Codable {
+public struct OneClicksCreate: Codable, Sendable {
     /// An array of 1-Click Application slugs to be installed to the Kubernetes cluster.
     /// - Example: ["kube-state-metrics","loki"]
     public var addonSlugs: [String]

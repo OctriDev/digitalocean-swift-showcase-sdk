@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbUpdateVectorDBRequest` API schema.
-public struct VectordbUpdateVectorDBRequest: Codable {
+public struct VectordbUpdateVectorDBRequest: Codable, Sendable {
     /// VectorDBConfig holds optional, advanced cluster settings.
     public var config: VectordbVectorDBConfig?
     /// ID of the vector database.
@@ -38,8 +35,7 @@ extension VectordbUpdateVectorDBRequest {
     }
 }
 
-/// Typed representation of the `VectordbUpdateVectorDBResponse` API schema.
-public struct VectordbUpdateVectorDBResponse: Codable, SdkResource {
+public struct VectordbUpdateVectorDBResponse: Codable, Sendable, SdkResource {
     /// VectorDB represents a provisioned vector database instance.
     public var vectorDb: VectordbVectorDB?
     public var sdkResource = SdkResourceContext()

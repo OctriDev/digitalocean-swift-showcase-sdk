@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AppsAppSpec domain models
-
 /// The desired configuration of an application.
-public struct AppSpec: Codable {
+public struct AppSpec: Codable, Sendable {
     /// The name of the app. Must be unique across all apps in the same account.
     /// - Example: "web-app-01"
     public var name: String
@@ -45,7 +43,6 @@ public struct AppSpec: Codable {
     public var egress: AppEgressSpec?
     /// Specification to configure maintenance settings for the app, such as maintenance mode and archiving the app.
     public var maintenance: AppMaintenanceSpec?
-    /// Optional object value serialized in the `vpc` wire field.
     public var vpc: AppsVpc?
 
     enum CodingKeys: String, CodingKey {
@@ -131,7 +128,7 @@ extension AppSpec {
 }
 
 /// The desired configuration of an application.
-public struct AppSpecRequest: Codable {
+public struct AppSpecRequest: Codable, Sendable {
     /// The name of the app. Must be unique across all apps in the same account.
     /// - Example: "web-app-01"
     public var name: String

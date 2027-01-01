@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedSubscription domain models
-
-/// Typed representation of the `SubscriptionTierBase` API schema.
-public struct SubscriptionTierBase: Codable {
+public struct SubscriptionTierBase: Codable, Sendable {
     /// The name of the subscription tier.
     /// - Example: "Basic"
     public var name: String?
@@ -80,9 +77,7 @@ extension SubscriptionTierBase {
     }
 }
 
-/// Typed representation of the `Subscription` API schema.
-public struct Subscription: Codable {
-    /// Optional object value serialized in the `tier` wire field.
+public struct Subscription: Codable, Sendable {
     public var tier: SubscriptionTierBase?
     /// The time at which the subscription was created.
     /// - Example: "2020-01-23T21:19:12Z"
@@ -125,9 +120,7 @@ extension Subscription {
     }
 }
 
-/// Typed representation of the `SubscriptionResponse` API schema.
-public struct SubscriptionResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `subscription` wire field.
+public struct SubscriptionResponse: Codable, Sendable, SdkResource {
     public var subscription: Subscription?
     public var sdkResource = SdkResourceContext()
 

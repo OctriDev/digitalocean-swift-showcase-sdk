@@ -8,10 +8,10 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of the read-only replicas associated with a database cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/replicas`. **Note**: Read-only replicas are not supported for Caching or Valkey
-/// clusters. The result will be a JSON object with a `replicas` key. This will be set to an array of database replica
-/// objects, each of which will contain the standard database replica attributes.
+    /// To list all of the read-only replicas associated with a database cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/replicas`. **Note**: Read-only replicas are not supported for Caching or Valkey
+    /// clusters. The result will be a JSON object with a `replicas` key. This will be set to an array of database
+    /// replica objects, each of which will contain the standard database replica attributes.
     public func listReplicas(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -23,9 +23,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Creates a read-only replica for a PostgreSQL or MySQL database cluster. Supply `name` and `size`; `size` must be at
-/// least as large as the source cluster's node size, and `region` defaults to the cluster's region when omitted. The
-/// replica starts with a `status` of `forking` and transitions to `active` when it is ready to receive traffic.
+    /// Creates a read-only replica for a PostgreSQL or MySQL database cluster. Supply `name` and `size`; `size` must be
+    /// at least as large as the source cluster's node size, and `region` defaults to the cluster's region when omitted.
+    /// The replica starts with a `status` of `forking` and transitions to `active` when it is ready to receive traffic.
     ///
     /// To create a read-only replica for a PostgreSQL or MySQL database cluster, send a POST request to
     /// `/v2/databases/$DATABASE_ID/replicas` specifying the name it should be given, the size of the node to be used,
@@ -45,10 +45,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// To show information about an existing database replica, send a GET request to
-/// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching or
-/// Valkey clusters. The response will be a JSON object with a `replica key`. This will be set to an object containing
-/// the standard database replica attributes.
+    /// To show information about an existing database replica, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching
+    /// or Valkey clusters. The response will be a JSON object with a `replica key`. This will be set to an object
+    /// containing the standard database replica attributes.
     public func getReplica(
         databaseClusterUuid: String,
         replicaName: String,
@@ -62,10 +62,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// To destroy a specific read-only replica, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching or
-/// Valkey clusters. A status of 204 will be given. This indicates that the request was processed successfully, but that
-/// no response body is needed.
+    /// To destroy a specific read-only replica, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME`. **Note**: Read-only replicas are not supported for Caching
+    /// or Valkey clusters. A status of 204 will be given. This indicates that the request was processed successfully,
+    /// but that no response body is needed.
     @discardableResult
     public func destroyReplica(
         databaseClusterUuid: String,
@@ -80,10 +80,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// To promote a specific read-only replica, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME/promote`. **Note**: Read-only replicas are not supported for
-/// Caching or Valkey clusters. A status of 204 will be given. This indicates that the request was processed
-/// successfully, but that no response body is needed.
+    /// To promote a specific read-only replica, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/replicas/$REPLICA_NAME/promote`. **Note**: Read-only replicas are not supported for
+    /// Caching or Valkey clusters. A status of 204 will be given. This indicates that the request was processed
+    /// successfully, but that no response body is needed.
     @discardableResult
     public func promoteReplica(
         databaseClusterUuid: String,

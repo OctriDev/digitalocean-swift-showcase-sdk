@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AddOns domain models
-
-/// Typed representation of the `AddonsGetAppMetadata` API schema.
-public struct AddonsGetAppMetadata: Codable, SdkResource {
-    /// Optional array value serialized in the `metadata` wire field.
+public struct AddonsGetAppMetadata: Codable, Sendable, SdkResource {
     public var metadata: [AddonsAppMetadata]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension AddonsGetAppMetadata {
     }
 }
 
-/// Typed representation of the `AddonsAppMetadata` API schema.
-public struct AddonsAppMetadata: Codable {
+public struct AddonsAppMetadata: Codable, Sendable {
     /// Unique identifier for the addon metadata item.
     /// - Example: 1
     public var id: Int
@@ -44,7 +39,7 @@ public struct AddonsAppMetadata: Codable {
     /// The data type of the metadata value.
     /// - Example: "string"
     public var type: AddonsAppMetadataType
-    /// Optional array value serialized in the `options` wire field.
+    /// options
     /// - Example: ["US","UK","CA"]
     public var options: [String]?
 

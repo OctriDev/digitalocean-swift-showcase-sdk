@@ -3,20 +3,15 @@
 
 import Foundation
 
-// Logsink domain models
-
-/// Typed representation of the `LogsinkVerbose` API schema.
-public struct LogsinkVerbose: Codable {
+public struct LogsinkVerbose: Codable, Sendable {
     /// A unique identifier for Logsink
     /// - Example: "dfcc9f57d86bf58e321c2c6c31c7a971be244ac7"
     public var sinkId: String?
     /// The name of the Logsink
     /// - Example: "prod-logsink"
     public var sinkName: String?
-    /// Optional enumerated value serialized in the `sink_type` wire field.
     /// - Example: "rsyslog"
     public var sinkType: LogsinkBaseVerboseSinkType?
-    /// Required API value serialized in the `config` wire field.
     /// - Example: {"config":{"server":"192.168.0.1","port":514,"tls":false,"format":"rfc5424"}}
     public var config: LogsinkVerboseConfig?
 
@@ -50,8 +45,7 @@ extension LogsinkVerbose {
     }
 }
 
-/// Typed representation of the `LogsinkCreate` API schema.
-public struct LogsinkCreate: Codable {
+public struct LogsinkCreate: Codable, Sendable {
     /// The name of the Logsink
     /// - Example: "prod-logsink"
     public var sinkName: String?
@@ -85,7 +79,7 @@ extension LogsinkCreate {
     }
 }
 
-public indirect enum LogsinkCreateConfig {
+public indirect enum LogsinkCreateConfig: Sendable {
     case rsyslogLogsink(RsyslogLogsink)
     case elasticsearchLogsink(ElasticsearchLogsink)
     case opensearchLogsink(OpensearchLogsink)
@@ -96,9 +90,10 @@ extension LogsinkCreateConfig: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -121,20 +116,11 @@ extension LogsinkCreateConfig: Codable {
 }
 
 extension LogsinkCreateConfig {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .rsyslogLogsink(value)
-        }
-        if let value = try? container.decode(ElasticsearchLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .elasticsearchLogsink(value)
-        }
-        if let value = try? container.decode(OpensearchLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .opensearchLogsink(value)
-        }
-        if let value = try? container.decode(DatadogLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .datadogLogsink(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(RsyslogLogsink.self, as: Self.rsyslogLogsink)
+        closest.offer(ElasticsearchLogsink.self, as: Self.elasticsearchLogsink)
+        closest.offer(OpensearchLogsink.self, as: Self.opensearchLogsink)
+        closest.offer(DatadogLogsink.self, as: Self.datadogLogsink)
     }
 }
 
@@ -148,7 +134,7 @@ extension LogsinkCreateConfig {
     }
 }
 
-public indirect enum LogsinkVerboseConfig {
+public indirect enum LogsinkVerboseConfig: Sendable {
     case rsyslogLogsink(RsyslogLogsink)
     case elasticsearchLogsink(ElasticsearchLogsink)
     case opensearchLogsink(OpensearchLogsink)
@@ -159,9 +145,10 @@ extension LogsinkVerboseConfig: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -184,20 +171,11 @@ extension LogsinkVerboseConfig: Codable {
 }
 
 extension LogsinkVerboseConfig {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(RsyslogLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .rsyslogLogsink(value)
-        }
-        if let value = try? container.decode(ElasticsearchLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .elasticsearchLogsink(value)
-        }
-        if let value = try? container.decode(OpensearchLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .opensearchLogsink(value)
-        }
-        if let value = try? container.decode(DatadogLogsink.self), sdkKeepsEveryKey(value, of: raw) {
-            return .datadogLogsink(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(RsyslogLogsink.self, as: Self.rsyslogLogsink)
+        closest.offer(ElasticsearchLogsink.self, as: Self.elasticsearchLogsink)
+        closest.offer(OpensearchLogsink.self, as: Self.opensearchLogsink)
+        closest.offer(DatadogLogsink.self, as: Self.datadogLogsink)
     }
 }
 

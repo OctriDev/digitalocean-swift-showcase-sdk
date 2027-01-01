@@ -3,13 +3,11 @@
 
 import Foundation
 
-// Tags domain models
-
 /// An embedded object containing key value pairs of resource type and resource statistics. It also includes a count
 /// of the total number of resources tagged with the current tag as well as a `last_tagged_uri` attribute set to the
 /// last resource tagged with the current tag. This will only include resources that you are authorized to see. For
 /// example, to see tagged Droplets, include the `droplet:read` scope.
-public struct TagsResources: Codable {
+public struct TagsResources: Codable, Sendable {
     /// The number of tagged objects for this type of resource.
     /// - Example: 5
     public var count: Int?
@@ -91,8 +89,7 @@ extension TagsResources {
     }
 }
 
-/// Typed representation of the `ErrorWithRootCauses` API schema.
-public struct ErrorWithRootCauses: Codable {
+public struct ErrorWithRootCauses: Codable, Sendable {
     /// A message providing information about the error.
     /// - Example: "not_found"
     public var error: String
@@ -125,7 +122,7 @@ extension ErrorWithRootCauses {
 }
 
 /// Tagged Resource Statistics include metadata regarding the resource type that has been tagged.
-public struct TagsMetadata: Codable {
+public struct TagsMetadata: Codable, Sendable {
     /// The number of tagged objects for this type of resource.
     /// - Example: 5
     public var count: Int?
@@ -174,8 +171,7 @@ extension TagsMetadata {
     }
 }
 
-/// Required object value serialized in the `resources[]` wire field.
-public struct TagsResourceResourcesItem: Codable {
+public struct TagsResourceResourcesItem: Codable, Sendable {
     /// The identifier of a resource.
     /// - Example: "3d80cb72-342b-4aaa-b92e-4e4abb24a933"
     public var resourceId: String?
@@ -202,13 +198,11 @@ extension TagsResourceResourcesItem {
     }
 }
 
-/// Typed representation of the `TagsResource` API schema.
-public struct TagsResource: Codable {
+public struct TagsResource: Codable, Sendable {
     /// An array of objects containing resource_id and resource_type attributes. This response will only include
     /// resources that you are authorized to see. For example, to see Droplets, include the `droplet:read` scope.
     /// - Example:
-    /// [{"resource_id":"9569411","resource_type":"droplet"},{"resource_id":"7555620","resource_type":"image"},{"res
-    /// ource_id":"3d80cb72-342b-4aaa-b92e-4e4abb24a933","resource_type":"volume"}]
+    /// [{"resource_id":"9569411","resource_type":"droplet"},{"resource_id":"7555620","resource_type":"image"},{"resource_id":"3d80cb72-342b-4aaa-b92e-4e4abb24a933","resource_type":"volume"}]
     public var resources: [TagsResourceResourcesItem]
 
     enum CodingKeys: String, CodingKey {
@@ -231,7 +225,7 @@ extension TagsResource {
 /// Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have two
 /// attributes: a user defined `name` attribute and an embedded `resources` attribute with information about
 /// resources that have been tagged.
-public struct Tags: Codable {
+public struct Tags: Codable, Sendable {
     /// The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of
     /// 255 characters per tag. **Note:** Tag names are case stable, which means the capitalization you use when you
     /// first create a tag is canonical. When working with tags in the API, you must use the tag's canonical
@@ -244,12 +238,7 @@ public struct Tags: Codable {
     /// set to the last resource tagged with the current tag. This will only include resources that you are
     /// authorized to see. For example, to see tagged Droplets, include the `droplet:read` scope.
     /// - Example:
-    /// {"count":5,"last_tagged_uri":"https://api.digitalocean.com/v2/images/7555620","droplets":{"count":1,"last_ta
-    /// gged_uri":"https://api.digitalocean.com/v2/droplets/3164444"},"images":{"count":1,"last_tagged_uri":"https:/
-    /// /api.digitalocean.com/v2/images/7555620"},"volumes":{"count":1,"last_tagged_uri":"https://api.digitalocean.c
-    /// om/v2/volumes/3d80cb72-342b-4aaa-b92e-4e4abb24a933"},"volume_snapshots":{"count":1,"last_tagged_uri":"https:
-    /// //api.digitalocean.com/v2/snapshots/1f6f46e8-6b60-11e9-be4e-0a58ac144519"},"databases":{"count":1,"last_tagg
-    /// ed_uri":"https://api.digitalocean.com/v2/databases/b92438f6-ba03-416c-b642-e9236db91976"}}
+    /// {"count":5,"last_tagged_uri":"https://api.digitalocean.com/v2/images/7555620","droplets":{"count":1,"last_tagged_uri":"https://api.digitalocean.com/v2/droplets/3164444"},"images":{"count":1,"last_tagged_uri":"https://api.digitalocean.com/v2/images/7555620"},"volumes":{"count":1,"last_tagged_uri":"https://api.digitalocean.com/v2/volumes/3d80cb72-342b-4aaa-b92e-4e4abb24a933"},"volume_snapshots":{"count":1,"last_tagged_uri":"https://api.digitalocean.com/v2/snapshots/1f6f46e8-6b60-11e9-be4e-0a58ac144519"},"databases":{"count":1,"last_tagged_uri":"https://api.digitalocean.com/v2/databases/b92438f6-ba03-416c-b642-e9236db91976"}}
     public var resources: TagsResources?
 
     enum CodingKeys: String, CodingKey {
@@ -279,8 +268,7 @@ extension Tags {
     }
 }
 
-/// Typed representation of the `TagsExisting` API schema.
-public struct TagsExisting: Codable, SdkResource {
+public struct TagsExisting: Codable, Sendable, SdkResource {
     /// A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots,
     /// and Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have
     /// two attributes: a user defined `name` attribute and an embedded `resources` attribute with information about
@@ -308,7 +296,7 @@ extension TagsExisting {
 /// Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have two
 /// attributes: a user defined `name` attribute and an embedded `resources` attribute with information about
 /// resources that have been tagged.
-public struct TagsRequest: Codable {
+public struct TagsRequest: Codable, Sendable {
     /// The name of the tag. Tags may contain letters, numbers, colons, dashes, and underscores. There is a limit of
     /// 255 characters per tag. **Note:** Tag names are case stable, which means the capitalization you use when you
     /// first create a tag is canonical. When working with tags in the API, you must use the tag's canonical
@@ -341,8 +329,7 @@ extension TagsRequest {
     }
 }
 
-/// Typed representation of the `TagsNew` API schema.
-public struct TagsNew: Codable, SdkResource {
+public struct TagsNew: Codable, Sendable, SdkResource {
     /// A tag is a label that can be applied to a resource (currently Droplets, Images, Volumes, Volume Snapshots,
     /// and Database clusters) in order to better organize or facilitate the lookups and actions on it. Tags have
     /// two attributes: a user defined `name` attribute and an embedded `resources` attribute with information about
@@ -366,12 +353,9 @@ extension TagsNew {
     }
 }
 
-/// Typed representation of the `TagsAll` API schema.
-public struct TagsAll: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct TagsAll: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var tags: [Tags]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

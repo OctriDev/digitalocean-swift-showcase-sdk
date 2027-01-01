@@ -7,14 +7,14 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ReservedIpActionsNamespace {
+public final class ReservedIpActionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To retrieve all actions that have been executed on a reserved IP, send a GET request to
-/// `/v2/reserved_ips/$RESERVED_IP/actions`.
+    /// To retrieve all actions that have been executed on a reserved IP, send a GET request to
+    /// `/v2/reserved_ips/$RESERVED_IP/actions`.
     public func list(reservedIp: String, requestOptions: RequestOptions? = nil) async throws -> ReservedIpActions {
         return try await ReservedIpActionsMethods.reservedIpsActionsList(
             config: config,
@@ -23,9 +23,9 @@ public class ReservedIpActionsNamespace {
         )
     }
 
-/// Submits an action to assign or unassign a reserved IP. Set `type` to `assign` or `unassign`, and include
-/// `droplet_id` when assigning the address to a Droplet. The response contains the action object for the requested
-/// operation.
+    /// Submits an action to assign or unassign a reserved IP. Set `type` to `assign` or `unassign`, and include
+    /// `droplet_id` when assigning the address to a Droplet. The response contains the action object for the requested
+    /// operation.
     ///
     /// To initiate an action on a reserved IP send a POST request to `/v2/reserved_ips/$RESERVED_IP/actions`. In the
     /// JSON body to the request, set the `type` attribute to on of the supported action types: | Action | Details |------------|-------- |
@@ -43,8 +43,8 @@ public class ReservedIpActionsNamespace {
         )
     }
 
-/// To retrieve the status of a reserved IP action, send a GET request to
-/// `/v2/reserved_ips/$RESERVED_IP/actions/$ACTION_ID`.
+    /// To retrieve the status of a reserved IP action, send a GET request to
+    /// `/v2/reserved_ips/$RESERVED_IP/actions/$ACTION_ID`.
     public func get(
         reservedIp: String,
         actionId: Int,

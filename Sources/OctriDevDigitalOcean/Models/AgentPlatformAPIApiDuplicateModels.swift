@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiDuplicate domain models
-
 /// Public parameters for duplicating a scenario set.
-public struct ApiDuplicateScenarioSetInputPublic: Codable {
+public struct ApiDuplicateScenarioSetInputPublic: Codable, Sendable {
     /// UUID of the scenario set to duplicate.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var scenarioSetUuid: String?
@@ -28,7 +26,7 @@ extension ApiDuplicateScenarioSetInputPublic {
 }
 
 /// Output for duplicating a scenario set.
-public struct ApiDuplicateScenarioSetOutput: Codable, SdkResource {
+public struct ApiDuplicateScenarioSetOutput: Codable, Sendable, SdkResource {
     /// A team-owned collection of scenarios.
     public var scenarioSet: ApiScenarioSet?
     public var sdkResource = SdkResourceContext()

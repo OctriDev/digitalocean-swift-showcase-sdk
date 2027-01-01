@@ -20,6 +20,7 @@ extension ContainerRegistryMethods {
     ///     quickly than using 'page'.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryListRepositoriesV2(
         config: ClientConfig,
         registryName: String,

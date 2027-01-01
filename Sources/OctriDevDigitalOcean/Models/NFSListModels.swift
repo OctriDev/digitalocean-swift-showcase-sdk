@@ -3,11 +3,7 @@
 
 import Foundation
 
-// NFS domain models
-
-/// Typed representation of the `NfsListResponse` API schema.
-public struct NfsListResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `shares` wire field.
+public struct NfsListResponse: Codable, Sendable, SdkResource {
     public var shares: [NfsResponse]?
     public var sdkResource = SdkResourceContext()
 

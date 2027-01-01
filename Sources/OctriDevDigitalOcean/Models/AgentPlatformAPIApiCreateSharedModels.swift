@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Request for pre-signed URL's to upload files for KB Data Sources
-public struct ApiCreateDataSourceFileUploadPresignedUrlsInputPublic: Codable {
+public struct ApiCreateDataSourceFileUploadPresignedUrlsInputPublic: Codable, Sendable {
     /// A list of files to generate presigned URLs for.
     public var files: [ApiPresignedUrlFile]?
 
@@ -27,7 +25,7 @@ extension ApiCreateDataSourceFileUploadPresignedUrlsInputPublic {
 }
 
 /// Response with pre-signed urls to upload files.
-public struct ApiCreateDataSourceFileUploadPresignedUrlsOutput: Codable, SdkResource {
+public struct ApiCreateDataSourceFileUploadPresignedUrlsOutput: Codable, Sendable, SdkResource {
     /// The ID generated for the request for Presigned URLs.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var requestId: String?

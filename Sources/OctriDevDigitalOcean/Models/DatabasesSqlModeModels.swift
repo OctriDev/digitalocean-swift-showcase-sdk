@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Typed representation of the `SqlMode` API schema.
-public struct SqlMode: Codable, SdkResource {
+public struct SqlMode: Codable, Sendable, SdkResource {
     /// A string specifying the configured SQL modes for the MySQL cluster.
     /// - Example:
     /// "ANSI,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION,NO_ZERO_DATE,NO_ZERO_IN_DATE,STRICT_ALL_TABLES"
@@ -29,8 +26,7 @@ extension SqlMode {
     }
 }
 
-/// Typed representation of the `MongoAdvancedConfig` API schema.
-public struct MongoAdvancedConfig: Codable {
+public struct MongoAdvancedConfig: Codable, Sendable {
     /// Specifies the default consistency behavior of reads from the database. Data that is returned from the query
     /// with may or may not have been acknowledged by all nodes in the replicaset depending on this value. Learn
     /// more here.
@@ -159,8 +155,7 @@ extension MongoAdvancedConfig {
     }
 }
 
-/// Typed representation of the `ElasticsearchLogsink` API schema.
-public struct ElasticsearchLogsink: Codable {
+public struct ElasticsearchLogsink: Codable, Sendable {
     /// Elasticsearch connection URL
     /// - Example: "https://user:passwd@192.168.0.1:9200"
     public var url: String
@@ -255,8 +250,7 @@ extension ElasticsearchLogsink {
     }
 }
 
-/// Typed representation of the `PostgresAdvancedConfig` API schema.
-public struct PostgresAdvancedConfig: Codable {
+public struct PostgresAdvancedConfig: Codable, Sendable {
     /// Specifies the maximum age (in transactions) that a table's pg_class.relfrozenxid field can attain before a
     /// VACUUM operation is forced to prevent transaction ID wraparound within the table. Note that the system will
     /// launch autovacuum processes to prevent wraparound even when autovacuum is otherwise disabled. This parameter

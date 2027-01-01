@@ -3,15 +3,10 @@
 
 import Foundation
 
-// BlockStorage domain models
-
-/// Typed representation of the `Volumes` API schema.
-public struct Volumes: Codable, SdkResource {
+public struct Volumes: Codable, Sendable, SdkResource {
     /// Array of volumes.
     public var volumes: [VolumeFull]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

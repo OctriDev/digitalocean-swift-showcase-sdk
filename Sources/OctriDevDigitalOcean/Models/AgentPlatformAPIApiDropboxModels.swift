@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiDropbox domain models
-
 /// Dropbox Data Source
-public struct ApiDropboxDataSource: Codable {
-    /// Optional `string` value serialized in the `folder` wire field.
+public struct ApiDropboxDataSource: Codable, Sendable {
     /// - Example: "example string"
     public var folder: String?
     /// Refresh token. you can obrain a refresh token by following the oauth2 flow. see
@@ -35,7 +32,7 @@ extension ApiDropboxDataSource {
 }
 
 /// The oauth2 code from google
-public struct ApiDropboxOauth2GetTokensInput: Codable {
+public struct ApiDropboxOauth2GetTokensInput: Codable, Sendable {
     /// The oauth2 code from google
     /// - Example: "example string"
     public var code: String?
@@ -63,8 +60,7 @@ extension ApiDropboxOauth2GetTokensInput {
 }
 
 /// Dropbox Data Source for Display
-public struct ApiDropboxDataSourceDisplay: Codable {
-    /// Optional `string` value serialized in the `folder` wire field.
+public struct ApiDropboxDataSourceDisplay: Codable, Sendable {
     /// - Example: "example string"
     public var folder: String?
 
@@ -85,7 +81,7 @@ extension ApiDropboxDataSourceDisplay {
 }
 
 /// The dropbox oauth2 token and refresh token
-public struct ApiDropboxOauth2GetTokensOutput: Codable, SdkResource {
+public struct ApiDropboxOauth2GetTokensOutput: Codable, Sendable, SdkResource {
     /// The refresh token
     /// - Example: "example string"
     public var refreshToken: String?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsAppJob domain models
-
-/// Optional object value serialized in the `trigger` wire field.
-public struct AppJobInvocationTrigger: Codable {
+public struct AppJobInvocationTrigger: Codable, Sendable {
     /// The type of trigger that initiated the job invocation.
     /// - Example: "MANUAL"
     public var type: AppJobInvocationTriggerType?
@@ -45,7 +42,7 @@ extension AppJobInvocationTrigger {
 }
 
 /// Details about the manual trigger, if applicable
-public struct AppJobInvocationTriggerManual: Codable {
+public struct AppJobInvocationTriggerManual: Codable, Sendable {
     /// The user who triggered the job
     public var user: AppJobInvocationTriggerManualUser?
 
@@ -66,14 +63,14 @@ extension AppJobInvocationTriggerManual {
 }
 
 /// The user who triggered the job
-public struct AppJobInvocationTriggerManualUser: Codable {
-    /// Optional `string` value serialized in the `uuid` wire field.
+public struct AppJobInvocationTriggerManualUser: Codable, Sendable {
+    /// The ID of the user who triggered the job
     /// - Example: "550e8400-e29b-41d4-a716-446655440000"
     public var uuid: String?
-    /// Optional `email`-formatted value serialized in the `email` wire field.
+    /// The email of the user who triggered the job
     /// - Example: "user@example.com"
     public var email: String?
-    /// Optional `string` value serialized in the `full_name` wire field.
+    /// The name of the user who triggered the job
     /// - Example: "John Doe"
     public var fullName: String?
 
@@ -105,20 +102,14 @@ extension AppJobInvocationTriggerManualUser {
     }
 }
 
-/// Typed representation of the `AppJobSpec` API schema.
-public struct AppJobSpec: Codable {
+public struct AppJobSpec: Codable, Sendable {
     /// The name. Must be unique across all components within the same app.
     /// - Example: "api"
     public var name: String
-    /// Optional object value serialized in the `git` wire field.
     public var git: AppsGitSourceSpec?
-    /// Optional object value serialized in the `github` wire field.
     public var github: AppsGithubSourceSpec?
-    /// Optional object value serialized in the `gitlab` wire field.
     public var gitlab: AppsGitlabSourceSpec?
-    /// Optional object value serialized in the `bitbucket` wire field.
     public var bitbucket: AppsBitbucketSourceSpec?
-    /// Optional object value serialized in the `image` wire field.
     public var image: AppsImageSourceSpec?
     /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this
     /// component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -154,7 +145,6 @@ public struct AppJobSpec: Codable {
     /// FAILED_DEPLOY: Indicates a job that runs after a component fails to deploy.
     /// - Example: "PRE_DEPLOY"
     public var kind: AppJobSpecKind?
-    /// Optional object value serialized in the `termination` wire field.
     public var termination: AppJobSpecTermination?
 
     enum CodingKeys: String, CodingKey {
@@ -266,8 +256,7 @@ extension AppJobSpec {
 }
 
 /// The schedule for the job
-public struct AppJobInvocationTriggerScheduled: Codable {
-    /// Optional object value serialized in the `schedule` wire field.
+public struct AppJobInvocationTriggerScheduled: Codable, Sendable {
     public var schedule: AppJobInvocationTriggerScheduledSchedule?
 
     enum CodingKeys: String, CodingKey {
@@ -286,29 +275,28 @@ extension AppJobInvocationTriggerScheduled {
     }
 }
 
-/// Typed representation of the `AppJobInvocation` API schema.
-public struct AppJobInvocation: Codable, SdkResource {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct AppJobInvocation: Codable, Sendable, SdkResource {
+    /// The ID of the job invocation
     /// - Example: "ba32b134-569c-4c0c-ba02-8ffdb0492ece"
     public var id: String?
-    /// Optional `string` value serialized in the `job_name` wire field.
+    /// The name of the job this invocation belongs to.
     /// - Example: "good-job"
     public var jobName: String?
-    /// Optional `string` value serialized in the `deployment_id` wire field.
+    /// The deployment ID this job invocation belongs to.
     /// - Example: "c020763f-ddb7-4112-a0df-7f01c69fc00b"
     public var deploymentId: String?
     /// The phase of the job invocation
     /// - Example: "SUCCEEDED"
     public var phase: AppJobInvocationPhase?
-    /// Optional object value serialized in the `trigger` wire field.
+    /// The JobInvocation Trigger
     public var trigger: AppJobInvocationTrigger?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
+    /// The time when the job invocation was created
     /// - Example: "2023-10-01T12:00:00Z"
     public var createdAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
+    /// The time when the job invocation started
     /// - Example: "2023-10-01T12:05:00Z"
     public var startedAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `completed_at` wire field.
+    /// The time when the job invocation completed
     /// - Example: "2023-10-01T12:10:00Z"
     public var completedAt: Date?
     public var sdkResource = SdkResourceContext()
@@ -377,8 +365,7 @@ extension AppJobInvocation {
     }
 }
 
-/// Typed representation of the `AppJobSpecTermination` API schema.
-public struct AppJobSpecTermination: Codable {
+public struct AppJobSpecTermination: Codable, Sendable {
     /// The number of seconds to wait between sending a TERM signal to a container and issuing a KILL which causes
     /// immediate shutdown. (Default 120)
     /// - Example: 120
@@ -422,8 +409,7 @@ extension AppJobSpecTermination {
     }
 }
 
-/// Optional object value serialized in the `schedule` wire field.
-public struct AppJobInvocationTriggerScheduledSchedule: Codable {
+public struct AppJobInvocationTriggerScheduledSchedule: Codable, Sendable {
     /// The cron expression defining the schedule
     /// - Example: "0 0 * * *"
     public var cron: String?
@@ -450,11 +436,9 @@ extension AppJobInvocationTriggerScheduledSchedule {
     }
 }
 
-/// Typed representation of the `AppJobInvocations` API schema.
-public struct AppJobInvocations: Codable, SdkResource {
+public struct AppJobInvocations: Codable, Sendable, SdkResource {
     /// A list of job invocations
     public var jobInvocations: [AppJobInvocation]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

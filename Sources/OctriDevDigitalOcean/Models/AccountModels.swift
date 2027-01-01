@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Account domain models
-
-/// Typed representation of the `AccountResponse` API schema.
-public struct AccountResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `account` wire field.
+public struct AccountResponse: Codable, Sendable, SdkResource {
     public var account: Account?
     public var sdkResource = SdkResourceContext()
 
@@ -28,7 +24,7 @@ extension AccountResponse {
 }
 
 /// When authorized in a team context, includes information about the current team.
-public struct AccountTeam: Codable {
+public struct AccountTeam: Codable, Sendable {
     /// The unique universal identifier for the current team.
     /// - Example: "5df3e3004a17e242b7c20ca6c9fc25b701a47ece"
     public var uuid: String?
@@ -55,8 +51,7 @@ extension AccountTeam {
     }
 }
 
-/// Typed representation of the `Account` API schema.
-public struct Account: Codable {
+public struct Account: Codable, Sendable {
     /// The total number of Droplets current user or team may have active at one time. Requires `droplet:read`
     /// scope.
     /// - Example: 25

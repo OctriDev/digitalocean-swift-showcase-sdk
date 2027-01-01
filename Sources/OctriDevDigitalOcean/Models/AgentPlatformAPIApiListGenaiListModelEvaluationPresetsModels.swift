@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListModelEvaluationPresetsOutput` API schema.
-public struct ApiListModelEvaluationPresetsOutput: Codable, SdkResource {
+public struct ApiListModelEvaluationPresetsOutput: Codable, Sendable, SdkResource {
     /// List of explicitly saved evaluation presets (reusable configs).
     public var presets: [ApiModelEvaluationPreset]?
     public var sdkResource = SdkResourceContext()

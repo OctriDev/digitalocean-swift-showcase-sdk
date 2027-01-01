@@ -3,12 +3,10 @@
 
 import Foundation
 
-// HarnessRuntimeCheckpoint domain models
-
 /// Checkpoint is a durable capture of a session's live sandbox machine state bound to the event-log cursor at the
 /// cut. READY checkpoints seed forks (ForkSession) and rollback. Internal fields (team_id, the substrate checkpoint
 /// id, event_seq) are never serialized.
-public struct Checkpoint: Codable {
+public struct Checkpoint: Codable, Sendable {
     /// Public checkpoint id, stable for the checkpoint's lifetime (e.g. cp_9f2c1a4b).
     /// - Example: "cp_9f2c1a4b"
     public var checkpointId: String?
@@ -33,7 +31,6 @@ public struct Checkpoint: Codable {
     /// Size of the captured machine state. 0 until the checkpoint reaches READY.
     /// - Example: 1048576
     public var sizeBytes: Int?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var createdAt: Date?
     /// Client-safe failure detail; set only when status is FAILED.

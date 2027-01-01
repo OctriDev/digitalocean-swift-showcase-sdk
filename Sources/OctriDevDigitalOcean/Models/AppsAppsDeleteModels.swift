@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AppsApps domain models
-
-/// Typed representation of the `AppsDeleteAppResponse` API schema.
-public struct AppsDeleteAppResponse: Codable, SdkResource {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct AppsDeleteAppResponse: Codable, Sendable, SdkResource {
+    /// The ID of the app that was deleted
     /// - Example: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
     public var id: String?
     public var sdkResource = SdkResourceContext()

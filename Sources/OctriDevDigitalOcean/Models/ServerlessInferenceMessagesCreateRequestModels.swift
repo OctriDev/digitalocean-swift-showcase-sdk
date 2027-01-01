@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServerlessInferenceMessages domain models
-
 /// Request body for `POST /v1/messages`. Required fields are `model`, `messages`, and `max_tokens`.
-public struct MessagesCreateRequest: Codable {
+public struct MessagesCreateRequest: Codable, Sendable {
     /// Model ID (for example `claude-opus-4-6` or a serverless model id).
     /// - Example: "claude-opus-4-6"
     public var model: String
@@ -62,7 +60,7 @@ public struct MessagesCreateRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case temperature
         case topP = "top_p"
         case topK = "top_k"
@@ -216,14 +214,11 @@ extension MessagesCreateRequest {
 }
 
 /// Tool invocation block in a request message (from the model or a prior turn).
-public struct MessagesToolUseBlockParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct MessagesToolUseBlockParam: Codable, Sendable {
     /// - Example: "tool_use"
     public var type: MessagesToolUseBlockParamType
-    /// Required `string` value serialized in the `id` wire field.
     /// - Example: "toolu_01ABCdefGhIjKlMnOpQrStUv"
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "get_weather"
     public var name: String
     /// JSON object matching the tool's `input_schema`.
@@ -257,8 +252,7 @@ extension MessagesToolUseBlockParam {
 }
 
 /// A text block in an assistant message in the response.
-public struct MessagesResponseTextBlock: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct MessagesResponseTextBlock: Codable, Sendable {
     /// - Example: "text"
     public var type: MessagesResponseTextBlockType
     /// Generated text for this block.
@@ -287,7 +281,7 @@ extension MessagesResponseTextBlock {
 }
 
 /// Image payload (for example base64-encoded bytes).
-public struct MessagesImageSourceParam: Codable {
+public struct MessagesImageSourceParam: Codable, Sendable {
     /// Source kind (for example `base64`).
     /// - Example: "base64"
     public var type: String
@@ -321,14 +315,11 @@ extension MessagesImageSourceParam {
 }
 
 /// Tool call emitted by the assistant in the response.
-public struct MessagesResponseToolUseBlock: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct MessagesResponseToolUseBlock: Codable, Sendable {
     /// - Example: "tool_use"
     public var type: MessagesResponseToolUseBlockType
-    /// Required `string` value serialized in the `id` wire field.
     /// - Example: "toolu_01ABCdefGhIjKlMnOpQrStUv"
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "get_weather"
     public var name: String
     /// Arguments for the tool invocation.
@@ -362,8 +353,7 @@ extension MessagesResponseToolUseBlock {
 }
 
 /// Image content block in a request message.
-public struct MessagesImageBlockParam: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct MessagesImageBlockParam: Codable, Sendable {
     /// - Example: "image"
     public var type: MessagesImageBlockParamType
     /// Image payload (for example base64-encoded bytes).
@@ -391,11 +381,9 @@ extension MessagesImageBlockParam {
 }
 
 /// Streamed usage (for example on `message_delta`).
-public struct MessagesStreamEventUsage: Codable {
-    /// Optional `integer` value serialized in the `output_tokens` wire field.
+public struct MessagesStreamEventUsage: Codable, Sendable {
     /// - Example: 64
     public var outputTokens: Int?
-    /// Optional enumerated value serialized in the `speed` wire field.
     /// - Example: "fast"
     public var speed: MessagesStreamEventUsageSpeed?
 
@@ -419,10 +407,8 @@ extension MessagesStreamEventUsage {
 }
 
 /// Error envelope for some failures from this endpoint.
-public struct MessagesCreateErrorResponse: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct MessagesCreateErrorResponse: Codable, Sendable {
     public var type: MessagesCreateErrorResponseType
-    /// Required object value serialized in the `error` wire field.
     public var error: MessagesCreateErrorResponseError
 
     enum CodingKeys: String, CodingKey {
@@ -444,8 +430,7 @@ extension MessagesCreateErrorResponse {
     }
 }
 
-/// Optional object value serialized in the `tool_choice` wire field.
-public struct MessagesToolChoiceParamObject: Codable {
+public struct MessagesToolChoiceParamObject: Codable, Sendable {
     /// Tool selection mode.
     /// - Example: "tool"
     public var type: MessagesToolChoiceParamObjectType
@@ -473,7 +458,7 @@ extension MessagesToolChoiceParamObject {
 }
 
 /// Extended thinking configuration. Executors that do not support thinking may ignore this field.
-public struct MessagesThinkingConfigParam: Codable {
+public struct MessagesThinkingConfigParam: Codable, Sendable {
     /// Thinking mode discriminator (for example enabled or disabled).
     /// - Example: "enabled"
     public var type: String
@@ -494,7 +479,6 @@ extension MessagesThinkingConfigParam {
     }
 }
 
-/// Optional enumerated value serialized in the `speed` wire field.
 public struct MessagesStreamEventUsageSpeed: SdkOpenEnum {
     public let rawValue: String
 
@@ -504,7 +488,6 @@ public struct MessagesStreamEventUsageSpeed: SdkOpenEnum {
     public static let fast: Self = "fast"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct MessagesCreateErrorResponseType: SdkOpenEnum {
     public let rawValue: String
 
@@ -523,8 +506,7 @@ public struct MessagesUsageSpeed: SdkOpenEnum {
     public static let fast: Self = "fast"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum MessagesImageBlockParamType: String, CaseIterable, Codable {
+public enum MessagesImageBlockParamType: String, CaseIterable, Codable, Sendable {
     case image
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -563,7 +545,7 @@ public struct MessagesCreateResponseType: SdkOpenEnum {
 }
 
 /// Block type identifier.
-public enum MessagesRequestTextBlockParamType: String, CaseIterable, Codable {
+public enum MessagesRequestTextBlockParamType: String, CaseIterable, Codable, Sendable {
     case text
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -607,4 +589,14 @@ public struct MessagesCreateRequestReasoningEffort: SdkOpenEnum {
     public static let medium: Self = "medium"
     public static let high: Self = "high"
     public static let xhigh: Self = "xhigh"
+}
+
+/// DigitalOcean extension for preferred inference speed. Ignored when not supported.
+public struct MessagesCreateRequestSpeed: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let standard: Self = "standard"
+    public static let fast: Self = "fast"
 }

@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class CertificatesNamespace {
+public final class CertificatesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
+    /// To list all of the certificates available on your account, send a GET request to `/v2/certificates`.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -29,10 +29,10 @@ public class CertificatesNamespace {
         )
     }
 
-/// Creates a certificate from a user-generated certificate and private key or requests one from Let's Encrypt. Set
-/// `type` to `custom` and provide `private_key` and `leaf_certificate`, or set it to `lets_encrypt` and provide
-/// `dns_names`; both request types require `name`. A Let's Encrypt certificate starts in the `pending` state and
-/// transitions to `verified` when it is ready to use.
+    /// Creates a certificate from a user-generated certificate and private key or requests one from Let's Encrypt. Set
+    /// `type` to `custom` and provide `private_key` and `leaf_certificate`, or set it to `lets_encrypt` and provide
+    /// `dns_names`; both request types require `name`. A Let's Encrypt certificate starts in the `pending` state and
+    /// transitions to `verified` when it is ready to use.
     ///
     /// To upload new SSL certificate which you have previously generated, send a POST request to `/v2/certificates`.
     /// When uploading a user-generated certificate, the `private_key`, `leaf_certificate`, and optionally the
@@ -49,7 +49,7 @@ public class CertificatesNamespace {
         )
     }
 
-/// To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
+    /// To show information about an existing certificate, send a GET request to `/v2/certificates/$CERTIFICATE_ID`.
     public func get(certificateId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingCertificate {
         return try await CertificatesMethods.certificatesGet(
             config: config,
@@ -58,7 +58,7 @@ public class CertificatesNamespace {
         )
     }
 
-/// To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
+    /// To delete a specific certificate, send a DELETE request to `/v2/certificates/$CERTIFICATE_ID`.
     @discardableResult
     public func delete(certificateId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await CertificatesMethods.certificatesDelete(

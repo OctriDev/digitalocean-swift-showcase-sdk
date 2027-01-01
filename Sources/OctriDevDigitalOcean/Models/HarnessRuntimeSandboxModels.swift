@@ -3,20 +3,13 @@
 
 import Foundation
 
-// HarnessRuntimeSandbox domain models
-
-/// Typed representation of the `SandboxTemplateImageSource` API schema.
-public struct SandboxTemplateImageSource: Codable {
-    /// Optional `string` value serialized in the `registry` wire field.
+public struct SandboxTemplateImageSource: Codable, Sendable {
     /// - Example: "registry.digitalocean.com"
     public var registry: String?
-    /// Optional `string` value serialized in the `repository` wire field.
     /// - Example: "my-team/agent-base"
     public var repository: String?
-    /// Optional `string` value serialized in the `tag` wire field.
     /// - Example: "latest"
     public var tag: String?
-    /// Optional `string` value serialized in the `digest` wire field.
     /// - Example: "sha256:deadbeef"
     public var digest: String?
 
@@ -45,24 +38,17 @@ extension SandboxTemplateImageSource {
     }
 }
 
-/// Typed representation of the `SandboxTemplate` API schema.
-public struct SandboxTemplate: Codable {
-    /// Required `uuid`-formatted value serialized in the `template_id` wire field.
+public struct SandboxTemplate: Codable, Sendable {
     /// - Example: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
     public var templateId: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "my-custom-template"
     public var name: String
-    /// Required enumerated value serialized in the `status` wire field.
     /// - Example: "TEMPLATE_STATUS_READY"
     public var status: SandboxTemplateStatus
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2026-08-01T12:05:00Z"
     public var updatedAt: Date
-    /// Optional object value serialized in the `spec` wire field.
     public var spec: SandboxTemplateSpec?
 
     enum CodingKeys: String, CodingKey {
@@ -110,7 +96,7 @@ extension SandboxTemplate {
 }
 
 /// Response for ListSandboxSizes.
-public struct SandboxSizesResponse: Codable, SdkResource {
+public struct SandboxSizesResponse: Codable, Sendable, SdkResource {
     /// Selectable sizes, ordered smallest-to-largest.
     public var sizes: [SandboxSize]?
     public var sdkResource = SdkResourceContext()
@@ -132,7 +118,7 @@ extension SandboxSizesResponse {
 }
 
 /// A customer-selectable sandbox (microVM) size.
-public struct SandboxSize: Codable {
+public struct SandboxSize: Codable, Sendable {
     /// DO size slug; submit as spec.sandbox.sizeSlug on CreateSession. e.g. "mars-2vcpu-4gb".
     /// - Example: "mars-2vcpu-4gb"
     public var slug: String?
@@ -183,29 +169,20 @@ extension SandboxSize {
     }
 }
 
-/// Typed representation of the `SandboxTemplateBuild` API schema.
-public struct SandboxTemplateBuild: Codable {
-    /// Required `uuid`-formatted value serialized in the `build_id` wire field.
+public struct SandboxTemplateBuild: Codable, Sendable {
     /// - Example: "11111111-2222-3333-4444-555555555555"
     public var buildId: String
-    /// Required enumerated value serialized in the `status` wire field.
     /// - Example: "SUCCEEDED"
     public var status: SandboxTemplateBuildStatus
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2026-08-01T12:05:00Z"
     public var updatedAt: Date
-    /// Optional `uuid`-formatted value serialized in the `template_id` wire field.
     /// - Example: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
     public var templateId: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "my-custom-template"
     public var name: String?
-    /// Optional object value serialized in the `spec` wire field.
     public var spec: SandboxTemplateSpec?
-    /// Optional `string` value serialized in the `error` wire field.
     public var error: String?
 
     enum CodingKeys: String, CodingKey {
@@ -266,13 +243,11 @@ extension SandboxTemplateBuild {
     }
 }
 
-/// Typed representation of the `SandboxTemplateSpec` API schema.
-public struct SandboxTemplateSpec: Codable {
+public struct SandboxTemplateSpec: Codable, Sendable {
     /// Base template key. One of: coding-base, coding-claude-code, coding-codex, coding-hermes, coding-opencode,
     /// langgraph.
     /// - Example: "coding-opencode"
     public var baseTemplate: String?
-    /// Optional object value serialized in the `image` wire field.
     public var image: SandboxTemplateImageSource?
 
     enum CodingKeys: String, CodingKey {
@@ -294,7 +269,6 @@ extension SandboxTemplateSpec {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct SandboxTemplateStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -307,7 +281,6 @@ public struct SandboxTemplateStatus: SdkOpenEnum {
     public static let templateStatusFailed: Self = "TEMPLATE_STATUS_FAILED"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct SandboxTemplateBuildStatus: SdkOpenEnum {
     public let rawValue: String
 

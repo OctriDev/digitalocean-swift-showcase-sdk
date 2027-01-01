@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Security domain models
-
 /// The results of the scan.
-public struct ScanFindingsItem: Codable {
+public struct ScanFindingsItem: Codable, Sendable {
     /// The unique identifier for the rule that triggered the finding.
     /// - Example: "760e09ef-dc84-11e8-981e-3cfdfeaae000"
     public var ruleUuid: String?
@@ -98,15 +96,14 @@ extension ScanFindingsItem {
     }
 }
 
-/// Required object value serialized in the `mitigation_steps[]` wire field.
-public struct ScanFindingsItemMitigationStepsItem: Codable {
-    /// Optional `integer` value serialized in the `step` wire field.
+public struct ScanFindingsItemMitigationStepsItem: Codable, Sendable {
+    /// step
     /// - Example: 1
     public var step: Int?
-    /// Optional `string` value serialized in the `title` wire field.
+    /// title
     /// - Example: "Enable backups"
     public var title: String?
-    /// Optional `string` value serialized in the `description` wire field.
+    /// description
     /// - Example: "Turn on automated backups for this Droplet."
     public var description: String?
 
@@ -132,18 +129,13 @@ extension ScanFindingsItemMitigationStepsItem {
     }
 }
 
-/// Optional object value serialized in the `pages` wire field.
-public struct SuppressedResourceRootLinksPages: Codable {
-    /// Optional `string` value serialized in the `first` wire field.
+public struct SuppressedResourceRootLinksPages: Codable, Sendable {
     /// - Example: "https://api.digitalocean.com/v2/security/settings/suppressions?page=1"
     public var first: String?
-    /// Optional `string` value serialized in the `prev` wire field.
     /// - Example: "https://api.digitalocean.com/v2/security/settings/suppressions?page=1"
     public var prev: String?
-    /// Optional `string` value serialized in the `next` wire field.
     /// - Example: "https://api.digitalocean.com/v2/security/settings/suppressions?page=2"
     public var next: String?
-    /// Optional `string` value serialized in the `last` wire field.
     /// - Example: "https://api.digitalocean.com/v2/security/settings/suppressions?page=3"
     public var last: String?
 
@@ -172,13 +164,9 @@ extension SuppressedResourceRootLinksPages {
     }
 }
 
-/// Typed representation of the `SuppressedResourceRoot` API schema.
-public struct SuppressedResourceRoot: Codable, SdkResource {
-    /// Optional array value serialized in the `resources` wire field.
+public struct SuppressedResourceRoot: Codable, Sendable, SdkResource {
     public var resources: [SuppressedResource]?
-    /// Optional object value serialized in the `meta` wire field.
     public var meta: SuppressedResourceRootMeta?
-    /// Optional object value serialized in the `links` wire field.
     public var links: SuppressedResourceRootLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -208,9 +196,7 @@ extension SuppressedResourceRoot {
     }
 }
 
-/// Typed representation of the `ScanResponse` API schema.
-public struct ScanResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `scan` wire field.
+public struct ScanResponse: Codable, Sendable, SdkResource {
     public var scan: Scan?
     public var sdkResource = SdkResourceContext()
 
@@ -230,15 +216,11 @@ extension ScanResponse {
     }
 }
 
-/// Optional object value serialized in the `meta` wire field.
-public struct SuppressedResourceRootMeta: Codable {
-    /// Optional `integer` value serialized in the `page` wire field.
+public struct SuppressedResourceRootMeta: Codable, Sendable {
     /// - Example: 1
     public var page: Int?
-    /// Optional `integer` value serialized in the `pages` wire field.
     /// - Example: 3
     public var pages: Int?
-    /// Optional `integer` value serialized in the `total` wire field.
     /// - Example: 25
     public var total: Int?
 
@@ -264,9 +246,7 @@ extension SuppressedResourceRootMeta {
     }
 }
 
-/// Optional object value serialized in the `links` wire field.
-public struct SuppressedResourceRootLinks: Codable {
-    /// Optional object value serialized in the `pages` wire field.
+public struct SuppressedResourceRootLinks: Codable, Sendable {
     public var pages: SuppressedResourceRootLinksPages?
 
     enum CodingKeys: String, CodingKey {
@@ -285,8 +265,7 @@ extension SuppressedResourceRootLinks {
     }
 }
 
-/// Typed representation of the `Scan` API schema.
-public struct Scan: Codable {
+public struct Scan: Codable, Sendable {
     /// The unique identifier for the scan.
     /// - Example: "760e09ef-dc84-11e8-981e-3cfdfeaae000"
     public var id: String?
@@ -296,7 +275,7 @@ public struct Scan: Codable {
     /// When scan was created.
     /// - Example: "2025-12-04T00:00:00Z"
     public var createdAt: Date?
-    /// Optional array value serialized in the `findings` wire field.
+    /// findings
     public var findings: [ScanFindingsItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -335,8 +314,7 @@ extension Scan {
     }
 }
 
-/// Typed representation of the `SuppressedResource` API schema.
-public struct SuppressedResource: Codable {
+public struct SuppressedResource: Codable, Sendable {
     /// Unique identifier for the suppressed resource.
     /// - Example: "760e09ef-dc84-11e8-981e-3cfdfeaae000"
     public var id: String?

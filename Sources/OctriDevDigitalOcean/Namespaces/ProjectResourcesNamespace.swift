@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class ProjectResourcesNamespace {
+public final class ProjectResourcesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all your resources in a project, send a GET request to `/v2/projects/$PROJECT_ID/resources`. This endpoint
-/// will only return resources that you are authorized to see. For example, to see Droplets in a project, include the
-/// `droplet:read` scope.
+    /// To list all your resources in a project, send a GET request to `/v2/projects/$PROJECT_ID/resources`. This
+    /// endpoint will only return resources that you are authorized to see. For example, to see Droplets in a project,
+    /// include the `droplet:read` scope.
     public func projectsListResources(
         projectId: String,
         perPage: Int? = nil,
@@ -31,10 +31,10 @@ public class ProjectResourcesNamespace {
         )
     }
 
-/// To assign resources to a project, send a POST request to `/v2/projects/$PROJECT_ID/resources`. You must have both
-/// `project:assign_resource` and `<resource>:read` scopes to assign new resources. For example, to assign a Droplet to
-/// a project, include both the `project:assign_resource` and `droplet:read` scopes. The `project:update` scope also
-/// grants `project:assign_resource`.
+    /// To assign resources to a project, send a POST request to `/v2/projects/$PROJECT_ID/resources`. You must have
+    /// both `project:assign_resource` and `<resource>:read` scopes to assign new resources. For example, to assign a
+    /// Droplet to a project, include both the `project:assign_resource` and `droplet:read` scopes. The `project:update`
+    /// scope also grants `project:assign_resource`.
     public func projectsAssignResources(
         projectId: String,
         resources: [Urn]? = nil,
@@ -48,9 +48,9 @@ public class ProjectResourcesNamespace {
         )
     }
 
-/// To list all your resources in your default project, send a GET request to `/v2/projects/default/resources`. Only
-/// resources that you are authorized to see will be returned. For example, to see Droplets in a project, include the
-/// `droplet:read` scope.
+    /// To list all your resources in your default project, send a GET request to `/v2/projects/default/resources`. Only
+    /// resources that you are authorized to see will be returned. For example, to see Droplets in a project, include
+    /// the `droplet:read` scope.
     public func projectsListResourcesDefault(requestOptions: RequestOptions? = nil) async throws -> ResourcesList {
         return try await ProjectResourcesMethods.projectsListResourcesDefault(
             config: config,
@@ -58,10 +58,10 @@ public class ProjectResourcesNamespace {
         )
     }
 
-/// To assign resources to your default project, send a POST request to `/v2/projects/default/resources`. You must have
-/// both `project:assign_resource` and `<resource>:read` scopes to assign new resources. For example, to assign a
-/// Droplet to the default project, include both the `project:assign_resource` and `droplet:read` scopes. The
-/// `project:update` scope also grants `project:assign_resource`.
+    /// To assign resources to your default project, send a POST request to `/v2/projects/default/resources`. You must
+    /// have both `project:assign_resource` and `<resource>:read` scopes to assign new resources. For example, to assign
+    /// a Droplet to the default project, include both the `project:assign_resource` and `droplet:read` scopes. The
+    /// `project:update` scope also grants `project:assign_resource`.
     public func projectsAssignResourcesDefault(
         resources: [Urn]? = nil,
         requestOptions: RequestOptions? = nil

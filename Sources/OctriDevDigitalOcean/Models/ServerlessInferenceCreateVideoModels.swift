@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServerlessInferenceCreate domain models
-
 /// Request body to start an asynchronous video generation job.
-public struct CreateVideoRequest: Codable {
+public struct CreateVideoRequest: Codable, Sendable {
     /// The video generation model to use.
     /// - Example: "wan2-2-t2v-a14b"
     public var model: String

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
-/// Typed representation of the `ApiCreateAgentAPIKeyOutput` API schema.
-public struct ApiCreateAgentAPIKeyOutput: Codable, SdkResource {
+public struct ApiCreateAgentAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Agent API Key Info
     public var apiKeyInfo: ApiAgentAPIKeyInfo?
     public var sdkResource = SdkResourceContext()
@@ -27,8 +24,7 @@ extension ApiCreateAgentAPIKeyOutput {
     }
 }
 
-/// Typed representation of the `ApiCreateAgentAPIKeyInputPublic` API schema.
-public struct ApiCreateAgentAPIKeyInputPublic: Codable {
+public struct ApiCreateAgentAPIKeyInputPublic: Codable, Sendable {
     /// Agent id
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var agentUuid: String?

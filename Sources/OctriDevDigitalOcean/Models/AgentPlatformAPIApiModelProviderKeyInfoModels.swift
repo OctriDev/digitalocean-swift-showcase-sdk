@@ -3,10 +3,280 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
+public struct ApiModelProviderKeyInfo: Codable, Sendable {
+    /// API key ID
+    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
+    public var apiKeyUuid: String?
+    /// Key creation date
+    /// - Example: "2023-01-01T00:00:00Z"
+    public var createdAt: Date?
+    /// Created by user id from DO
+    /// - Example: "12345"
+    public var createdBy: String?
+    /// Key deleted date
+    /// - Example: "2023-01-01T00:00:00Z"
+    public var deletedAt: Date?
+    /// Models supported by the openAI api key
+    public var models: [ApiModel]?
+    /// Name of the key
+    /// - Example: "example name"
+    public var name: String?
+    /// - Example: "MODEL_PROVIDER_DIGITALOCEAN"
+    public var provider: ApiModelProvider?
+    /// Key last updated date
+    /// - Example: "2023-01-01T00:00:00Z"
+    public var updatedAt: Date?
+
+    enum CodingKeys: String, CodingKey {
+        case apiKeyUuid = "api_key_uuid"
+        case createdAt = "created_at"
+        case createdBy = "created_by"
+        case deletedAt = "deleted_at"
+        case models
+        case name
+        case provider
+        case updatedAt = "updated_at"
+    }
+
+    public init(
+        apiKeyUuid: String? = nil,
+        createdAt: Date? = nil,
+        createdBy: String? = nil,
+        deletedAt: Date? = nil,
+        models: [ApiModel]? = nil,
+        name: String? = nil,
+        provider: ApiModelProvider? = nil,
+        updatedAt: Date? = nil
+    ) throws {
+        self.apiKeyUuid = apiKeyUuid
+        self.createdAt = createdAt
+        self.createdBy = createdBy
+        self.deletedAt = deletedAt
+        self.models = models
+        self.name = name
+        self.provider = provider
+        self.updatedAt = updatedAt
+        if let value = self.createdAt {
+            try sdkValidateDateTime("created_at", sdkWireString(value))
+        }
+        if let value = self.deletedAt {
+            try sdkValidateDateTime("deleted_at", sdkWireString(value))
+        }
+        if let value = self.updatedAt {
+            try sdkValidateDateTime("updated_at", sdkWireString(value))
+        }
+    }
+}
+
+extension ApiModelProviderKeyInfo {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.apiKeyUuid = try container.sdkDecodeIfPresent(.apiKeyUuid)
+        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        self.createdBy = try container.sdkDecodeIfPresent(.createdBy)
+        self.deletedAt = try container.sdkDecodeIfPresent(.deletedAt)
+        self.models = try container.sdkDecodeIfPresent(.models)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.provider = try container.sdkDecodeIfPresent(.provider)
+        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        if let value = self.createdAt {
+            try sdkValidateDateTime("created_at", sdkWireString(value))
+        }
+        if let value = self.deletedAt {
+            try sdkValidateDateTime("deleted_at", sdkWireString(value))
+        }
+        if let value = self.updatedAt {
+            try sdkValidateDateTime("updated_at", sdkWireString(value))
+        }
+    }
+}
+
+/// Model Evaluation Run Summary - lightweight view used in run history list.
+public struct ApiModelEvaluationRunSummary: Codable, Sendable {
+    /// Name of the candidate model being evaluated.
+    /// - Example: "example name"
+    public var candidateModelName: String?
+    /// Whether the candidate is a served model (serverless platform, a dedicated deployment, or a model router) or
+    /// an OHS-hosted agent config.
+    /// - Example: "CANDIDATE_MODEL_SOURCE_SERVERLESS"
+    public var candidateModelSource: ApiCandidateModelSource?
+    /// UUID of the candidate model being evaluated.
+    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
+    public var candidateModelUuid: String?
+    /// Timestamp when the run was created.
+    /// - Example: "2023-01-01T00:00:00Z"
+    public var createdAt: Date?
+    /// Name of the dataset used for evaluation.
+    /// - Example: "example name"
+    public var datasetName: String?
+    /// UUID of the dataset used for evaluation.
+    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
+    public var datasetUuid: String?
+    /// UUID of the evaluation run.
+    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
+    public var evalRunUuid: String?
+    /// - Example: "example name"
+    public var judgeModelName: String?
+    /// Judge model used to score responses.
+    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
+    public var judgeModelUuid: String?
+    /// Name of the evaluation run.
+    /// - Example: "example name"
+    public var name: String?
+    /// Per-phase progress for a model evaluation run. The candidate phase invokes the candidate model once per
+    /// dataset row; the judge phase scores each candidate-success row with the configured metrics. Counts grow as
+    /// the run advances; compare against total_rows to render a progress bar.
+    public var progress: ApiModelEvaluationRunProgress?
+    /// Model Evaluation Run Statuses
+    /// - Example: "MODEL_EVALUATION_RUN_STATUS_UNSPECIFIED"
+    public var status: ApiModelEvaluationRunStatus?
+
+    enum CodingKeys: String, CodingKey {
+        case candidateModelName = "candidate_model_name"
+        case candidateModelSource = "candidate_model_source"
+        case candidateModelUuid = "candidate_model_uuid"
+        case createdAt = "created_at"
+        case datasetName = "dataset_name"
+        case datasetUuid = "dataset_uuid"
+        case evalRunUuid = "eval_run_uuid"
+        case judgeModelName = "judge_model_name"
+        case judgeModelUuid = "judge_model_uuid"
+        case name
+        case progress
+        case status
+    }
+
+    public init(
+        candidateModelName: String? = nil,
+        candidateModelSource: ApiCandidateModelSource? = nil,
+        candidateModelUuid: String? = nil,
+        createdAt: Date? = nil,
+        datasetName: String? = nil,
+        datasetUuid: String? = nil,
+        evalRunUuid: String? = nil,
+        judgeModelName: String? = nil,
+        judgeModelUuid: String? = nil,
+        name: String? = nil,
+        progress: ApiModelEvaluationRunProgress? = nil,
+        status: ApiModelEvaluationRunStatus? = nil
+    ) throws {
+        self.candidateModelName = candidateModelName
+        self.candidateModelSource = candidateModelSource
+        self.candidateModelUuid = candidateModelUuid
+        self.createdAt = createdAt
+        self.datasetName = datasetName
+        self.datasetUuid = datasetUuid
+        self.evalRunUuid = evalRunUuid
+        self.judgeModelName = judgeModelName
+        self.judgeModelUuid = judgeModelUuid
+        self.name = name
+        self.progress = progress
+        self.status = status
+        if let value = self.createdAt {
+            try sdkValidateDateTime("created_at", sdkWireString(value))
+        }
+    }
+}
+
+extension ApiModelEvaluationRunSummary {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.candidateModelName = try container.sdkDecodeIfPresent(.candidateModelName)
+        self.candidateModelSource = try container.sdkDecodeIfPresent(.candidateModelSource)
+        self.candidateModelUuid = try container.sdkDecodeIfPresent(.candidateModelUuid)
+        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        self.datasetName = try container.sdkDecodeIfPresent(.datasetName)
+        self.datasetUuid = try container.sdkDecodeIfPresent(.datasetUuid)
+        self.evalRunUuid = try container.sdkDecodeIfPresent(.evalRunUuid)
+        self.judgeModelName = try container.sdkDecodeIfPresent(.judgeModelName)
+        self.judgeModelUuid = try container.sdkDecodeIfPresent(.judgeModelUuid)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.progress = try container.sdkDecodeIfPresent(.progress)
+        self.status = try container.sdkDecodeIfPresent(.status)
+        if let value = self.createdAt {
+            try sdkValidateDateTime("created_at", sdkWireString(value))
+        }
+    }
+}
+
+/// Model router
+public struct ApiModelRouter: Codable, Sendable {
+    public var config: ApiModelRouterConfig?
+    /// Creation date / time
+    /// - Example: "2023-01-01T00:00:00Z"
+    public var createdAt: Date?
+    /// Description
+    /// - Example: "example string"
+    public var description: String?
+    /// Name of the model router
+    /// - Example: "example name"
+    public var name: String?
+    /// Target regions for the router
+    /// - Example: ["example string"]
+    public var regions: [String]?
+    /// Last modified
+    /// - Example: "2023-01-01T00:00:00Z"
+    public var updatedAt: Date?
+    /// Unique id
+    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
+    public var uuid: String?
+
+    enum CodingKeys: String, CodingKey {
+        case config
+        case createdAt = "created_at"
+        case description
+        case name
+        case regions
+        case updatedAt = "updated_at"
+        case uuid
+    }
+
+    public init(
+        config: ApiModelRouterConfig? = nil,
+        createdAt: Date? = nil,
+        description: String? = nil,
+        name: String? = nil,
+        regions: [String]? = nil,
+        updatedAt: Date? = nil,
+        uuid: String? = nil
+    ) throws {
+        self.config = config
+        self.createdAt = createdAt
+        self.description = description
+        self.name = name
+        self.regions = regions
+        self.updatedAt = updatedAt
+        self.uuid = uuid
+        if let value = self.createdAt {
+            try sdkValidateDateTime("created_at", sdkWireString(value))
+        }
+        if let value = self.updatedAt {
+            try sdkValidateDateTime("updated_at", sdkWireString(value))
+        }
+    }
+}
+
+extension ApiModelRouter {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.config = try container.sdkDecodeIfPresent(.config)
+        self.createdAt = try container.sdkDecodeIfPresent(.createdAt)
+        self.description = try container.sdkDecodeIfPresent(.description)
+        self.name = try container.sdkDecodeIfPresent(.name)
+        self.regions = try container.sdkDecodeIfPresent(.regions)
+        self.updatedAt = try container.sdkDecodeIfPresent(.updatedAt)
+        self.uuid = try container.sdkDecodeIfPresent(.uuid)
+        if let value = self.createdAt {
+            try sdkValidateDateTime("created_at", sdkWireString(value))
+        }
+        if let value = self.updatedAt {
+            try sdkValidateDateTime("updated_at", sdkWireString(value))
+        }
+    }
+}
 
 /// Description of a Model
-public struct ApiModel: Codable {
+public struct ApiModel: Codable, Sendable {
     /// Agreement Description
     public var agreement: ApiAgreement?
     /// Benchmark scores for this model, stored as arbitrary JSON
@@ -56,7 +326,6 @@ public struct ApiModel: Codable {
     /// Unique id of the model, this model is based on
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var parentUuid: String?
-    /// Optional enumerated value serialized in the `provider` wire field.
     /// - Example: "MODEL_PROVIDER_DIGITALOCEAN"
     public var provider: ApiModelProvider?
     /// Available reasoning efforts for this model
@@ -231,7 +500,7 @@ extension ApiModel {
 }
 
 /// Selection policy preference for choosing among assigned models.
-public struct ApiModelRouterSelectionPolicy: Codable {
+public struct ApiModelRouterSelectionPolicy: Codable, Sendable {
     /// One of: none, cheapest, fastest
     /// - Example: "\"cheapest\""
     public var prefer: String?
@@ -252,8 +521,7 @@ extension ApiModelRouterSelectionPolicy {
     }
 }
 
-/// Typed representation of the `ApiModelRouterConfig` API schema.
-public struct ApiModelRouterConfig: Codable {
+public struct ApiModelRouterConfig: Codable, Sendable {
     /// Router-level fallback models
     /// - Example: ["example string"]
     public var fallbackModels: [String]?
@@ -320,7 +588,6 @@ public struct ApiModelUsecase: SdkOpenEnum {
     public static let modelUsecaseText: Self = "MODEL_USECASE_TEXT"
 }
 
-/// Typed representation of the `ApiModelProvider` API schema.
 public struct ApiModelProvider: SdkOpenEnum {
     public let rawValue: String
 

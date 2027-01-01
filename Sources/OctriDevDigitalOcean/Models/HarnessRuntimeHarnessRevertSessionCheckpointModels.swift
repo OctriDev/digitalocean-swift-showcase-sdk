@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 /// The session after in-place rollback: same session_id, sandbox_id swapped to the restored VM.
-public struct RollbackToCheckpointResponse: Codable, SdkResource {
+public struct RollbackToCheckpointResponse: Codable, Sendable, SdkResource {
     /// Session is the user-facing record of a environment session + sandbox pair.
     public var session: DefinitionsSession?
     public var sdkResource = SdkResourceContext()

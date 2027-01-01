@@ -103,7 +103,7 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ToolbeltsGetPage {
+    public struct ToolbeltsGetPage: Sendable {
         public let data: GetToolbeltResponse
         public let items: [ToolbeltToolDetail]
         public let hasMore: Bool

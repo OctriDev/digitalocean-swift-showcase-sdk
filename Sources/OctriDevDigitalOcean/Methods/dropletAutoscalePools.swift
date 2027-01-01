@@ -48,4 +48,57 @@ extension DropletAutoscalePoolsMethods {
             errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
         return responseEnvelope.sdkResource()
     }
+
+    /// Creates a new autoscale pool with a scaling configuration and a template for the Droplets it manages. Supply
+    /// `name`, `config`, and `droplet_template`; the template must specify `region`, `image`, `size`, and `ssh_keys`. A
+    /// 202 response returns the pool details, including its identifier and status.
+    ///
+    /// To create a new autoscale pool, send a POST request to `/v2/droplets/autoscale` setting the required attributes.
+    /// The response body will contain a JSON object with a key called `autoscale_pool` containing the standard
+    /// attributes for the new autoscale pool.
+    ///
+    /// - Parameters:
+    ///   - name: The human-readable name of the autoscale pool. This field cannot be
+    ///     updated
+    ///   - config2: The scaling configuration for an autoscale pool, which is how the
+    ///     pool scales up and down (either by resource utilization or static
+    ///     configuration).
+    public static func autoscalepoolsCreate(
+        config: ClientConfig,
+        name: String,
+        config2: AutoscalePoolCreateConfig,
+        dropletTemplate: AutoscalePoolDropletTemplate,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> AutoscalePoolCreateResponse {
+        let requestBody = AutoscalepoolsCreateRequestBody(
+            name: name,
+            config2: config2,
+            dropletTemplate: dropletTemplate
+        )
+
+        let responseEnvelope: SdkResponse<AutoscalePoolCreateResponse> = try await sdkRequest(
+            "POST",
+            "/v2/droplets/autoscale",
+            config: config,
+            body: requestBody,
+            decoder: .json,
+            operationId: "autoscalepools_create",
+            options: requestOptions,
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
+        return responseEnvelope.sdkResource()
+    }
+}
+
+struct AutoscalepoolsCreateRequestBody: Encodable {
+    let name: String
+    let config2: AutoscalePoolCreateConfig
+    let dropletTemplate: AutoscalePoolDropletTemplate
+
+    func encode(to encoder: Encoder) throws {
+        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
+        try keyedContainer.encode(self.name, forKey: SdkCodingKey("name"))
+        try keyedContainer.encode(self.config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encode(self.dropletTemplate, forKey: SdkCodingKey("droplet_template"))
+    }
 }

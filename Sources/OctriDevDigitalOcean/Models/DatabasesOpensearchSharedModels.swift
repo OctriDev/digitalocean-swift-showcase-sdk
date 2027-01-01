@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesOpensearch domain models
-
-/// Typed representation of the `OpensearchAdvancedConfig` API schema.
-public struct OpensearchAdvancedConfig: Codable {
+public struct OpensearchAdvancedConfig: Codable, Sendable {
     /// Maximum content length for HTTP requests to the OpenSearch HTTP API, in bytes.
     /// - Example: 100000000
     public var httpMaxContentLengthBytes: Int? = .none

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiCreateModelEvaluationRunOptions: Codable {
+    public struct GenaiCreateModelEvaluationRunOptions: Codable, Sendable {
         public var candidateInferenceConfig: ApiCandidateInferenceConfig?
         public var candidateModelName: String?
         public var candidateModelSource: ApiCandidateModelSource?
@@ -83,14 +83,9 @@ extension AgentPlatformApiMethods {
     ///     to 1 when unset. Capped at 3 until throughput/sharding work lands, since
     ///     each extra epoch roughly multiplies wall-clock run time. Not persisted on
     ///     presets.
-    ///   - evalPresetUuid: Optional `string` value serialized in the
-    ///     `eval_preset_uuid` wire field.
     ///   - judgeModelUuid: UUID of the judge model used to score responses.
     ///   - metricUuids: UUIDs of metrics to evaluate (selected from
     ///     ListModelEvaluationMetrics).
-    ///   - name: Optional `string` value serialized in the `name` wire field.
-    ///   - presetName: Optional `string` value serialized in the `preset_name` wire
-    ///     field.
     ///   - presetSaveSections: Which sections of this run's resolved configuration to
     ///     persist as a reusable preset. Each selected section saves only its own
     ///     fields; the remaining sections stay empty on the preset and must be supplied
@@ -103,8 +98,6 @@ extension AgentPlatformApiMethods {
     ///     configuration are saved as a reusable preset (legacy behavior). Ignored when
     ///     `eval_preset_uuid` is set.
     ///   - source: Source of the run creation (api, sdk, cli).
-    ///   - starMetric: Optional object value serialized in the `star_metric` wire
-    ///     field.
     public static func genaiCreateModelEvaluationRun(
         config: ClientConfig,
         options: GenaiCreateModelEvaluationRunOptions,

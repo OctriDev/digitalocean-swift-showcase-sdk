@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum VolumeActionsPostRequestBody {
+public indirect enum VolumeActionsPostRequestBody: Sendable {
     case volumeActionPostAttach(VolumeActionPostAttach)
     case volumeActionPostDetach(VolumeActionPostDetach)
     /// A member whose `type` names no branch this SDK knows, kept as received.
@@ -50,7 +50,7 @@ extension VolumeActionsPostRequestBody {
     }
 }
 
-public indirect enum VolumeActionsPostByIdRequestBody {
+public indirect enum VolumeActionsPostByIdRequestBody: Sendable {
     case volumeActionPostAttach(VolumeActionPostAttach)
     case volumeActionPostDetach(VolumeActionPostDetach)
     case volumeActionPostResize(VolumeActionPostResize)

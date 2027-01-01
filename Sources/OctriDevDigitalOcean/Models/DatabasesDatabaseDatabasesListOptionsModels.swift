@@ -3,13 +3,9 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
 public typealias DatabaseVersionAvailabilities = [DatabaseVersionAvailability]
 
-/// Typed representation of the `DatabaseLayoutOption` API schema.
-public struct DatabaseLayoutOption: Codable {
-    /// Optional `integer` value serialized in the `num_nodes` wire field.
+public struct DatabaseLayoutOption: Codable, Sendable {
     /// - Example: 1
     public var numNodes: Int?
     /// An array of objects containing the slugs available with various node counts
@@ -35,8 +31,7 @@ extension DatabaseLayoutOption {
     }
 }
 
-/// Typed representation of the `DatabaseVersionAvailability` API schema.
-public struct DatabaseVersionAvailability: Codable {
+public struct DatabaseVersionAvailability: Codable, Sendable {
     /// A timestamp referring to the date when the particular version will no longer be supported. If null, the
     /// version does not have an end of life timeline.
     /// - Example: "2023-11-09T00:00:00Z"

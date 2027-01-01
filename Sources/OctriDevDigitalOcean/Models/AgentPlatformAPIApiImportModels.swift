@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiImport domain models
-
 /// Response containing imported model details (public)
-public struct ApiImportCustomModelOutputPublic: Codable, SdkResource {
-    /// Optional `string` value serialized in the `error` wire field.
+public struct ApiImportCustomModelOutputPublic: Codable, Sendable, SdkResource {
     /// - Example: "example string"
     public var error: String?
     /// Import job tracking for a custom model
@@ -49,7 +46,7 @@ extension ApiImportCustomModelOutputPublic {
 }
 
 /// Validation step result during model import
-public struct ApiImportValidationStep: Codable {
+public struct ApiImportValidationStep: Codable, Sendable {
     /// Error message if validation failed
     /// - Example: "example string"
     public var error: String?
@@ -83,7 +80,7 @@ extension ApiImportValidationStep {
 }
 
 /// Request to import a custom model (public)
-public struct ApiImportCustomModelInputPublic: Codable {
+public struct ApiImportCustomModelInputPublic: Codable, Sendable {
     /// Whether the caller accepts storage of their HuggingFace token for gated model access
     /// - Example: true
     public var acceptHfTokenStorage: Bool?

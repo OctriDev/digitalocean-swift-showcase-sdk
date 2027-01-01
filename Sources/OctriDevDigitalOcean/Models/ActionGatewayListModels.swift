@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayList domain models
-
 /// Lists the toolkits available to your team.
-public struct ListToolkitsResponse: Codable, SdkResource {
+public struct ListToolkitsResponse: Codable, Sendable, SdkResource {
     /// Catalog version identifier, for example `v1`.
     /// - Example: "v1"
     public var version: String?
@@ -34,7 +32,7 @@ extension ListToolkitsResponse {
 }
 
 /// Lists an MCP server's discovered tools.
-public struct ListMcpServerToolsResponse: Codable, SdkResource {
+public struct ListMcpServerToolsResponse: Codable, Sendable, SdkResource {
     /// Tools sorted by name.
     public var tools: [McpServerTool]?
     public var sdkResource = SdkResourceContext()
@@ -56,7 +54,7 @@ extension ListMcpServerToolsResponse {
 }
 
 /// Lists your team's MCP servers.
-public struct ListMcpServersResponse: Codable, SdkResource {
+public struct ListMcpServersResponse: Codable, Sendable, SdkResource {
     /// Servers sorted by `serverRef`.
     public var mcpServers: [McpServer]?
     public var sdkResource = SdkResourceContext()
@@ -78,7 +76,7 @@ extension ListMcpServersResponse {
 }
 
 /// One page of tool health.
-public struct ListToolHealthResponse: Codable, SdkResource {
+public struct ListToolHealthResponse: Codable, Sendable, SdkResource {
     /// When the metrics were computed and the window they cover.
     public var snapshot: HealthSnapshot?
     /// Tools sorted by provider, then tool slug.
@@ -110,7 +108,7 @@ extension ListToolHealthResponse {
 }
 
 /// One page of connections.
-public struct ListConnectionsResponse: Codable, SdkResource {
+public struct ListConnectionsResponse: Codable, Sendable, SdkResource {
     /// Connections on this page.
     public var connections: [Connection]?
     /// Paging applied to this response and the total number of connections.
@@ -137,7 +135,7 @@ extension ListConnectionsResponse {
 }
 
 /// One page of a toolbelt's members from one provider.
-public struct ListToolbeltProviderToolsResponse: Codable, SdkResource {
+public struct ListToolbeltProviderToolsResponse: Codable, Sendable, SdkResource {
     /// Members sorted by tool slug.
     public var tools: [ToolbeltToolDetail]?
     /// Paging applied to this response and the total number of matching members.
@@ -164,7 +162,7 @@ extension ListToolbeltProviderToolsResponse {
 }
 
 /// Lists the catalog providers.
-public struct ListProvidersResponse: Codable, SdkResource {
+public struct ListProvidersResponse: Codable, Sendable, SdkResource {
     /// Providers sorted by display name.
     public var providers: [ProviderSummary]?
     public var sdkResource = SdkResourceContext()
@@ -186,7 +184,7 @@ extension ListProvidersResponse {
 }
 
 /// One page of output views.
-public struct ListOutputViewsResponse: Codable, SdkResource {
+public struct ListOutputViewsResponse: Codable, Sendable, SdkResource {
     /// Ordered by tool version, then published views before your team's own, then name.
     public var views: [OutputView]?
     /// The tool version the views are bound to, echoed so an unpinned request learns which version it resolved.
@@ -238,7 +236,7 @@ extension ListOutputViewsResponse {
 }
 
 /// One page of a toolbelt's providers.
-public struct ListToolbeltProvidersResponse: Codable, SdkResource {
+public struct ListToolbeltProvidersResponse: Codable, Sendable, SdkResource {
     /// The toolbelt version the providers were read from.
     public var toolbelt: Toolbelt?
     /// Providers sorted by ID.
@@ -270,7 +268,7 @@ extension ListToolbeltProvidersResponse {
 }
 
 /// One page of the tool catalog.
-public struct ListToolsResponse: Codable, SdkResource {
+public struct ListToolsResponse: Codable, Sendable, SdkResource {
     /// Catalog version identifier, for example `v1`.
     /// - Example: "v1"
     public var version: String?
@@ -314,7 +312,7 @@ extension ListToolsResponse {
 }
 
 /// One page of sessions.
-public struct ListSessionsResponse: Codable, SdkResource {
+public struct ListSessionsResponse: Codable, Sendable, SdkResource {
     /// Sessions, newest first.
     public var sessions: [Session]?
     /// Paging applied to this response and the total number of sessions.
@@ -341,7 +339,7 @@ extension ListSessionsResponse {
 }
 
 /// One page of provider health.
-public struct ListProviderHealthResponse: Codable, SdkResource {
+public struct ListProviderHealthResponse: Codable, Sendable, SdkResource {
     /// When the metrics were computed and the window they cover.
     public var snapshot: HealthSnapshot?
     /// Providers sorted by ID.
@@ -373,7 +371,7 @@ extension ListProviderHealthResponse {
 }
 
 /// One page of user IDs.
-public struct ListUsersResponse: Codable, SdkResource {
+public struct ListUsersResponse: Codable, Sendable, SdkResource {
     /// User IDs on this page.
     /// - Example: ["alice","bob"]
     public var userIds: [String]?

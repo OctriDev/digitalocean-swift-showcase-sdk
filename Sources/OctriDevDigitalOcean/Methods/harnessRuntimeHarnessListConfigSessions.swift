@@ -91,7 +91,7 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListConfigSessionsPage {
+    public struct HarnessListConfigSessionsPage: Sendable {
         public let data: DefinitionsListSessionsResponse
         public let items: [DefinitionsSession]
         public let hasMore: Bool

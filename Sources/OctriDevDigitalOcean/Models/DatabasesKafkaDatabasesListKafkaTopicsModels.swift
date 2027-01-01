@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesKafka domain models
-
-/// Typed representation of the `KafkaTopic` API schema.
-public struct KafkaTopic: Codable {
+public struct KafkaTopic: Codable, Sendable {
     /// The name of the Kafka topic.
     /// - Example: "events"
     public var name: String?
@@ -50,8 +47,7 @@ extension KafkaTopic {
     }
 }
 
-/// Typed representation of the `KafkaTopicBase` API schema.
-public struct KafkaTopicBase: Codable {
+public struct KafkaTopicBase: Codable, Sendable {
     /// The name of the Kafka topic.
     /// - Example: "events"
     public var name: String?
@@ -84,9 +80,7 @@ extension KafkaTopicBase {
     }
 }
 
-/// Typed representation of the `KafkaTopics` API schema.
-public struct KafkaTopics: Codable, SdkResource {
-    /// Optional array value serialized in the `topics` wire field.
+public struct KafkaTopics: Codable, Sendable, SdkResource {
     public var topics: [KafkaTopic]?
     public var sdkResource = SdkResourceContext()
 

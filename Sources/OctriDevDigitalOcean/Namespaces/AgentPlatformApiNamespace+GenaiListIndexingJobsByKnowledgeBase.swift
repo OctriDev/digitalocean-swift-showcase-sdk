@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AgentPlatformApiNamespace {
-/// To list latest 15 indexing jobs for a knowledge base, send a GET request to
-/// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs`.
+    /// To list latest 15 indexing jobs for a knowledge base, send a GET request to
+    /// `/v2/gen-ai/knowledge_bases/{knowledge_base_uuid}/indexing_jobs`.
     public func genaiListIndexingJobsByKnowledgeBase(
         knowledgeBaseUuid: String,
         requestOptions: RequestOptions? = nil
@@ -21,7 +21,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrive information about an existing knowledge base, send a GET request to `/v2/gen-ai/knowledge_bases/{uuid}`.
+    /// To retrive information about an existing knowledge base, send a GET request to
+    /// `/v2/gen-ai/knowledge_bases/{uuid}`.
     public func genaiGetKnowledgeBase(
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -33,7 +34,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
+    /// To update a knowledge base, send a PUT request to `/v2/gen-ai/knowledge_bases/{uuid}`.
     public func genaiUpdateKnowledgeBase(
         uuid: String,
         databaseId: String? = nil,
@@ -57,7 +58,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
+    /// To delete a knowledge base, send a DELETE request to `/v2/gen-ai/knowledge_bases/{uuid}`.
     public func genaiDeleteKnowledgeBase(
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -69,8 +70,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create presigned URLs for model evaluation dataset file upload, send a POST request to
-/// `/v2/genai/model_evaluation/datasets/file_upload_presigned_urls`.
+    /// To create presigned URLs for model evaluation dataset file upload, send a POST request to
+    /// `/v2/genai/model_evaluation/datasets/file_upload_presigned_urls`.
     public func genaiCreateModelEvalDatasetUploadPresignedUrls(
         files: [ApiPresignedUrlFile]? = nil,
         requestOptions: RequestOptions? = nil
@@ -82,7 +83,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
+    /// To list all available metrics for model evaluation, send a GET request to `/v2/genai/model_evaluation_metrics`.
     public func genaiListModelEvaluationMetrics(requestOptions: RequestOptions? = nil) async
         throws -> ApiListModelEvaluationMetricsOutput {
         return try await AgentPlatformApiMethods.genaiListModelEvaluationMetrics(
@@ -91,7 +92,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
+    /// To list all saved model evaluation presets, send a GET request to `/v2/genai/model_evaluation_presets`.
     public func genaiListModelEvaluationPresets(requestOptions: RequestOptions? = nil) async
         throws -> ApiListModelEvaluationPresetsOutput {
         return try await AgentPlatformApiMethods.genaiListModelEvaluationPresets(
@@ -100,8 +101,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve a saved model evaluation preset, send a GET request to
-/// `/v2/genai/model_evaluation_presets/{eval_preset_uuid}`.
+    /// To retrieve a saved model evaluation preset, send a GET request to
+    /// `/v2/genai/model_evaluation_presets/{eval_preset_uuid}`.
     public func genaiGetModelEvaluationPreset(
         evalPresetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -115,8 +116,8 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To delete a saved model evaluation preset, send a DELETE request to
-/// `/v2/gen-ai/model_evaluation_presets/{eval_preset_uuid}`.
+    /// To delete a saved model evaluation preset, send a DELETE request to
+    /// `/v2/gen-ai/model_evaluation_presets/{eval_preset_uuid}`.
     public func genaiDeleteModelEvaluationPreset(
         evalPresetUuid: String,
         requestOptions: RequestOptions? = nil
@@ -128,7 +129,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`.
+    /// To list model evaluation runs, send a GET request to `/v2/genai/model_evaluation_runs`.
     public func genaiListModelEvaluationRuns(
         options: AgentPlatformApiMethods.GenaiListModelEvaluationRunsOptions,
         requestOptions: RequestOptions? = nil
@@ -140,10 +141,10 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Creates a model evaluation run to score a candidate model against a dataset using selected metrics and a judge
-/// model. Configure the candidate, dataset, metrics, and judge with the corresponding fields; `candidate_model_source`
-/// defaults to the serverless model source, and `epochs` defaults to 1 and is capped at 3. A successful response
-/// returns the created run's `eval_run_uuid`.
+    /// Creates a model evaluation run to score a candidate model against a dataset using selected metrics and a judge
+    /// model. Configure the candidate, dataset, metrics, and judge with the corresponding fields;
+    /// `candidate_model_source` defaults to the serverless model source, and `epochs` defaults to 1 and is capped at 3.
+    /// A successful response returns the created run's `eval_run_uuid`.
     ///
     /// To create a model evaluation run, send a POST request to `/v2/genai/model_evaluation_runs`.
     public func genaiCreateModelEvaluationRun(
@@ -157,7 +158,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve a model evaluation run, send a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
+    /// To retrieve a model evaluation run, send a GET request to `/v2/genai/model_evaluation_runs/{eval_run_uuid}`.
     public func genaiGetModelEvaluationRun(
         evalRunUuid: String,
         page: Int? = nil,
@@ -173,10 +174,10 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete a model evaluation run, send a DELETE request to `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`. The
-/// run must be in a terminal status (`successful`, `partially_successful`, `failed`, or `cancelled`). For runs still in
-/// progress, either wait for the run to finish or cancel it, then retry the delete once the run reaches a terminal
-/// status.
+    /// To delete a model evaluation run, send a DELETE request to `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`.
+    /// The run must be in a terminal status (`successful`, `partially_successful`, `failed`, or `cancelled`). For runs
+    /// still in progress, either wait for the run to finish or cancel it, then retry the delete once the run reaches a
+    /// terminal status.
     public func genaiDeleteModelEvaluationRun(
         evalRunUuid: String,
         requestOptions: RequestOptions? = nil
@@ -188,8 +189,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To update a model evaluation run's display name, send a PATCH request to
-/// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`.
+    /// To update a model evaluation run's display name, send a PATCH request to
+    /// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}`.
     public func genaiUpdateModelEvaluationRun(
         evalRunUuid: String,
         evalRunUuid2: String? = nil,
@@ -205,8 +206,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To cancel an in-progress model evaluation run, send a PUT request to
-/// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}/cancel`.
+    /// To cancel an in-progress model evaluation run, send a PUT request to
+    /// `/v2/gen-ai/model_evaluation_runs/{eval_run_uuid}/cancel`.
     public func genaiCancelModelEvaluationRun(
         evalRunUuid: String,
         evalRunUuid2: String? = nil,
@@ -220,8 +221,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send a GET request to
-/// `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
+    /// To get a presigned download URL for model evaluation run results (gzip-compressed JSON), send a GET request to
+    /// `/v2/genai/model_evaluation_runs/{eval_run_uuid}/results/download_url`.
     public func genaiGetModelEvaluationRunResultsDownloadUrl(
         evalRunUuid: String,
         requestOptions: RequestOptions? = nil
@@ -235,7 +236,7 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To list all models, send a GET request to `/v2/gen-ai/models`.
+    /// To list all models, send a GET request to `/v2/gen-ai/models`.
     public func genaiListModels(
         usecases: [GenaiListModelsUsecase]? = nil,
         publicOnly: Bool? = nil,
@@ -253,7 +254,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`.
+    /// To list all model API keys, send a GET request to `/v2/gen-ai/models/api_keys`.
     public func genaiListModelApiKeys(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -267,12 +268,13 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone` response.** Creating
-/// model API keys through this endpoint is no longer supported. To create a model access key, visit the manage page in
-/// the control panel. Previously, you could create a model API key by sending a POST request to
-/// `/v2/gen-ai/models/api_keys`.
+    /// **Note: This endpoint is deprecated and has been retired. All requests return a `410 gone` response.** Creating
+    /// model API keys through this endpoint is no longer supported. To create a model access key, visit the manage page
+    /// in the control panel. Previously, you could create a model API key by sending a POST request to
+    /// `/v2/gen-ai/models/api_keys`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public func genaiCreateModelApiKey(
         name: String? = nil,
         requestOptions: RequestOptions? = nil
@@ -284,8 +286,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the key and provide `name`
-/// to set its display name; the request body is optional.
+    /// Replaces the model API key resource identified by its UUID. Use `api_key_uuid` to select the key and provide
+    /// `name` to set its display name; the request body is optional.
     ///
     /// To update a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
     public func genaiUpdateModelApiKey(
@@ -303,7 +305,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete an API key for a model, send a DELETE request to `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
+    /// To delete an API key for a model, send a DELETE request to `/v2/gen-ai/models/api_keys/{api_key_uuid}`.
     public func genaiDeleteModelApiKey(
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -315,7 +317,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To regenerate a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
+    /// To regenerate a model API key, send a PUT request to `/v2/gen-ai/models/api_keys/{api_key_uuid}/regenerate`.
     public func genaiRegenerateModelApiKey(
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil
@@ -327,8 +329,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Lists models available in the model catalog with pagination, filtering, and sorting options. Use `search` and the
-/// model filters to narrow the results, and use `page` and `per_page` to paginate the results.
+    /// Lists models available in the model catalog with pagination, filtering, and sorting options. Use `search` and
+    /// the model filters to narrow the results, and use `page` and `per_page` to paginate the results.
     ///
     /// Returns all available models.
     public func genaiListModelCatalog(
@@ -342,9 +344,9 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Retrieves detailed information about a specific model in the catalog, including its capabilities, pricing, and code
-/// examples. Use the `id` path parameter to look up a catalog entry, or use `model_id` to look it up by the identifier
-/// used for API calls.
+    /// Retrieves detailed information about a specific model in the catalog, including its capabilities, pricing, and
+    /// code examples. Use the `id` path parameter to look up a catalog entry, or use `model_id` to look it up by the
+    /// identifier used for API calls.
     ///
     /// Returns detailed information for a specific model in the catalog including capabilities, pricing, and code
     /// examples.
@@ -363,7 +365,7 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To list model routers, send a GET request to `/v2/gen-ai/models/routers`.
+    /// To list model routers, send a GET request to `/v2/gen-ai/models/routers`.
     public func genaiListModelRouters(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -377,7 +379,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create a model router, send a POST request to `/v2/gen-ai/models/routers`.
+    /// To create a model router, send a POST request to `/v2/gen-ai/models/routers`.
     public func genaiCreateModelRouter(
         description: String? = nil,
         fallbackModels: [String]? = nil,
@@ -397,7 +399,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`.
+    /// To list model router presets, send a GET request to `/v2/gen-ai/models/routers/presets`.
     public func genaiListModelRouterPresets(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -411,7 +413,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
+    /// To list model router task presets, send a GET request to `/v2/gen-ai/models/routers/tasks/presets`.
     public func genaiListModelRouterTaskPresets(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -425,7 +427,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve details of a model router, send a GET request to `/v2/gen-ai/models/routers/{uuid}`.
+    /// To retrieve details of a model router, send a GET request to `/v2/gen-ai/models/routers/{uuid}`.
     public func genaiGetModelRouter(
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -437,9 +439,9 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update, such as
-/// `name`, `description`, or `policies`. The deprecated `regions` field does not affect deployment; omit it or set it
-/// to `["all"]`.
+    /// Replaces the configuration of a model router identified by its UUID. Supply any settings you want to update,
+    /// such as `name`, `description`, or `policies`. The deprecated `regions` field does not affect deployment; omit it
+    /// or set it to `["all"]`.
     ///
     /// To update a model router, send a PUT request to `/v2/gen-ai/models/routers/{uuid}`.
     public func genaiUpdateModelRouter(
@@ -465,7 +467,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
+    /// To delete a model router, send a DELETE request to `/v2/gen-ai/models/routers/{uuid}`.
     public func genaiDeleteModelRouter(
         uuid: String,
         requestOptions: RequestOptions? = nil
@@ -477,8 +479,8 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To obtain the refresh token, needed for creation of data sources, send a GET request to
-/// `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
+    /// To obtain the refresh token, needed for creation of data sources, send a GET request to
+    /// `/v2/gen-ai/oauth2/dropbox/tokens`. Pass the code you obtrained from the oauth flow in the field 'code'
     public func genaiCreateOauth2DropboxTokens(
         code: String? = nil,
         redirectUrl: String? = nil,
@@ -494,8 +496,8 @@ extension AgentPlatformApiNamespace {
 }
 
 extension AgentPlatformApiNamespace {
-/// To generate an Oauth2-URL for use with your localhost, send a GET request to `/v2/gen-ai/oauth2/url`. Pass
-/// 'http://localhost:3000 as redirect_url
+    /// To generate an Oauth2-URL for use with your localhost, send a GET request to `/v2/gen-ai/oauth2/url`. Pass
+    /// 'http://localhost:3000 as redirect_url
     public func genaiGetOauth2Url(
         type: String? = nil,
         redirectUrl: String? = nil,
@@ -509,7 +511,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
+    /// To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
     public func genaiListOpenaiApiKeys(
         page: Int? = nil,
         perPage: Int? = nil,
@@ -523,7 +525,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`.
+    /// To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`.
     public func genaiCreateOpenaiApiKey(
         apiKey: String? = nil,
         name: String? = nil,
@@ -537,7 +539,7 @@ extension AgentPlatformApiNamespace {
         )
     }
 
-/// To retrieve details of an OpenAI API key, send a GET request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+    /// To retrieve details of an OpenAI API key, send a GET request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
     public func genaiGetOpenaiApiKey(
         apiKeyUuid: String,
         requestOptions: RequestOptions? = nil

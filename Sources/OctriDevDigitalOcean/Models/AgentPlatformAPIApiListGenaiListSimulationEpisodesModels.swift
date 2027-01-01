@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// Output for listing the episodes within a simulation run.
-public struct ApiListSimulationEpisodesOutput: Codable, SdkResource {
+public struct ApiListSimulationEpisodesOutput: Codable, Sendable, SdkResource {
     /// Sort-by values available for this list request.
     public var availableSortBy: [ApiSimulationEpisodeSortField]?
     /// Sort-direction values available for this list request.

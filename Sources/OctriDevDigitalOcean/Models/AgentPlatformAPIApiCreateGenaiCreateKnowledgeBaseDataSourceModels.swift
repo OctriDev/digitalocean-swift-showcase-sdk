@@ -3,16 +3,12 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Data to create a knowledge base data source
-public struct ApiCreateKnowledgeBaseDataSourceInputPublic: Codable {
+public struct ApiCreateKnowledgeBaseDataSourceInputPublic: Codable, Sendable {
     /// AWS S3 Data Source
     public var awsDataSource: ApiAWSDataSource?
-    /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
     /// - Example: "CHUNKING_ALGORITHM_UNKNOWN"
     public var chunkingAlgorithm: ApiChunkingAlgorithm?
-    /// Optional object value serialized in the `chunking_options` wire field.
     public var chunkingOptions: ApiChunkingOptions?
     /// Knowledge base id
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
@@ -61,7 +57,7 @@ extension ApiCreateKnowledgeBaseDataSourceInputPublic {
 }
 
 /// Information about a newly created knowldege base data source
-public struct ApiCreateKnowledgeBaseDataSourceOutput: Codable, SdkResource {
+public struct ApiCreateKnowledgeBaseDataSourceOutput: Codable, Sendable, SdkResource {
     /// Data Source configuration for Knowledge Bases
     public var knowledgeBaseDataSource: ApiKnowledgeBaseDataSource?
     public var sdkResource = SdkResourceContext()

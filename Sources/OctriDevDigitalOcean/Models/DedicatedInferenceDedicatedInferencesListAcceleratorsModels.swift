@@ -3,14 +3,9 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `AcceleratorsList` API schema.
-public struct AcceleratorsList: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AcceleratorsList: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var accelerators: [DedicatedInferenceAccelerator]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

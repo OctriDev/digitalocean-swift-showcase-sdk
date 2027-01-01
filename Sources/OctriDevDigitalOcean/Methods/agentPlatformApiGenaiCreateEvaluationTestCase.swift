@@ -15,14 +15,10 @@ extension AgentPlatformApiMethods {
     /// To create an evaluation test-case send a POST request to `/v2/gen-ai/evaluation_test_cases`.
     ///
     /// - Parameters:
-    ///   - agentWorkspaceName: Optional `string` value serialized in the
-    ///     `agent_workspace_name` wire field.
     ///   - datasetUuid: Dataset against which the test‑case is executed.
     ///   - description: Description of the test case.
     ///   - metrics: Full metric list to use for evaluation test case.
     ///   - name: Name of the test case.
-    ///   - starMetric: Optional object value serialized in the `star_metric` wire
-    ///     field.
     ///   - workspaceUuid: The workspace uuid.
     public static func genaiCreateEvaluationTestCase(
         config: ClientConfig,
@@ -61,6 +57,42 @@ extension AgentPlatformApiMethods {
                 "default": ApiError.self
             ]
         )
+        return responseEnvelope.sdkResource()
+    }
+
+    /// To list all evaluation runs by test case, send a GET request to
+    /// `/v2/gen-ai/evaluation_test_cases/{evaluation_test_case_uuid}/evaluation_runs`.
+    ///
+    /// - Parameters:
+    ///   - evaluationTestCaseUuid: Evaluation run UUID.
+    ///   - evaluationTestCaseVersion: Version of the test case.
+    public static func genaiListEvaluationRunsByTestCase(
+        config: ClientConfig,
+        evaluationTestCaseUuid: String,
+        evaluationTestCaseVersion: Int? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiListEvaluationRunsByTestCaseOutput {
+        let responseEnvelope: SdkResponse<ApiListEvaluationRunsByTestCaseOutput> = try await sdkRequest(
+            "GET",
+            [
+                "/v2/gen-ai/evaluation_test_cases/",
+                sdkPathParameter("evaluation_test_case_uuid", evaluationTestCaseUuid),
+                "/evaluation_runs"
+            ].joined(),
+            config: config,
+            query: [
+                SdkQueryParameter("evaluation_test_case_version", value: evaluationTestCaseVersion),
+            ],
+            decoder: .json,
+            operationId: "genai_list_evaluation_runs_by_test_case",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ])
         return responseEnvelope.sdkResource()
     }
 }

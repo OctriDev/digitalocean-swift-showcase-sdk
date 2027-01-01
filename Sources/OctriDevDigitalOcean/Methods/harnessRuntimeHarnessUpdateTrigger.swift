@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension HarnessRuntimeMethods {
-    public struct HarnessUpdateTriggerOptions: Codable {
+    public struct HarnessUpdateTriggerOptions: Codable, Sendable {
         public var triggerId: String
         public var name: String?
         public var status: TriggerStatus?
@@ -55,8 +55,6 @@ extension HarnessRuntimeMethods {
     ///   - name: New team-unique trigger name. Same charset/length rules as create.
     ///   - status: Trigger lifecycle state. Soft-deleted triggers are never returned
     ///     (404).
-    ///   - promptTemplate: Optional `string` value serialized in the
-    ///     `prompt_template` wire field.
     ///   - output: Output-delivery configuration on create/update. Exactly one of
     ///     email / slack is required for the matching mode and forbidden otherwise;
     ///     destinations are stored encrypted and never returned.

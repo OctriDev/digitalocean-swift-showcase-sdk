@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// GetKnowledgeBaseIndexingJobOutput description
-public struct ApiGetKnowledgeBaseIndexingJobOutput: Codable, SdkResource {
+public struct ApiGetKnowledgeBaseIndexingJobOutput: Codable, Sendable, SdkResource {
     /// IndexingJob description
     public var job: ApiIndexingJob?
     public var sdkResource = SdkResourceContext()

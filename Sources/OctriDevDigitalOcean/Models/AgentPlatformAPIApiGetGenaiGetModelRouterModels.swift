@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// The model router
-public struct ApiGetModelRouterOutput: Codable, SdkResource {
+public struct ApiGetModelRouterOutput: Codable, Sendable, SdkResource {
     /// Model router
     public var modelRouter: ApiModelRouter?
     public var sdkResource = SdkResourceContext()

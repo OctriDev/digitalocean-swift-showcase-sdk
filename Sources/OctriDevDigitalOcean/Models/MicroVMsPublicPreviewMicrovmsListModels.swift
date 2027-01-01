@@ -3,14 +3,9 @@
 
 import Foundation
 
-// MicroVMsPublicPreview domain models
-
-/// Typed representation of the `AllMicrovms` API schema.
-public struct AllMicrovms: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllMicrovms: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var microvms: [Microvm]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

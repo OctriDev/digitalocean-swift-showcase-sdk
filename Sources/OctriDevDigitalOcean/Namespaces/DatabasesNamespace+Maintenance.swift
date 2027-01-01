@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To configure the window when automatic maintenance should be performed for a database cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/maintenance`. A successful request will receive a 204 No Content status code with no
-/// body in response.
+    /// To configure the window when automatic maintenance should be performed for a database cluster, send a PUT
+    /// request to `/v2/databases/$DATABASE_ID/maintenance`. A successful request will receive a 204 No Content status
+    /// code with no body in response.
     @discardableResult
     public func updateMaintenanceWindow(
         databaseClusterUuid: String,

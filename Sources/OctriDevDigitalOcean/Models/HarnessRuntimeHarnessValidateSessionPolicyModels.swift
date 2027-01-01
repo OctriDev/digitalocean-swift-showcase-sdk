@@ -3,22 +3,16 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 /// A rule after resolution (∩ tenant ∩ platform), carrying a stable id for audit correlation.
-public struct ResolvedRule: Codable {
+public struct ResolvedRule: Codable, Sendable {
     /// Stable rule id assigned during resolution; correlates with the PolicyDenied event's matched rule.
     /// - Example: "example"
     public var id: String?
-    /// Optional `string` value serialized in the `tool` wire field.
     /// - Example: "example"
     public var tool: String?
-    /// Optional object value serialized in the `match` wire field.
     public var match: [String: String]?
-    /// Optional enumerated value serialized in the `action` wire field.
     /// - Example: "allow"
     public var action: ResolvedRuleAction?
-    /// Optional enumerated value serialized in the `enforcement` wire field.
     /// - Example: "strict"
     public var enforcement: ResolvedRuleEnforcement?
 
@@ -58,11 +52,9 @@ extension ResolvedRule {
 
 /// Response of POST /v2/agents/sessions/policy/validate: per-rule verdicts for the (agent, version). The same shape
 /// is persisted per session in session_policies.verdicts.
-public struct ValidationResult: Codable, SdkResource {
-    /// Optional `string` value serialized in the `agent` wire field.
+public struct ValidationResult: Codable, Sendable, SdkResource {
     /// - Example: "example"
     public var agent: String?
-    /// Optional `string` value serialized in the `version` wire field.
     /// - Example: "example"
     public var version: String?
     /// False when any strict rule is unsupported or unverified — i.e. CreateSession would reject this policy for
@@ -86,7 +78,6 @@ public struct ValidationResult: Codable, SdkResource {
     /// Human-readable explanation when defaultActionVerdict is degraded.
     /// - Example: "example"
     public var defaultActionReason: String?
-    /// Optional array value serialized in the `verdicts` wire field.
     public var verdicts: [RuleVerdict]?
     public var sdkResource = SdkResourceContext()
 
@@ -137,7 +128,7 @@ extension ValidationResult {
 }
 
 /// Validation outcome for one resolved rule.
-public struct RuleVerdict: Codable {
+public struct RuleVerdict: Codable, Sendable {
     /// A rule after resolution (∩ tenant ∩ platform), carrying a stable id for audit correlation.
     public var rule: ResolvedRule?
     /// exact — enforced precisely as written; degraded — renderable only in a more-restrictive form (deny→ask),
@@ -190,7 +181,6 @@ extension RuleVerdict {
     }
 }
 
-/// Optional enumerated value serialized in the `enforcement` wire field.
 public struct ResolvedRuleEnforcement: SdkOpenEnum {
     public let rawValue: String
 
@@ -251,7 +241,6 @@ public struct ValidationResultDefaultAction: SdkOpenEnum {
     public static let deny: Self = "deny"
 }
 
-/// Optional enumerated value serialized in the `action` wire field.
 public struct ResolvedRuleAction: SdkOpenEnum {
     public let rawValue: String
 

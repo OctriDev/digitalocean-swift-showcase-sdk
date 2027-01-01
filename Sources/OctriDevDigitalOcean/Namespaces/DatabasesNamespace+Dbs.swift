@@ -8,9 +8,10 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of the databases in a clusters, send a GET request to `/v2/databases/$DATABASE_ID/dbs`. The result will
-/// be a JSON object with a `dbs` key. This will be set to an array of database objects, each of which will contain the
-/// standard database attributes. Note: Database management is not supported for Caching or Valkey clusters.
+    /// To list all of the databases in a clusters, send a GET request to `/v2/databases/$DATABASE_ID/dbs`. The result
+    /// will be a JSON object with a `dbs` key. This will be set to an array of database objects, each of which will
+    /// contain the standard database attributes. Note: Database management is not supported for Caching or Valkey
+    /// clusters.
     public func list(databaseClusterUuid: String, requestOptions: RequestOptions? = nil) async throws -> Databases {
         return try await DatabasesMethods.databasesList(
             config: config,
@@ -19,9 +20,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// To add a new database to an existing cluster, send a POST request to `/v2/databases/$DATABASE_ID/dbs`. Note:
-/// Database management is not supported for Caching or Valkey clusters. The response will be a JSON object with a key
-/// called `db`. The value of this will be an object that contains the standard attributes associated with a database.
+    /// To add a new database to an existing cluster, send a POST request to `/v2/databases/$DATABASE_ID/dbs`. Note:
+    /// Database management is not supported for Caching or Valkey clusters. The response will be a JSON object with a
+    /// key called `db`. The value of this will be an object that contains the standard attributes associated with a
+    /// database.
     public func add(
         databaseClusterUuid: String,
         name: String,
@@ -35,10 +37,10 @@ extension DatabasesNamespace {
         )
     }
 
-/// To show information about an existing database cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. Note: Database management is not supported for Caching or Valkey
-/// clusters. The response will be a JSON object with a `db` key. This will be set to an object containing the standard
-/// database attributes.
+    /// To show information about an existing database cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. Note: Database management is not supported for Caching or Valkey
+    /// clusters. The response will be a JSON object with a `db` key. This will be set to an object containing the
+    /// standard database attributes.
     public func get(
         databaseClusterUuid: String,
         databaseName: String,
@@ -52,9 +54,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// To delete a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. A status of 204
-/// will be given. This indicates that the request was processed successfully, but that no response body is needed.
-/// Note: Database management is not supported for Caching or Valkey clusters.
+    /// To delete a specific database, send a DELETE request to `/v2/databases/$DATABASE_ID/dbs/$DB_NAME`. A status of
+    /// 204 will be given. This indicates that the request was processed successfully, but that no response body is
+    /// needed. Note: Database management is not supported for Caching or Valkey clusters.
     @discardableResult
     public func delete(
         databaseClusterUuid: String,

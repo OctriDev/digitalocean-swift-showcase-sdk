@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// List of knowledge bases
-public struct ApiListKnowledgeBasesOutput: Codable, SdkResource {
+public struct ApiListKnowledgeBasesOutput: Codable, Sendable, SdkResource {
     /// The knowledge bases
     public var knowledgeBases: [ApiKnowledgeBase]?
     /// Links to other pages

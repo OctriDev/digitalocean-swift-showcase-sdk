@@ -71,7 +71,7 @@ extension HarnessRuntimeMethods {
         ) { $0.items }
     }
 
-    public struct HarnessListSessionCheckpointsPage {
+    public struct HarnessListSessionCheckpointsPage: Sendable {
         public let data: ListCheckpointsResponse
         public let items: [Checkpoint]
         public let hasMore: Bool

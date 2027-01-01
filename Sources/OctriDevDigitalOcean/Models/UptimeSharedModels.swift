@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Uptime domain models
-
-/// Typed representation of the `ExistingAlert` API schema.
-public struct ExistingAlert: Codable, SdkResource {
-    /// Optional object value serialized in the `alert` wire field.
+public struct ExistingAlert: Codable, Sendable, SdkResource {
     public var alert: Alert?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension ExistingAlert {
     }
 }
 
-/// Typed representation of the `CheckUpdatable` API schema.
-public struct CheckUpdatable: Codable {
+public struct CheckUpdatable: Codable, Sendable {
     /// A human-friendly display name.
     /// - Example: "Landing page check"
     public var name: String?
@@ -79,8 +74,7 @@ extension CheckUpdatable {
     }
 }
 
-/// Typed representation of the `AlertBase` API schema.
-public struct AlertBase: Codable {
+public struct AlertBase: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the alert.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -108,7 +102,7 @@ extension AlertBase {
 }
 
 /// The notification settings for a trigger alert.
-public struct Notification: Codable {
+public struct Notification: Codable, Sendable {
     /// An email to notify on an alert trigger. The Email has to be one that is verified on that DigitalOcean
     /// account.
     /// - Example: ["bob@example.com"]
@@ -135,8 +129,7 @@ extension Notification {
     }
 }
 
-/// Typed representation of the `Alert` API schema.
-public struct Alert: Codable {
+public struct Alert: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the alert.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -207,9 +200,7 @@ extension Alert {
     }
 }
 
-/// Typed representation of the `ExistingCheck` API schema.
-public struct ExistingCheck: Codable, SdkResource {
-    /// Optional object value serialized in the `check` wire field.
+public struct ExistingCheck: Codable, Sendable, SdkResource {
     public var check: Check?
     public var sdkResource = SdkResourceContext()
 
@@ -229,8 +220,7 @@ extension ExistingCheck {
     }
 }
 
-/// Typed representation of the `CheckBase` API schema.
-public struct CheckBase: Codable {
+public struct CheckBase: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the check.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -257,8 +247,7 @@ extension CheckBase {
     }
 }
 
-/// Typed representation of the `Check` API schema.
-public struct Check: Codable {
+public struct Check: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the check.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -322,8 +311,7 @@ extension Check {
     }
 }
 
-/// Typed representation of the `AlertUpdatable` API schema.
-public struct AlertUpdatable: Codable {
+public struct AlertUpdatable: Codable, Sendable {
     /// A human-friendly display name.
     /// - Example: "Landing page degraded performance"
     public var name: String?
@@ -381,8 +369,7 @@ extension AlertUpdatable {
     }
 }
 
-/// Required object value serialized in the `slack[]` wire field.
-public struct NotificationSlackItem: Codable {
+public struct NotificationSlackItem: Codable, Sendable {
     /// Slack channel to notify of an alert trigger.
     /// - Example: "Production Alerts"
     public var channel: String
@@ -445,7 +432,6 @@ public struct AlertUpdatableComparison: SdkOpenEnum {
     public static let lessThan: Self = "less_than"
 }
 
-/// Required enumerated value serialized in the `regions[]` wire field.
 public struct CheckUpdatableRegionsItem: SdkOpenEnum {
     public let rawValue: String
 

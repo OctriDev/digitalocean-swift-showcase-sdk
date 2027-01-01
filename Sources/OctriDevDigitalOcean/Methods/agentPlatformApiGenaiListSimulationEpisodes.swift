@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiListSimulationEpisodesOptions: Codable {
+    public struct GenaiListSimulationEpisodesOptions: Codable, Sendable {
         public var runUuid: String
         public var scenarioUuid: String?
         public var page: Int?

@@ -3,14 +3,9 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-/// Typed representation of the `AllPartnerAttachments` API schema.
-public struct AllPartnerAttachments: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllPartnerAttachments: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var partnerAttachments: [PartnerAttachment]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

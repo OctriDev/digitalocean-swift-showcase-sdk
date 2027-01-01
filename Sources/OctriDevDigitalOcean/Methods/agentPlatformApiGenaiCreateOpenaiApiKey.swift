@@ -8,38 +8,6 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    /// To list all OpenAI API keys, send a GET request to `/v2/gen-ai/openai/keys`.
-    ///
-    /// - Parameters:
-    ///   - page: Page number.
-    ///   - perPage: Items per page.
-    public static func genaiListOpenaiApiKeys(
-        config: ClientConfig,
-        page: Int? = nil,
-        perPage: Int? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ApiListOpenAIAPIKeysOutput {
-        let responseEnvelope: SdkResponse<ApiListOpenAIAPIKeysOutput> = try await sdkRequest(
-            "GET",
-            "/v2/gen-ai/openai/keys",
-            config: config,
-            query: [
-                SdkQueryParameter("page", value: page),
-                SdkQueryParameter("per_page", value: perPage),
-            ],
-            decoder: .json,
-            operationId: "genai_list_openai_api_keys",
-            options: requestOptions,
-            errors: [
-                "401": ApiError.self,
-                "404": ApiError.self,
-                "429": ApiError.self,
-                "500": ApiError.self,
-                "default": ApiError.self
-            ])
-        return responseEnvelope.sdkResource()
-    }
-
     /// To create an OpenAI API key, send a POST request to `/v2/gen-ai/openai/keys`.
     ///
     /// - Parameters:
@@ -98,6 +66,42 @@ extension AgentPlatformApiMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
+    /// To update an OpenAI API key, send a PUT request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+    ///
+    /// - Parameters:
+    ///   - apiKeyUuid: API key ID
+    ///   - apiKey: OpenAI API key
+    ///   - apiKeyUuid2: API key ID
+    ///   - name: Name of the key
+    public static func genaiUpdateOpenaiApiKey(
+        config: ClientConfig,
+        apiKeyUuid: String,
+        apiKey: String? = nil,
+        apiKeyUuid2: String? = nil,
+        name: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiUpdateOpenAIAPIKeyOutput {
+        let requestBody = GenaiUpdateOpenaiApiKeyRequestBody(apiKey: apiKey, apiKeyUuid2: apiKeyUuid2, name: name)
+
+        let responseEnvelope: SdkResponse<ApiUpdateOpenAIAPIKeyOutput> = try await sdkRequest(
+            "PUT",
+            ["/v2/gen-ai/openai/keys/", sdkPathParameter("api_key_uuid", apiKeyUuid)].joined(),
+            config: config,
+            body: requestBody,
+            decoder: .json,
+            operationId: "genai_update_openai_api_key",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
 }
 
 struct GenaiCreateOpenaiApiKeyRequestBody: Encodable {
@@ -107,6 +111,19 @@ struct GenaiCreateOpenaiApiKeyRequestBody: Encodable {
     func encode(to encoder: Encoder) throws {
         var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
         try keyedContainer.encodeIfPresent(self.apiKey, forKey: SdkCodingKey("api_key"))
+        try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
+    }
+}
+
+struct GenaiUpdateOpenaiApiKeyRequestBody: Encodable {
+    var apiKey: String?
+    var apiKeyUuid2: String?
+    var name: String?
+
+    func encode(to encoder: Encoder) throws {
+        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
+        try keyedContainer.encodeIfPresent(self.apiKey, forKey: SdkCodingKey("api_key"))
+        try keyedContainer.encodeIfPresent(self.apiKeyUuid2, forKey: SdkCodingKey("api_key_uuid"))
         try keyedContainer.encodeIfPresent(self.name, forKey: SdkCodingKey("name"))
     }
 }

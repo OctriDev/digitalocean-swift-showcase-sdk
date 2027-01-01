@@ -3,14 +3,9 @@
 
 import Foundation
 
-// DropletAutoscalePools domain models
-
-/// Typed representation of the `HistoryEvents` API schema.
-public struct HistoryEvents: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct HistoryEvents: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var history: [History]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -36,8 +31,7 @@ extension HistoryEvents {
     }
 }
 
-/// Typed representation of the `History` API schema.
-public struct History: Codable {
+public struct History: Codable, Sendable {
     /// The unique identifier of the history event.
     /// - Example: "01936530-4471-7b86-9634-32d8fcfecbc6"
     public var historyEventId: String

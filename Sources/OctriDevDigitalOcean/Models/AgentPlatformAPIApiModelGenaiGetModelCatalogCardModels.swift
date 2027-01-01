@@ -3,11 +3,9 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
-
 /// Pricing that varies over time. When present, the rates move between the low and high bounds below across the
 /// intervals in the schedule.
-public struct ApiModelScaledPricing: Codable {
+public struct ApiModelScaledPricing: Codable, Sendable {
     /// The pricing schedule as a series of consecutive time intervals, ordered by start time. Neighboring hours
     /// with the same rates are combined, so each interval represents a distinct price.
     public var intervals: [ApiModelPricingInterval]?
@@ -44,7 +42,7 @@ extension ApiModelScaledPricing {
 
 /// A time window during which the model's rates stay the same. Together these intervals show how pricing changes
 /// over the course of a day.
-public struct ApiModelPricingInterval: Codable {
+public struct ApiModelPricingInterval: Codable, Sendable {
     /// End of the interval, exclusive. Always on the hour.
     /// - Example: "2021-01-01T15:00:00Z"
     public var endTime: Date?
@@ -89,7 +87,7 @@ extension ApiModelPricingInterval {
 }
 
 /// Pricing for one variant of a model: a specific tier and billing mode.
-public struct ApiModelPricingVariant: Codable {
+public struct ApiModelPricingVariant: Codable, Sendable {
     /// Currency code for this variant's rates (e.g. `USD`).
     /// - Example: "USD"
     public var currency: String?
@@ -152,7 +150,7 @@ extension ApiModelPricingVariant {
 }
 
 /// The complete set of prices for a model, covering every available variant.
-public struct ApiModelPricingDetail: Codable {
+public struct ApiModelPricingDetail: Codable, Sendable {
     /// Each available pricing variant for the model.
     public var variants: [ApiModelPricingVariant]?
 
@@ -173,8 +171,7 @@ extension ApiModelPricingDetail {
 }
 
 /// Detail view for GetModelCatalogCard
-public struct ApiModelCatalogCard: Codable {
-    /// Optional array value serialized in the `availability` wire field.
+public struct ApiModelCatalogCard: Codable, Sendable {
     /// - Example: ["example string"]
     public var availability: [String]?
     /// Badges for models
@@ -182,7 +179,6 @@ public struct ApiModelCatalogCard: Codable {
     public var badges: [String]?
     /// Benchmark scores for this model, stored as arbitrary JSON
     public var benchmarkScore: [String: JSONValue]?
-    /// Optional array value serialized in the `capabilities` wire field.
     /// - Example: ["example string"]
     public var capabilities: [String]?
     /// Code examples for using the model
@@ -211,23 +207,18 @@ public struct ApiModelCatalogCard: Codable {
     /// Model identifier used for API calls (e.g., "llama3.1-70b-instruct")
     /// - Example: "\"llama3.1-70b-instruct\""
     public var modelId: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "\"Llama 3.1 70B\""
     public var name: String?
-    /// Optional `float`-formatted value serialized in the `parameter_count` wire field.
     /// - Example: 70
     public var parameterCount: Double?
     /// Pricing per million tokens (aligns with existing ModelPrice pattern)
     public var pricing: ApiModelPricing?
     /// The complete set of prices for a model, covering every available variant.
     public var pricingDetail: ApiModelPricingDetail?
-    /// Optional enumerated value serialized in the `provider` wire field.
     /// - Example: "MODEL_PROVIDER_DIGITALOCEAN"
     public var provider: ApiModelProvider?
-    /// Optional `string` value serialized in the `short_description` wire field.
     /// - Example: "\"Fast, efficient model for general tasks\""
     public var shortDescription: String?
-    /// Optional `string` value serialized in the `type` wire field.
     /// - Example: "\"text-to-text\""
     public var type: String?
 

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbCreateVectorDBRequest` API schema.
-public struct VectordbCreateVectorDBRequest: Codable {
+public struct VectordbCreateVectorDBRequest: Codable, Sendable {
     /// Required. Human-readable name for the database.
     /// - Example: "example name"
     public var name: String?
@@ -57,8 +54,7 @@ extension VectordbCreateVectorDBRequest {
     }
 }
 
-/// Typed representation of the `VectordbCreateVectorDBResponse` API schema.
-public struct VectordbCreateVectorDBResponse: Codable, SdkResource {
+public struct VectordbCreateVectorDBResponse: Codable, Sendable, SdkResource {
     /// VectorDB represents a provisioned vector database instance.
     public var vectorDb: VectordbVectorDB?
     public var sdkResource = SdkResourceContext()

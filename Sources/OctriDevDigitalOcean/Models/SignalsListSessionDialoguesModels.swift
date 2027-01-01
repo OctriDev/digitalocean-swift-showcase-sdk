@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Signals domain models
-
-/// Optional object value serialized in the `page_info` wire field.
-public struct ListDialoguesResponsePageInfo: Codable {
+public struct ListDialoguesResponsePageInfo: Codable, Sendable {
     /// Whether there are more results after this page.
     public var hasNextPage: Bool?
 
@@ -27,7 +24,7 @@ extension ListDialoguesResponsePageInfo {
 }
 
 /// A dialogue entry within a session, representing a single turn of conversation.
-public struct SessionDialogue: Codable {
+public struct SessionDialogue: Codable, Sendable {
     /// The unique identifier for the dialogue.
     /// - Example: "01a0f3d6-1234-7abc-def0-123456789abc"
     public var id: String
@@ -78,8 +75,7 @@ extension SessionDialogue {
     }
 }
 
-/// Required object value serialized in the `edges[]` wire field.
-public struct ListDialoguesResponseEdgesItem: Codable {
+public struct ListDialoguesResponseEdgesItem: Codable, Sendable {
     /// An opaque cursor for pagination.
     /// - Example: "eyJzZXF1ZW5jZSI6MX0="
     public var cursor: String?
@@ -105,11 +101,8 @@ extension ListDialoguesResponseEdgesItem {
     }
 }
 
-/// Typed representation of the `ListDialoguesResponse` API schema.
-public struct ListDialoguesResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `edges` wire field.
+public struct ListDialoguesResponse: Codable, Sendable, SdkResource {
     public var edges: [ListDialoguesResponseEdgesItem]?
-    /// Optional object value serialized in the `page_info` wire field.
     public var pageInfo: ListDialoguesResponsePageInfo?
     public var sdkResource = SdkResourceContext()
 

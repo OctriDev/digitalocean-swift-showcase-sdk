@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiScenario domain models
-
 /// A platform-curated, ready-to-run scenario set that any team can pick from.
-public struct ApiScenarioLibraryEntry: Codable {
+public struct ApiScenarioLibraryEntry: Codable, Sendable {
     /// Optional grouping for catalog browsing (e.g. "Billing", "Onboarding"). Empty when uncategorized.
     /// - Example: "example string"
     public var category: String?
@@ -100,7 +98,7 @@ extension ApiScenarioLibraryEntry {
 }
 
 /// A single test case in a scenario set.
-public struct ApiScenario: Codable {
+public struct ApiScenario: Codable, Sendable {
     /// What the user tries to accomplish. Required.
     /// - Example: "example string"
     public var description: String?
@@ -167,7 +165,7 @@ extension ApiScenario {
 }
 
 /// A team-owned collection of scenarios.
-public struct ApiScenarioSet: Codable {
+public struct ApiScenarioSet: Codable, Sendable {
     /// Object storage bucket holding the scenario file. Unset while status is generating.
     /// - Example: "example name"
     public var bucketName: String?

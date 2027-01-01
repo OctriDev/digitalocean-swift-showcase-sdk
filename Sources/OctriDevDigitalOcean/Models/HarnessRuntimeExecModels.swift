@@ -3,10 +3,7 @@
 
 import Foundation
 
-// HarnessRuntimeExec domain models
-
-/// Typed representation of the `ExecInSandboxRequest` API schema.
-public struct ExecInSandboxRequest: Codable {
+public struct ExecInSandboxRequest: Codable, Sendable {
     /// Program and arguments. Required and non-empty; run directly, with no shell interpretation.
     /// - Example: ["uname","-a"]
     public var argv: [String]
@@ -46,8 +43,7 @@ extension ExecInSandboxRequest {
     }
 }
 
-/// Typed representation of the `ExecInSandboxResponse` API schema.
-public struct ExecInSandboxResponse: Codable, SdkResource {
+public struct ExecInSandboxResponse: Codable, Sendable, SdkResource {
     /// The guest process's exit code. Non-zero is still a 200 response.
     public var exitCode: Int?
     /// Buffered stdout, capped at 1 MiB. Check X-Exec-Stdout-Truncated for drops.

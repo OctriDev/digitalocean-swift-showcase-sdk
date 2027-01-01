@@ -28,8 +28,6 @@ extension HarnessRuntimeMethods {
     /// - Parameters:
     ///   - name: Session name, independent of the config name. Must satisfy the
     ///     existing environment-spec metadata.name rules and must not be UUID-shaped.
-    ///   - configId: Required `uuid`-formatted value serialized in the `config_id`
-    ///     wire field.
     ///   - openaiSessionId: OpenAI Agents API session id (sess_…) for adapter:
     ///     codex-agentapi. doctl creates the OpenAI session before calling DO and
     ///     passes the resulting id here; harness-api persists it for correlation.

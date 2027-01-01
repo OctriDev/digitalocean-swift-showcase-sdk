@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VPCNATGateways domain models
-
-/// Required object value serialized in the `vpcs[]` wire field.
-public struct VpcNatGatewayGetVpcsItem: Codable {
+public struct VpcNatGatewayGetVpcsItem: Codable, Sendable {
     /// The unique identifier of the VPC to which the NAT gateway is attached.
     /// - Example: "0d3db13e-a604-4944-9827-7ec2642d32ac"
     public var vpcUuid: String?
@@ -51,8 +48,7 @@ extension VpcNatGatewayGetVpcsItem {
     }
 }
 
-/// Required object value serialized in the `public_gateways[]` wire field.
-public struct VpcNatGatewayGetEgressesPublicGatewaysItem: Codable {
+public struct VpcNatGatewayGetEgressesPublicGatewaysItem: Codable, Sendable {
     /// The public egress IPv4 address of the VPC NAT gateway. This is the address assigned to the gateway, which
     /// you can optionally set when creating the gateway using the `ip` or `ipv4` field.
     /// - Example: "174.138.113.197"
@@ -74,8 +70,7 @@ extension VpcNatGatewayGetEgressesPublicGatewaysItem {
     }
 }
 
-/// Typed representation of the `VpcNatGatewayGet` API schema.
-public struct VpcNatGatewayGet: Codable {
+public struct VpcNatGatewayGet: Codable, Sendable {
     /// The unique identifier for the VPC NAT gateway. This is automatically generated upon creation.
     /// - Example: "70e1b58d-cdec-4e95-b3ee-2d4d95feff51"
     public var id: String?
@@ -195,7 +190,7 @@ extension VpcNatGatewayGet {
 }
 
 /// An object containing egress information for the VPC NAT gateway.
-public struct VpcNatGatewayGetEgresses: Codable {
+public struct VpcNatGatewayGetEgresses: Codable, Sendable {
     /// An array of public gateway IP addresses for the VPC NAT gateway.
     public var publicGateways: [VpcNatGatewayGetEgressesPublicGatewaysItem]?
 

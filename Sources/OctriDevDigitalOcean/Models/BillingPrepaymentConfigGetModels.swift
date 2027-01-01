@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `PrepaymentConfig` API schema.
-public struct PrepaymentConfig: Codable {
+public struct PrepaymentConfig: Codable, Sendable {
     /// Maximum spend allowed before the prepayment gate blocks usage. Decimal dollars, e.g. `"100.00"`.
     /// - Example: "100.00"
     public var spendLimit: String?
@@ -76,11 +73,8 @@ extension PrepaymentConfig {
     }
 }
 
-/// Typed representation of the `PrepaymentConfigResponse` API schema.
-public struct PrepaymentConfigResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `config` wire field.
+public struct PrepaymentConfigResponse: Codable, Sendable, SdkResource {
     public var config: PrepaymentConfig?
-    /// Optional object value serialized in the `status` wire field.
     public var status: PrepaymentStatus?
     public var sdkResource = SdkResourceContext()
 

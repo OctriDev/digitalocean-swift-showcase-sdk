@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Data to modify an existing Agent
-public struct ApiUpdateAgentInputPublic: Codable {
-    /// Optional `boolean` value serialized in the `agent_log_insights_enabled` wire field.
+public struct ApiUpdateAgentInputPublic: Codable, Sendable {
     /// - Example: true
     public var agentLogInsightsEnabled: Bool?
     /// Optional list of allowed domains for the chatbot - Must use fully qualified domain name (FQDN) such as
@@ -42,7 +39,6 @@ public struct ApiUpdateAgentInputPublic: Codable {
     /// Optional Model Provider uuid for use with provider models
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var modelProviderKeyUuid: String?
-    /// Optional `string` value serialized in the `model_router_uuid` wire field.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var modelRouterUuid: String?
     /// Identifier for the foundation model.
@@ -57,10 +53,8 @@ public struct ApiUpdateAgentInputPublic: Codable {
     /// The id of the DigitalOcean project this agent will belong to
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var projectId: String?
-    /// Optional `boolean` value serialized in the `provide_citations` wire field.
     /// - Example: true
     public var provideCitations: Bool?
-    /// Optional `string` value serialized in the `reasoning_effort` wire field.
     /// - Example: "\"low\""
     public var reasoningEffort: String?
     /// - RETRIEVAL_METHOD_UNKNOWN: The retrieval method is unknown - RETRIEVAL_METHOD_REWRITE: The retrieval method
@@ -68,7 +62,6 @@ public struct ApiUpdateAgentInputPublic: Codable {
     /// The retrieval method is sub queries - RETRIEVAL_METHOD_NONE: The retrieval method is none
     /// - Example: "RETRIEVAL_METHOD_UNKNOWN"
     public var retrievalMethod: ApiRetrievalMethod?
-    /// Optional `string` value serialized in the `router_preset_slug` wire field.
     /// - Example: "\"general\""
     public var routerPresetSlug: String?
     /// A set of abitrary tags to organize your agent
@@ -78,7 +71,6 @@ public struct ApiUpdateAgentInputPublic: Codable {
     /// predictable and conservative responses, while higher values encourage creativity and variation.
     /// - Example: 0.7
     public var temperature: Double?
-    /// Optional `int64`-formatted value serialized in the `thinking_token_budget` wire field.
     /// - Example: 123
     public var thinkingTokenBudget: Int?
     /// Defines the cumulative probability threshold for word selection, specified as a number between 0 and 1.
@@ -220,7 +212,7 @@ extension ApiUpdateAgentInputPublic {
 }
 
 /// Information about an updated agent
-public struct ApiUpdateAgentOutput: Codable, SdkResource {
+public struct ApiUpdateAgentOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()

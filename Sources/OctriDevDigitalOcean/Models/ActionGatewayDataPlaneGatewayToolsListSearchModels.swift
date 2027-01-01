@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionGatewayDataPlane domain models
-
-/// Typed representation of the `SearchQuery` API schema.
-public struct SearchQuery: Codable {
+public struct SearchQuery: Codable, Sendable {
     /// A normalized English description of one complete use case: the action and the intended outcome, including
     /// any app the user named. Put personal identifiers in `known_fields` instead. Up to 512 bytes and 32 search
     /// terms, with at least one letter or digit.
@@ -36,8 +33,7 @@ extension SearchQuery {
     }
 }
 
-/// Typed representation of the `SearchToolsRequest` API schema.
-public struct SearchToolsRequest: Codable {
+public struct SearchToolsRequest: Codable, Sendable {
     /// Independent search queries. Split separate actions into separate queries. Each query is searched on its own
     /// and gets its own result group.
     public var queries: [SearchQuery]
@@ -100,9 +96,7 @@ extension SearchToolsRequest {
     }
 }
 
-/// Typed representation of the `DataPlaneSearchToolsResponse` API schema.
-public struct DataPlaneSearchToolsResponse: Codable, SdkResource {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct DataPlaneSearchToolsResponse: Codable, Sendable, SdkResource {
     /// - Example: "succeeded"
     public var status: ToolResultStatus
     /// A unique identifier for this call. Include it when contacting support.
@@ -117,9 +111,8 @@ public struct DataPlaneSearchToolsResponse: Codable, SdkResource {
     /// `body` of the approval request to send. Approve the call, then repeat it with the same arguments before
     /// `expires_at`. - `retry`: `{"attempt_count": N, "exhausted":…
     /// - Example:
-    /// {"status":"requires_approval","approval_id":"7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","tool_name":"exa_web_sear
-    /// ch","expires_at":"2026-10-09T18:30:00Z","decide":{"method":"POST","path":"/approvals/session/2b3c9f0e-1a4d-4
-    /// e5f-8a7b-6c5d4e3f2a1b/7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","body":"{\"decision\": \"approve\"}"}}
+    /// {"status":"requires_approval","approval_id":"7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","tool_name":"exa_web_search","expires_at":"2026-10-09T18:30:00Z","decide":{"method":"POST","path":"/approvals/session/2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b/7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","body":"{\"decision\":
+    /// \"approve\"}"}}
     public var meta: [String: JSONValue]?
     public var sdkResource = SdkResourceContext()
 
@@ -158,17 +151,14 @@ extension DataPlaneSearchToolsResponse {
 }
 
 /// A tool that matched a query.
-public struct SearchToolsResult: Codable {
+public struct SearchToolsResult: Codable, Sendable {
     /// The provider-qualified tool name. Pass it as `tool` to invoke the tool.
     /// - Example: "exa_web_search"
     public var name: String?
-    /// Optional `string` value serialized in the `version` wire field.
     /// - Example: "1"
     public var version: String?
-    /// Optional `string` value serialized in the `title` wire field.
     /// - Example: "Web Search"
     public var title: String?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "Search the public web and return ranked results with titles and URLs."
     public var description: String?
     /// The JSON Schema for the tool's `arguments`.
@@ -216,7 +206,7 @@ extension SearchToolsResult {
     }
 }
 
-public struct DataPlaneSearchToolsResponseOutput: Codable {
+public struct DataPlaneSearchToolsResponseOutput: Codable, Sendable {
     /// One result group per query, in request order.
     public var results: [SearchToolsGroup]?
 
@@ -237,14 +227,13 @@ extension DataPlaneSearchToolsResponseOutput {
 }
 
 /// The results for one query, in request order.
-public struct SearchToolsGroup: Codable {
+public struct SearchToolsGroup: Codable, Sendable {
     /// The 1-based position of the query in the request.
     /// - Example: 1
     public var index: Int?
     /// The query's `use_case`.
     /// - Example: "search the public web for current information"
     public var useCase: String?
-    /// Optional array value serialized in the `results` wire field.
     public var results: [SearchToolsResult]?
     /// A suggested next step. Present only when no tools matched.
     /// - Example: "No catalog tools matched this query. Retry with different terms."

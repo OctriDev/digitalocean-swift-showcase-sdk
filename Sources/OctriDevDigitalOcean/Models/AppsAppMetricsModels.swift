@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsAppMetrics domain models
-
-/// Typed representation of the `AppMetricsBandwidthUsageRequest` API schema.
-public struct AppMetricsBandwidthUsageRequest: Codable {
+public struct AppMetricsBandwidthUsageRequest: Codable, Sendable {
     /// A list of app IDs to query bandwidth metrics for.
     /// - Example: ["4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf","c2a93513-8d9b-4223-9d61-5e7272c81cf5"]
     public var appIds: [String]
@@ -42,7 +39,7 @@ extension AppMetricsBandwidthUsageRequest {
 }
 
 /// Bandwidth usage for an app.
-public struct AppMetricsBandwidthUsageDetails: Codable {
+public struct AppMetricsBandwidthUsageDetails: Codable, Sendable {
     /// The ID of the app.
     /// - Example: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
     public var appId: String?
@@ -69,8 +66,7 @@ extension AppMetricsBandwidthUsageDetails {
     }
 }
 
-/// Typed representation of the `AppMetricsBandwidthUsage` API schema.
-public struct AppMetricsBandwidthUsage: Codable, SdkResource {
+public struct AppMetricsBandwidthUsage: Codable, Sendable, SdkResource {
     /// A list of bandwidth usage details by app.
     public var appBandwidthUsage: [AppMetricsBandwidthUsageDetails]?
     /// The date for the metrics data.

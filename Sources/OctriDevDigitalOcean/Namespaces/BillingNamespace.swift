@@ -7,35 +7,35 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BillingNamespace {
+public final class BillingNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
+    /// To retrieve the balances on a customer's account, send a GET request to `/v2/customers/my/balance`.
     public func balanceGet(requestOptions: RequestOptions? = nil) async throws -> Balance {
         return try await BillingMethods.balanceGet(config: config, requestOptions: requestOptions)
     }
 
-/// To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET request
-/// to `/v2/customers/my/prepayment_config`.
+    /// To retrieve the prepayment configuration and current prepayment status for a customer's account, send a GET
+    /// request to `/v2/customers/my/prepayment_config`.
     public func prepaymentConfigGet(requestOptions: RequestOptions? = nil) async throws -> PrepaymentConfigResponse {
         return try await BillingMethods.prepaymentConfigGet(config: config, requestOptions: requestOptions)
     }
 
-/// To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
-/// `/v2/customers/my/prepayment_status`.
+    /// To retrieve the prepayment gate status and balances for a customer's account, send a GET request to
+    /// `/v2/customers/my/prepayment_status`.
     public func prepaymentStatusGet(requestOptions: RequestOptions? = nil) async throws -> PrepaymentStatusResponse {
         return try await BillingMethods.prepaymentStatusGet(config: config, requestOptions: requestOptions)
     }
 
-/// To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
+    /// To retrieve a list of all billing history entries, send a GET request to `/v2/customers/my/billing_history`.
     public func historyList(requestOptions: RequestOptions? = nil) async throws -> BillingHistoryResponse {
         return try await BillingMethods.billingHistoryList(config: config, requestOptions: requestOptions)
     }
 
-/// To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
+    /// To retrieve a list of all invoices, send a GET request to `/v2/customers/my/invoices`.
     public func invoicesList(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -49,7 +49,7 @@ public class BillingNamespace {
         )
     }
 
-/// To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
+    /// To retrieve the invoice items for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID`.
     public func invoicesGetByUuid(
         invoiceUuid: String,
         perPage: Int? = nil,
@@ -65,7 +65,7 @@ public class BillingNamespace {
         )
     }
 
-/// To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
+    /// To retrieve a CSV for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/csv`.
     public func invoicesGetCsvByUuid(
         invoiceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -77,7 +77,7 @@ public class BillingNamespace {
         )
     }
 
-/// To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
+    /// To retrieve a PDF for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/pdf`.
     public func invoicesGetPdfByUuid(invoiceUuid: String, requestOptions: RequestOptions? = nil) async throws -> Data {
         return try await BillingMethods.invoicesGetPdfByUuid(
             config: config,
@@ -88,7 +88,7 @@ public class BillingNamespace {
 }
 
 extension BillingNamespace {
-/// To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
+    /// To retrieve a summary for an invoice, send a GET request to `/v2/customers/my/invoices/$INVOICE_UUID/summary`.
     public func invoicesGetSummaryByUuid(
         invoiceUuid: String,
         requestOptions: RequestOptions? = nil
@@ -100,10 +100,10 @@ extension BillingNamespace {
         )
     }
 
-/// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including total
-/// amount, region, SKU, and description for a specified date range. It is important to note that the daily resource
-/// usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item estimates do
-/// not necessarily encompass all invoicing factors for the entire month.
+    /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
+    /// total amount, region, SKU, and description for a specified date range. It is important to note that the daily
+    /// resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
+    /// estimates do not necessarily encompass all invoicing factors for the entire month.
     public func insightsList(
         accountUrn: String,
         startDate: String,
@@ -123,10 +123,10 @@ extension BillingNamespace {
         )
     }
 
-/// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including total
-/// amount, region, SKU, and description for a specified date range. It is important to note that the daily resource
-/// usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item estimates do
-/// not necessarily encompass all invoicing factors for the entire month.
+    /// This endpoint returns day-over-day changes in billing resource usage based on nightly invoice items, including
+    /// total amount, region, SKU, and description for a specified date range. It is important to note that the daily
+    /// resource usage may not reflect month-end billing totals when totaled for a given month as nightly invoice item
+    /// estimates do not necessarily encompass all invoicing factors for the entire month.
     public func insightsListPaginated(
         accountUrn: String,
         startDate: String,

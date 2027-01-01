@@ -6,6 +6,7 @@ import Foundation
 import XCTest
 
 extension SdkMethodTests {
+    @available(*, deprecated)
     func testKubernetesRecycleNodePool() async throws {
         let client = try mockClient()
         _ = try await client.kubernetes.recycleNodePool(
@@ -15,6 +16,7 @@ extension SdkMethodTests {
                 )
     }
 
+    @available(*, deprecated)
     func testKubernetesRecycleNodePool401() async throws {
         let client = try mockClient(answering: 401)
         let example = try MethodExample("kubernetes_recycle_node_pool", "401")

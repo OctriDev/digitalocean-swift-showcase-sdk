@@ -3,14 +3,9 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-/// Typed representation of the `AllPartnerAttachmentRemoteRoutes` API schema.
-public struct AllPartnerAttachmentRemoteRoutes: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllPartnerAttachmentRemoteRoutes: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var remoteRoutes: [PartnerAttachmentRemoteRoute]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -36,8 +31,7 @@ extension AllPartnerAttachmentRemoteRoutes {
     }
 }
 
-/// Typed representation of the `PartnerAttachmentRemoteRoute` API schema.
-public struct PartnerAttachmentRemoteRoute: Codable {
+public struct PartnerAttachmentRemoteRoute: Codable, Sendable {
     /// A CIDR block representing a remote route.
     /// - Example: "10.10.10.0/24"
     public var cidr: String?

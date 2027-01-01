@@ -3,10 +3,7 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-/// Typed representation of the `SinglePartnerAttachmentServiceKey` API schema.
-public struct SinglePartnerAttachmentServiceKey: Codable, SdkResource {
+public struct SinglePartnerAttachmentServiceKey: Codable, Sendable, SdkResource {
     public var serviceKey: [String: JSONValue]?
     public var sdkResource = SdkResourceContext()
 

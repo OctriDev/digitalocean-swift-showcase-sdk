@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class KubernetesNamespace {
+public final class KubernetesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
+    /// To list all of the Kubernetes clusters on your account, send a GET request to `/v2/kubernetes/clusters`.
     public func listClusters(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -27,10 +27,10 @@ public class KubernetesNamespace {
         )
     }
 
-/// To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The request must contain at
-/// least one node pool with at least one worker. The request may contain a maintenance window policy describing a time
-/// period when disruptive maintenance tasks may be carried out. Omitting the policy implies that a window will be
-/// chosen automatically. See here for details.
+    /// To create a new Kubernetes cluster, send a POST request to `/v2/kubernetes/clusters`. The request must contain
+    /// at least one node pool with at least one worker. The request may contain a maintenance window policy describing
+    /// a time period when disruptive maintenance tasks may be carried out. Omitting the policy implies that a window
+    /// will be chosen automatically. See here for details.
     public func createCluster(
         options: KubernetesMethods.KubernetesCreateClusterOptions,
         requestOptions: RequestOptions? = nil
@@ -42,8 +42,8 @@ public class KubernetesNamespace {
         )
     }
 
-/// To show information about an existing Kubernetes cluster, send a GET request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
+    /// To show information about an existing Kubernetes cluster, send a GET request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`.
     public func getCluster(clusterId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingCluster {
         return try await KubernetesMethods.kubernetesGetCluster(
             config: config,
@@ -52,8 +52,8 @@ public class KubernetesNamespace {
         )
     }
 
-/// To update a Kubernetes cluster, send a PUT request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one or
-/// more of the attributes below.
+    /// To update a Kubernetes cluster, send a PUT request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID` and specify one
+    /// or more of the attributes below.
     public func updateCluster(
         options: KubernetesMethods.KubernetesUpdateClusterOptions,
         requestOptions: RequestOptions? = nil
@@ -65,9 +65,9 @@ public class KubernetesNamespace {
         )
     }
 
-/// To delete a Kubernetes cluster and all services deployed to it, send a DELETE request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in response to a
-/// successful request.
+    /// To delete a Kubernetes cluster and all services deployed to it, send a DELETE request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID`. A 204 status code with no body will be returned in response to a
+    /// successful request.
     @discardableResult
     public func deleteCluster(
         clusterId: String,
@@ -80,8 +80,8 @@ public class KubernetesNamespace {
         )
     }
 
-/// To list the associated billable resources that can be destroyed along with a cluster, send a GET request to the
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
+    /// To list the associated billable resources that can be destroyed along with a cluster, send a GET request to the
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources` endpoint.
     public func listAssociatedResources(
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -93,11 +93,12 @@ public class KubernetesNamespace {
         )
     }
 
-/// To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The JSON body of the request
-/// should include `load_balancers`, `volumes`, or `volume_snapshots` keys each set to an array of IDs for the
-/// associated resources to be destroyed. The IDs can be found by querying the cluster's associated resources endpoint.
-/// Any associated resource not included in the request will remain and continue to accrue changes on your account.
+    /// To delete a Kubernetes cluster along with a subset of its associated resources, send a DELETE request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/selective`. The JSON body of the
+    /// request should include `load_balancers`, `volumes`, or `volume_snapshots` keys each set to an array of IDs for
+    /// the associated resources to be destroyed. The IDs can be found by querying the cluster's associated resources
+    /// endpoint. Any associated resource not included in the request will remain and continue to accrue changes on your
+    /// account.
     @discardableResult
     public func destroyAssociatedResourcesSelective(
         clusterId: String,
@@ -116,9 +117,9 @@ public class KubernetesNamespace {
         )
     }
 
-/// To delete a Kubernetes cluster with all of its associated resources, send a DELETE request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204 status code with no
-/// body will be returned in response to a successful request.
+    /// To delete a Kubernetes cluster with all of its associated resources, send a DELETE request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/destroy_with_associated_resources/dangerous`. A 204 status code with no
+    /// body will be returned in response to a successful request.
     @discardableResult
     public func destroyAssociatedResourcesDangerous(
         clusterId: String,
@@ -133,19 +134,19 @@ public class KubernetesNamespace {
 }
 
 extension KubernetesNamespace {
-/// This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and administer the cluster
-/// using the Kubernetes command line tool, `kubectl`, or other programs supporting kubeconfig files (e.g., client
-/// libraries). The resulting kubeconfig file uses token-based authentication for clusters supporting it, and
-/// certificate-based authentication otherwise. For a list of supported versions and more information, see "How to
-/// Connect to a DigitalOcean Kubernetes Cluster". To retrieve a kubeconfig file for use with a Kubernetes cluster, send
-/// a GET request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig`. Clusters supporting token-based
-/// authentication may define an expiration by passing a duration in seconds as a query parameter to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig?expiry_seconds=$DURATION_IN_SECONDS`. If not set or 0, then the
-/// token will have a 7 day expiry. The query parameter has no impact for other kubeconfig types. Using an `sso`
-/// kubeconfig type requires `doctl` to be installed to handle the client side of the OAuth2 flow. Kubernetes Roles
-/// granted to a user are derived from that user's DigitalOcean role. Predefined roles (Owner, Member, Modifier etc.)
-/// have an automatic mapping to Kubernetes roles. Custom roles are not automatically mapped to any Kubernetes roles,
-/// and require additional configuration by a cluster administrator.
+    /// This endpoint returns a kubeconfig file in YAML format. It can be used to connect to and administer the cluster
+    /// using the Kubernetes command line tool, `kubectl`, or other programs supporting kubeconfig files (e.g., client
+    /// libraries). The resulting kubeconfig file uses token-based authentication for clusters supporting it, and
+    /// certificate-based authentication otherwise. For a list of supported versions and more information, see "How to
+    /// Connect to a DigitalOcean Kubernetes Cluster". To retrieve a kubeconfig file for use with a Kubernetes cluster,
+    /// send a GET request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig`. Clusters supporting token-based
+    /// authentication may define an expiration by passing a duration in seconds as a query parameter to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/kubeconfig?expiry_seconds=$DURATION_IN_SECONDS`. If not set or 0, then
+    /// the token will have a 7 day expiry. The query parameter has no impact for other kubeconfig types. Using an `sso`
+    /// kubeconfig type requires `doctl` to be installed to handle the client side of the OAuth2 flow. Kubernetes Roles
+    /// granted to a user are derived from that user's DigitalOcean role. Predefined roles (Owner, Member, Modifier
+    /// etc.) have an automatic mapping to Kubernetes roles. Custom roles are not automatically mapped to any Kubernetes
+    /// roles, and require additional configuration by a cluster administrator.
     public func getKubeconfig(
         clusterId: String,
         expirySeconds: Int? = nil,
@@ -161,14 +162,15 @@ extension KubernetesNamespace {
         )
     }
 
-/// This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes clients which cannot
-/// parse kubeconfig files. The resulting JSON object contains token-based authentication for clusters supporting it,
-/// and certificate-based authentication otherwise. For a list of supported versions and more information, see "How to
-/// Connect to a DigitalOcean Kubernetes Cluster". To retrieve credentials for accessing a Kubernetes cluster, send a
-/// GET request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials`. Clusters supporting token-based authentication
-/// may define an expiration by passing a duration in seconds as a query parameter to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials?expiry_seconds=$DURATION_IN_SECONDS`. If not set or 0, then the
-/// token will have a 7 day expiry. The query parameter has no impact in certificate-based authentication.
+    /// This endpoint returns a JSON object . It can be used to programmatically construct Kubernetes clients which
+    /// cannot parse kubeconfig files. The resulting JSON object contains token-based authentication for clusters
+    /// supporting it, and certificate-based authentication otherwise. For a list of supported versions and more
+    /// information, see "How to Connect to a DigitalOcean Kubernetes Cluster". To retrieve credentials for accessing a
+    /// Kubernetes cluster, send a GET request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials`. Clusters
+    /// supporting token-based authentication may define an expiration by passing a duration in seconds as a query
+    /// parameter to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/credentials?expiry_seconds=$DURATION_IN_SECONDS`. If not
+    /// set or 0, then the token will have a 7 day expiry. The query parameter has no impact in certificate-based
+    /// authentication.
     public func getCredentials(
         clusterId: String,
         expirySeconds: Int? = nil,
@@ -182,8 +184,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To determine whether a cluster can be upgraded, and the versions to which it can be upgraded, send a GET request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+    /// To determine whether a cluster can be upgraded, and the versions to which it can be upgraded, send a GET request
+    /// to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
     public func getAvailableUpgrades(
         clusterId: String,
         requestOptions: RequestOptions? = nil
@@ -195,9 +197,9 @@ extension KubernetesNamespace {
         )
     }
 
-/// To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a POST request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request must specify a version attribute.
-/// Available upgrade versions for a cluster can be fetched from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
+    /// To immediately upgrade a Kubernetes cluster to a newer patch release of Kubernetes, send a POST request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrade`. The body of the request must specify a version attribute.
+    /// Available upgrade versions for a cluster can be fetched from `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/upgrades`.
     @discardableResult
     public func upgradeCluster(
         clusterId: String,
@@ -212,8 +214,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To list all of the node pools in a Kubernetes clusters, send a GET request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools`.
+    /// To list all of the node pools in a Kubernetes clusters, send a GET request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools`.
     public func listNodePools(clusterId: String, requestOptions: RequestOptions? = nil) async throws -> AllNodePools {
         return try await KubernetesMethods.kubernetesListNodePools(
             config: config,
@@ -222,8 +224,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To add an additional node pool to a Kubernetes clusters, send a POST request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools` with the following attributes.
+    /// To add an additional node pool to a Kubernetes clusters, send a POST request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools` with the following attributes.
     public func addNodePool(
         clusterId: String,
         body: KubernetesNodePoolRequest,
@@ -237,8 +239,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To show information about a specific node pool in a Kubernetes cluster, send a GET request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
+    /// To show information about a specific node pool in a Kubernetes cluster, send a GET request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
     public func getNodePool(
         clusterId: String,
         nodePoolId: String,
@@ -252,8 +254,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To update the name of a node pool, edit the tags applied to it, or adjust its number of nodes, send a PUT request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following attributes.
+    /// To update the name of a node pool, edit the tags applied to it, or adjust its number of nodes, send a PUT
+    /// request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID` with the following attributes.
     public func updateNodePool(
         options: KubernetesMethods.KubernetesUpdateNodePoolOptions,
         requestOptions: RequestOptions? = nil
@@ -267,9 +269,9 @@ extension KubernetesNamespace {
 }
 
 extension KubernetesNamespace {
-/// To delete a node pool, send a DELETE request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`.
-/// A 204 status code with no body will be returned in response to a successful request. Nodes in the pool will
-/// subsequently be drained and deleted.
+    /// To delete a node pool, send a DELETE request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID`. A 204 status code with no body will be
+    /// returned in response to a successful request. Nodes in the pool will subsequently be drained and deleted.
     @discardableResult
     public func deleteNodePool(
         clusterId: String,
@@ -284,12 +286,12 @@ extension KubernetesNamespace {
         )
     }
 
-/// To delete a single node in a pool, send a DELETE request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending the `skip_drain=1`
-/// query parameter to the request causes node draining to be skipped. Omitting the query parameter or setting its value
-/// to `0` carries out draining prior to deletion. Appending the `replace=1` query parameter to the request causes the
-/// node to be replaced by a new one after deletion. Omitting the query parameter or setting its value to `0` deletes
-/// without replacement.
+    /// To delete a single node in a pool, send a DELETE request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID`. Appending the `skip_drain=1`
+    /// query parameter to the request causes node draining to be skipped. Omitting the query parameter or setting its
+    /// value to `0` carries out draining prior to deletion. Appending the `replace=1` query parameter to the request
+    /// causes the node to be replaced by a new one after deletion. Omitting the query parameter or setting its value to
+    /// `0` deletes without replacement.
     @discardableResult
     public func deleteNode(
         clusterId: String,
@@ -310,14 +312,16 @@ extension KubernetesNamespace {
         )
     }
 
-/// Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down and will be removed on
-/// an unspecified date; use DELETE /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to
-/// remove an individual node instead.
+    /// Submits a request to recycle nodes in a Kubernetes node pool. This operation is closing down and will be removed
+    /// on an unspecified date; use DELETE
+    /// /v2/kubernetes/clusters/{cluster_id}/node_pools/{node_pool_id}/nodes/{node_id} to remove an individual node
+    /// instead.
     ///
     /// The endpoint has been deprecated. Please use the DELETE
     /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/node_pools/$NODE_POOL_ID/nodes/$NODE_ID` method instead.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     @discardableResult
     public func recycleNodePool(
         clusterId: String,
@@ -334,8 +338,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To show information the user associated with a Kubernetes cluster, send a GET request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/user`.
+    /// To show information the user associated with a Kubernetes cluster, send a GET request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/user`.
     public func getClusterUser(clusterId: String, requestOptions: RequestOptions? = nil) async throws -> User2 {
         return try await KubernetesMethods.kubernetesGetClusterUser(
             config: config,
@@ -344,18 +348,18 @@ extension KubernetesNamespace {
         )
     }
 
-/// To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available node
-/// sizes, send a GET request to `/v2/kubernetes/options`.
+    /// To list the versions of Kubernetes available for use, the regions that support Kubernetes, and the available
+    /// node sizes, send a GET request to `/v2/kubernetes/options`.
     public func listOptions(requestOptions: RequestOptions? = nil) async throws -> KubernetesOptions {
         return try await KubernetesMethods.kubernetesListOptions(config: config, requestOptions: requestOptions)
     }
 
-/// Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability to avoid
-/// common problems while operating or upgrading the clusters. To request a clusterlint run on your cluster, send a POST
-/// request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present in the `doks`
-/// group by default, if a request body is not specified. Optionally specify the below attributes. For information about
-/// the available checks, please refer to [the clusterlint check
-/// documentation](https://github.com/digitalocean/clusterlint/blob/master/checks.md).
+    /// Clusterlint helps operators conform to Kubernetes best practices around resources, security and reliability to
+    /// avoid common problems while operating or upgrading the clusters. To request a clusterlint run on your cluster,
+    /// send a POST request to `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. This will run all checks present
+    /// in the `doks` group by default, if a request body is not specified. Optionally specify the below attributes. For
+    /// information about the available checks, please refer to [the clusterlint check
+    /// documentation](https://github.com/digitalocean/clusterlint/blob/master/checks.md).
     public func runClusterLint(
         clusterId: String,
         includeGroups: [String]? = nil,
@@ -375,11 +379,11 @@ extension KubernetesNamespace {
         )
     }
 
-/// To request clusterlint diagnostics for your cluster, send a GET request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is provided, then the
-/// diagnostics for the specific run is fetched. By default, the latest results are shown. To find out how to address
-/// clusterlint feedback, please refer to [the clusterlint check
-/// documentation](https://github.com/digitalocean/clusterlint/blob/master/checks.md).
+    /// To request clusterlint diagnostics for your cluster, send a GET request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/clusterlint`. If the `run_id` query parameter is provided, then the
+    /// diagnostics for the specific run is fetched. By default, the latest results are shown. To find out how to
+    /// address clusterlint feedback, please refer to [the clusterlint check
+    /// documentation](https://github.com/digitalocean/clusterlint/blob/master/checks.md).
     public func getClusterLintResults(
         clusterId: String,
         runId: String? = nil,
@@ -393,7 +397,7 @@ extension KubernetesNamespace {
         )
     }
 
-/// To integrate the container registry with Kubernetes clusters, send a POST request to `/v2/kubernetes/registry`.
+    /// To integrate the container registry with Kubernetes clusters, send a POST request to `/v2/kubernetes/registry`.
     @discardableResult
     public func addRegistry(
         clusterUuids: [String]? = nil,
@@ -408,7 +412,7 @@ extension KubernetesNamespace {
 }
 
 extension KubernetesNamespace {
-/// To remove the container registry from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registry`.
+    /// To remove the container registry from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registry`.
     @discardableResult
     public func removeRegistry(
         clusterUuids: [String]? = nil,
@@ -421,7 +425,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To integrate the container registries with Kubernetes clusters, send a POST request to `/v2/kubernetes/registries`.
+    /// To integrate the container registries with Kubernetes clusters, send a POST request to
+    /// `/v2/kubernetes/registries`.
     @discardableResult
     public func addRegistries(
         clusterUuids: [String]? = nil,
@@ -436,7 +441,8 @@ extension KubernetesNamespace {
         )
     }
 
-/// To remove the container registries from Kubernetes clusters, send a DELETE request to `/v2/kubernetes/registries`.
+    /// To remove the container registries from Kubernetes clusters, send a DELETE request to
+    /// `/v2/kubernetes/registries`.
     @discardableResult
     public func removeRegistries(
         clusterUuids: [String]? = nil,
@@ -451,9 +457,9 @@ extension KubernetesNamespace {
         )
     }
 
-/// To retrieve status messages for a Kubernetes cluster, send a GET request to
-/// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of any issues that come up
-/// during the cluster lifecycle.
+    /// To retrieve status messages for a Kubernetes cluster, send a GET request to
+    /// `/v2/kubernetes/clusters/$K8S_CLUSTER_ID/status_messages`. Status messages inform users of any issues that come
+    /// up during the cluster lifecycle.
     public func getStatusMessages(
         clusterId: String,
         since: Date? = nil,

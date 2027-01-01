@@ -3,13 +3,8 @@
 
 import Foundation
 
-// Signals domain models
-
-/// Typed representation of the `ListDeletionsResponse` API schema.
-public struct ListDeletionsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `edges` wire field.
+public struct ListDeletionsResponse: Codable, Sendable, SdkResource {
     public var edges: [ListDeletionsResponseEdgesItem]?
-    /// Optional object value serialized in the `page_info` wire field.
     public var pageInfo: ListDeletionsResponsePageInfo?
     public var sdkResource = SdkResourceContext()
 
@@ -32,8 +27,7 @@ extension ListDeletionsResponse {
     }
 }
 
-/// Optional object value serialized in the `page_info` wire field.
-public struct ListDeletionsResponsePageInfo: Codable {
+public struct ListDeletionsResponsePageInfo: Codable, Sendable {
     /// Whether there are more results after this page.
     public var hasNextPage: Bool?
     /// Cursor of the last item. Pass as `after` to fetch the next page. Present only when there are more results.
@@ -59,8 +53,7 @@ extension ListDeletionsResponsePageInfo {
     }
 }
 
-/// Required object value serialized in the `edges[]` wire field.
-public struct ListDeletionsResponseEdgesItem: Codable {
+public struct ListDeletionsResponseEdgesItem: Codable, Sendable {
     /// An opaque cursor for pagination.
     /// - Example: "eyJkIjoiMDFKOVpYME41UTdNMkszUjRTNVQ2VjdXOFgifQ=="
     public var cursor: String?

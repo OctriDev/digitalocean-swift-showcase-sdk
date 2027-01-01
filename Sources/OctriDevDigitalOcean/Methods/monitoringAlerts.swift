@@ -44,4 +44,101 @@ extension MonitoringMethods {
             errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self])
         return responseEnvelope.sdkResource()
     }
+
+    public struct MonitoringCreateAlertPolicyOptions: Codable, Sendable {
+        public var alerts: Alerts
+        public var compare: AlertPolicyRequestCompare
+        public var description: String
+        public var enabled: Bool
+        public var entities: [String]
+        public var tags: [String]
+        public var type: AlertPolicyRequestType
+        public var value: Double
+        public var window: AlertPolicyRequestWindow
+
+        public init(
+            alerts: Alerts,
+            compare: AlertPolicyRequestCompare,
+            description: String,
+            enabled: Bool,
+            entities: [String],
+            tags: [String],
+            type: AlertPolicyRequestType,
+            value: Double,
+            window: AlertPolicyRequestWindow
+        ) {
+            self.alerts = alerts
+            self.compare = compare
+            self.description = description
+            self.enabled = enabled
+            self.entities = entities
+            self.tags = tags
+            self.type = type
+            self.value = value
+            self.window = window
+        }
+    }
+
+    /// Creates an alert policy that monitors a selected metric for droplets, load balancers, databases, or autoscale
+    /// pools. Set `type`, `entities`, and `tags` to define what the policy monitors; when both `entities` and `tags`
+    /// are empty, it applies to all entities of the selected type in the account. A 200 response returns the alert
+    /// policy, including its generated UUID.
+    ///
+    /// To create a new alert, send a POST request to `/v2/monitoring/alerts`.
+    public static func monitoringCreateAlertPolicy(
+        config: ClientConfig,
+        options: MonitoringCreateAlertPolicyOptions,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> AlertPolicyResponse {
+        let requestBody = MonitoringCreateAlertPolicyRequestBody(options: options)
+
+        let responseEnvelope: SdkResponse<AlertPolicyResponse> = try await sdkRequest(
+            "POST",
+            "/v2/monitoring/alerts",
+            config: config,
+            body: requestBody,
+            decoder: .json,
+            operationId: "monitoring_create_alertPolicy",
+            options: requestOptions,
+            errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self, "default": ApiError.self]
+        )
+        return responseEnvelope.sdkResource()
+    }
+}
+
+struct MonitoringCreateAlertPolicyRequestBody: Encodable {
+    let alerts: Alerts
+    let compare: AlertPolicyRequestCompare
+    let description: String
+    let enabled: Bool
+    let entities: [String]
+    let tags: [String]
+    let type: AlertPolicyRequestType
+    let value: Double
+    let window: AlertPolicyRequestWindow
+
+    func encode(to encoder: Encoder) throws {
+        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
+        try keyedContainer.encode(self.alerts, forKey: SdkCodingKey("alerts"))
+        try keyedContainer.encode(self.compare, forKey: SdkCodingKey("compare"))
+        try keyedContainer.encode(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encode(self.enabled, forKey: SdkCodingKey("enabled"))
+        try keyedContainer.encode(self.entities, forKey: SdkCodingKey("entities"))
+        try keyedContainer.encode(self.tags, forKey: SdkCodingKey("tags"))
+        try keyedContainer.encode(self.type, forKey: SdkCodingKey("type"))
+        try keyedContainer.encode(self.value, forKey: SdkCodingKey("value"))
+        try keyedContainer.encode(self.window, forKey: SdkCodingKey("window"))
+    }
+
+    init(options: MonitoringMethods.MonitoringCreateAlertPolicyOptions) {
+        self.alerts = options.alerts
+        self.compare = options.compare
+        self.description = options.description
+        self.enabled = options.enabled
+        self.entities = options.entities
+        self.tags = options.tags
+        self.type = options.type
+        self.value = options.value
+        self.window = options.window
+    }
 }

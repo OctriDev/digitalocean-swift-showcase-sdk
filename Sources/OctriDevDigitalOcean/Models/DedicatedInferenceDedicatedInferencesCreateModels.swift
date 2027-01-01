@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `DedicatedInferenceProvisioning` API schema.
-public struct DedicatedInferenceProvisioning: Codable, SdkResource {
+public struct DedicatedInferenceProvisioning: Codable, Sendable, SdkResource {
     /// A Dedicated Inference instance.
     public var dedicatedInference: DedicatedInference?
     /// Access token for authenticating to Dedicated Inference endpoints.
@@ -32,8 +29,7 @@ extension DedicatedInferenceProvisioning {
     }
 }
 
-/// Typed representation of the `DedicatedInferenceCreateRequestRequest` API schema.
-public struct DedicatedInferenceCreateRequestRequest: Codable {
+public struct DedicatedInferenceCreateRequestRequest: Codable, Sendable {
     /// Structured configuration for a Dedicated Inference deployment.
     public var spec: DedicatedInferenceSpecRequest
     /// Key-value pairs for provider tokens (e.g. Hugging Face).

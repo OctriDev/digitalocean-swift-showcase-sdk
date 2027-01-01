@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KafkaTopic domain models
-
-/// Typed representation of the `KafkaTopicCreate` API schema.
-public struct KafkaTopicCreate: Codable {
+public struct KafkaTopicCreate: Codable, Sendable {
     /// The name of the Kafka topic.
     /// - Example: "events"
     public var name: String?
@@ -48,15 +45,13 @@ extension KafkaTopicCreate {
     }
 }
 
-/// Typed representation of the `KafkaTopicUpdate` API schema.
-public struct KafkaTopicUpdate: Codable {
+public struct KafkaTopicUpdate: Codable, Sendable {
     /// The number of nodes to replicate data across the cluster.
     /// - Example: 2
     public var replicationFactor: Int?
     /// The number of partitions available for the topic. On update, this value can only be increased.
     /// - Example: 3
     public var partitionCount: Int?
-    /// Optional object value serialized in the `config` wire field.
     public var config: KafkaTopicConfig?
 
     enum CodingKeys: String, CodingKey {

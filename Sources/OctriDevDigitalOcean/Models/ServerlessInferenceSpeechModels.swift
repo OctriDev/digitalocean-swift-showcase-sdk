@@ -3,11 +3,9 @@
 
 import Foundation
 
-// ServerlessInferenceSpeech domain models
-
 /// JSON envelope for text-to-speech when the endpoint returns `application/json`. The live endpoint may instead
 /// return raw audio bytes with an `audio/*` Content-Type.
-public struct SpeechResponse: Codable, SdkResource {
+public struct SpeechResponse: Codable, Sendable, SdkResource {
     /// Generated audio items.
     public var data: [SpeechAudioItem]
     /// Unix timestamp (in seconds) of when the audio was created.
@@ -37,7 +35,7 @@ extension SpeechResponse {
 }
 
 /// A single audio payload in a JSON speech response envelope.
-public struct SpeechAudioItem: Codable {
+public struct SpeechAudioItem: Codable, Sendable {
     /// Base64-encoded audio bytes.
     /// - Example: "//uQxAAAA..."
     public var b64Json: String

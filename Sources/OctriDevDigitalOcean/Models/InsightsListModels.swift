@@ -3,11 +3,7 @@
 
 import Foundation
 
-// InsightsList domain models
-
-/// Typed representation of the `ListNotificationChannels` API schema.
-public struct ListNotificationChannels: Codable {
-    /// Required array value serialized in the `notification_channels` wire field.
+public struct ListNotificationChannels: Codable, Sendable {
     public var notificationChannels: [NotificationChannel]
 
     enum CodingKeys: String, CodingKey {
@@ -26,12 +22,9 @@ extension ListNotificationChannels {
     }
 }
 
-/// Typed representation of the `ListAlertInstancesResponse` API schema.
-public struct ListAlertInstancesResponse: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct ListAlertInstancesResponse: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var alertInstances: [AlertInstance]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -57,9 +50,7 @@ extension ListAlertInstancesResponse {
     }
 }
 
-/// Typed representation of the `ListAlertRules` API schema.
-public struct ListAlertRules: Codable {
-    /// Required array value serialized in the `alert_rules` wire field.
+public struct ListAlertRules: Codable, Sendable {
     public var alertRules: [AlertRule]
 
     enum CodingKeys: String, CodingKey {

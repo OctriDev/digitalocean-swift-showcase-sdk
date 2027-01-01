@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Output for creating a scenario set from a Common Scenario & Goal Library entry.
-public struct ApiCreateScenarioSetFromLibraryOutput: Codable, SdkResource {
+public struct ApiCreateScenarioSetFromLibraryOutput: Codable, Sendable, SdkResource {
     /// A team-owned collection of scenarios.
     public var scenarioSet: ApiScenarioSet?
     public var sdkResource = SdkResourceContext()
@@ -28,7 +26,7 @@ extension ApiCreateScenarioSetFromLibraryOutput {
 }
 
 /// Public parameters for creating a scenario set from a Common Scenario & Goal Library entry.
-public struct ApiCreateScenarioSetFromLibraryInputPublic: Codable {
+public struct ApiCreateScenarioSetFromLibraryInputPublic: Codable, Sendable {
     /// UUID of the library entry to copy.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var libraryScenarioUuid: String?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Monitoring domain models
-
-/// Typed representation of the `ListSinks` API schema.
-public struct ListSinks: Codable, SdkResource {
+public struct ListSinks: Codable, Sendable, SdkResource {
     /// List of sinks identified by their URNs.
     public var sinks: [SinksResponse]?
     public var sdkResource = SdkResourceContext()

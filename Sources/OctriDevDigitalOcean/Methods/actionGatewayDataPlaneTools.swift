@@ -96,7 +96,7 @@ extension ActionGatewayDataPlaneMethods {
         ) { $0.items }
     }
 
-    public struct GatewayToolsListPage {
+    public struct GatewayToolsListPage: Sendable {
         public let data: ListSessionToolsResponse
         public let items: [SessionTool]
         public let hasMore: Bool

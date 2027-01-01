@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class NfsActionsNamespace {
+public final class NfsActionsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Triggers an action on an NFS share, such as resizing it, taking a snapshot, or changing its VPC attachment. Set
-/// `type` to a supported action and supply the corresponding values in `params`, such as `size_gib` for resize or
-/// `vpc_id` for attach and detach. A 201 response returns the submitted action object for tracking its status.
+    /// Triggers an action on an NFS share, such as resizing it, taking a snapshot, or changing its VPC attachment. Set
+    /// `type` to a supported action and supply the corresponding values in `params`, such as `size_gib` for resize or
+    /// `vpc_id` for attach and detach. A 201 response returns the submitted action object for tracking its status.
     ///
     /// To execute an action (such as resize) on a specified NFS share, send a POST request to
     /// `/v2/nfs/{nfs_id}/actions`. In the JSON body to the request, set the `type` attribute to on of the supported

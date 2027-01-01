@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedRepository domain models
-
-/// Typed representation of the `RepositoryManifest` API schema.
-public struct RepositoryManifest: Codable {
+public struct RepositoryManifest: Codable, Sendable {
     /// The name of the container registry.
     /// - Example: "example"
     public var registryName: String?
@@ -84,15 +81,13 @@ extension RepositoryManifest {
     }
 }
 
-/// Typed representation of the `RepositoryV2` API schema.
-public struct RepositoryV2: Codable {
+public struct RepositoryV2: Codable, Sendable {
     /// The name of the container registry.
     /// - Example: "example"
     public var registryName: String?
     /// The name of the repository.
     /// - Example: "repo-1"
     public var name: String?
-    /// Optional object value serialized in the `latest_manifest` wire field.
     public var latestManifest: RepositoryManifest?
     /// The number of tags in the repository.
     /// - Example: 1
@@ -135,12 +130,9 @@ extension RepositoryV2 {
     }
 }
 
-/// Typed representation of the `RepositoryManifests` API schema.
-public struct RepositoryManifests: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct RepositoryManifests: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var manifests: [RepositoryManifest]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -166,8 +158,7 @@ extension RepositoryManifests {
     }
 }
 
-/// Typed representation of the `RepositoryTag` API schema.
-public struct RepositoryTag: Codable {
+public struct RepositoryTag: Codable, Sendable {
     /// The name of the container registry.
     /// - Example: "example"
     public var registryName: String?
@@ -239,12 +230,9 @@ extension RepositoryTag {
     }
 }
 
-/// Typed representation of the `RepositoryTags` API schema.
-public struct RepositoryTags: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct RepositoryTags: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var tags: [RepositoryTag]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -270,8 +258,7 @@ extension RepositoryTags {
     }
 }
 
-/// Typed representation of the `RepositoryBlob` API schema.
-public struct RepositoryBlob: Codable {
+public struct RepositoryBlob: Codable, Sendable {
     /// The digest of the blob
     /// - Example: "sha256:cb8a924afdf0229ef7515d9e5b3024e23b3eb03ddbba287f4a19c6ac90b8d221"
     public var digest: String?

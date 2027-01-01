@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiOpen domain models
-
 /// OpenAI API Key Info
-public struct ApiOpenAIAPIKeyInfo: Codable {
+public struct ApiOpenAIAPIKeyInfo: Codable, Sendable {
     /// Key creation date
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -88,7 +86,6 @@ extension ApiOpenAIAPIKeyInfo {
     }
 }
 
-/// Typed representation of the `ApiOpenSearchPlanSize` API schema.
 public struct ApiOpenSearchPlanSize: SdkOpenEnum {
     public let rawValue: String
 

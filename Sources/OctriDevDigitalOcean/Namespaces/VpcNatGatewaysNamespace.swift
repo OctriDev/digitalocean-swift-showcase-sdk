@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class VpcNatGatewaysNamespace {
+public final class VpcNatGatewaysNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will be a
-/// JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each contain the
-/// standard VPC NAT gateway attributes.
+    /// To list all VPC NAT gateways in your team, send a GET request to `/v2/vpc_nat_gateways`. The response body will
+    /// be a JSON object with a key of `vpc_nat_gateways` containing an array of VPC NAT gateway objects. These each
+    /// contain the standard VPC NAT gateway attributes.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -37,9 +37,9 @@ public class VpcNatGatewaysNamespace {
         )
     }
 
-/// To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the required attributes. The
-/// response body will contain a JSON object with a key called `vpc_nat_gateway` containing the standard attributes for
-/// the new VPC NAT gateway.
+    /// To create a new VPC NAT gateway, send a POST request to `/v2/vpc_nat_gateways` setting the required attributes.
+    /// The response body will contain a JSON object with a key called `vpc_nat_gateway` containing the standard
+    /// attributes for the new VPC NAT gateway.
     public func create(
         options: VpcNatGatewaysMethods.VpcnatgatewaysCreateOptions,
         requestOptions: RequestOptions? = nil
@@ -51,15 +51,15 @@ public class VpcNatGatewaysNamespace {
         )
     }
 
-/// To show information about an individual VPC NAT gateway, send a GET request to
-/// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
+    /// To show information about an individual VPC NAT gateway, send a GET request to
+    /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`.
     public func get(id: String, requestOptions: RequestOptions? = nil) async throws -> VpcNatGateway {
         return try await VpcNatGatewaysMethods.vpcnatgatewaysGet(config: config, id: id, requestOptions: requestOptions)
     }
 
-/// To update the configuration of an existing VPC NAT Gateway, send a PUT request to
-/// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of the VPC NAT Gateway
-/// including existing attributes.
+    /// To update the configuration of an existing VPC NAT Gateway, send a PUT request to
+    /// `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID`. The request must contain a full representation of the VPC NAT
+    /// Gateway including existing attributes.
     public func update(
         id: String,
         name: String,
@@ -83,8 +83,8 @@ public class VpcNatGatewaysNamespace {
         )
     }
 
-/// To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint. A
-/// successful response will include a 202 response code and no content.
+    /// To destroy a VPC NAT Gateway, send a DELETE request to the `/v2/vpc_nat_gateways/$VPC_NAT_GATEWAY_ID` endpoint.
+    /// A successful response will include a 202 response code and no content.
     @discardableResult
     public func delete(id: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await VpcNatGatewaysMethods.vpcnatgatewaysDelete(

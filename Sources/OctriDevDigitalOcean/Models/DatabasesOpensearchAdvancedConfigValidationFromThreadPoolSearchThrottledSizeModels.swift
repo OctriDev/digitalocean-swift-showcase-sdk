@@ -3,8 +3,6 @@
 
 import Foundation
 
-// DatabasesOpensearch domain models
-
 extension OpensearchAdvancedConfig {
     func sdkValidateConstraintsFromThreadPoolSearchThrottledSize() throws {
         if let value = self.threadPoolSearchThrottledSize {
@@ -213,8 +211,7 @@ extension OpensearchAdvancedConfig {
     }
 }
 
-/// Typed representation of the `OpensearchConnection` API schema.
-public struct OpensearchConnection: Codable {
+public struct OpensearchConnection: Codable, Sendable {
     /// This is provided as a convenience and should be able to be constructed by the other attributes.
     /// - Example: "https://doadmin:example_password@db.example.com:25060"
     public var uri: String?
@@ -272,8 +269,7 @@ extension OpensearchConnection {
     }
 }
 
-/// Typed representation of the `OpensearchLogsink` API schema.
-public struct OpensearchLogsink: Codable {
+public struct OpensearchLogsink: Codable, Sendable {
     /// Opensearch connection URL
     /// - Example: "https://user:passwd@192.168.0.1:9200"
     public var url: String

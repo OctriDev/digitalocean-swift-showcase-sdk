@@ -105,7 +105,7 @@ extension BillingMethods {
         ) { $0.items }
     }
 
-    public struct BillingInsightsListPage {
+    public struct BillingInsightsListPage: Sendable {
         public let data: BillingInsights
         public let items: [BillingDataPoint]
         public let hasMore: Bool

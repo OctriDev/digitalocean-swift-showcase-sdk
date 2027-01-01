@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetEvaluationRunOutput` API schema.
-public struct ApiGetEvaluationRunOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `evaluation_run` wire field.
+public struct ApiGetEvaluationRunOutput: Codable, Sendable, SdkResource {
     public var evaluationRun: ApiEvaluationRun?
     public var sdkResource = SdkResourceContext()
 

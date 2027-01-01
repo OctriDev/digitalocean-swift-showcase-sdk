@@ -46,9 +46,6 @@ extension AppsMethods {
     /// - Parameters:
     ///   - appId: The app ID
     ///   - alertId: The alert ID
-    ///   - emails: Optional array value serialized in the `emails` wire field.
-    ///   - slackWebhooks: Optional array value serialized in the `slack_webhooks`
-    ///     wire field.
     public static func appsAssignAlertDestinations(
         config: ClientConfig,
         appId: String,

@@ -3,11 +3,9 @@
 
 import Foundation
 
-// KubernetesNvidia domain models
-
 /// An object specifying whether the NVIDIA GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
 /// exclusive with `nvidia_gpu_device_plugin`.
-public struct NvidiaGpuDraDriver: Codable {
+public struct NvidiaGpuDraDriver: Codable, Sendable {
     /// Indicates whether the NVIDIA GPU DRA Driver is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -30,7 +28,7 @@ extension NvidiaGpuDraDriver {
 
 /// An object specifying whether the Nvidia GPU Device Plugin should be enabled in the Kubernetes cluster. It's
 /// enabled by default for clusters with an Nvidia GPU node pool.
-public struct NvidiaGpuDevicePlugin: Codable {
+public struct NvidiaGpuDevicePlugin: Codable, Sendable {
     /// Indicates whether the Nvidia GPU Device Plugin is enabled.
     /// - Example: true
     public var enabled: Bool?

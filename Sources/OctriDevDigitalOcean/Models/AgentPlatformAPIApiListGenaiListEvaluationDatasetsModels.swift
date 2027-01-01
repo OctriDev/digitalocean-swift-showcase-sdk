@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// Output for listing evaluation datasets.
-public struct ApiListEvaluationDatasetsOutput: Codable, SdkResource {
+public struct ApiListEvaluationDatasetsOutput: Codable, Sendable, SdkResource {
     /// The list of evaluation datasets.
     public var evaluationDatasets: [ApiEvaluationDataset]?
     public var sdkResource = SdkResourceContext()

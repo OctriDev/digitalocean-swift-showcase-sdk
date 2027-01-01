@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListWorkspacesOutput` API schema.
-public struct ApiListWorkspacesOutput: Codable, SdkResource {
+public struct ApiListWorkspacesOutput: Codable, Sendable, SdkResource {
     /// Workspaces
     public var workspaces: [ApiWorkspace]?
     public var sdkResource = SdkResourceContext()

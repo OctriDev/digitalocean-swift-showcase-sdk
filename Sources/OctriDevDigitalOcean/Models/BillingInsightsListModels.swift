@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `BillingDataPoint` API schema.
-public struct BillingDataPoint: Codable {
+public struct BillingDataPoint: Codable, Sendable {
     /// URN of the team that incurred the usage
     /// - Example: "do:team:12345678-1234-1234-1234-123456789012"
     public var usageTeamUrn: String?
@@ -78,8 +75,7 @@ extension BillingDataPoint {
     }
 }
 
-/// Typed representation of the `BillingInsights` API schema.
-public struct BillingInsights: Codable, SdkResource {
+public struct BillingInsights: Codable, Sendable, SdkResource {
     /// Array of billing data points, which are day-over-day changes in billing resource usage based on nightly
     /// invoice item estimates, for the requested period
     public var dataPoints: [BillingDataPoint]

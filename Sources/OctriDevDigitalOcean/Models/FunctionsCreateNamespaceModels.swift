@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `CreateNamespace` API schema.
-public struct CreateNamespace: Codable {
+public struct CreateNamespace: Codable, Sendable {
     /// The datacenter region in which to create the namespace.
     /// - Example: "nyc1"
     public var region: String

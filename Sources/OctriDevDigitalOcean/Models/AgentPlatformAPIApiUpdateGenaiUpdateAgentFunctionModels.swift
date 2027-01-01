@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// The updated agent
-public struct ApiUpdateAgentFunctionOutput: Codable, SdkResource {
+public struct ApiUpdateAgentFunctionOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()
@@ -28,7 +26,7 @@ extension ApiUpdateAgentFunctionOutput {
 }
 
 /// Information about updating an agent function
-public struct ApiUpdateAgentFunctionInputPublic: Codable {
+public struct ApiUpdateAgentFunctionInputPublic: Codable, Sendable {
     /// Agent id
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var agentUuid: String?

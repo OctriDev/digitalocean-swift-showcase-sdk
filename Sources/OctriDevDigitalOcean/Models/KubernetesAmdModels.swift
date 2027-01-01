@@ -3,11 +3,9 @@
 
 import Foundation
 
-// KubernetesAmd domain models
-
 /// An object specifying whether the AMD GPU DRA Driver should be enabled in the Kubernetes cluster. Mutually
 /// exclusive with `amd_gpu_device_plugin`.
-public struct AmdGpuDraDriver: Codable {
+public struct AmdGpuDraDriver: Codable, Sendable {
     /// Indicates whether the AMD GPU DRA Driver is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -29,7 +27,7 @@ extension AmdGpuDraDriver {
 }
 
 /// An object specifying whether the AMD Device Metrics Exporter should be enabled in the Kubernetes cluster.
-public struct AmdGpuDeviceMetricsExporterPlugin: Codable {
+public struct AmdGpuDeviceMetricsExporterPlugin: Codable, Sendable {
     /// Indicates whether the AMD Device Metrics Exporter is enabled.
     /// - Example: true
     public var enabled: Bool?
@@ -52,7 +50,7 @@ extension AmdGpuDeviceMetricsExporterPlugin {
 
 /// An object specifying whether the AMD GPU Device Plugin should be enabled in the Kubernetes cluster. It's enabled
 /// by default for clusters with an AMD GPU node pool.
-public struct AmdGpuDevicePlugin: Codable {
+public struct AmdGpuDevicePlugin: Codable, Sendable {
     /// Indicates whether the AMD GPU Device Plugin is enabled.
     /// - Example: true
     public var enabled: Bool?

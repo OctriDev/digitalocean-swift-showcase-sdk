@@ -3,10 +3,7 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-/// Typed representation of the `SinglePartnerAttachmentBgpAuthKey` API schema.
-public struct SinglePartnerAttachmentBgpAuthKey: Codable, SdkResource {
+public struct SinglePartnerAttachmentBgpAuthKey: Codable, Sendable, SdkResource {
     public var bgpAuthKey: [String: JSONValue]?
     public var sdkResource = SdkResourceContext()
 

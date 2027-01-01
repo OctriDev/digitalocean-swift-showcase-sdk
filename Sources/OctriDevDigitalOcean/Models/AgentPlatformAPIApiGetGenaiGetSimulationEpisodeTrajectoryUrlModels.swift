@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Output containing a presigned download URL for an episode's trajectory JSON.
-public struct ApiGetSimulationEpisodeTrajectoryURLOutput: Codable, SdkResource {
+public struct ApiGetSimulationEpisodeTrajectoryURLOutput: Codable, Sendable, SdkResource {
     /// The presigned URL to download the trajectory JSON file.
     /// - Example: "example string"
     public var downloadUrl: String?

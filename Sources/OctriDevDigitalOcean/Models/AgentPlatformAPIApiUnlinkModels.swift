@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUnlink domain models
-
 /// Information about a removed linkage
-public struct ApiUnlinkAgentOutput: Codable, SdkResource {
+public struct ApiUnlinkAgentOutput: Codable, Sendable, SdkResource {
     /// Routed agent id
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var childAgentUuid: String?
@@ -35,7 +33,7 @@ extension ApiUnlinkAgentOutput {
 }
 
 /// Informatinon about a unlinked knowledge base
-public struct ApiUnlinkKnowledgeBaseOutput: Codable, SdkResource {
+public struct ApiUnlinkKnowledgeBaseOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()
@@ -57,7 +55,7 @@ extension ApiUnlinkKnowledgeBaseOutput {
 }
 
 /// Information about a newly unlinked agent
-public struct ApiUnlinkAgentFunctionOutput: Codable, SdkResource {
+public struct ApiUnlinkAgentFunctionOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()
@@ -79,7 +77,7 @@ extension ApiUnlinkAgentFunctionOutput {
 }
 
 /// UnlinkAgentGuardrailOutput description
-public struct ApiUnlinkAgentGuardrailOutput: Codable, SdkResource {
+public struct ApiUnlinkAgentGuardrailOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()

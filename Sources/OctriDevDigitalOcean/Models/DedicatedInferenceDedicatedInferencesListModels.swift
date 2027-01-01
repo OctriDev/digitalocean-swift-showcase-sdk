@@ -3,15 +3,10 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
-/// Typed representation of the `AllDedicatedInferences` API schema.
-public struct AllDedicatedInferences: Codable, SdkResource {
+public struct AllDedicatedInferences: Codable, Sendable, SdkResource {
     /// Array of Dedicated Inference instances.
     public var dedicatedInferences: [DedicatedInference]
-    /// Required object value serialized in the `links` wire field.
     public var links: AllDedicatedInferencesLinks
-    /// Required object value serialized in the `meta` wire field.
     public var meta: AllDedicatedInferencesMeta
     public var sdkResource = SdkResourceContext()
 
@@ -41,8 +36,7 @@ extension AllDedicatedInferences {
     }
 }
 
-/// Required object value serialized in the `links` wire field.
-public struct AllDedicatedInferencesLinks: Codable {
+public struct AllDedicatedInferencesLinks: Codable, Sendable {
     /// Pagination links (first, prev, next, last).
     public var pages: [String: String]?
 
@@ -62,8 +56,7 @@ extension AllDedicatedInferencesLinks {
     }
 }
 
-/// Required object value serialized in the `meta` wire field.
-public struct AllDedicatedInferencesMeta: Codable {
+public struct AllDedicatedInferencesMeta: Codable, Sendable {
     /// Total number of results.
     /// - Example: 1
     public var total: Int

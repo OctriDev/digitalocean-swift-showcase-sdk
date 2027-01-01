@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DatabasesMethods {
-    public struct DatabasesAddConnectionPoolOptions: Codable {
+    public struct DatabasesAddConnectionPoolOptions: Codable, Sendable {
         public var databaseClusterUuid: String
         public var name: String
         public var mode: String

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// LoadBalancers domain models
-
-/// Typed representation of the `LoadBalancer` API schema.
-public struct LoadBalancer: Codable {
+public struct LoadBalancer: Codable, Sendable {
     /// An array of objects specifying the forwarding rules for a load balancer.
     public var forwardingRules: [ForwardingRule]
     /// A unique ID that can be used to identify and reference a load balancer.
@@ -301,7 +298,7 @@ extension LoadBalancer {
 }
 
 /// An object specifying allow and deny rules to control traffic to the load balancer.
-public struct LbFirewall: Codable {
+public struct LbFirewall: Codable, Sendable {
     /// the rules for denying traffic to the load balancer (in the form 'ip:1.2.3.4' or 'cidr:1.2.0.0/16')
     /// - Example: ["ip:1.2.3.4","cidr:2.3.0.0/16"]
     public var deny: [String]?
@@ -329,7 +326,7 @@ extension LbFirewall {
 }
 
 /// An object specifying health check settings for the load balancer.
-public struct HealthCheck: Codable {
+public struct HealthCheck: Codable, Sendable {
     /// The protocol used for health checks sent to the backend Droplets. The possible values are `http`, `https`,
     /// or `tcp`.
     /// - Example: "http"
@@ -399,8 +396,7 @@ extension HealthCheck {
     }
 }
 
-/// Typed representation of the `LoadBalancerDropletTag` API schema.
-public struct LoadBalancerDropletTag: Codable {
+public struct LoadBalancerDropletTag: Codable, Sendable {
     /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
     /// - Example: "prod:web"
     public var tag: String?
@@ -422,7 +418,7 @@ extension LoadBalancerDropletTag {
 }
 
 /// An object specifying forwarding configurations for a Global load balancer.
-public struct GlbSettings: Codable {
+public struct GlbSettings: Codable, Sendable {
     /// The protocol used for forwarding traffic from the load balancer to the target backends. The possible values
     /// are `http`, `https` and `http2`.
     /// - Example: "http"
@@ -477,7 +473,7 @@ extension GlbSettings {
 }
 
 /// An object specifying domain configurations for a Global load balancer.
-public struct Domains: Codable {
+public struct Domains: Codable, Sendable {
     /// FQDN to associate with a Global load balancer.
     /// - Example: "example.com"
     public var name: String?

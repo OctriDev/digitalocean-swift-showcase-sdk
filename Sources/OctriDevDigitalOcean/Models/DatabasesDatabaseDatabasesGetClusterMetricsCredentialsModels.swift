@@ -3,11 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Typed representation of the `DatabaseMetricsAuth` API schema.
-public struct DatabaseMetricsAuth: Codable, SdkResource {
-    /// Optional object value serialized in the `credentials` wire field.
+public struct DatabaseMetricsAuth: Codable, Sendable, SdkResource {
     public var credentials: DatabaseMetricsCredentials?
     public var sdkResource = SdkResourceContext()
 
@@ -27,9 +23,7 @@ extension DatabaseMetricsAuth {
     }
 }
 
-/// Typed representation of the `DatabaseMetricsCredentials` API schema.
-public struct DatabaseMetricsCredentials: Codable {
-    /// Optional object value serialized in the `credentials` wire field.
+public struct DatabaseMetricsCredentials: Codable, Sendable {
     public var credentials: DatabasesBasicAuthCredentials?
 
     enum CodingKeys: String, CodingKey {

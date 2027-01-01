@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Kafka domain models
-
-/// Typed representation of the `KafkaSchemaVersionVerbose` API schema.
-public struct KafkaSchemaVersionVerbose: Codable {
+public struct KafkaSchemaVersionVerbose: Codable, Sendable {
     /// The id for schema.
     /// - Example: 12345
     public var schemaId: Int?

@@ -3,31 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
-/// Links to other pages
-public struct ApiLinks: Codable {
-    /// Information about how to reach other pages
-    public var pages: ApiPages?
-
-    enum CodingKeys: String, CodingKey {
-        case pages
-    }
-
-    public init(pages: ApiPages? = nil) {
-        self.pages = pages
-    }
-}
-
-extension ApiLinks {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.pages = try container.sdkDecodeIfPresent(.pages)
-    }
-}
-
 /// WebCrawlerDataSource
-public struct ApiWebCrawlerDataSource: Codable {
+public struct ApiWebCrawlerDataSource: Codable, Sendable {
     /// The base url to crawl.
     /// - Example: "example string"
     public var baseUrl: String?
@@ -75,7 +52,7 @@ extension ApiWebCrawlerDataSource {
 }
 
 /// Information about how to reach other pages
-public struct ApiPages: Codable {
+public struct ApiPages: Codable, Sendable {
     /// First page
     /// - Example: "example string"
     public var first: String?
@@ -115,16 +92,13 @@ extension ApiPages {
 }
 
 /// Common optional fields shared by all span types
-public struct ApiSpanCommon: Codable {
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
+public struct ApiSpanCommon: Codable, Sendable {
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
-    /// Optional `int64`-formatted value serialized in the `duration_ns` wire field.
     /// - Example: "12345"
     public var durationNs: String?
     /// Arbitrary structured metadata
     public var metadata: [String: String]?
-    /// Optional `int32`-formatted value serialized in the `status_code` wire field.
     /// - Example: 123
     public var statusCode: Int?
     /// Free-form tags for filtering/grouping
@@ -172,7 +146,7 @@ extension ApiSpanCommon {
 }
 
 /// Anthropic API Key Info
-public struct ApiAnthropicAPIKeyInfo: Codable {
+public struct ApiAnthropicAPIKeyInfo: Codable, Sendable {
     /// Key creation date
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -248,17 +222,14 @@ extension ApiAnthropicAPIKeyInfo {
     }
 }
 
-/// Typed representation of the `ApiAgentSpan` API schema.
-public struct ApiAgentSpan: Codable {
+public struct ApiAgentSpan: Codable, Sendable {
     /// Agent span
     /// - Example: "AGENT_TYPE_UNSPECIFIED"
     public var agentType: ApiAgentType?
     /// Common optional fields shared by all span types
     public var common: ApiSpanCommon?
-    /// Optional `string` value serialized in the `redacted_input` wire field.
     /// - Example: "example string"
     public var redactedInput: String?
-    /// Optional `string` value serialized in the `redacted_output` wire field.
     /// - Example: "example string"
     public var redactedOutput: String?
     /// Child spans - must contain between 1 and 999 spans Allowed types: llm, tool, retriever
@@ -299,7 +270,7 @@ extension ApiAgentSpan {
 }
 
 /// Workflow span - can contain child spans (agent, llm, tool, retriever)
-public struct ApiWorkflowSpan: Codable {
+public struct ApiWorkflowSpan: Codable, Sendable {
     /// Common optional fields shared by all span types
     public var common: ApiSpanCommon?
     /// Child spans - must contain between 1 and 999 spans Allowed types: agent, llm, tool, retriever (not workflow)
@@ -325,10 +296,9 @@ extension ApiWorkflowSpan {
 }
 
 /// Tool span
-public struct ApiToolSpan: Codable {
+public struct ApiToolSpan: Codable, Sendable {
     /// Common optional fields shared by all span types
     public var common: ApiSpanCommon?
-    /// Optional `string` value serialized in the `tool_call_id` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var toolCallId: String?
 
@@ -352,7 +322,7 @@ extension ApiToolSpan {
 }
 
 /// Retriever span
-public struct ApiRetrieverSpan: Codable {
+public struct ApiRetrieverSpan: Codable, Sendable {
     /// Common optional fields shared by all span types
     public var common: ApiSpanCommon?
 
@@ -387,7 +357,6 @@ public struct ApiRetrievalMethod: SdkOpenEnum {
     public static let retrievalMethodNone: Self = "RETRIEVAL_METHOD_NONE"
 }
 
-/// Typed representation of the `ApiBatchJobPhase` API schema.
 public struct ApiBatchJobPhase: SdkOpenEnum {
     public let rawValue: String
 
@@ -437,7 +406,6 @@ public struct ApiCrawlingOption: SdkOpenEnum {
     public static let sitemap: Self = "SITEMAP"
 }
 
-/// Typed representation of the `ApiGuardrailType` API schema.
 public struct ApiGuardrailType: SdkOpenEnum {
     public let rawValue: String
 
@@ -449,7 +417,6 @@ public struct ApiGuardrailType: SdkOpenEnum {
     public static let guardrailTypeContentModeration: Self = "GUARDRAIL_TYPE_CONTENT_MODERATION"
 }
 
-/// Typed representation of the `ApiIndexJobStatus` API schema.
 public struct ApiIndexJobStatus: SdkOpenEnum {
     public let rawValue: String
 

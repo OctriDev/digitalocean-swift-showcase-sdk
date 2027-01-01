@@ -3,29 +3,23 @@
 
 import Foundation
 
-// AppsAppAlert domain models
-
 public typealias AppAlertEmail = String
 
-/// Typed representation of the `AppAlert` API schema.
-public struct AppAlert: Codable {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct AppAlert: Codable, Sendable {
+    /// The ID of the alert
     /// - Example: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
     public var id: String?
-    /// Optional `string` value serialized in the `component_name` wire field.
+    /// Name of component the alert belongs to
     /// - Example: "backend"
     public var componentName: String?
-    /// Optional object value serialized in the `spec` wire field.
     public var spec: AppAlertSpec?
-    /// Optional array value serialized in the `emails` wire field.
+    /// Emails for alerts to go to
     /// - Example: ["sammy@digitalocean.com"]
     public var emails: [AppAlertEmail]?
-    /// Optional array value serialized in the `slack_webhooks` wire field.
+    /// Slack Webhooks to send alerts to
     public var slackWebhooks: [AppAlertSlackWebhook]?
-    /// Optional enumerated value serialized in the `phase` wire field.
     /// - Example: "ACTIVE"
     public var phase: AppAlertPhase?
-    /// Optional object value serialized in the `progress` wire field.
     public var progress: AppAlertProgress?
 
     enum CodingKeys: String, CodingKey {
@@ -70,12 +64,11 @@ extension AppAlert {
     }
 }
 
-/// Typed representation of the `AppAlertProgressStepReason` API schema.
-public struct AppAlertProgressStepReason: Codable {
-    /// Optional `string` value serialized in the `code` wire field.
+public struct AppAlertProgressStepReason: Codable, Sendable {
+    /// The error code
     /// - Example: "Title of Error"
     public var code: String?
-    /// Optional `string` value serialized in the `message` wire field.
+    /// The error message
     /// - Example: "This is an error"
     public var message: String?
 
@@ -98,9 +91,8 @@ extension AppAlertProgressStepReason {
     }
 }
 
-/// Typed representation of the `AppAlertProgress` API schema.
-public struct AppAlertProgress: Codable {
-    /// Optional array value serialized in the `steps` wire field.
+public struct AppAlertProgress: Codable, Sendable {
+    /// Steps of an alert's progress.
     public var steps: [AppAlertProgressStep]?
 
     enum CodingKeys: String, CodingKey {
@@ -119,21 +111,18 @@ extension AppAlertProgress {
     }
 }
 
-/// Typed representation of the `AppAlertProgressStep` API schema.
-public struct AppAlertProgressStep: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppAlertProgressStep: Codable, Sendable {
+    /// The name of this step
     /// - Example: "example_step"
     public var name: String?
-    /// Optional enumerated value serialized in the `status` wire field.
     /// - Example: "SUCCESS"
     public var status: AppAlertProgressStepStatus?
-    /// Optional `date-time`-formatted value serialized in the `started_at` wire field.
+    /// The start time of this step
     /// - Example: "2020-11-19T20:27:18Z"
     public var startedAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `ended_at` wire field.
+    /// The start time of this step
     /// - Example: "2020-11-19T20:27:18Z"
     public var endedAt: Date?
-    /// Optional object value serialized in the `reason` wire field.
     public var reason: AppAlertProgressStepReason?
 
     enum CodingKeys: String, CodingKey {
@@ -182,20 +171,16 @@ extension AppAlertProgressStep {
     }
 }
 
-/// Typed representation of the `AppAlertSpec` API schema.
-public struct AppAlertSpec: Codable {
-    /// Optional enumerated value serialized in the `rule` wire field.
+public struct AppAlertSpec: Codable, Sendable {
     /// - Example: "CPU_UTILIZATION"
     public var rule: AppAlertSpecRule?
     /// Is the alert disabled?
     public var disabled: Bool?
-    /// Optional enumerated value serialized in the `operator` wire field.
     /// - Example: "GREATER_THAN"
     public var `operator`: AppAlertSpecOperator?
     /// Threshold value for alert
     /// - Example: 2.32
     public var value: Double?
-    /// Optional enumerated value serialized in the `window` wire field.
     /// - Example: "FIVE_MINUTES"
     public var window: AppAlertSpecWindow?
 
@@ -233,12 +218,11 @@ extension AppAlertSpec {
     }
 }
 
-/// Typed representation of the `AppAlertSlackWebhook` API schema.
-public struct AppAlertSlackWebhook: Codable {
-    /// Optional `string` value serialized in the `url` wire field.
+public struct AppAlertSlackWebhook: Codable, Sendable {
+    /// URL of the Slack webhook
     /// - Example: "https://hooks.slack.com/services/T00000000/B00000000/XXXXXXXXXXXXXXXXXXXXXXXX"
     public var url: String?
-    /// Optional `string` value serialized in the `channel` wire field.
+    /// Name of the Slack Webhook Channel
     /// - Example: "Channel Name"
     public var channel: String?
 
@@ -261,7 +245,6 @@ extension AppAlertSlackWebhook {
     }
 }
 
-/// Typed representation of the `AppAlertProgressStepStatus` API schema.
 public struct AppAlertProgressStepStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -274,7 +257,6 @@ public struct AppAlertProgressStepStatus: SdkOpenEnum {
     public static let success: Self = "SUCCESS"
 }
 
-/// Typed representation of the `AppAlertSpecOperator` API schema.
 public struct AppAlertSpecOperator: SdkOpenEnum {
     public let rawValue: String
 
@@ -285,7 +267,6 @@ public struct AppAlertSpecOperator: SdkOpenEnum {
     public static let lessThan: Self = "LESS_THAN"
 }
 
-/// Typed representation of the `AppAlertSpecRule` API schema.
 public struct AppAlertSpecRule: SdkOpenEnum {
     public let rawValue: String
 
@@ -311,7 +292,6 @@ public struct AppAlertSpecRule: SdkOpenEnum {
     public static let requestDurationP95Ms: Self = "REQUEST_DURATION_P95_MS"
 }
 
-/// Typed representation of the `AppAlertPhase` API schema.
 public struct AppAlertPhase: SdkOpenEnum {
     public let rawValue: String
 
@@ -324,7 +304,6 @@ public struct AppAlertPhase: SdkOpenEnum {
     public static let error: Self = "ERROR"
 }
 
-/// Typed representation of the `AppAlertSpecWindow` API schema.
 public struct AppAlertSpecWindow: SdkOpenEnum {
     public let rawValue: String
 

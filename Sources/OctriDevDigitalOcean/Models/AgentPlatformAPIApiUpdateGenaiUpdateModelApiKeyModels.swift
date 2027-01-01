@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
-/// Typed representation of the `ApiUpdateModelAPIKeyInputPublic` API schema.
-public struct ApiUpdateModelAPIKeyInputPublic: Codable {
+public struct ApiUpdateModelAPIKeyInputPublic: Codable, Sendable {
     /// API key ID
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var apiKeyUuid: String?
@@ -33,8 +30,7 @@ extension ApiUpdateModelAPIKeyInputPublic {
     }
 }
 
-/// Typed representation of the `ApiUpdateModelAPIKeyOutput` API schema.
-public struct ApiUpdateModelAPIKeyOutput: Codable, SdkResource {
+public struct ApiUpdateModelAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Model API Key Info
     public var apiKeyInfo: ApiModelAPIKeyInfo?
     public var sdkResource = SdkResourceContext()

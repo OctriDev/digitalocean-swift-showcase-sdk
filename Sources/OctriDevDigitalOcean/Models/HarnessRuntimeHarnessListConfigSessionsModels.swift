@@ -3,8 +3,6 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 public struct HarnessListConfigSessionsStatus: SdkOpenEnum {
     public let rawValue: String
 

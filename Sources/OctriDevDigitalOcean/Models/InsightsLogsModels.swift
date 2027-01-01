@@ -3,11 +3,7 @@
 
 import Foundation
 
-// InsightsLogs domain models
-
-/// Optional object value serialized in the `and` wire field.
-public struct LogsFilterExpressionAnd: Codable {
-    /// Required array value serialized in the `expressions` wire field.
+public struct LogsFilterExpressionAnd: Codable, Sendable {
     public var expressions: [LogsFilterExpression]
 
     enum CodingKeys: String, CodingKey {
@@ -26,9 +22,7 @@ extension LogsFilterExpressionAnd {
     }
 }
 
-/// Optional object value serialized in the `string_array_value` wire field.
-public struct LogsFilterValueStringArrayValue: Codable {
-    /// Required array value serialized in the `values` wire field.
+public struct LogsFilterValueStringArrayValue: Codable, Sendable {
     /// - Example: ["droplet-123","droplet-456"]
     public var values: [String]
 
@@ -51,7 +45,7 @@ extension LogsFilterValueStringArrayValue {
 }
 
 /// A single point in time. Exactly one value form is set per message.
-public struct LogsTimeInstant: Codable {
+public struct LogsTimeInstant: Codable, Sendable {
     /// An absolute timestamp. Accepts RFC3339/RFC3339Nano strings or Unix seconds/nanoseconds as decimal strings.
     /// - Example: "2026-09-01T00:00:00Z"
     public var absolute: Date?
@@ -92,7 +86,7 @@ extension LogsTimeInstant {
 }
 
 /// Response body for a logs search.
-public struct LogsSearchResponse: Codable, SdkResource {
+public struct LogsSearchResponse: Codable, Sendable, SdkResource {
     /// Matching log records. Omitted when no records match.
     public var data: [LogsLogRecord]?
     /// Pagination response.
@@ -119,7 +113,7 @@ extension LogsSearchResponse {
 }
 
 /// A single field comparison in a logs filter expression.
-public struct LogsFilterCondition: Codable {
+public struct LogsFilterCondition: Codable, Sendable {
     /// A reference to a logical field for filters, ordering, grouping, or facets.
     public var field: LogsFieldRef
     /// The comparison operator.
@@ -151,7 +145,7 @@ extension LogsFilterCondition {
 }
 
 /// A single log record returned by a logs search.
-public struct LogsLogRecord: Codable {
+public struct LogsLogRecord: Codable, Sendable {
     /// The log record timestamp.
     /// - Example: "2026-09-01T00:00:00Z"
     public var timestamp: Date
@@ -233,7 +227,7 @@ extension LogsLogRecord {
 }
 
 /// Opaque keyset pagination request. Cursors are only valid when ordering by `timestamp` alone.
-public struct LogsPaginationRequest: Codable {
+public struct LogsPaginationRequest: Codable, Sendable {
     /// Maximum number of results to return. Defaults to 100 and is clamped to 1000.
     /// - Example: 100
     public var limit: Int?
@@ -283,7 +277,7 @@ extension LogsPaginationRequest {
 }
 
 /// A sort clause for logs search results.
-public struct LogsOrderBy: Codable {
+public struct LogsOrderBy: Codable, Sendable {
     /// A reference to a logical field for filters, ordering, grouping, or facets.
     public var field: LogsFieldRef
     /// The sort direction. Omit to use the server default.
@@ -310,7 +304,7 @@ extension LogsOrderBy {
 }
 
 /// Pagination response.
-public struct LogsPaginationResponse: Codable {
+public struct LogsPaginationResponse: Codable, Sendable {
     /// Whether more results are available.
     /// - Example: true
     public var hasMore: Bool?
@@ -338,12 +332,10 @@ extension LogsPaginationResponse {
 }
 
 /// A boolean filter tree for logs queries. Exactly one node is set per message.
-public struct LogsFilterExpression: Codable {
+public struct LogsFilterExpression: Codable, Sendable {
     /// A single field comparison in a logs filter expression.
     public var condition: LogsFilterCondition?
-    /// Optional object value serialized in the `and` wire field.
     public var and: LogsFilterExpressionAnd?
-    /// Optional object value serialized in the `or` wire field.
     public var or: LogsFilterExpressionOr?
     /// A boolean filter tree for logs queries. Exactly one node is set per message.
     public var not: SdkBox<LogsFilterExpression>?
@@ -384,9 +376,7 @@ extension LogsFilterExpression {
     }
 }
 
-/// Optional object value serialized in the `number_array_value` wire field.
-public struct LogsFilterValueNumberArrayValue: Codable {
-    /// Required array value serialized in the `values` wire field.
+public struct LogsFilterValueNumberArrayValue: Codable, Sendable {
     /// - Example: [42,84]
     public var values: [Double]
 
@@ -409,7 +399,7 @@ extension LogsFilterValueNumberArrayValue {
 }
 
 /// Request body for searching logs.
-public struct LogsSearchRequest: Codable {
+public struct LogsSearchRequest: Codable, Sendable {
     /// An inclusive query time window.
     public var timeRange: LogsTimeRange
     /// A boolean filter tree for logs queries. Exactly one node is set per message.
@@ -450,7 +440,7 @@ extension LogsSearchRequest {
 }
 
 /// A reference to a logical field for filters, ordering, grouping, or facets.
-public struct LogsFieldRef: Codable {
+public struct LogsFieldRef: Codable, Sendable {
     /// The field name. Intrinsic columns include `timestamp`, `severity_text`, `severity_number`, `body`,
     /// `trace_id`, `span_id`, and `trace_flags`. The dotted shorthands `service.name`, `resource.type`, and
     /// `resource.urn` are also supported. Arbitrary resource or log attributes can be accessed with
@@ -482,7 +472,7 @@ extension LogsFieldRef {
 }
 
 /// A substring search across the log body, service name, and resource URN.
-public struct LogsFilterExpressionTextSearch: Codable {
+public struct LogsFilterExpressionTextSearch: Codable, Sendable {
     /// The search string.
     /// - Example: "error"
     public var query: String
@@ -503,9 +493,7 @@ extension LogsFilterExpressionTextSearch {
     }
 }
 
-/// Optional object value serialized in the `or` wire field.
-public struct LogsFilterExpressionOr: Codable {
-    /// Required array value serialized in the `expressions` wire field.
+public struct LogsFilterExpressionOr: Codable, Sendable {
     public var expressions: [LogsFilterExpression]
 
     enum CodingKeys: String, CodingKey {
@@ -525,19 +513,14 @@ extension LogsFilterExpressionOr {
 }
 
 /// A typed literal or list value for a filter condition. Exactly one kind is set per message.
-public struct LogsFilterValue: Codable {
-    /// Optional `string` value serialized in the `string_value` wire field.
+public struct LogsFilterValue: Codable, Sendable {
     /// - Example: "droplet-123"
     public var stringValue: String?
-    /// Optional `number` value serialized in the `number_value` wire field.
     /// - Example: 42
     public var numberValue: Double?
-    /// Optional `boolean` value serialized in the `bool_value` wire field.
     /// - Example: true
     public var boolValue: Bool?
-    /// Optional object value serialized in the `string_array_value` wire field.
     public var stringArrayValue: LogsFilterValueStringArrayValue?
-    /// Optional object value serialized in the `number_array_value` wire field.
     public var numberArrayValue: LogsFilterValueNumberArrayValue?
 
     enum CodingKeys: String, CodingKey {
@@ -575,7 +558,7 @@ extension LogsFilterValue {
 }
 
 /// An inclusive query time window.
-public struct LogsTimeRange: Codable {
+public struct LogsTimeRange: Codable, Sendable {
     /// A single point in time. Exactly one value form is set per message.
     public var from: LogsTimeInstant
     /// A single point in time. Exactly one value form is set per message.
@@ -619,4 +602,18 @@ public struct LogsOrderByDirection: SdkOpenEnum {
 
     public static let sortDirectionAsc: Self = "SORT_DIRECTION_ASC"
     public static let sortDirectionDesc: Self = "SORT_DIRECTION_DESC"
+}
+
+/// The comparison operator.
+public struct LogsFilterConditionOperator: SdkOpenEnum {
+    public let rawValue: String
+
+    public init(rawValue: String) { self.rawValue = rawValue }
+
+    public static let filterOperatorEq: Self = "FILTER_OPERATOR_EQ"
+    public static let filterOperatorNeq: Self = "FILTER_OPERATOR_NEQ"
+    public static let filterOperatorIn: Self = "FILTER_OPERATOR_IN"
+    public static let filterOperatorExists: Self = "FILTER_OPERATOR_EXISTS"
+    public static let filterOperatorGte: Self = "FILTER_OPERATOR_GTE"
+    public static let filterOperatorLte: Self = "FILTER_OPERATOR_LTE"
 }

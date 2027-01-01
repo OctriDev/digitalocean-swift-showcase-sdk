@@ -3,11 +3,8 @@
 
 import Foundation
 
-// BatchInference domain models
-
 /// Presigned download URLs for a batch job. URLs are short-lived — download the artifacts soon after fetching them.
-public struct BatchResultsResponse: Codable, SdkResource {
-    /// Required `uuid`-formatted value serialized in the `batch_id` wire field.
+public struct BatchResultsResponse: Codable, Sendable, SdkResource {
     /// - Example: "0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21"
     public var batchId: String
     /// When `false`, keep polling batch status and retry later.
@@ -15,8 +12,7 @@ public struct BatchResultsResponse: Codable, SdkResource {
     public var resultAvailable: Bool
     /// Presigned URL for the main results JSONL.
     /// - Example:
-    /// "https://batch-inference.nyc3.digitaloceanspaces.com/outputs/0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21.jsonl?X-Am
-    /// z-Signature=..."
+    /// "https://batch-inference.nyc3.digitaloceanspaces.com/outputs/0e9d1d35-3d1e-4d66-9a2f-8c7e0f6b3e21.jsonl?X-Amz-Signature=..."
     public var outputFileUrl: String?
     /// Presigned URL for the error sidecar JSONL, if any.
     public var errorFileUrl: String?

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ServerlessInferenceCreate domain models
-
 /// Request body for image generation.
-public struct CreateImageRequest: Codable {
+public struct CreateImageRequest: Codable, Sendable {
     /// A text description of the desired image(s). Supports up to 32,000 characters and provides automatic prompt
     /// optimization for best results.
     /// - Example: "A cute baby sea otter floating on its back in calm blue water"
@@ -66,7 +64,7 @@ public struct CreateImageRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case moderation
         case background
         case outputFormat = "output_format"

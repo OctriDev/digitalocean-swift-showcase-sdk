@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// Output for listing the scenarios in a scenario set.
-public struct ApiListScenariosOutput: Codable, SdkResource {
+public struct ApiListScenariosOutput: Codable, Sendable, SdkResource {
     /// Sort-by values available for this list request.
     public var availableSortBy: [ApiScenarioSortField]?
     /// Sort-direction values available for this list request.
@@ -54,7 +52,7 @@ extension ApiListScenariosOutput {
 }
 
 /// Indexing jobs
-public struct ApiListKnowledgeBaseIndexingJobsOutput: Codable, SdkResource {
+public struct ApiListKnowledgeBaseIndexingJobsOutput: Codable, Sendable, SdkResource {
     /// The indexing jobs
     public var jobs: [ApiIndexingJob]?
     /// Links to other pages

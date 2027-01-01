@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Retrieve the list of running instances for a given application, including instance names and component types. Please
-/// note that these instances are ephemeral and may change over time. It is recommended not to make persistent changes
-/// or develop scripts that rely on their persistence.
+    /// Retrieve the list of running instances for a given application, including instance names and component types.
+    /// Please note that these instances are ephemeral and may change over time. It is recommended not to make
+    /// persistent changes or develop scripts that rely on their persistence.
     public func getInstances(appId: String, requestOptions: RequestOptions? = nil) async throws -> AppInstances {
         return try await AppsMethods.appsGetInstances(config: config, appId: appId, requestOptions: requestOptions)
     }

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Response containing a presigned download URL for an evaluation dataset.
-public struct ApiGetEvaluationDatasetDownloadURLOutput: Codable, SdkResource {
+public struct ApiGetEvaluationDatasetDownloadURLOutput: Codable, Sendable, SdkResource {
     /// The presigned URL to download the dataset file.
     /// - Example: "example string"
     public var downloadUrl: String?

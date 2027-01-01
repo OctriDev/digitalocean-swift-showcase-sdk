@@ -3,25 +3,19 @@
 
 import Foundation
 
-// AppsAppsDomain domain models
-
-/// Typed representation of the `AppsDomain` API schema.
-public struct AppsDomain: Codable {
-    /// Optional `string` value serialized in the `id` wire field.
+public struct AppsDomain: Codable, Sendable {
+    /// The ID of the domain
     /// - Example: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
     public var id: String?
-    /// Optional enumerated value serialized in the `phase` wire field.
     /// - Example: "ACTIVE"
     public var phase: AppsDomainPhase?
-    /// Optional object value serialized in the `progress` wire field.
     public var progress: AppsDomainProgress?
-    /// Optional object value serialized in the `spec` wire field.
     public var spec: AppDomainSpec?
-    /// Optional array value serialized in the `validations` wire field.
+    /// List of TXT validation records
     public var validations: [AppDomainValidation]?
-    /// Optional `boolean` value serialized in the `rotate_validation_records` wire field.
+    /// Validation values have changed and require manual intervention
     public var rotateValidationRecords: Bool?
-    /// Optional `date-time`-formatted value serialized in the `certificate_expires_at` wire field.
+    /// Current SSL certificate expiration time
     /// - Example: "2024-01-29T23:59:59Z"
     public var certificateExpiresAt: Date?
 
@@ -73,9 +67,8 @@ extension AppsDomain {
     }
 }
 
-/// Typed representation of the `AppsDomainProgress` API schema.
-public struct AppsDomainProgress: Codable {
-    /// Optional array value serialized in the `steps` wire field.
+public struct AppsDomainProgress: Codable, Sendable {
+    /// The steps of the domain's progress
     public var steps: [[String: JSONValue]]?
 
     enum CodingKeys: String, CodingKey {
@@ -94,7 +87,6 @@ extension AppsDomainProgress {
     }
 }
 
-/// Typed representation of the `AppsDomainPhase` API schema.
 public struct AppsDomainPhase: SdkOpenEnum {
     public let rawValue: String
 

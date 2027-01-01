@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Parameters for Agent Creation
-public struct ApiCreateAgentInputPublic: Codable {
+public struct ApiCreateAgentInputPublic: Codable, Sendable {
     /// Optional Anthropic API key ID to use with Anthropic models
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var anthropicKeyUuid: String?
@@ -22,10 +20,8 @@ public struct ApiCreateAgentInputPublic: Codable {
     public var knowledgeBaseUuid: [String]?
     /// MCP (Model Context Protocol) servers to attach to the agent
     public var mcpServers: [ApiMcpServer]?
-    /// Optional `string` value serialized in the `model_provider_key_uuid` wire field.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var modelProviderKeyUuid: String?
-    /// Optional `string` value serialized in the `model_router_uuid` wire field.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var modelRouterUuid: String?
     /// Identifier for the foundation model.
@@ -40,19 +36,16 @@ public struct ApiCreateAgentInputPublic: Codable {
     /// The id of the DigitalOcean project this agent will belong to
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var projectId: String?
-    /// Optional `string` value serialized in the `reasoning_effort` wire field.
     /// - Example: "\"low\""
     public var reasoningEffort: String?
     /// The DigitalOcean region to deploy your agent in
     /// - Example: "\"tor1\""
     public var region: String?
-    /// Optional `string` value serialized in the `router_preset_slug` wire field.
     /// - Example: "\"general\""
     public var routerPresetSlug: String?
     /// Agent tag to organize related resources
     /// - Example: ["example string"]
     public var tags: [String]?
-    /// Optional `int64`-formatted value serialized in the `thinking_token_budget` wire field.
     /// - Example: 123
     public var thinkingTokenBudget: Int?
     /// Whether the agent can use the built-in web_fetch tool to retrieve content from public web pages.
@@ -156,7 +149,7 @@ extension ApiCreateAgentInputPublic {
 }
 
 /// Information about a newly created Agent
-public struct ApiCreateAgentOutput: Codable, SdkResource {
+public struct ApiCreateAgentOutput: Codable, Sendable, SdkResource {
     /// An Agent
     public var agent: ApiAgent?
     public var sdkResource = SdkResourceContext()

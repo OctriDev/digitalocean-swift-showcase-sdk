@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiCreateSimulationRunOptions: Codable {
+    public struct GenaiCreateSimulationRunOptions: Codable, Sendable {
         public var agentConfig: ApiCandidateAgentConfig?
         public var evaluationConfig: ApiSimulationEvaluationConfig?
         public var explorationBudget: Int?

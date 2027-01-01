@@ -3,11 +3,7 @@
 
 import Foundation
 
-// KubernetesExisting domain models
-
-/// Typed representation of the `ExistingCluster` API schema.
-public struct ExistingCluster: Codable, SdkResource {
-    /// Optional object value serialized in the `kubernetes_cluster` wire field.
+public struct ExistingCluster: Codable, Sendable, SdkResource {
     public var kubernetesCluster: ClusterRead?
     public var sdkResource = SdkResourceContext()
 
@@ -27,9 +23,7 @@ extension ExistingCluster {
     }
 }
 
-/// Typed representation of the `ExistingNodePool` API schema.
-public struct ExistingNodePool: Codable, SdkResource {
-    /// Optional object value serialized in the `node_pool` wire field.
+public struct ExistingNodePool: Codable, Sendable, SdkResource {
     public var nodePool: KubernetesNodePool?
     public var sdkResource = SdkResourceContext()
 

@@ -48,7 +48,6 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    ///   - config2: Optional API value serialized in the `config` wire field.
     public static func databasesPatchConfig(
         config: ClientConfig,
         databaseClusterUuid: String,

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ServerlessInferenceMethods {
-    public struct InferenceCreateResponseStreamOptions {
+    public struct InferenceCreateResponseStreamOptions: Sendable {
         public var model: String
         public var input: CreateResponseRequestInput
         public var maxOutputTokens: Int?
@@ -81,8 +81,7 @@ extension ServerlessInferenceMethods {
         options: InferenceCreateResponseStreamOptions,
         requestOptions: RequestOptions? = nil
     ) async throws -> AsyncThrowingStream<CreateResponseStreamResponse, Swift.Error> {
-        let requestBody = InferenceCreateResponseStreamStreamRequestBody(options: options)
-
+        let requestBody = InferenceCreateResponseStreamRequestBody(options: options)
 
         let upstream = try await sdkStream(
             "POST",
@@ -97,11 +96,11 @@ extension ServerlessInferenceMethods {
             errors: ["401": ApiError.self, "429": ApiError.self, "500": ApiError.self]
         )
         return sdkDecodedStream(upstream) { event in
-            try sdkDecodeEvent(CreateResponseStreamResponse.self, event)
+            try sdkDecodeEvent(CreateResponseStreamResponse.self, event, errorFrames: true)
         }
     }
 
-    private struct InferenceCreateResponseStreamStreamRequestBody: SdkClearableBody {
+    private struct InferenceCreateResponseStreamRequestBody: SdkClearableBody {
         static let clearableFields: Set<String> = [
             "max_output_tokens",
             "temperature",

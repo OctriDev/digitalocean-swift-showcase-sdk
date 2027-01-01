@@ -3,14 +3,11 @@
 
 import Foundation
 
-// Signals domain models
-
 /// A pre-signed download URL for a completed export.
-public struct ExportDownload: Codable, SdkResource {
+public struct ExportDownload: Codable, Sendable, SdkResource {
     /// A temporary pre-signed URL to download the export archive.
     /// - Example:
-    /// "https://example-bucket.nyc3.digitaloceanspaces.com/exports/3f2a1c4e-5b6d-4e7f-8a9b-0c1d2e3f4a5b/9f13c09c-c8
-    /// 77-436b-9863-dcc39c9dd737.json.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Signature=EXAMPLE"
+    /// "https://example-bucket.nyc3.digitaloceanspaces.com/exports/3f2a1c4e-5b6d-4e7f-8a9b-0c1d2e3f4a5b/9f13c09c-c877-436b-9863-dcc39c9dd737.json.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Signature=EXAMPLE"
     public var downloadUrl: String
     /// Unix timestamp when the download URL expires. The URL is valid for 15 minutes.
     /// - Example: 1791390640

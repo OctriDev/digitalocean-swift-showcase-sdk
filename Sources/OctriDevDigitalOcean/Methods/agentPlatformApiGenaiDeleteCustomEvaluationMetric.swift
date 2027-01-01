@@ -8,6 +8,34 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
+    /// To soft-delete a custom model evaluation metric, send a DELETE request to
+    /// `/v2/gen-ai/custom_evaluation_metrics/{metric_uuid}`.
+    ///
+    /// - Parameters:
+    ///   - metricUuid: UUID of the custom metric to delete.
+    public static func genaiDeleteCustomEvaluationMetric(
+        config: ClientConfig,
+        metricUuid: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiDeleteCustomEvaluationMetricOutput {
+        let responseEnvelope: SdkResponse<ApiDeleteCustomEvaluationMetricOutput> = try await sdkRequest(
+            "DELETE",
+            ["/v2/gen-ai/custom_evaluation_metrics/", sdkPathParameter("metric_uuid", metricUuid)].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "genai_delete_custom_evaluation_metric",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.data
+    }
+
     /// To run an evaluation test case, send a POST request to `/v2/gen-ai/evaluation_runs`.
     ///
     /// - Parameters:

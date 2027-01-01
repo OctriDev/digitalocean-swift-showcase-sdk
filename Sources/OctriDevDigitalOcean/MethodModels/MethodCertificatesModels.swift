@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum CertificatesCreateRequestBody {
+public indirect enum CertificatesCreateRequestBody: Sendable {
     case certificateRequestLetsEncrypt(CertificateRequestLetsEncrypt)
     case certificateRequestCustom(CertificateRequestCustom)
 }
@@ -16,9 +16,10 @@ extension CertificatesCreateRequestBody: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,14 +40,9 @@ extension CertificatesCreateRequestBody: Codable {
 }
 
 extension CertificatesCreateRequestBody {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(CertificateRequestLetsEncrypt.self), sdkKeepsEveryKey(value, of: raw) {
-            return .certificateRequestLetsEncrypt(value)
-        }
-        if let value = try? container.decode(CertificateRequestCustom.self), sdkKeepsEveryKey(value, of: raw) {
-            return .certificateRequestCustom(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(CertificateRequestLetsEncrypt.self, as: Self.certificateRequestLetsEncrypt)
+        closest.offer(CertificateRequestCustom.self, as: Self.certificateRequestCustom)
     }
 }
 

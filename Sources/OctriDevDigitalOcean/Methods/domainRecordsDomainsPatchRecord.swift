@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DomainRecordsMethods {
-    public struct DomainsPatchRecordOptions: Codable {
+    public struct DomainsPatchRecordOptions: Codable, Sendable {
         public var domainName: String
         public var domainRecordId: Int
         public var type: String

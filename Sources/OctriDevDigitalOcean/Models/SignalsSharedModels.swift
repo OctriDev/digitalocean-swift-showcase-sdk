@@ -3,11 +3,9 @@
 
 import Foundation
 
-// Signals domain models
-
 /// A consent record indicating whether signals collection is enabled for a source. Records with `source: agent`
 /// apply to one environment; the record with `source: inference` applies to the whole team.
-public struct ConsentRecord: Codable {
+public struct ConsentRecord: Codable, Sendable {
     /// The unique numeric identifier for the consent record.
     /// - Example: 13
     public var id: Int
@@ -70,7 +68,7 @@ extension ConsentRecord {
 }
 
 /// An export job that produces a downloadable archive of signals data.
-public struct ExportJob: Codable, SdkResource {
+public struct ExportJob: Codable, Sendable, SdkResource {
     /// The unique identifier for the export job.
     /// - Example: "9f13c09c-c877-436b-9863-dcc39c9dd737"
     public var exportId: String
@@ -156,7 +154,7 @@ extension ExportJob {
 
 /// A deletion job that permanently removes Signals conversations for one Harness Runtime environment, or Serverless
 /// Inference Signals conversations for a whole team. Aggregated Insights or metrics summaries may still remain.
-public struct DeletionJob: Codable, SdkResource {
+public struct DeletionJob: Codable, Sendable, SdkResource {
     /// The team that owns the deletion job.
     /// - Example: 12345678
     public var teamId: Int
@@ -243,7 +241,7 @@ extension DeletionJob {
 }
 
 /// The filters applied to this export.
-public struct ExportJobFilters: Codable {
+public struct ExportJobFilters: Codable, Sendable {
     /// Signal types included in the export.
     /// - Example: ["ExecutionFailureToolNotFound"]
     public var signalType: [String]?

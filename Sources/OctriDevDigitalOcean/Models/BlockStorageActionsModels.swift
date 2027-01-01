@@ -3,12 +3,9 @@
 
 import Foundation
 
-// BlockStorageActions domain models
-
 public typealias VolumeActionDropletId = Int
 
-/// Typed representation of the `VolumeAction` API schema.
-public struct VolumeAction: Codable {
+public struct VolumeAction: Codable, Sendable {
     /// This is the type of action that the object represents. For example, this could be "transfer" to represent
     /// the state of an image transfer action.
     /// - Example: "create"
@@ -31,7 +28,6 @@ public struct VolumeAction: Codable {
     /// The type of resource that the action is associated with.
     /// - Example: "droplet"
     public var resourceType: String?
-    /// Optional object value serialized in the `region` wire field.
     public var region: Region?
     /// A human-readable string that is used as a unique identifier for each region.
     /// - Example: "nyc3"
@@ -99,8 +95,7 @@ extension VolumeAction {
     }
 }
 
-/// Typed representation of the `VolumeActionPostAttach` API schema.
-public struct VolumeActionPostAttach: Codable {
+public struct VolumeActionPostAttach: Codable, Sendable {
     /// The volume action to initiate.
     /// - Example: "attach"
     public var type: VolumeActionPostBaseType
@@ -125,7 +120,7 @@ public struct VolumeActionPostAttach: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -167,8 +162,7 @@ extension VolumeActionPostAttach {
     }
 }
 
-/// Typed representation of the `VolumeActionPostResize` API schema.
-public struct VolumeActionPostResize: Codable {
+public struct VolumeActionPostResize: Codable, Sendable {
     /// The volume action to initiate.
     /// - Example: "attach"
     public var type: VolumeActionPostBaseType
@@ -220,9 +214,7 @@ extension VolumeActionPostResize {
     }
 }
 
-/// Typed representation of the `VolumeActionResponse` API schema.
-public struct VolumeActionResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `action` wire field.
+public struct VolumeActionResponse: Codable, Sendable, SdkResource {
     public var action: VolumeAction?
     public var sdkResource = SdkResourceContext()
 
@@ -242,12 +234,9 @@ extension VolumeActionResponse {
     }
 }
 
-/// Typed representation of the `VolumeActions` API schema.
-public struct VolumeActions: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct VolumeActions: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var actions: [VolumeAction]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -273,8 +262,7 @@ extension VolumeActions {
     }
 }
 
-/// Typed representation of the `VolumeActionPostDetach` API schema.
-public struct VolumeActionPostDetach: Codable {
+public struct VolumeActionPostDetach: Codable, Sendable {
     /// The volume action to initiate.
     /// - Example: "attach"
     public var type: VolumeActionPostBaseType
@@ -309,8 +297,7 @@ extension VolumeActionPostDetach {
     }
 }
 
-/// Typed representation of the `VolumeActionPostBase` API schema.
-public struct VolumeActionPostBase: Codable {
+public struct VolumeActionPostBase: Codable, Sendable {
     /// The volume action to initiate.
     /// - Example: "attach"
     public var type: VolumeActionPostBaseType
@@ -340,7 +327,7 @@ extension VolumeActionPostBase {
 }
 
 /// The volume action to initiate.
-public enum VolumeActionPostBaseType: String, CaseIterable, Codable {
+public enum VolumeActionPostBaseType: String, CaseIterable, Codable, Sendable {
     case attach
     case detach
     case resize

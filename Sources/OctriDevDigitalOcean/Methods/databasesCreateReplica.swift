@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DatabasesMethods {
-    public struct DatabasesCreateReplicaOptions: Codable {
+    public struct DatabasesCreateReplicaOptions: Codable, Sendable {
         public var databaseClusterUuid: String
         public var name: String
         public var size: String

@@ -8,6 +8,33 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
+    /// To delete an OpenAI API key, send a DELETE request to `/v2/gen-ai/openai/keys/{api_key_uuid}`.
+    ///
+    /// - Parameters:
+    ///   - apiKeyUuid: API key ID
+    public static func genaiDeleteOpenaiApiKey(
+        config: ClientConfig,
+        apiKeyUuid: String,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiDeleteOpenAIAPIKeyOutput {
+        let responseEnvelope: SdkResponse<ApiDeleteOpenAIAPIKeyOutput> = try await sdkRequest(
+            "DELETE",
+            ["/v2/gen-ai/openai/keys/", sdkPathParameter("api_key_uuid", apiKeyUuid)].joined(),
+            config: config,
+            decoder: .json,
+            operationId: "genai_delete_openai_api_key",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
+
     /// Lists agents linked to a specific OpenAI key. Use `page` and `per_page` to paginate the results. The response
     /// includes pagination metadata and links to other pages.
     ///
@@ -34,38 +61,6 @@ extension AgentPlatformApiMethods {
             ],
             decoder: .json,
             operationId: "genai_list_agents_by_openai_key",
-            options: requestOptions,
-            errors: [
-                "401": ApiError.self,
-                "404": ApiError.self,
-                "429": ApiError.self,
-                "500": ApiError.self,
-                "default": ApiError.self
-            ])
-        return responseEnvelope.sdkResource()
-    }
-
-    /// To list all datacenter regions, send a GET request to `/v2/gen-ai/regions`.
-    ///
-    /// - Parameters:
-    ///   - servesInference: Include datacenters that serve inference.
-    ///   - servesBatch: Include datacenters that are capable of running batch jobs.
-    public static func genaiListDatacenterRegions(
-        config: ClientConfig,
-        servesInference: Bool? = nil,
-        servesBatch: Bool? = nil,
-        requestOptions: RequestOptions? = nil
-    ) async throws -> ApiListRegionsOutput {
-        let responseEnvelope: SdkResponse<ApiListRegionsOutput> = try await sdkRequest(
-            "GET",
-            "/v2/gen-ai/regions",
-            config: config,
-            query: [
-                SdkQueryParameter("serves_inference", value: servesInference),
-                SdkQueryParameter("serves_batch", value: servesBatch),
-            ],
-            decoder: .json,
-            operationId: "genai_list_datacenter_regions",
             options: requestOptions,
             errors: [
                 "401": ApiError.self,

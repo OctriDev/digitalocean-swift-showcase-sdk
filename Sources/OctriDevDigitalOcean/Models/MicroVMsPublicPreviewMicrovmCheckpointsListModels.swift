@@ -3,14 +3,9 @@
 
 import Foundation
 
-// MicroVMsPublicPreview domain models
-
-/// Typed representation of the `AllCheckpoints` API schema.
-public struct AllCheckpoints: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllCheckpoints: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var checkpoints: [Checkpoint2]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

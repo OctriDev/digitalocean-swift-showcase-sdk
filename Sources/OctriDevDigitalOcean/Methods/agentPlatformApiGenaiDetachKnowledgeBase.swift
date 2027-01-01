@@ -54,7 +54,6 @@ extension AgentPlatformApiMethods {
     ///   - parentAgentUuid: A unique identifier for the parent agent.
     ///   - childAgentUuid: Routed agent id
     ///   - childAgentUuid2: Routed agent id
-    ///   - ifCase: Optional `string` value serialized in the `if_case` wire field.
     ///   - parentAgentUuid2: A unique identifier for the parent agent.
     ///   - routeName: Name of route
     public static func genaiAttachAgent(

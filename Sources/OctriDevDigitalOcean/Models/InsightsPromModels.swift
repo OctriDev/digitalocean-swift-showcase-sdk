@@ -3,15 +3,11 @@
 
 import Foundation
 
-// InsightsProm domain models
-
 public typealias PromMetricLabels = [String: String]
 
 public typealias PromSample = [PromSampleItem]
 
-/// Typed representation of the `PromError` API schema.
-public struct PromError: Codable {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct PromError: Codable, Sendable {
     /// - Example: "error"
     public var status: PromErrorStatus
     /// Prometheus error category.
@@ -43,9 +39,7 @@ extension PromError {
     }
 }
 
-/// Typed representation of the `PromMatrixData` API schema.
-public struct PromMatrixData: Codable {
-    /// Required enumerated value serialized in the `resultType` wire field.
+public struct PromMatrixData: Codable, Sendable {
     /// - Example: "matrix"
     public var resultType: PromMatrixDataResultType
     /// One entry per matching series, each carrying the samples evaluated at every step across the requested range.
@@ -71,8 +65,7 @@ extension PromMatrixData {
     }
 }
 
-/// Typed representation of the `PromVectorSample` API schema.
-public struct PromVectorSample: Codable {
+public struct PromVectorSample: Codable, Sendable {
     /// Metric labels as key/value pairs. By default, metric names in responses use Prometheus underscored spelling
     /// (for example `do_droplets_cpu_time`), even when the request used a dotted selector (for example
     /// `do.droplets.cpu_time`).
@@ -104,12 +97,9 @@ extension PromVectorSample {
     }
 }
 
-/// Typed representation of the `PromSeriesResponse` API schema.
-public struct PromSeriesResponse: Codable, SdkResource {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct PromSeriesResponse: Codable, Sendable, SdkResource {
     /// - Example: "success"
     public var status: PromSeriesResponseStatus
-    /// Required array value serialized in the `data` wire field.
     public var data: [PromMetricLabels]
     public var sdkResource = SdkResourceContext()
 
@@ -132,7 +122,7 @@ extension PromSeriesResponse {
     }
 }
 
-public indirect enum PromSampleItem {
+public indirect enum PromSampleItem: Sendable {
     case doubleValue(Double)
     case stringValue(String)
 }
@@ -174,9 +164,7 @@ extension PromSampleItem: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-/// Typed representation of the `PromQueryData` API schema.
-public struct PromQueryData: Codable {
-    /// Required enumerated value serialized in the `resultType` wire field.
+public struct PromQueryData: Codable, Sendable {
     /// - Example: "vector"
     public var resultType: PromQueryDataResultType
     /// Result payload shape depends on `resultType`. `vector` and `matrix` are series arrays. `scalar` and `string`
@@ -203,12 +191,9 @@ extension PromQueryData {
     }
 }
 
-/// Typed representation of the `PromQueryRangeResponse` API schema.
-public struct PromQueryRangeResponse: Codable, SdkResource {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct PromQueryRangeResponse: Codable, Sendable, SdkResource {
     /// - Example: "success"
     public var status: PromQueryRangeResponseStatus
-    /// Required object value serialized in the `data` wire field.
     public var data: PromMatrixData
     public var sdkResource = SdkResourceContext()
 
@@ -231,7 +216,7 @@ extension PromQueryRangeResponse {
     }
 }
 
-public indirect enum PromQueryDataResult {
+public indirect enum PromQueryDataResult: Sendable {
     case promVectorSampleList([PromVectorSample])
     case promMatrixSampleList([PromMatrixSample])
     case promSample(PromSample)
@@ -266,12 +251,9 @@ extension PromQueryDataResult: Codable {
     }
 }
 
-/// Typed representation of the `PromStringListResponse` API schema.
-public struct PromStringListResponse: Codable, SdkResource {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct PromStringListResponse: Codable, Sendable, SdkResource {
     /// - Example: "success"
     public var status: PromStringListResponseStatus
-    /// Required array value serialized in the `data` wire field.
     /// - Example: ["__name__","job","instance"]
     public var data: [String]
     public var sdkResource = SdkResourceContext()
@@ -295,14 +277,12 @@ extension PromStringListResponse {
     }
 }
 
-/// Typed representation of the `PromMatrixSample` API schema.
-public struct PromMatrixSample: Codable {
+public struct PromMatrixSample: Codable, Sendable {
     /// Metric labels as key/value pairs. By default, metric names in responses use Prometheus underscored spelling
     /// (for example `do_droplets_cpu_time`), even when the request used a dotted selector (for example
     /// `do.droplets.cpu_time`).
     /// - Example: {"__name__":"do_droplets_cpu_time"}
     public var metric: PromMetricLabels
-    /// Required array value serialized in the `values` wire field.
     public var values: [PromSample]
 
     enum CodingKeys: String, CodingKey {
@@ -324,12 +304,9 @@ extension PromMatrixSample {
     }
 }
 
-/// Typed representation of the `PromQueryResponse` API schema.
-public struct PromQueryResponse: Codable, SdkResource {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct PromQueryResponse: Codable, Sendable, SdkResource {
     /// - Example: "success"
     public var status: PromQueryResponseStatus
-    /// Required object value serialized in the `data` wire field.
     public var data: PromQueryData
     public var sdkResource = SdkResourceContext()
 
@@ -352,7 +329,6 @@ extension PromQueryResponse {
     }
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct PromSeriesResponseStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -361,7 +337,6 @@ public struct PromSeriesResponseStatus: SdkOpenEnum {
     public static let success: Self = "success"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct PromStringListResponseStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -370,7 +345,6 @@ public struct PromStringListResponseStatus: SdkOpenEnum {
     public static let success: Self = "success"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct PromQueryRangeResponseStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -379,7 +353,6 @@ public struct PromQueryRangeResponseStatus: SdkOpenEnum {
     public static let success: Self = "success"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct PromErrorStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -388,7 +361,6 @@ public struct PromErrorStatus: SdkOpenEnum {
     public static let error: Self = "error"
 }
 
-/// Required enumerated value serialized in the `status` wire field.
 public struct PromQueryResponseStatus: SdkOpenEnum {
     public let rawValue: String
 
@@ -397,7 +369,6 @@ public struct PromQueryResponseStatus: SdkOpenEnum {
     public static let success: Self = "success"
 }
 
-/// Required enumerated value serialized in the `resultType` wire field.
 public struct PromMatrixDataResultType: SdkOpenEnum {
     public let rawValue: String
 
@@ -406,7 +377,6 @@ public struct PromMatrixDataResultType: SdkOpenEnum {
     public static let matrix: Self = "matrix"
 }
 
-/// Required enumerated value serialized in the `resultType` wire field.
 public struct PromQueryDataResultType: SdkOpenEnum {
     public let rawValue: String
 

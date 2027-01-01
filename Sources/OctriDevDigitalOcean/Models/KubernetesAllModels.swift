@@ -3,14 +3,9 @@
 
 import Foundation
 
-// KubernetesAll domain models
-
-/// Typed representation of the `AllClusters` API schema.
-public struct AllClusters: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllClusters: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var kubernetesClusters: [ClusterRead]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -36,9 +31,7 @@ extension AllClusters {
     }
 }
 
-/// Typed representation of the `AllNodePools` API schema.
-public struct AllNodePools: Codable, SdkResource {
-    /// Optional array value serialized in the `node_pools` wire field.
+public struct AllNodePools: Codable, Sendable, SdkResource {
     public var nodePools: [KubernetesNodePool]?
     public var sdkResource = SdkResourceContext()
 

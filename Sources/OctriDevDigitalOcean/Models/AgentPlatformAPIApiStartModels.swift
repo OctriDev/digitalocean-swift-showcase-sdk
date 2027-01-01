@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiStart domain models
-
 /// StartKnowledgeBaseIndexingJobInputPublic description
-public struct ApiStartKnowledgeBaseIndexingJobInputPublic: Codable {
+public struct ApiStartKnowledgeBaseIndexingJobInputPublic: Codable, Sendable {
     /// List of data source ids to index, if none are provided, all data sources will be indexed
     /// - Example: ["example string"]
     public var dataSourceUuids: [String]?
@@ -34,7 +32,7 @@ extension ApiStartKnowledgeBaseIndexingJobInputPublic {
 }
 
 /// StartKnowledgeBaseIndexingJobOutput description
-public struct ApiStartKnowledgeBaseIndexingJobOutput: Codable, SdkResource {
+public struct ApiStartKnowledgeBaseIndexingJobOutput: Codable, Sendable, SdkResource {
     /// IndexingJob description
     public var job: ApiIndexingJob?
     public var sdkResource = SdkResourceContext()

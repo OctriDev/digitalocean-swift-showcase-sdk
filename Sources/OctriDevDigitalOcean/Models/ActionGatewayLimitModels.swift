@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayLimit domain models
-
 /// Actor's limit for one category.
-public struct LimitOverride: Codable {
+public struct LimitOverride: Codable, Sendable {
     /// The category the limit applies to.
     public var category: LimitCategory
     /// Calls allowed per minute. 0 blocks every call in the category.
@@ -32,7 +30,6 @@ extension LimitOverride {
     }
 }
 
-/// Typed representation of the `LimitCategory` API schema.
 public struct LimitCategory: SdkOpenEnum {
     public let rawValue: String
 

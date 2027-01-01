@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Agent usage
-public struct ApiGetAgentUsageOutput: Codable, SdkResource {
+public struct ApiGetAgentUsageOutput: Codable, Sendable, SdkResource {
     /// Resource Usage Description
     public var logInsightsUsage: ApiResourceUsage?
     /// Resource Usage Description

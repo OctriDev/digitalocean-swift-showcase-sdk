@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsApps domain models
-
-/// Typed representation of the `AppsGithubSourceSpec` API schema.
-public struct AppsGithubSourceSpec: Codable {
+public struct AppsGithubSourceSpec: Codable, Sendable {
     /// The name of the branch to use
     /// - Example: "main"
     public var branch: String?
@@ -39,30 +36,29 @@ extension AppsGithubSourceSpec {
     }
 }
 
-/// Typed representation of the `AppsRegion` API schema.
-public struct AppsRegion: Codable {
-    /// Optional `string` value serialized in the `continent` wire field.
+public struct AppsRegion: Codable, Sendable {
+    /// The continent that this region is in
     /// - Example: "europe"
     public var continent: String?
-    /// Optional array value serialized in the `data_centers` wire field.
+    /// Data centers that are in this region
     /// - Example: ["ams"]
     public var dataCenters: [String]?
     /// Whether or not the region is presented as the default.
     /// - Example: true
     public var `default`: Bool?
-    /// Optional `boolean` value serialized in the `disabled` wire field.
+    /// Whether or not the region is open for new apps
     /// - Example: true
     public var disabled: Bool?
-    /// Optional `string` value serialized in the `flag` wire field.
+    /// The flag of this region
     /// - Example: "ams"
     public var flag: String?
-    /// Optional `string` value serialized in the `label` wire field.
+    /// A human-readable name of the region
     /// - Example: "ams"
     public var label: String?
-    /// Optional `string` value serialized in the `reason` wire field.
+    /// Reason that this region is not available
     /// - Example: "to crowded"
     public var reason: String?
-    /// Optional `string` value serialized in the `slug` wire field.
+    /// The slug form of the region name
     /// - Example: "basic"
     public var slug: String?
 
@@ -112,8 +108,7 @@ extension AppsRegion {
     }
 }
 
-/// Typed representation of the `AppsImageSourceSpec` API schema.
-public struct AppsImageSourceSpec: Codable {
+public struct AppsImageSourceSpec: Codable, Sendable {
     /// The registry name. Must be left empty for the `DOCR` registry type.
     /// - Example: "registry.hub.docker.com"
     public var registry: String?
@@ -136,7 +131,6 @@ public struct AppsImageSourceSpec: Codable {
     /// The image digest. Cannot be specified if tag is provided.
     /// - Example: "sha256:795e91610e9cccb7bb80893fbabf9c808df7d52ae1f39cd1158618b4a33041ac"
     public var digest: String?
-    /// Optional object value serialized in the `deploy_on_push` wire field.
     public var deployOnPush: AppsImageSourceSpecDeployOnPush?
 
     enum CodingKeys: String, CodingKey {
@@ -181,8 +175,7 @@ extension AppsImageSourceSpec {
     }
 }
 
-/// Optional object value serialized in the `deploy_on_push` wire field.
-public struct AppsImageSourceSpecDeployOnPush: Codable {
+public struct AppsImageSourceSpecDeployOnPush: Codable, Sendable {
     /// Whether to automatically deploy new images. Can only be used for images hosted in DOCR and can only be used
     /// with an image tag, not a specific digest.
     /// - Example: true
@@ -204,8 +197,7 @@ extension AppsImageSourceSpecDeployOnPush {
     }
 }
 
-/// Typed representation of the `AppsStringMatch` API schema.
-public struct AppsStringMatch: Codable {
+public struct AppsStringMatch: Codable, Sendable {
     /// Exact string match. Only 1 of `exact`, `prefix`, or `regex` must be set. An empty string is a valid value
     /// and will be serialized explicitly rather than being omitted from the payload.
     /// - Example: "https://www.example.com"
@@ -227,7 +219,7 @@ public struct AppsStringMatch: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case exact
         case prefix
     }
@@ -282,8 +274,7 @@ extension AppsStringMatch {
     }
 }
 
-/// Typed representation of the `AppsGitlabSourceSpec` API schema.
-public struct AppsGitlabSourceSpec: Codable {
+public struct AppsGitlabSourceSpec: Codable, Sendable {
     /// The name of the branch to use
     /// - Example: "main"
     public var branch: String?
@@ -316,8 +307,7 @@ extension AppsGitlabSourceSpec {
     }
 }
 
-/// Typed representation of the `AppsCorsPolicy` API schema.
-public struct AppsCorsPolicy: Codable {
+public struct AppsCorsPolicy: Codable, Sendable {
     /// The set of allowed CORS origins.
     /// - Example: [{"exact":"https://www.example.com"},{"regex":"^.*example.com"}]
     public var allowOrigins: [AppsStringMatch]?
@@ -377,8 +367,7 @@ extension AppsCorsPolicy {
     }
 }
 
-/// Typed representation of the `AppsBitbucketSourceSpec` API schema.
-public struct AppsBitbucketSourceSpec: Codable {
+public struct AppsBitbucketSourceSpec: Codable, Sendable {
     /// The name of the branch to use
     /// - Example: "main"
     public var branch: String?
@@ -411,47 +400,46 @@ extension AppsBitbucketSourceSpec {
     }
 }
 
-/// Typed representation of the `AppsInstanceSize` API schema.
-public struct AppsInstanceSize: Codable {
-    /// Optional `int64`-formatted value serialized in the `bandwidth_allowance_gib` wire field.
+public struct AppsInstanceSize: Codable, Sendable {
+    /// The bandwidth allowance in GiB for the instance size
     /// - Example: "1"
     public var bandwidthAllowanceGib: String?
-    /// Optional enumerated value serialized in the `cpu_type` wire field.
+    /// - SHARED: Shared vCPU cores - DEDICATED: Dedicated vCPU cores
     /// - Example: "SHARED"
     public var cpuType: InstanceSizeCpuType?
-    /// Optional `int64`-formatted value serialized in the `cpus` wire field.
+    /// The number of allotted vCPU cores
     /// - Example: "3"
     public var cpus: String?
-    /// Optional `boolean` value serialized in the `deprecation_intent` wire field.
+    /// Indicates if the instance size is intended for deprecation
     /// - Example: true
     public var deprecationIntent: Bool?
-    /// Optional `int64`-formatted value serialized in the `memory_bytes` wire field.
+    /// The allotted memory in bytes
     /// - Example: "1048"
     public var memoryBytes: String?
-    /// Optional `string` value serialized in the `name` wire field.
+    /// A human-readable name of the instance size
     /// - Example: "name"
     public var name: String?
-    /// Optional `boolean` value serialized in the `scalable` wire field.
+    /// Indicates if the instance size can enable autoscaling
     public var scalable: Bool?
-    /// Optional `boolean` value serialized in the `single_instance_only` wire field.
+    /// Indicates if the instance size allows more than one instance
     /// - Example: true
     public var singleInstanceOnly: Bool?
-    /// Optional `string` value serialized in the `slug` wire field.
+    /// The slug of the instance size
     /// - Example: "apps-s-1vcpu-1gb"
     public var slug: String?
-    /// Optional `string` value serialized in the `tier_downgrade_to` wire field.
+    /// The slug of the corresponding downgradable instance size on the lower tier
     /// - Example: "basic"
     public var tierDowngradeTo: String?
-    /// Optional `string` value serialized in the `tier_slug` wire field.
+    /// The slug of the tier to which this instance size belongs
     /// - Example: "basic"
     public var tierSlug: String?
-    /// Optional `string` value serialized in the `tier_upgrade_to` wire field.
+    /// The slug of the corresponding upgradable instance size on the higher tier
     /// - Example: "basic"
     public var tierUpgradeTo: String?
-    /// Optional `string` value serialized in the `usd_per_month` wire field.
+    /// The cost of this instance size in USD per month
     /// - Example: "23"
     public var usdPerMonth: String?
-    /// Optional `string` value serialized in the `usd_per_second` wire field.
+    /// The cost of this instance size in USD per second
     /// - Example: "0.00000001232"
     public var usdPerSecond: String?
 
@@ -525,8 +513,7 @@ extension AppsInstanceSize {
     }
 }
 
-/// Typed representation of the `AppsRollbackAppRequest` API schema.
-public struct AppsRollbackAppRequest: Codable {
+public struct AppsRollbackAppRequest: Codable, Sendable {
     /// The ID of the deployment to rollback to.
     /// - Example: "3aa4d20e-5527-4c00-b496-601fbd22520a"
     public var deploymentId: String?
@@ -555,8 +542,7 @@ extension AppsRollbackAppRequest {
     }
 }
 
-/// Typed representation of the `AppsGitSourceSpec` API schema.
-public struct AppsGitSourceSpec: Codable {
+public struct AppsGitSourceSpec: Codable, Sendable {
     /// The name of the branch to use
     /// - Example: "main"
     public var branch: String?

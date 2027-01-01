@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiFile domain models
-
 /// Detailed info about each presigned URL returned to the client.
-public struct ApiFilePresignedUrlResponse: Codable {
+public struct ApiFilePresignedUrlResponse: Codable, Sendable {
     /// The time the url expires at.
     /// - Example: "2023-01-01T00:00:00Z"
     public var expiresAt: Date?
@@ -57,7 +55,7 @@ extension ApiFilePresignedUrlResponse {
 }
 
 /// File to upload as data source for knowledge base.
-public struct ApiFileUploadDataSource: Codable {
+public struct ApiFileUploadDataSource: Codable, Sendable {
     /// The original file name
     /// - Example: "example name"
     public var originalFileName: String?

@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of the options available for the offered database engines, send a GET request to
-/// `/v2/databases/options`. The result will be a JSON object with an `options` key.
+    /// To list all of the options available for the offered database engines, send a GET request to
+    /// `/v2/databases/options`. The result will be a JSON object with an `options` key.
     public func listOptions(requestOptions: RequestOptions? = nil) async throws -> Options {
         return try await DatabasesMethods.databasesListOptions(config: config, requestOptions: requestOptions)
     }

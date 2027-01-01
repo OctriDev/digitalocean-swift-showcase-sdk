@@ -19,10 +19,6 @@ extension AgentPlatformApiMethods {
     ///   - config2: Configuration for a custom model-evaluation metric scored by an
     ///     LLM judge. Prompt and model response are always included in the judge
     ///     context.
-    ///   - description: Optional `string` value serialized in the `description` wire
-    ///     field.
-    ///   - metricName: Optional `string` value serialized in the `metric_name` wire
-    ///     field.
     public static func genaiCreateCustomEvaluationMetric(
         config: ClientConfig,
         config2: ApiCustomEvaluationMetricConfig? = nil,
@@ -54,6 +50,52 @@ extension AgentPlatformApiMethods {
         )
         return responseEnvelope.sdkResource()
     }
+
+    /// Replaces a custom evaluation metric with an updated metric configuration. Use `metric_uuid` to identify the
+    /// metric and provide the metric fields you want to update. The update issues a new metric UUID.
+    ///
+    /// To update a custom metric (issuing a new metric UUID), send a PUT request to
+    /// `/v2/gen-ai/custom_evaluation_metrics/{metric_uuid}`.
+    ///
+    /// - Parameters:
+    ///   - metricUuid: UUID of the custom metric to update.
+    ///   - config2: Configuration for a custom model-evaluation metric scored by an
+    ///     LLM judge. Prompt and model response are always included in the judge
+    ///     context.
+    public static func genaiUpdateCustomEvaluationMetric(
+        config: ClientConfig,
+        metricUuid: String,
+        config2: ApiCustomEvaluationMetricConfig? = nil,
+        description: String? = nil,
+        metricName: String? = nil,
+        metricUuid2: String? = nil,
+        requestOptions: RequestOptions? = nil
+    ) async throws -> ApiUpdateCustomEvaluationMetricOutput {
+        let requestBody = GenaiUpdateCustomEvaluationMetricRequestBody(
+            config2: config2,
+            description: description,
+            metricName: metricName,
+            metricUuid2: metricUuid2
+        )
+
+        let responseEnvelope: SdkResponse<ApiUpdateCustomEvaluationMetricOutput> = try await sdkRequest(
+            "PUT",
+            ["/v2/gen-ai/custom_evaluation_metrics/", sdkPathParameter("metric_uuid", metricUuid)].joined(),
+            config: config,
+            body: requestBody,
+            decoder: .json,
+            operationId: "genai_update_custom_evaluation_metric",
+            options: requestOptions,
+            errors: [
+                "401": ApiError.self,
+                "404": ApiError.self,
+                "429": ApiError.self,
+                "500": ApiError.self,
+                "default": ApiError.self
+            ]
+        )
+        return responseEnvelope.sdkResource()
+    }
 }
 
 struct GenaiCreateCustomEvaluationMetricRequestBody: Encodable {
@@ -66,5 +108,20 @@ struct GenaiCreateCustomEvaluationMetricRequestBody: Encodable {
         try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
         try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
         try keyedContainer.encodeIfPresent(self.metricName, forKey: SdkCodingKey("metric_name"))
+    }
+}
+
+struct GenaiUpdateCustomEvaluationMetricRequestBody: Encodable {
+    var config2: ApiCustomEvaluationMetricConfig?
+    var description: String?
+    var metricName: String?
+    var metricUuid2: String?
+
+    func encode(to encoder: Encoder) throws {
+        var keyedContainer = encoder.container(keyedBy: SdkCodingKey.self)
+        try keyedContainer.encodeIfPresent(self.config2, forKey: SdkCodingKey("config"))
+        try keyedContainer.encodeIfPresent(self.description, forKey: SdkCodingKey("description"))
+        try keyedContainer.encodeIfPresent(self.metricName, forKey: SdkCodingKey("metric_name"))
+        try keyedContainer.encodeIfPresent(self.metricUuid2, forKey: SdkCodingKey("metric_uuid"))
     }
 }

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `PrepaymentStatus` API schema.
-public struct PrepaymentStatus: Codable {
+public struct PrepaymentStatus: Codable, Sendable {
     /// Current prepayment balance. Decimal dollars, e.g. `"25.00"`.
     /// - Example: "25.00"
     public var balance: String?

@@ -3,8 +3,6 @@
 
 import Foundation
 
-// Databases domain models
-
 extension PostgresAdvancedConfig {
     // swiftlint:disable:next function_body_length
     public init(

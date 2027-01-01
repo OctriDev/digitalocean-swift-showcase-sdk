@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Functions domain models
-
-/// Typed representation of the `CreateTrigger` API schema.
-public struct CreateTrigger: Codable {
+public struct CreateTrigger: Codable, Sendable {
     /// The trigger's unique name within the namespace.
     /// - Example: "my trigger"
     public var name: String

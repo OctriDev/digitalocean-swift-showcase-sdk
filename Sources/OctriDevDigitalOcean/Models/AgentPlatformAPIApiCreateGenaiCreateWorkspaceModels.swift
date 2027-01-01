@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Parameters for Workspace Creation
-public struct ApiCreateWorkspaceInputPublic: Codable {
+public struct ApiCreateWorkspaceInputPublic: Codable, Sendable {
     /// Ids of the agents(s) to attach to the workspace
     /// - Example: ["example string"]
     public var agentUuids: [String]?
@@ -39,9 +37,7 @@ extension ApiCreateWorkspaceInputPublic {
     }
 }
 
-/// Typed representation of the `ApiCreateWorkspaceOutput` API schema.
-public struct ApiCreateWorkspaceOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `workspace` wire field.
+public struct ApiCreateWorkspaceOutput: Codable, Sendable, SdkResource {
     public var workspace: ApiWorkspace?
     public var sdkResource = SdkResourceContext()
 

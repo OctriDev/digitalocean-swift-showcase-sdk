@@ -3,9 +3,7 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-public indirect enum PartnerAttachmentUpdatable {
+public indirect enum PartnerAttachmentUpdatable: Sendable {
     case partnerAttachmentUpdatableName(PartnerAttachmentUpdatableName)
     case partnerAttachmentUpdatableVpcids(PartnerAttachmentUpdatableVPCIDs)
     case partnerAttachmentUpdatableBgp(PartnerAttachmentUpdatableBgp)
@@ -15,9 +13,10 @@ extension PartnerAttachmentUpdatable: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -39,17 +38,10 @@ extension PartnerAttachmentUpdatable: Codable {
 }
 
 extension PartnerAttachmentUpdatable {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(PartnerAttachmentUpdatableName.self), sdkKeepsEveryKey(value, of: raw) {
-            return .partnerAttachmentUpdatableName(value)
-        }
-        if let value = try? container.decode(PartnerAttachmentUpdatableVPCIDs.self), sdkKeepsEveryKey(value, of: raw) {
-            return .partnerAttachmentUpdatableVpcids(value)
-        }
-        if let value = try? container.decode(PartnerAttachmentUpdatableBgp.self), sdkKeepsEveryKey(value, of: raw) {
-            return .partnerAttachmentUpdatableBgp(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(PartnerAttachmentUpdatableName.self, as: Self.partnerAttachmentUpdatableName)
+        closest.offer(PartnerAttachmentUpdatableVPCIDs.self, as: Self.partnerAttachmentUpdatableVpcids)
+        closest.offer(PartnerAttachmentUpdatableBgp.self, as: Self.partnerAttachmentUpdatableBgp)
     }
 }
 
@@ -68,7 +60,7 @@ extension PartnerAttachmentUpdatable {
     }
 }
 
-public struct PartnerAttachmentUpdatableVPCIDs: Codable {
+public struct PartnerAttachmentUpdatableVPCIDs: Codable, Sendable {
     /// An array of VPCs IDs.
     /// - Example: ["c140286f-e6ce-4131-8b7b-df4590ce8d6a","994a2735-dc84-11e8-80bc-3cfdfea9fba1"]
     public var vpcIds: [String]
@@ -92,7 +84,7 @@ extension PartnerAttachmentUpdatableVPCIDs {
 }
 
 /// BGP configurations
-public struct PartnerAttachmentUpdatableBgpBgp: Codable {
+public struct PartnerAttachmentUpdatableBgpBgp: Codable, Sendable {
     /// IP of the DO router
     /// - Example: "169.254.0.1/29"
     public var localRouterIp: String
@@ -131,7 +123,7 @@ extension PartnerAttachmentUpdatableBgpBgp {
     }
 }
 
-public struct PartnerAttachmentUpdatableName: Codable {
+public struct PartnerAttachmentUpdatableName: Codable, Sendable {
     /// The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and
     /// periods.
     /// - Example: "env.prod-partner-network-connect"
@@ -155,7 +147,7 @@ extension PartnerAttachmentUpdatableName {
     }
 }
 
-public struct PartnerAttachmentUpdatableBgp: Codable {
+public struct PartnerAttachmentUpdatableBgp: Codable, Sendable {
     /// BGP configurations
     public var bgp: PartnerAttachmentUpdatableBgpBgp?
 

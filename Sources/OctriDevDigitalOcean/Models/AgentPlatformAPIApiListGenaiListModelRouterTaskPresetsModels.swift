@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// List of model router task presets
-public struct ApiListModelRouterTaskPresetsOutput: Codable, SdkResource {
+public struct ApiListModelRouterTaskPresetsOutput: Codable, Sendable, SdkResource {
     /// Links to other pages
     public var links: ApiLinks?
     /// Meta information about the data set

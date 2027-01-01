@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum ImageActionsPostRequestBody {
+public indirect enum ImageActionsPostRequestBody: Sendable {
     case imageActionBase(ImageActionBase)
     case imageActionTransfer(ImageActionTransfer)
     /// A member whose `type` names no branch this SDK knows, kept as received.

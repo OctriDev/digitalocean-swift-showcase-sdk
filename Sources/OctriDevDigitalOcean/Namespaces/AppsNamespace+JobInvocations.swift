@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
-/// `per_page` to paginate the results.
+    /// Lists job invocations for a specific app. Filter the results by job names or deployment, and use `page` and
+    /// `per_page` to paginate the results.
     ///
     /// List all job invocations for an app.
     public func listJobInvocations(
@@ -31,8 +31,8 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and optionally
-/// provide `job_name` to specify the job associated with it.
+    /// Retrieves a specific job invocation for an app. Use `job_invocation_id` to select the invocation and optionally
+    /// provide `job_name` to specify the job associated with it.
     ///
     /// Get a specific job invocation for an app.
     public func getJobInvocation(
@@ -50,9 +50,9 @@ extension AppsNamespace {
         )
     }
 
-/// Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to identify the invocation, and
-/// provide `job_name` to identify the associated job when needed. The response includes the invocation's phase and
-/// lifecycle timestamps.
+    /// Cancels a job invocation for a specified app. Use `app_id` and `job_invocation_id` to identify the invocation,
+    /// and provide `job_name` to identify the associated job when needed. The response includes the invocation's phase
+    /// and lifecycle timestamps.
     ///
     /// Cancel a specific job invocation for an app.
     public func cancelJobInvocation(

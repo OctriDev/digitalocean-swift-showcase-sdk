@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabaseCluster domain models
-
-/// Typed representation of the `DatabaseCluster` API schema.
-public struct DatabaseCluster: Codable {
+public struct DatabaseCluster: Codable, Sendable {
     /// A unique, human-readable name referring to a database cluster.
     /// - Example: "backend"
     public var name: String
@@ -56,23 +53,16 @@ public struct DatabaseCluster: Codable {
     public var uiConnection: DatabaseClusterUiConnection?
     /// The connection details for Schema Registry.
     public var schemaRegistryConnection: DatabaseClusterSchemaRegistryConnection?
-    /// Optional API value serialized in the `connection` wire field.
     public var connection: DatabaseClusterConnection?
-    /// Optional API value serialized in the `private_connection` wire field.
     public var privateConnection: DatabaseClusterPrivateConnection?
-    /// Optional API value serialized in the `standby_connection` wire field.
     public var standbyConnection: DatabaseClusterStandbyConnection?
-    /// Optional API value serialized in the `standby_private_connection` wire field.
     public var standbyPrivateConnection: DatabaseClusterStandbyPrivateConnection?
-    /// Optional array value serialized in the `users` wire field.
     public var users: [DatabaseUser]?
-    /// Optional API value serialized in the `maintenance_window` wire field.
     public var maintenanceWindow: DatabaseClusterMaintenanceWindow?
     /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database
     /// cluster, it will be assigned to your default project. Requires `project:assign_resource` scope.
     /// - Example: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
     public var projectId: String?
-    /// Optional array value serialized in the `rules` wire field.
     public var rules: [FirewallRule]?
     /// A timestamp referring to the date when the particular version will no longer be supported. If null, the
     /// version does not have an end of life timeline.
@@ -257,8 +247,7 @@ extension DatabaseCluster {
     }
 }
 
-/// Optional API value serialized in the `standby_private_connection` wire field.
-public struct DatabaseClusterStandbyPrivateConnection: Codable {
+public struct DatabaseClusterStandbyPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -324,8 +313,7 @@ extension DatabaseClusterStandbyPrivateConnection {
     }
 }
 
-/// Typed representation of the `DatabaseClusterRequest` API schema.
-public struct DatabaseClusterRequest: Codable {
+public struct DatabaseClusterRequest: Codable, Sendable {
     /// A unique, human-readable name referring to a database cluster.
     /// - Example: "backend"
     public var name: String
@@ -359,21 +347,15 @@ public struct DatabaseClusterRequest: Codable {
     public var uiConnection: DatabaseClusterRequestUiConnection?
     /// The connection details for Schema Registry.
     public var schemaRegistryConnection: DatabaseClusterRequestSchemaRegistryConnection?
-    /// Optional API value serialized in the `connection` wire field.
     public var connection: DatabaseClusterRequestConnection?
-    /// Optional API value serialized in the `private_connection` wire field.
     public var privateConnection: DatabaseClusterRequestPrivateConnection?
-    /// Optional API value serialized in the `standby_connection` wire field.
     public var standbyConnection: DatabaseClusterRequestStandbyConnection?
-    /// Optional API value serialized in the `standby_private_connection` wire field.
     public var standbyPrivateConnection: DatabaseClusterRequestStandbyPrivateConnection?
-    /// Optional API value serialized in the `maintenance_window` wire field.
     public var maintenanceWindow: DatabaseClusterRequestMaintenanceWindow?
     /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database
     /// cluster, it will be assigned to your default project. Requires `project:assign_resource` scope.
     /// - Example: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
     public var projectId: String?
-    /// Optional array value serialized in the `rules` wire field.
     public var rules: [FirewallRuleRequest]?
     /// Additional storage added to the cluster, in MiB. If null, no additional storage is added to the cluster,
     /// beyond what is provided as a base amount from the 'size' and any previously added additional storage.

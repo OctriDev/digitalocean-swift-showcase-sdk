@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list logsinks for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink`.
+    /// To list logsinks for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink`.
     public func listLogsink(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -20,9 +20,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Creates a logsink for a database cluster to configure log delivery to an external destination. Provide `sink_name`,
-/// `sink_type`, and `config` to specify the logsink and its destination settings. A 201 response returns the created
-/// logsink.
+    /// Creates a logsink for a database cluster to configure log delivery to an external destination. Provide
+    /// `sink_name`, `sink_type`, and `config` to specify the logsink and its destination settings. A 201 response
+    /// returns the created logsink.
     ///
     /// To create logsink for a database cluster, send a POST request to `/v2/databases/$DATABASE_ID/logsink`.
     public func createLogsink(
@@ -42,7 +42,7 @@ extension DatabasesNamespace {
         )
     }
 
-/// To get a logsink for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
+    /// To get a logsink for a database cluster, send a GET request to `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
     public func getLogsink(
         databaseClusterUuid: String,
         logsinkId: String,
@@ -56,9 +56,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Replaces the configuration for a logsink attached to a database cluster. Provide the cluster UUID and logsink ID in
-/// the path, and submit a `config` object matching the selected sink type. A 200 response confirms the update and has
-/// an empty body.
+    /// Replaces the configuration for a logsink attached to a database cluster. Provide the cluster UUID and logsink ID
+    /// in the path, and submit a `config` object matching the selected sink type. A 200 response confirms the update
+    /// and has an empty body.
     ///
     /// To update a logsink for a database cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
@@ -78,8 +78,8 @@ extension DatabasesNamespace {
         )
     }
 
-/// To delete a logsink for a database cluster, send a DELETE request to
-/// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
+    /// To delete a logsink for a database cluster, send a DELETE request to
+    /// `/v2/databases/$DATABASE_ID/logsink/$LOGSINK_ID`.
     @discardableResult
     public func deleteLogsink(
         databaseClusterUuid: String,

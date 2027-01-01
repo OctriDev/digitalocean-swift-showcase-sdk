@@ -8,8 +8,9 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To retrieve the autoscale configuration for an existing database cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/autoscale`. The response will be a JSON object with autoscaling configuration details.
+    /// To retrieve the autoscale configuration for an existing database cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/autoscale`. The response will be a JSON object with autoscaling configuration
+    /// details.
     public func getAutoscale(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -21,8 +22,8 @@ extension DatabasesNamespace {
         )
     }
 
-/// Replaces the autoscaling configuration for an existing database cluster. Send the `storage` configuration to control
-/// storage autoscaling, including whether it is enabled. The successful response has no body.
+    /// Replaces the autoscaling configuration for an existing database cluster. Send the `storage` configuration to
+    /// control storage autoscaling, including whether it is enabled. The successful response has no body.
     ///
     /// To configure autoscale settings for an existing database cluster, send a PUT request to
     /// `/v2/databases/$DATABASE_ID/autoscale`, specifying the autoscale configuration. A successful request will

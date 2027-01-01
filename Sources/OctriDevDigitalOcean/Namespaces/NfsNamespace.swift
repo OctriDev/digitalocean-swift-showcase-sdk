@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class NfsNamespace {
+public final class NfsNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To create a new NFS share, send a POST request to `/v2/nfs`.
+    /// To create a new NFS share, send a POST request to `/v2/nfs`.
     public func create(
         name: String,
         sizeGib: Int,
@@ -33,14 +33,14 @@ public class NfsNamespace {
         )
     }
 
-/// To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request will return all NFS
-/// shares belonging to the authenticated user.
+    /// To list NFS shares, send a GET request to `/v2/nfs?region=${region}`. A successful request will return all NFS
+    /// shares belonging to the authenticated user.
     public func list(region: String? = nil, requestOptions: RequestOptions? = nil) async throws -> NfsListResponse {
         return try await NfsMethods.nfsList(config: config, region: region, requestOptions: requestOptions)
     }
 
-/// To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return the
-/// NFS share.
+    /// To get an NFS share, send a GET request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will return
+    /// the NFS share.
     public func get(
         nfsId: String,
         region: String? = nil,
@@ -49,8 +49,8 @@ public class NfsNamespace {
         return try await NfsMethods.nfsGet(config: config, nfsId: nfsId, region: region, requestOptions: requestOptions)
     }
 
-/// To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
-/// return a `204 No Content` status code.
+    /// To delete an NFS share, send a DELETE request to `/v2/nfs/{nfs_id}?region=${region}`. A successful request will
+    /// return a `204 No Content` status code.
     @discardableResult
     public func delete(
         nfsId: String,
@@ -65,9 +65,9 @@ public class NfsNamespace {
         )
     }
 
-/// To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
-/// successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
-/// Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
+    /// To list all NFS snapshots, send a GET request to `/v2/nfs/snapshots?region=${region}&share_id={share_id}`. A
+    /// successful request will return all NFS snapshots belonging to the authenticated user in the specified region.
+    /// Optionally, you can filter snapshots by a specific NFS share by including the `share_id` query parameter.
     public func listSnapshot(
         region: String? = nil,
         shareId: String? = nil,
@@ -81,8 +81,8 @@ public class NfsNamespace {
         )
     }
 
-/// To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A successful
-/// request will return the NFS snapshot.
+    /// To get an NFS snapshot, send a GET request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
+    /// successful request will return the NFS snapshot.
     public func getSnapshot(
         nfsSnapshotId: String,
         region: String? = nil,
@@ -96,8 +96,8 @@ public class NfsNamespace {
         )
     }
 
-/// To delete an NFS snapshot, send a DELETE request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
-/// successful request will return a `204 No Content` status code.
+    /// To delete an NFS snapshot, send a DELETE request to `/v2/nfs/snapshots/{nfs_snapshot_id}?region=${region}`. A
+    /// successful request will return a `204 No Content` status code.
     @discardableResult
     public func deleteSnapshot(
         nfsSnapshotId: String,
@@ -112,10 +112,10 @@ public class NfsNamespace {
         )
     }
 
-/// To create a new access point on an NFS share, send a POST request to `/v2/nfs/shares/{share_id}/access_points`. A
-/// successful request will return the newly created access point and an action object. The parent share must be in
-/// `ACTIVE` or `INACTIVE` status. Validation failures and precondition errors (such as an ineligible share state)
-/// return `400 Bad Request`. Duplicate name or path conflicts return `409 Conflict`.
+    /// To create a new access point on an NFS share, send a POST request to `/v2/nfs/shares/{share_id}/access_points`.
+    /// A successful request will return the newly created access point and an action object. The parent share must be
+    /// in `ACTIVE` or `INACTIVE` status. Validation failures and precondition errors (such as an ineligible share
+    /// state) return `400 Bad Request`. Duplicate name or path conflicts return `409 Conflict`.
     public func createAccessPoint(
         shareId: String,
         name: String,
@@ -137,9 +137,9 @@ public class NfsNamespace {
 }
 
 extension NfsNamespace {
-/// To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You may use
-/// query parameters to filter by status. A successful request will return a list of NFS access points ordered with the
-/// default access point first, then by `created_at` ascending.
+    /// To list access points for an NFS share, send a GET request to `/v2/nfs/shares/{share_id}/access_points`. You may
+    /// use query parameters to filter by status. A successful request will return a list of NFS access points ordered
+    /// with the default access point first, then by `created_at` ascending.
     public func listAccessPoints(
         shareId: String,
         status: NfsListAccessPointsStatus? = nil,
@@ -153,8 +153,8 @@ extension NfsNamespace {
         )
     }
 
-/// To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful request
-/// will return the NFS access point.
+    /// To get an NFS access point, send a GET request to `/v2/nfs/access_points/{access_point_id}`. A successful
+    /// request will return the NFS access point.
     public func getAccessPoint(
         accessPointId: String,
         requestOptions: RequestOptions? = nil
@@ -166,10 +166,11 @@ extension NfsNamespace {
         )
     }
 
-/// To delete an NFS access point, send a DELETE request to `/v2/nfs/access_points/{access_point_id}`. A successful
-/// request will soft-delete the access point and return the deleted access point with status `ACCESS_POINT_DELETED` and
-/// an action object indicating the delete operation. The default access point (`is_default: true`) cannot be deleted.
-/// Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status return `400 Bad Request`.
+    /// To delete an NFS access point, send a DELETE request to `/v2/nfs/access_points/{access_point_id}`. A successful
+    /// request will soft-delete the access point and return the deleted access point with status `ACCESS_POINT_DELETED`
+    /// and an action object indicating the delete operation. The default access point (`is_default: true`) cannot be
+    /// deleted. Access points already in `ACCESS_POINT_DELETED` or `ACCESS_POINT_FAILED` status return `400 Bad
+    /// Request`.
     public func deleteAccessPoint(
         accessPointId: String,
         requestOptions: RequestOptions? = nil

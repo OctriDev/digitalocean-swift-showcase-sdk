@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// List of Agents that are linked to a specific OpenAI Key
-public struct ApiListAgentsByOpenAIKeyOutput: Codable, SdkResource {
-    /// Optional array value serialized in the `agents` wire field.
+public struct ApiListAgentsByOpenAIKeyOutput: Codable, Sendable, SdkResource {
     public var agents: [ApiAgent]?
     /// Links to other pages
     public var links: ApiLinks?

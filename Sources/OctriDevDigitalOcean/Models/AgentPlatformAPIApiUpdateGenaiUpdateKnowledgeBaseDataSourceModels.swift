@@ -3,14 +3,10 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Update a data source of a knowledge base with change in chunking algorithm/options
-public struct ApiUpdateKnowledgeBaseDataSourceInputPublic: Codable {
-    /// Optional enumerated value serialized in the `chunking_algorithm` wire field.
+public struct ApiUpdateKnowledgeBaseDataSourceInputPublic: Codable, Sendable {
     /// - Example: "CHUNKING_ALGORITHM_UNKNOWN"
     public var chunkingAlgorithm: ApiChunkingAlgorithm?
-    /// Optional object value serialized in the `chunking_options` wire field.
     public var chunkingOptions: ApiChunkingOptions?
     /// Data Source ID (Path Parameter)
     /// - Example: "\"98765432-1234-1234-1234-123456789012\""
@@ -50,7 +46,7 @@ extension ApiUpdateKnowledgeBaseDataSourceInputPublic {
 }
 
 /// Update a data source of a knowledge base with change in chunking algorithm/options
-public struct ApiUpdateKnowledgeBaseDataSourceOutput: Codable, SdkResource {
+public struct ApiUpdateKnowledgeBaseDataSourceOutput: Codable, Sendable, SdkResource {
     /// Data Source configuration for Knowledge Bases
     public var knowledgeBaseDataSource: ApiKnowledgeBaseDataSource?
     public var sdkResource = SdkResourceContext()

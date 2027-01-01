@@ -3,14 +3,9 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbListVectorDBsResponse` API schema.
-public struct VectordbListVectorDBsResponse: Codable, SdkResource {
-    /// Optional `int64`-formatted value serialized in the `total` wire field.
+public struct VectordbListVectorDBsResponse: Codable, Sendable, SdkResource {
     /// - Example: 123
     public var total: Int?
-    /// Optional array value serialized in the `vector_dbs` wire field.
     public var vectorDbs: [VectordbVectorDB]?
     public var sdkResource = SdkResourceContext()
 

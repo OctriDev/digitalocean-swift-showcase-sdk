@@ -3,10 +3,8 @@
 
 import Foundation
 
-// Droplets domain models
-
 /// An objects containing information about a resource associated with a Droplet.
-public struct AssociatedResource: Codable {
+public struct AssociatedResource: Codable, Sendable {
     /// The unique identifier for the resource associated with the Droplet.
     /// - Example: "61486916"
     public var id: String?
@@ -39,8 +37,7 @@ extension AssociatedResource {
     }
 }
 
-/// Typed representation of the `AssociatedResourcesList` API schema.
-public struct AssociatedResourcesList: Codable, SdkResource {
+public struct AssociatedResourcesList: Codable, Sendable, SdkResource {
     /// Reserved IPs that are associated with this Droplet. Requires `reserved_ip:read` scope.
     public var reservedIps: [AssociatedResource]?
     /// Floating IPs that are associated with this Droplet. Requires `reserved_ip:read` scope.

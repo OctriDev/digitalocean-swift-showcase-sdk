@@ -3,10 +3,7 @@
 
 import Foundation
 
-// KubernetesStatus domain models
-
-/// Typed representation of the `StatusMessages` API schema.
-public struct StatusMessages: Codable {
+public struct StatusMessages: Codable, Sendable {
     /// Status information about the cluster which impacts it's lifecycle.
     /// - Example: "Resource provisioning may be delayed while our team resolves an incident"
     public var message: String?
@@ -39,9 +36,7 @@ extension StatusMessages {
     }
 }
 
-/// Typed representation of the `StatusMessagesResponse` API schema.
-public struct StatusMessagesResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `messages` wire field.
+public struct StatusMessagesResponse: Codable, Sendable, SdkResource {
     public var messages: [StatusMessages]?
     public var sdkResource = SdkResourceContext()
 

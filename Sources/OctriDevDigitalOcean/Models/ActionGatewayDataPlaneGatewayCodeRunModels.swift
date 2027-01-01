@@ -3,9 +3,7 @@
 
 import Foundation
 
-// ActionGatewayDataPlane domain models
-
-public struct ExecuteCodeResponseOutput: Codable {
+public struct ExecuteCodeResponseOutput: Codable, Sendable {
     /// - Example: "hello from Action Gateway\n"
     public var stdout: String?
     /// Omitted when empty.
@@ -35,8 +33,7 @@ extension ExecuteCodeResponseOutput {
     }
 }
 
-/// Typed representation of the `ExecuteCodeRequest` API schema.
-public struct ExecuteCodeRequest: Codable {
+public struct ExecuteCodeRequest: Codable, Sendable {
     /// Python source to run. The sandbox provides `invoke_digitalocean_tool(name: str, arguments: dict) -> dict`,
     /// which calls a catalog tool under the session's policy and returns a tool result.
     /// - Example: "print(\"hello from Action Gateway\")"
@@ -58,9 +55,7 @@ extension ExecuteCodeRequest {
     }
 }
 
-/// Typed representation of the `ExecuteCodeResponse` API schema.
-public struct ExecuteCodeResponse: Codable, SdkResource {
-    /// Required enumerated value serialized in the `status` wire field.
+public struct ExecuteCodeResponse: Codable, Sendable, SdkResource {
     /// - Example: "succeeded"
     public var status: ToolResultStatus
     /// A unique identifier for this call. Include it when contacting support.
@@ -75,9 +70,8 @@ public struct ExecuteCodeResponse: Codable, SdkResource {
     /// `body` of the approval request to send. Approve the call, then repeat it with the same arguments before
     /// `expires_at`. - `retry`: `{"attempt_count": N, "exhausted":…
     /// - Example:
-    /// {"status":"requires_approval","approval_id":"7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","tool_name":"exa_web_sear
-    /// ch","expires_at":"2026-10-09T18:30:00Z","decide":{"method":"POST","path":"/approvals/session/2b3c9f0e-1a4d-4
-    /// e5f-8a7b-6c5d4e3f2a1b/7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","body":"{\"decision\": \"approve\"}"}}
+    /// {"status":"requires_approval","approval_id":"7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","tool_name":"exa_web_search","expires_at":"2026-10-09T18:30:00Z","decide":{"method":"POST","path":"/approvals/session/2b3c9f0e-1a4d-4e5f-8a7b-6c5d4e3f2a1b/7d3c2b1a-9e8f-4a6b-8c5d-4e3f2a1b0c9d","body":"{\"decision\":
+    /// \"approve\"}"}}
     public var meta: [String: JSONValue]?
     public var sdkResource = SdkResourceContext()
 

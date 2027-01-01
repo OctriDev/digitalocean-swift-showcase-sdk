@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
 /// Provider tokens for model access (e.g. gated Hugging Face models).
-public struct DedicatedInferenceUpdateRequestRequestAccessTokens: Codable {
+public struct DedicatedInferenceUpdateRequestRequestAccessTokens: Codable, Sendable {
     /// Hugging Face token required for gated models.
     /// - Example: "$HF_TOKEN"
     public var huggingFaceToken: String?
@@ -27,8 +25,7 @@ extension DedicatedInferenceUpdateRequestRequestAccessTokens {
     }
 }
 
-/// Typed representation of the `DedicatedInferenceUpdateRequestRequest` API schema.
-public struct DedicatedInferenceUpdateRequestRequest: Codable {
+public struct DedicatedInferenceUpdateRequestRequest: Codable, Sendable {
     /// Structured configuration for a Dedicated Inference deployment.
     public var spec: DedicatedInferenceSpecRequest?
     /// Provider tokens for model access (e.g. gated Hugging Face models).
@@ -56,8 +53,7 @@ extension DedicatedInferenceUpdateRequestRequest {
     }
 }
 
-/// Typed representation of the `DedicatedInferenceUpdateAccepted` API schema.
-public struct DedicatedInferenceUpdateAccepted: Codable, SdkResource {
+public struct DedicatedInferenceUpdateAccepted: Codable, Sendable, SdkResource {
     /// A Dedicated Inference instance.
     public var dedicatedInference: DedicatedInference?
     public var sdkResource = SdkResourceContext()

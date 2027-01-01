@@ -3,11 +3,8 @@
 
 import Foundation
 
-// HarnessRuntimeDefinitions domain models
-
 /// Session is the user-facing record of a environment session + sandbox pair.
-public struct DefinitionsSession: Codable {
-    /// Optional `string` value serialized in the `session_id` wire field.
+public struct DefinitionsSession: Codable, Sendable {
     /// - Example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
     public var sessionId: String?
     /// User-assignable display name, unique per team among non-terminal sessions. Usable in place of session_id by
@@ -43,7 +40,6 @@ public struct DefinitionsSession: Codable {
     /// Sandbox identity for support / debugging. Informational; omitted until a sandbox is allocated.
     /// - Example: "example"
     public var sandboxId: String?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var createdAt: Date?
     /// Timestamp of the most recent event in this session's canonical stream. Drives the inactivity policy that
@@ -208,9 +204,7 @@ extension DefinitionsSession {
     }
 }
 
-/// Typed representation of the `DefinitionsListSessionsResponse` API schema.
-public struct DefinitionsListSessionsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `sessions` wire field.
+public struct DefinitionsListSessionsResponse: Codable, Sendable, SdkResource {
     public var sessions: [DefinitionsSession]?
     /// Opaque cursor for the next page. Empty when there are no further pages.
     /// - Example: "example"
@@ -236,8 +230,7 @@ extension DefinitionsListSessionsResponse {
     }
 }
 
-/// Typed representation of the `DefinitionsCreateSessionResponse` API schema.
-public struct DefinitionsCreateSessionResponse: Codable, SdkResource {
+public struct DefinitionsCreateSessionResponse: Codable, Sendable, SdkResource {
     /// Session is the user-facing record of a environment session + sandbox pair.
     public var session: DefinitionsSession?
     public var sdkResource = SdkResourceContext()

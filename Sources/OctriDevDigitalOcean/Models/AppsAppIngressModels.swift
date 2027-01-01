@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AppsAppIngress domain models
-
 /// The redirect configuration for the rule. Only one of `component` or `redirect` may be set.
-public struct AppIngressSpecRuleRoutingRedirect: Codable {
+public struct AppIngressSpecRuleRoutingRedirect: Codable, Sendable {
     /// An optional URI path to redirect to. Note: if this is specified the whole URI of the original request will
     /// be overwritten to this value, irrespective of the original request URI being matched.
     /// - Example: "/about"
@@ -59,7 +57,7 @@ extension AppIngressSpecRuleRoutingRedirect {
 }
 
 /// Specification for app ingress configurations.
-public struct AppIngressSpec: Codable {
+public struct AppIngressSpec: Codable, Sendable {
     /// Rules for configuring HTTP ingress for component routes, CORS, rewrites, and redirects.
     public var rules: [AppIngressSpecRule]?
     /// Optional HTTPS URL of a custom error page to display when the app is unreachable. The page is shown in a
@@ -97,7 +95,7 @@ extension AppIngressSpec {
 }
 
 /// The path to match on.
-public struct AppIngressSpecRuleStringMatchPrefix: Codable {
+public struct AppIngressSpecRuleStringMatchPrefix: Codable, Sendable {
     /// Prefix-based match. For example, `/api` will match `/api`, `/api/`, and any nested paths such as
     /// `/api/v1/endpoint`.
     /// - Example: "/api"
@@ -133,7 +131,7 @@ extension AppIngressSpecRuleStringMatchPrefix {
 }
 
 /// The component to route to. Only one of `component` or `redirect` may be set.
-public struct AppIngressSpecRuleRoutingComponent: Codable {
+public struct AppIngressSpecRuleRoutingComponent: Codable, Sendable {
     /// The name of the component to route to.
     /// - Example: "web"
     public var name: String
@@ -175,7 +173,7 @@ extension AppIngressSpecRuleRoutingComponent {
 }
 
 /// The match configuration for the rule.
-public struct AppIngressSpecRuleMatch: Codable {
+public struct AppIngressSpecRuleMatch: Codable, Sendable {
     /// The path to match on.
     public var path: AppIngressSpecRuleStringMatchPrefix?
     /// The authority to match on.
@@ -204,7 +202,7 @@ extension AppIngressSpecRuleMatch {
 }
 
 /// The authority to match on.
-public struct AppIngressSpecRuleStringMatchExact: Codable {
+public struct AppIngressSpecRuleStringMatchExact: Codable, Sendable {
     /// Exact string match. An empty string is a valid value and will be serialized explicitly rather than being
     /// omitted from the payload.
     /// - Example: "example.com"
@@ -239,11 +237,9 @@ extension AppIngressSpecRuleStringMatchExact {
     }
 }
 
-/// Typed representation of the `AppIngressSpecRule` API schema.
-public struct AppIngressSpecRule: Codable {
+public struct AppIngressSpecRule: Codable, Sendable {
     /// The match configuration for the rule.
     public var match: AppIngressSpecRuleMatch?
-    /// Optional object value serialized in the `cors` wire field.
     public var cors: AppsCorsPolicy?
     /// The component to route to. Only one of `component` or `redirect` may be set.
     public var component: AppIngressSpecRuleRoutingComponent?

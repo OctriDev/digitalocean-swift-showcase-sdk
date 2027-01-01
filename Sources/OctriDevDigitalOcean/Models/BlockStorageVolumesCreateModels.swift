@@ -3,12 +3,9 @@
 
 import Foundation
 
-// BlockStorage domain models
-
 public typealias VolumeWriteFileSystemLabel = String
 
-/// Typed representation of the `VolumeBase` API schema.
-public struct VolumeBase: Codable {
+public struct VolumeBase: Codable, Sendable {
     /// The unique identifier for the block storage volume.
     /// - Example: "506f78a4-e098-11e5-ad9f-000f53306ae1"
     public var id: String?
@@ -49,7 +46,7 @@ public struct VolumeBase: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case dropletIds = "droplet_ids"
         case tags
     }
@@ -102,8 +99,7 @@ extension VolumeBase {
     }
 }
 
-/// Typed representation of the `VolumeWriteFileSystemType` API schema.
-public struct VolumeWriteFileSystemType: Codable {
+public struct VolumeWriteFileSystemType: Codable, Sendable {
     /// The name of the filesystem type to be used on the volume. When provided, the volume will automatically be
     /// formatted to the specified filesystem type. Currently, the available options are `ext4` and `xfs`.
     /// Pre-formatted volumes are automatically mounted when attached to Ubuntu, Debian, Fedora, Fedora Atomic, and
@@ -128,8 +124,7 @@ extension VolumeWriteFileSystemType {
     }
 }
 
-/// Typed representation of the `VolumesXfs` API schema.
-public struct VolumesXfs: Codable {
+public struct VolumesXfs: Codable, Sendable {
     /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers,
     /// letters and "-", up to a limit of 64 characters. The name must begin with a letter.
     /// - Example: "example"
@@ -188,7 +183,7 @@ public struct VolumesXfs: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case dropletIds = "droplet_ids"
         case tags
     }
@@ -257,8 +252,7 @@ extension VolumesXfs {
     }
 }
 
-/// Typed representation of the `VolumesExt4Request` API schema.
-public struct VolumesExt4Request: Codable {
+public struct VolumesExt4Request: Codable, Sendable {
     /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers,
     /// letters and "-", up to a limit of 64 characters. The name must begin with a letter.
     /// - Example: "example"
@@ -303,7 +297,7 @@ public struct VolumesExt4Request: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -359,8 +353,7 @@ extension VolumesExt4Request {
     }
 }
 
-/// Typed representation of the `VolumeBaseRequest` API schema.
-public struct VolumeBaseRequest: Codable {
+public struct VolumeBaseRequest: Codable, Sendable {
     /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers,
     /// letters and "-", up to a limit of 64 characters. The name must begin with a letter.
     /// - Example: "example"
@@ -387,7 +380,7 @@ public struct VolumeBaseRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -427,8 +420,7 @@ extension VolumeBaseRequest {
     }
 }
 
-/// Typed representation of the `VolumeSnapshotId` API schema.
-public struct VolumeSnapshotId: Codable {
+public struct VolumeSnapshotId: Codable, Sendable {
     /// The unique identifier for the volume snapshot from which to create the volume.
     /// - Example: "b0798135-fb76-11eb-946a-0a58ac146f33"
     public var snapshotId: String?

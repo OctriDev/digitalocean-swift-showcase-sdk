@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiEvaluation domain models
-
-/// Typed representation of the `ApiEvaluationRun` API schema.
-public struct ApiEvaluationRun: Codable {
+public struct ApiEvaluationRun: Codable, Sendable {
     /// Whether agent is deleted
     /// - Example: true
     public var agentDeleted: Bool?
@@ -25,10 +22,8 @@ public struct ApiEvaluationRun: Codable {
     /// Agent workspace uuid
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var agentWorkspaceUuid: String?
-    /// Optional `string` value serialized in the `created_by_user_email` wire field.
     /// - Example: "example@example.com"
     public var createdByUserEmail: String?
-    /// Optional `uint64`-formatted value serialized in the `created_by_user_id` wire field.
     /// - Example: "12345"
     public var createdByUserId: String?
     /// The error description
@@ -49,12 +44,10 @@ public struct ApiEvaluationRun: Codable {
     /// Run queued time.
     /// - Example: "2023-01-01T00:00:00Z"
     public var queuedAt: Date?
-    /// Optional array value serialized in the `run_level_metric_results` wire field.
     public var runLevelMetricResults: [ApiEvaluationMetricResult]?
     /// Run name.
     /// - Example: "example name"
     public var runName: String?
-    /// Optional object value serialized in the `star_metric_result` wire field.
     public var starMetricResult: ApiEvaluationMetricResult?
     /// Run start time.
     /// - Example: "2023-01-01T00:00:00Z"
@@ -199,19 +192,16 @@ extension ApiEvaluationRun {
     }
 }
 
-/// Typed representation of the `ApiEvaluationMetric` API schema.
-public struct ApiEvaluationMetric: Codable {
+public struct ApiEvaluationMetric: Codable, Sendable {
     /// Saved model evaluation presets that reference this metric. Populated for custom metrics when listing metrics
     /// so the dashboard can warn that deleting the metric will also delete these presets. Empty for built-in
     /// metrics.
     public var associatedPresets: [ApiAssociatedModelEvaluationPreset]?
-    /// Optional enumerated value serialized in the `category` wire field.
     /// - Example: "METRIC_CATEGORY_UNSPECIFIED"
     public var category: ApiEvaluationMetricCategory?
     /// Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model response are
     /// always included in the judge context.
     public var customEvalConfig: ApiCustomEvaluationMetricConfig?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "example string"
     public var description: String?
     /// Scope that determines whether a metric belongs to agent evaluation or model evaluation. For backwards
@@ -221,22 +211,16 @@ public struct ApiEvaluationMetric: Codable {
     /// If true, the metric is inverted, meaning that a lower value is better.
     /// - Example: true
     public var inverted: Bool?
-    /// Optional `boolean` value serialized in the `is_metric_goal` wire field.
     /// - Example: true
     public var isMetricGoal: Bool?
-    /// Optional `string` value serialized in the `metric_name` wire field.
     /// - Example: "example name"
     public var metricName: String?
-    /// Optional `int64`-formatted value serialized in the `metric_rank` wire field.
     /// - Example: 123
     public var metricRank: Int?
-    /// Optional enumerated value serialized in the `metric_type` wire field.
     /// - Example: "METRIC_TYPE_UNSPECIFIED"
     public var metricType: ApiEvaluationMetricType?
-    /// Optional `string` value serialized in the `metric_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var metricUuid: String?
-    /// Optional enumerated value serialized in the `metric_value_type` wire field.
     /// - Example: "METRIC_VALUE_TYPE_UNSPECIFIED"
     public var metricValueType: ApiEvaluationMetricValueType?
     /// The maximum value for the metric.
@@ -324,7 +308,7 @@ extension ApiEvaluationMetric {
 }
 
 /// Represents a span within an evaluatioin trace (e.g., LLM call, tool call, etc.)
-public struct ApiEvaluationTraceSpan: Codable {
+public struct ApiEvaluationTraceSpan: Codable, Sendable {
     /// When the span was created
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -397,57 +381,38 @@ extension ApiEvaluationTraceSpan {
     }
 }
 
-/// Typed representation of the `ApiEvaluationTestCase` API schema.
-public struct ApiEvaluationTestCase: Codable {
-    /// Optional `date-time`-formatted value serialized in the `archived_at` wire field.
+public struct ApiEvaluationTestCase: Codable, Sendable {
     /// - Example: "2023-01-01T00:00:00Z"
     public var archivedAt: Date?
-    /// Optional `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `created_by_user_email` wire field.
     /// - Example: "example@example.com"
     public var createdByUserEmail: String?
-    /// Optional `uint64`-formatted value serialized in the `created_by_user_id` wire field.
     /// - Example: "12345"
     public var createdByUserId: String?
-    /// Optional object value serialized in the `dataset` wire field.
     public var dataset: ApiEvaluationDataset?
-    /// Optional `string` value serialized in the `dataset_name` wire field.
     /// - Example: "example name"
     public var datasetName: String?
-    /// Optional `string` value serialized in the `dataset_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var datasetUuid: String?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "example string"
     public var description: String?
-    /// Optional `int32`-formatted value serialized in the `latest_version_number_of_runs` wire field.
     /// - Example: 123
     public var latestVersionNumberOfRuns: Int?
-    /// Optional array value serialized in the `metrics` wire field.
     public var metrics: [ApiEvaluationMetric]?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
-    /// Optional object value serialized in the `star_metric` wire field.
     public var starMetric: ApiStarMetric?
-    /// Optional `string` value serialized in the `test_case_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var testCaseUuid: String?
-    /// Optional `int32`-formatted value serialized in the `total_runs` wire field.
     /// - Example: 123
     public var totalRuns: Int?
-    /// Optional `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var updatedAt: Date?
-    /// Optional `string` value serialized in the `updated_by_user_email` wire field.
     /// - Example: "example@example.com"
     public var updatedByUserEmail: String?
-    /// Optional `uint64`-formatted value serialized in the `updated_by_user_id` wire field.
     /// - Example: "12345"
     public var updatedByUserId: String?
-    /// Optional `int64`-formatted value serialized in the `version` wire field.
     /// - Example: 123
     public var version: Int?
 
@@ -552,5 +517,76 @@ extension ApiEvaluationTestCase {
         if let value = self.updatedAt {
             try sdkValidateDateTime("updated_at", sdkWireString(value))
         }
+    }
+}
+
+public struct ApiEvaluationMetricResult: Codable, Sendable {
+    /// Error description if the metric could not be calculated.
+    /// - Example: "example string"
+    public var errorDescription: String?
+    /// Metric name
+    /// - Example: "example name"
+    public var metricName: String?
+    /// Metric UUID (built-in or custom); stable key for results UI and aggregation.
+    /// - Example: "123e4567-e89b-12d3-a456-426614174000"
+    public var metricUuid: String?
+    /// - Example: "METRIC_VALUE_TYPE_UNSPECIFIED"
+    public var metricValueType: ApiEvaluationMetricValueType?
+    /// The value of the metric as a number.
+    /// - Example: 123
+    public var numberValue: Double?
+    /// Reasoning of the metric result.
+    /// - Example: "example string"
+    public var reasoning: String?
+    /// Outcome of scoring a single metric for one prompt or span.
+    /// - Example: "EVALUATION_METRIC_RESULT_STATUS_UNSPECIFIED"
+    public var status: ApiEvaluationMetricResultStatus?
+    /// The value of the metric as a string.
+    /// - Example: "example string"
+    public var stringValue: String?
+
+    enum CodingKeys: String, CodingKey {
+        case errorDescription = "error_description"
+        case metricName = "metric_name"
+        case metricUuid = "metric_uuid"
+        case metricValueType = "metric_value_type"
+        case numberValue = "number_value"
+        case reasoning
+        case status
+        case stringValue = "string_value"
+    }
+
+    public init(
+        errorDescription: String? = nil,
+        metricName: String? = nil,
+        metricUuid: String? = nil,
+        metricValueType: ApiEvaluationMetricValueType? = nil,
+        numberValue: Double? = nil,
+        reasoning: String? = nil,
+        status: ApiEvaluationMetricResultStatus? = nil,
+        stringValue: String? = nil
+    ) {
+        self.errorDescription = errorDescription
+        self.metricName = metricName
+        self.metricUuid = metricUuid
+        self.metricValueType = metricValueType
+        self.numberValue = numberValue
+        self.reasoning = reasoning
+        self.status = status
+        self.stringValue = stringValue
+    }
+}
+
+extension ApiEvaluationMetricResult {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.errorDescription = try container.sdkDecodeIfPresent(.errorDescription)
+        self.metricName = try container.sdkDecodeIfPresent(.metricName)
+        self.metricUuid = try container.sdkDecodeIfPresent(.metricUuid)
+        self.metricValueType = try container.sdkDecodeIfPresent(.metricValueType)
+        self.numberValue = try container.sdkDecodeIfPresent(.numberValue)
+        self.reasoning = try container.sdkDecodeIfPresent(.reasoning)
+        self.status = try container.sdkDecodeIfPresent(.status)
+        self.stringValue = try container.sdkDecodeIfPresent(.stringValue)
     }
 }

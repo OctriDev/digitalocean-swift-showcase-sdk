@@ -3,11 +3,7 @@
 
 import Foundation
 
-// DatabasesEvents domain models
-
-/// Typed representation of the `EventsLogsResponse` API schema.
-public struct EventsLogsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `events` wire field.
+public struct EventsLogsResponse: Codable, Sendable, SdkResource {
     public var events: [EventsLogs]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,8 +23,7 @@ extension EventsLogsResponse {
     }
 }
 
-/// Typed representation of the `EventsLogs` API schema.
-public struct EventsLogs: Codable {
+public struct EventsLogs: Codable, Sendable {
     /// ID of the particular event.
     /// - Example: "pe8u2huh"
     public var id: String?

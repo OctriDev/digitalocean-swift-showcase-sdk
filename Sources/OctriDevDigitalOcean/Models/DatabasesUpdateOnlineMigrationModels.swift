@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Typed representation of the `SourceDatabase` API schema.
-public struct SourceDatabase: Codable {
-    /// Required object value serialized in the `source` wire field.
+public struct SourceDatabase: Codable, Sendable {
     public var source: SourceDatabaseSource
     /// Enables SSL encryption when connecting to the source database.
     public var disableSsl: Bool?
@@ -37,8 +33,7 @@ extension SourceDatabase {
     }
 }
 
-/// Required object value serialized in the `source` wire field.
-public struct SourceDatabaseSource: Codable {
+public struct SourceDatabaseSource: Codable, Sendable {
     /// The FQDN pointing to the database cluster's current primary node.
     /// - Example: "db.example.com"
     public var host: String?

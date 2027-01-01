@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetModelCatalogCardOutput` API schema.
-public struct ApiGetModelCatalogCardOutput: Codable, SdkResource {
+public struct ApiGetModelCatalogCardOutput: Codable, Sendable, SdkResource {
     /// Detail view for GetModelCatalogCard
     public var data: ApiModelCatalogCard?
     public var sdkResource = SdkResourceContext()

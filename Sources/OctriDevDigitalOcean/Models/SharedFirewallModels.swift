@@ -3,10 +3,7 @@
 
 import Foundation
 
-// SharedFirewall domain models
-
-/// Required object value serialized in the `inbound_rules[]` wire field.
-public struct FirewallRulesInboundRulesItem: Codable {
+public struct FirewallRulesInboundRulesItem: Codable, Sendable {
     /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
     /// - Example: "tcp"
     public var `protocol`: FirewallRulesInboundRulesItemProtocol
@@ -52,8 +49,7 @@ extension FirewallRulesInboundRulesItem {
     }
 }
 
-/// Typed representation of the `FirewallRuleTarget` API schema.
-public struct FirewallRuleTarget: Codable {
+public struct FirewallRuleTarget: Codable, Sendable {
     /// An array of strings containing the IPv4 addresses, IPv6 addresses, IPv4 CIDRs, and/or IPv6 CIDRs to which
     /// the firewall will allow traffic.
     /// - Example: ["1.2.3.4","18.0.0.0/8"]
@@ -67,7 +63,6 @@ public struct FirewallRuleTarget: Codable {
     /// An array containing the IDs of the Kubernetes clusters to which the firewall will allow traffic.
     /// - Example: ["41b74c5d-9bd0-5555-5555-a57c495b81a3"]
     public var kubernetesIds: [String]?
-    /// Optional API value serialized in the `tags` wire field.
     public var tags: ExistingTagsArray?
 
     enum CodingKeys: String, CodingKey {
@@ -104,8 +99,7 @@ extension FirewallRuleTarget {
     }
 }
 
-/// Required object value serialized in the `outbound_rules[]` wire field.
-public struct FirewallRulesOutboundRulesItem: Codable {
+public struct FirewallRulesOutboundRulesItem: Codable, Sendable {
     /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
     /// - Example: "tcp"
     public var `protocol`: FirewallRulesOutboundRulesItemProtocol
@@ -151,14 +145,10 @@ extension FirewallRulesOutboundRulesItem {
     }
 }
 
-/// Required object value serialized in the `pending_changes[]` wire field.
-public struct FirewallPendingChangesItem: Codable {
-    /// Optional `integer` value serialized in the `droplet_id` wire field.
+public struct FirewallPendingChangesItem: Codable, Sendable {
     /// - Example: 8043964
     public var dropletId: Int?
-    /// Optional `boolean` value serialized in the `removing` wire field.
     public var removing: Bool?
-    /// Optional `string` value serialized in the `status` wire field.
     /// - Example: "waiting"
     public var status: String?
 
@@ -184,8 +174,7 @@ extension FirewallPendingChangesItem {
     }
 }
 
-/// Typed representation of the `Firewall` API schema.
-public struct Firewall: Codable {
+public struct Firewall: Codable, Sendable {
     /// A unique ID that can be used to identify and reference a firewall.
     /// - Example: "bb4b2611-3d72-467b-8602-280330ecd65c"
     public var id: String?
@@ -208,11 +197,8 @@ public struct Firewall: Codable {
     /// An array containing the IDs of the Droplets assigned to the firewall. Requires `droplet:read` scope.
     /// - Example: [8043964]
     public var dropletIds: [Int]?
-    /// Optional API value serialized in the `tags` wire field.
     public var tags: ExistingTagsArray?
-    /// Optional array value serialized in the `inbound_rules` wire field.
     public var inboundRules: [FirewallRulesInboundRulesItem]?
-    /// Optional array value serialized in the `outbound_rules` wire field.
     public var outboundRules: [FirewallRulesOutboundRulesItem]?
 
     enum CodingKeys: String, CodingKey {
@@ -277,11 +263,8 @@ extension Firewall {
     }
 }
 
-/// Typed representation of the `FirewallRules` API schema.
-public struct FirewallRules: Codable {
-    /// Optional array value serialized in the `inbound_rules` wire field.
+public struct FirewallRules: Codable, Sendable {
     public var inboundRules: [FirewallRulesInboundRulesItem]?
-    /// Optional array value serialized in the `outbound_rules` wire field.
     public var outboundRules: [FirewallRulesOutboundRulesItem]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -292,7 +275,7 @@ public struct FirewallRules: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case inboundRules = "inbound_rules"
         case outboundRules = "outbound_rules"
     }

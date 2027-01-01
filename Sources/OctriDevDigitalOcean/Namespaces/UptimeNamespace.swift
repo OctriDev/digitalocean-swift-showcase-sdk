@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class UptimeNamespace {
+public final class UptimeNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
+    /// To list all of the Uptime checks on your account, send a GET request to `/v2/uptime/checks`.
     public func listChecks(
         perPage: Int? = nil,
         page: Int? = nil,
@@ -27,8 +27,8 @@ public class UptimeNamespace {
         )
     }
 
-/// To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes in the table below
-/// in the JSON body.
+    /// To create an Uptime check, send a POST request to `/v2/uptime/checks` specifying the attributes in the table
+    /// below in the JSON body.
     public func createCheck(
         name: String,
         type: UptimeCreateCheckRequestBodyType,
@@ -48,12 +48,12 @@ public class UptimeNamespace {
         )
     }
 
-/// To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
+    /// To show information about an existing check, send a GET request to `/v2/uptime/checks/$CHECK_ID`.
     public func getCheck(checkId: String, requestOptions: RequestOptions? = nil) async throws -> ExistingCheck {
         return try await UptimeMethods.uptimeGetCheck(config: config, checkId: checkId, requestOptions: requestOptions)
     }
 
-/// To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
+    /// To update the settings of an Uptime check, send a PUT request to `/v2/uptime/checks/$CHECK_ID`.
     public func updateCheck(
         checkId: String,
         name: String? = nil,
@@ -75,9 +75,9 @@ public class UptimeNamespace {
         )
     }
 
-/// To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status code with no body
-/// will be returned in response to a successful request. Deleting a check will also delete alerts associated with the
-/// check.
+    /// To delete an Uptime check, send a DELETE request to `/v2/uptime/checks/$CHECK_ID`. A 204 status code with no
+    /// body will be returned in response to a successful request. Deleting a check will also delete alerts associated
+    /// with the check.
     @discardableResult
     public func deleteCheck(checkId: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await UptimeMethods.uptimeDeleteCheck(
@@ -87,7 +87,7 @@ public class UptimeNamespace {
         )
     }
 
-/// To show information about an existing check's state, send a GET request to `/v2/uptime/checks/$CHECK_ID/state`.
+    /// To show information about an existing check's state, send a GET request to `/v2/uptime/checks/$CHECK_ID/state`.
     public func getCheckState(
         checkId: String,
         requestOptions: RequestOptions? = nil
@@ -99,7 +99,7 @@ public class UptimeNamespace {
         )
     }
 
-/// To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
+    /// To list all of the alerts for an Uptime check, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts`.
     public func listAlerts(
         checkId: String,
         perPage: Int? = nil,
@@ -115,8 +115,8 @@ public class UptimeNamespace {
         )
     }
 
-/// To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts` specifying the attributes in
-/// the table below in the JSON body.
+    /// To create an Uptime alert, send a POST request to `/v2/uptime/checks/$CHECK_ID/alerts` specifying the attributes
+    /// in the table below in the JSON body.
     public func createAlert(
         checkId: String,
         name: String,
@@ -142,7 +142,8 @@ public class UptimeNamespace {
 }
 
 extension UptimeNamespace {
-/// To show information about an existing alert, send a GET request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
+    /// To show information about an existing alert, send a GET request to
+    /// `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
     public func getAlert(
         checkId: String,
         alertId: String,
@@ -156,7 +157,7 @@ extension UptimeNamespace {
         )
     }
 
-/// To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
+    /// To update the settings of an Uptime alert, send a PUT request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`.
     public func updateAlert(
         options: UptimeMethods.UptimeUpdateAlertOptions,
         requestOptions: RequestOptions? = nil
@@ -168,8 +169,8 @@ extension UptimeNamespace {
         )
     }
 
-/// To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status
-/// code with no body will be returned in response to a successful request.
+    /// To delete an Uptime alert, send a DELETE request to `/v2/uptime/checks/$CHECK_ID/alerts/$ALERT_ID`. A 204 status
+    /// code with no body will be returned in response to a successful request.
     @discardableResult
     public func deleteAlert(
         checkId: String,

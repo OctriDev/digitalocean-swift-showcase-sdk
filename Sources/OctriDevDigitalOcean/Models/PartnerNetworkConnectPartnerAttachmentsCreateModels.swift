@@ -3,10 +3,7 @@
 
 import Foundation
 
-// PartnerNetworkConnect domain models
-
-/// Typed representation of the `PartnerAttachmentWritable` API schema.
-public struct PartnerAttachmentWritable: Codable {
+public struct PartnerAttachmentWritable: Codable, Sendable {
     /// The name of the partner attachment. Must be unique and may only contain alphanumeric characters, dashes, and
     /// periods.
     /// - Example: "env.prod-partner-network-connect"
@@ -17,7 +14,6 @@ public struct PartnerAttachmentWritable: Codable {
     /// The region to create the partner attachment.
     /// - Example: "nyc"
     public var region: PartnerAttachmentWritableRegion
-    /// Required `string` value serialized in the `naas_provider` wire field.
     /// - Example: "megaport"
     public var naasProvider: String
     /// An array of VPCs IDs.
@@ -83,7 +79,7 @@ extension PartnerAttachmentWritable {
 }
 
 /// Optional BGP configurations
-public struct PartnerAttachmentWritableBgp: Codable {
+public struct PartnerAttachmentWritableBgp: Codable, Sendable {
     /// IP of the DO router
     /// - Example: "169.254.0.1/29"
     public var localRouterIp: String

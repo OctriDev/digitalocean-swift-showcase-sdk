@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
-
 /// A configurable setting for a model in the playground
-public struct ApiModelSetting: Codable {
+public struct ApiModelSetting: Codable, Sendable {
     /// String default value (for type="dropdown", e.g. "medium")
     /// - Example: "example string"
     public var defaultString: String?
@@ -78,7 +76,7 @@ extension ApiModelSetting {
 }
 
 /// Task definition embedded in a model router config.
-public struct ApiModelRouterTaskDetails: Codable {
+public struct ApiModelRouterTaskDetails: Codable, Sendable {
     /// Short task description
     /// - Example: "\"Summarize long-form text\""
     public var description: String?
@@ -106,7 +104,7 @@ extension ApiModelRouterTaskDetails {
 }
 
 /// An available endpoint for a model and its capabilities
-public struct ApiModelEndpoint: Codable {
+public struct ApiModelEndpoint: Codable, Sendable {
     /// Capabilities supported by this endpoint (e.g. input_text, output_text, input_image)
     /// - Example: ["example string"]
     public var capabilities: [String]?
@@ -134,11 +132,9 @@ extension ApiModelEndpoint {
 }
 
 /// Input/output modalities
-public struct ApiModelModalities: Codable {
-    /// Optional array value serialized in the `input` wire field.
+public struct ApiModelModalities: Codable, Sendable {
     /// - Example: ["example string"]
     public var input: [String]?
-    /// Optional array value serialized in the `output` wire field.
     /// - Example: ["example string"]
     public var output: [String]?
 
@@ -162,7 +158,7 @@ extension ApiModelModalities {
 }
 
 /// Model API Key Info
-public struct ApiModelAPIKeyInfo: Codable {
+public struct ApiModelAPIKeyInfo: Codable, Sendable {
     /// Creation date
     /// - Example: "2023-01-01T00:00:00Z"
     public var createdAt: Date?
@@ -175,7 +171,6 @@ public struct ApiModelAPIKeyInfo: Codable {
     /// Name
     /// - Example: "example name"
     public var name: String?
-    /// Optional `string` value serialized in the `secret_key` wire field.
     /// - Example: "example string"
     public var secretKey: String?
     /// Uuid
@@ -237,7 +232,7 @@ extension ApiModelAPIKeyInfo {
 /// supplied inline on the run that references it. Use `saved_sections` to tell "section saved with empty value"
 /// apart from "section not saved at all" — each section's scalar fields are left empty when the section was not
 /// saved.
-public struct ApiModelEvaluationPreset: Codable {
+public struct ApiModelEvaluationPreset: Codable, Sendable {
     /// Inference configuration for the candidate model during evaluation.
     public var candidateInferenceConfig: ApiCandidateInferenceConfig?
     /// Model slug used to call the candidate model API. Empty when the CANDIDATE section was not saved.
@@ -288,7 +283,6 @@ public struct ApiModelEvaluationPreset: Codable {
     /// saved.
     /// - Example: ["PRESET_SAVE_SECTION_CANDIDATE","PRESET_SAVE_SECTION_METRICS"]
     public var savedSections: [ApiPresetSaveSection]?
-    /// Optional object value serialized in the `star_metric` wire field.
     public var starMetric: ApiStarMetric?
 
     enum CodingKeys: String, CodingKey {
@@ -372,7 +366,7 @@ extension ApiModelEvaluationPreset {
 }
 
 /// Version Information about a Model
-public struct ApiModelVersion: Codable {
+public struct ApiModelVersion: Codable, Sendable {
     /// Major version number
     /// - Example: 123
     public var major: Int?
@@ -406,7 +400,7 @@ extension ApiModelVersion {
 }
 
 /// Model router policy
-public struct ApiModelRouterTaskPolicy: Codable {
+public struct ApiModelRouterTaskPolicy: Codable, Sendable {
     /// Task definition embedded in a model router config.
     public var customTask: ApiModelRouterTaskDetails?
     /// Models assigned to the task
@@ -451,7 +445,7 @@ extension ApiModelRouterTaskPolicy {
 /// Per-phase progress for a model evaluation run. The candidate phase invokes the candidate model once per dataset
 /// row; the judge phase scores each candidate-success row with the configured metrics. Counts grow as the run
 /// advances; compare against total_rows to render a progress bar.
-public struct ApiModelEvaluationRunProgress: Codable {
+public struct ApiModelEvaluationRunProgress: Codable, Sendable {
     /// Dataset rows whose candidate model call has completed (success or failure).
     /// - Example: 100
     public var candidateRowsEvaluated: Int?
@@ -482,5 +476,147 @@ extension ApiModelEvaluationRunProgress {
         self.candidateRowsEvaluated = try container.sdkDecodeIfPresent(.candidateRowsEvaluated)
         self.judgeRowsEvaluated = try container.sdkDecodeIfPresent(.judgeRowsEvaluated)
         self.totalRows = try container.sdkDecodeIfPresent(.totalRows)
+    }
+}
+
+/// Pricing per million tokens (aligns with existing ModelPrice pattern)
+public struct ApiModelPricing: Codable, Sendable {
+    /// Per-million cache read rate for standard chat models (token_type "cache read input"). Multimodal models use
+    /// text_cache_read_input_price_per_million / image_cache_read_input_price_per_million instead.
+    /// - Example: 0.15
+    public var cacheReadInputPricePerMillion: Double?
+    /// Price per million tokens written to the prompt cache with a 1-hour lifetime.
+    /// - Example: 10
+    public var cacheWrite1hInputPricePerMillion: Double?
+    /// Price per million tokens written to the prompt cache with a 5-minute lifetime.
+    /// - Example: 6.25
+    public var cacheWrite5mInputPricePerMillion: Double?
+    /// - Example: 0.08
+    public var imageCacheReadInputPricePerMillion: Double?
+    /// - Example: 0.3
+    public var imageInputPricePerMillion: Double?
+    /// - Example: 0.4
+    public var imageOutputPricePerMillion: Double?
+    /// Cache read input price per single token. Equivalent to cache_read_input_price_per_million.
+    /// - Example: 0.15
+    public var inputCacheRead: Double?
+    /// - Example: 0.6
+    public var inputPricePerMillion: Double?
+    /// - Example: 0.9
+    public var outputPricePerMillion: Double?
+    /// - Example: 0.002
+    public var pricePerAudio: Double?
+    /// Unit-based pricing for non-token models (e.g., Fal AI image/video/audio generation, speech models). At most
+    /// one of these is typically populated per model. Token-based models (chat, embeddings) leave all of these at 0
+    /// and populate input_price_per_million / output_price_per_million instead.
+    /// - Example: 0.003
+    public var pricePerImage: Double?
+    /// - Example: 0.00003
+    public var pricePerMegapixel: Double?
+    /// - Example: 0.0001
+    public var pricePerSecond: Double?
+    /// - Example: 0.015
+    public var pricePerThousandCharacters: Double?
+    /// - Example: 0.05
+    public var pricePerVideo: Double?
+    /// Price per million reasoning tokens. 0 if the model does not charge separately for reasoning tokens.
+    public var reasoningPricePerMillion: Double?
+    /// - Example: 0.05
+    public var textCacheReadInputPricePerMillion: Double?
+    /// Per-million token rates for models that bill text vs image tokens separately (e.g. OpenAI gpt-image-2).
+    /// Standard chat models leave these at 0 and use input_price_per_million / output_price_per_million instead.
+    /// Values align with usage token_type / internal/usage.Type string values for each meter.
+    /// - Example: 0.1
+    public var textInputPricePerMillion: Double?
+    /// - Example: 0.2
+    public var textOutputPricePerMillion: Double?
+
+    enum CodingKeys: String, CodingKey {
+        case cacheReadInputPricePerMillion = "cache_read_input_price_per_million"
+        case cacheWrite1hInputPricePerMillion = "cache_write_1h_input_price_per_million"
+        case cacheWrite5mInputPricePerMillion = "cache_write_5m_input_price_per_million"
+        case imageCacheReadInputPricePerMillion = "image_cache_read_input_price_per_million"
+        case imageInputPricePerMillion = "image_input_price_per_million"
+        case imageOutputPricePerMillion = "image_output_price_per_million"
+        case inputCacheRead = "input_cache_read"
+        case inputPricePerMillion = "input_price_per_million"
+        case outputPricePerMillion = "output_price_per_million"
+        case pricePerAudio = "price_per_audio"
+        case pricePerImage = "price_per_image"
+        case pricePerMegapixel = "price_per_megapixel"
+        case pricePerSecond = "price_per_second"
+        case pricePerThousandCharacters = "price_per_thousand_characters"
+        case pricePerVideo = "price_per_video"
+        case reasoningPricePerMillion = "reasoning_price_per_million"
+        case textCacheReadInputPricePerMillion = "text_cache_read_input_price_per_million"
+        case textInputPricePerMillion = "text_input_price_per_million"
+        case textOutputPricePerMillion = "text_output_price_per_million"
+    }
+
+    public init(
+        cacheReadInputPricePerMillion: Double? = nil,
+        cacheWrite1hInputPricePerMillion: Double? = nil,
+        cacheWrite5mInputPricePerMillion: Double? = nil,
+        imageCacheReadInputPricePerMillion: Double? = nil,
+        imageInputPricePerMillion: Double? = nil,
+        imageOutputPricePerMillion: Double? = nil,
+        inputCacheRead: Double? = nil,
+        inputPricePerMillion: Double? = nil,
+        outputPricePerMillion: Double? = nil,
+        pricePerAudio: Double? = nil,
+        pricePerImage: Double? = nil,
+        pricePerMegapixel: Double? = nil,
+        pricePerSecond: Double? = nil,
+        pricePerThousandCharacters: Double? = nil,
+        pricePerVideo: Double? = nil,
+        reasoningPricePerMillion: Double? = nil,
+        textCacheReadInputPricePerMillion: Double? = nil,
+        textInputPricePerMillion: Double? = nil,
+        textOutputPricePerMillion: Double? = nil
+    ) {
+        self.cacheReadInputPricePerMillion = cacheReadInputPricePerMillion
+        self.cacheWrite1hInputPricePerMillion = cacheWrite1hInputPricePerMillion
+        self.cacheWrite5mInputPricePerMillion = cacheWrite5mInputPricePerMillion
+        self.imageCacheReadInputPricePerMillion = imageCacheReadInputPricePerMillion
+        self.imageInputPricePerMillion = imageInputPricePerMillion
+        self.imageOutputPricePerMillion = imageOutputPricePerMillion
+        self.inputCacheRead = inputCacheRead
+        self.inputPricePerMillion = inputPricePerMillion
+        self.outputPricePerMillion = outputPricePerMillion
+        self.pricePerAudio = pricePerAudio
+        self.pricePerImage = pricePerImage
+        self.pricePerMegapixel = pricePerMegapixel
+        self.pricePerSecond = pricePerSecond
+        self.pricePerThousandCharacters = pricePerThousandCharacters
+        self.pricePerVideo = pricePerVideo
+        self.reasoningPricePerMillion = reasoningPricePerMillion
+        self.textCacheReadInputPricePerMillion = textCacheReadInputPricePerMillion
+        self.textInputPricePerMillion = textInputPricePerMillion
+        self.textOutputPricePerMillion = textOutputPricePerMillion
+    }
+}
+
+extension ApiModelPricing {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.cacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheReadInputPricePerMillion)
+        self.cacheWrite1hInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheWrite1hInputPricePerMillion)
+        self.cacheWrite5mInputPricePerMillion = try container.sdkDecodeIfPresent(.cacheWrite5mInputPricePerMillion)
+        self.imageCacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.imageCacheReadInputPricePerMillion)
+        self.imageInputPricePerMillion = try container.sdkDecodeIfPresent(.imageInputPricePerMillion)
+        self.imageOutputPricePerMillion = try container.sdkDecodeIfPresent(.imageOutputPricePerMillion)
+        self.inputCacheRead = try container.sdkDecodeIfPresent(.inputCacheRead)
+        self.inputPricePerMillion = try container.sdkDecodeIfPresent(.inputPricePerMillion)
+        self.outputPricePerMillion = try container.sdkDecodeIfPresent(.outputPricePerMillion)
+        self.pricePerAudio = try container.sdkDecodeIfPresent(.pricePerAudio)
+        self.pricePerImage = try container.sdkDecodeIfPresent(.pricePerImage)
+        self.pricePerMegapixel = try container.sdkDecodeIfPresent(.pricePerMegapixel)
+        self.pricePerSecond = try container.sdkDecodeIfPresent(.pricePerSecond)
+        self.pricePerThousandCharacters = try container.sdkDecodeIfPresent(.pricePerThousandCharacters)
+        self.pricePerVideo = try container.sdkDecodeIfPresent(.pricePerVideo)
+        self.reasoningPricePerMillion = try container.sdkDecodeIfPresent(.reasoningPricePerMillion)
+        self.textCacheReadInputPricePerMillion = try container.sdkDecodeIfPresent(.textCacheReadInputPricePerMillion)
+        self.textInputPricePerMillion = try container.sdkDecodeIfPresent(.textInputPricePerMillion)
+        self.textOutputPricePerMillion = try container.sdkDecodeIfPresent(.textOutputPricePerMillion)
     }
 }

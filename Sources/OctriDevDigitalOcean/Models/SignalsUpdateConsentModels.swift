@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Signals domain models
-
-/// Typed representation of the `UpdateConsentResponse` API schema.
-public struct UpdateConsentResponse: Codable, SdkResource {
+public struct UpdateConsentResponse: Codable, Sendable, SdkResource {
     /// A consent record indicating whether signals collection is enabled for a source. Records with `source: agent`
     /// apply to one environment; the record with `source: inference` applies to the whole team.
     public var consent: ConsentRecord

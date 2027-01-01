@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension MonitoringNamespace {
-/// Creates a logging destination for sending logs to a managed or externally managed OpenSearch cluster. Supply `type`
-/// and `config`, including the cluster `endpoint`; include credentials unless you provide a managed cluster's
-/// `cluster_uuid`. A 200 response returns the created destination.
+    /// Creates a logging destination for sending logs to a managed or externally managed OpenSearch cluster. Supply
+    /// `type` and `config`, including the cluster `endpoint`; include credentials unless you provide a managed
+    /// cluster's `cluster_uuid`. A 200 response returns the created destination.
     ///
     /// To create a new destination, send a POST request to `/v2/monitoring/sinks/destinations`.
     public func createDestination(
@@ -28,12 +28,13 @@ extension MonitoringNamespace {
         )
     }
 
-/// To list all logging destinations, send a GET request to `/v2/monitoring/sinks/destinations`.
+    /// To list all logging destinations, send a GET request to `/v2/monitoring/sinks/destinations`.
     public func listDestinations(requestOptions: RequestOptions? = nil) async throws -> MonitoringListDestinations {
         return try await MonitoringMethods.monitoringListDestinations(config: config, requestOptions: requestOptions)
     }
 
-/// To get the details of a destination, send a GET request to `/v2/monitoring/sinks/destinations/${destination_uuid}`.
+    /// To get the details of a destination, send a GET request to
+    /// `/v2/monitoring/sinks/destinations/${destination_uuid}`.
     public func getDestination(
         destinationUuid: String,
         requestOptions: RequestOptions? = nil
@@ -45,9 +46,9 @@ extension MonitoringNamespace {
         )
     }
 
-/// Updates the configuration of an existing logging destination. Identify it with `destination_uuid` and supply the
-/// required `type` and `config` fields, including the cluster `endpoint`; credentials are optional if you provide a
-/// managed cluster's `cluster_uuid`. A 204 response confirms the update and has no response body.
+    /// Updates the configuration of an existing logging destination. Identify it with `destination_uuid` and supply the
+    /// required `type` and `config` fields, including the cluster `endpoint`; credentials are optional if you provide a
+    /// managed cluster's `cluster_uuid`. A 204 response confirms the update and has no response body.
     ///
     /// To update the details of a destination, send a PATCH request to
     /// `/v2/monitoring/sinks/destinations/${destination_uuid}`.
@@ -69,8 +70,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To delete a destination and all associated sinks, send a DELETE request to
-/// `/v2/monitoring/sinks/destinations/${destination_uuid}`.
+    /// To delete a destination and all associated sinks, send a DELETE request to
+    /// `/v2/monitoring/sinks/destinations/${destination_uuid}`.
     @discardableResult
     public func deleteDestination(
         destinationUuid: String,
@@ -83,8 +84,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the resources identified in
-/// `resources` to the specified pre-existing destination.
+    /// To create a new sink, send a POST request to `/v2/monitoring/sinks`. Forwards logs from the resources identified
+    /// in `resources` to the specified pre-existing destination.
     @discardableResult
     public func createSink(
         destinationUuid: String? = nil,
@@ -99,7 +100,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// To list all sinks, send a GET request to `/v2/monitoring/sinks`.
+    /// To list all sinks, send a GET request to `/v2/monitoring/sinks`.
     public func listSinks(resourceId: Urn? = nil, requestOptions: RequestOptions? = nil) async throws -> ListSinks {
         return try await MonitoringMethods.monitoringListSinks(
             config: config,
@@ -108,7 +109,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To get the details of a sink (resources and destination), send a GET request to `/v2/monitoring/sinks/${sink_uuid}`.
+    /// To get the details of a sink (resources and destination), send a GET request to
+    /// `/v2/monitoring/sinks/${sink_uuid}`.
     public func getSink(sinkUuid: String, requestOptions: RequestOptions? = nil) async throws -> Sinks {
         return try await MonitoringMethods.monitoringGetSink(
             config: config,
@@ -119,7 +121,7 @@ extension MonitoringNamespace {
 }
 
 extension MonitoringNamespace {
-/// To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
+    /// To delete a sink, send a DELETE request to `/v2/monitoring/sinks/${sink_uuid}`.
     @discardableResult
     public func deleteSink(sinkUuid: String, requestOptions: RequestOptions? = nil) async throws -> SdkEmptyResponse {
         return try await MonitoringMethods.monitoringDeleteSink(

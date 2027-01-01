@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AppsAppsGet domain models
-
-/// Typed representation of the `AppsGetLogsResponse` API schema.
-public struct AppsGetLogsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `historic_urls` wire field.
+public struct AppsGetLogsResponse: Codable, Sendable, SdkResource {
+    /// A list of URLs to archived log files
     public var historicUrls: [String]?
     /// A URL of the real-time live logs. This URL may use either the `` or `wss://` protocols and will keep pushing
     /// live logs as they become available.
@@ -34,8 +31,7 @@ extension AppsGetLogsResponse {
     }
 }
 
-/// Typed representation of the `AppsGetExecResponse` API schema.
-public struct AppsGetExecResponse: Codable, SdkResource {
+public struct AppsGetExecResponse: Codable, Sendable, SdkResource {
     /// A websocket URL that allows sending/receiving console input and receiving console output.
     /// - Example: "wss://exec/?token=xxx"
     public var url: String?
@@ -57,9 +53,7 @@ extension AppsGetExecResponse {
     }
 }
 
-/// Typed representation of the `AppsGetInstanceSizeResponse` API schema.
-public struct AppsGetInstanceSizeResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `instance_size` wire field.
+public struct AppsGetInstanceSizeResponse: Codable, Sendable, SdkResource {
     public var instanceSize: AppsInstanceSize?
     public var sdkResource = SdkResourceContext()
 

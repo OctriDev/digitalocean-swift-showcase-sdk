@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetModelEvaluationPresetOutput` API schema.
-public struct ApiGetModelEvaluationPresetOutput: Codable, SdkResource {
+public struct ApiGetModelEvaluationPresetOutput: Codable, Sendable, SdkResource {
     /// Model Evaluation Preset - a saved, reusable configuration for model evaluation runs. Each section (dataset,
     /// judge, metrics, candidate, system prompt) is independent and may be empty; sections the preset omits must be
     /// supplied inline on the run that references it. Use `saved_sections` to tell "section saved with empty value"

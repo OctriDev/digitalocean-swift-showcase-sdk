@@ -3,36 +3,27 @@
 
 import Foundation
 
-// HarnessRuntime domain models
-
 /// The JSON payload carried in each SSE event's `data:` field (canonical SPI event envelope). The SSE `event:`
 /// field repeats `type`, and the `id:` field repeats `event_id`.
-public struct StreamEvent: Codable {
-    /// Optional `string` value serialized in the `event_id` wire field.
+public struct StreamEvent: Codable, Sendable {
     /// - Example: "example"
     public var eventId: String?
-    /// Optional `string` value serialized in the `run_id` wire field.
     /// - Example: "example"
     public var runId: String?
     /// DO Team ID rendered as a decimal string.
     /// - Example: "example"
     public var tenantId: String?
-    /// Optional `string` value serialized in the `session_id` wire field.
     /// - Example: "example"
     public var sessionId: String?
-    /// Optional `string` value serialized in the `trace_parent` wire field.
     /// - Example: "example"
     public var traceParent: String?
-    /// Optional `date-time`-formatted value serialized in the `timestamp` wire field.
     /// - Example: "2026-07-27T12:00:00Z"
     public var timestamp: Date?
     /// Producer-supplied sequence number; nonzero values increase monotonically within an ingress stream.
     /// - Example: 1
     public var seq: Int?
-    /// Optional `string` value serialized in the `source_event_id` wire field.
     /// - Example: "example"
     public var sourceEventId: String?
-    /// Optional `string` value serialized in the `source_event_type` wire field.
     /// - Example: "example"
     public var sourceEventType: String?
     /// Optional runtime-native tenant identifier; distinct from authoritative tenant_id.
@@ -41,13 +32,10 @@ public struct StreamEvent: Codable {
     /// Server-assigned component that submitted the event.
     /// - Example: "agent"
     public var producer: StreamEventProducer?
-    /// Optional `string` value serialized in the `definition_id` wire field.
     /// - Example: "example"
     public var definitionId: String?
-    /// Optional `string` value serialized in the `revision_id` wire field.
     /// - Example: "example"
     public var revisionId: String?
-    /// Optional `string` value serialized in the `credential_binding_set_id` wire field.
     /// - Example: "example"
     public var credentialBindingSetId: String?
     /// Canonical SPI event type. The SSE `event:` field carries the same value.

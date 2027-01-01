@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension MonitoringNamespace {
-/// To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load balancer, send a GET request
-/// to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
+    /// To retrieve Droplets 95th percentile HTTP session duration in seconds for a given load balancer, send a GET
+    /// request to `/v2/monitoring/metrics/load_balancer/droplets_http_session_duration_95p`.
     public func getLbDropletsHttpSessionDuration95p(
         lbId: String,
         start: String,
@@ -25,8 +25,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
+    /// To retrieve Droplets average HTTP response time in seconds for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_avg`.
     public func getLbDropletsHttpResponseTimeAvg(
         lbId: String,
         start: String,
@@ -42,8 +42,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
+    /// To retrieve Droplets 50th percentile HTTP response time in seconds for a given load balancer, send a GET request
+    /// to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_50p`.
     public func getLbDropletsHttpResponseTime50p(
         lbId: String,
         start: String,
@@ -59,8 +59,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
+    /// To retrieve Droplets 95th percentile HTTP response time in seconds for a given load balancer, send a GET request
+    /// to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_95p`.
     public func getLbDropletsHttpResponseTime95p(
         lbId: String,
         start: String,
@@ -76,8 +76,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
+    /// To retrieve Droplets 99th percentile HTTP response time in seconds for a given load balancer, send a GET request
+    /// to `/v2/monitoring/metrics/load_balancer/droplets_http_response_time_99p`.
     public func getLbDropletsHttpResponseTime99p(
         lbId: String,
         start: String,
@@ -93,8 +93,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets queue size for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_queue_size`.
+    /// To retrieve Droplets queue size for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/droplets_queue_size`.
     public func getLbDropletsQueueSize(
         lbId: String,
         start: String,
@@ -110,8 +110,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
+    /// To retrieve Droplets HTTP rate of response code for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/droplets_http_responses`.
     public func getLbDropletsHttpResponses(
         lbId: String,
         start: String,
@@ -127,8 +127,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets active connections for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_connections`.
+    /// To retrieve Droplets active connections for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/droplets_connections`.
     public func getLbDropletsConnections(
         lbId: String,
         start: String,
@@ -146,8 +146,8 @@ extension MonitoringNamespace {
 }
 
 extension MonitoringNamespace {
-/// To retrieve Droplets health check status for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_health_checks`.
+    /// To retrieve Droplets health check status for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/droplets_health_checks`.
     public func getLbDropletsHealthChecks(
         lbId: String,
         start: String,
@@ -163,8 +163,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve Droplets downtime status for a given load balancer, send a GET request to
-/// `/v2/monitoring/metrics/load_balancer/droplets_downtime`.
+    /// To retrieve Droplets downtime status for a given load balancer, send a GET request to
+    /// `/v2/monitoring/metrics/load_balancer/droplets_downtime`.
     public func getLbDropletsDowntime(
         lbId: String,
         start: String,
@@ -180,8 +180,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve the current size for a given Droplet Autoscale Pool, send a GET request to
-/// `/v2/monitoring/metrics/droplet_autoscale/current_instances`.
+    /// To retrieve the current size for a given Droplet Autoscale Pool, send a GET request to
+    /// `/v2/monitoring/metrics/droplet_autoscale/current_instances`.
     public func getDropletAutoscaleCurrentInstances(
         autoscalePoolId: String,
         start: String,
@@ -197,8 +197,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve the target size for a given Droplet Autoscale Pool, send a GET request to
-/// `/v2/monitoring/metrics/droplet_autoscale/target_instances`.
+    /// To retrieve the target size for a given Droplet Autoscale Pool, send a GET request to
+    /// `/v2/monitoring/metrics/droplet_autoscale/target_instances`.
     public func getDropletAutoscaleTargetInstances(
         autoscalePoolId: String,
         start: String,
@@ -214,8 +214,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-/// `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
+    /// To retrieve the current average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
+    /// `/v2/monitoring/metrics/droplet_autoscale/current_cpu_utilization`.
     public func getDropletAutoscaleCurrentCpuUtilizationYml(
         autoscalePoolId: String,
         start: String,
@@ -231,8 +231,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
-/// `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
+    /// To retrieve the target average CPU utilization for a given Droplet Autoscale Pool, send a GET request to
+    /// `/v2/monitoring/metrics/droplet_autoscale/target_cpu_utilization`.
     public func getDropletAutoscaleTargetCpuUtilization(
         autoscalePoolId: String,
         start: String,
@@ -248,8 +248,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-/// `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
+    /// To retrieve the current average memory utilization for a given Droplet Autoscale Pool, send a GET request to
+    /// `/v2/monitoring/metrics/droplet_autoscale/current_memory_utilization`.
     public func getDropletAutoscaleCurrentMemoryUtilization(
         autoscalePoolId: String,
         start: String,
@@ -265,8 +265,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
-/// `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
+    /// To retrieve the target average memory utilization for a given Droplet Autoscale Pool, send a GET request to
+    /// `/v2/monitoring/metrics/droplet_autoscale/target_memory_utilization`.
     public func getDropletAutoscaleTargetMemoryUtilization(
         autoscalePoolId: String,
         start: String,
@@ -284,8 +284,8 @@ extension MonitoringNamespace {
 }
 
 extension MonitoringNamespace {
-/// Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level CPU usage. Use
-/// **aggregate** to get avg, max, or min over the range.
+    /// Retrieve CPU usage (percent) for a MySQL cluster. Response is a time series of cluster-level CPU usage. Use
+    /// **aggregate** to get avg, max, or min over the range.
     public func getDatabaseMysqlCpuUsage(
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
@@ -303,9 +303,9 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
-/// (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over that
-/// window over the time range.
+    /// Retrieve load metrics for a MySQL cluster. Use **metric** for the window: **load1** (1-minute), **load5**
+    /// (5-minute), or **load15** (15-minute). Use **aggregate** to get either the average (avg) or maximum (max) over
+    /// that window over the time range.
     public func getDatabaseMysqlLoad(
         dbId: String,
         metric: MonitoringGetDatabaseMysqlLoadMetric,
@@ -325,7 +325,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+    /// Retrieve memory usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
     public func getDatabaseMysqlMemoryUsage(
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
@@ -343,7 +343,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
+    /// Retrieve disk usage (percent) for a MySQL cluster. Use **aggregate** (avg, max, or min) over the time range.
     public func getDatabaseMysqlDiskUsage(
         dbId: String,
         aggregate: MonitoringGetDatabaseMysqlCpuUsageAggregate,
@@ -361,7 +361,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve current threads connected for a MySQL service (gauge).
+    /// Retrieve current threads connected for a MySQL service (gauge).
     public func getDatabaseMysqlThreadsConnected(
         dbId: String,
         start: String,
@@ -377,7 +377,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve threads created rate for a MySQL service (per second).
+    /// Retrieve threads created rate for a MySQL service (per second).
     public func getDatabaseMysqlThreadsCreatedRate(
         dbId: String,
         start: String,
@@ -393,7 +393,7 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve active (running) threads for a MySQL service.
+    /// Retrieve active (running) threads for a MySQL service.
     public func getDatabaseMysqlThreadsActive(
         dbId: String,
         start: String,
@@ -409,7 +409,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an index.
+    /// Retrieve index vs sequential reads ratio (percent) for a MySQL service — i.e. percentage of reads using an
+    /// index.
     public func getDatabaseMysqlIndexVsSequentialReads(
         dbId: String,
         start: String,
@@ -427,8 +428,8 @@ extension MonitoringNamespace {
 }
 
 extension MonitoringNamespace {
-/// Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select, insert, update, or
-/// delete.
+    /// Retrieve operations rate (per second) for a MySQL service. Use **metric** to choose select, insert, update, or
+    /// delete.
     public func getDatabaseMysqlOpRates(
         dbId: String,
         metric: MonitoringGetDatabaseMysqlOpRatesMetric,
@@ -446,8 +447,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
-/// update, delete).
+    /// Retrieve table I/O throughput (rows per second) for a schema. Requires **schema** and **metric** (insert, fetch,
+    /// update, delete).
     public func getDatabaseMysqlSchemaThroughput(
         dbId: String,
         schema: String,
@@ -467,8 +468,8 @@ extension MonitoringNamespace {
         )
     }
 
-/// Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric** (insert, fetch, update,
-/// delete).
+    /// Retrieve table I/O latency (seconds) for a schema. Requires **schema** and **metric** (insert, fetch, update,
+    /// delete).
     public func getDatabaseMysqlSchemaLatency(
         dbId: String,
         schema: String,

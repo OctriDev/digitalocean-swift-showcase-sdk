@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiEvaluation domain models
-
-/// Typed representation of the `ApiEvaluationTestCaseMetricList` API schema.
-public struct ApiEvaluationTestCaseMetricList: Codable {
-    /// Optional array value serialized in the `metric_uuids` wire field.
+public struct ApiEvaluationTestCaseMetricList: Codable, Sendable {
     /// - Example: ["example string"]
     public var metricUuids: [String]?
 

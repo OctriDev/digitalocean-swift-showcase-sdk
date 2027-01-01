@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AgentPlatformApiMethods {
-    public struct GenaiCreateKnowledgeBaseOptions: Codable {
+    public struct GenaiCreateKnowledgeBaseOptions: Codable, Sendable {
         public var databaseId: String?
         public var datasources: [ApiKBDataSource]?
         public var embeddingModelUuid: String?
@@ -66,7 +66,6 @@ extension AgentPlatformApiMethods {
     ///   - region: The datacenter region to deploy the knowledge base in.
     ///   - rerankingConfig: Configuration for cross-encoder reranking during
     ///     retrieval.
-    ///   - size: Optional enumerated value serialized in the `size` wire field.
     ///   - tags: Tags to organize your knowledge base.
     ///   - vpcUuid: The VPC to deploy the knowledge base database in
     public static func genaiCreateKnowledgeBase(

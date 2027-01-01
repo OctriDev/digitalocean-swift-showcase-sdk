@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListModelCatalogOutput` API schema.
-public struct ApiListModelCatalogOutput: Codable, SdkResource {
+public struct ApiListModelCatalogOutput: Codable, Sendable, SdkResource {
     /// All deployment availability values the client can offer in the availability filter UI.
     /// - Example: ["example string"]
     public var availableAvailability: [String]?
@@ -23,7 +20,6 @@ public struct ApiListModelCatalogOutput: Codable, SdkResource {
     public var availableSortBy: [ApiModelCatalogSortBy]?
     /// All sort-direction values the client can offer in the sort UI.
     public var availableSortDirections: [ApiSortDirection]?
-    /// Optional array value serialized in the `data` wire field.
     public var data: [ApiModelCatalogEntry]?
     /// Meta information about the data set
     public var meta: ApiMeta?

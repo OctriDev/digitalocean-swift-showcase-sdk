@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum FloatingIPsActionPostRequestBody {
+public indirect enum FloatingIPsActionPostRequestBody: Sendable {
     case floatingIpActionUnassign(FloatingIpActionUnassign)
     case floatingIpActionAssign(FloatingIpActionAssign)
     /// A member whose `type` names no branch this SDK knows, kept as received.

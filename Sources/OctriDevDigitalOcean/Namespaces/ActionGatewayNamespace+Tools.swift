@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension ActionGatewayNamespace {
-/// Returns one page of the tools your team can use: released catalog tools plus the enabled tools of your team's MCP
-/// servers. definitions[i] describes tools[i]. Offset-paged with page and `per_page`; an unknown `toolkitId` returns an
-/// empty page.
+    /// Returns one page of the tools your team can use: released catalog tools plus the enabled tools of your team's
+    /// MCP servers. definitions[i] describes tools[i]. Offset-paged with page and `per_page`; an unknown `toolkitId`
+    /// returns an empty page.
     public func toolsList(
         toolkitId: String? = nil,
         page: Int? = nil,
@@ -26,10 +26,10 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns availability and latency for each catalog tool over the requested window, sorted by provider and then tool
-/// slug. A tool with no calls in the window is listed with `data_status` `HEALTH_DATA_STATUS_NO_DATA`. Metrics are
-/// aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers are not
-/// included. Offset-paged with page and `per_page`.
+    /// Returns availability and latency for each catalog tool over the requested window, sorted by provider and then
+    /// tool slug. A tool with no calls in the window is listed with `data_status` `HEALTH_DATA_STATUS_NO_DATA`. Metrics
+    /// are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers are not
+    /// included. Offset-paged with page and `per_page`.
     public func toolsListHealth(
         provider: String? = nil,
         window: ToolsListHealthWindow? = nil,
@@ -47,9 +47,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns availability and latency for each catalog provider over the requested window, sorted by provider ID. Metrics
-/// are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers are not
-/// included. Offset-paged with page and `per_page`.
+    /// Returns availability and latency for each catalog provider over the requested window, sorted by provider ID.
+    /// Metrics are aggregated across all customers; request volumes are not reported. Tools of your team's MCP servers
+    /// are not included. Offset-paged with page and `per_page`.
     public func toolsListHealthProviders(
         provider: String? = nil,
         window: ToolsListHealthWindow? = nil,
@@ -67,9 +67,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns availability and latency for one catalog tool over the requested window, optionally with a history series.
-/// Metrics are aggregated across all customers; request volumes are not reported. Returns 404 when `tool_slug` is not a
-/// catalog tool.
+    /// Returns availability and latency for one catalog tool over the requested window, optionally with a history
+    /// series. Metrics are aggregated across all customers; request volumes are not reported. Returns 404 when
+    /// `tool_slug` is not a catalog tool.
     public func toolsGetHealth(
         toolSlug: String,
         window: ToolsListHealthWindow? = nil,
@@ -85,15 +85,16 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the active catalog providers with at least one released tool, sorted by display name, with the credential
-/// kinds each accepts and the parameters a connection or team credential needs. Your team's MCP servers are listed
-/// separately under `/v2/action-gateway/mcp-servers`.
+    /// Returns the active catalog providers with at least one released tool, sorted by display name, with the
+    /// credential kinds each accepts and the parameters a connection or team credential needs. Your team's MCP servers
+    /// are listed separately under `/v2/action-gateway/mcp-servers`.
     public func toolsListProviders(requestOptions: RequestOptions? = nil) async throws -> ListProvidersResponse {
         return try await ActionGatewayMethods.toolsListProviders(config: config, requestOptions: requestOptions)
     }
 
-/// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description contains
-/// query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
+    /// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description
+    /// contains query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is
+    /// reported.
     public func toolsListSearchProviders(
         query: String? = nil,
         pageSize: Int? = nil,
@@ -109,8 +110,9 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description contains
-/// query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is reported.
+    /// Returns the providers of `GET /v2/action-gateway/tools/providers` whose name, display name, or description
+    /// contains query, case-insensitively, sorted by name. Cursor-paged with `page_size` and `page_token`; no total is
+    /// reported.
     public func toolsListSearchProvidersPaginated(
         query: String? = nil,
         pageSize: Int? = nil,
@@ -126,10 +128,10 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the tools your team can use that match query, optionally restricted to some providers or to the members of
-/// one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then name or
-/// title prefixes, then name or title substrings, then other matches. Cursor-paged with `page_size` and `page_token`;
-/// no total is reported.
+    /// Returns the tools your team can use that match query, optionally restricted to some providers or to the members
+    /// of one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then
+    /// name or title prefixes, then name or title substrings, then other matches. Cursor-paged with `page_size` and
+    /// `page_token`; no total is reported.
     public func toolsListSearch(
         query: String? = nil,
         provider: [String]? = nil,
@@ -151,10 +153,10 @@ extension ActionGatewayNamespace {
 }
 
 extension ActionGatewayNamespace {
-/// Returns the tools your team can use that match query, optionally restricted to some providers or to the members of
-/// one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then name or
-/// title prefixes, then name or title substrings, then other matches. Cursor-paged with `page_size` and `page_token`;
-/// no total is reported.
+    /// Returns the tools your team can use that match query, optionally restricted to some providers or to the members
+    /// of one of your toolbelts. Results are ranked across the whole result set: exact tool name matches first, then
+    /// name or title prefixes, then name or title substrings, then other matches. Cursor-paged with `page_size` and
+    /// `page_token`; no total is reported.
     public func toolsListSearchPaginated(
         query: String? = nil,
         provider: [String]? = nil,
@@ -174,8 +176,8 @@ extension ActionGatewayNamespace {
         )
     }
 
-/// Returns the providers (toolkits) whose tools your team can use: catalog providers with at least one released tool,
-/// plus your team's registered MCP servers.
+    /// Returns the providers (toolkits) whose tools your team can use: catalog providers with at least one released
+    /// tool, plus your team's registered MCP servers.
     public func toolsListToolkits(requestOptions: RequestOptions? = nil) async throws -> ListToolkitsResponse {
         return try await ActionGatewayMethods.toolsListToolkits(config: config, requestOptions: requestOptions)
     }

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// CreateAnthropicAPIKeyInputPublic is used to create a new Anthropic API key for a specific agent.
-public struct ApiCreateAnthropicAPIKeyInputPublic: Codable {
+public struct ApiCreateAnthropicAPIKeyInputPublic: Codable, Sendable {
     /// Anthropic API key
     /// - Example: "\"sk-ant-12345678901234567890123456789012\""
     public var apiKey: String?
@@ -34,7 +32,7 @@ extension ApiCreateAnthropicAPIKeyInputPublic {
 }
 
 /// CreateAnthropicAPIKeyOutput is used to return the newly created Anthropic API key.
-public struct ApiCreateAnthropicAPIKeyOutput: Codable, SdkResource {
+public struct ApiCreateAnthropicAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Anthropic API Key Info
     public var apiKeyInfo: ApiAnthropicAPIKeyInfo?
     public var sdkResource = SdkResourceContext()

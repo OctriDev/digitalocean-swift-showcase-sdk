@@ -3,11 +3,7 @@
 
 import Foundation
 
-// DropletAutoscalePools domain models
-
-/// Typed representation of the `ExistingAutoscalePool` API schema.
-public struct ExistingAutoscalePool: Codable, SdkResource {
-    /// Optional object value serialized in the `autoscale_pool` wire field.
+public struct ExistingAutoscalePool: Codable, Sendable, SdkResource {
     public var autoscalePool: AutoscalePool?
     public var sdkResource = SdkResourceContext()
 

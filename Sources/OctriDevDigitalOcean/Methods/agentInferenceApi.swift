@@ -10,7 +10,7 @@ import Foundation
 public enum AgentInferenceMethods {}
 
 extension AgentInferenceMethods {
-    public struct AgentInferenceCreateChatCompletionOptions: Codable {
+    public struct AgentInferenceCreateChatCompletionOptions: Codable, Sendable {
         public var agent: Bool
         public var messages: [ChatMessage]
         public var model: String

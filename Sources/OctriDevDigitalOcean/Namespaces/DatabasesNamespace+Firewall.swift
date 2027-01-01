@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To list all of a database cluster's firewall rules (known as "trusted sources" in the control panel), send a GET
-/// request to `/v2/databases/$DATABASE_ID/firewall`. The result will be a JSON object with a `rules` key.
+    /// To list all of a database cluster's firewall rules (known as "trusted sources" in the control panel), send a GET
+    /// request to `/v2/databases/$DATABASE_ID/firewall`. The result will be a JSON object with a `rules` key.
     public func listFirewallRules(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -21,9 +21,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Replaces the trusted-source firewall rules for a database cluster. Send the `rules` array to specify which Droplets,
-/// Kubernetes clusters, IP addresses, tags, or apps can connect. The firewall accepts at most 100 rules and does not
-/// support IPv6 addresses; consider using a VPC network to limit database access instead.
+    /// Replaces the trusted-source firewall rules for a database cluster. Send the `rules` array to specify which
+    /// Droplets, Kubernetes clusters, IP addresses, tags, or apps can connect. The firewall accepts at most 100 rules
+    /// and does not support IPv6 addresses; consider using a VPC network to limit database access instead.
     ///
     /// To update a database cluster's firewall rules (known as "trusted sources" in the control panel), send a PUT
     /// request to `/v2/databases/$DATABASE_ID/firewall` specifying which resources should be able to open connections

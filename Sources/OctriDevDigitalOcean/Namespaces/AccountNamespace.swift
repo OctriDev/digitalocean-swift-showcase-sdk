@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AccountNamespace {
+public final class AccountNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To show information about the current user account, send a GET request to `/v2/account`.
+    /// To show information about the current user account, send a GET request to `/v2/account`.
     public func get(requestOptions: RequestOptions? = nil) async throws -> AccountResponse {
         return try await AccountMethods.accountGet(config: config, requestOptions: requestOptions)
     }

@@ -3,14 +3,9 @@
 
 import Foundation
 
-// DomainRecords domain models
-
-/// Typed representation of the `AllDomainRecordsResponse` API schema.
-public struct AllDomainRecordsResponse: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllDomainRecordsResponse: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var domainRecords: [DomainRecord]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

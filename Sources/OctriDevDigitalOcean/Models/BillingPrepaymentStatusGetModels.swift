@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Billing domain models
-
-/// Typed representation of the `PrepaymentStatusResponse` API schema.
-public struct PrepaymentStatusResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `status` wire field.
+public struct PrepaymentStatusResponse: Codable, Sendable, SdkResource {
     public var status: PrepaymentStatus?
     public var sdkResource = SdkResourceContext()
 

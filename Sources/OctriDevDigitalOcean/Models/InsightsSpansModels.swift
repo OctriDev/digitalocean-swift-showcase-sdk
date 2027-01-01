@@ -3,9 +3,7 @@
 
 import Foundation
 
-// InsightsSpans domain models
-
-public indirect enum SpansFilterValue {
+public indirect enum SpansFilterValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -72,7 +70,7 @@ extension SpansFilterValue: ExpressibleByArrayLiteral {
 /// A boolean filter tree for spans search. Set `type` to select the node kind: `condition` compares a single field,
 /// `and`/`or`/`not` combine child expressions, and `text_search` matches a substring across the span name, service
 /// name, and status message.
-public struct SpansFilterExpression: Codable {
+public struct SpansFilterExpression: Codable, Sendable {
     /// The node kind.
     /// - Example: "condition"
     public var type: SpansFilterExpressionType
@@ -130,7 +128,7 @@ extension SpansFilterExpression {
 }
 
 /// Pagination metadata for a spans search response.
-public struct SpansPaginationResponse: Codable {
+public struct SpansPaginationResponse: Codable, Sendable {
     /// Whether more spans matched than were returned in this page. Cursor-based continuation is not yet supported.
     /// - Example: true
     public var hasMore: Bool?
@@ -151,7 +149,7 @@ extension SpansPaginationResponse {
     }
 }
 
-public indirect enum SpansFilterValueObjectValue {
+public indirect enum SpansFilterValueObjectValue: Sendable {
     case stringValue(String)
     case doubleValue(Double)
     case boolValue(Bool)
@@ -210,7 +208,7 @@ extension SpansFilterValueObjectValue: ExpressibleByArrayLiteral {
 }
 
 /// A reference to a searchable span field.
-public struct SpansFilterField: Codable {
+public struct SpansFilterField: Codable, Sendable {
     /// The field name. Well-known span fields include `traceId`, `spanId`, `parentSpanId`, `startTime`, `endTime`,
     /// `durationNs`, `name`, `serviceName`, `kind`, `statusCode`, and `statusMessage`. Any other value is treated
     /// as a span or resource attribute key.
@@ -241,7 +239,7 @@ extension SpansFilterField {
 }
 
 /// A single time bound. Exactly one of `relative` or `absolute` is set.
-public struct SpansTimeBound: Codable {
+public struct SpansTimeBound: Codable, Sendable {
     /// A relative time. Use `now` for the current time, a bare duration such as `1h` or `7d` to look back from now,
     /// or an offset such as `now-15m` or `now+30m`. Supported units are `s`, `m`, `h`, `d`, and `w`.
     /// - Example: "1h"
@@ -271,7 +269,7 @@ extension SpansTimeBound {
 }
 
 /// A typed value wrapper.
-public struct SpansFilterValueObject: Codable {
+public struct SpansFilterValueObject: Codable, Sendable {
     /// The scalar or array value, matching `type`.
     /// - Example: "api-gateway"
     public var value: SpansFilterValueObjectValue
@@ -299,7 +297,7 @@ extension SpansFilterValueObject {
 }
 
 /// An inclusive query time window. The window must not exceed 7 days.
-public struct SpansTimeRange: Codable {
+public struct SpansTimeRange: Codable, Sendable {
     /// A single time bound. Exactly one of `relative` or `absolute` is set.
     public var from: SpansTimeBound
     /// A single time bound. Exactly one of `relative` or `absolute` is set.
@@ -325,7 +323,7 @@ extension SpansTimeRange {
 }
 
 /// Response body for a spans search.
-public struct SpansSearchResponse: Codable, SdkResource {
+public struct SpansSearchResponse: Codable, Sendable, SdkResource {
     /// Matching spans. Empty when no spans match.
     public var data: [SpanRecord]?
     /// Pagination metadata for a spans search response.
@@ -352,7 +350,7 @@ extension SpansSearchResponse {
 }
 
 /// Request body for searching spans.
-public struct SpansSearchRequest: Codable {
+public struct SpansSearchRequest: Codable, Sendable {
     /// An inclusive query time window. The window must not exceed 7 days.
     public var timeRange: SpansTimeRange
     /// A boolean filter tree for spans search. Set `type` to select the node kind: `condition` compares a single
@@ -395,7 +393,7 @@ extension SpansSearchRequest {
 }
 
 /// A sort clause for spans search results.
-public struct SpansOrderBy: Codable {
+public struct SpansOrderBy: Codable, Sendable {
     /// A reference to a searchable span field.
     public var field: SpansFilterField
     /// The sort direction. Defaults to `desc` when omitted.
@@ -422,7 +420,7 @@ extension SpansOrderBy {
 }
 
 /// Limits the number of spans returned.
-public struct SpansPaginationRequest: Codable {
+public struct SpansPaginationRequest: Codable, Sendable {
     /// Maximum number of spans to return. Defaults to 100 and must be between 1 and 1000.
     /// - Example: 100
     public var limit: Int?

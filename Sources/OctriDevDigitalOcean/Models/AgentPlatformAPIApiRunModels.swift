@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiRun domain models
-
-/// Typed representation of the `ApiRunEvaluationTestCaseOutput` API schema.
-public struct ApiRunEvaluationTestCaseOutput: Codable, SdkResource {
-    /// Optional array value serialized in the `evaluation_run_uuids` wire field.
+public struct ApiRunEvaluationTestCaseOutput: Codable, Sendable, SdkResource {
     /// - Example: ["example string"]
     public var evaluationRunUuids: [String]?
     public var sdkResource = SdkResourceContext()
@@ -29,7 +25,7 @@ extension ApiRunEvaluationTestCaseOutput {
 }
 
 /// Run an evaluation test case.
-public struct ApiRunEvaluationTestCaseInputPublic: Codable {
+public struct ApiRunEvaluationTestCaseInputPublic: Codable, Sendable {
     /// Agent deployment names to run the test case against.
     /// - Example: ["example string"]
     public var agentDeploymentNames: [String]?

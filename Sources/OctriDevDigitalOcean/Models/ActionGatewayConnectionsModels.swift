@@ -3,8 +3,6 @@
 
 import Foundation
 
-// ActionGatewayConnections domain models
-
 public struct ConnectionsListSortDirection: SdkOpenEnum {
     public let rawValue: String
 

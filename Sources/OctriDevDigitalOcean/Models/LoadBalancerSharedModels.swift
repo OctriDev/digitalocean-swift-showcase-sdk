@@ -3,9 +3,7 @@
 
 import Foundation
 
-// LoadBalancer domain models
-
-public indirect enum LoadBalancerCreate {
+public indirect enum LoadBalancerCreate: Sendable {
     case loadBalancerCreateAssignDropletsById(LoadBalancerCreateAssignDropletsByID)
     case loadBalancerCreateAssignDropletsByTag(LoadBalancerCreateAssignDropletsByTag)
 }
@@ -14,9 +12,10 @@ extension LoadBalancerCreate: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -37,16 +36,9 @@ extension LoadBalancerCreate: Codable {
 }
 
 extension LoadBalancerCreate {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(LoadBalancerCreateAssignDropletsByID.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerCreateAssignDropletsById(value)
-        }
-        if let value = try? container.decode(LoadBalancerCreateAssignDropletsByTag.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerCreateAssignDropletsByTag(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(LoadBalancerCreateAssignDropletsByID.self, as: Self.loadBalancerCreateAssignDropletsById)
+        closest.offer(LoadBalancerCreateAssignDropletsByTag.self, as: Self.loadBalancerCreateAssignDropletsByTag)
     }
 }
 
@@ -66,7 +58,7 @@ extension LoadBalancerCreate {
     }
 }
 
-public indirect enum LoadBalancerUpdate {
+public indirect enum LoadBalancerUpdate: Sendable {
     case loadBalancerUpdateAssignDropletsById(LoadBalancerUpdateAssignDropletsByID)
     case loadBalancerUpdateAssignDropletsByTag(LoadBalancerUpdateAssignDropletsByTag)
 }
@@ -75,9 +67,10 @@ extension LoadBalancerUpdate: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -98,16 +91,9 @@ extension LoadBalancerUpdate: Codable {
 }
 
 extension LoadBalancerUpdate {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(LoadBalancerUpdateAssignDropletsByID.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerUpdateAssignDropletsById(value)
-        }
-        if let value = try? container.decode(LoadBalancerUpdateAssignDropletsByTag.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .loadBalancerUpdateAssignDropletsByTag(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(LoadBalancerUpdateAssignDropletsByID.self, as: Self.loadBalancerUpdateAssignDropletsById)
+        closest.offer(LoadBalancerUpdateAssignDropletsByTag.self, as: Self.loadBalancerUpdateAssignDropletsByTag)
     }
 }
 
@@ -127,7 +113,7 @@ extension LoadBalancerUpdate {
     }
 }
 
-public struct LoadBalancerUpdateAssignDropletsByTag: Codable {
+public struct LoadBalancerUpdateAssignDropletsByTag: Codable, Sendable {
     /// The name of a Droplet tag corresponding to Droplets assigned to the load balancer.
     /// - Example: "prod:web"
     public var tag: String

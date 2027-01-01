@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetModelEvaluationRunOutput` API schema.
-public struct ApiGetModelEvaluationRunOutput: Codable, SdkResource {
+public struct ApiGetModelEvaluationRunOutput: Codable, Sendable, SdkResource {
     /// Links to other pages
     public var links: ApiLinks?
     /// Meta information about the data set

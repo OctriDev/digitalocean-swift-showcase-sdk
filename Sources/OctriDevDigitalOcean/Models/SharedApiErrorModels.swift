@@ -3,66 +3,7 @@
 
 import Foundation
 
-// Shared domain models
-
-/// Usage statistics for the completion request.
-public struct CompletionUsage: Codable {
-    /// Number of tokens in the generated completion.
-    /// - Example: 20
-    public var completionTokens: Int
-    /// Number of tokens in the prompt.
-    /// - Example: 10
-    public var promptTokens: Int
-    /// Number of prompt tokens written to cache.
-    public var cacheCreatedInputTokens: Int
-    /// Breakdown of prompt tokens written to cache.
-    public var cacheCreation: CompletionUsageCacheCreation
-    /// Number of prompt tokens read from cache.
-    public var cacheReadInputTokens: Int
-    /// Total number of tokens used in the request (prompt + completion).
-    /// - Example: 30
-    public var totalTokens: Int
-
-    enum CodingKeys: String, CodingKey {
-        case completionTokens = "completion_tokens"
-        case promptTokens = "prompt_tokens"
-        case cacheCreatedInputTokens = "cache_created_input_tokens"
-        case cacheCreation = "cache_creation"
-        case cacheReadInputTokens = "cache_read_input_tokens"
-        case totalTokens = "total_tokens"
-    }
-
-    public init(
-        completionTokens: Int,
-        promptTokens: Int,
-        cacheCreatedInputTokens: Int,
-        cacheCreation: CompletionUsageCacheCreation,
-        cacheReadInputTokens: Int,
-        totalTokens: Int
-    ) {
-        self.completionTokens = completionTokens
-        self.promptTokens = promptTokens
-        self.cacheCreatedInputTokens = cacheCreatedInputTokens
-        self.cacheCreation = cacheCreation
-        self.cacheReadInputTokens = cacheReadInputTokens
-        self.totalTokens = totalTokens
-    }
-}
-
-extension CompletionUsage {
-    public init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.completionTokens = try container.sdkDecodeRequired(.completionTokens)
-        self.promptTokens = try container.sdkDecodeRequired(.promptTokens)
-        self.cacheCreatedInputTokens = try container.sdkDecodeRequired(.cacheCreatedInputTokens)
-        self.cacheCreation = try container.sdkDecodeRequired(.cacheCreation)
-        self.cacheReadInputTokens = try container.sdkDecodeRequired(.cacheReadInputTokens)
-        self.totalTokens = try container.sdkDecodeRequired(.totalTokens)
-    }
-}
-
-/// Typed representation of the `ApiError` API schema.
-public struct ApiError: Codable, SdkResource {
+public struct ApiError: Codable, Sendable, SdkResource {
     /// A short identifier corresponding to the HTTP status code returned. For example, the ID for a response
     /// returning a 404 status code would be "not_found."
     /// - Example: "not_found"
@@ -99,12 +40,9 @@ extension ApiError {
     }
 }
 
-/// Typed representation of the `AllRepositoriesV2` API schema.
-public struct AllRepositoriesV2: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllRepositoriesV2: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var repositories: [RepositoryV2]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -130,8 +68,7 @@ extension AllRepositoriesV2 {
     }
 }
 
-/// Typed representation of the `ForwardLinks` API schema.
-public struct ForwardLinks: Codable {
+public struct ForwardLinks: Codable, Sendable {
     /// URI of the last page of the results.
     /// - Example: "https://api.digitalocean.com/v2/images?page=2"
     public var last: String?
@@ -159,7 +96,7 @@ extension ForwardLinks {
 }
 
 /// The action that was submitted.
-public struct NfsAction2: Codable {
+public struct NfsAction2: Codable, Sendable {
     /// The DigitalOcean region slug where the resource is located.
     /// - Example: "s2r1"
     public var regionSlug: String
@@ -233,7 +170,7 @@ extension NfsAction2 {
 /// **Note**: All Droplets created after March 2017 use internal kernels by default. These Droplets will have this
 /// attribute set to `null`. The current kernel for Droplets with externally managed kernels. This will initially be
 /// set to the kernel of the base image when the Droplet is created.
-public struct Kernel: Codable {
+public struct Kernel: Codable, Sendable {
     /// A unique number used to identify and reference a specific kernel.
     /// - Example: 7515
     public var id: Int?
@@ -267,8 +204,7 @@ extension Kernel {
     }
 }
 
-/// Typed representation of the `ValidateRegistry` API schema.
-public struct ValidateRegistry: Codable {
+public struct ValidateRegistry: Codable, Sendable {
     /// A globally unique name for the container registry. Must be lowercase and be composed only of numbers,
     /// letters and `-`, up to a limit of 63 characters.
     /// - Example: "example"

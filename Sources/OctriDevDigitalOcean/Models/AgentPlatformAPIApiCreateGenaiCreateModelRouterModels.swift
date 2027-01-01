@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Create a model router
-public struct ApiCreateModelRouterInputPublic: Codable {
+public struct ApiCreateModelRouterInputPublic: Codable, Sendable {
     /// Model router description
     /// - Example: "\"My Model Router Description\""
     public var description: String?
@@ -58,7 +56,7 @@ extension ApiCreateModelRouterInputPublic {
 }
 
 /// Information about a newly created model router
-public struct ApiCreateModelRouterOutput: Codable, SdkResource {
+public struct ApiCreateModelRouterOutput: Codable, Sendable, SdkResource {
     /// Model router
     public var modelRouter: ApiModelRouter?
     public var sdkResource = SdkResourceContext()

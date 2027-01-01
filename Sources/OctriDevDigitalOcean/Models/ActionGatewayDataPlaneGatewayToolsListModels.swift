@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ActionGatewayDataPlane domain models
-
-/// Typed representation of the `ListSessionToolsResponse` API schema.
-public struct ListSessionToolsResponse: Codable, SdkResource {
+public struct ListSessionToolsResponse: Codable, Sendable, SdkResource {
     /// The catalog version.
     /// - Example: "v1"
     public var version: String?
@@ -41,20 +38,17 @@ extension ListSessionToolsResponse {
 }
 
 /// A catalog tool the session can call, in MCP tool format plus Action Gateway fields.
-public struct SessionTool: Codable {
+public struct SessionTool: Codable, Sendable {
     /// The provider-qualified tool name. Pass it as `tool` to invoke the tool.
     /// - Example: "exa_web_search"
     public var name: String?
-    /// Optional `string` value serialized in the `title` wire field.
     /// - Example: "Web Search"
     public var title: String?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "Search the public web and return ranked results with titles and URLs."
     public var description: String?
     /// The JSON Schema for the tool's `arguments`.
     /// - Example:
-    /// {"type":"object","required":["query"],"properties":{"query":{"type":"string"},"max_results":{"type":"integer
-    /// "}}}
+    /// {"type":"object","required":["query"],"properties":{"query":{"type":"string"},"max_results":{"type":"integer"}}}
     public var inputSchema: [String: JSONValue]?
     /// The JSON Schema for the tool's output, or for the output view bound to the tool in the session.
     /// - Example: {"type":"object"}
@@ -71,7 +65,6 @@ public struct SessionTool: Codable {
     /// Whether the tool can run alongside other calls in one invoke request.
     /// - Example: true
     public var parallelizable: Bool?
-    /// Optional `boolean` value serialized in the `streamingSafe` wire field.
     public var streamingSafe: Bool?
 
     enum CodingKeys: String, CodingKey {

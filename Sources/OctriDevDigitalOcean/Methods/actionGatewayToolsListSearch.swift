@@ -110,7 +110,7 @@ extension ActionGatewayMethods {
         ) { $0.items }
     }
 
-    public struct ToolsListSearchPage {
+    public struct ToolsListSearchPage: Sendable {
         public let data: SearchToolsResponse
         public let items: [ToolSearchResult]
         public let hasMore: Bool

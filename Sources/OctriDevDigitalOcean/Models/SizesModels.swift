@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Sizes domain models
-
-/// Typed representation of the `AllSizes` API schema.
-public struct AllSizes: Codable, SdkResource {
+public struct AllSizes: Codable, Sendable, SdkResource {
     public var sizes: [Size]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

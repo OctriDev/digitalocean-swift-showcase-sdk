@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum ReservedIPsActionsPostRequestBody {
+public indirect enum ReservedIPsActionsPostRequestBody: Sendable {
     case reservedIpActionUnassign(ReservedIpActionUnassign)
     case reservedIpActionAssign(ReservedIpActionAssign)
     /// A member whose `type` names no branch this SDK knows, kept as received.

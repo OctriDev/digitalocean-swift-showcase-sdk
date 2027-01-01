@@ -7,13 +7,13 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class AgentInferenceNamespace {
+public final class AgentInferenceNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
+    /// Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
     public func createChatCompletion(
         options: AgentInferenceMethods.AgentInferenceCreateChatCompletionOptions,
         requestOptions: RequestOptions? = nil
@@ -25,7 +25,7 @@ public class AgentInferenceNamespace {
         )
     }
 
-/// Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
+    /// Creates a model response for the given chat conversation via a customer-provisioned agent endpoint.
     public func createChatCompletionStream(
         options: AgentInferenceMethods.AgentInferenceCreateChatCompletionStreamOptions,
         requestOptions: RequestOptions? = nil

@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension AppsNamespace {
-/// List all events for an app, including deployments and autoscaling events.
+    /// List all events for an app, including deployments and autoscaling events.
     public func listEvents(
         appId: String,
         page: Int? = nil,
@@ -26,8 +26,8 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details you
-/// need.
+    /// Retrieves a single event for a specified app. Use `app_id` and `event_id` to identify the event whose details
+    /// you need.
     ///
     /// Get a single event for an app.
     public func getEvent(
@@ -43,8 +43,8 @@ extension AppsNamespace {
         )
     }
 
-/// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event to
-/// cancel. The response includes the event details after the cancellation request.
+    /// Cancels an in-progress autoscaling event for a specified app. Use `app_id` and `event_id` to identify the event
+    /// to cancel. The response includes the event details after the cancellation request.
     ///
     /// Cancel an in-progress autoscaling event.
     public func cancelEvent(
@@ -60,7 +60,7 @@ extension AppsNamespace {
         )
     }
 
-/// Retrieve the logs of an autoscaling event for an app.
+    /// Retrieve the logs of an autoscaling event for an app.
     public func getEventLogs(
         appId: String,
         eventId: String,

@@ -3,19 +3,13 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
 /// Resource Usage Description
-public struct ApiResourceUsage: Codable {
-    /// Optional array value serialized in the `measurements` wire field.
+public struct ApiResourceUsage: Codable, Sendable {
     public var measurements: [ApiUsageMeasurement]?
-    /// Optional `string` value serialized in the `resource_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var resourceUuid: String?
-    /// Optional `date-time`-formatted value serialized in the `start` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var start: Date?
-    /// Optional `date-time`-formatted value serialized in the `stop` wire field.
     /// - Example: "2023-01-01T00:00:00Z"
     public var stop: Date?
 
@@ -62,11 +56,9 @@ extension ApiResourceUsage {
 }
 
 /// Usage Measurement Description
-public struct ApiUsageMeasurement: Codable {
-    /// Optional `int64`-formatted value serialized in the `tokens` wire field.
+public struct ApiUsageMeasurement: Codable, Sendable {
     /// - Example: 123
     public var tokens: Int?
-    /// Optional `string` value serialized in the `usage_type` wire field.
     /// - Example: "example string"
     public var usageType: String?
 

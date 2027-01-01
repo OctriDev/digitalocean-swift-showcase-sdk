@@ -3,17 +3,12 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
-/// Typed representation of the `ApiCreateCustomEvaluationMetricInputPublic` API schema.
-public struct ApiCreateCustomEvaluationMetricInputPublic: Codable {
+public struct ApiCreateCustomEvaluationMetricInputPublic: Codable, Sendable {
     /// Configuration for a custom model-evaluation metric scored by an LLM judge. Prompt and model response are
     /// always included in the judge context.
     public var config: ApiCustomEvaluationMetricConfig?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "\"Scores adherence to our support macros\""
     public var description: String?
-    /// Optional `string` value serialized in the `metric_name` wire field.
     /// - Example: "\"My domain tone metric\""
     public var metricName: String?
 
@@ -39,9 +34,7 @@ extension ApiCreateCustomEvaluationMetricInputPublic {
     }
 }
 
-/// Typed representation of the `ApiCreateCustomEvaluationMetricOutput` API schema.
-public struct ApiCreateCustomEvaluationMetricOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `metric` wire field.
+public struct ApiCreateCustomEvaluationMetricOutput: Codable, Sendable, SdkResource {
     public var metric: ApiEvaluationMetric?
     public var sdkResource = SdkResourceContext()
 

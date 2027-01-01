@@ -43,12 +43,12 @@ public func sdkStream<B: Encodable>(
     chunkDomain: String = "bytes",
     extraHeaders: [String: String] = [:],
     options: RequestOptions? = nil,
-    errors: [String: any Decodable.Type] = [:]
+    errors: [String: any (Decodable & Sendable).Type] = [:]
 ) async throws -> AsyncThrowingStream<SdkStreamEvent, Swift.Error> {
     let cfg = config ?? getClientConfig()
     let timeout = options?.timeout ?? cfg.timeout ?? 30.0
     let foreign = sdkLeavesOrigin(cfg, operationId: operationId, path: path)
-    let authResolved = foreign ? AuthResolved() : try await resolveAuth(cfg)
+    let authResolved = foreign ? AuthResolved() : try await resolveAuth(cfg, operationId: operationId)
 
     var mergedQuery = query
     if !authResolved.query.isEmpty {
@@ -125,7 +125,7 @@ public func sdkStream<B: Encodable>(
 /// Decodes each event of `upstream` with `decode`, up to the one that ends it.
 func sdkDecodedStream<T>(
     _ upstream: AsyncThrowingStream<SdkStreamEvent, Swift.Error>,
-    _ decode: @escaping (SdkStreamEvent) throws -> T
+    _ decode: @escaping @Sendable (SdkStreamEvent) throws -> T
 ) -> AsyncThrowingStream<T, Swift.Error> {
     sdkProduce { continuation in
         for try await event in upstream {
@@ -138,7 +138,7 @@ func sdkDecodedStream<T>(
 /// A stream of what `body` yields. It ends when `body` returns or throws, and
 /// leaving the stream cancels `body`.
 func sdkProduce<T>(
-    _ body: @escaping (AsyncThrowingStream<T, Swift.Error>.Continuation) async throws -> Void
+    _ body: @escaping @Sendable (AsyncThrowingStream<T, Swift.Error>.Continuation) async throws -> Void
 ) -> AsyncThrowingStream<T, Swift.Error> {
     AsyncThrowingStream { continuation in
         let task = _Concurrency.Task {
@@ -154,8 +154,8 @@ func sdkProduce<T>(
 }
 
 /// The items of each page in turn.
-func sdkItems<Page, Item>(
-    _ pages: AsyncThrowingStream<Page, Swift.Error>, _ items: @escaping (Page) -> [Item]
+func sdkItems<Page: Sendable, Item: Sendable>(
+    _ pages: AsyncThrowingStream<Page, Swift.Error>, _ items: @escaping @Sendable (Page) -> [Item]
 ) -> AsyncThrowingStream<Item, Swift.Error> {
     sdkProduce { continuation in
         for try await page in pages {
@@ -165,20 +165,29 @@ func sdkItems<Page, Item>(
 }
 
 /// The JSON one event holds. An event named `error` ends the stream, unless the
-/// API declares a type for it.
-func sdkDecodeEvent<T: Decodable>(_ type: T.Type, _ event: SdkStreamEvent) throws -> T {
+/// API declares a type for it. With `errorFrames`, so does one that holds an `error` object.
+func sdkDecodeEvent<T: Decodable>(_ type: T.Type, _ event: SdkStreamEvent, errorFrames: Bool = false) throws -> T {
     let data = Data(event.data.utf8)
+    if errorFrames, event.data.contains("\"error\""),
+       case .object? = try? sdkJsonDecoder().decode([String: JSONValue].self, from: data)["error"] {
+        throw sdkStreamError(data)
+    }
     do {
         let value = try sdkDecodeBody(data) { try sdkJsonDecoder().decode(type, from: data) }
         if event.event != "error" || Mirror(reflecting: value).children.first?.label != "unknown" { return value }
     } catch where event.event != "error" {
         throw error
     } catch {}
+    throw sdkStreamError(data)
+}
+
+/// The error an event of a stream reports.
+internal func sdkStreamError(_ data: Data) -> SdkApiError {
     let json = try? sdkJsonDecoder().decode([String: JSONValue].self, from: data)
     var fields = json ?? [:]
     if case let .object(error)? = fields["error"] { fields.merge(error) { $1 } }
     let texts = ["code", "type"].compactMap { fields[$0]?.sdkWireValue }
-    throw SdkApiError(
+    return SdkApiError(
         code: texts.first, statusCode: 200, body: data, requestId: json?["request_id"]?.sdkWireValue ?? ""
     )
 }

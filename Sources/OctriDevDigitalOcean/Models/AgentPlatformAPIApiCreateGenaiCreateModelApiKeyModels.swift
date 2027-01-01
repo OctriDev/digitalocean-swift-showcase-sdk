@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
-/// Typed representation of the `ApiCreateModelAPIKeyInputPublic` API schema.
-public struct ApiCreateModelAPIKeyInputPublic: Codable {
+public struct ApiCreateModelAPIKeyInputPublic: Codable, Sendable {
     /// A human friendly name to identify the key
     /// - Example: "Production Key"
     public var name: String?

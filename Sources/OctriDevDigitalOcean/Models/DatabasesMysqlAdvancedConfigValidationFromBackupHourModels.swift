@@ -3,8 +3,6 @@
 
 import Foundation
 
-// DatabasesMysql domain models
-
 extension MysqlAdvancedConfig {
     func sdkValidateConstraintsFromBackupHour() throws {
         if let value = self.backupHour {

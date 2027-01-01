@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesMysql domain models
-
-/// Typed representation of the `MysqlSettings` API schema.
-public struct MysqlSettings: Codable {
+public struct MysqlSettings: Codable, Sendable {
     /// A string specifying the authentication method to be used for connections to the MySQL user account. The
     /// valid values are `mysql_native_password` or `caching_sha2_password`. If excluded when creating a new user,
     /// the default for the version of MySQL in use will be used. As of MySQL 8.0, the default is
@@ -31,7 +28,7 @@ extension MysqlSettings {
 }
 
 /// MySQL Incremental Backup configuration settings
-public struct MysqlIncrementalBackup: Codable {
+public struct MysqlIncrementalBackup: Codable, Sendable {
     /// Enable periodic incremental backups. When enabled, full_backup_week_schedule must be set. Incremental
     /// backups only store changes since the last backup, making them faster and more storage-efficient than full
     /// backups. This is particularly useful for large databases where daily full backups would be too
@@ -61,8 +58,7 @@ extension MysqlIncrementalBackup {
     }
 }
 
-/// Typed representation of the `MysqlAdvancedConfig` API schema.
-public struct MysqlAdvancedConfig: Codable {
+public struct MysqlAdvancedConfig: Codable, Sendable {
     /// The hour of day (in UTC) when backup for the service starts. New backup only starts if previous backup has
     /// already completed.
     /// - Example: 3
@@ -248,7 +244,7 @@ public struct MysqlAdvancedConfig: Codable {
     public var clear: Set<ClearableField> = []
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case innodbFtUserStopwordTable = "innodb_ft_user_stopword_table"
     }
 

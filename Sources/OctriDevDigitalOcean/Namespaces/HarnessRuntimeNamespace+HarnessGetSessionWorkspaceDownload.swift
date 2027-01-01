@@ -8,15 +8,15 @@ import Foundation
 #endif
 
 extension HarnessRuntimeNamespace {
-/// Streams the workspace payload back as `application/octet-stream` using chunked transfer encoding, followed by a
-/// fixed integrity footer. Response body layout: `<payload>` + `<footer>`, where the footer is exactly 73 bytes:
-/// `DOWSSHA1` (8 bytes) + 64-char lowercase SHA-256 hex + `\n`. The client MUST strip the trailing 73 bytes before
-/// saving, verify SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape (magic +
-/// 64 hex + newline) as a failed (truncated/corrupt) transfer. Other metadata: - `X-Workspace-Is-Archive: true` when
-/// the payload is a tar archive. - `X-Workspace-Size-Bytes` is a progress hint (not Content-Length) and excludes the
-/// footer. - The `X-Content-Sha256` trailer also carries the digest but is best-effort: edge proxies may strip HTTP
-/// trailers, so the body footer is authoritative. Concurrent transfers (upload + download) are capped server-side; over
-/// the cap the request blocks and may return 503.
+    /// Streams the workspace payload back as `application/octet-stream` using chunked transfer encoding, followed by a
+    /// fixed integrity footer. Response body layout: `<payload>` + `<footer>`, where the footer is exactly 73 bytes:
+    /// `DOWSSHA1` (8 bytes) + 64-char lowercase SHA-256 hex + `\n`. The client MUST strip the trailing 73 bytes before
+    /// saving, verify SHA-256(payload) equals the footer digest, and treat a tail that does not match this shape (magic +
+    /// 64 hex + newline) as a failed (truncated/corrupt) transfer. Other metadata: - `X-Workspace-Is-Archive: true`
+    /// when the payload is a tar archive. - `X-Workspace-Size-Bytes` is a progress hint (not Content-Length) and
+    /// excludes the footer. - The `X-Content-Sha256` trailer also carries the digest but is best-effort: edge proxies
+    /// may strip HTTP trailers, so the body footer is authoritative. Concurrent transfers (upload + download) are
+    /// capped server-side; over the cap the request blocks and may return 503.
     public func harnessGetSessionWorkspaceDownload(
         sessionId: String,
         path: String,
@@ -32,12 +32,12 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Creates an asynchronous, object-storage-backed transfer for payloads larger than the streaming path supports (> ~50
-/// MiB). Bulk bytes never traverse harness-api: the client PUTs/GETs presigned DO Spaces URLs directly. Set `direction`
-/// to `upload` or `download`. - `upload`: responds 201 with `transfer_id` + `part_size`; the client then requests
-/// per-part presigned PUT URLs, uploads them to Spaces, and calls `commit`. - `download`: responds 202 with
-/// `transfer_id`; the client polls GET until `completed` and then fetches `download_url` from Spaces. Upload and cancel
-/// currently return 501 until the sandbox backend RPCs ship; download is live.
+    /// Creates an asynchronous, object-storage-backed transfer for payloads larger than the streaming path supports (>
+    /// ~50 MiB). Bulk bytes never traverse harness-api: the client PUTs/GETs presigned DO Spaces URLs directly. Set
+    /// `direction` to `upload` or `download`. - `upload`: responds 201 with `transfer_id` + `part_size`; the client
+    /// then requests per-part presigned PUT URLs, uploads them to Spaces, and calls `commit`. - `download`: responds
+    /// 202 with `transfer_id`; the client polls GET until `completed` and then fetches `download_url` from Spaces.
+    /// Upload and cancel currently return 501 until the sandbox backend RPCs ship; download is live.
     public func harnessCreateSessionWorkspaceTransfer(
         sessionId: String,
         direction: HarnessCreateSessionWorkspaceTransferRequestBodyDirection,
@@ -61,8 +61,9 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Returns the current transfer state. For a completed download the response also carries a freshly minted presigned
-/// GET `download_url` (its TTL starts at poll time) and the payload `sha256` for client-side verification.
+    /// Returns the current transfer state. For a completed download the response also carries a freshly minted
+    /// presigned GET `download_url` (its TTL starts at poll time) and the payload `sha256` for client-side
+    /// verification.
     public func harnessGetSessionWorkspaceTransfer(
         sessionId: String,
         transferId: String,
@@ -76,8 +77,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Aborts an in-flight transfer. Idempotent: cancelling an already-terminal transfer returns `aborted: false` with the
-/// current status. The request body is optional.
+    /// Aborts an in-flight transfer. Idempotent: cancelling an already-terminal transfer returns `aborted: false` with
+    /// the current status. The request body is optional.
     public func harnessCancelSessionWorkspaceTransfer(
         sessionId: String,
         transferId: String,
@@ -93,8 +94,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Upload only. Call once, after all parts have been uploaded. Completes the multipart upload and starts the
-/// asynchronous import into the workspace. Responds 202; poll the transfer until `completed` or `failed`.
+    /// Upload only. Call once, after all parts have been uploaded. Completes the multipart upload and starts the
+    /// asynchronous import into the workspace. Responds 202; poll the transfer until `completed` or `failed`.
     public func harnessCommitSessionWorkspaceTransfer(
         sessionId: String,
         transferId: String,
@@ -110,9 +111,10 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Upload only. Pass one or more 1-based `part_numbers`; the response returns a presigned `upload_url` per part (all
-/// sharing one `expires_at`), so a client can drive parallel part uploads without a round trip per part. PUT each
-/// part's bytes directly to its URL (bypassing harness-api). If URLs expire before the PUT, request them again.
+    /// Upload only. Pass one or more 1-based `part_numbers`; the response returns a presigned `upload_url` per part
+    /// (all sharing one `expires_at`), so a client can drive parallel part uploads without a round trip per part. PUT
+    /// each part's bytes directly to its URL (bypassing harness-api). If URLs expire before the PUT, request them
+    /// again.
     public func harnessCreateSessionWorkspacePartUploadUrls(
         sessionId: String,
         transferId: String,
@@ -128,9 +130,9 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Upload a file or tar archive to a path in a session's sandbox workspace. Send the raw bytes in the request body and
-/// use `is_archive` to have the guest extract a tar stream under the destination path. Include `X-Content-Sha256` to
-/// verify the payload after it is written; uploads are capped at 500 MiB.
+    /// Upload a file or tar archive to a path in a session's sandbox workspace. Send the raw bytes in the request body
+    /// and use `is_archive` to have the guest extract a tar stream under the destination path. Include
+    /// `X-Content-Sha256` to verify the payload after it is written; uploads are capped at 500 MiB.
     ///
     /// Streams the raw request body to a path inside the sandbox workspace. Concurrent transfers (upload + download)
     /// are capped server-side; over the cap the request blocks and may return 503. The optional `X-Content-Sha256`
@@ -154,17 +156,18 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Opens a `text/event-stream` of the session's canonical events, served by the MARS data plane (OHP). Each frame is
-/// `event: <type>` plus a `data:` line holding a JSON event envelope; comment lines (`: keepalive`) arrive about every
-/// 15s and must be ignored. Decode every `data:` with one envelope parser and dispatch on the envelope's `type`. Every
-/// stream opens with a `stream.state` control frame (its `data` is a `stream_state`). Delivery is at-least-once:
-/// clients MUST de-duplicate and order by `event_id` (a ULID), never by `seq`. The same path serves two modes: - live
-/// attach (default): recent context, then an open stream that stays live until the client disconnects. Pass
-/// `Last-Event-ID` (or `cursor`) to resume strictly after the last event the client already rendered, suppressing the
-/// last-N context floor. - finite replay (`replay_only=true`): writes a bounded slice of the stored transcript and
-/// closes. This is what `doctl agents logs` uses; paginate it with `replay_from`. OHP serves recent history only
-/// (bounded by Kafka retention and an event window); it is not an archive. OHP's own errors (404/429/500/503) use the
-/// DO-standard JSON `{id, message, request_id}` envelope (cthulhu#179797 / MARSOHS-2065); the 401 comes from the edge.
+    /// Opens a `text/event-stream` of the session's canonical events, served by the MARS data plane (OHP). Each frame
+    /// is `event: <type>` plus a `data:` line holding a JSON event envelope; comment lines (`: keepalive`) arrive about
+    /// every 15s and must be ignored. Decode every `data:` with one envelope parser and dispatch on the envelope's
+    /// `type`. Every stream opens with a `stream.state` control frame (its `data` is a `stream_state`). Delivery is
+    /// at-least-once: clients MUST de-duplicate and order by `event_id` (a ULID), never by `seq`. The same path serves
+    /// two modes: - live attach (default): recent context, then an open stream that stays live until the client
+    /// disconnects. Pass `Last-Event-ID` (or `cursor`) to resume strictly after the last event the client already
+    /// rendered, suppressing the last-N context floor. - finite replay (`replay_only=true`): writes a bounded slice of
+    /// the stored transcript and closes. This is what `doctl agents logs` uses; paginate it with `replay_from`. OHP
+    /// serves recent history only (bounded by Kafka retention and an event window); it is not an archive. OHP's own
+    /// errors (404/429/500/503) use the DO-standard JSON `{id, message, request_id}` envelope (cthulhu#179797 /
+    /// MARSOHS-2065); the 401 comes from the edge.
     public func harnessGetSessionEvents(
         sessionId: String,
         replayOnly: Bool? = nil,
@@ -190,14 +193,14 @@ extension HarnessRuntimeNamespace {
 }
 
 extension HarnessRuntimeNamespace {
-/// Upgrades the request to a WebSocket and bridges it to one TCP connection on the session sandbox's guest `port`.
-/// Binary frames carry the opaque byte stream in both directions; the server closes with a descriptive WebSocket close
-/// code when the tunnel ends. This is the raw TCP tunnel; browser clients reaching the in-guest OpenHands Agent Server
-/// use the ingress URL (`GET /v2/agents/sessions/{session_id}/ingress`), which has replaced this bridge for them.
-/// WebSocket is not expressible in OpenAPI; this documents the GET that initiates the upgrade handshake (HTTP 101
-/// Switching Protocols). The handler dials the guest before upgrading, so a PAUSED session is woken and served rather
-/// than rejected. `port` must be between 1024 and 65535. A request without the WebSocket upgrade headers is answered
-/// 400 by the handshake layer.
+    /// Upgrades the request to a WebSocket and bridges it to one TCP connection on the session sandbox's guest `port`.
+    /// Binary frames carry the opaque byte stream in both directions; the server closes with a descriptive WebSocket
+    /// close code when the tunnel ends. This is the raw TCP tunnel; browser clients reaching the in-guest OpenHands
+    /// Agent Server use the ingress URL (`GET /v2/agents/sessions/{session_id}/ingress`), which has replaced this
+    /// bridge for them. WebSocket is not expressible in OpenAPI; this documents the GET that initiates the upgrade
+    /// handshake (HTTP 101 Switching Protocols). The handler dials the guest before upgrading, so a PAUSED session is
+    /// woken and served rather than rejected. `port` must be between 1024 and 65535. A request without the WebSocket
+    /// upgrade headers is answered 400 by the handshake layer.
     public func harnessGetSessionPortForward(
         sessionId: String,
         port: Int,
@@ -211,13 +214,13 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Publishes the URL on first call and returns it. Idempotent while the session runs: the same URL is returned until
-/// the session is paused, locked or rolled back, after which the next call returns a new hostname (pause and lock
-/// revoke the URL; rollback moves the session to a new sandbox, so re-fetch after resume, unlock or rollback). The URL
-/// fronts guest port 8000 (the OpenHands Agent Server, HTTP + WebSocket) and replaces the port-forward bridge for
-/// browser clients. Requests to the URL carry the caller's DO token as a Bearer header. Poll until `state` is
-/// INGRESS_URL_STATE_READY; there is no failed state. Only OpenHands sessions support ingress, and it is gated per
-/// team.
+    /// Publishes the URL on first call and returns it. Idempotent while the session runs: the same URL is returned
+    /// until the session is paused, locked or rolled back, after which the next call returns a new hostname (pause and
+    /// lock revoke the URL; rollback moves the session to a new sandbox, so re-fetch after resume, unlock or rollback).
+    /// The URL fronts guest port 8000 (the OpenHands Agent Server, HTTP + WebSocket) and replaces the port-forward
+    /// bridge for browser clients. Requests to the URL carry the caller's DO token as a Bearer header. Poll until
+    /// `state` is INGRESS_URL_STATE_READY; there is no failed state. Only OpenHands sessions support ingress, and it is
+    /// gated per team.
     public func harnessGetSessionIngress(
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -229,7 +232,7 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// team_id is stamped from the authenticated principal; never accepted from the client.
+    /// team_id is stamped from the authenticated principal; never accepted from the client.
     public func harnessListTemplates(
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -243,7 +246,7 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// team_id is stamped from the authenticated principal; never accepted from the client.
+    /// team_id is stamped from the authenticated principal; never accepted from the client.
     public func harnessListTemplatesPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -257,9 +260,9 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Creates a team-owned template by rebasing a customer OCI reference onto a base template, then kicks off a build.
-/// Supply `name`, `base_template`, and `source_oci_ref`; `base_template` must identify one of the supported base
-/// templates. The team ID is taken from the authenticated user.
+    /// Creates a team-owned template by rebasing a customer OCI reference onto a base template, then kicks off a build.
+    /// Supply `name`, `base_template`, and `source_oci_ref`; `base_template` must identify one of the supported base
+    /// templates. The team ID is taken from the authenticated user.
     ///
     /// Creates a team-owned template from a customer OCI ref rebased onto a base template. team_id is stamped from the
     /// authenticated principal.
@@ -278,7 +281,7 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// GetTemplate returns a team custom template by public id.
+    /// GetTemplate returns a team custom template by public id.
     public func harnessGetTemplate(
         templateId: String,
         requestOptions: RequestOptions? = nil
@@ -290,8 +293,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Replaces the source configuration of a team template and kicks off a new build. Supply `source_oci_ref`,
-/// `base_template`, or both to update the template; the body fields are optional.
+    /// Replaces the source configuration of a team template and kicks off a new build. Supply `source_oci_ref`,
+    /// `base_template`, or both to update the template; the body fields are optional.
     ///
     /// UpdateTemplate updates a team template's source and kicks a new build.
     public func harnessUpdateTemplate(
@@ -309,8 +312,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Deletes a team-owned custom template. Use the template ID to identify the template to remove; global templates
-/// cannot be deleted through this operation.
+    /// Deletes a team-owned custom template. Use the template ID to identify the template to remove; global templates
+    /// cannot be deleted through this operation.
     ///
     /// Global templates cannot be deleted via this API.
     public func harnessDeleteTemplate(
@@ -326,7 +329,7 @@ extension HarnessRuntimeNamespace {
 }
 
 extension HarnessRuntimeNamespace {
-/// ListTemplateBuilds returns build history for a template.
+    /// ListTemplateBuilds returns build history for a template.
     public func harnessListTemplateBuilds(
         templateId: String,
         pageSize: Int? = nil,
@@ -342,7 +345,7 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// ListTemplateBuilds returns build history for a template.
+    /// ListTemplateBuilds returns build history for a template.
     public func harnessListTemplateBuildsPaginated(
         templateId: String,
         pageSize: Int? = nil,
@@ -358,8 +361,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its
-/// status, timestamps, and any reported error.
+    /// Retrieves a single build for a template. Use the template and build UUIDs to identify the build and inspect its
+    /// status, timestamps, and any reported error.
     ///
     /// GetTemplateBuild returns a single template build.
     public func harnessGetTemplateBuild(
@@ -375,7 +378,7 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
+    /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
     public func harnessListTriggers(
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -393,7 +396,7 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
+    /// Keyset-paginated on an opaque cursor. Excludes soft-deleted triggers. Scoped to the authenticated team.
     public func harnessListTriggersPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -411,15 +414,15 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Validation is synchronous, so a mistake is a 400/409 at creation, not a silent miss at the first fire. Exactly one
-/// of `webhook` / `cron` must be present and match `kind`. kind=cron forbids a `webhook` block and requires a parseable
-/// `cron.cron_expr` and a valid IANA `cron.timezone`. session_mode=fresh requires `session_template` (a well-formed
-/// agents.yaml Agent manifest) and forbids `bound_session_id`; session_mode=reuse requires `bound_session_id` (an
-/// existing team-owned session) and forbids `session_template`. `output.mode` selects the destination block
-/// (email/slack), which is stored encrypted. `name` must be unique per team among non-deleted triggers. For webhook
-/// triggers the response includes `webhook_secret` exactly ONCE - it is never returned again. Cron triggers return no
-/// secret and carry a computed `trigger.cron.next_run_at`. The team and user identity are taken from the authenticated
-/// principal, never the body.
+    /// Validation is synchronous, so a mistake is a 400/409 at creation, not a silent miss at the first fire. Exactly
+    /// one of `webhook` / `cron` must be present and match `kind`. kind=cron forbids a `webhook` block and requires a
+    /// parseable `cron.cron_expr` and a valid IANA `cron.timezone`. session_mode=fresh requires `session_template` (a
+    /// well-formed agents.yaml Agent manifest) and forbids `bound_session_id`; session_mode=reuse requires
+    /// `bound_session_id` (an existing team-owned session) and forbids `session_template`. `output.mode` selects the
+    /// destination block (email/slack), which is stored encrypted. `name` must be unique per team among non-deleted
+    /// triggers. For webhook triggers the response includes `webhook_secret` exactly ONCE - it is never returned again.
+    /// Cron triggers return no secret and carry a computed `trigger.cron.next_run_at`. The team and user identity are
+    /// taken from the authenticated principal, never the body.
     public func harnessCreateTrigger(
         options: HarnessRuntimeMethods.HarnessCreateTriggerOptions,
         requestOptions: RequestOptions? = nil
@@ -431,8 +434,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the row even after the
-/// trigger is soft-deleted.
+    /// Returns the trigger that produced (fresh) or binds (reuse) the given session. Resolves to the row even after the
+    /// trigger is soft-deleted.
     public func harnessGetTriggerBySession(
         sessionId: String,
         requestOptions: RequestOptions? = nil
@@ -444,9 +447,9 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
-/// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
-/// always SESSION_STATUS_PAUSED here.
+    /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
+    /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status`
+    /// is always SESSION_STATUS_PAUSED here.
     public func harnessListReusableSessions(
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -462,9 +465,9 @@ extension HarnessRuntimeNamespace {
 }
 
 extension HarnessRuntimeNamespace {
-/// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
-/// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status` is
-/// always SESSION_STATUS_PAUSED here.
+    /// Returns the team's sessions in status PAUSED, for binding a session_mode=reuse trigger. The item shape is the
+    /// hosted-agents Session, so `agent_kind` and `status` use the AGENT_KIND_* / SESSION_STATUS_* spelling; `status`
+    /// is always SESSION_STATUS_PAUSED here.
     public func harnessListReusableSessionsPaginated(
         pageSize: Int? = nil,
         pageToken: String? = nil,
@@ -478,8 +481,8 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output destination, session_template
-/// env values) are never included.
+    /// GetTrigger returns a single trigger by id. Write-only fields (webhook secret, output destination,
+    /// session_template env values) are never included.
     public func harnessGetTrigger(
         triggerId: String,
         requestOptions: RequestOptions? = nil
@@ -491,10 +494,10 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Updates a trigger's mutable settings, including its name, status, prompt template, output configuration, session
-/// configuration, and schedule. Supply only the fields you want to change; `kind` and `webhook.provider` cannot be
-/// changed, and updating `session_template` replaces the stored template. Re-enabling a trigger does not produce a
-/// catch-up run, and schedule changes recompute `next_run_at`.
+    /// Updates a trigger's mutable settings, including its name, status, prompt template, output configuration, session
+    /// configuration, and schedule. Supply only the fields you want to change; `kind` and `webhook.provider` cannot be
+    /// changed, and updating `session_template` replaces the stored template. Re-enabling a trigger does not produce a
+    /// catch-up run, and schedule changes recompute `next_run_at`.
     ///
     /// Partial update: only the supplied fields change. `kind` and `webhook.provider` are immutable (409 on change).
     /// Mutable: `name` (409 on duplicate), `status` (active<->paused), `prompt_template`, `output`, `session_template`
@@ -512,9 +515,9 @@ extension HarnessRuntimeNamespace {
         )
     }
 
-/// Marks the trigger deleted, fails any pending executions, and purges the webhook secret / cron schedule. A fresh
-/// trigger owns no session; a reuse trigger only UNBINDS - it never destroys the customer's session. Execution history
-/// and by-session lookups continue to resolve to the deleted row. Returns 204 No Content on success.
+    /// Marks the trigger deleted, fails any pending executions, and purges the webhook secret / cron schedule. A fresh
+    /// trigger owns no session; a reuse trigger only UNBINDS - it never destroys the customer's session. Execution
+    /// history and by-session lookups continue to resolve to the deleted row. Returns 204 No Content on success.
     @discardableResult
     public func harnessDeleteTrigger(
         triggerId: String,

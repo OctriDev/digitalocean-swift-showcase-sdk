@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Uptime domain models
-
-/// Typed representation of the `ExistingCheckState` API schema.
-public struct ExistingCheckState: Codable, SdkResource {
-    /// Optional object value serialized in the `state` wire field.
+public struct ExistingCheckState: Codable, Sendable, SdkResource {
     public var state: State?
     public var sdkResource = SdkResourceContext()
 
@@ -28,10 +24,8 @@ extension ExistingCheckState {
 }
 
 /// A map of region to regional state
-public struct RegionalState: Codable {
-    /// Optional object value serialized in the `us_east` wire field.
+public struct RegionalState: Codable, Sendable {
     public var usEast: RegionState?
-    /// Optional object value serialized in the `eu_west` wire field.
     public var euWest: RegionState?
 
     enum CodingKeys: String, CodingKey {
@@ -53,18 +47,13 @@ extension RegionalState {
     }
 }
 
-/// Typed representation of the `PreviousOutage` API schema.
-public struct PreviousOutage: Codable {
-    /// Optional `string` value serialized in the `region` wire field.
+public struct PreviousOutage: Codable, Sendable {
     /// - Example: "us_east"
     public var region: String?
-    /// Optional `string` value serialized in the `started_at` wire field.
     /// - Example: "2022-03-17T18:04:55Z"
     public var startedAt: String?
-    /// Optional `string` value serialized in the `ended_at` wire field.
     /// - Example: "2022-03-17T18:06:55Z"
     public var endedAt: String?
-    /// Optional `integer` value serialized in the `duration_seconds` wire field.
     /// - Example: 120
     public var durationSeconds: Int?
 
@@ -93,11 +82,9 @@ extension PreviousOutage {
     }
 }
 
-/// Typed representation of the `State` API schema.
-public struct State: Codable {
+public struct State: Codable, Sendable {
     /// A map of region to regional state
     public var regions: RegionalState?
-    /// Optional object value serialized in the `previous_outage` wire field.
     public var previousOutage: PreviousOutage?
 
     enum CodingKeys: String, CodingKey {
@@ -119,15 +106,11 @@ extension State {
     }
 }
 
-/// Typed representation of the `RegionState` API schema.
-public struct RegionState: Codable {
-    /// Optional enumerated value serialized in the `status` wire field.
+public struct RegionState: Codable, Sendable {
     /// - Example: "UP"
     public var status: RegionStateStatus?
-    /// Optional `string` value serialized in the `status_changed_at` wire field.
     /// - Example: "2022-03-17T22:28:51Z"
     public var statusChangedAt: String?
-    /// Optional `number` value serialized in the `thirty_day_uptime_percentage` wire field.
     /// - Example: 97.99
     public var thirtyDayUptimePercentage: Double?
 
@@ -157,7 +140,6 @@ extension RegionState {
     }
 }
 
-/// Optional enumerated value serialized in the `status` wire field.
 public struct RegionStateStatus: SdkOpenEnum {
     public let rawValue: String
 

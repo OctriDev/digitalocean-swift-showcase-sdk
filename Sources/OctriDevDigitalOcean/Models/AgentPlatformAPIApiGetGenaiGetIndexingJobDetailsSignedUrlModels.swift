@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetIndexingJobDetailsSignedURLOutput` API schema.
-public struct ApiGetIndexingJobDetailsSignedURLOutput: Codable, SdkResource {
+public struct ApiGetIndexingJobDetailsSignedURLOutput: Codable, Sendable, SdkResource {
     /// The signed url for downloading the indexing job details
     /// - Example: "example string"
     public var signedUrl: String?

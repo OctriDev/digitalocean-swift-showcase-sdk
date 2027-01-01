@@ -7,91 +7,12 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class DigitalOcean {
-    var config: ClientConfig
-    public internal(set) lazy var actionGateway: ActionGatewayNamespace = ActionGatewayNamespace(config: config)
-    public internal(set) lazy var actionGatewayDataPlane: ActionGatewayDataPlaneNamespace =
-        ActionGatewayDataPlaneNamespace(config: config)
-    public internal(set) lazy var n1ClickApplications: Model1ClickApplicationsNamespace =
-        Model1ClickApplicationsNamespace(config: config)
-    public internal(set) lazy var account: AccountNamespace = AccountNamespace(config: config)
-    public internal(set) lazy var sshKeys: SshKeysNamespace = SshKeysNamespace(config: config)
-    public internal(set) lazy var actions: ActionsNamespace = ActionsNamespace(config: config)
-    public internal(set) lazy var addOns: AddOnsNamespace = AddOnsNamespace(config: config)
-    public internal(set) lazy var harnessRuntime: HarnessRuntimeNamespace = HarnessRuntimeNamespace(config: config)
-    public internal(set) lazy var apps: AppsNamespace = AppsNamespace(config: config)
-    public internal(set) lazy var cdnEndpoints: CdnEndpointsNamespace = CdnEndpointsNamespace(config: config)
-    public internal(set) lazy var certificates: CertificatesNamespace = CertificatesNamespace(config: config)
-    public internal(set) lazy var billing: BillingNamespace = BillingNamespace(config: config)
-    public internal(set) lazy var databases: DatabasesNamespace = DatabasesNamespace(config: config)
-    public internal(set) lazy var dedicatedInference: DedicatedInferenceNamespace =
-        DedicatedInferenceNamespace(config: config)
-    public internal(set) lazy var domains: DomainsNamespace = DomainsNamespace(config: config)
-    public internal(set) lazy var domainRecords: DomainRecordsNamespace = DomainRecordsNamespace(config: config)
-    public internal(set) lazy var droplets: DropletsNamespace = DropletsNamespace(config: config)
-    public internal(set) lazy var dropletActions: DropletActionsNamespace = DropletActionsNamespace(config: config)
-    public internal(set) lazy var dropletAutoscalePools: DropletAutoscalePoolsNamespace =
-        DropletAutoscalePoolsNamespace(config: config)
-    public internal(set) lazy var firewalls: FirewallsNamespace = FirewallsNamespace(config: config)
-    public internal(set) lazy var floatingIps: FloatingIpsNamespace = FloatingIpsNamespace(config: config)
-    public internal(set) lazy var floatingIpActions: FloatingIpActionsNamespace =
-        FloatingIpActionsNamespace(config: config)
-    public internal(set) lazy var functions: FunctionsNamespace = FunctionsNamespace(config: config)
-    public internal(set) lazy var images: ImagesNamespace = ImagesNamespace(config: config)
-    public internal(set) lazy var imageActions: ImageActionsNamespace = ImageActionsNamespace(config: config)
-    public internal(set) lazy var insights: InsightsNamespace = InsightsNamespace(config: config)
-    public internal(set) lazy var signals: SignalsNamespace = SignalsNamespace(config: config)
-    public internal(set) lazy var kubernetes: KubernetesNamespace = KubernetesNamespace(config: config)
-    public internal(set) lazy var loadBalancers: LoadBalancersNamespace = LoadBalancersNamespace(config: config)
-    public internal(set) lazy var microVmsPublicPreview: MicroVmsPublicPreviewNamespace =
-        MicroVmsPublicPreviewNamespace(config: config)
-    public internal(set) lazy var monitoring: MonitoringNamespace = MonitoringNamespace(config: config)
-    public internal(set) lazy var nfs: NfsNamespace = NfsNamespace(config: config)
-    public internal(set) lazy var nfsActions: NfsActionsNamespace = NfsActionsNamespace(config: config)
-    public internal(set) lazy var organizations: OrganizationsNamespace = OrganizationsNamespace(config: config)
-    public internal(set) lazy var partnerNetworkConnect: PartnerNetworkConnectNamespace =
-        PartnerNetworkConnectNamespace(config: config)
-    public internal(set) lazy var projects: ProjectsNamespace = ProjectsNamespace(config: config)
-    public internal(set) lazy var projectResources: ProjectResourcesNamespace =
-        ProjectResourcesNamespace(config: config)
-    public internal(set) lazy var regions: RegionsNamespace = RegionsNamespace(config: config)
-    public internal(set) lazy var containerRegistries: ContainerRegistriesNamespace =
-        ContainerRegistriesNamespace(config: config)
-    public internal(set) lazy var containerRegistry: ContainerRegistryNamespace =
-        ContainerRegistryNamespace(config: config)
-    public internal(set) lazy var reservedIps: ReservedIpsNamespace = ReservedIpsNamespace(config: config)
-    public internal(set) lazy var reservedIpActions: ReservedIpActionsNamespace =
-        ReservedIpActionsNamespace(config: config)
-    public internal(set) lazy var reservedIPv6: ReservedIPv6Namespace = ReservedIPv6Namespace(config: config)
-    public internal(set) lazy var reservedIPv6Actions: ReservedIPv6ActionsNamespace =
-        ReservedIPv6ActionsNamespace(config: config)
-    public internal(set) lazy var byoipPrefixes: ByoipPrefixesNamespace = ByoipPrefixesNamespace(config: config)
-    public internal(set) lazy var security: SecurityNamespace = SecurityNamespace(config: config)
-    public internal(set) lazy var sizes: SizesNamespace = SizesNamespace(config: config)
-    public internal(set) lazy var snapshots: SnapshotsNamespace = SnapshotsNamespace(config: config)
-    public internal(set) lazy var spacesKeys: SpacesKeysNamespace = SpacesKeysNamespace(config: config)
-    public internal(set) lazy var tags: TagsNamespace = TagsNamespace(config: config)
-    public internal(set) lazy var vectorDatabases: VectorDatabasesNamespace = VectorDatabasesNamespace(config: config)
-    public internal(set) lazy var blockStorage: BlockStorageNamespace = BlockStorageNamespace(config: config)
-    public internal(set) lazy var blockStorageActions: BlockStorageActionsNamespace =
-        BlockStorageActionsNamespace(config: config)
-    public internal(set) lazy var vpcs: VpcsNamespace = VpcsNamespace(config: config)
-    public internal(set) lazy var vpcRoutesPublicPreview: VpcRoutesPublicPreviewNamespace =
-        VpcRoutesPublicPreviewNamespace(config: config)
-    public internal(set) lazy var vpcSubnetsPublicPreview: VpcSubnetsPublicPreviewNamespace =
-        VpcSubnetsPublicPreviewNamespace(config: config)
-    public internal(set) lazy var vpcPeerings: VpcPeeringsNamespace = VpcPeeringsNamespace(config: config)
-    public internal(set) lazy var vpcNatGateways: VpcNatGatewaysNamespace = VpcNatGatewaysNamespace(config: config)
-    public internal(set) lazy var uptime: UptimeNamespace = UptimeNamespace(config: config)
-    public internal(set) lazy var agentPlatformApi: AgentPlatformApiNamespace =
-        AgentPlatformApiNamespace(config: config)
-    public internal(set) lazy var serverlessInference: ServerlessInferenceNamespace =
-        ServerlessInferenceNamespace(config: config)
-    public internal(set) lazy var agentInference: AgentInferenceNamespace = AgentInferenceNamespace(config: config)
-    public internal(set) lazy var batchInference: BatchInferenceNamespace = BatchInferenceNamespace(config: config)
+public final class DigitalOcean: Sendable {
+    private let sdkSettings: SdkLocked<ClientConfig>
+    var config: ClientConfig { sdkSettings.value }
+
     public init(config: ClientConfig) {
-        self.config = config
-        sdkRebuildNamespaces()
+        sdkSettings = SdkLocked(config)
     }
 
     /// Turns SDK logging on and configures it. Logging is OFF by default — this
@@ -101,99 +22,78 @@ public class DigitalOcean {
     /// sent. Pass `LoggingConfig(enabled: false)` to turn logging back off.
     @discardableResult
     public func setLoggingConfig(_ logging: LoggingConfig? = nil) -> LoggingConfig {
-        var current = config.logging ?? LoggingConfig()
-        if let overrides = logging {
-            if let endpoint = overrides.endpoint { current.endpoint = endpoint }
-            if let apiKey = overrides.apiKey { current.apiKey = apiKey }
-            if let environment = overrides.environment { current.environment = environment }
-            if let release = overrides.release { current.release = release }
-            if let user = overrides.user { current.user = user }
-            if let tags = overrides.tags { current.tags = tags }
-            current.filterPii = overrides.filterPii
-        }
-        // Opting in IS the point of this call, so enabled flips to true unless the
-        // caller explicitly said false — which makes this the off switch too.
-        current.enabled = logging?.enabled ?? true
-        config.logging = current
-        sdkRebuildNamespaces()
-        return current
+        sdkSettings.update { $0.changeLogging(logging) }
     }
 
-    private func sdkRebuildNamespaces() {
-        sdkRebuildActionGatewayToNfs()
-        sdkRebuildNfsActionsToBatchInference()
+    public var actionGateway: ActionGatewayNamespace { ActionGatewayNamespace(config: config) }
+    public var actionGatewayDataPlane: ActionGatewayDataPlaneNamespace {
+        ActionGatewayDataPlaneNamespace(config: config)
     }
-}
-
-extension DigitalOcean {
-    func sdkRebuildActionGatewayToNfs() {
-        self.actionGateway = ActionGatewayNamespace(config: self.config)
-        self.actionGatewayDataPlane = ActionGatewayDataPlaneNamespace(config: self.config)
-        self.n1ClickApplications = Model1ClickApplicationsNamespace(config: self.config)
-        self.account = AccountNamespace(config: self.config)
-        self.sshKeys = SshKeysNamespace(config: self.config)
-        self.actions = ActionsNamespace(config: self.config)
-        self.addOns = AddOnsNamespace(config: self.config)
-        self.harnessRuntime = HarnessRuntimeNamespace(config: self.config)
-        self.apps = AppsNamespace(config: self.config)
-        self.cdnEndpoints = CdnEndpointsNamespace(config: self.config)
-        self.certificates = CertificatesNamespace(config: self.config)
-        self.billing = BillingNamespace(config: self.config)
-        self.databases = DatabasesNamespace(config: self.config)
-        self.dedicatedInference = DedicatedInferenceNamespace(config: self.config)
-        self.domains = DomainsNamespace(config: self.config)
-        self.domainRecords = DomainRecordsNamespace(config: self.config)
-        self.droplets = DropletsNamespace(config: self.config)
-        self.dropletActions = DropletActionsNamespace(config: self.config)
-        self.dropletAutoscalePools = DropletAutoscalePoolsNamespace(config: self.config)
-        self.firewalls = FirewallsNamespace(config: self.config)
-        self.floatingIps = FloatingIpsNamespace(config: self.config)
-        self.floatingIpActions = FloatingIpActionsNamespace(config: self.config)
-        self.functions = FunctionsNamespace(config: self.config)
-        self.images = ImagesNamespace(config: self.config)
-        self.imageActions = ImageActionsNamespace(config: self.config)
-        self.insights = InsightsNamespace(config: self.config)
-        self.signals = SignalsNamespace(config: self.config)
-        self.kubernetes = KubernetesNamespace(config: self.config)
-        self.loadBalancers = LoadBalancersNamespace(config: self.config)
-        self.microVmsPublicPreview = MicroVmsPublicPreviewNamespace(config: self.config)
-        self.monitoring = MonitoringNamespace(config: self.config)
-        self.nfs = NfsNamespace(config: self.config)
+    public var n1ClickApplications: Model1ClickApplicationsNamespace {
+        Model1ClickApplicationsNamespace(config: config)
     }
-}
-
-extension DigitalOcean {
-    func sdkRebuildNfsActionsToBatchInference() {
-        self.nfsActions = NfsActionsNamespace(config: self.config)
-        self.organizations = OrganizationsNamespace(config: self.config)
-        self.partnerNetworkConnect = PartnerNetworkConnectNamespace(config: self.config)
-        self.projects = ProjectsNamespace(config: self.config)
-        self.projectResources = ProjectResourcesNamespace(config: self.config)
-        self.regions = RegionsNamespace(config: self.config)
-        self.containerRegistries = ContainerRegistriesNamespace(config: self.config)
-        self.containerRegistry = ContainerRegistryNamespace(config: self.config)
-        self.reservedIps = ReservedIpsNamespace(config: self.config)
-        self.reservedIpActions = ReservedIpActionsNamespace(config: self.config)
-        self.reservedIPv6 = ReservedIPv6Namespace(config: self.config)
-        self.reservedIPv6Actions = ReservedIPv6ActionsNamespace(config: self.config)
-        self.byoipPrefixes = ByoipPrefixesNamespace(config: self.config)
-        self.security = SecurityNamespace(config: self.config)
-        self.sizes = SizesNamespace(config: self.config)
-        self.snapshots = SnapshotsNamespace(config: self.config)
-        self.spacesKeys = SpacesKeysNamespace(config: self.config)
-        self.tags = TagsNamespace(config: self.config)
-        self.vectorDatabases = VectorDatabasesNamespace(config: self.config)
-        self.blockStorage = BlockStorageNamespace(config: self.config)
-        self.blockStorageActions = BlockStorageActionsNamespace(config: self.config)
-        self.vpcs = VpcsNamespace(config: self.config)
-        self.vpcRoutesPublicPreview = VpcRoutesPublicPreviewNamespace(config: self.config)
-        self.vpcSubnetsPublicPreview = VpcSubnetsPublicPreviewNamespace(config: self.config)
-        self.vpcPeerings = VpcPeeringsNamespace(config: self.config)
-        self.vpcNatGateways = VpcNatGatewaysNamespace(config: self.config)
-        self.uptime = UptimeNamespace(config: self.config)
-        self.agentPlatformApi = AgentPlatformApiNamespace(config: self.config)
-        self.serverlessInference = ServerlessInferenceNamespace(config: self.config)
-        self.agentInference = AgentInferenceNamespace(config: self.config)
-        self.batchInference = BatchInferenceNamespace(config: self.config)
+    public var account: AccountNamespace { AccountNamespace(config: config) }
+    public var sshKeys: SshKeysNamespace { SshKeysNamespace(config: config) }
+    public var actions: ActionsNamespace { ActionsNamespace(config: config) }
+    public var addOns: AddOnsNamespace { AddOnsNamespace(config: config) }
+    public var harnessRuntime: HarnessRuntimeNamespace { HarnessRuntimeNamespace(config: config) }
+    public var apps: AppsNamespace { AppsNamespace(config: config) }
+    public var cdnEndpoints: CdnEndpointsNamespace { CdnEndpointsNamespace(config: config) }
+    public var certificates: CertificatesNamespace { CertificatesNamespace(config: config) }
+    public var billing: BillingNamespace { BillingNamespace(config: config) }
+    public var databases: DatabasesNamespace { DatabasesNamespace(config: config) }
+    public var dedicatedInference: DedicatedInferenceNamespace { DedicatedInferenceNamespace(config: config) }
+    public var domains: DomainsNamespace { DomainsNamespace(config: config) }
+    public var domainRecords: DomainRecordsNamespace { DomainRecordsNamespace(config: config) }
+    public var droplets: DropletsNamespace { DropletsNamespace(config: config) }
+    public var dropletActions: DropletActionsNamespace { DropletActionsNamespace(config: config) }
+    public var dropletAutoscalePools: DropletAutoscalePoolsNamespace { DropletAutoscalePoolsNamespace(config: config) }
+    public var firewalls: FirewallsNamespace { FirewallsNamespace(config: config) }
+    public var floatingIps: FloatingIpsNamespace { FloatingIpsNamespace(config: config) }
+    public var floatingIpActions: FloatingIpActionsNamespace { FloatingIpActionsNamespace(config: config) }
+    public var functions: FunctionsNamespace { FunctionsNamespace(config: config) }
+    public var images: ImagesNamespace { ImagesNamespace(config: config) }
+    public var imageActions: ImageActionsNamespace { ImageActionsNamespace(config: config) }
+    public var insights: InsightsNamespace { InsightsNamespace(config: config) }
+    public var signals: SignalsNamespace { SignalsNamespace(config: config) }
+    public var kubernetes: KubernetesNamespace { KubernetesNamespace(config: config) }
+    public var loadBalancers: LoadBalancersNamespace { LoadBalancersNamespace(config: config) }
+    public var microVmsPublicPreview: MicroVmsPublicPreviewNamespace { MicroVmsPublicPreviewNamespace(config: config) }
+    public var monitoring: MonitoringNamespace { MonitoringNamespace(config: config) }
+    public var nfs: NfsNamespace { NfsNamespace(config: config) }
+    public var nfsActions: NfsActionsNamespace { NfsActionsNamespace(config: config) }
+    public var organizations: OrganizationsNamespace { OrganizationsNamespace(config: config) }
+    public var partnerNetworkConnect: PartnerNetworkConnectNamespace { PartnerNetworkConnectNamespace(config: config) }
+    public var projects: ProjectsNamespace { ProjectsNamespace(config: config) }
+    public var projectResources: ProjectResourcesNamespace { ProjectResourcesNamespace(config: config) }
+    public var regions: RegionsNamespace { RegionsNamespace(config: config) }
+    public var containerRegistries: ContainerRegistriesNamespace { ContainerRegistriesNamespace(config: config) }
+    public var containerRegistry: ContainerRegistryNamespace { ContainerRegistryNamespace(config: config) }
+    public var reservedIps: ReservedIpsNamespace { ReservedIpsNamespace(config: config) }
+    public var reservedIpActions: ReservedIpActionsNamespace { ReservedIpActionsNamespace(config: config) }
+    public var reservedIPv6: ReservedIPv6Namespace { ReservedIPv6Namespace(config: config) }
+    public var reservedIPv6Actions: ReservedIPv6ActionsNamespace { ReservedIPv6ActionsNamespace(config: config) }
+    public var byoipPrefixes: ByoipPrefixesNamespace { ByoipPrefixesNamespace(config: config) }
+    public var security: SecurityNamespace { SecurityNamespace(config: config) }
+    public var sizes: SizesNamespace { SizesNamespace(config: config) }
+    public var snapshots: SnapshotsNamespace { SnapshotsNamespace(config: config) }
+    public var spacesKeys: SpacesKeysNamespace { SpacesKeysNamespace(config: config) }
+    public var tags: TagsNamespace { TagsNamespace(config: config) }
+    public var vectorDatabases: VectorDatabasesNamespace { VectorDatabasesNamespace(config: config) }
+    public var blockStorage: BlockStorageNamespace { BlockStorageNamespace(config: config) }
+    public var blockStorageActions: BlockStorageActionsNamespace { BlockStorageActionsNamespace(config: config) }
+    public var vpcs: VpcsNamespace { VpcsNamespace(config: config) }
+    public var vpcRoutesPublicPreview: VpcRoutesPublicPreviewNamespace {
+        VpcRoutesPublicPreviewNamespace(config: config)
     }
+    public var vpcSubnetsPublicPreview: VpcSubnetsPublicPreviewNamespace {
+        VpcSubnetsPublicPreviewNamespace(config: config)
+    }
+    public var vpcPeerings: VpcPeeringsNamespace { VpcPeeringsNamespace(config: config) }
+    public var vpcNatGateways: VpcNatGatewaysNamespace { VpcNatGatewaysNamespace(config: config) }
+    public var uptime: UptimeNamespace { UptimeNamespace(config: config) }
+    public var agentPlatformApi: AgentPlatformApiNamespace { AgentPlatformApiNamespace(config: config) }
+    public var serverlessInference: ServerlessInferenceNamespace { ServerlessInferenceNamespace(config: config) }
+    public var agentInference: AgentInferenceNamespace { AgentInferenceNamespace(config: config) }
+    public var batchInference: BatchInferenceNamespace { BatchInferenceNamespace(config: config) }
 }

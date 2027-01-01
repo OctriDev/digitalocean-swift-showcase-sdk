@@ -3,8 +3,6 @@
 
 import Foundation
 
-// AgentPlatformAPIApiSimulation domain models
-
 /// Sortable fields for listing simulation runs. - SIMULATION_RUN_SORT_FIELD_CREATED_AT: Sort by creation date.
 /// Default. - SIMULATION_RUN_SORT_FIELD_NAME: Sort by customer-supplied run name (case-insensitive). -
 /// SIMULATION_RUN_SORT_FIELD_STATUS: Sort by status using lifecycle order (pending → running → terminal). -

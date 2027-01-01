@@ -3,10 +3,8 @@
 
 import Foundation
 
-// HarnessRuntimeAgent domain models
-
 /// Clone body: required new name plus write-only credentials for any declared slots. No lineage field.
-public struct AgentConfigCloneRequest: Codable {
+public struct AgentConfigCloneRequest: Codable, Sendable {
     /// New config name, unique among the team's active configs.
     public var name: String
     /// Write-only map from tenantSecret logical slot to plaintext. Required when the source declares those slots;

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// ListOpenAIAPIKeysOutput is used to return the list of OpenAI API keys for a specific agent.
-public struct ApiListOpenAIAPIKeysOutput: Codable, SdkResource {
+public struct ApiListOpenAIAPIKeysOutput: Codable, Sendable, SdkResource {
     /// Api key infos
     public var apiKeyInfos: [ApiOpenAIAPIKeyInfo]?
     /// Links to other pages

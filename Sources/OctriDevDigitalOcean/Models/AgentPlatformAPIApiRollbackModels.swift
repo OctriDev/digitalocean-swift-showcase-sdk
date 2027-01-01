@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiRollback domain models
-
-/// Typed representation of the `ApiRollbackToAgentVersionOutput` API schema.
-public struct ApiRollbackToAgentVersionOutput: Codable, SdkResource {
+public struct ApiRollbackToAgentVersionOutput: Codable, Sendable, SdkResource {
     /// An alternative way to provide auth information. for internal use only.
     public var auditHeader: ApiAuditHeader?
     /// Unique identifier
@@ -33,8 +30,7 @@ extension ApiRollbackToAgentVersionOutput {
     }
 }
 
-/// Typed representation of the `ApiRollbackToAgentVersionInputPublic` API schema.
-public struct ApiRollbackToAgentVersionInputPublic: Codable {
+public struct ApiRollbackToAgentVersionInputPublic: Codable, Sendable {
     /// Agent unique identifier
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
     public var uuid: String?

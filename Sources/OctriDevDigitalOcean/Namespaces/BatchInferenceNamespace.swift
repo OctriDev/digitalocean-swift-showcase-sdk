@@ -7,14 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class BatchInferenceNamespace {
+public final class BatchInferenceNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// Creates a file record and returns a `file_id` plus a short-lived presigned `PUT` URL (typically valid for ~15
-/// minutes). Upload the raw JSONL bytes to `upload_url` (see `PUT /{upload_path}`) before calling `POST /v1/batches`.
+    /// Creates a file record and returns a `file_id` plus a short-lived presigned `PUT` URL (typically valid for ~15
+    /// minutes). Upload the raw JSONL bytes to `upload_url` (see `PUT /{upload_path}`) before calling `POST
+    /// /v1/batches`.
     public func inferenceCreateBatchFile(
         fileName: String,
         requestOptions: RequestOptions? = nil
@@ -26,9 +27,9 @@ public class BatchInferenceNamespace {
         )
     }
 
-/// Uploads raw JSONL bytes to the presigned URL returned by `POST /v1/batches/files`. Use the returned `upload_url`
-/// verbatim and send the bytes as `application/octet-stream` or omit `Content-Type` to avoid signature mismatches. The
-/// upload must complete before `POST /v1/batches` checks the object with a `HEAD` request.
+    /// Uploads raw JSONL bytes to the presigned URL returned by `POST /v1/batches/files`. Use the returned `upload_url`
+    /// verbatim and send the bytes as `application/octet-stream` or omit `Content-Type` to avoid signature mismatches.
+    /// The upload must complete before `POST /v1/batches` checks the object with a `HEAD` request.
     ///
     /// Uploads the raw JSONL bytes to the presigned `upload_url` returned by `POST /v1/batches/files`. **The URL is
     /// dynamic — do not construct it.** Use the `upload_url` value from the previous step verbatim. Its host, path, and
@@ -50,9 +51,10 @@ public class BatchInferenceNamespace {
         )
     }
 
-/// Submits a batch job against a previously uploaded JSONL input file. The upload must have completed before this call;
-/// otherwise the request is rejected. Supply a unique `request_id` to make the submission idempotent — retries with the
-/// same value return the existing job. When `provider` is `openai`, the `url` on each JSONL line must match `endpoint`.
+    /// Submits a batch job against a previously uploaded JSONL input file. The upload must have completed before this
+    /// call; otherwise the request is rejected. Supply a unique `request_id` to make the submission idempotent —
+    /// retries with the same value return the existing job. When `provider` is `openai`, the `url` on each JSONL line
+    /// must match `endpoint`.
     public func inferenceCreateBatch(
         fileId: String,
         provider: BatchCreateRequestProvider,
@@ -74,8 +76,8 @@ public class BatchInferenceNamespace {
         )
     }
 
-/// Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and `after` to
-/// page forward using the `last_id` from the previous response.
+    /// Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and
+    /// `after` to page forward using the `last_id` from the previous response.
     public func inferenceListBatches(
         after: String? = nil,
         limit: Int? = nil,
@@ -91,8 +93,8 @@ public class BatchInferenceNamespace {
         )
     }
 
-/// Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and `after` to
-/// page forward using the `last_id` from the previous response.
+    /// Returns a cursor-paginated list of batch jobs, ordered newest first. Use `limit` to control page size and
+    /// `after` to page forward using the `last_id` from the previous response.
     public func inferenceListBatchesPaginated(
         after: String? = nil,
         limit: Int? = nil,
@@ -108,8 +110,8 @@ public class BatchInferenceNamespace {
         )
     }
 
-/// Returns the current state of a batch job. Poll until `status` reaches a terminal value (`completed`, `failed`,
-/// `expired`, or `cancelled`).
+    /// Returns the current state of a batch job. Poll until `status` reaches a terminal value (`completed`, `failed`,
+    /// `expired`, or `cancelled`).
     public func inferenceGetBatch(batchId: String, requestOptions: RequestOptions? = nil) async throws -> Batch {
         return try await BatchInferenceMethods.inferenceGetBatch(
             config: config,
@@ -118,10 +120,11 @@ public class BatchInferenceNamespace {
         )
     }
 
-/// Returns short-lived presigned download URLs for the output (and optional error sidecar) of a completed batch job. If
-/// results are not yet ready, the response sets `result_available: false` or returns `412 Precondition Failed`; in both
-/// cases, keep polling batch status and retry. Download the artifacts soon after fetching — the URLs are short-lived.
-/// Result files themselves are retained for up to 30 days after the job completes, after which they are deleted.
+    /// Returns short-lived presigned download URLs for the output (and optional error sidecar) of a completed batch
+    /// job. If results are not yet ready, the response sets `result_available: false` or returns `412 Precondition
+    /// Failed`; in both cases, keep polling batch status and retry. Download the artifacts soon after fetching — the
+    /// URLs are short-lived. Result files themselves are retained for up to 30 days after the job completes, after
+    /// which they are deleted.
     public func inferenceGetBatchResults(
         batchId: String,
         requestOptions: RequestOptions? = nil
@@ -133,11 +136,11 @@ public class BatchInferenceNamespace {
         )
     }
 
-/// Requests cancellation of a batch job. The job transitions to `cancelling` and, once in-flight requests drain, to
-/// `cancelled`. Jobs already in a terminal state (`completed`, `failed`, `expired`, `cancelled`) cannot be cancelled
-/// and return `409 Conflict`. Cancellation is also rejected with `409 Conflict` while the job has not yet been
-/// submitted to the upstream provider — there is nothing to cancel until the provider batch id is assigned. Partial
-/// results produced before cancellation remain available via `GET /v1/batches/{batch_id}/results`.
+    /// Requests cancellation of a batch job. The job transitions to `cancelling` and, once in-flight requests drain, to
+    /// `cancelled`. Jobs already in a terminal state (`completed`, `failed`, `expired`, `cancelled`) cannot be
+    /// cancelled and return `409 Conflict`. Cancellation is also rejected with `409 Conflict` while the job has not yet
+    /// been submitted to the upstream provider — there is nothing to cancel until the provider batch id is assigned.
+    /// Partial results produced before cancellation remain available via `GET /v1/batches/{batch_id}/results`.
     public func inferenceCancelBatch(batchId: String, requestOptions: RequestOptions? = nil) async throws -> Batch {
         return try await BatchInferenceMethods.inferenceCancelBatch(
             config: config,

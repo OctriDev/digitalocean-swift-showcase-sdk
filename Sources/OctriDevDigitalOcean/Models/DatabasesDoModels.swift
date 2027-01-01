@@ -3,10 +3,8 @@
 
 import Foundation
 
-// DatabasesDo domain models
-
 /// DigitalOcean-specific settings for the database cluster.
-public struct DoSettings: Codable {
+public struct DoSettings: Codable, Sendable {
     /// An array of custom CNAMEs for the database cluster. Each CNAME must be a valid RFC 1123 hostname (e.g.,
     /// "db.example.com"). Maximum of 16 CNAMEs allowed, each up to 253 characters.
     /// - Example: ["db.example.com","database.myapp.io"]
@@ -34,8 +32,7 @@ extension DoSettings {
     }
 }
 
-/// Typed representation of the `DoSettingsResponse` API schema.
-public struct DoSettingsResponse: Codable, SdkResource {
+public struct DoSettingsResponse: Codable, Sendable, SdkResource {
     /// DigitalOcean-specific settings for the database cluster.
     public var doSettings: DoSettings
     public var sdkResource = SdkResourceContext()

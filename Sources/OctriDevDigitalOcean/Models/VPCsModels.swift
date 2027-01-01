@@ -3,12 +3,9 @@
 
 import Foundation
 
-// VPCs domain models
-
 public typealias Urn2 = String
 
-/// Typed representation of the `VpcCreate` API schema.
-public struct VpcCreate: Codable {
+public struct VpcCreate: Codable, Sendable {
     /// The slug identifier for the region where the VPC will be created.
     /// - Example: "nyc1"
     public var region: String?
@@ -38,9 +35,7 @@ extension VpcCreate {
     }
 }
 
-/// Typed representation of the `VpcPeeringResponse` API schema.
-public struct VpcPeeringResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `peering` wire field.
+public struct VpcPeeringResponse: Codable, Sendable, SdkResource {
     public var peering: VpcPeering?
     public var sdkResource = SdkResourceContext()
 
@@ -60,12 +55,9 @@ extension VpcPeeringResponse {
     }
 }
 
-/// Typed representation of the `VpcMembers` API schema.
-public struct VpcMembers: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct VpcMembers: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var members: [VpcMember]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -91,12 +83,9 @@ extension VpcMembers {
     }
 }
 
-/// Typed representation of the `AllVpcs` API schema.
-public struct AllVpcs: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AllVpcs: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var vpcs: [Vpc]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -122,8 +111,7 @@ extension AllVpcs {
     }
 }
 
-/// Typed representation of the `Vpc` API schema.
-public struct Vpc: Codable {
+public struct Vpc: Codable, Sendable {
     /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
     /// - Example: "env.prod-vpc"
     public var name: String?
@@ -240,8 +228,7 @@ extension Vpc {
     }
 }
 
-/// Typed representation of the `VpcBase` API schema.
-public struct VpcBase: Codable {
+public struct VpcBase: Codable, Sendable {
     /// A unique ID that can be used to identify and reference the VPC.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var id: String?
@@ -300,12 +287,9 @@ extension VpcBase {
     }
 }
 
-/// Typed representation of the `VpcPeerings` API schema.
-public struct VpcPeerings: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct VpcPeerings: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var peerings: [VpcPeering]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -331,8 +315,7 @@ extension VpcPeerings {
     }
 }
 
-/// Typed representation of the `VpcDefault` API schema.
-public struct VpcDefault: Codable {
+public struct VpcDefault: Codable, Sendable {
     /// A boolean value indicating whether or not the VPC is the default network for the region. All applicable
     /// resources are placed into the default VPC network unless otherwise specified during their creation. The
     /// `default` field cannot be unset from `true`. If you want to set a new default VPC network, update the
@@ -357,8 +340,7 @@ extension VpcDefault {
     }
 }
 
-/// Typed representation of the `VpcUpdatable` API schema.
-public struct VpcUpdatable: Codable {
+public struct VpcUpdatable: Codable, Sendable {
     /// The name of the VPC. Must be unique and may only contain alphanumeric characters, dashes, and periods.
     /// - Example: "env.prod-vpc"
     public var name: String?
@@ -397,9 +379,7 @@ extension VpcUpdatable {
     }
 }
 
-/// Typed representation of the `ExistingVpc` API schema.
-public struct ExistingVpc: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc` wire field.
+public struct ExistingVpc: Codable, Sendable, SdkResource {
     public var vpc: Vpc?
     public var sdkResource = SdkResourceContext()
 

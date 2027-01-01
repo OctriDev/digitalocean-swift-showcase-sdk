@@ -8,9 +8,9 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// Shows configuration parameters for an existing database cluster by sending a GET request to
-/// `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which is set to an object
-/// containing any database configuration parameters.
+    /// Shows configuration parameters for an existing database cluster by sending a GET request to
+    /// `/v2/databases/$DATABASE_ID/config`. The response is a JSON object with a `config` key, which is set to an
+    /// object containing any database configuration parameters.
     public func getConfig(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -22,9 +22,9 @@ extension DatabasesNamespace {
         )
     }
 
-/// Updates configuration settings for an existing database cluster. Supply `config` with the settings you want to
-/// change; the available settings depend on the cluster's database engine. Use the cluster's UUID to target the
-/// configuration.
+    /// Updates configuration settings for an existing database cluster. Supply `config` with the settings you want to
+    /// change; the available settings depend on the cluster's database engine. Use the cluster's UUID to target the
+    /// configuration.
     ///
     /// To update the configuration for an existing database cluster, send a PATCH request to
     /// `/v2/databases/$DATABASE_ID/config`.

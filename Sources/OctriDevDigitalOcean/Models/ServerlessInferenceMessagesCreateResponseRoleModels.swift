@@ -3,18 +3,6 @@
 
 import Foundation
 
-// ServerlessInferenceMessages domain models
-
-/// DigitalOcean extension for preferred inference speed. Ignored when not supported.
-public struct MessagesCreateRequestSpeed: SdkOpenEnum {
-    public let rawValue: String
-
-    public init(rawValue: String) { self.rawValue = rawValue }
-
-    public static let standard: Self = "standard"
-    public static let fast: Self = "fast"
-}
-
 /// Always `assistant` for this response.
 public struct MessagesCreateResponseRole: SdkOpenEnum {
     public let rawValue: String
@@ -24,8 +12,7 @@ public struct MessagesCreateResponseRole: SdkOpenEnum {
     public static let assistant: Self = "assistant"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum MessagesToolResultBlockParamType: String, CaseIterable, Codable {
+public enum MessagesToolResultBlockParamType: String, CaseIterable, Codable, Sendable {
     case toolResult = "tool_result"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -52,8 +39,7 @@ public struct MessagesApiMessageParamRole: SdkOpenEnum {
     public static let assistant: Self = "assistant"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum MessagesResponseTextBlockType: String, CaseIterable, Codable {
+public enum MessagesResponseTextBlockType: String, CaseIterable, Codable, Sendable {
     case text
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -81,8 +67,7 @@ public struct MessagesToolChoiceParamObjectType: SdkOpenEnum {
     public static let tool: Self = "tool"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum MessagesToolUseBlockParamType: String, CaseIterable, Codable {
+public enum MessagesToolUseBlockParamType: String, CaseIterable, Codable, Sendable {
     case toolUse = "tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
@@ -99,8 +84,7 @@ public enum MessagesToolUseBlockParamType: String, CaseIterable, Codable {
     }
 }
 
-/// Required enumerated value serialized in the `type` wire field.
-public enum MessagesResponseToolUseBlockType: String, CaseIterable, Codable {
+public enum MessagesResponseToolUseBlockType: String, CaseIterable, Codable, Sendable {
     case toolUse = "tool_use"
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()

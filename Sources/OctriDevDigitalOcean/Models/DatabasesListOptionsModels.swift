@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Optional object value serialized in the `version_availability` wire field.
-public struct OptionsVersionAvailability: Codable {
+public struct OptionsVersionAvailability: Codable, Sendable {
     /// An array of objects, each indicating the version end-of-life, end-of-availability for various database
     /// engines
     public var kafka: DatabaseVersionAvailabilities?
@@ -85,8 +82,7 @@ extension OptionsVersionAvailability {
     }
 }
 
-/// Optional object value serialized in the `advanced_pg` wire field.
-public struct OptionsOptionsAdvancedPg: Codable {
+public struct OptionsOptionsAdvancedPg: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -120,8 +116,7 @@ extension OptionsOptionsAdvancedPg {
     }
 }
 
-/// Optional object value serialized in the `valkey` wire field.
-public struct OptionsOptionsValkey: Codable {
+public struct OptionsOptionsValkey: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -155,8 +150,7 @@ extension OptionsOptionsValkey {
     }
 }
 
-/// Optional object value serialized in the `mysql` wire field.
-public struct OptionsOptionsMysql: Codable {
+public struct OptionsOptionsMysql: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -190,25 +184,15 @@ extension OptionsOptionsMysql {
     }
 }
 
-/// Optional object value serialized in the `options` wire field.
-public struct OptionsOptions: Codable {
-    /// Optional object value serialized in the `kafka` wire field.
+public struct OptionsOptions: Codable, Sendable {
     public var kafka: OptionsOptionsKafka?
-    /// Optional object value serialized in the `mongodb` wire field.
     public var mongodb: OptionsOptionsMongodb?
-    /// Optional object value serialized in the `pg` wire field.
     public var pg: OptionsOptionsPg?
-    /// Optional object value serialized in the `mysql` wire field.
     public var mysql: OptionsOptionsMysql?
-    /// Optional object value serialized in the `redis` wire field.
     public var redis: OptionsOptionsRedis?
-    /// Optional object value serialized in the `valkey` wire field.
     public var valkey: OptionsOptionsValkey?
-    /// Optional object value serialized in the `opensearch` wire field.
     public var opensearch: OptionsOptionsOpensearch?
-    /// Optional object value serialized in the `advanced_pg` wire field.
     public var advancedPg: OptionsOptionsAdvancedPg?
-    /// Optional object value serialized in the `advanced_mysql` wire field.
     public var advancedMysql: OptionsOptionsAdvancedMysql?
 
     enum CodingKeys: String, CodingKey {
@@ -261,8 +245,7 @@ extension OptionsOptions {
     }
 }
 
-/// Optional object value serialized in the `opensearch` wire field.
-public struct OptionsOptionsOpensearch: Codable {
+public struct OptionsOptionsOpensearch: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -296,8 +279,7 @@ extension OptionsOptionsOpensearch {
     }
 }
 
-/// Optional object value serialized in the `kafka` wire field.
-public struct OptionsOptionsKafka: Codable {
+public struct OptionsOptionsKafka: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -331,8 +313,7 @@ extension OptionsOptionsKafka {
     }
 }
 
-/// Optional object value serialized in the `pg` wire field.
-public struct OptionsOptionsPg: Codable {
+public struct OptionsOptionsPg: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -366,8 +347,7 @@ extension OptionsOptionsPg {
     }
 }
 
-/// Optional object value serialized in the `advanced_mysql` wire field.
-public struct OptionsOptionsAdvancedMysql: Codable {
+public struct OptionsOptionsAdvancedMysql: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -401,8 +381,7 @@ extension OptionsOptionsAdvancedMysql {
     }
 }
 
-/// Optional object value serialized in the `redis` wire field.
-public struct OptionsOptionsRedis: Codable {
+public struct OptionsOptionsRedis: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?
@@ -436,11 +415,8 @@ extension OptionsOptionsRedis {
     }
 }
 
-/// Typed representation of the `Options` API schema.
-public struct Options: Codable, SdkResource {
-    /// Optional object value serialized in the `options` wire field.
+public struct Options: Codable, Sendable, SdkResource {
     public var options: OptionsOptions?
-    /// Optional object value serialized in the `version_availability` wire field.
     public var versionAvailability: OptionsVersionAvailability?
     public var sdkResource = SdkResourceContext()
 
@@ -463,8 +439,7 @@ extension Options {
     }
 }
 
-/// Optional object value serialized in the `mongodb` wire field.
-public struct OptionsOptionsMongodb: Codable {
+public struct OptionsOptionsMongodb: Codable, Sendable {
     /// An array of strings containing the names of available regions
     /// - Example: ["ams3","blr1"]
     public var regions: [String]?

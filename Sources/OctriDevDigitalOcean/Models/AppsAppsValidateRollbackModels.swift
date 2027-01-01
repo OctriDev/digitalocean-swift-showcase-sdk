@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AppsApps domain models
-
-/// Typed representation of the `AppsValidateRollback` API schema.
-public struct AppsValidateRollback: Codable, SdkResource {
+public struct AppsValidateRollback: Codable, Sendable, SdkResource {
     /// Indicates whether the app can be rolled back to the specified deployment.
     public var valid: Bool?
     /// Contains the failing condition that is causing the rollback to be invalid.

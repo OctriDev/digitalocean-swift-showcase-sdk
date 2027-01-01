@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
 /// Response containing a list of custom models (public)
-public struct ApiListCustomModelsOutputPublic: Codable, SdkResource {
+public struct ApiListCustomModelsOutputPublic: Codable, Sendable, SdkResource {
     /// Links to other pages
     public var links: ApiLinks?
     /// Maximum number of custom models allowed for this team's tier

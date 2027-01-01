@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Typed representation of the `DatabaseClusterResize` API schema.
-public struct DatabaseClusterResize: Codable {
+public struct DatabaseClusterResize: Codable, Sendable {
     /// A slug identifier representing desired the size of the nodes in the database cluster.
     /// - Example: "db-s-4vcpu-8gb"
     public var size: String

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// LoadBalancers domain models
-
-/// Typed representation of the `LoadBalancerBaseRequest` API schema.
-public struct LoadBalancerBaseRequest: Codable {
+public struct LoadBalancerBaseRequest: Codable, Sendable {
     /// An array of objects specifying the forwarding rules for a load balancer.
     public var forwardingRules: [ForwardingRule]
     /// A human-readable name for a load balancer instance.

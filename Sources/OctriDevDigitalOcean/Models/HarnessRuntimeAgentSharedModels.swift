@@ -3,17 +3,11 @@
 
 import Foundation
 
-// HarnessRuntimeAgent domain models
-
-/// Typed representation of the `AgentConfigCredentialSlot` API schema.
-public struct AgentConfigCredentialSlot: Codable {
-    /// Required `string` value serialized in the `name` wire field.
+public struct AgentConfigCredentialSlot: Codable, Sendable {
     /// - Example: "OPENAI_API_KEY"
     public var name: String
-    /// Optional enumerated value serialized in the `source` wire field.
     /// - Example: "tenantSecret"
     public var source: AgentConfigCredentialSlotSource?
-    /// Optional `string` value serialized in the `provider` wire field.
     /// - Example: "openai"
     public var provider: String?
 
@@ -39,15 +33,12 @@ extension AgentConfigCredentialSlot {
     }
 }
 
-/// Required object value serialized in the `mounts[]` wire field.
-public struct AgentManifestSpecSandboxMountsItem: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct AgentManifestSpecSandboxMountsItem: Codable, Sendable {
     /// - Example: "s3fuse"
     public var type: AgentManifestSpecSandboxMountsItemType
     /// Absolute guest path the mount appears at.
     /// - Example: "/mnt/data"
     public var path: String
-    /// Required `string` value serialized in the `bucket` wire field.
     /// - Example: "my-bucket"
     public var bucket: String
     /// Names a declared tenantSecret slot in spec.secrets.
@@ -59,7 +50,6 @@ public struct AgentManifestSpecSandboxMountsItem: Codable {
     /// Optional storage endpoint override; https:// only.
     /// - Example: "https://nyc3.digitaloceanspaces.com"
     public var endpoint: String?
-    /// Optional `boolean` value serialized in the `readOnly` wire field.
     /// - Example: true
     public var readOnly: Bool?
 
@@ -110,8 +100,7 @@ extension AgentManifestSpecSandboxMountsItem {
 /// OpenAI) and pairs with the opaque spec.runtime.config block. codex-cli and cursor-cli are deprecated aliases
 /// (accepted with a create-time warning). The framework adapters (openai-agents, claude-agent-sdk, crewai,
 /// langgraph) are declared but not yet supported; CreateSession…
-public struct AgentManifestSpecRuntime: Codable {
-    /// Required enumerated value serialized in the `adapter` wire field.
+public struct AgentManifestSpecRuntime: Codable, Sendable {
     /// - Example: "claude-code"
     public var adapter: AgentManifestSpecRuntimeAdapter
     /// BYO container; requires adapter: custom. image is required and should be digest-pinned.
@@ -152,11 +141,9 @@ extension AgentManifestSpecRuntime {
 
 /// Immutable team-scoped Environment Config: one sanitized manifest per config. There is no update; clone to a new
 /// config to change content.
-public struct AgentConfig: Codable {
-    /// Required `uuid`-formatted value serialized in the `id` wire field.
+public struct AgentConfig: Codable, Sendable {
     /// - Example: "019fb39c-14d9-7080-933e-b9b90e25acda"
     public var id: String
-    /// Required `string` value serialized in the `name` wire field.
     /// - Example: "support-agent"
     public var name: String
     /// The manifest contract the server accepted at create time: the manifest's own apiVersion for legacy envelope
@@ -174,10 +161,8 @@ public struct AgentConfig: Codable {
     /// Authenticated user identity that created the config.
     /// - Example: "user-1"
     public var createdBy: String
-    /// Required `date-time`-formatted value serialized in the `created_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var createdAt: Date
-    /// Required `date-time`-formatted value serialized in the `updated_at` wire field.
     /// - Example: "2026-08-01T12:00:00Z"
     public var updatedAt: Date
     /// The per-signal telemetry opt-in recorded at create time. Absent when the customer expressed no choice. This
@@ -249,13 +234,11 @@ extension AgentConfig {
     }
 }
 
-/// Optional object value serialized in the `sandbox` wire field.
-public struct AgentManifestSpecSandbox: Codable {
+public struct AgentManifestSpecSandbox: Codable, Sendable {
     /// Optional sandbox template. Empty (or the legacy placeholder "coding") means "no preference": the template
     /// derives from the adapter.
     /// - Example: "example"
     public var template: String?
-    /// Optional `boolean` value serialized in the `persistentWorkspace` wire field.
     /// - Example: true
     public var persistentWorkspace: Bool?
     /// Inactivity suspend timeout. 0 means tenant policy default.
@@ -328,17 +311,13 @@ extension AgentManifestSpecSandbox {
 }
 
 /// Accepted, not yet enforced (returns a warning). Advisory per-run ceilings, clamped server-side to tenant policy.
-public struct AgentManifestSpecDefaultsBudget: Codable {
-    /// Optional `number` value serialized in the `maxCostUSD` wire field.
+public struct AgentManifestSpecDefaultsBudget: Codable, Sendable {
     /// - Example: 1
     public var maxCostUsd: Double?
-    /// Optional `integer` value serialized in the `maxSteps` wire field.
     /// - Example: 1
     public var maxSteps: Int?
-    /// Optional `int64`-formatted value serialized in the `maxWallClockSeconds` wire field.
     /// - Example: 1
     public var maxWallClockSeconds: Int?
-    /// Optional enumerated value serialized in the `onBreach` wire field.
     /// - Example: "pause"
     public var onBreach: AgentManifestSpecDefaultsBudgetOnBreach?
 
@@ -373,7 +352,7 @@ extension AgentManifestSpecDefaultsBudget {
 }
 
 /// Repositories the session works against.
-public struct AgentManifestSpecWorkspace: Codable {
+public struct AgentManifestSpecWorkspace: Codable, Sendable {
     /// GitHub OWNER/REPO entries, unique. The first entry becomes the session's repo_hint; the full list is the
     /// forward shape for multi-repo sessions.
     /// - Example: ["example"]
@@ -395,8 +374,7 @@ extension AgentManifestSpecWorkspace {
     }
 }
 
-/// Optional object value serialized in the `defaults` wire field.
-public struct AgentManifestSpecDefaults: Codable {
+public struct AgentManifestSpecDefaults: Codable, Sendable {
     /// Accepted, not yet enforced (returns a warning). Advisory per-run ceilings, clamped server-side to tenant
     /// policy.
     public var budget: AgentManifestSpecDefaultsBudget?
@@ -417,8 +395,7 @@ extension AgentManifestSpecDefaults {
     }
 }
 
-/// Required object value serialized in the `skills[]` wire field.
-public struct AgentManifestSpecSkillsItem: Codable {
+public struct AgentManifestSpecSkillsItem: Codable, Sendable {
     /// Unique across the list; 1-64 chars of lowercase letters, digits, and single hyphen separators - no
     /// consecutive hyphens, per the Agent Skills spec (safe as a directory name at materialization).
     /// - Example: "example"
@@ -487,9 +464,7 @@ extension AgentManifestSpecSkillsItem {
     }
 }
 
-/// Required object value serialized in the `allow[]` wire field.
-public struct AgentManifestSpecSandboxEgressAllowItem: Codable {
-    /// Required `string` value serialized in the `host` wire field.
+public struct AgentManifestSpecSandboxEgressAllowItem: Codable, Sendable {
     /// - Example: "api.example.com"
     public var host: String
 
@@ -509,8 +484,7 @@ extension AgentManifestSpecSandboxEgressAllowItem {
     }
 }
 
-/// Typed representation of the `AgentConfigResponse` API schema.
-public struct AgentConfigResponse: Codable, SdkResource {
+public struct AgentConfigResponse: Codable, Sendable, SdkResource {
     /// Immutable team-scoped Environment Config: one sanitized manifest per config. There is no update; clone to a
     /// new config to change content.
     public var config: AgentConfig?
@@ -533,11 +507,9 @@ extension AgentConfigResponse {
 }
 
 /// Accepted, not yet enforced (returns a warning).
-public struct AgentManifestSpecMemory: Codable {
-    /// Required `string` value serialized in the `backend` wire field.
+public struct AgentManifestSpecMemory: Codable, Sendable {
     /// - Example: "example"
     public var backend: String
-    /// Optional enumerated value serialized in the `scope` wire field.
     /// - Example: "tenant"
     public var scope: AgentManifestSpecMemoryScope?
 
@@ -560,8 +532,7 @@ extension AgentManifestSpecMemory {
     }
 }
 
-/// Optional object value serialized in the `metadata` wire field.
-public struct AgentManifestMetadata: Codable {
+public struct AgentManifestMetadata: Codable, Sendable {
     /// Optional team-unique session name: 1-64 chars of letters, digits, '-', '.', '_', starting and ending
     /// alphanumeric; case-insensitive; must not be UUID-shaped. Omit to have the control plane generate one
     /// ("session-<agent-type>-<date-time>"). Unique among the team's ACTIVE (non-terminal) sessions; destroying a
@@ -571,7 +542,6 @@ public struct AgentManifestMetadata: Codable {
     /// Free-form description (max 1024 chars), stored and echoed back for Console / catalog surfaces.
     /// - Example: "Use when ..."
     public var description: String?
-    /// Optional object value serialized in the `labels` wire field.
     /// - Example: {}
     public var labels: [String: String]?
 
@@ -597,9 +567,7 @@ extension AgentManifestMetadata {
     }
 }
 
-/// Optional object value serialized in the `scaleToZero` wire field.
-public struct AgentManifestSpecServingScaleToZero: Codable {
-    /// Optional `int64`-formatted value serialized in the `idleSeconds` wire field.
+public struct AgentManifestSpecServingScaleToZero: Codable, Sendable {
     /// - Example: 1
     public var idleSeconds: Int?
 

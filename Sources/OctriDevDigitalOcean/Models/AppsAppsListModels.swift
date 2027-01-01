@@ -3,11 +3,7 @@
 
 import Foundation
 
-// AppsAppsList domain models
-
-/// Typed representation of the `AppsListAlertsResponse` API schema.
-public struct AppsListAlertsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `alerts` wire field.
+public struct AppsListAlertsResponse: Codable, Sendable, SdkResource {
     public var alerts: [AppAlert]?
     public var sdkResource = SdkResourceContext()
 
@@ -27,9 +23,7 @@ extension AppsListAlertsResponse {
     }
 }
 
-/// Typed representation of the `AppsListRegionsResponse` API schema.
-public struct AppsListRegionsResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `regions` wire field.
+public struct AppsListRegionsResponse: Codable, Sendable, SdkResource {
     public var regions: [AppsRegion]?
     public var sdkResource = SdkResourceContext()
 
@@ -49,12 +43,9 @@ extension AppsListRegionsResponse {
     }
 }
 
-/// Typed representation of the `AppsListInstanceSizesResponse` API schema.
-public struct AppsListInstanceSizesResponse: Codable, SdkResource {
-    /// Optional `float`-formatted value serialized in the `discount_percent` wire field.
+public struct AppsListInstanceSizesResponse: Codable, Sendable, SdkResource {
     /// - Example: 2.32
     public var discountPercent: Double?
-    /// Optional array value serialized in the `instance_sizes` wire field.
     public var instanceSizes: [AppsInstanceSize]?
     public var sdkResource = SdkResourceContext()
 

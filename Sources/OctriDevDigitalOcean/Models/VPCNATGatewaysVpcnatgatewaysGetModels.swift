@@ -3,11 +3,7 @@
 
 import Foundation
 
-// VPCNATGateways domain models
-
-/// Typed representation of the `VpcNatGateway` API schema.
-public struct VpcNatGateway: Codable, SdkResource {
-    /// Optional object value serialized in the `vpc_nat_gateway` wire field.
+public struct VpcNatGateway: Codable, Sendable, SdkResource {
     public var vpcNatGateway: VpcNatGatewayGet?
     public var sdkResource = SdkResourceContext()
 

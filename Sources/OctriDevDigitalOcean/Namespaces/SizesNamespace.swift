@@ -7,15 +7,15 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public class SizesNamespace {
+public final class SizesNamespace: Sendable {
     let config: ClientConfig
     public init(config: ClientConfig) {
         self.config = config
     }
 
-/// To list all of available Droplet sizes, send a GET request to `/v2/sizes`. The response will be a JSON object with a
-/// key called `sizes`. The value of this will be an array of `size` objects each of which contain the standard size
-/// attributes.
+    /// To list all of available Droplet sizes, send a GET request to `/v2/sizes`. The response will be a JSON object
+    /// with a key called `sizes`. The value of this will be an array of `size` objects each of which contain the
+    /// standard size attributes.
     public func list(
         perPage: Int? = nil,
         page: Int? = nil,

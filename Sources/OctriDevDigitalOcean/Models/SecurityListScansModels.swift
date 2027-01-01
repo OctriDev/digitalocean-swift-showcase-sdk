@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Security domain models
-
-/// Typed representation of the `Scans` API schema.
-public struct Scans: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct Scans: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     public var scans: [Scan]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

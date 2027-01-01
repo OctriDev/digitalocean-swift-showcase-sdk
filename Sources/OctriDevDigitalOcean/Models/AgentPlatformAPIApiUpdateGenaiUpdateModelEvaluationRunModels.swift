@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
-/// Typed representation of the `ApiUpdateModelEvaluationRunInputPublic` API schema.
-public struct ApiUpdateModelEvaluationRunInputPublic: Codable {
+public struct ApiUpdateModelEvaluationRunInputPublic: Codable, Sendable {
     /// UUID of the model evaluation run to update. Returned by `CreateModelEvaluationRun` and listed via
     /// `ListModelEvaluationRuns`.
     /// - Example: "\"12345678-1234-1234-1234-123456789012\""
@@ -34,8 +31,7 @@ extension ApiUpdateModelEvaluationRunInputPublic {
     }
 }
 
-/// Typed representation of the `ApiUpdateModelEvaluationRunOutput` API schema.
-public struct ApiUpdateModelEvaluationRunOutput: Codable, SdkResource {
+public struct ApiUpdateModelEvaluationRunOutput: Codable, Sendable, SdkResource {
     /// Model Evaluation Run Summary - lightweight view used in run history list.
     public var run: ApiModelEvaluationRunSummary?
     public var sdkResource = SdkResourceContext()

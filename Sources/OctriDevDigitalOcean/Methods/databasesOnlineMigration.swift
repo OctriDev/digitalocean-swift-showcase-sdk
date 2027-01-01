@@ -55,7 +55,6 @@ extension DatabasesMethods {
     ///
     /// - Parameters:
     ///   - databaseClusterUuid: A unique identifier for a database cluster.
-    ///   - source: Required object value serialized in the `source` wire field.
     ///   - disableSsl: Enables SSL encryption when connecting to the source database.
     ///   - ignoreDbs: List of databases that should be ignored during migration.
     public static func databasesUpdateOnlineMigration(

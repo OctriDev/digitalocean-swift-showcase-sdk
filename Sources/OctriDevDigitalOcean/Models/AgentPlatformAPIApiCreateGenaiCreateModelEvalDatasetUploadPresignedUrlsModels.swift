@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Public request for presigned upload URLs for model evaluation dataset files.
-public struct ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic: Codable {
+public struct ApiCreateModelEvalDatasetUploadPresignedUrlsInputPublic: Codable, Sendable {
     /// A list of files to generate presigned URLs for.
     public var files: [ApiPresignedUrlFile]?
 

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayMcp domain models
-
 /// One tool discovered on an MCP server.
-public struct McpServerTool: Codable {
+public struct McpServerTool: Codable, Sendable {
     /// Tool name as the server reports it, normalized to the catalog's naming rules.
     /// - Example: "search"
     public var name: String?
@@ -64,7 +62,7 @@ extension McpServerTool {
 }
 
 /// Carries the editable fields of a registered server.
-public struct McpServerUpdate: Codable {
+public struct McpServerUpdate: Codable, Sendable {
     /// Replaces the stored description; empty clears it. At most 1024 characters.
     /// - Example: "Internal documentation and runbook search."
     public var description: String?
@@ -92,7 +90,7 @@ extension McpServerUpdate {
 }
 
 /// Describes an MCP server to register.
-public struct McpServerCreateRequest: Codable {
+public struct McpServerCreateRequest: Codable, Sendable {
     /// Identifier for the server, unique within your team. Must match `^`[a-z]``[a-z0-9-]`{0,63}$`.
     /// - Example: "docs"
     public var serverRef: String
@@ -213,7 +211,7 @@ extension McpServerCreateRequest {
 }
 
 /// MCP server registered by your team. It never contains secret material.
-public struct McpServer: Codable {
+public struct McpServer: Codable, Sendable {
     /// Server identifier, unique within your team. The server's tool slugs are `<server_ref>_<name>`.
     /// - Example: "docs"
     public var serverRef: String?
@@ -352,7 +350,7 @@ extension McpServer {
 }
 
 /// Returns one MCP server.
-public struct McpServerResponse: Codable, SdkResource {
+public struct McpServerResponse: Codable, Sendable, SdkResource {
     /// The MCP server.
     public var mcpServer: McpServer?
     public var sdkResource = SdkResourceContext()
@@ -374,7 +372,7 @@ extension McpServerResponse {
 }
 
 /// Complete set of a server's tools to enable.
-public struct McpServerToolsUpdate: Codable {
+public struct McpServerToolsUpdate: Codable, Sendable {
     /// The complete set of tool slugs (`<server_ref>_<name>`) to enable; every other tool of the server is
     /// disabled. Empty disables every tool.
     /// - Example: ["docs_search","docs_get_page"]
@@ -403,7 +401,7 @@ extension McpServerToolsUpdate {
 }
 
 /// Selects the server to discover.
-public struct McpServerResync: Codable {
+public struct McpServerResync: Codable, Sendable {
     /// Required for a server registered with `credentialRefSource` connection: discovery reaches the server as this
     /// user, through their connection, because such a server has no team-wide credential. Ignored otherwise.
     /// - Example: "alice"

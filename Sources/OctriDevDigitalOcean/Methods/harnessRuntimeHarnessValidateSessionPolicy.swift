@@ -29,8 +29,6 @@ extension HarnessRuntimeMethods {
     ///     version key (the endpoint owns the contract); required, with kind and spec,
     ///     when authoring the legacy format.
     ///   - kind: Must be "Agent".
-    ///   - metadata: Optional object value serialized in the `metadata` wire field.
-    ///   - spec: Optional object value serialized in the `spec` wire field.
     public static func harnessValidateSessionPolicy(
         config: ClientConfig,
         apiVersion: AgentManifestApiVersion? = nil,

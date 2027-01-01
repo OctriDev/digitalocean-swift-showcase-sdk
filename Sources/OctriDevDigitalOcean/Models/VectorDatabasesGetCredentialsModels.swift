@@ -3,10 +3,7 @@
 
 import Foundation
 
-// VectorDatabases domain models
-
-/// Typed representation of the `VectordbGetVectorDBAdminCredentialsResponse` API schema.
-public struct VectordbGetVectorDBAdminCredentialsResponse: Codable, SdkResource {
+public struct VectordbGetVectorDBAdminCredentialsResponse: Codable, Sendable, SdkResource {
     /// API token for that user.
     /// - Example: "example string"
     public var apiToken: String?

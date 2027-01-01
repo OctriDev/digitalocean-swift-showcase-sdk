@@ -3,9 +3,7 @@
 
 import Foundation
 
-// Images domain models
-
-public indirect enum ImagesGetImageId {
+public indirect enum ImagesGetImageId: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -51,7 +49,7 @@ extension ImagesGetImageId: ExpressibleByStringLiteral {
     public init(stringLiteral value: String) { self = .stringValue(value) }
 }
 
-public indirect enum ImagesPostAccountTransferCreate {
+public indirect enum ImagesPostAccountTransferCreate: Sendable {
     case imagesPostAccountTransferCreateTransferToEmail(ImagesPostAccountTransferCreateTransferToEmail)
     case imagesPostAccountTransferCreateTransferToTeam(ImagesPostAccountTransferCreateTransferToTeam)
 }
@@ -60,9 +58,10 @@ extension ImagesPostAccountTransferCreate: Codable {
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.singleValueContainer()
-        if let raw = try? container.decode(JSONValue.self) {
-            if let value = Self.decodeLossless(from: container, raw) {
-                self = value
+        if var closest = SdkClosestMember<Self>(in: container) {
+            Self.offerMembers(to: &closest)
+            if let member = closest.member {
+                self = member
                 return
             }
         }
@@ -83,16 +82,15 @@ extension ImagesPostAccountTransferCreate: Codable {
 }
 
 extension ImagesPostAccountTransferCreate {
-    static func decodeLossless(from container: SingleValueDecodingContainer, _ raw: JSONValue) -> Self? {
-        if let value = try? container.decode(ImagesPostAccountTransferCreateTransferToEmail.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .imagesPostAccountTransferCreateTransferToEmail(value)
-        }
-        if let value = try? container.decode(ImagesPostAccountTransferCreateTransferToTeam.self),
-            sdkKeepsEveryKey(value, of: raw) {
-            return .imagesPostAccountTransferCreateTransferToTeam(value)
-        }
-        return nil
+    static func offerMembers(to closest: inout SdkClosestMember<Self>) {
+        closest.offer(
+            ImagesPostAccountTransferCreateTransferToEmail.self,
+            as: Self.imagesPostAccountTransferCreateTransferToEmail
+        )
+        closest.offer(
+            ImagesPostAccountTransferCreateTransferToTeam.self,
+            as: Self.imagesPostAccountTransferCreateTransferToTeam
+        )
     }
 }
 
@@ -114,8 +112,7 @@ extension ImagesPostAccountTransferCreate {
 
 public typealias TransferId = Int
 
-/// Typed representation of the `ImageNewCustom` API schema.
-public struct ImageNewCustom: Codable {
+public struct ImageNewCustom: Codable, Sendable {
     /// The display name that has been given to an image. This is what is shown in the control panel and is
     /// generally a descriptive title for the image in question.
     /// - Example: "Nifty New Snapshot"
@@ -154,7 +151,7 @@ public struct ImageNewCustom: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case tags
     }
 
@@ -202,8 +199,7 @@ extension ImageNewCustom {
     }
 }
 
-/// Typed representation of the `ImagesPostAccountTransferAccept` API schema.
-public struct ImagesPostAccountTransferAccept: Codable {
+public struct ImagesPostAccountTransferAccept: Codable, Sendable {
     /// A unique number that used to identify and reference an image account transfer.
     /// - Example: 3164444
     public var transferId: Int
@@ -230,9 +226,7 @@ extension ImagesPostAccountTransferAccept {
     }
 }
 
-/// Typed representation of the `NewCustomImage` API schema.
-public struct NewCustomImage: Codable, SdkResource {
-    /// Optional object value serialized in the `image` wire field.
+public struct NewCustomImage: Codable, Sendable, SdkResource {
     public var image: Image?
     public var sdkResource = SdkResourceContext()
 
@@ -252,8 +246,7 @@ extension NewCustomImage {
     }
 }
 
-/// Typed representation of the `ImageUpdate` API schema.
-public struct ImageUpdate: Codable {
+public struct ImageUpdate: Codable, Sendable {
     /// The display name that has been given to an image. This is what is shown in the control panel and is
     /// generally a descriptive title for the image in question.
     /// - Example: "Nifty New Snapshot"
@@ -289,12 +282,9 @@ extension ImageUpdate {
     }
 }
 
-/// Typed representation of the `AllImages` API schema.
-public struct AllImages: Codable, SdkResource {
+public struct AllImages: Codable, Sendable, SdkResource {
     public var images: [Image]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 
@@ -320,8 +310,7 @@ extension AllImages {
     }
 }
 
-/// Typed representation of the `ImagesPostAccountTransferCancel` API schema.
-public struct ImagesPostAccountTransferCancel: Codable {
+public struct ImagesPostAccountTransferCancel: Codable, Sendable {
     /// A unique number that used to identify and reference an image account transfer.
     /// - Example: 3164444
     public var transferId: Int
@@ -342,7 +331,7 @@ extension ImagesPostAccountTransferCancel {
     }
 }
 
-public struct ImagesPostAccountTransferCreateTransferToEmail: Codable {
+public struct ImagesPostAccountTransferCreateTransferToEmail: Codable, Sendable {
     /// The email address of the user account that the image will be transferred to.
     /// - Example: "alice@example.com"
     public var recipientEmail: String
@@ -363,8 +352,7 @@ extension ImagesPostAccountTransferCreateTransferToEmail {
     }
 }
 
-/// Typed representation of the `ImagesPostAccountTransferCreated` API schema.
-public struct ImagesPostAccountTransferCreated: Codable, SdkResource {
+public struct ImagesPostAccountTransferCreated: Codable, Sendable, SdkResource {
     /// A unique number that used to identify and reference an image account transfer.
     /// - Example: 3164444
     public var transferId: TransferId?
@@ -386,7 +374,7 @@ extension ImagesPostAccountTransferCreated {
     }
 }
 
-public struct ImagesPostAccountTransferCreateTransferToTeam: Codable {
+public struct ImagesPostAccountTransferCreateTransferToTeam: Codable, Sendable {
     /// The UUID of the team that the image will be transferred to.
     /// - Example: "4f6c71e2-1e90-4762-9fee-6cc4a0a9f2cf"
     public var recipientUuid: String
@@ -407,8 +395,7 @@ extension ImagesPostAccountTransferCreateTransferToTeam {
     }
 }
 
-/// Typed representation of the `ImagesPostAccountTransferDecline` API schema.
-public struct ImagesPostAccountTransferDecline: Codable {
+public struct ImagesPostAccountTransferDecline: Codable, Sendable {
     /// A unique number that used to identify and reference an image account transfer.
     /// - Example: 3164444
     public var transferId: Int
@@ -429,9 +416,7 @@ extension ImagesPostAccountTransferDecline {
     }
 }
 
-/// Typed representation of the `UpdatedImage` API schema.
-public struct UpdatedImage: Codable, SdkResource {
-    /// Required object value serialized in the `image` wire field.
+public struct UpdatedImage: Codable, Sendable, SdkResource {
     public var image: Image
     public var sdkResource = SdkResourceContext()
 
@@ -451,9 +436,7 @@ extension UpdatedImage {
     }
 }
 
-/// Typed representation of the `ExistingImage` API schema.
-public struct ExistingImage: Codable, SdkResource {
-    /// Required object value serialized in the `image` wire field.
+public struct ExistingImage: Codable, Sendable, SdkResource {
     public var image: Image
     public var sdkResource = SdkResourceContext()
 

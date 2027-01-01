@@ -3,14 +3,11 @@
 
 import Foundation
 
-// DedicatedInference domain models
-
 /// Available Dedicated Inference sizes and pricing.
-public struct DedicatedInferenceSizesResponse: Codable, SdkResource {
+public struct DedicatedInferenceSizesResponse: Codable, Sendable, SdkResource {
     /// Regions where Dedicated Inference is available.
     /// - Example: ["nyc2","atl1"]
     public var enabledRegions: [String]?
-    /// Optional array value serialized in the `sizes` wire field.
     public var sizes: [DedicatedInferenceSize]?
     public var sdkResource = SdkResourceContext()
 
@@ -33,18 +30,13 @@ extension DedicatedInferenceSizesResponse {
     }
 }
 
-/// Typed representation of the `DedicatedInferenceSize` API schema.
-public struct DedicatedInferenceSize: Codable {
-    /// Optional `string` value serialized in the `gpu_slug` wire field.
+public struct DedicatedInferenceSize: Codable, Sendable {
     /// - Example: "gpu-mi300x1-192gb"
     public var gpuSlug: String?
-    /// Optional `string` value serialized in the `price_per_hour` wire field.
     /// - Example: "2"
     public var pricePerHour: String?
-    /// Optional `string` value serialized in the `region` wire field.
     /// - Example: "nyc2"
     public var region: String?
-    /// Optional `string` value serialized in the `currency` wire field.
     /// - Example: "USD"
     public var currency: String?
 

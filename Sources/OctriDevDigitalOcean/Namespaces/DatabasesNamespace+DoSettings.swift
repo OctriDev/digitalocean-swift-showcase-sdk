@@ -8,8 +8,8 @@ import Foundation
 #endif
 
 extension DatabasesNamespace {
-/// To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
-/// `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
+    /// To retrieve the DigitalOcean-specific settings for a database cluster, send a GET request to
+    /// `/v2/databases/$DATABASE_ID/do_settings`. The response will include the current `service_cnames` configuration.
     public func getDoSettings(
         databaseClusterUuid: String,
         requestOptions: RequestOptions? = nil
@@ -21,12 +21,13 @@ extension DatabasesNamespace {
         )
     }
 
-/// To update the DigitalOcean-specific settings for a database cluster, send a PUT request to
-/// `/v2/databases/$DATABASE_ID/do_settings`. Currently, the only supported setting is `service_cnames`, which allows
-/// you to specify custom DNS names (CNAMEs) to be included in the TLS certificate Subject Alternative Names (SANs) for
-/// the database cluster nodes. This enables TLS verification when connecting via a custom hostname. After updating, the
-/// database nodes will be replaced to apply the new certificate. This process is performed as a rolling replacement and
-/// does not cause downtime. To clear all custom CNAMEs, send an empty array or omit the field.
+    /// To update the DigitalOcean-specific settings for a database cluster, send a PUT request to
+    /// `/v2/databases/$DATABASE_ID/do_settings`. Currently, the only supported setting is `service_cnames`, which
+    /// allows you to specify custom DNS names (CNAMEs) to be included in the TLS certificate Subject Alternative Names
+    /// (SANs) for the database cluster nodes. This enables TLS verification when connecting via a custom hostname.
+    /// After updating, the database nodes will be replaced to apply the new certificate. This process is performed as a
+    /// rolling replacement and does not cause downtime. To clear all custom CNAMEs, send an empty array or omit the
+    /// field.
     @discardableResult
     public func updateDoSettings(
         databaseClusterUuid: String,

@@ -3,11 +3,9 @@
 
 import Foundation
 
-// AppsAppEgress domain models
-
 /// Specification for app egress configurations.
-public struct AppEgressSpec: Codable {
-    /// Optional enumerated value serialized in the `type` wire field.
+public struct AppEgressSpec: Codable, Sendable {
+    /// The app egress type.
     /// - Example: "AUTOASSIGN"
     public var type: AppEgressTypeSpec?
 
@@ -27,7 +25,6 @@ extension AppEgressSpec {
     }
 }
 
-/// Typed representation of the `AppEgressTypeSpec` API schema.
 public struct AppEgressTypeSpec: SdkOpenEnum {
     public let rawValue: String
 

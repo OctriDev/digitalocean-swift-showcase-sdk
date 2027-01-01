@@ -3,10 +3,7 @@
 
 import Foundation
 
-// Misc domain models
-
-/// Typed representation of the `AppPropose` API schema.
-public struct AppPropose: Codable {
+public struct AppPropose: Codable, Sendable {
     /// The desired configuration of an application.
     public var spec: AppSpec
     /// An optional ID of an existing app. If set, the spec will be treated as a proposed update to the specified
@@ -33,8 +30,7 @@ extension AppPropose {
     }
 }
 
-/// Typed representation of the `VolumesExt4` API schema.
-public struct VolumesExt4: Codable {
+public struct VolumesExt4: Codable, Sendable {
     /// A human-readable name for the block storage volume. Must be lowercase and be composed only of numbers,
     /// letters and "-", up to a limit of 64 characters. The name must begin with a letter.
     /// - Example: "example"
@@ -134,8 +130,7 @@ extension VolumesExt4 {
     }
 }
 
-/// Typed representation of the `DomainRecordA` API schema.
-public struct DomainRecordA: Codable {
+public struct DomainRecordA: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -219,8 +214,7 @@ extension DomainRecordA {
     }
 }
 
-/// Typed representation of the `AddonsResourceNew` API schema.
-public struct AddonsResourceNew: Codable {
+public struct AddonsResourceNew: Codable, Sendable {
     /// The slug identifier for the application associated with the resource.
     /// - Example: "example-app"
     public var appSlug: String
@@ -280,7 +274,7 @@ extension AddonsResourceNew {
 
 /// Slack notification channel configuration for create and update requests. `webhook_url` is write-only: send the
 /// full value to set or rotate. Omit `webhook_url` on update to keep the existing secret.
-public struct SlackNotificationConfig: Codable {
+public struct SlackNotificationConfig: Codable, Sendable {
     /// The Slack channel name to notify.
     /// - Example: "#platform-alerts"
     public var channel: String
@@ -301,15 +295,12 @@ extension SlackNotificationConfig {
     }
 }
 
-/// Typed representation of the `PartnerAttachmentServiceKey` API schema.
-public struct PartnerAttachmentServiceKey: Codable {
-    /// Optional `string` value serialized in the `value` wire field.
+public struct PartnerAttachmentServiceKey: Codable, Sendable {
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var value: String?
     /// A time value given in the ISO 8601 combined date and time format.
     /// - Example: "2020-03-13T19:20:47.442049222Z"
     public var createdAt: Date?
-    /// Optional `string` value serialized in the `state` wire field.
     /// - Example: "CREATED"
     public var state: String?
 
@@ -344,7 +335,7 @@ extension PartnerAttachmentServiceKey {
 /// Create or update body for a notification channel. Provide a `name` and exactly one of `email`, `slack`, or
 /// `webhook`. Secret fields are write-only: send the full value to set or rotate; omit the field on update to keep
 /// the existing secret.
-public struct NotificationChannelRequest: Codable {
+public struct NotificationChannelRequest: Codable, Sendable {
     /// A human-readable name for the notification channel.
     /// - Example: "Platform alerts"
     public var name: String
@@ -390,8 +381,7 @@ extension NotificationChannelRequest {
     }
 }
 
-/// Typed representation of the `SubscriptionTierExtended` API schema.
-public struct SubscriptionTierExtended: Codable {
+public struct SubscriptionTierExtended: Codable, Sendable {
     /// A boolean indicating whether your account it eligible to use a certain subscription tier.
     /// - Example: true
     public var eligible: Bool?
@@ -419,8 +409,7 @@ extension SubscriptionTierExtended {
     }
 }
 
-/// Typed representation of the `FirewallRuleBase` API schema.
-public struct FirewallRuleBase: Codable {
+public struct FirewallRuleBase: Codable, Sendable {
     /// The type of traffic to be allowed. This may be one of `tcp`, `udp`, or `icmp`.
     /// - Example: "tcp"
     public var `protocol`: FirewallRuleBaseProtocol
@@ -456,8 +445,7 @@ extension FirewallRuleBase {
     }
 }
 
-/// Typed representation of the `ClusterUpdate` API schema.
-public struct ClusterUpdate: Codable {
+public struct ClusterUpdate: Codable, Sendable {
     /// A human-readable name for a Kubernetes cluster.
     /// - Example: "prod-cluster-01"
     public var name: String

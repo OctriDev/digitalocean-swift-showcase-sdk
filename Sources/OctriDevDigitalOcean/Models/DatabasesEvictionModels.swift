@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesEviction domain models
-
-/// Typed representation of the `EvictionPolicyResponse` API schema.
-public struct EvictionPolicyResponse: Codable, SdkResource {
+public struct EvictionPolicyResponse: Codable, Sendable, SdkResource {
     /// A string specifying the desired eviction policy for a Caching or Valkey cluster. - `noeviction`: Don't evict
     /// any data, returns error when memory limit is reached. - `allkeys_lru:` Evict any key, least recently used
     /// (LRU) first. - `allkeys_random`: Evict keys in a random order. - `volatile_lru`: Evict keys with expiration

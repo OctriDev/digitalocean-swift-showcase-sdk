@@ -17,6 +17,7 @@ extension ContainerRegistryMethods {
     /// available options, send a GET request to `/v2/registry/options`.
     ///
     /// - Warning: This operation is deprecated and may be removed in a future release.
+    @available(*, deprecated, message: "This operation is deprecated and may be removed in a future release.")
     public static func registryGetOptions(
         config: ClientConfig,
         requestOptions: RequestOptions? = nil

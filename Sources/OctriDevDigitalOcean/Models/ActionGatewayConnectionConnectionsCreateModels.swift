@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayConnection domain models
-
 /// Route through a VPC.
-public struct ConnectionCreateNetworkVpc: Codable {
+public struct ConnectionCreateNetworkVpc: Codable, Sendable {
     /// UUID of a VPC owned by your team.
     /// - Example: "5a4981aa-9653-4bd1-bef5-d6bff52042e4"
     public var vpcUuid: String?
@@ -38,8 +36,7 @@ extension ConnectionCreateNetworkVpc {
     }
 }
 
-/// Required object value serialized in the `destinations[]` wire field.
-public struct ConnectionCreateNetworkVpcDestinationsItem: Codable {
+public struct ConnectionCreateNetworkVpcDestinationsItem: Codable, Sendable {
     /// Host name or IP address. It must resolve only to private addresses.
     /// - Example: "jira.internal.example.com"
     public var host: String?
@@ -73,7 +70,7 @@ extension ConnectionCreateNetworkVpcDestinationsItem {
 }
 
 /// Describes a connection to create.
-public struct ConnectionCreate: Codable {
+public struct ConnectionCreate: Codable, Sendable {
     /// Required provider slug, from the provider list.
     /// - Example: "jira"
     public var provider: String
@@ -136,7 +133,7 @@ extension ConnectionCreate {
 
 /// Optional private network for the connection's calls. Requires VPC networking to be enabled for your account (403
 /// otherwise).
-public struct ConnectionCreateNetwork: Codable {
+public struct ConnectionCreateNetwork: Codable, Sendable {
     /// Route through a VPC.
     public var vpc: ConnectionCreateNetworkVpc?
 
@@ -157,7 +154,7 @@ extension ConnectionCreateNetwork {
 }
 
 /// Optional credential to connect through. Omitted uses DigitalOcean's shared OAuth application.
-public struct ConnectionCreateCredential: Codable {
+public struct ConnectionCreateCredential: Codable, Sendable {
     /// Use DigitalOcean's shared OAuth application.
     public var digitaloceanOauth: [String: JSONValue]?
     /// Use one of your team's provider credentials.
@@ -186,7 +183,7 @@ extension ConnectionCreateCredential {
 }
 
 /// Returns the connection and any authorization still needed.
-public struct ConnectionResponse: Codable, SdkResource {
+public struct ConnectionResponse: Codable, Sendable, SdkResource {
     /// The connection.
     public var connection: Connection?
     /// Present only while the connection is pending.
@@ -213,7 +210,7 @@ extension ConnectionResponse {
 }
 
 /// Use one of your team's provider credentials.
-public struct ConnectionCreateCredentialTeamCredential: Codable {
+public struct ConnectionCreateCredentialTeamCredential: Codable, Sendable {
     /// Required. ID of an active provider credential for the same provider that you can use.
     /// - Example: "8d6f2b1a-3c4e-4d5f-9a8b-7c6d5e4f3a2b"
     public var credentialId: String?

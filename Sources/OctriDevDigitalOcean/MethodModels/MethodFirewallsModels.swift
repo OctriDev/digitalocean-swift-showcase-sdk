@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum FirewallsDeleteRulesRequestBodyChoice {
+public indirect enum FirewallsDeleteRulesRequestBodyChoice: Sendable {
     case jsonValue(JSONValue)
 }
 
@@ -30,10 +30,8 @@ extension FirewallsDeleteRulesRequestBodyChoice: Codable {
     }
 }
 
-public struct FirewallsDeleteRulesRequestBody: Codable {
-    /// Optional array value serialized in the `inbound_rules` wire field.
+public struct FirewallsDeleteRulesRequestBody: Codable, Sendable {
     public var inboundRules: [FirewallRulesInboundRulesItem]?
-    /// Optional array value serialized in the `outbound_rules` wire field.
     public var outboundRules: [FirewallRulesOutboundRulesItem]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -44,7 +42,7 @@ public struct FirewallsDeleteRulesRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case inboundRules = "inbound_rules"
         case outboundRules = "outbound_rules"
     }
@@ -77,7 +75,7 @@ extension FirewallsDeleteRulesRequestBody {
     }
 }
 
-public struct FirewallsUpdateRequestBody: Codable {
+public struct FirewallsUpdateRequestBody: Codable, Sendable {
     /// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent
     /// characters must either be alphanumeric characters, a period (.), or a dash (-).
     /// - Example: "firewall"
@@ -100,7 +98,7 @@ public struct FirewallsUpdateRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case dropletIds = "droplet_ids"
         case inboundRules = "inbound_rules"
         case outboundRules = "outbound_rules"
@@ -148,10 +146,8 @@ extension FirewallsUpdateRequestBody {
     }
 }
 
-public struct FirewallsAddRulesRequestBody: Codable {
-    /// Optional array value serialized in the `inbound_rules` wire field.
+public struct FirewallsAddRulesRequestBody: Codable, Sendable {
     public var inboundRules: [FirewallRulesInboundRulesItem]?
-    /// Optional array value serialized in the `outbound_rules` wire field.
     public var outboundRules: [FirewallRulesOutboundRulesItem]?
     /// The fields to clear: a null is sent for each. One that is only left out keeps its value.
     public var clear: Set<ClearableField> = []
@@ -162,7 +158,7 @@ public struct FirewallsAddRulesRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case inboundRules = "inbound_rules"
         case outboundRules = "outbound_rules"
     }
@@ -195,7 +191,7 @@ extension FirewallsAddRulesRequestBody {
     }
 }
 
-public indirect enum FirewallsAddRulesRequestBodyChoice {
+public indirect enum FirewallsAddRulesRequestBodyChoice: Sendable {
     case jsonValue(JSONValue)
 }
 
@@ -218,7 +214,7 @@ extension FirewallsAddRulesRequestBodyChoice: Codable {
     }
 }
 
-public indirect enum FirewallsCreateRequestBodyChoice {
+public indirect enum FirewallsCreateRequestBodyChoice: Sendable {
     case jsonValue(JSONValue)
 }
 
@@ -241,7 +237,7 @@ extension FirewallsCreateRequestBodyChoice: Codable {
     }
 }
 
-public indirect enum FirewallsUpdateRequestBodyChoice {
+public indirect enum FirewallsUpdateRequestBodyChoice: Sendable {
     case jsonValue(JSONValue)
 }
 
@@ -264,7 +260,7 @@ extension FirewallsUpdateRequestBodyChoice: Codable {
     }
 }
 
-public struct FirewallsCreateRequestBody: Codable {
+public struct FirewallsCreateRequestBody: Codable, Sendable {
     /// A human-readable name for a firewall. The name must begin with an alphanumeric character. Subsequent
     /// characters must either be alphanumeric characters, a period (.), or a dash (-).
     /// - Example: "firewall"
@@ -287,7 +283,7 @@ public struct FirewallsCreateRequestBody: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case dropletIds = "droplet_ids"
         case inboundRules = "inbound_rules"
         case outboundRules = "outbound_rules"

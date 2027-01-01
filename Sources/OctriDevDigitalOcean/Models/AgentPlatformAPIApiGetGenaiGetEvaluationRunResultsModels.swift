@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
 /// Gets the full results of an evaluation run with all prompts.
-public struct ApiGetEvaluationRunResultsOutput: Codable, SdkResource {
-    /// Optional object value serialized in the `evaluation_run` wire field.
+public struct ApiGetEvaluationRunResultsOutput: Codable, Sendable, SdkResource {
     public var evaluationRun: ApiEvaluationRun?
     /// Links to other pages
     public var links: ApiLinks?

@@ -3,15 +3,10 @@
 
 import Foundation
 
-// AppsApps domain models
-
-/// Typed representation of the `AppsResponse` API schema.
-public struct AppsResponse: Codable, SdkResource {
-    /// Required API value serialized in the `meta` wire field.
+public struct AppsResponse: Codable, Sendable, SdkResource {
     public var meta: MetaMeta
     /// A list of apps
     public var apps: [App]?
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

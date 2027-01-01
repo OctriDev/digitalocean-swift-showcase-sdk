@@ -3,14 +3,10 @@
 
 import Foundation
 
-// AppsAppFunctions domain models
-
-/// Typed representation of the `AppFunctionsSpec` API schema.
-public struct AppFunctionsSpec: Codable {
+public struct AppFunctionsSpec: Codable, Sendable {
     /// The name. Must be unique across all components within the same app.
     /// - Example: "api"
     public var name: String
-    /// Optional API value serialized in the `cors` wire field.
     public var cors: AppFunctionsSpecCors?
     /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
     public var routes: [AppRouteSpec]?
@@ -18,17 +14,12 @@ public struct AppFunctionsSpec: Codable {
     /// the build context. Must be relative to the root of the repo.
     /// - Example: "path/to/dir"
     public var sourceDir: String?
-    /// Optional array value serialized in the `alerts` wire field.
     public var alerts: [AppAlertSpec]?
     /// A list of environment variables made available to the component.
     public var envs: [AppVariableDefinition]?
-    /// Optional object value serialized in the `git` wire field.
     public var git: AppsGitSourceSpec?
-    /// Optional object value serialized in the `github` wire field.
     public var github: AppsGithubSourceSpec?
-    /// Optional object value serialized in the `gitlab` wire field.
     public var gitlab: AppsGitlabSourceSpec?
-    /// Optional object value serialized in the `bitbucket` wire field.
     public var bitbucket: AppsBitbucketSourceSpec?
     /// A list of configured log forwarding destinations.
     public var logDestinations: [AppLogDestinationDefinition]?
@@ -95,8 +86,7 @@ extension AppFunctionsSpec {
     }
 }
 
-/// Optional API value serialized in the `cors` wire field.
-public struct AppFunctionsSpecCors: Codable {
+public struct AppFunctionsSpecCors: Codable, Sendable {
     /// The set of allowed CORS origins.
     /// - Example: [{"exact":"https://www.example.com"},{"regex":"^.*example.com"}]
     public var allowOrigins: [AppsStringMatch]?
@@ -156,15 +146,11 @@ extension AppFunctionsSpecCors {
     }
 }
 
-/// Required object value serialized in the `functions_component_health_metrics[]` wire field.
-public struct AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem: Codable {
-    /// Optional `string` value serialized in the `metric_label` wire field.
+public struct AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem: Codable, Sendable {
     /// - Example: "activations_count"
     public var metricLabel: String?
-    /// Optional `double`-formatted value serialized in the `metric_value` wire field.
     /// - Example: 100
     public var metricValue: Double?
-    /// Optional `string` value serialized in the `time_window` wire field.
     /// - Example: "1h"
     public var timeWindow: String?
 
@@ -194,12 +180,9 @@ public typealias AppFunctionsComponentHealthFunctionsComponentHealthMetricsList 
     AppFunctionsComponentHealthFunctionsComponentHealthMetricsItem
 ]
 
-/// Typed representation of the `AppFunctionsComponentHealth` API schema.
-public struct AppFunctionsComponentHealth: Codable {
-    /// Optional `string` value serialized in the `name` wire field.
+public struct AppFunctionsComponentHealth: Codable, Sendable {
     /// - Example: "sample_function"
     public var name: String?
-    /// Optional array value serialized in the `functions_component_health_metrics` wire field.
     public var functionsComponentHealthMetrics: AppFunctionsComponentHealthFunctionsComponentHealthMetricsList?
 
     enum CodingKeys: String, CodingKey {

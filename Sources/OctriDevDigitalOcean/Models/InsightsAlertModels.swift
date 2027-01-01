@@ -3,9 +3,7 @@
 
 import Foundation
 
-// InsightsAlert domain models
-
-public struct AlertRuleCreateRequestSpec: Codable {
+public struct AlertRuleCreateRequestSpec: Codable, Sendable {
     /// A human-readable name for the alert rule.
     /// - Example: "High CPU"
     public var name: String
@@ -67,7 +65,7 @@ extension AlertRuleCreateRequestSpec {
 
 /// Create or update body for an alert rule. `spec` is required. `status` is optional; create defaults to
 /// `ALERT_RULE_STATUS_ACTIVE`, and update keeps the existing status when omitted.
-public struct AlertRuleRequest: Codable {
+public struct AlertRuleRequest: Codable, Sendable {
     /// Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`, and at least one
     /// `notification_channels` binding are required. On update, omit `notification_channels` to keep existing
     /// bindings; an explicit empty list is rejected.
@@ -97,7 +95,7 @@ extension AlertRuleRequest {
 }
 
 /// Evaluation condition for the alert rule.
-public struct AlertCondition: Codable {
+public struct AlertCondition: Codable, Sendable {
     /// Time window over which the metric is evaluated. Allowed values: - `EVALUATION_WINDOW_1M` = `1m` -
     /// `EVALUATION_WINDOW_5M` = `5m` - `EVALUATION_WINDOW_10M` = `10m` - `EVALUATION_WINDOW_15M` = `15m` -
     /// `EVALUATION_WINDOW_30M` = `30m` - `EVALUATION_WINDOW_1H` = `1h`
@@ -120,8 +118,7 @@ extension AlertCondition {
     }
 }
 
-/// Typed representation of the `AlertRuleResponse` API schema.
-public struct AlertRuleResponse: Codable, SdkResource {
+public struct AlertRuleResponse: Codable, Sendable, SdkResource {
     /// An Insights alert rule.
     public var alertRule: AlertRule
     public var sdkResource = SdkResourceContext()
@@ -145,7 +142,7 @@ extension AlertRuleResponse {
 /// Spec for an Insights alert rule. On create, `name`, `query`, `thresholds`, and at least one
 /// `notification_channels` binding are required. On update, omit `notification_channels` to keep existing bindings;
 /// an explicit empty list is rejected.
-public struct AlertRuleSpec: Codable {
+public struct AlertRuleSpec: Codable, Sendable {
     /// A human-readable name for the alert rule.
     /// - Example: "High CPU"
     public var name: String
@@ -210,7 +207,7 @@ extension AlertRuleSpec {
 }
 
 /// An Insights alert rule.
-public struct AlertRule: Codable {
+public struct AlertRule: Codable, Sendable {
     /// A unique identifier for the alert rule.
     /// - Example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
     public var id: String
@@ -264,7 +261,7 @@ extension AlertRule {
 }
 
 /// A read-only record of an alert rule firing against a resource.
-public struct AlertInstance: Codable {
+public struct AlertInstance: Codable, Sendable {
     /// A unique identifier for the alert instance.
     /// - Example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
     public var id: String
@@ -371,8 +368,7 @@ extension AlertInstance {
     }
 }
 
-/// Typed representation of the `AlertRuleCreateRequest` API schema.
-public struct AlertRuleCreateRequest: Codable {
+public struct AlertRuleCreateRequest: Codable, Sendable {
     public var spec: AlertRuleCreateRequestSpec
     /// Desired alert rule status. Allowed values: - `ALERT_RULE_STATUS_ACTIVE` = active -
     /// `ALERT_RULE_STATUS_PAUSED` = paused
@@ -398,8 +394,7 @@ extension AlertRuleCreateRequest {
     }
 }
 
-/// Typed representation of the `AlertInstanceResponse` API schema.
-public struct AlertInstanceResponse: Codable, SdkResource {
+public struct AlertInstanceResponse: Codable, Sendable, SdkResource {
     /// A read-only record of an alert rule firing against a resource.
     public var alertInstance: AlertInstance
     public var sdkResource = SdkResourceContext()
@@ -421,7 +416,7 @@ extension AlertInstanceResponse {
 }
 
 /// Threshold configuration for the alert rule. At least one of `warning` or `critical` must be set.
-public struct AlertThresholds: Codable {
+public struct AlertThresholds: Codable, Sendable {
     /// Comparison operator applied to the aggregated metric value. Allowed values: - `THRESHOLD_OPERATOR_EQUAL` =
     /// equal - `THRESHOLD_OPERATOR_LESS_THAN_OR_EQUAL` = `less_than_or_equal` - `THRESHOLD_OPERATOR_LESS_THAN` =
     /// `less_than` - `THRESHOLD_OPERATOR_GREATER_THAN` = `greater_than` -

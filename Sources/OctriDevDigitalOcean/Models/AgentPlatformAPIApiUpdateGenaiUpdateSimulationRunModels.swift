@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiUpdate domain models
-
 /// Public parameters for updating a simulation run.
-public struct ApiUpdateSimulationRunInputPublic: Codable {
+public struct ApiUpdateSimulationRunInputPublic: Codable, Sendable {
     /// The new name of the run.
     /// - Example: "example name"
     public var name: String?
@@ -34,7 +32,7 @@ extension ApiUpdateSimulationRunInputPublic {
 }
 
 /// Output for updating a simulation run.
-public struct ApiUpdateSimulationRunOutput: Codable, SdkResource {
+public struct ApiUpdateSimulationRunOutput: Codable, Sendable, SdkResource {
     /// One execution of a scenario set against a candidate agent.
     public var simulationRun: ApiSimulationRun?
     public var sdkResource = SdkResourceContext()

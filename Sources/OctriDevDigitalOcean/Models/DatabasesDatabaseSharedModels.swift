@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesDatabase domain models
-
-/// Typed representation of the `DatabaseClusterRead` API schema.
-public struct DatabaseClusterRead: Codable {
+public struct DatabaseClusterRead: Codable, Sendable {
     /// A unique, human-readable name referring to a database cluster.
     /// - Example: "backend"
     public var name: String
@@ -56,23 +53,16 @@ public struct DatabaseClusterRead: Codable {
     public var uiConnection: DatabaseClusterReadUiConnection?
     /// The connection details for Schema Registry.
     public var schemaRegistryConnection: DatabaseClusterReadSchemaRegistryConnection?
-    /// Optional API value serialized in the `connection` wire field.
     public var connection: DatabaseClusterReadConnection?
-    /// Optional API value serialized in the `private_connection` wire field.
     public var privateConnection: DatabaseClusterReadPrivateConnection?
-    /// Optional API value serialized in the `standby_connection` wire field.
     public var standbyConnection: DatabaseClusterReadStandbyConnection?
-    /// Optional API value serialized in the `standby_private_connection` wire field.
     public var standbyPrivateConnection: DatabaseClusterReadStandbyPrivateConnection?
-    /// Optional array value serialized in the `users` wire field.
     public var users: [DatabaseUser]?
-    /// Optional API value serialized in the `maintenance_window` wire field.
     public var maintenanceWindow: DatabaseClusterReadMaintenanceWindow?
     /// The ID of the project that the database cluster is assigned to. If excluded when creating a new database
     /// cluster, it will be assigned to your default project. Requires `project:read` scope.
     /// - Example: "9cc10173-e9ea-4176-9dbc-a4cee4c4ff30"
     public var projectId: String?
-    /// Optional array value serialized in the `rules` wire field.
     public var rules: [FirewallRule]?
     /// A timestamp referring to the date when the particular version will no longer be supported. If null, the
     /// version does not have an end of life timeline.
@@ -250,9 +240,7 @@ extension DatabaseClusterRead {
     }
 }
 
-/// Typed representation of the `DatabaseResponse` API schema.
-public struct DatabaseResponse: Codable, SdkResource {
-    /// Required object value serialized in the `db` wire field.
+public struct DatabaseResponse: Codable, Sendable, SdkResource {
     public var db: Database
     public var sdkResource = SdkResourceContext()
 
@@ -272,8 +260,7 @@ extension DatabaseResponse {
     }
 }
 
-/// Optional API value serialized in the `connection` wire field.
-public struct DatabaseClusterReadConnection: Codable {
+public struct DatabaseClusterReadConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -340,7 +327,7 @@ extension DatabaseClusterReadConnection {
 }
 
 /// The connection details for OpenSearch dashboard.
-public struct DatabaseClusterReadUiConnection: Codable {
+public struct DatabaseClusterReadUiConnection: Codable, Sendable {
     /// This is provided as a convenience and should be able to be constructed by the other attributes.
     /// - Example: "https://doadmin:example_password@db.example.com:25060"
     public var uri: String?
@@ -398,9 +385,7 @@ extension DatabaseClusterReadUiConnection {
     }
 }
 
-/// Typed representation of the `DatabaseClusterResponse` API schema.
-public struct DatabaseClusterResponse: Codable, SdkResource {
-    /// Required object value serialized in the `database` wire field.
+public struct DatabaseClusterResponse: Codable, Sendable, SdkResource {
     public var database: DatabaseClusterRead
     public var sdkResource = SdkResourceContext()
 
@@ -420,8 +405,7 @@ extension DatabaseClusterResponse {
     }
 }
 
-/// Typed representation of the `DatabaseUser` API schema.
-public struct DatabaseUser: Codable {
+public struct DatabaseUser: Codable, Sendable {
     /// The name of a database user.
     /// - Example: "app-01"
     public var name: String
@@ -439,9 +423,7 @@ public struct DatabaseUser: Codable {
     /// - Example: "-----BEGIN PRIVATE KEY-----\nMIIEexamplePrivateKeyNotForProductionUseOnly\n-----END PRIVATE
     /// KEY-----"
     public var accessKey: String?
-    /// Optional object value serialized in the `mysql_settings` wire field.
     public var mysqlSettings: MysqlSettings?
-    /// Optional object value serialized in the `settings` wire field.
     public var settings: UserSettings?
 
     enum CodingKeys: String, CodingKey {
@@ -486,8 +468,7 @@ extension DatabaseUser {
     }
 }
 
-/// Typed representation of the `DatabaseSchemaRegistrySubjectConfig` API schema.
-public struct DatabaseSchemaRegistrySubjectConfig: Codable, SdkResource {
+public struct DatabaseSchemaRegistrySubjectConfig: Codable, Sendable, SdkResource {
     /// The name of the schema subject.
     public var subjectName: String
     /// The compatibility level of the schema registry.
@@ -513,8 +494,7 @@ extension DatabaseSchemaRegistrySubjectConfig {
     }
 }
 
-/// Optional API value serialized in the `standby_private_connection` wire field.
-public struct DatabaseClusterReadStandbyPrivateConnection: Codable {
+public struct DatabaseClusterReadStandbyPrivateConnection: Codable, Sendable {
     /// A connection string in the format accepted by the `psql` command. This is provided as a convenience and
     /// should be able to be constructed by the other attributes.
     /// - Example: "postgres://doadmin:example_password@db.example.com:25060/defaultdb?sslmode=require"
@@ -572,6 +552,65 @@ extension DatabaseClusterReadStandbyPrivateConnection {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.uri = try container.sdkDecodeIfPresent(.uri)
         self.database = try container.sdkDecodeIfPresent(.database)
+        self.host = try container.sdkDecodeIfPresent(.host)
+        self.port = try container.sdkDecodeIfPresent(.port)
+        self.user = try container.sdkDecodeIfPresent(.user)
+        self.password = try container.sdkDecodeIfPresent(.password)
+        self.ssl = try container.sdkDecodeIfPresent(.ssl)
+    }
+}
+
+/// The connection details for Schema Registry.
+public struct DatabaseClusterReadSchemaRegistryConnection: Codable, Sendable {
+    /// This is provided as a convenience and should be able to be constructed by the other attributes.
+    /// - Example: "https://doadmin:example_password@db.example.com:25060"
+    public var uri: String?
+    /// The FQDN pointing to the schema registry connection uri.
+    /// - Example: "db.example.com"
+    public var host: String?
+    /// The port on which the schema registry is listening.
+    /// - Example: 20835
+    public var port: Int?
+    /// The default user for the schema registry. Requires `database:view_credentials` scope.
+    /// - Example: "doadmin"
+    public var user: String?
+    /// The randomly generated password for the schema registry. Requires `database:view_credentials` scope.
+    /// - Example: "example_password"
+    public var password: String?
+    /// A boolean value indicating if the connection should be made over SSL.
+    /// - Example: true
+    public var ssl: Bool?
+
+    enum CodingKeys: String, CodingKey {
+        case uri
+        case host
+        case port
+        case user
+        case password
+        case ssl
+    }
+
+    public init(
+        uri: String? = nil,
+        host: String? = nil,
+        port: Int? = nil,
+        user: String? = nil,
+        password: String? = nil,
+        ssl: Bool? = nil
+    ) {
+        self.uri = uri
+        self.host = host
+        self.port = port
+        self.user = user
+        self.password = password
+        self.ssl = ssl
+    }
+}
+
+extension DatabaseClusterReadSchemaRegistryConnection {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.uri = try container.sdkDecodeIfPresent(.uri)
         self.host = try container.sdkDecodeIfPresent(.host)
         self.port = try container.sdkDecodeIfPresent(.port)
         self.user = try container.sdkDecodeIfPresent(.user)

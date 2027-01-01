@@ -7,7 +7,7 @@ import Foundation
     import FoundationNetworking
 #endif
 
-public indirect enum DropletActionsPostRequestBody {
+public indirect enum DropletActionsPostRequestBody: Sendable {
     case dropletAction(DropletAction)
     case dropletActionEnableBackupsRequest(DropletActionEnableBackupsRequest)
     case dropletActionChangeBackupPolicy(DropletActionChangeBackupPolicy)
@@ -107,7 +107,7 @@ extension DropletActionsPostRequestBody {
     }
 }
 
-public indirect enum DropletActionsPostByTagRequestBody {
+public indirect enum DropletActionsPostByTagRequestBody: Sendable {
     case dropletAction(DropletAction)
     case dropletActionSnapshot(DropletActionSnapshot)
     /// A member whose `type` names no branch this SDK knows, kept as received.

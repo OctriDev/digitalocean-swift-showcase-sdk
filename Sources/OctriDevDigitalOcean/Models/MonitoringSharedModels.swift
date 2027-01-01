@@ -3,14 +3,10 @@
 
 import Foundation
 
-// Monitoring domain models
-
-/// Typed representation of the `DestinationRequest` API schema.
-public struct DestinationRequest: Codable {
+public struct DestinationRequest: Codable, Sendable {
     /// The destination type. `opensearch_dbaas` for a DigitalOcean managed OpenSearch cluster or `opensearch_ext`
     /// for an externally managed one.
     public var type: DestinationRequestType
-    /// Required object value serialized in the `config` wire field.
     public var config: OpensearchConfigRequest
     /// destination name
     /// - Example: "managed_opensearch_cluster"
@@ -38,9 +34,7 @@ extension DestinationRequest {
     }
 }
 
-/// Typed representation of the `AlertPolicyResponse` API schema.
-public struct AlertPolicyResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `policy` wire field.
+public struct AlertPolicyResponse: Codable, Sendable, SdkResource {
     public var policy: AlertPolicy?
     public var sdkResource = SdkResourceContext()
 
@@ -60,32 +54,22 @@ extension AlertPolicyResponse {
     }
 }
 
-/// Typed representation of the `AlertPolicyRequest` API schema.
-public struct AlertPolicyRequest: Codable {
-    /// Required object value serialized in the `alerts` wire field.
+public struct AlertPolicyRequest: Codable, Sendable {
     public var alerts: Alerts
-    /// Required enumerated value serialized in the `compare` wire field.
     /// - Example: "GreaterThan"
     public var compare: AlertPolicyRequestCompare
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "CPU Alert"
     public var description: String
-    /// Required `boolean` value serialized in the `enabled` wire field.
     /// - Example: true
     public var enabled: Bool
-    /// Required array value serialized in the `entities` wire field.
     /// - Example: ["192018292"]
     public var entities: [String]
-    /// Required array value serialized in the `tags` wire field.
     /// - Example: ["droplet_tag"]
     public var tags: [String]
-    /// Required enumerated value serialized in the `type` wire field.
     /// - Example: "v1/insights/droplet/cpu"
     public var type: AlertPolicyRequestType
-    /// Required `float`-formatted value serialized in the `value` wire field.
     /// - Example: 80
     public var value: Double
-    /// Required enumerated value serialized in the `window` wire field.
     /// - Example: "5m"
     public var window: AlertPolicyRequestWindow
 
@@ -139,8 +123,7 @@ extension AlertPolicyRequest {
     }
 }
 
-/// Typed representation of the `MetricsResult` API schema.
-public struct MetricsResult: Codable {
+public struct MetricsResult: Codable, Sendable {
     /// An object containing the metric's labels. These labels are key/value pairs that vary depending on the metric
     /// being queried. For example, load balancer metrics contain a `lb_id` label, while Droplet metrics contain a
     /// `host_id` label, and App Platform metrics contain a `app_component` label.
@@ -169,11 +152,8 @@ extension MetricsResult {
     }
 }
 
-/// Typed representation of the `Metrics` API schema.
-public struct Metrics: Codable, SdkResource {
-    /// Required object value serialized in the `data` wire field.
+public struct Metrics: Codable, Sendable, SdkResource {
     public var data: MetricsData
-    /// Required enumerated value serialized in the `status` wire field.
     /// - Example: "success"
     public var status: MetricsStatus
     public var sdkResource = SdkResourceContext()
@@ -198,11 +178,9 @@ extension Metrics {
 }
 
 /// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
-public struct OpensearchConfigRequestCredentials: Codable {
-    /// Optional `string` value serialized in the `username` wire field.
+public struct OpensearchConfigRequestCredentials: Codable, Sendable {
     /// - Example: "username"
     public var username: String?
-    /// Optional `string` value serialized in the `password` wire field.
     /// - Example: "password"
     public var password: String?
 
@@ -225,9 +203,7 @@ extension OpensearchConfigRequestCredentials {
     }
 }
 
-/// Typed representation of the `DestinationResponse` API schema.
-public struct DestinationResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `destination` wire field.
+public struct DestinationResponse: Codable, Sendable, SdkResource {
     public var destination: DestinationOmitCredentials?
     public var sdkResource = SdkResourceContext()
 
@@ -247,9 +223,7 @@ extension DestinationResponse {
     }
 }
 
-/// Typed representation of the `Destination` API schema.
-public struct Destination: Codable {
-    /// Required object value serialized in the `config` wire field.
+public struct Destination: Codable, Sendable {
     public var config: OpensearchConfig
     /// A unique identifier for a destination.
     /// - Example: "01f30bfa-319a-4769-ba95-9d43971fb514"
@@ -287,35 +261,24 @@ extension Destination {
     }
 }
 
-/// Typed representation of the `AlertPolicy` API schema.
-public struct AlertPolicy: Codable {
-    /// Required object value serialized in the `alerts` wire field.
+public struct AlertPolicy: Codable, Sendable {
     public var alerts: Alerts
-    /// Required enumerated value serialized in the `compare` wire field.
     /// - Example: "GreaterThan"
     public var compare: AlertPolicyCompare
-    /// Required `string` value serialized in the `description` wire field.
     /// - Example: "CPU Alert"
     public var description: String
-    /// Required `boolean` value serialized in the `enabled` wire field.
     /// - Example: true
     public var enabled: Bool
-    /// Required array value serialized in the `entities` wire field.
     /// - Example: ["192018292"]
     public var entities: [String]
-    /// Required array value serialized in the `tags` wire field.
     /// - Example: ["droplet_tag"]
     public var tags: [String]
-    /// Required enumerated value serialized in the `type` wire field.
     /// - Example: "v1/insights/droplet/cpu"
     public var type: AlertPolicyType
-    /// Required `string` value serialized in the `uuid` wire field.
     /// - Example: "78b3da62-27e5-49ba-ac70-5db0b5935c64"
     public var uuid: String
-    /// Required `float`-formatted value serialized in the `value` wire field.
     /// - Example: 80
     public var value: Double
-    /// Required enumerated value serialized in the `window` wire field.
     /// - Example: "5m"
     public var window: AlertPolicyWindow
 
@@ -373,8 +336,7 @@ extension AlertPolicy {
     }
 }
 
-/// Typed representation of the `OpensearchConfig` API schema.
-public struct OpensearchConfig: Codable {
+public struct OpensearchConfig: Codable, Sendable {
     /// host of the OpenSearch cluster
     /// - Example: "example.com"
     public var endpoint: String
@@ -438,7 +400,7 @@ extension OpensearchConfig {
     }
 }
 
-public indirect enum MetricsResultValuesItemItem {
+public indirect enum MetricsResultValuesItemItem: Sendable {
     case intValue(Int)
     case stringValue(String)
 }
@@ -485,7 +447,7 @@ extension MetricsResultValuesItemItem: ExpressibleByStringLiteral {
 }
 
 /// OpenSearch destination configuration with `credentials` omitted.
-public struct OpensearchConfigOmitCredentials: Codable {
+public struct OpensearchConfigOmitCredentials: Codable, Sendable {
     /// A unique identifier for a configuration.
     /// - Example: "41078d41-165c-4cff-9f0a-19536e3e3d49"
     public var id: String?
@@ -543,8 +505,7 @@ extension OpensearchConfigOmitCredentials {
     }
 }
 
-/// Typed representation of the `SlackDetails` API schema.
-public struct SlackDetails: Codable {
+public struct SlackDetails: Codable, Sendable {
     /// Slack channel to notify of an alert trigger.
     /// - Example: "Production Alerts"
     public var channel: String
@@ -568,5 +529,88 @@ extension SlackDetails {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.channel = try container.sdkDecodeRequired(.channel)
         self.url = try container.sdkDecodeRequired(.url)
+    }
+}
+
+public struct OpensearchConfigRequest: Codable, Sendable {
+    /// host of the OpenSearch cluster
+    /// - Example: "example.com"
+    public var endpoint: String
+    /// Credentials for an OpenSearch cluster user. Optional if `cluster_uuid` is passed.
+    public var credentials: OpensearchConfigRequestCredentials?
+    /// A unique identifier for a managed OpenSearch cluster.
+    /// - Example: "85148069-7e35-4999-80bd-6fa1637ca385"
+    public var clusterUuid: String?
+    /// Name of a managed OpenSearch cluster.
+    /// - Example: "managed_dbaas_cluster"
+    public var clusterName: String?
+    /// OpenSearch index to send logs to.
+    /// - Example: "logs"
+    public var indexName: String?
+    /// Number of days to retain logs in an OpenSearch cluster.
+    /// - Example: 14
+    public var retentionDays: Int?
+
+    enum CodingKeys: String, CodingKey {
+        case endpoint
+        case credentials
+        case clusterUuid = "cluster_uuid"
+        case clusterName = "cluster_name"
+        case indexName = "index_name"
+        case retentionDays = "retention_days"
+    }
+
+    public init(
+        endpoint: String,
+        credentials: OpensearchConfigRequestCredentials? = nil,
+        clusterUuid: String? = nil,
+        clusterName: String? = nil,
+        indexName: String? = nil,
+        retentionDays: Int? = nil
+    ) {
+        self.endpoint = endpoint
+        self.credentials = credentials
+        self.clusterUuid = clusterUuid
+        self.clusterName = clusterName
+        self.indexName = indexName
+        self.retentionDays = retentionDays
+    }
+}
+
+extension OpensearchConfigRequest {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.endpoint = try container.sdkDecodeRequired(.endpoint)
+        self.credentials = try container.sdkDecodeIfPresent(.credentials)
+        self.clusterUuid = try container.sdkDecodeIfPresent(.clusterUuid)
+        self.clusterName = try container.sdkDecodeIfPresent(.clusterName)
+        self.indexName = try container.sdkDecodeIfPresent(.indexName)
+        self.retentionDays = try container.sdkDecodeIfPresent(.retentionDays)
+    }
+}
+
+public struct Alerts: Codable, Sendable {
+    /// An email to notify on an alert trigger.
+    /// - Example: ["bob@exmaple.com"]
+    public var email: [String]
+    /// Slack integration details.
+    public var slack: [SlackDetails]
+
+    enum CodingKeys: String, CodingKey {
+        case email
+        case slack
+    }
+
+    public init(email: [String], slack: [SlackDetails]) {
+        self.email = email
+        self.slack = slack
+    }
+}
+
+extension Alerts {
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        self.email = try container.sdkDecodeRequired(.email)
+        self.slack = try container.sdkDecodeRequired(.slack)
     }
 }

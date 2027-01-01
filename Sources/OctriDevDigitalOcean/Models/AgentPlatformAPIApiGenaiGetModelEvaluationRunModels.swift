@@ -3,40 +3,31 @@
 
 import Foundation
 
-// AgentPlatformAPIApi domain models
-
 /// Per-metric aggregated pass/fail statistics across all prompts.
-public struct ApiMetricResultSummary: Codable {
+public struct ApiMetricResultSummary: Codable, Sendable {
     /// Row-level (not attempt-level) aggregation across epochs for this metric, mirroring EpochResultSummary but
     /// scoped to one metric. Only set when the run's epochs > 1; pass_percent/pass_count/etc. above stay
     /// attempt-level (over row x epoch pairs) so they don't desynchronize from the counts sitting next to them.
     /// - Example: 123
     public var avgAtKPercent: Double?
-    /// Optional `double`-formatted value serialized in the `cons_at_k_percent` wire field.
     /// - Example: 123
     public var consAtKPercent: Double?
-    /// Optional `string` value serialized in the `description` wire field.
     /// - Example: "example string"
     public var description: String?
     /// Rows where the metric failed to score or completed below the threshold.
     /// - Example: 123
     public var failCount: Int?
-    /// Optional `double`-formatted value serialized in the `fail_percent` wire field.
     /// - Example: 123
     public var failPercent: Double?
-    /// Optional `string` value serialized in the `metric_name` wire field.
     /// - Example: "example name"
     public var metricName: String?
-    /// Optional `string` value serialized in the `metric_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var metricUuid: String?
-    /// Optional `double`-formatted value serialized in the `pass_at_k_percent` wire field.
     /// - Example: 123
     public var passAtKPercent: Double?
     /// Rows where the metric completed and passed the configured threshold.
     /// - Example: 123
     public var passCount: Int?
-    /// Optional `double`-formatted value serialized in the `pass_percent` wire field.
     /// - Example: 123
     public var passPercent: Double?
     /// Percentage of rows that were skipped for this metric, computed as skipped_count divided by the total rows
@@ -111,7 +102,7 @@ extension ApiMetricResultSummary {
 
 /// Aggregation across epochs when a run repeats each dataset row k times. Only populated when epochs > 1; at epochs
 /// == 1 every number here would equal overall_score_percent, so it is omitted rather than duplicated.
-public struct ApiEpochResultSummary: Codable {
+public struct ApiEpochResultSummary: Codable, Sendable {
     /// Mean over rows of (passing epochs / scored epochs) for the star metric. Equals overall_score_percent; this
     /// is the primary result for a multi-epoch run ("how often does it work").
     /// - Example: 123
@@ -189,7 +180,7 @@ extension ApiEpochResultSummary {
 }
 
 /// Latency metrics for candidate model invocations (in milliseconds).
-public struct ApiLatencyMetrics: Codable {
+public struct ApiLatencyMetrics: Codable, Sendable {
     /// Average end-to-end latency across all invocations.
     /// - Example: 123
     public var avgE2eLatencyMs: Double?
@@ -248,10 +239,9 @@ extension ApiLatencyMetrics {
 }
 
 /// All performance metrics are for the candidate model unless noted otherwise.
-public struct ApiPerformanceMetrics: Codable {
+public struct ApiPerformanceMetrics: Codable, Sendable {
     /// Latency metrics for candidate model invocations (in milliseconds).
     public var candidateLatency: ApiLatencyMetrics?
-    /// Optional object value serialized in the `token_usage` wire field.
     public var tokenUsage: ApiTokenUsage?
 
     enum CodingKeys: String, CodingKey {

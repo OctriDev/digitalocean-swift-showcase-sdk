@@ -3,12 +3,9 @@
 
 import Foundation
 
-// Databases domain models
-
 public typealias Version = String
 
-/// Typed representation of the `Version2` API schema.
-public struct Version2: Codable {
+public struct Version2: Codable, Sendable {
     /// A string representing the version of the database engine in use for the cluster.
     /// - Example: "8"
     public var version: Version?

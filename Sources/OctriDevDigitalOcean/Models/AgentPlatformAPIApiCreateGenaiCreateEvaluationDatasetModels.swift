@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
 /// Output for creating an agent evaluation dataset
-public struct ApiCreateEvaluationDatasetOutput: Codable, SdkResource {
+public struct ApiCreateEvaluationDatasetOutput: Codable, Sendable, SdkResource {
     /// Evaluation dataset uuid.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var evaluationDatasetUuid: String?
@@ -29,12 +27,11 @@ extension ApiCreateEvaluationDatasetOutput {
 }
 
 /// Creates an evaluation dataset for an agent
-public struct ApiCreateEvaluationDatasetInputPublic: Codable {
+public struct ApiCreateEvaluationDatasetInputPublic: Codable, Sendable {
     /// EvaluationDatasetParadigm is the row/content shape of a dataset, orthogonal to the surface in
     /// EvaluationDatasetType (e.g. a model dataset can be single- or multi-turn).
     /// - Example: "EVALUATION_DATASET_PARADIGM_SINGLE_TURN"
     public var datasetParadigm: ApiEvaluationDatasetParadigm?
-    /// Optional enumerated value serialized in the `dataset_type` wire field.
     /// - Example: "EVALUATION_DATASET_TYPE_UNKNOWN"
     public var datasetType: ApiEvaluationDatasetType?
     /// File to upload as data source for knowledge base.

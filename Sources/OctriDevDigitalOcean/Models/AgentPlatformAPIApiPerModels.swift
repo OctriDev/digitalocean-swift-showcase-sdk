@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiPer domain models
-
 /// Aggregated evaluation results for a single routing task category in a router evaluation run.
-public struct ApiPerTaskResultSummary: Codable {
+public struct ApiPerTaskResultSummary: Codable, Sendable {
     /// Pass/fail rate for each metric, computed over only the prompts in this task category.
     public var metricSummaries: [ApiMetricResultSummary]?
     /// All performance metrics are for the candidate model unless noted otherwise.
@@ -49,7 +47,7 @@ extension ApiPerTaskResultSummary {
 }
 
 /// Aggregated evaluation results for a single underlying model in a router evaluation run.
-public struct ApiPerModelResultSummary: Codable {
+public struct ApiPerModelResultSummary: Codable, Sendable {
     /// Pass/fail rate for each metric, computed over only the prompts routed to this model.
     public var metricSummaries: [ApiMetricResultSummary]?
     /// The underlying model these results are for, such as `Llama 3.3 Instruct (70B)`.
@@ -93,7 +91,7 @@ extension ApiPerModelResultSummary {
 
 /// Per-task breakdown of an evaluation run. Set on router evaluations to show how each routing task category
 /// performed across the prompts that were classified into it.
-public struct ApiPerTaskResultSummaries: Codable {
+public struct ApiPerTaskResultSummaries: Codable, Sendable {
     /// One entry per routing task category that received at least one prompt during the evaluation run.
     public var summaries: [ApiPerTaskResultSummary]?
 
@@ -115,7 +113,7 @@ extension ApiPerTaskResultSummaries {
 
 /// Per-model breakdown of an evaluation run. Set on router evaluations to show how each underlying model performed
 /// across the prompts that were routed to it.
-public struct ApiPerModelResultSummaries: Codable {
+public struct ApiPerModelResultSummaries: Codable, Sendable {
     /// One entry per underlying model that received at least one prompt during the evaluation run.
     public var summaries: [ApiPerModelResultSummary]?
 
@@ -137,14 +135,12 @@ extension ApiPerModelResultSummaries {
 
 /// One epoch's standalone score, computed the same way overall_score_percent is computed today (flat pass rate over
 /// that epoch's rows).
-public struct ApiPerEpochResultSummary: Codable {
+public struct ApiPerEpochResultSummary: Codable, Sendable {
     /// 1-indexed epoch number (1 = first pass).
     /// - Example: 1
     public var epoch: Int?
-    /// Optional `double`-formatted value serialized in the `overall_score_percent` wire field.
     /// - Example: 123
     public var overallScorePercent: Double?
-    /// Optional `int64`-formatted value serialized in the `rows_scored` wire field.
     /// - Example: 123
     public var rowsScored: Int?
 

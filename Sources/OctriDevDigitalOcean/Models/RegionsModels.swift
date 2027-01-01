@@ -3,14 +3,9 @@
 
 import Foundation
 
-// Regions domain models
-
-/// Typed representation of the `AllRegions` API schema.
-public struct AllRegions: Codable, SdkResource {
+public struct AllRegions: Codable, Sendable, SdkResource {
     public var regions: [Region]
-    /// Required API value serialized in the `meta` wire field.
     public var meta: MetaMeta
-    /// Optional object value serialized in the `links` wire field.
     public var links: PageLinks?
     public var sdkResource = SdkResourceContext()
 

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiList domain models
-
-/// Typed representation of the `ApiListEvaluationRunsByTestCaseOutput` API schema.
-public struct ApiListEvaluationRunsByTestCaseOutput: Codable, SdkResource {
+public struct ApiListEvaluationRunsByTestCaseOutput: Codable, Sendable, SdkResource {
     /// List of evaluation runs.
     public var evaluationRuns: [ApiEvaluationRun]?
     public var sdkResource = SdkResourceContext()

@@ -3,10 +3,8 @@
 
 import Foundation
 
-// ActionGatewayToolbelts domain models
-
 /// One page of your team's toolbelts.
-public struct ToolbeltsResponse: Codable, SdkResource {
+public struct ToolbeltsResponse: Codable, Sendable, SdkResource {
     /// Toolbelts sorted by name.
     public var toolbelts: [ToolbeltSummary]?
     /// Paging applied to this response and the total number of toolbelts.

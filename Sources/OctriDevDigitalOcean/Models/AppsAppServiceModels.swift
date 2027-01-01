@@ -3,22 +3,14 @@
 
 import Foundation
 
-// AppsAppService domain models
-
-/// Typed representation of the `AppServiceSpec` API schema.
-public struct AppServiceSpec: Codable {
+public struct AppServiceSpec: Codable, Sendable {
     /// The name. Must be unique across all components within the same app.
     /// - Example: "api"
     public var name: String
-    /// Optional object value serialized in the `git` wire field.
     public var git: AppsGitSourceSpec?
-    /// Optional object value serialized in the `github` wire field.
     public var github: AppsGithubSourceSpec?
-    /// Optional object value serialized in the `gitlab` wire field.
     public var gitlab: AppsGitlabSourceSpec?
-    /// Optional object value serialized in the `bitbucket` wire field.
     public var bitbucket: AppsBitbucketSourceSpec?
-    /// Optional object value serialized in the `image` wire field.
     public var image: AppsImageSourceSpec?
     /// The path to the Dockerfile relative to the root of the repo. If set, it will be used to build this
     /// component. Otherwise, App Platform will attempt to build it using buildpacks.
@@ -49,13 +41,9 @@ public struct AppServiceSpec: Codable {
     /// The instance size to use for this component. Default: `apps-s-1vcpu-0.5gb`
     /// - Example: "apps-s-1vcpu-0.5gb"
     public var instanceSizeSlug: AppComponentInstanceBaseInstanceSizeSlug?
-    /// Optional API value serialized in the `autoscaling` wire field.
     public var autoscaling: AppAutoscalingSpecService?
-    /// Optional API value serialized in the `cors` wire field.
     public var cors: AppServiceSpecCors?
-    /// Optional object value serialized in the `health_check` wire field.
     public var healthCheck: AppServiceSpecHealthCheck?
-    /// Optional object value serialized in the `liveness_health_check` wire field.
     public var livenessHealthCheck: AppHealthCheckSpec?
     /// The protocol which the service uses to serve traffic on the http_port. - `HTTP`: The app is serving the HTTP
     /// protocol. Default. - `HTTP2`: The app is serving the HTTP/2 protocol. Currently, this needs to be
@@ -72,7 +60,6 @@ public struct AppServiceSpec: Codable {
     public var internalPorts: [Int]?
     /// (Deprecated - Use Ingress Rules instead). A list of HTTP routes that should be routed to this component.
     public var routes: [AppRouteSpec]?
-    /// Optional object value serialized in the `termination` wire field.
     public var termination: AppServiceSpecTermination?
 
     enum CodingKeys: String, CodingKey {
@@ -233,8 +220,7 @@ extension AppServiceSpec {
     }
 }
 
-/// Optional API value serialized in the `cors` wire field.
-public struct AppServiceSpecCors: Codable {
+public struct AppServiceSpecCors: Codable, Sendable {
     /// The set of allowed CORS origins.
     /// - Example: [{"exact":"https://www.example.com"},{"regex":"^.*example.com"}]
     public var allowOrigins: [AppsStringMatch]?
@@ -294,8 +280,7 @@ extension AppServiceSpecCors {
     }
 }
 
-/// Typed representation of the `AppServiceSpecTermination` API schema.
-public struct AppServiceSpecTermination: Codable {
+public struct AppServiceSpecTermination: Codable, Sendable {
     /// The number of seconds to wait between selecting a container instance for termination and issuing the TERM
     /// signal. Selecting a container instance for termination begins an asynchronous drain of new requests on
     /// upstream load-balancers. (Default 15)
@@ -369,8 +354,7 @@ extension AppServiceSpecTermination {
     }
 }
 
-/// Typed representation of the `AppServiceSpecHealthCheck` API schema.
-public struct AppServiceSpecHealthCheck: Codable {
+public struct AppServiceSpecHealthCheck: Codable, Sendable {
     /// The number of failed health checks before considered unhealthy.
     /// - Example: 2
     public var failureThreshold: Int?

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiCreate domain models
-
-/// Typed representation of the `ApiCreateModelEvaluationRunOutput` API schema.
-public struct ApiCreateModelEvaluationRunOutput: Codable, SdkResource {
+public struct ApiCreateModelEvaluationRunOutput: Codable, Sendable, SdkResource {
     /// UUID of the created evaluation run.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var evalRunUuid: String?
@@ -28,8 +25,7 @@ extension ApiCreateModelEvaluationRunOutput {
     }
 }
 
-/// Typed representation of the `ApiCreateModelEvaluationRunInputPublic` API schema.
-public struct ApiCreateModelEvaluationRunInputPublic: Codable {
+public struct ApiCreateModelEvaluationRunInputPublic: Codable, Sendable {
     /// Inference configuration for the candidate model during evaluation.
     public var candidateInferenceConfig: ApiCandidateInferenceConfig?
     /// Model slug used to call the candidate model API. For dedicated inference, this is the model slug from the
@@ -51,7 +47,6 @@ public struct ApiCreateModelEvaluationRunInputPublic: Codable {
     /// each extra epoch roughly multiplies wall-clock run time. Not persisted on presets.
     /// - Example: 1
     public var epochs: Int?
-    /// Optional `string` value serialized in the `eval_preset_uuid` wire field.
     /// - Example: "123e4567-e89b-12d3-a456-426614174000"
     public var evalPresetUuid: String?
     /// UUID of the judge model used to score responses.
@@ -60,10 +55,8 @@ public struct ApiCreateModelEvaluationRunInputPublic: Codable {
     /// UUIDs of metrics to evaluate (selected from ListModelEvaluationMetrics).
     /// - Example: ["example string"]
     public var metricUuids: [String]?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "example name"
     public var name: String?
-    /// Optional `string` value serialized in the `preset_name` wire field.
     /// - Example: "example name"
     public var presetName: String?
     /// Which sections of this run's resolved configuration to persist as a reusable preset. Each selected section
@@ -81,7 +74,6 @@ public struct ApiCreateModelEvaluationRunInputPublic: Codable {
     /// Source of the run creation (api, sdk, cli).
     /// - Example: "example string"
     public var source: String?
-    /// Optional object value serialized in the `star_metric` wire field.
     public var starMetric: ApiStarMetric?
 
     enum CodingKeys: String, CodingKey {

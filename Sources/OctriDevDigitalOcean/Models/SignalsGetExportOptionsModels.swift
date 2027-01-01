@@ -3,15 +3,10 @@
 
 import Foundation
 
-// Signals domain models
-
-/// Required object value serialized in the `filters` wire field.
-public struct ExportOptionsFilters: Codable {
+public struct ExportOptionsFilters: Codable, Sendable {
     /// The list of valid signal type values that can be used when creating an export.
     /// - Example:
-    /// ["DisengagementEscalation","DisengagementNegativeStance","DisengagementQuit","EnvironmentExhaustionApiError"
-    /// ,"EnvironmentExhaustionContextOverflow","ExecutionFailureToolNotFound","ExecutionLoopsRetry","MisalignmentCo
-    /// rrection","SatisfactionConfirmation","SatisfactionGratitude","SatisfactionSuccess","StagnationRepetition"]
+    /// ["DisengagementEscalation","DisengagementNegativeStance","DisengagementQuit","EnvironmentExhaustionApiError","EnvironmentExhaustionContextOverflow","ExecutionFailureToolNotFound","ExecutionLoopsRetry","MisalignmentCorrection","SatisfactionConfirmation","SatisfactionGratitude","SatisfactionSuccess","StagnationRepetition"]
     public var signalType: [String]
 
     enum CodingKeys: String, CodingKey {
@@ -31,8 +26,7 @@ extension ExportOptionsFilters {
 }
 
 /// Available filter options for creating exports.
-public struct ExportOptions: Codable, SdkResource {
-    /// Required object value serialized in the `filters` wire field.
+public struct ExportOptions: Codable, Sendable, SdkResource {
     public var filters: ExportOptionsFilters
     public var sdkResource = SdkResourceContext()
 

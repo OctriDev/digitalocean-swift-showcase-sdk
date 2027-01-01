@@ -3,14 +3,12 @@
 
 import Foundation
 
-// InsightsWebhook domain models
-
 /// Generic HTTPS webhook notification channel configuration for create and update requests. The URL must use HTTPS
 /// and must not include userinfo. Optionally configure either `basic_auth` or `bearer_token` (not both), custom
 /// headers, and a signing secret. `url` is not a secret and is returned in full on read. Credential fields
 /// (`basic_auth.password`, `bearer_token.token`, `signature.secret`) are write-only: send the full value to set or
 /// rotate. Omit a secret field on update to…
-public struct WebhookNotificationConfigRequest: Codable {
+public struct WebhookNotificationConfigRequest: Codable, Sendable {
     /// HTTPS URL that receives webhook deliveries. Returned in full on read.
     /// - Example: "https://example.com/hook"
     public var url: String
@@ -66,7 +64,7 @@ extension WebhookNotificationConfigRequest {
 
 /// Optional HMAC signature configuration for a webhook create or update request. `secret` is write-only: send the
 /// full value to set or rotate. Omit `secret` on update to keep the existing secret.
-public struct WebhookSignatureConfigRequest: Codable {
+public struct WebhookSignatureConfigRequest: Codable, Sendable {
     /// Shared secret used to sign webhook payloads. Write-only secret — send the full value on create or update.
     /// Omit on update to retain the existing value. Never returned in responses.
     /// - Example: "whsec"
@@ -90,7 +88,7 @@ extension WebhookSignatureConfigRequest {
 
 /// Bearer token authentication as returned in API responses. The token is never returned; `token_status` indicates
 /// whether it is configured.
-public struct WebhookBearerTokenResponse: Codable {
+public struct WebhookBearerTokenResponse: Codable, Sendable {
     /// Present when a bearer token is configured. Omitted when not configured.
     public var tokenStatus: SecretStatus?
 
@@ -112,7 +110,7 @@ extension WebhookBearerTokenResponse {
 
 /// HMAC signature configuration as returned in API responses. The signing secret is never returned; `secret_status`
 /// indicates whether it is configured.
-public struct WebhookSignatureConfigResponse: Codable {
+public struct WebhookSignatureConfigResponse: Codable, Sendable {
     /// Present when a signing secret is configured. Omitted when not configured.
     public var secretStatus: SecretStatus?
 
@@ -135,7 +133,7 @@ extension WebhookSignatureConfigResponse {
 /// Generic HTTPS webhook notification channel configuration as returned in API responses. The URL and headers are
 /// returned in full. Credential secrets are never returned; nested `*_status` objects indicate whether they are
 /// configured.
-public struct WebhookNotificationConfigResponse: Codable {
+public struct WebhookNotificationConfigResponse: Codable, Sendable {
     /// HTTPS URL that receives webhook deliveries.
     /// - Example: "https://example.com/hook"
     public var url: String
@@ -190,7 +188,7 @@ extension WebhookNotificationConfigResponse {
 
 /// Bearer token authentication for a webhook create or update request. `token` is write-only: send the full value
 /// to set or rotate. Omit `token` on update to keep the existing token.
-public struct WebhookBearerTokenRequest: Codable {
+public struct WebhookBearerTokenRequest: Codable, Sendable {
     /// Bearer token value sent in the Authorization header. Write-only secret — send the full value on create or
     /// update. Omit on update to retain the existing value. Never returned in responses.
     /// - Example: "secret-token"
@@ -214,7 +212,7 @@ extension WebhookBearerTokenRequest {
 
 /// HTTP basic authentication as returned in API responses. The password is never returned; `password_status`
 /// indicates whether it is configured.
-public struct WebhookBasicAuthResponse: Codable {
+public struct WebhookBasicAuthResponse: Codable, Sendable {
     /// Basic auth username.
     /// - Example: "webhook-user"
     public var username: String
@@ -242,7 +240,7 @@ extension WebhookBasicAuthResponse {
 
 /// HTTP basic authentication credentials for a webhook create or update request. `password` is write-only: send the
 /// full value to set or rotate. Omit `password` on update to keep the existing password.
-public struct WebhookBasicAuthRequest: Codable {
+public struct WebhookBasicAuthRequest: Codable, Sendable {
     /// Basic auth username.
     /// - Example: "webhook-user"
     public var username: String

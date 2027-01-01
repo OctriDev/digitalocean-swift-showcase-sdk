@@ -3,10 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPICustom domain models
-
 /// Endpoint URLs for a dedicated inference deployment associated with a custom model.
-public struct CustomModelActiveDeploymentEndpoints: Codable {
+public struct CustomModelActiveDeploymentEndpoints: Codable, Sendable {
     /// Private FQDN for the deployment
     /// - Example: "example string"
     public var privateEndpointFqdn: String?
@@ -34,7 +32,7 @@ extension CustomModelActiveDeploymentEndpoints {
 }
 
 /// An active dedicated inference deployment using this custom model.
-public struct CustomModelActiveDeployment: Codable {
+public struct CustomModelActiveDeployment: Codable, Sendable {
     /// RFC 3339 timestamp indicating when the dedicated inference deployment was created
     /// - Example: "example string"
     public var createdAt: String?
@@ -99,7 +97,7 @@ extension CustomModelActiveDeployment {
 }
 
 /// User-defined tags for organizing models
-public struct CustomModelTags: Codable {
+public struct CustomModelTags: Codable, Sendable {
     /// List of tag strings
     /// - Example: ["example string"]
     public var tags: [String]?
@@ -121,7 +119,7 @@ extension CustomModelTags {
 }
 
 /// Reference to the original source of the model
-public struct CustomModelSourceRef: Codable {
+public struct CustomModelSourceRef: Codable, Sendable {
     /// Access level required for the model repository
     /// - Example: "ACCESS_TYPE_UNSPECIFIED"
     public var accessType: SourceRefAccessType?

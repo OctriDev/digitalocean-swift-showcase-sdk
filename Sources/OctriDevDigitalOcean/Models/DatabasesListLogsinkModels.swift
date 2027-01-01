@@ -3,11 +3,7 @@
 
 import Foundation
 
-// Databases domain models
-
-/// Typed representation of the `Logsinks` API schema.
-public struct Logsinks: Codable, SdkResource {
-    /// Optional array value serialized in the `sinks` wire field.
+public struct Logsinks: Codable, Sendable, SdkResource {
     public var sinks: [LogsinkSchema]?
     public var sdkResource = SdkResourceContext()
 

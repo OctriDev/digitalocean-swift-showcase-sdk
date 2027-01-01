@@ -3,11 +3,8 @@
 
 import Foundation
 
-// AgentPlatformAPIApiModel domain models
-
 /// List item for ListModelCatalog
-public struct ApiModelCatalogEntry: Codable {
-    /// Optional array value serialized in the `availability` wire field.
+public struct ApiModelCatalogEntry: Codable, Sendable {
     /// - Example: ["example string"]
     public var availability: [String]?
     /// Badges for models
@@ -15,7 +12,6 @@ public struct ApiModelCatalogEntry: Codable {
     public var badges: [String]?
     /// Benchmark scores for this model, stored as arbitrary JSON
     public var benchmarkScore: [String: JSONValue]?
-    /// Optional array value serialized in the `capabilities` wire field.
     /// - Example: ["example string"]
     public var capabilities: [String]?
     /// Specs (flat)
@@ -40,25 +36,20 @@ public struct ApiModelCatalogEntry: Codable {
     /// Model identifier used for API calls (e.g., "llama3.1-70b-instruct")
     /// - Example: "\"llama3.1-70b-instruct\""
     public var modelId: String?
-    /// Optional `string` value serialized in the `name` wire field.
     /// - Example: "\"Llama 3.1 70B\""
     public var name: String?
-    /// Optional `float`-formatted value serialized in the `parameter_count` wire field.
     /// - Example: 70
     public var parameterCount: Double?
     /// Pricing per million tokens (aligns with existing ModelPrice pattern)
     public var pricing: ApiModelPricing?
-    /// Optional enumerated value serialized in the `provider` wire field.
     /// - Example: "MODEL_PROVIDER_DIGITALOCEAN"
     public var provider: ApiModelProvider?
     /// True when this model's pricing varies over time. Retrieve the model's details for the full pricing schedule.
     /// False for models with fixed pricing.
     /// - Example: true
     public var scaledPricingEnabled: Bool?
-    /// Optional `string` value serialized in the `short_description` wire field.
     /// - Example: "\"Fast, efficient model for general tasks\""
     public var shortDescription: String?
-    /// Optional `string` value serialized in the `type` wire field.
     /// - Example: "\"text-to-text\""
     public var type: String?
 

@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DatabasesFirewall domain models
-
-/// Typed representation of the `FirewallRule` API schema.
-public struct FirewallRule: Codable {
+public struct FirewallRule: Codable, Sendable {
     /// The type of resource that the firewall rule allows to access the database cluster.
     /// - Example: "droplet"
     public var type: FirewallRuleType
@@ -100,9 +97,7 @@ extension FirewallRule {
     }
 }
 
-/// Typed representation of the `FirewallRulesResponse` API schema.
-public struct FirewallRulesResponse: Codable, SdkResource {
-    /// Optional array value serialized in the `rules` wire field.
+public struct FirewallRulesResponse: Codable, Sendable, SdkResource {
     public var rules: [FirewallRule]?
     public var sdkResource = SdkResourceContext()
 
@@ -122,8 +117,7 @@ extension FirewallRulesResponse {
     }
 }
 
-/// Typed representation of the `FirewallRuleRequest` API schema.
-public struct FirewallRuleRequest: Codable {
+public struct FirewallRuleRequest: Codable, Sendable {
     /// The type of resource that the firewall rule allows to access the database cluster.
     /// - Example: "droplet"
     public var type: FirewallRuleRequestType

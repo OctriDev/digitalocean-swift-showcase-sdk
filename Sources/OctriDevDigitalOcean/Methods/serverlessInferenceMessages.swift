@@ -8,7 +8,7 @@ import Foundation
 #endif
 
 extension ServerlessInferenceMethods {
-    public struct InferenceCreateMessagesOptions: Codable {
+    public struct InferenceCreateMessagesOptions: Codable, Sendable {
         public var model: String
         public var maxTokens: Int
         public var messages: [MessagesApiMessageParam]

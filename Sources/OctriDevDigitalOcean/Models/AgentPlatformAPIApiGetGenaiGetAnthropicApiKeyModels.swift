@@ -3,10 +3,7 @@
 
 import Foundation
 
-// AgentPlatformAPIApiGet domain models
-
-/// Typed representation of the `ApiGetAnthropicAPIKeyOutput` API schema.
-public struct ApiGetAnthropicAPIKeyOutput: Codable, SdkResource {
+public struct ApiGetAnthropicAPIKeyOutput: Codable, Sendable, SdkResource {
     /// Anthropic API Key Info
     public var apiKeyInfo: ApiAnthropicAPIKeyInfo?
     public var sdkResource = SdkResourceContext()

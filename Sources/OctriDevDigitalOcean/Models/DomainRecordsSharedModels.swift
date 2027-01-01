@@ -3,10 +3,7 @@
 
 import Foundation
 
-// DomainRecords domain models
-
-/// Typed representation of the `DomainRecord` API schema.
-public struct DomainRecord: Codable {
+public struct DomainRecord: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -52,7 +49,7 @@ public struct DomainRecord: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case priority
         case port
         case weight
@@ -120,9 +117,7 @@ extension DomainRecord {
     }
 }
 
-/// Typed representation of the `DomainRecordResponse` API schema.
-public struct DomainRecordResponse: Codable, SdkResource {
-    /// Optional object value serialized in the `domain_record` wire field.
+public struct DomainRecordResponse: Codable, Sendable, SdkResource {
     public var domainRecord: DomainRecord?
     public var sdkResource = SdkResourceContext()
 
@@ -142,8 +137,7 @@ extension DomainRecordResponse {
     }
 }
 
-/// Typed representation of the `DomainRecordRequest` API schema.
-public struct DomainRecordRequest: Codable {
+public struct DomainRecordRequest: Codable, Sendable {
     /// The type of the DNS record. For example: A, CNAME, TXT, ...
     /// - Example: "NS"
     public var type: String
@@ -185,7 +179,7 @@ public struct DomainRecordRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case priority
         case port
         case weight

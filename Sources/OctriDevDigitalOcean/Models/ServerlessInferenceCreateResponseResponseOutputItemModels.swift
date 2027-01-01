@@ -3,10 +3,7 @@
 
 import Foundation
 
-// ServerlessInferenceCreate domain models
-
-/// Required object value serialized in the `output[]` wire field.
-public struct CreateResponseResponseOutputItem: Codable {
+public struct CreateResponseResponseOutputItem: Codable, Sendable {
     /// The type of output item. One of `reasoning`, `message`, or `function_call`.
     /// - Example: "message"
     public var type: CreateResponseResponseOutputItemType
@@ -79,7 +76,7 @@ extension CreateResponseResponseOutputItem {
 }
 
 /// Request body for sending a prompt to a model using the Responses API.
-public struct CreateResponseRequest: Codable {
+public struct CreateResponseRequest: Codable, Sendable {
     /// The model ID of the model you want to use. Get the model ID using `/v1/models` or on the available models
     /// page.
     /// - Example: "openai-gpt-oss-20b"
@@ -137,7 +134,7 @@ public struct CreateResponseRequest: Codable {
     }
 
     /// The fields that may be cleared.
-    public enum ClearableField: String {
+    public enum ClearableField: String, Sendable {
         case maxOutputTokens = "max_output_tokens"
         case temperature
         case stream
@@ -289,7 +286,7 @@ extension CreateResponseRequest {
 }
 
 /// Represents a streamed chunk of a text-to-text response returned by the model, based on the provided input.
-public struct CreateResponseStreamResponse: Codable {
+public struct CreateResponseStreamResponse: Codable, Sendable {
     /// A unique identifier for the response. Each chunk has the same ID.
     /// - Example: "response-abc123def456"
     public var id: String
@@ -348,12 +345,9 @@ extension CreateResponseStreamResponse {
     }
 }
 
-/// Optional object value serialized in the `tool_choice` wire field.
-public struct CreateResponseRequestToolChoiceFunction: Codable {
-    /// Required enumerated value serialized in the `type` wire field.
+public struct CreateResponseRequestToolChoiceFunction: Codable, Sendable {
     /// - Example: "function"
     public var type: CreateResponseRequestToolChoiceFunctionType
-    /// Required object value serialized in the `function` wire field.
     public var function: CreateResponseRequestToolChoiceFunctionFunction
 
     enum CodingKeys: String, CodingKey {
@@ -457,7 +451,6 @@ public struct CreateResponseResponseOutputItemType: SdkOpenEnum {
     public static let functionCall: Self = "function_call"
 }
 
-/// Required enumerated value serialized in the `type` wire field.
 public struct CreateResponseRequestToolChoiceFunctionType: SdkOpenEnum {
     public let rawValue: String
 
@@ -487,7 +480,6 @@ public struct CreateResponseStreamResponseChoicesItemFinishReason: SdkOpenEnum {
     public static let contentFilter: Self = "content_filter"
 }
 
-/// Optional enumerated value serialized in the `tool_choice` wire field.
 public struct CreateResponseRequestToolChoicePreset: SdkOpenEnum {
     public let rawValue: String
 
